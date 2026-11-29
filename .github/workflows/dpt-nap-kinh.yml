@@ -2,11 +2,15 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaPāṭha: nạp kinh từ kho dữ liệu của nguồn, ghép đoạn Pāli–Việt bằng máy (không dùng AI) và dựng trang đọc,
 # cho mọi bộ có bản Việt: Kinh tạng (MN, SN, AN, KN) và Luật tạng (bản dịch Tỳ khưu Indacanda). Trường Bộ giữ nguyên lời kinh.
-# Chỉ chạy khi bấm tay, và KHÔNG chạy trên nhánh main: kết quả được commit lên chính nhánh đã chọn (nhánh xem trước),
+# Chạy khi bấm tay, hoặc khi đẩy mã công cụ lên một nhánh "dhammapatha/…" (nút chạy tay chỉ hiện khi tệp này đã có trên main).
+# KHÔNG chạy trên nhánh main: kết quả được commit lên chính nhánh đã chọn (nhánh xem trước),
 # Sư xem bản xem thử rồi mới gộp vào main.
 # Hàng máy chưa chắc được đánh dấu "cần xem"; Gemini xem các hàng ấy ở workflow dpt-ai-de-nghi.yml (đề nghị chờ duyệt).
 name: DhammaPāṭha — nạp kinh và ghép đoạn (mọi bộ)
 on:
+  push:
+    branches: ["dhammapatha/**"]
+    paths: ["tools/dpt/*.py", ".github/workflows/dpt-nap-kinh.yml"]
   workflow_dispatch:
     inputs:
       chon:
@@ -40,7 +44,7 @@ jobs:
         run: python3 train.py "$RUNNER_TEMP/models" 250
       - name: Ghép đoạn
         working-directory: tools/dpt
-        run: python3 run_align.py "$RUNNER_TEMP/models" "$RUNNER_TEMP/aligned" "${{ inputs.chon }}"
+        run: python3 run_align.py "$RUNNER_TEMP/models" "$RUNNER_TEMP/aligned" "${{ inputs.chon || 'all' }}"
       - name: Dựng trang đọc, mục lục và số liệu
         run: |
           VER="$(date -u +%Y%m%d)n"
@@ -52,7 +56,7 @@ jobs:
           git config user.email "dev@dhammaware.org"
           git add dpt
           if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
-          git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
+          git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon || 'all' }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
@@ -63,7 +67,7 @@ jobs:
           retention-days: 30
 
   doi-chieu:
-    if: github.ref != 'refs/heads/main' && inputs.doi_chieu_pdf
+    if: github.ref != 'refs/heads/main' && inputs.doi_chieu_pdf != false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
