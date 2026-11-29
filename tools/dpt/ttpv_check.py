@@ -25,6 +25,7 @@ BASE = "https://tamtangpaliviet.net/TTPV/"
 
 def norm(s):
     s = unicodedata.normalize("NFC", s).replace("Ð", "Đ").replace("ð", "đ")
+    s = s.replace("ṁ", "ṃ").replace("Ṁ", "Ṃ")   # SuttaCentral viết niggahīta "ṁ", bản in tamtangpaliviet.net viết "ṃ": cùng một chữ
     s = re.sub(r"[“”\"‘’'«»]", "", s)
     s = re.sub(r"-\s*\n\s*", "", s)            # chữ bị ngắt dòng có gạch nối
     return re.sub(r"\s+", " ", s).strip().lower()
