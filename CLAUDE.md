@@ -89,7 +89,7 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
 - AI cho hàng "cần xem" (Sư cho phép 25/11/2026, có kiểm duyệt): chạy tay workflow `dpt-ai-de-nghi.yml` (khoá ở GitHub Secrets). AI phải nêu lý do và bằng chứng cho từng cặp; kết quả là danh sách đề nghị (tệp tải về, không commit), chờ duyệt. Chỉ đề nghị đã duyệt mới được áp vào trang.
 - Sau mỗi lần dựng lại trang DPT: chạy `python3 tools/build_dpt_stats.py` và đổi số `?v=` của `dpt.css`/`dpt.js`.
 
-## DhammaPāṭha: nạp mọi bộ (Sư giao 30/11/2026; doc `dhammapatha-thuat-toan-ghep-doan-1.3`)
+## DhammaPāṭha: nạp mọi bộ (Sư giao 30/11/2026; doc `dhammapatha-thuat-toan-ghep-doan-1.4`)
 - Phạm vi: mọi bài Kinh tạng có bản Việt trên SuttaCentral, 4.815 bài: Trường Bộ 34, Trung Bộ 152, Tương Ưng 1.805, Tăng Chi 1.395 (HT Minh Châu); Tiểu Bộ 1.429 (phần lớn Tỳ khưu Indacanda; chưa có Pháp Cú, Phật Tự Thuyết, Phật Thuyết Như Vậy, Bổn Sanh; Kinh Tập mới 3 tệp).
 - CHỈ KINH TẠNG (Sư chốt 30/11/2026, 06:36: "2 tạng này không phải là đối tượng của cỗ máy"): Luật tạng và Vi Diệu Pháp KHÔNG thuộc DhammaPāṭha. Không trang, không mục lục, không dòng "sắp có", không hàng việc, không AI. `load.py` bỏ mọi mã `pli-tv…`. (Quyết định 06:09 về Luật tạng từ tamtangpaliviet.net đã thay bằng quyết định này.)
 - Ghi chú niggahīta (Sư dặn 30/11/2026): mọi trang đọc có khung `.note-nigg` ngay dưới khung "Bản đọc thử": bản Pāli (SuttaCentral) viết ṁ, nhiều bản in viết ṃ; hai cách viết là cùng một chữ.
