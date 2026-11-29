@@ -7,7 +7,7 @@
 # phần Pāli của hàng = các segment đã ghép với các câu trong đoạn ấy. Mỗi câu/segment mang data-b
 # để rê chuột vào câu bên này thì câu tương ứng bên kia sáng lên.
 import json, re, html, sys
-WEB = sys.argv[1]; ALN = sys.argv[2]; VER = sys.argv[3] if len(sys.argv) > 3 else "20261125c"
+WEB = sys.argv[1]; ALN = sys.argv[2]; VER = sys.argv[3] if len(sys.argv) > 3 else "20261129a"
 SRCMAN = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}   # sources.json do dpt_fetch.py ghi
 TH = 0.5
 esc = lambda s: html.escape(str(s), quote=True)
