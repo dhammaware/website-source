@@ -57,6 +57,8 @@ jobs:
           git add dpt
           if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
           git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon || 'all' }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
+          # nhánh có thể đã có commit mới trong lúc máy chạy: kéo về rồi mới đẩy (trang /dpt/ do máy sinh, không đụng mã)
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
