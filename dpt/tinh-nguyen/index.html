@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+ SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ DhammaPāṭha · Tình nguyện viên: đăng nhập bằng link email, nhận việc máy dựng sẵn, kiểm lượt hai, mời người, quản trị.
+ Không có nội dung cần máy tìm kiếm đọc (noindex). Mọi dữ liệu từ máy chủ đưa vào trang bằng textContent.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tình nguyện viên · DhammaPāṭha</title>
+<meta name="theme-color" content="#4B1E3F">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<script src="/assets/skin.js?v=20261125a"></script>
+<link rel="stylesheet" href="/assets/dpt.css?v=20261129a">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261129a">
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="homebtn" href="/dpt/"><span aria-hidden="true">←</span> <span data-t="back">Mục lục</span></a>
+<a href="/dpt/" aria-label="DhammaPāṭha"><img class="only-light" src="/assets/dhammapatha-logo.svg" alt="DhammaPāṭha — Right letter – right meaning"><img class="only-dark" src="/assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha — Right letter – right meaning"></a>
+<span class="tnv-sp"></span>
+<button type="button" class="tnv-link" id="lang">English</button>
+<button type="button" class="tnv-link" id="logout" hidden data-t="logout">Đăng xuất</button>
+</div></header>
+
+<main class="tnv"><div class="tnv-in">
+<h1 class="title" data-t="title">Tình nguyện viên DhammaPāṭha</h1>
+<p class="tnv-who" id="who" hidden></p>
+<div class="notice" id="msg" role="status" aria-live="polite" hidden></div>
+
+<!-- Đăng nhập -->
+<section id="v-login" class="tnv-card" hidden>
+<h2 data-t="login_h">Đăng nhập</h2>
+<p data-t="login_p">Nhập email bạn đã dùng khi nhận lời mời. Chúng tôi gửi một link đăng nhập dùng một lần, hết hạn sau 15 phút. Không có mật khẩu.</p>
+<form id="f-login">
+<label><span data-t="email">Email</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+<div class="ts" data-ts></div>
+<button type="submit" class="btn" data-t="send_link">Gửi link đăng nhập</button>
+</form>
+<p class="tnv-small" data-t="no_invite">Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.</p>
+</section>
+
+<!-- Đăng ký (qua lời mời, hoặc tự đăng ký khi đã mở) -->
+<section id="v-register" class="tnv-card" hidden>
+<h2 data-t="reg_h">Nhận lời mời</h2>
+<p id="reg-by"></p>
+<form id="f-register">
+<label><span data-t="name">Tên hiển thị</span><input type="text" name="display_name" required maxlength="40" autocomplete="nickname"></label>
+<p class="tnv-small" data-t="name_hint">Pháp danh hoặc biệt danh đều được. Không dùng email hay số điện thoại.</p>
+<label><span data-t="email">Email</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+<p class="tnv-small" data-t="email_hint">Email chỉ dùng để gửi link đăng nhập, không hiện ở đâu.</p>
+<label class="tnv-check"><input type="checkbox" name="ack" required> <span data-t="ack">Tôi biết tên hiển thị sẽ hiện công khai cùng các bản sửa được giữ lại.</span></label>
+<div class="ts" data-ts></div>
+<button type="submit" class="btn" data-t="reg_btn">Nhận lời mời</button>
+</form>
+</section>
+
+<!-- Bài thử (tự đăng ký) -->
+<section id="v-quiz" class="tnv-card" hidden>
+<h2 data-t="quiz_h">Bài thử</h2>
+<p data-t="quiz_p">Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.</p>
+<form id="f-quiz"><ol id="quiz-items" class="tnv-quiz"></ol><button type="submit" class="btn" data-t="quiz_btn">Nộp bài</button></form>
+</section>
+
+<!-- Làm việc -->
+<section id="v-work" class="tnv-card" hidden>
+<h2 data-t="work_h">Việc của bạn</h2>
+<p class="tnv-small" id="stats"></p>
+<div id="task-empty" hidden><p data-t="no_task">Hiện chưa có việc nào cho bạn. Xin cảm ơn.</p></div>
+<div id="task" hidden>
+<p class="tnv-meta"><a id="t-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="t-row"></span> · <span id="t-kind"></span></p>
+<p class="tnv-note" id="t-note"></p>
+<div class="tnv-pair">
+<div><div class="col-h">Pāli</div><p class="tnv-text" lang="pi" id="t-pali"></p></div>
+<div><div class="col-h" data-t="viet">Việt · bản dịch Hòa thượng Thích Minh Châu</div><p class="tnv-text" lang="vi" id="t-vi"></p></div>
+</div>
+<form id="f-task">
+<fieldset class="tnv-choice"><legend data-t="decide">Bạn thấy hàng này</legend>
+<label><input type="radio" name="decision" value="keep" required> <span data-t="keep">Giữ nguyên (đúng chữ, ghép đúng)</span></label>
+<label><input type="radio" name="decision" value="change"> <span data-t="change">Cần sửa</span></label>
+</fieldset>
+<label id="prop-wrap" hidden><span data-t="proposal">Đề xuất sửa (chữ Pāli đúng, hoặc câu nào thuộc hàng nào)</span><textarea name="proposal" rows="3" maxlength="2000"></textarea></label>
+<label><span data-t="note">Lý do, bằng chứng (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+<p class="tnv-small" data-t="scope">Chỉ sửa chữ Pāli viết sai, lỗi mã, lỗi chính tả, hoặc ghép đoạn lệch. Không sửa lời dịch của người dịch.</p>
+<div class="tnv-row"><button type="submit" class="btn" data-t="submit">Gửi</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button></div>
+</form>
+</div>
+</section>
+
+<!-- Kiểm lượt hai -->
+<section id="v-review" class="tnv-card" hidden>
+<h2 data-t="rev_h">Kiểm lượt hai</h2>
+<div id="rev-empty" hidden><p data-t="no_rev">Không còn bản nào chờ kiểm.</p></div>
+<div id="rev" hidden>
+<p class="tnv-meta"><a id="r-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="r-row"></span> · <span id="r-kind"></span></p>
+<div class="tnv-pair">
+<div><div class="col-h">Pāli</div><p class="tnv-text" lang="pi" id="r-pali"></p></div>
+<div><div class="col-h" data-t="viet">Việt · bản dịch Hòa thượng Thích Minh Châu</div><p class="tnv-text" lang="vi" id="r-vi"></p></div>
+</div>
+<p><strong data-t="their">Người rà soát chọn:</strong> <span id="r-decision"></span></p>
+<p id="r-proposal-wrap" hidden><strong data-t="proposal_s">Đề xuất:</strong> <span id="r-proposal"></span></p>
+<p id="r-note-wrap" hidden><strong data-t="note_s">Lý do:</strong> <span id="r-note"></span></p>
+<form id="f-review">
+<label><span data-t="rev_note">Ghi chú của người kiểm (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+<div class="tnv-row"><button type="submit" class="btn" value="accept" data-t="accept">Giữ</button><button type="submit" class="btn btn-2" value="return" data-t="return">Hoàn lại</button></div>
+</form>
+</div>
+</section>
+
+<!-- Mời người -->
+<section id="v-invite" class="tnv-card" hidden>
+<h2 data-t="inv_h">Mời người cùng làm</h2>
+<p class="tnv-small" data-t="inv_p">Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người bạn mời làm được ngay.</p>
+<button type="button" class="btn" id="mk-invite" data-t="inv_btn">Tạo liên kết mời</button>
+<p id="inv-link-wrap" hidden><input type="text" id="inv-link" readonly class="tnv-copy"> <button type="button" class="btn btn-2" id="inv-copy" data-t="copy">Chép</button></p>
+<ul id="inv-list" class="tnv-list"></ul>
+</section>
+
+<!-- Quản trị -->
+<section id="v-admin" class="tnv-card" hidden>
+<h2 id="quan-tri" data-t="adm_h">Quản trị</h2>
+<ul id="adm-stats" class="tnv-list"></ul>
+<h3 data-t="adm_elig">Đủ điều kiện xét lên kiểm duyệt (K16)</h3>
+<ul id="adm-elig" class="tnv-list"></ul>
+<h3 data-t="adm_flags">Điều cần xem</h3>
+<ul id="adm-flags" class="tnv-list"></ul>
+<h3 data-t="adm_vols">Tình nguyện viên</h3>
+<div class="tnv-table"><table><thead><tr><th data-t="name">Tên hiển thị</th><th data-t="role">Vai trò</th><th data-t="status">Trạng thái</th><th data-t="kept">Giữ</th><th data-t="acc">Chính xác</th><th></th></tr></thead><tbody id="adm-vols"></tbody></table></div>
+</section>
+</div></main>
+
+<footer class="foot"><div class="wrap">
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
+<p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
+</div></footer>
+<script src="/assets/dpt-tnv.js?v=20261129a" defer></script>
+</body>
+</html>

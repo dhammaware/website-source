@@ -1,0 +1,53 @@
+<!-- SPDX-FileCopyrightText: 2026 Ujudhammo
+     SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+# dpt-api — tài khoản tình nguyện viên DhammaPāṭha
+
+Một Cloudflare Worker nhỏ cùng cơ sở dữ liệu D1. Worker chỉ chạy ở `dhammaware.org/api/dpt/*`. Trên cùng một tên miền, route của Worker được ưu tiên hơn Custom Domain của dự án website, nên trang web không bị đụng tới. Mọi dịch vụ dùng đều nằm trong gói miễn phí: Workers, D1, Turnstile, Brevo.
+
+- Trang dùng: `/dpt/tinh-nguyen/` (`dpt/tinh-nguyen/index.html`, `assets/dpt-tnv.js`, `assets/dpt-tnv.css`).
+- Hàng việc dựng từ chính các trang `/dpt/<bài>/` bằng `tools/dpt_tasks.py`.
+- Đính chính đã chấp nhận được kéo về `data/dpt/dinh-chinh/` qua `.github/workflows/dpt-dinh-chinh.yml`. Việc này không cần khoá bí mật nào.
+- Tài liệu: `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3` và `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2` (Project DhammaWare).
+
+## Dữ liệu
+Bảng `volunteers` chỉ giữ tên hiển thị và email. Không có mật khẩu. Mã đăng nhập và phiên đăng nhập chỉ lưu bản băm. Khoá đếm số lần thử là bản băm HMAC và tự xoá sau 2 ngày.
+
+Khi khoá một tài khoản, email bị xoá; tên trong lịch sử công khai vẫn giữ.
+
+Đường công khai `/api/dpt/corrections` chỉ trả về các đính chính đã chấp nhận, kèm tên hiển thị của người rà soát. Tên người kiểm lượt hai không công khai.
+
+## Bật lần đầu (Tổng Biên tập làm trên Cloudflare, một lần)
+1. **D1:** Storage & Databases → D1 → Create, đặt tên `dpt`. Gửi mã cơ sở dữ liệu (Database ID) cho TK1 để ghi vào `wrangler.jsonc`. Mã này không phải bí mật.
+2. **Turnstile:** Turnstile → Add widget, tên miền `dhammaware.org`, chế độ Managed. Gửi TK1 **Site Key** (công khai, sẽ ghi vào `TURNSTILE_SITE_KEY`). Giữ riêng **Secret Key** cho bước 4.
+3. **Worker:** Workers & Pages → Create → Import a repository → `dhammaware/website-source`. Điền:
+   - Root directory: `workers/dpt-api`
+   - Build command: để trống
+   - Deploy command: `npm run deploy`
+   - Production branch: `main`
+
+   Mỗi lần `main` đổi, Cloudflare tự chạy ba bước: áp lược đồ D1, đưa Worker lên, nạp các hàng việc mới.
+4. **Khoá bí mật:** vào Worker `dpt-api` → Settings → Variables and Secrets, thêm ba khoá loại Secret:
+   - `TURNSTILE_SECRET`: Secret Key ở bước 2.
+   - `BREVO_API_KEY`: khoá API Brevo. Địa chỉ gửi `noreply@dhammaware.org` phải được xác minh trong Brevo.
+   - `RATE_PEPPER`: một chuỗi ngẫu nhiên dài, tự đặt, không cần nhớ.
+5. **Quản trị đầu tiên:** D1 → `dpt` → Console, dán một dòng:
+   ```sql
+   INSERT INTO volunteers (display_name, email, role, status, created_at, activated_at) VALUES ('Quản trị 1', 'EMAIL-CỦA-SƯ', 'quan_tri', 'active', unixepoch()*1000, unixepoch()*1000);
+   ```
+   Tên hiển thị của Quản trị nên là tên chung (ví dụ "Quản trị 1"). Nếu Quản trị gửi bản sửa thì tên này hiện công khai cùng bản sửa, mà người sáng lập thì không công khai. Quản trị thứ hai làm như trên, hoặc nhận lời mời rồi được nâng lên.
+6. Mở `https://dhammaware.org/dpt/tinh-nguyen/` và đăng nhập bằng email ở bước 5.
+
+## Giai đoạn
+Biến `PHASE` trong `wrangler.jsonc`:
+- `A`: nội bộ.
+- `B`: Sư mời.
+- `C`: người kiểm duyệt mời tiếp.
+- `D`: mở tự đăng ký có bài thử.
+
+Ở A và B, chỉ Quản trị tạo được lời mời. Đổi giai đoạn bằng một commit, theo cổng số liệu trong kế hoạch.
+
+## Kiểm thử cục bộ
+```sh
+cd workers/dpt-api && npm install && npm test && bash test/run-local.sh A && bash test/run-local.sh D
+```
+Chế độ thử (`DEV_MODE=1`) không gửi thư, không gọi Turnstile; link đăng nhập trả thẳng về trong câu trả lời. Máy chủ thật luôn để `DEV_MODE` là `"0"`.
