@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-# DhammaPāṭha — dựng trang đọc cho mọi bộ (Kinh tạng và Luật tạng) từ kết quả ghép đoạn (run_align.py).
+# DhammaPāṭha — dựng trang đọc cho mọi bộ Kinh tạng từ kết quả ghép đoạn (run_align.py).
+# Luật tạng: chưa nạp (Sư chốt 30/11/2026: chỉ lấy từ tamtangpaliviet.net, chờ Sư tải về; không lấy từ SuttaCentral).
 # Tự bố trí theo đúng cấu trúc của nguồn (cây SuttaCentral): bộ → phẩm / tương ưng / chương → bài.
 #   /dpt/<bài>/        trang đọc song song Pāli | Việt | trạng thái (cùng khuôn với các trang Trường Bộ)
 #   /dpt/<bộ>/         mục lục của một bộ (mn, sn, an, kn, vinaya)
@@ -154,6 +155,8 @@ def sidebar(cur=None, cur_coll=None):
                 items.append(branch(f"{vi} · {ab}", f'<li><a class="leaf" href="/dpt/{k}/">Mục lục {esc(vi)}</a></li>'))
             else:
                 items.append("\n".join(branch(label(c[0]), f'<li><a class="leaf" href="/dpt/vinaya/#{esc(c[0])}">Mục lục {esc(VI_NAME.get(c[0], c[0]))}</a></li>') for c in TREES[k][1]))
+        if not items:
+            out.append(f'<li class="soon-branch"><span class="soon">{esc(ptitle)} <em>sắp có</em></span></li>'); continue
         out.append(branch(ptitle, "\n".join(items), pitaka == ("vinaya" if cur_coll == "vinaya" else "sutta")))
     out.append('<li class="soon-branch"><span class="soon">Vi Diệu Pháp tạng · Abhidhamma <em>sắp có</em></span></li>')
     return ('<aside class="side" aria-label="Mục lục Tam Tạng">\n<h2>Mục lục</h2>\n<nav aria-label="Cây Tam Tạng">\n<ul class="tree">\n'
@@ -205,6 +208,9 @@ FOOT = f'''<footer class="foot"><div class="wrap">
 </body>
 </html>
 '''
+# Ghi chú về niggahīta (Sư dặn 30/11/2026: "tạo ghi chú dễ nhìn"); đặt ở mọi trang đọc, kể cả Trường Bộ
+NIGG = ('<p class="note-nigg"><strong>Chữ ṁ và ṃ.</strong> Bản Pāli ở đây (SuttaCentral) viết niggahīta là <b lang="pi">ṁ</b>, '
+        'nhiều bản in viết <b lang="pi">ṃ</b>. Hai cách viết là cùng một chữ: <span lang="pi">evaṁ</span> = <span lang="pi">evaṃ</span>.</p>')
 NOTICE = ('<div class="notice"><strong>Bản đọc thử.</strong> Bản Pāli và bản dịch Việt được ghép đoạn bằng máy. '
           'Chưa đoạn nào do tình nguyện viên rà soát; cột phải ghi trạng thái từng đoạn. Các đoạn máy nghi ngờ được đánh dấu.</div>')
 
@@ -290,7 +296,7 @@ def page(uid):
     if len(path) > 1 and path[1] in VI_NAME: crumbs.append((VI_NAME[path[1]], f"/dpt/{k}/#{path[1]}"))
     crumbs.append((a, None))
     h = (head(f"{a} · {p}{' (' + v + ')' if v else ''} · DhammaPāṭha", f"/dpt/{uid}/") + topbar(crumbs) +
-         '\n<div class="shell">\n' + sidebar(uid, k) + '\n\n<main class="read"><div>\n' + NOTICE + '\n\n'
+         '\n<div class="shell">\n' + sidebar(uid, k) + '\n\n<main class="read"><div>\n' + NOTICE + '\n' + NIGG + '\n\n'
          f'<h1 class="title" lang="pi">{esc(p)}</h1>\n<p class="title-sub">{esc(sub)}</p>\n\n<div class="cols">\n'
          f'<div class="col-h">Pāli</div>\n<div class="col-h">Việt · {esc(tr)}</div>\n<div class="col-h ok">Đã rà soát · DhammaPāṭha</div>\n'
          + "\n".join(rows) + '\n</div>\n\n<nav class="pager" aria-label="Bài trước và bài sau">\n' + prev + '\n' + nxt + '\n</nav>\n\n'
@@ -334,10 +340,10 @@ def main_index():
                         + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
     secs.append('<h2 class="toc-h">Vi Diệu Pháp tạng · Abhidhamma Piṭaka <small>sắp có</small></h2>')
     body = (head("Mục lục · DhammaPāṭha", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
-            '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng và Luật tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
+            '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt. Luật tạng sẽ nạp từ bản của tamtangpaliviet.net.</p>\n'
             + NOTICE + '\n' + "\n".join(secs) +
             '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: bản dịch Hòa thượng Thích Minh Châu (SuttaCentral) và bản dịch Tỳ khưu Indacanda '
-              '(Tam Tạng Song Ngữ Pāli–Việt, <a href="https://tamtangpaliviet.net/" rel="noopener">tamtangpaliviet.net</a>; máy lấy từ SuttaCentral). Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
+              '(Tiểu Bộ; máy lấy từ SuttaCentral). Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
             '</div></main>\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)
 
@@ -349,6 +355,8 @@ def refresh_dn_sidebar():
         p = open(f, encoding="utf-8").read()
         p, k = re.subn(r'<aside class="side".*?</aside>', lambda _m: sidebar(uid, "dn"), p, count=1, flags=re.S); assert k == 1
         p = re.sub(r'/assets/dpt\.(css|js)\?v=\w+', lambda m: f'/assets/dpt.{m.group(1)}?v={VER}', p)
+        if 'class="note-nigg"' not in p:
+            p, k = re.subn(r'(<div class="notice">.*?</div>)', lambda m: m.group(1) + '\n' + NIGG, p, count=1, flags=re.S); assert k == 1
         open(f, "w", encoding="utf-8").write(p)
 
 if __name__ == "__main__":

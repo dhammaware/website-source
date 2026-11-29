@@ -1,15 +1,19 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaPāṭha: nhờ AI lập danh sách đề nghị ghép câu cho các hàng "cần xem" (Sư cho phép 25/11/2026, có kiểm duyệt).
-# Chỉ chạy khi bấm tay. Không sửa trang, không commit: kết quả là tệp tải về (Artifacts) để người duyệt.
+# Chạy khi bấm tay (khi tệp đã có trên main), hoặc khi đẩy tệp này lên một nhánh dhammapatha/… (dùng giá trị mặc định).
+# Không sửa trang, không commit: kết quả là tệp tải về (Artifacts) và bản tóm tắt ở trang của lần chạy, để người duyệt.
 # Khoá API đặt ở Settings → Secrets and variables → Actions (GEMINI_API_KEY, DEEPSEEK_API_KEY hoặc OPENAI_API_KEY).
-# Mô hình mặc định: Gemini 4 Neon (Sư chọn 30/11/2026). Neon chỉ có ở gói API trả phí (khoá phải bật thanh toán trên
+# Mô hình mặc định: Gemini 4 Hydrogen (Sư dặn 30/11/2026, 06:09: "Chạy hydrogen"). Có thể chọn Neon khi bấm tay. Neon chỉ có ở gói API trả phí (khoá phải bật thanh toán trên
 # Google AI Studio; gói Google AI Pro của ứng dụng Gemini không tính). Khoá chưa bật thanh toán thì máy tự chuyển sang
 # Gemini 4 Hydrogen (có hạn mức miễn phí) và ghi tên mô hình đã trả lời vào danh sách.
 # Mỗi hàng là một lượt hỏi; giới hạn số hàng mỗi lần để kiểm soát chi phí. Hàng đã hỏi ở lần trước (tệp dpt-ai-de-nghi.json
 # của lần trước, đặt vào data/dpt/ai-da-hoi.json nếu muốn) được bỏ qua.
 name: DhammaPāṭha — AI đề nghị ghép câu (chờ duyệt)
 on:
+  push:
+    branches: ["dhammapatha/**"]
+    paths: [".github/workflows/dpt-ai-de-nghi.yml"]
   workflow_dispatch:
     inputs:
       provider:
@@ -21,11 +25,11 @@ on:
         description: "Số hàng tối đa trong lần chạy này"
         default: "200"
       chon:
-        description: "Bộ hoặc bài: all, dn, mn, sn, an, kn, vinaya, hoặc mã bài cách nhau dấu phẩy"
-        default: "all"
+        description: "Bộ hoặc bài: all, dn, mn, sn, an, kn, hoặc mã bài cách nhau dấu phẩy"
+        default: "mn"
       model:
         description: "Tên mô hình Gemini"
-        default: "gemini-4-neon"
+        default: "gemini-4-hydrogen"
 permissions:
   contents: read
 jobs:
@@ -42,9 +46,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_MODEL: ${{ inputs.model }}
+          GEMINI_MODEL: ${{ inputs.model || 'gemini-4-hydrogen' }}
           DPT_AI_SKIP: data/dpt/ai-da-hoi.json
-        run: python3 tools/dpt/ai_assist.py . "${{ inputs.provider }}" "${{ inputs.limit }}" "${{ inputs.chon }}"
+        run: python3 tools/dpt/ai_assist.py . "${{ inputs.provider || 'gemini' }}" "${{ inputs.limit || '200' }}" "${{ inputs.chon || 'mn' }}"
+      - name: Tóm tắt (xem ngay ở trang của lần chạy)
+        if: always()
+        run: |
+          if [ -f dpt-ai-de-nghi.md ]; then head -c 900000 dpt-ai-de-nghi.md >> "$GITHUB_STEP_SUMMARY"; head -n 12 dpt-ai-de-nghi.md; fi
       - uses: actions/upload-artifact@v4
         with:
           name: dpt-ai-de-nghi

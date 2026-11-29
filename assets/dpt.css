@@ -138,3 +138,7 @@ footer.foot .sep{margin:0 8px}
 .para .s{border-radius:4px;transition:background .15s}
 .para .s.hl{background:rgba(10,124,134,.16);box-shadow:0 0 0 2px rgba(10,124,134,.16);background:color-mix(in srgb,#0A7C86 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,#0A7C86 16%,transparent)}
 .para .s.low{text-decoration:underline dotted #c4861a;text-decoration-thickness:1.5px;text-underline-offset:4px}
+/* Ghi chú chữ ṁ và ṃ (30/11/2026): khung xanh nhạt, chữ ṁ / ṃ to, dễ thấy */
+.note-nigg{margin:12px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
+.note-nigg strong{color:var(--ok)}
+.note-nigg b{font:600 1.25em var(--font);color:var(--brand);padding:0 2px}

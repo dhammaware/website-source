@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaPāṭha: nạp kinh từ kho dữ liệu của nguồn, ghép đoạn Pāli–Việt bằng máy (không dùng AI) và dựng trang đọc,
-# cho mọi bộ có bản Việt: Kinh tạng (MN, SN, AN, KN) và Luật tạng (bản dịch Tỳ khưu Indacanda). Trường Bộ giữ nguyên lời kinh.
+# cho mọi bộ Kinh tạng có bản Việt (MN, SN, AN, KN). Trường Bộ giữ nguyên lời kinh. Luật tạng chưa nạp: chỉ lấy từ
+# tamtangpaliviet.net, chờ Sư tải về (Sư chốt 30/11/2026).
 # Chạy khi bấm tay, hoặc khi đẩy mã công cụ lên một nhánh "dhammapatha/…" (nút chạy tay chỉ hiện khi tệp này đã có trên main).
 # KHÔNG chạy trên nhánh main: kết quả được commit lên chính nhánh đã chọn (nhánh xem trước),
 # Sư xem bản xem thử rồi mới gộp vào main.
@@ -14,12 +15,8 @@ on:
   workflow_dispatch:
     inputs:
       chon:
-        description: "Bộ cần nạp: all, mn, sn, an, kn, vinaya, hoặc mã bài cách nhau dấu phẩy"
+        description: "Bộ cần nạp: all, mn, sn, an, kn, hoặc mã bài cách nhau dấu phẩy"
         default: "all"
-      doi_chieu_pdf:
-        description: "Đối chiếu Luật tạng với 9 tập PDF của tamtangpaliviet.net"
-        type: boolean
-        default: true
 permissions:
   contents: write
 concurrency:
@@ -54,7 +51,7 @@ jobs:
         run: |
           git config user.name "DhammaWare"
           git config user.email "dev@dhammaware.org"
-          git add dpt
+          git add -A dpt
           if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
           git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon || 'all' }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
           # nhánh có thể đã có commit mới trong lúc máy chạy: kéo về rồi mới đẩy (trang /dpt/ do máy sinh, không đụng mã)
@@ -68,24 +65,3 @@ jobs:
             ${{ runner.temp }}/aligned
           retention-days: 30
 
-  doi-chieu:
-    if: github.ref != 'refs/heads/main' && inputs.doi_chieu_pdf != false
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - run: echo "DPT_SRC=$RUNNER_TEMP/src" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
-      - name: Lấy nguồn
-        run: python3 tools/dpt/dpt_fetch.py "$DPT_SRC"
-      - name: Đối chiếu với PDF của tamtangpaliviet.net (chỉ lập danh sách, không sửa)
-        working-directory: tools/dpt
-        run: python3 ttpv_check.py "$RUNNER_TEMP/pdf" "$GITHUB_WORKSPACE/dpt-doi-chieu-ttpv.md"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dpt-doi-chieu-ttpv
-          path: dpt-doi-chieu-ttpv.md
-          retention-days: 30

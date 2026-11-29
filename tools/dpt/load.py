@@ -23,7 +23,10 @@ def index():
     ref = walk(os.path.join(B, "reference", "pli", "ms"), "_reference.json")
     htm = walk(os.path.join(B, "html", "pli", "ms"), "_html.json")
     vi = walk(V, ".html")
-    return {u: {"pli": root[u], "ref": ref.get(u), "html": htm.get(u), "vi": p} for u, p in vi.items() if u in root}
+    # Luật tạng KHÔNG lấy từ SuttaCentral (Sư chốt 30/11/2026, 06:09): nguồn duy nhất là tamtangpaliviet.net,
+    # chờ Sư tải 9 tập về; bản ấy không thuộc diện rà soát.
+    return {u: {"pli": root[u], "ref": ref.get(u), "html": htm.get(u), "vi": p} for u, p in vi.items()
+            if u in root and not u.startswith("pli-tv")}
 
 def path(uid, k): return index()[uid][k]
 
