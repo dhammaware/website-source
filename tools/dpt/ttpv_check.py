@@ -11,8 +11,8 @@ import difflib, json, os, re, subprocess, sys, unicodedata, urllib.request
 from load import index, vi_units, translator
 
 VOLS = {  # tập PDF → các phần Luật tạng trên SuttaCentral (theo trang Lược Đồ của tamtangpaliviet.net)
-    "ttpv_01_Pr.pdf": ["pli-tv-bu-vb-pj"],
-    "ttpv_02_Pc_I.pdf": ["pli-tv-bu-vb-ss", "pli-tv-bu-vb-ay", "pli-tv-bu-vb-np", "pli-tv-bu-vb-pc", "pli-tv-bu-vb-pd", "pli-tv-bu-vb-sk", "pli-tv-bu-vb-as"],
+    "ttpv_01_Pr.pdf": ["pli-tv-bu-vb-pj", "pli-tv-bu-vb-ss", "pli-tv-bu-vb-ay"],   # Pārājikapāḷi gồm Pj, Ss, Ay
+    "ttpv_02_Pc_I.pdf": ["pli-tv-bu-vb-np", "pli-tv-bu-vb-pc", "pli-tv-bu-vb-pd", "pli-tv-bu-vb-sk", "pli-tv-bu-vb-as"],
     "ttpv_03_Pc_II.pdf": ["pli-tv-bi-vb"],
     "ttpv_04_Mv_I.pdf": ["pli-tv-kd1", "pli-tv-kd2", "pli-tv-kd3", "pli-tv-kd4"],
     "ttpv_05_Mv_II.pdf": ["pli-tv-kd5", "pli-tv-kd6", "pli-tv-kd7", "pli-tv-kd8", "pli-tv-kd9", "pli-tv-kd10"],
