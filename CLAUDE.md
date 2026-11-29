@@ -91,11 +91,11 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
 
 ## DhammaPāṭha: nạp mọi bộ (Sư giao 30/11/2026; doc `dhammapatha-thuat-toan-ghep-doan-1.3`)
 - Phạm vi: mọi bài Kinh tạng có bản Việt trên SuttaCentral, 4.815 bài: Trường Bộ 34, Trung Bộ 152, Tương Ưng 1.805, Tăng Chi 1.395 (HT Minh Châu); Tiểu Bộ 1.429 (phần lớn Tỳ khưu Indacanda; chưa có Pháp Cú, Phật Tự Thuyết, Phật Thuyết Như Vậy, Bổn Sanh; Kinh Tập mới 3 tệp).
-- LUẬT TẠNG (Sư chốt 30/11/2026, 06:09): KHÔNG lấy từ SuttaCentral. Nguồn duy nhất là tamtangpaliviet.net (bản dịch Tỳ khưu Indacanda); máy của Claude chưa vào được trang ấy nên tạm gác, chờ Sư tải 9 tập về. Bản ấy KHÔNG thuộc diện rà soát (không hàng "cần xem", không hàng việc), chỉ cho DhammaPāṭha xử lý (ghép đoạn, dựng trang). `load.py` bỏ mọi mã `pli-tv…`.
+- CHỈ KINH TẠNG (Sư chốt 30/11/2026, 06:36: "2 tạng này không phải là đối tượng của cỗ máy"): Luật tạng và Vi Diệu Pháp KHÔNG thuộc DhammaPāṭha. Không trang, không mục lục, không dòng "sắp có", không hàng việc, không AI. `load.py` bỏ mọi mã `pli-tv…`. (Quyết định 06:09 về Luật tạng từ tamtangpaliviet.net đã thay bằng quyết định này.)
 - Ghi chú niggahīta (Sư dặn 30/11/2026): mọi trang đọc có khung `.note-nigg` ngay dưới khung "Bản đọc thử": bản Pāli (SuttaCentral) viết ṁ, nhiều bản in viết ṃ; hai cách viết là cùng một chữ.
 - Quy trình (không AI): `dpt_fetch.py` (git sparse-checkout bilara-data, sc-data; ghi `sources.json`) → `train.py` (từ vựng riêng từng người dịch, hai lượt) → `run_align.py` (song song, mỗi bài một tệp) → `build_pages_v3.py` → `tools/build_dpt_stats.py`. Chạy bằng workflow `dpt-nap-kinh.yml` trên nhánh `dhammapatha/…` (không chạy trên `main`); kết quả commit lên chính nhánh đó để Sư xem trước.
 - Trường Bộ: KHÔNG dựng lại lời kinh (đã có hàng việc tình nguyện viên trong D1); `build_pages_v3.py` chỉ thay cột mục lục bên trái.
-- Mục lục: `/dpt/` (chung), `/dpt/<bộ>/` (mn, sn, an, kn, vinaya), cây theo SuttaCentral; cột trái chỉ mở nhánh của bài đang đọc, nhánh khác là một dòng liên kết (trang nhẹ).
+- Mục lục: `/dpt/` (chung), `/dpt/<bộ>/` (mn, sn, an, kn), cây theo SuttaCentral; cột trái chỉ mở nhánh của bài đang đọc, nhánh khác là một dòng liên kết (trang nhẹ).
 - AI (Sư chọn 30/11/2026): máy ghép trước, Gemini chỉ xem các hàng "cần xem"; đề nghị vẫn chờ duyệt như quy định 25/11. Mô hình mặc định `gemini-4-hydrogen` (Sư dặn 06:09 "Chạy hydrogen"; gói miễn phí). Chạy theo lô (`limit`, mặc định 200 hàng, mặc định Trung Bộ). Workflow `dpt-ai-de-nghi.yml` tự chạy khi đẩy chính tệp ấy lên nhánh `dhammapatha/…`; bản tóm tắt hiện ở trang của lần chạy.
 
 ## Liên kết nội bộ có chủ đích (Sư dặn 24/11/2026; doc "Website DhammaWare" 1.5 mục 6c)

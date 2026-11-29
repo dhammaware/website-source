@@ -2,10 +2,11 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 # DhammaPāṭha — dựng trang đọc cho mọi bộ Kinh tạng từ kết quả ghép đoạn (run_align.py).
-# Luật tạng: chưa nạp (Sư chốt 30/11/2026: chỉ lấy từ tamtangpaliviet.net, chờ Sư tải về; không lấy từ SuttaCentral).
+# Luật tạng và Vi Diệu Pháp KHÔNG thuộc DhammaPāṭha (Sư chốt 30/11/2026, 06:36: "2 tạng này không phải là đối tượng
+# của cỗ máy"): không trang, không mục lục, không dòng "sắp có".
 # Tự bố trí theo đúng cấu trúc của nguồn (cây SuttaCentral): bộ → phẩm / tương ưng / chương → bài.
 #   /dpt/<bài>/        trang đọc song song Pāli | Việt | trạng thái (cùng khuôn với các trang Trường Bộ)
-#   /dpt/<bộ>/         mục lục của một bộ (mn, sn, an, kn, vinaya)
+#   /dpt/<bộ>/         mục lục của một bộ (mn, sn, an, kn)
 #   /dpt/              mục lục chung
 # Trường Bộ (dn1–34) đã có trang và hàng việc của tình nguyện viên: KHÔNG dựng lại phần lời kinh, chỉ thay cột mục lục bên trái.
 # Một hàng = một đoạn của chính bản dịch (ngắt theo người dịch). Nguồn ghi tự động theo nơi đã lấy (sources.json).
@@ -25,17 +26,13 @@ COLL = [  # (khoá, tạng, tên Việt, tên Pāli, viết tắt, neo cũ ở M
     ("sn", "sutta", "Tương Ưng Bộ", "Saṃyutta Nikāya", "SN", "tuong-ung-bo"),
     ("an", "sutta", "Tăng Chi Bộ", "Aṅguttara Nikāya", "AN", "tang-chi-bo"),
     ("kn", "sutta", "Tiểu Bộ", "Khuddaka Nikāya", "KN", "tieu-bo"),
-    ("vinaya", "vinaya", "Luật tạng", "Vinaya Piṭaka", "Vin", "luat-tang"),
 ]
 VI_NAME = {  # tên Việt các tập (theo cách gọi quen thuộc của người dịch)
     "kp": "Tiểu Tụng", "dhp": "Pháp Cú", "ud": "Phật Tự Thuyết", "iti": "Phật Thuyết Như Vậy", "snp": "Kinh Tập",
     "vv": "Thiên Cung Sự", "pv": "Ngạ Quỷ Sự", "thag": "Trưởng Lão Tăng Kệ", "thig": "Trưởng Lão Ni Kệ",
     "tha-ap": "Thánh Nhân Ký Sự (Trưởng lão Tăng)", "thi-ap": "Thánh Nhân Ký Sự (Trưởng lão Ni)", "bv": "Phật Sử",
     "cp": "Hạnh Tạng", "ps": "Phân Tích Đạo", "mil": "Mi-tiên Vấn Đáp",
-    "pli-tv-bu-vb": "Phân Tích Giới Tỳ khưu", "pli-tv-bi-vb": "Phân Tích Giới Tỳ khưu Ni",
-    "pli-tv-kd": "Hợp Phần (Đại Phẩm, Tiểu Phẩm)", "pli-tv-pvr": "Tập Yếu",
 }
-VIN_ABBR = {"pli-tv-bu-vb": "Bu", "pli-tv-bi-vb": "Bi", "pli-tv-kd": "Kd", "pli-tv-pvr": "Pvr"}
 NAMES = {}
 for f in glob.glob(os.path.join(SRC, "bilara-data", "root", "misc", "site", "name", "**", "*.json"), recursive=True):
     for k, v in json.load(open(f, encoding="utf-8")).items():
@@ -45,11 +42,6 @@ EXTRA = {x["uid"]: x["acronym"] for x in json.load(open(os.path.join(SRC, "sc-da
 
 def acronym(uid):
     if uid in EXTRA and EXTRA[uid]: return EXTRA[uid].replace("-", "–")
-    for p, a in VIN_ABBR.items():
-        if uid.startswith(p):
-            rest = uid[len(p):].lstrip("-")
-            m = re.match(r"([a-z]+)?(\d.*)", rest)
-            return f"{a} {m.group(1).capitalize() + ' ' if m and m.group(1) else ''}{m.group(2) if m else rest}".strip()
     m = re.match(r"([a-z]+(?:-ap)?)(\d.*)", uid)
     return f"{m.group(1).upper() if len(m.group(1)) <= 2 else m.group(1).capitalize()} {m.group(2).replace('-', '–')}" if m else uid
 
@@ -69,7 +61,7 @@ if os.path.exists(_old):
 def viet_title(uid):
     if uid in DN_VI: return DN_VI[uid]
     t = re.sub(r"^\s*(?:(?:\d+(?:[.\-–]\d+)*|[IVXLC]+)[.:)]?\s+)+", "", vi_title(uid)).strip(" —–-:.")
-    return t.title() if t.isupper() else t   # tiêu đề viết hoa toàn bộ (bản Luật tạng) → viết hoa chữ đầu
+    return t.title() if t.isupper() else t   # tiêu đề viết hoa toàn bộ → viết hoa chữ đầu mỗi chữ
 
 # ---------- cây ----------
 def load_tree(f):
@@ -96,8 +88,6 @@ def coll_tree(key):
             if os.path.exists(os.path.join(SCD, f)): kids.append(node(load_tree(f)))
             elif sub in HAVE: kids.append((sub, None))
         return prune(("kn", kids))
-    if key == "vinaya":
-        return prune(("vinaya", [node(load_tree(f"vinaya/{s}-tree.json")) for s in ["pli-tv-bu-vb", "pli-tv-bi-vb", "pli-tv-kd", "pli-tv-pvr"]]))
     return prune(node(load_tree(f"sutta/{key}-tree.json")))
 
 def leaves(n, path=()):
@@ -140,27 +130,17 @@ def sub_index(n):
     return f'<li><a class="leaf" href="/dpt/{esc(first)}/">{esc(label(n[0]))} <span aria-hidden="true">›</span></a></li>'
 
 def sidebar(cur=None, cur_coll=None):
-    out = []
-    for pitaka, ptitle in (("sutta", "Kinh tạng · Sutta"), ("vinaya", "Luật tạng · Vinaya")):
-        items = []
-        for k, pk, vi, pl, ab, _ in COLL:
-            if pk != pitaka or not TREES[k]: continue
-            if k == cur_coll:
-                if k == "vinaya":
-                    items.append("\n".join(sub_tree(c, cur, PATH[cur][1] if cur else ()) for c in TREES[k][1]))
-                else:
-                    t = sub_tree(TREES[k], cur, PATH[cur][1] if cur else ())
-                    items.append(t.replace(f"<span>{esc(label(k))}</span>", f"<span>{esc(vi)} · {esc(ab)}</span>", 1))
-            elif k != "vinaya":
-                items.append(branch(f"{vi} · {ab}", f'<li><a class="leaf" href="/dpt/{k}/">Mục lục {esc(vi)}</a></li>'))
-            else:
-                items.append("\n".join(branch(label(c[0]), f'<li><a class="leaf" href="/dpt/vinaya/#{esc(c[0])}">Mục lục {esc(VI_NAME.get(c[0], c[0]))}</a></li>') for c in TREES[k][1]))
-        if not items:
-            out.append(f'<li class="soon-branch"><span class="soon">{esc(ptitle)} <em>sắp có</em></span></li>'); continue
-        out.append(branch(ptitle, "\n".join(items), pitaka == ("vinaya" if cur_coll == "vinaya" else "sutta")))
-    out.append('<li class="soon-branch"><span class="soon">Vi Diệu Pháp tạng · Abhidhamma <em>sắp có</em></span></li>')
-    return ('<aside class="side" aria-label="Mục lục Tam Tạng">\n<h2>Mục lục</h2>\n<nav aria-label="Cây Tam Tạng">\n<ul class="tree">\n'
-            + "\n".join(out) + '\n</ul>\n</nav>\n<p class="side-note">Cây mục lục và mã bài theo SuttaCentral (dn1, mn10, sn12.2…), xếp tự động theo cấu trúc kho.</p>\n</aside>')
+    items = []
+    for k, pk, vi, pl, ab, _ in COLL:
+        if not TREES[k]: continue
+        if k == cur_coll:
+            t = sub_tree(TREES[k], cur, PATH[cur][1] if cur else ())
+            items.append(t.replace(f"<span>{esc(label(k))}</span>", f"<span>{esc(vi)} · {esc(ab)}</span>", 1))
+        else:
+            items.append(branch(f"{vi} · {ab}", f'<li><a class="leaf" href="/dpt/{k}/">Mục lục {esc(vi)}</a></li>'))
+    return ('<aside class="side" aria-label="Mục lục Kinh tạng">\n<h2>Mục lục</h2>\n<nav aria-label="Cây Kinh tạng">\n<ul class="tree">\n'
+            + branch("Kinh tạng · Sutta", "\n".join(items), True)
+            + '\n</ul>\n</nav>\n<p class="side-note">Cây mục lục và mã bài theo SuttaCentral (dn1, mn10, sn12.2…), xếp tự động theo cấu trúc kho.</p>\n</aside>')
 
 def head(title, canon):
     return f'''<!DOCTYPE html>
@@ -334,13 +314,12 @@ def main_index():
         if k == "dn":
             secs.append(f'<h2 class="toc-h" id="{anchor}">{esc(vi)} · {esc(pl)} <small>{n} bài</small></h2>\n' + toc_list(TREES[k]))
         else:
-            parts = [c for c in TREES[k][1]] if k in ("kn", "vinaya") else []
+            parts = [c for c in TREES[k][1]] if k == "kn" else []
             sub = "".join(f'<li><a href="/dpt/{k}/#{esc(c[0])}"><span class="toc-p">{esc(label(c[0]))}</span><span class="toc-v">{sum(1 for _ in leaves(c))} bài</span></a></li>' for c in parts)
             secs.append(f'<h2 class="toc-h" id="{anchor}"><a href="/dpt/{k}/">{esc(vi)} · {esc(pl)}</a> <small>{n} bài</small></h2>'
                         + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
-    secs.append('<h2 class="toc-h">Vi Diệu Pháp tạng · Abhidhamma Piṭaka <small>sắp có</small></h2>')
     body = (head("Mục lục · DhammaPāṭha", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
-            '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt. Luật tạng sẽ nạp từ bản của tamtangpaliviet.net.</p>\n'
+            '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
             + NOTICE + '\n' + "\n".join(secs) +
             '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: bản dịch Hòa thượng Thích Minh Châu (SuttaCentral) và bản dịch Tỳ khưu Indacanda '
               '(Tiểu Bộ; máy lấy từ SuttaCentral). Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'

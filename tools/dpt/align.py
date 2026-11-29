@@ -37,7 +37,7 @@ NUM = re.compile(r"\d+")
 
 # ---------- tách câu Việt ----------
 SPLIT = re.compile(r'(?<=[.?!;:…])\s+(?=[-–—“"‘(]?\s*[A-ZĐÀ-ỸÂĂÊÔƠƯ])')
-# ranh giới câu; số thứ tự kiểu "(1)" của người dịch (thường gặp ở Luật tạng) đi theo câu đứng trước
+# ranh giới câu; số thứ tự kiểu "(1)" của người dịch (thường gặp ở bản dịch Tỳ khưu Indacanda) đi theo câu đứng trước
 BOUND = re.compile(r'[.?!;:…][”’"]?(?:\s*\(\d+\))?(?=\s+[-–—“"‘(]?\s*[A-ZĐÀ-ỸÂĂÊÔƠƯ])')
 def vi_sentences(text):
     text = re.sub(r'\s+([—–-])(?=[A-ZĐÀ-Ỹ])', r' \1 ', text)
@@ -53,7 +53,7 @@ def vi_sentences(text):
             out.append(p)
     return out
 
-# ---------- dữ liệu một bài (n = mã bài SuttaCentral, ví dụ 'mn10', 'sn12.2', 'pli-tv-kd1') ----------
+# ---------- dữ liệu một bài (n = mã bài SuttaCentral, ví dụ 'mn10', 'sn12.2', 'thag1.1') ----------
 def sutta(n):
     P = [(k, t.strip()) for k, t in pli(n)]
     V = vi_units(n)

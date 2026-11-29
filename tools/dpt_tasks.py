@@ -22,7 +22,7 @@ mỗi lần một bộ, theo thứ tự Sư chốt."""
 import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORDER = ["dn", "mn", "an", "sn", "kn", "vinaya"]   # thứ tự bộ kinh Sư chốt 16/11/2026; Luật tạng nạp 30/11/2026, xếp sau
+ORDER = ["dn", "mn", "an", "sn", "kn"]          # thứ tự bộ kinh Sư chốt 16/11/2026 (chỉ Kinh tạng)
 KINDS = {
     "Máy nghi ngờ ghép đoạn": ("ghep_doan", 300, "Máy nghi ngờ hai đoạn này ghép chưa đúng nhau."),
     "Pāli chưa có câu Việt": ("thieu_viet", 250, "Đoạn Pāli chưa có câu Việt tương ứng."),
@@ -46,10 +46,8 @@ def kind_of(status):
 
 KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "tha-ap", "thi-ap", "bv", "cp", "ja", "mnd", "cnd", "ps", "ne", "pe", "mil")
 def sort_key(name):
-    if name.startswith("pli-tv"): grp = "vinaya"
-    else:
-        grp = re.match(r"[a-z]+(?:-ap)?", name).group(0)
-        if grp in KN: grp = "kn"
+    grp = re.match(r"[a-z]+(?:-ap)?", name).group(0)
+    if grp in KN: grp = "kn"
     nat = tuple(int(x) if x.isdigit() else x for x in re.findall(r"\d+|[a-z\-]+", name))   # thứ tự tự nhiên: sn12.2 trước sn12.10
     return (ORDER.index(grp) if grp in ORDER else len(ORDER), nat)
 

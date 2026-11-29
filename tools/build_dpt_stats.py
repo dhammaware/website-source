@@ -12,12 +12,11 @@ import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GROUPS = [("dn", "Trường Bộ", "Dīgha Nikāya"), ("mn", "Trung Bộ", "Majjhima Nikāya"),
           ("sn", "Tương Ưng Bộ", "Saṃyutta Nikāya"), ("an", "Tăng Chi Bộ", "Aṅguttara Nikāya"),
-          ("kn", "Tiểu Bộ", "Khuddaka Nikāya"), ("vinaya", "Luật tạng", "Vinaya Piṭaka")]
+          ("kn", "Tiểu Bộ", "Khuddaka Nikāya")]
 KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "tha-ap", "thi-ap", "bv", "cp", "ja", "mnd", "cnd", "ps", "ne", "pe", "mil", "kn")
 PENDING = ("Chưa rà soát", "Máy nghi ngờ")
 
 def group_of(name):
-    if name.startswith("pli-tv"): return "vinaya"
     m = re.match(r"[a-z]+(?:-ap)?", name).group(0)
     return "kn" if m in KN else m
 

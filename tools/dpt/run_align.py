@@ -4,7 +4,7 @@
 # DhammaPāṭha — ghép đoạn Pāli ↔ Việt cho nhiều bài cùng lúc (mỗi nhân CPU một bài). Không dùng AI.
 # Mỗi bài ghi một tệp <ra>/<uid>.json; bài đã có tệp thì bỏ qua (chạy tiếp được khi bị ngắt).
 # Chạy: DPT_SRC=<dữ liệu> python3 run_align.py <thư mục mô hình> <ra> <nhóm|uid,...>
-#   nhóm: dn, mn, sn, an, kn, vinaya, all (mọi bài có bản Việt). Ví dụ: ... sn  hoặc  ... mn1,mn2
+#   nhóm: dn, mn, sn, an, kn, all (mọi bài có bản Việt). Ví dụ: ... sn  hoặc  ... mn1,mn2
 import json, os, re, sys, time
 from multiprocessing import Pool
 import align as A
@@ -14,14 +14,13 @@ from train import load_model, slug
 KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "tha-ap", "thi-ap", "bv", "cp", "ja", "mnd", "cnd", "ps", "ne", "pe", "mil")
 
 def group(uid):
-    if uid.startswith("pli-tv"): return "vinaya"
     m = re.match(r"[a-z]+(?:-ap)?", uid).group(0)
     return "kn" if m in KN else m
 
 def pick(arg):
     us = sorted(index())
     if arg == "all": return us
-    if arg in ("dn", "mn", "sn", "an", "kn", "vinaya"): return [u for u in us if group(u) == arg]
+    if arg in ("dn", "mn", "sn", "an", "kn"): return [u for u in us if group(u) == arg]
     return [u for u in arg.split(",") if u in index() or print("không có bản Việt:", u)]
 
 _M = {}

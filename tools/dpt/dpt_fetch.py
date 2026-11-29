@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 # DhammaPāṭha — Nạp kinh trực tiếp từ kho dữ liệu công khai của nguồn (không chép tay), cho mọi bộ có bản Việt:
-# Kinh tạng (DN, MN, SN, AN, KN) và Luật tạng. Máy tự dò danh sách bài; không phải gõ tay số bài từng bộ.
+# Kinh tạng (DN, MN, SN, AN, KN); Luật tạng và Vi Diệu Pháp không thuộc DhammaPāṭha. Máy tự dò danh sách bài.
 #   Pāli:  SuttaCentral bilara-data (bản Mahāsaṅgīti, gốc Chaṭṭha Saṅgāyana) — root, reference, html
 #   Việt:  SuttaCentral sc-data (html_text/vi) — bản dịch HT Thích Minh Châu (DN, MN, SN, AN, một phần KN) và
-#          Tỳ khưu Indacanda (Luật tạng, phần lớn KN). Bản của Tỳ khưu Indacanda là bản của Tam Tạng Song Ngữ Pāli–Việt
+#          Tỳ khưu Indacanda (phần lớn KN). Bản của Tỳ khưu Indacanda là bản của Tam Tạng Song Ngữ Pāli–Việt
 #          (tamtangpaliviet.net); SuttaCentral ghi rõ đã được người dịch cho phép đăng.
 # Mỗi bài ghi lại vào sources.json: kho và đường dẫn đã lấy, người dịch, nhãn nguồn và trang công khai, để trang đọc
 # tự viết dòng nguồn ("lấy ở đâu thì nêu nguồn ở đấy một cách tự động", Sư dặn 25/11/2026).

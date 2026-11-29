@@ -13,7 +13,7 @@
 # máy tự chuyển sang Gemini 4 Hydrogen (có hạn mức miễn phí) và ghi tên mô hình đã trả lời vào từng đề nghị.
 # Đầu ra: dpt-ai-de-nghi.json và dpt-ai-de-nghi.md (thư mục chạy), KHÔNG ghi vào kho.
 # Chạy: python3 tools/dpt/ai_assist.py <kho website> <gemini|deepseek|openai> [số hàng tối đa] [bộ hoặc bài]
-#   bộ hoặc bài: dn, mn, sn, an, kn, vinaya, all, hoặc danh sách mã bài cách nhau dấu phẩy (mn1,sn12.2). Mặc định: all.
+#   bộ hoặc bài: dn, mn, sn, an, kn, all, hoặc danh sách mã bài cách nhau dấu phẩy (mn1,sn12.2). Mặc định: all.
 #   Cách cũ "<từ> <đến>" (số bài Trường Bộ) vẫn dùng được.
 import html, json, os, re, sys, time, urllib.error, urllib.request
 
@@ -56,7 +56,6 @@ TXT = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "tha-ap", "thi-ap", "bv", "cp", "ja", "mnd", "cnd", "ps", "ne", "pe", "mil")
 def group(uid):
-    if uid.startswith("pli-tv"): return "vinaya"
     g = re.match(r"[a-z]+(?:-ap)?", uid).group(0)
     return "kn" if g in KN else g
 
@@ -65,7 +64,7 @@ def natural(u):
 
 def pages(web, sel):
     allp = [p for p in os.listdir(f"{web}/dpt") if re.match(r"[a-z][a-z\-]*\d", p) and os.path.exists(f"{web}/dpt/{p}/index.html")]
-    order = ["dn", "mn", "an", "sn", "kn", "vinaya"]   # thứ tự bộ kinh Sư chốt 16/11/2026
+    order = ["dn", "mn", "an", "sn", "kn"]   # thứ tự bộ kinh Sư chốt 16/11/2026
     allp.sort(key=lambda u: (order.index(group(u)) if group(u) in order else 9, natural(u)))
     if sel in (None, "", "all"): return allp
     if sel in order: return [u for u in allp if group(u) == sel]

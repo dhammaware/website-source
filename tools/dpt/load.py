@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-# DhammaPāṭha — đọc dữ liệu nguồn theo mã bài (uid) của SuttaCentral, cho mọi bộ: DN, MN, SN, AN, KN và Luật tạng.
+# DhammaPāṭha — đọc dữ liệu nguồn theo mã bài (uid) của SuttaCentral, cho mọi bộ Kinh tạng: DN, MN, SN, AN, KN.
 # Dữ liệu do dpt_fetch.py lấy về thư mục DPT_SRC (mặc định /home/claude/dpt/src), giữ đúng cách xếp thư mục của nguồn:
 #   DPT_SRC/bilara-data/{root,reference,html}/pli/ms/...   Pāli chia segment (SuttaCentral bilara-data)
 #   DPT_SRC/sc-data/html_text/vi/pli/...                   bản Việt (SuttaCentral sc-data)
@@ -23,8 +23,7 @@ def index():
     ref = walk(os.path.join(B, "reference", "pli", "ms"), "_reference.json")
     htm = walk(os.path.join(B, "html", "pli", "ms"), "_html.json")
     vi = walk(V, ".html")
-    # Luật tạng KHÔNG lấy từ SuttaCentral (Sư chốt 30/11/2026, 06:09): nguồn duy nhất là tamtangpaliviet.net,
-    # chờ Sư tải 9 tập về; bản ấy không thuộc diện rà soát.
+    # Chỉ Kinh tạng. Luật tạng và Vi Diệu Pháp không thuộc DhammaPāṭha (Sư chốt 30/11/2026, 06:36).
     return {u: {"pli": root[u], "ref": ref.get(u), "html": htm.get(u), "vi": p} for u, p in vi.items()
             if u in root and not u.startswith("pli-tv")}
 
