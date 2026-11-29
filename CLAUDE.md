@@ -27,7 +27,9 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
   - Khẩu hiệu không dịch, gạch dài U+2013 có dấu cách hai bên, không chấm cuối; đã nằm sẵn trong tệp logo, không gõ lại thành chữ cạnh logo. Ở thẻ nhỏ (dưới ~48px) dùng bản wordmark không khẩu hiệu.
   - Mã vẽ logo: `/home/claude/logo/gen2.py` (phiên làm việc), bộ nhận diện 2.0.
 - Bộ nhận diện 2.0 (logo 23/11/2026): Măng cụt #4B1E3F, Vỏ sẫm #2A0F24, Tím nhạt #8C5A7C, Cơm trắng #F8F4EE; cam #D97757 chỉ cho logo DhammaWare. Phông chữ trang: Source Serif 4 (mặc định) và Inter; logo dùng Source Serif 4.
-- Phong cách tối giản kiểu Windows 11 / Claude / ChatGPT. Năm giao diện: Tự động, Sáng, Tối, Măng cụt, Cổ kính (khối `html[data-skin=...]` trong `index.html`).
+- Phong cách tối giản kiểu Windows 11 / Claude / ChatGPT. Năm giao diện: Tự động, Sáng, Tối, Măng cụt, Cổ kính (khối `html[data-skin=...]` trong `assets/site.css`).
+- CSS trang chủ nằm ở `assets/site.css` (tách khỏi `index.html` ngày 29/11/2026); sửa thì đổi số `?v=` trong `index.html`. Mỗi dòng dùng `color-mix()` phải có một dòng màu thường đứng trước làm dự phòng, vì Chrome/Edge 109 trên Windows 7, 8 không hiểu `color-mix()` (người dùng DhammaKey trên máy cũ vẫn vào trang Tải về). Chữ trên nền sáng đạt tương phản ≥ 4,5:1 (biến `--led-txt`, `--beta-txt`…); chấm đèn giữ màu sáng.
+- Phông Inter: WOFF2 cắt từ Inter 4.0 (`assets/fonts/Inter-base-*.woff2`, `Inter-ext-*.woff2`), giấy phép `Inter-OFL.txt`. Tệp `Inter-*.woff` cũ giữ lại một thời gian cho trình duyệt còn bản CSS cũ trong bộ nhớ đệm.
 - Hiệu ứng logo DhammaWare: vệt sáng lướt qua và bánh xe Pháp quay một vòng, vào lúc ngẫu nhiên; chạy cả khi máy bật chế độ giảm chuyển động (Sư muốn luôn thấy).
 - Menu: biểu tượng nét mảnh kèm chữ; chữ 16px, biểu tượng 1,25em, ô bấm cao 40px. Menu chính (thanh đầu trang) có biểu tượng đi kèm chữ; thêm mục mới ở menu chính thì thêm biểu tượng trong `MI` (app.js). Chân trang CHỈ dùng chữ, không biểu tượng (Sư chốt 16/11/2026).
 
