@@ -32,5 +32,19 @@
     "url": "https://dhammaware.org/download/dhammakey/0.4.0/DhammaKey-0.4.0-linux-x64.tar.gz",
     "sha256": "64c73438ca379590ead7436e6648d50dcd22f3457feefd59179d4fbff900bcb1",
     "notes": ""
+  },
+  "patch": {
+    "mac-arm64": {
+      "version": "0.4.1.43",
+      "manifest": "https://dhammaware.org/update/patch-mac-arm64.json"
+    },
+    "mac-x64": {
+      "version": "0.4.1.43",
+      "manifest": "https://dhammaware.org/update/patch-mac-x64.json"
+    },
+    "win-x64": {
+      "version": "0.4.1.13",
+      "manifest": "https://dhammaware.org/update/patch-win-x64.json"
+    }
   }
 }

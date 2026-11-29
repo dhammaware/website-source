@@ -101,3 +101,9 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
 - Chớp = đang hoạt động. Phần đã có chớp xanh; phần Beta (đang dùng được nhưng chưa chính thức) chớp cam; chưa có thì không chớp, không tô màu. Áp dụng cho nhãn, thẻ, tab và các chấm ở Lộ trình. Hiệu ứng chạy cả khi máy bật giảm chuyển động.
 - Trạng thái lấy từ dữ liệu, không gõ tay: Lộ trình (`ROAD_REQ` trong app.js) và nhãn Beta/Đang có đọc `dhammakey`, `dhammakeyBuilds` (có cờ `beta` do `publish_website.py` ghi; `--stable KHOÁ` khi một bản hết Beta, `--beta KHOÁ` để đặt lại). Thêm tính năng vào Lộ trình: thêm dòng chữ (VI và EN) và một điều kiện vào `ROAD_REQ` cùng vị trí.
 - Mục Tải về (`#phan-mem`) chỉ có DhammaKey (nút tự đề xuất bản đúng hệ điều hành và chip, kèm danh sách mọi bản); không đặt DhammaPāṭha, DhammaSadda ở đó khi chúng chưa có bản tải.
+
+## Kho mã nguồn (Sư quyết 29/11/2026)
+- Kho website từ nay là `dhammaware/website-source` (công khai, lịch sử sạch). Kho riêng `dhammaware/website` đóng băng: không đẩy thêm. Mặc định mọi kho mới là công khai; kho riêng chỉ khi Sư cho phép (ví dụ `dhammaware/docs`: tài liệu nội bộ và số liệu người dùng, không phát sinh chi phí).
+- Cloudflare phục vụ website từ kho này (dự án `website-source`, loại Workers, địa chỉ xem thử `website-source-ehk.pages.dev`). Tên miền `dhammaware.org` chỉ chuyển sau khi Sư duyệt bản xem thử.
+- Khoá ký, khoá API, mật khẩu không bao giờ nằm trong kho. Bản kê vá DhammaKey (`update/patch-*.json` và `.sig`) do Sư ký.
+- Mỗi commit có dòng `Tài-khoản: tk1`.
