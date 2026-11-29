@@ -1,0 +1,160 @@
+{
+ "id": "upacara-samadhi",
+ "lemma": "upacārasamādhi",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-11-26",
+ "ipa": "/upət͡ʃɑːɾəs̪əmɑːd̪ʰɪ/",
+ "hint_vi": "",
+ "syllables": "u·pa·cā·ra·sa·mā·dhi",
+ "pos": {
+  "vi": "danh từ ghép, giống đực",
+  "en": "compound noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "định lại gần, cận định: mức định còn ở ngưỡng cửa, gần tới định chìm sâu (appanā).",
+   "en": "access concentration; lit. neighbourhood placement together here",
+   "src": "dpd",
+   "tag": "upacārasamādhi",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: upacāra + samādhi, từ ghép kammadhāraya.",
+  "en": "DPD: upacāra + samādhi, a kammadhāraya compound."
+ },
+ "related": [
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "appanāsamādhi",
+   "vi": "định chìm sâu (an chỉ định)",
+   "en": "absorption concentration"
+  },
+  {
+   "pali": "upacāra",
+   "vi": "vùng lân cận; ngưỡng",
+   "en": "vicinity, access"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "commentary",
+   "pali": "Idhekacco paṭhamaṃ upacārasamādhiṃ vā appanāsamādhiṃ vā uppādeti, ayaṃ samatho; so tañca taṃsampayutte ca dhamme aniccādīhi vipassati, ayaṃ vipassanā.",
+   "vi": "Có người trước hết làm sanh khởi cận định hoặc định chìm sâu; đây là Chỉ (samatha). Vị ấy quán các pháp ấy và các pháp đồng sanh với chúng theo vô thường v.v.; đây là Quán (vipassanā).",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 108",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 108",
+   "en": "Here someone first produces access concentration or absorption concentration; this is samatha. He then contemplates it and the states associated with it as impermanent and so on; this is vipassanā.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Samāhitanti yassa appanāsamādhi upacārasamādhi vā atthi.",
+   "vi": "“Samāhita” nghĩa là người có định chìm sâu hoặc cận định.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 776",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 776",
+   "en": "“Samāhita” means one who has absorption concentration or access concentration.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Từ ghép kammadhāraya: upacāra (lân cận) + samādhi (định); biến cách theo samādhi.",
+    "Chú giải phân biệt cận định với định chìm sâu (appanāsamādhi)."
+   ],
+   "en": [
+    "Kammadhāraya compound: upacāra (vicinity) + samādhi; declined like samādhi.",
+    "The commentaries distinguish access concentration from absorption concentration (appanāsamādhi)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “gahapati”",
+    "en": "Masculine, declined like “gahapati”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "upacārasamādhi",
+      "upacārasamādhayo, upacārasamādhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "upacārasamādhiṃ",
+      "upacārasamādhayo, upacārasamādhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "upacārasamādhinā",
+      "upacārasamādhibhi, upacārasamādhībhi, upacārasamādhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "upacārasamādhino, upacārasamādhissa",
+      "upacārasamādhinaṃ, upacārasamādhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "upacārasamādhito, upacārasamādhinā, upacārasamādhimhā, upacārasamādhismā",
+      "upacārasamādhibhi, upacārasamādhībhi, upacārasamādhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "upacārasamādhino, upacārasamādhissa",
+      "upacārasamādhinaṃ, upacārasamādhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "upacārasamādhimhi, upacārasamādhismiṃ",
+      "upacārasamādhisu, upacārasamādhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "upacārasamādhi, upacārasamādhe",
+      "upacārasamādhayo, upacārasamādhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "upacārasamādhiṃ: cách 2 (dutiyā), số ít, đối tượng của “uppādeti”.",
+    "en": "upacārasamādhiṃ: accusative singular, object of “uppādeti”."
+   },
+   {
+    "vi": "upacārasamādhi: cách 1, số ít, đi với “vā” (hoặc).",
+    "en": "upacārasamādhi: nominative singular, linked by “vā” (or)."
+   }
+  ]
+ }
+}

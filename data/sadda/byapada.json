@@ -1,0 +1,165 @@
+{
+ "id": "byapada",
+ "lemma": "byāpāda",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-01",
+ "ipa": "/bjɑːpɑːd̪ə/",
+ "hint_vi": "",
+ "syllables": "byā·pā·da",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự không ưa; ác ý; lòng hận thù, thù địch, muốn làm hại.",
+   "en": "dislike; ill-will; hatred; hostility; enmity; malevolence",
+   "src": "dpd",
+   "tag": "byāpāda",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: từ động từ byāpajjati (trở nên sai lệch, hư hỏng); thường đi với vị trí cách (+loc).",
+  "en": "DPD: from byāpajjati (to go wrong); often with the locative (+loc)."
+ },
+ "related": [
+  {
+   "pali": "kāmacchanda",
+   "vi": "dục tham",
+   "en": "sensual desire"
+  },
+  {
+   "pali": "nīvaraṇa",
+   "vi": "triền cái",
+   "en": "hindrance"
+  },
+  {
+   "pali": "mettā",
+   "vi": "từ",
+   "en": "loving-kindness"
+  },
+  {
+   "pali": "abyāpāda",
+   "vi": "vô sân",
+   "en": "non-ill-will"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Byāpādo cittassa upakkilesoti, iti viditvā byāpādaṃ cittassa upakkilesaṃ pajahati.",
+   "vi": "“Ác ý là tùy phiền não của tâm.” Biết như vậy, vị ấy đoạn trừ ác ý, tùy phiền não của tâm.",
+   "ref_vi": "Aṅguttaranikāya, Catukkanipāta (AN 4.61) (SuttaCentral: AN 4.61), bản VRI/CST4; trang PTS: tập 2, tr. 67",
+   "ref_en": "Aṅguttaranikāya, Catukkanipāta (AN 4.61) (SuttaCentral AN 4.61), VRI/CST4 edition; PTS page: vol. 2, p. 67",
+   "en": "“Ill will is a corruption of the mind.” Knowing this, they give up ill will, the corruption of the mind.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Yo byāpādoti yo satte kopo, so pahīyissati.",
+   "vi": "“Yo byāpādo”: cơn giận đối với chúng sanh; điều ấy sẽ được đoạn trừ.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Majjhimapaṇṇāsa, bản VRI/CST4; trang PTS: tập 3, tr. 140",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Majjhimapaṇṇāsa, VRI/CST4 edition; PTS page: vol. 3, p. 140",
+   "en": "“Yo byāpādo”: anger towards beings; that will be abandoned.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Là triền cái thứ hai; pháp đối trị là từ (mettā) theo chú giải.",
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD)."
+   ],
+   "en": [
+    "The second hindrance; the commentaries name mettā as its remedy.",
+    "Masculine a-stem noun, declined like “dhamma” (DPD)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "byāpādo",
+      "byāpādā, byāpādāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "byāpādaṃ",
+      "byāpāde",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "byāpādā, byāpādena",
+      "byāpādebhi, byāpādehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "byāpādassa, byāpādāya",
+      "byāpādānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "byāpādato, byāpādamhā, byāpādasmā, byāpādā",
+      "byāpādato, byāpādebhi, byāpādehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "byāpādassa",
+      "byāpādāna, byāpādānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "byāpādamhi, byāpādasmiṃ, byāpāde",
+      "byāpādesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "byāpāda, byāpādā",
+      "byāpādā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "byāpādaṃ: cách 2, số ít, đối tượng của “pajahati”.",
+    "en": "byāpādaṃ: accusative singular; object of “pajahati”."
+   },
+   {
+    "vi": "byāpādo: cách 1; “yo satte kopo” giải thích bằng mệnh đề quan hệ.",
+    "en": "byāpādo: nominative; “yo satte kopo” explains it as a relative clause."
+   }
+  ]
+ }
+}

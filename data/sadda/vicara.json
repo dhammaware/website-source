@@ -1,0 +1,172 @@
+{
+ "id": "vicara",
+ "lemma": "vicāra",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-06",
+ "ipa": "/ʋɪt͡ʃɑːɾə/",
+ "hint_vi": "",
+ "syllables": "vi·cā·ra",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự xem xét, khảo sát; sự cân nhắc.",
+   "en": "consideration; exploring, examination; pondering",
+   "src": "dpd",
+   "tag": "vicāra 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(Abhidhamma) sự duy trì chú ý trên đối tượng; tứ: chi thứ hai của sơ thiền.",
+   "en": "(abhi) sustained application of attention",
+   "src": "dpd",
+   "tag": "vicāra 3",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: vi + √car (khiến di chuyển xung quanh).",
+  "en": "DPD: vi + √car (causing to move around)."
+ },
+ "related": [
+  {
+   "pali": "vitakka",
+   "vi": "tầm",
+   "en": "applied thought"
+  },
+  {
+   "pali": "pīti",
+   "vi": "hỷ",
+   "en": "rapture"
+  },
+  {
+   "pali": "jhāna",
+   "vi": "thiền",
+   "en": "absorption"
+  },
+  {
+   "pali": "anumajjana",
+   "vi": "sự xoa nắn, bám theo",
+   "en": "rubbing over"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Rūpavicāro loke… saddavicāro loke… gandhavicāro loke… rasavicāro loke… phoṭṭhabbavicāro loke… dhammavicāro loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati.",
+   "vi": "Sự rà soát về sắc ở đời, về tiếng, về hương, về vị, về xúc, về pháp ở đời, là khả ái, là dễ chịu; ái này khi sanh thì sanh ở đây, khi trú thì trú ở đây.",
+   "ref_vi": "Dīghanikāya, Mahāsatipaṭṭhānasutta (DN 22) (SuttaCentral: DN 22), bản VRI/CST4; trang PTS: tập 2, tr. 309",
+   "ref_en": "Dīghanikāya, Mahāsatipaṭṭhānasutta (DN 22) (SuttaCentral DN 22), VRI/CST4 edition; PTS page: vol. 2, p. 309",
+   "en": "Mental roving over sights, sounds, smells, tastes, touches and ideas in the world, as dear and pleasant: craving arises and takes hold right there.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Avitakkomhi avicāroti kilesavitakkavicārehi avitakkāvicāro.",
+   "vi": "“Tôi không có tầm, không có tứ” nghĩa là không còn tầm và tứ thuộc phiền não.",
+   "ref_vi": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Mahāvagga, bản VRI/CST4; trang PTS: tập 3, tr. 206",
+   "ref_en": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Mahāvagga, VRI/CST4 edition; PTS page: vol. 3, p. 206",
+   "en": "“I am without vitakka, without vicāra” means without the defiled vitakka and vicāra.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Hay đi cặp với vitakka: “savitakka-savicāra” (có tầm có tứ)."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "Often paired with vitakka: “savitakka-savicāra” (with thought and examination)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "vicāro",
+      "vicārā, vicārāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "vicāraṃ",
+      "vicāre",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "vicārā, vicārena",
+      "vicārebhi, vicārehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "vicārassa, vicārāya",
+      "vicārānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "vicārato, vicāramhā, vicārasmā, vicārā",
+      "vicārato, vicārebhi, vicārehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "vicārassa",
+      "vicārāna, vicārānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "vicāramhi, vicārasmiṃ, vicāre",
+      "vicāresu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "vicāra, vicārā",
+      "vicārā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "rūpavicāro: từ ghép “sự rà soát về sắc”, cách 1; các từ sau cùng khuôn mẫu (saddavicāro…).",
+    "en": "rūpavicāro: compound “roving over sights”, nominative; the following items share the pattern (saddavicāro…)."
+   },
+   {
+    "vi": "avicāro: tính từ ghép, “không có vicāra”; cách 1, đi với “avitakko”.",
+    "en": "avicāro: adjectival compound, “without vicāra”; nominative with “avitakko”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "id": "kasina",
+ "lemma": "kasiṇa",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-23",
+ "ipa": "/kəs̪ɪɳə/",
+ "hint_vi": "",
+ "syllables": "ka·si·ṇa",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "đề mục kasiṇa; đĩa dùng làm đối tượng của định.",
+   "en": "kasina meditation; disc-like object of concentration",
+   "src": "dpd",
+   "tag": "kasiṇa 2, 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) toàn bộ, trọn vẹn.",
+   "en": "whole; entire; total",
+   "src": "dpd",
+   "tag": "kasiṇa 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: không có phân tích cấu tạo (từ gốc chưa chắc); nghĩa “toàn thể”.",
+  "en": "DPD gives no construction analysis; the basic sense is “whole”."
+ },
+ "related": [
+  {
+   "pali": "pathavīkasiṇa",
+   "vi": "kasiṇa đất",
+   "en": "earth kasiṇa"
+  },
+  {
+   "pali": "kammaṭṭhāna",
+   "vi": "đề mục thiền",
+   "en": "meditation subject"
+  },
+  {
+   "pali": "nimitta",
+   "vi": "tướng",
+   "en": "sign"
+  },
+  {
+   "pali": "jhāna",
+   "vi": "thiền",
+   "en": "absorption"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Pathavīkasiṇameko sañjānāti, uddhaṃ adho tiriyaṃ advayaṃ appamāṇaṃ.",
+   "vi": "Có người nhận biết đề mục kasiṇa đất (pathavīkasiṇa) trên, dưới, ngang, không hai, vô lượng.",
+   "ref_vi": "Dīghanikāya, Dasuttarasutta (DN 34) (SuttaCentral: DN 34), bản VRI/CST4; trang PTS: tập 3, tr. 268",
+   "ref_en": "Dīghanikāya, Dasuttarasutta (DN 34) (SuttaCentral DN 34), VRI/CST4 edition; PTS page: vol. 3, p. 268",
+   "en": "Someone perceives the meditation on universal earth above, below, across, undivided and limitless.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Viññāṇakasiṇanti cettha kasiṇugghāṭimākāse pavattaviññāṇaṃ.",
+   "vi": "Ở đây, “viññāṇakasiṇa” là thức vận hành trong khoảng hư không đã được nhấc kasiṇa đi.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1048",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1048",
+   "en": "Here “viññāṇakasiṇa” is the consciousness that occurs in the space left after the kasiṇa has been removed.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Chú giải kể mười kasiṇa; dự án xếp từng kasiṇa vào ngày riêng trong chặng 2."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The commentaries list ten kasiṇas; the project gives each its own day in stage 2."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "kasiṇaṃ",
+      "kasiṇā, kasiṇāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "kasiṇaṃ",
+      "kasiṇāni, kasiṇe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "kasiṇā, kasiṇena",
+      "kasiṇebhi, kasiṇehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "kasiṇassa, kasiṇāya",
+      "kasiṇānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "kasiṇato, kasiṇamhā, kasiṇasmā, kasiṇā",
+      "kasiṇebhi, kasiṇehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "kasiṇassa",
+      "kasiṇāna, kasiṇānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "kasiṇamhi, kasiṇasmiṃ, kasiṇe",
+      "kasiṇesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "kasiṇa, kasiṇaṃ, kasiṇā",
+      "kasiṇā, kasiṇāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "pathavīkasiṇaṃ: từ ghép, cách 2, số ít, đối tượng của “sañjānāti”.",
+    "en": "pathavīkasiṇaṃ: compound, accusative singular, object of “sañjānāti”."
+   },
+   {
+    "vi": "viññāṇakasiṇaṃ: từ ghép, cách 1 (trích lại).",
+    "en": "viññāṇakasiṇaṃ: compound, quoted nominative."
+   }
+  ]
+ }
+}

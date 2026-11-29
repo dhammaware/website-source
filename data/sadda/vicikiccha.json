@@ -1,0 +1,165 @@
+{
+ "id": "vicikiccha",
+ "lemma": "vicikicchā",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-04",
+ "ipa": "/ʋɪt͡ʃɪkɪt͡ʃt͡ʃʰɑː/",
+ "hint_vi": "",
+ "syllables": "vi·ci·kic·chā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự nghi ngờ; sự phân vân, không dứt khoát.",
+   "en": "doubt; uncertainty; indecisiveness",
+   "src": "dpd",
+   "tag": "vicikicchā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: vi + √cit + sa + ā (desiderative: muốn biết mà không quyết).",
+  "en": "DPD: vi + √cit + sa + ā (desiderative, wanting to know but not deciding)."
+ },
+ "related": [
+  {
+   "pali": "kaṅkhā",
+   "vi": "sự ngờ vực",
+   "en": "perplexity"
+  },
+  {
+   "pali": "nīvaraṇa",
+   "vi": "triền cái",
+   "en": "hindrance"
+  },
+  {
+   "pali": "saddhā",
+   "vi": "tín",
+   "en": "faith"
+  },
+  {
+   "pali": "paññā",
+   "vi": "tuệ",
+   "en": "wisdom"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Vicikicchā, bhikkhave, āvaraṇā nīvaraṇā cetaso upakkilesā paññāya dubbalīkaraṇā.",
+   "vi": "Này các tỳ khưu, hoài nghi là sự ngăn che, là triền cái, là tùy phiền não của tâm, làm yếu tuệ.",
+   "ref_vi": "Saṃyuttanikāya, Nīvaraṇasutta (SN 46.37) (SuttaCentral: SN 46.37), bản VRI/CST4; trang PTS: tập 5, tr. 95",
+   "ref_en": "Saṃyuttanikāya, Nīvaraṇa-sutta (SN 46.37) (SuttaCentral SN 46.37), VRI/CST4 edition; PTS page: vol. 5, p. 95",
+   "en": "Doubt, mendicants, is a screen, a hindrance, a corruption of the mind that weakens wisdom.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Kiṃ nu kho idanti ārammaṇaṃ kaṅkhanato kaṅkhā, idamevidanti nicchetuṃ asamatthabhāvato vicikicchāti vuccati, tena samannāgatā samaṇabrāhmaṇā ‘‘kaṅkhī vicikicchī’’ti vuttā.",
+   "vi": "Vì phân vân về đối tượng “đây là gì vậy?” nên gọi là kaṅkhā (ngờ vực); vì không thể quyết định “chính là cái này” nên gọi là vicikicchā (hoài nghi). Các sa-môn, bà-la-môn có điều ấy được nói là “kaṅkhī vicikicchī” (ngờ vực, hoài nghi).",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 116",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 116",
+   "en": "Because one wavers about an object, “what is this?”, it is called kaṅkhā; because one cannot decide “it is just this”, it is called vicikicchā. Ascetics and brahmins with this are called “doubtful, hesitant”.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Là triền cái thứ năm; danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "DPD cũng ghi tính từ “vicikiccha” (có nghi) và động từ quá khứ “vicikiccha”."
+   ],
+   "en": [
+    "The fifth hindrance; feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "DPD also lists the adjective “vicikiccha” (doubtful) and an aorist verb form."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "vicikicchā",
+      "vicikicchā, vicikicchāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "vicikicchaṃ",
+      "vicikicchā, vicikicchāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "vicikicchā, vicikicchāya",
+      "vicikicchābhi, vicikicchāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "vicikicchāya",
+      "vicikicchānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "vicikicchato, vicikicchāto, vicikicchāya",
+      "vicikicchābhi, vicikicchāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "vicikicchāya",
+      "vicikicchānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "vicikicchāya, vicikicchāyaṃ",
+      "vicikicchāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "vicikiccha, vicikicche",
+      "vicikicchā, vicikicchāyo, vicikicche",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "vicikicchā: cách 1, số ít, giống cái; “āvaraṇā” là số nhiều vì cùng nhóm các pháp.",
+    "en": "vicikicchā: nominative singular feminine; the predicates “āvaraṇā…” are in the plural form of the series."
+   },
+   {
+    "vi": "vicikicchāti: “vicikicchā” trích lại trước “iti”, cách 1.",
+    "en": "vicikicchāti: “vicikicchā” quoted before “iti”, nominative."
+   }
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "id": "sukha",
+ "lemma": "sukha",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-08",
+ "ipa": "/s̪ukʰə/",
+ "hint_vi": "",
+ "syllables": "su·kha",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "sự dễ chịu, an lạc; hạnh phúc; sự mãn nguyện.",
+   "en": "ease; comfort; happiness; pleasure; contentment",
+   "src": "dpd",
+   "tag": "sukha 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) dễ chịu; thoải mái; tốt cho.",
+   "en": "easy (on); comfortable (for); pleasant (for); good (for)",
+   "src": "dpd",
+   "tag": "sukha 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √sukh + a.",
+  "en": "DPD: √sukh + a."
+ },
+ "related": [
+  {
+   "pali": "pīti",
+   "vi": "hỷ",
+   "en": "rapture"
+  },
+  {
+   "pali": "dukkha",
+   "vi": "khổ",
+   "en": "suffering"
+  },
+  {
+   "pali": "somanassa",
+   "vi": "hỷ tâm",
+   "en": "mental happiness"
+  },
+  {
+   "pali": "upekkhā",
+   "vi": "xả",
+   "en": "equanimity"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Puna caparaṃ, mahārāja, bhikkhu pītiyā ca virāgā upekkhako ca viharati sato sampajāno, sukhañca kāyena paṭisaṃvedeti, yaṃ taṃ ariyā ācikkhanti – ‘upekkhako satimā sukhavihārī’ti, tatiyaṃ jhānaṃ upasampajja viharati.",
+   "vi": "Lại nữa, thưa đại vương, do ly hỷ, vị tỳ khưu trú xả, chánh niệm, tỉnh giác, thân cảm nhận lạc mà các bậc thánh gọi là “xả, niệm, trú lạc”; vị ấy chứng và trú tam thiền.",
+   "ref_vi": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral: DN 2), bản VRI/CST4; trang PTS: tập 1, tr. 75",
+   "ref_en": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral DN 2), VRI/CST4 edition; PTS page: vol. 1, p. 75",
+   "en": "Furthermore, with the fading away of rapture, a mendicant enters and remains in the third absorption, where they meditate with equanimity, mindful and aware, experiencing for themselves the bliss of which the noble ones declare, ‘Equanimous and mindful, one meditates in bliss.’",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tesaṃ vūpasamoti tesaṃ saṅkhārānaṃ vūpasamo, asaṅkhataṃ nibbānameva sukhanti attho.",
+   "vi": "“Sự lắng dịu của chúng” là sự lắng dịu của các hành; nghĩa là chính Nibbāna vô vi là lạc.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 595",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 595",
+   "en": "“The stilling of them” is the stilling of the formations; the meaning is that the unconditioned Nibbāna is itself happiness.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung (bảng dưới) và cũng là tính từ; biến cách như “citta” (DPD).",
+    "Là chi thiền thứ tư (sukha) của sơ thiền, nhị thiền, tam thiền."
+   ],
+   "en": [
+    "Neuter noun (table below) and also an adjective; declined like “citta” (DPD).",
+    "The fourth jhāna factor, present in the first three jhānas."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “sukhadukkha”",
+    "en": "Neuter, declined like “sukhadukkha”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sukhaṃ, sukhe",
+      "sukhā, sukhāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sukhaṃ",
+      "sukhāni, sukhe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sukhena",
+      "sukhebhi, sukhehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sukhassa, sukhāya",
+      "sukhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sukhato, sukhamhā, sukhasmā, sukhā",
+      "sukhebhi, sukhehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sukhassa",
+      "sukhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sukhamhi, sukhasmiṃ, sukhe",
+      "sukhesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sukha, sukhaṃ, sukhā, sukhe",
+      "sukhā, sukhāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sukhaṃ: cách 2, số ít, giống trung; đối tượng của “paṭisaṃvedeti”.",
+    "en": "sukhaṃ: accusative singular neuter; object of “paṭisaṃvedeti”."
+   },
+   {
+    "vi": "sukhaṃ: cách 1 (trích lại), giống trung; đi với “nibbānameva”.",
+    "en": "sukhaṃ: quoted nominative neuter; with “nibbānameva”."
+   }
+  ]
+ }
+}

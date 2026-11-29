@@ -1,0 +1,172 @@
+{
+ "id": "kammatthana",
+ "lemma": "kammaṭṭhāna",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-22",
+ "ipa": "/kəmməʈʈʰɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "kam·maṭ·ṭhā·na",
+ "pos": {
+  "vi": "danh từ ghép, giống trung",
+  "en": "compound noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "đề mục thiền; đối tượng để hành thiền.",
+   "en": "meditation subject; meditation object; theme for reflection",
+   "src": "dpd",
+   "tag": "kammaṭṭhāna 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "công việc; việc làm; nghề.",
+   "en": "work; activity; business",
+   "src": "dpd",
+   "tag": "kammaṭṭhāna 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: kamma + ṭhāna (chỗ làm việc).",
+  "en": "DPD: kamma + ṭhāna (workplace)."
+ },
+ "related": [
+  {
+   "pali": "bhāvanā",
+   "vi": "sự tu tiến",
+   "en": "development"
+  },
+  {
+   "pali": "samatha",
+   "vi": "vắng lặng",
+   "en": "serenity"
+  },
+  {
+   "pali": "kasiṇa",
+   "vi": "kasiṇa",
+   "en": "kasiṇa"
+  },
+  {
+   "pali": "ṭhāna",
+   "vi": "chỗ, vị trí",
+   "en": "place"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Kasi kho, māṇava, kammaṭṭhānaṃ mahaṭṭhaṃ mahākiccaṃ mahādhikaraṇaṃ mahāsamārambhaṃ vipajjamānaṃ appaphalaṃ hoti.",
+   "vi": "Này thanh niên, nghề nông là công việc có nhiều đòi hỏi, nhiều bổn phận, nhiều rắc rối, nhiều sự khởi sự lớn; khi thất bại thì ít kết quả.",
+   "ref_vi": "Majjhimanikāya, Subhasutta (MN 99) (SuttaCentral: MN 99), bản VRI/CST4; trang PTS: tập 2, tr. 198",
+   "ref_en": "Majjhimanikāya, Subhasutta (MN 99) (SuttaCentral MN 99), VRI/CST4 edition; PTS page: vol. 2, p. 198",
+   "en": "Farming is work that has many obligations, duties, issues, and undertakings, and when it fails it is not very fruitful.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Bhagavā kira attano santike kammaṭṭhānaṃ gahetvā phāsukaṭṭhāne viharante manasi karoti – ‘‘asuko mayhaṃ santike kammaṭṭhānaṃ gahetvā gato, sakkhissati nu kho visesaṃ nibbattetuṃ no vā’’ti.",
+   "vi": "Nghe nói, Đức Thế Tôn tác ý về vị đã thọ lấy đề mục thiền nơi Ngài và đang ở ở chỗ thích hợp: “Vị kia đã thọ đề mục thiền nơi ta rồi đi; không biết có thể làm sanh khởi sự thù thắng hay không?”",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 48",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 48",
+   "en": "It is said the Blessed One attends to a monk who has taken a meditation subject from him and dwells in a suitable place: “That one took a meditation subject from me and left; will he be able to produce distinction or not?”",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Từ ghép giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Trong kinh, “kammaṭṭhāna” thường chỉ công việc đời; nghĩa “đề mục thiền” là nghĩa chú giải."
+   ],
+   "en": [
+    "Neuter compound, a-stem, declined like “citta” (DPD).",
+    "In the suttas “kammaṭṭhāna” usually means worldly work; the sense “meditation subject” is the commentarial one."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "kammaṭṭhānaṃ",
+      "kammaṭṭhānā, kammaṭṭhānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "kammaṭṭhānaṃ",
+      "kammaṭṭhānāni, kammaṭṭhāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "kammaṭṭhānā, kammaṭṭhānena",
+      "kammaṭṭhānebhi, kammaṭṭhānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "kammaṭṭhānassa, kammaṭṭhānāya",
+      "kammaṭṭhānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "kammaṭṭhānato, kammaṭṭhānamhā, kammaṭṭhānasmā, kammaṭṭhānā",
+      "kammaṭṭhānebhi, kammaṭṭhānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "kammaṭṭhānassa",
+      "kammaṭṭhānāna, kammaṭṭhānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "kammaṭṭhānamhi, kammaṭṭhānasmiṃ, kammaṭṭhāne",
+      "kammaṭṭhānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "kammaṭṭhāna, kammaṭṭhānaṃ, kammaṭṭhānā",
+      "kammaṭṭhānā, kammaṭṭhānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "kammaṭṭhānaṃ: cách 1 (chủ đề của câu), giống trung; ở đây nghĩa “công việc”.",
+    "en": "kammaṭṭhānaṃ: nominative neuter; here in the sense “work”."
+   },
+   {
+    "vi": "kammaṭṭhānaṃ: cách 2, số ít, đối tượng của “gahetvā” (sau khi thọ lấy).",
+    "en": "kammaṭṭhānaṃ: accusative singular, object of “gahetvā” (having taken)."
+   }
+  ]
+ }
+}

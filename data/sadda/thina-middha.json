@@ -1,0 +1,165 @@
+{
+ "id": "thina-middha",
+ "lemma": "thīnamiddha",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-02",
+ "ipa": "/t̪ʰiːn̪əmɪd̪d̪ʰə/",
+ "hint_vi": "",
+ "syllables": "thī·na·mid·dha",
+ "pos": {
+  "vi": "danh từ ghép, giống trung",
+  "en": "compound noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "sự đờ đẫn và buồn ngủ: tâm nặng nề, lười biếng, thiếu sức.",
+   "en": "dullness and drowsiness; sloth and torpor; rigidity and lethargy",
+   "src": "dpd",
+   "tag": "thīnamiddha",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: thīna + middha, từ ghép dvanda (hai pháp đi đôi), tính trừu tượng.",
+  "en": "DPD: thīna + middha, a dvanda (pair) compound, abstract."
+ },
+ "related": [
+  {
+   "pali": "thīna",
+   "vi": "sự đờ đẫn",
+   "en": "sloth"
+  },
+  {
+   "pali": "middha",
+   "vi": "sự buồn ngủ",
+   "en": "torpor"
+  },
+  {
+   "pali": "nīvaraṇa",
+   "vi": "triền cái",
+   "en": "hindrance"
+  },
+  {
+   "pali": "āloka-saññā",
+   "vi": "tưởng ánh sáng",
+   "en": "perception of light"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Thinamiddhaṃ pahāya vigatathinamiddho viharati ālokasaññī, sato sampajāno, thinamiddhā cittaṃ parisodheti.",
+   "vi": "Đoạn trừ hôn trầm và thụy miên, vị ấy trú không còn hôn trầm thụy miên, có tưởng ánh sáng, chánh niệm, tỉnh giác, làm tâm thanh tịnh khỏi hôn trầm thụy miên.",
+   "ref_vi": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral: DN 2), bản VRI/CST4; trang PTS: tập 1, tr. 71",
+   "ref_en": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral DN 2), VRI/CST4 edition; PTS page: vol. 1, p. 71",
+   "en": "Giving up dullness and drowsiness, they meditate with a mind rid of dullness and drowsiness, perceiving light, mindful and aware, cleansing the mind of dullness and drowsiness.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Thinanti sappipiṇḍo viya avipphārikatāya ghanabhāvena ṭhitaṃ.",
+   "vi": "“Thina” là (tâm) đứng yên, đặc lại, không lan tỏa, như cục bơ.",
+   "ref_vi": "Mahāniddesa-aṭṭhakathā (Saddhammapajjotikā), bản VRI/CST4; trang PTS: tập 2, tr. 433",
+   "ref_en": "Mahāniddesa-aṭṭhakathā (Saddhammapajjotikā), VRI/CST4 edition; PTS page: vol. 2, p. 433",
+   "en": "“Thina” is (the mind) standing stuck and dense, not spreading, like a lump of ghee.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Là một triền cái (thứ ba), gồm hai pháp đi đôi: thīna và middha.",
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD)."
+   ],
+   "en": [
+    "One hindrance (the third), made of two paired states: thīna and middha.",
+    "Neuter a-stem noun, declined like “citta” (DPD)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "thīnamiddhaṃ",
+      "thīnamiddhā, thīnamiddhāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "thīnamiddhaṃ",
+      "thīnamiddhāni, thīnamiddhe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "thīnamiddhā, thīnamiddhena",
+      "thīnamiddhebhi, thīnamiddhehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "thīnamiddhassa, thīnamiddhāya",
+      "thīnamiddhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "thīnamiddhato, thīnamiddhamhā, thīnamiddhasmā, thīnamiddhā",
+      "thīnamiddhebhi, thīnamiddhehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "thīnamiddhassa",
+      "thīnamiddhāna, thīnamiddhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "thīnamiddhamhi, thīnamiddhasmiṃ, thīnamiddhe",
+      "thīnamiddhesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "thīnamiddha, thīnamiddhaṃ, thīnamiddhā",
+      "thīnamiddhā, thīnamiddhāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "thinamiddhaṃ: cách 2, số ít, đối tượng của “pahāya” (sau khi đoạn trừ).",
+    "en": "thinamiddhaṃ: accusative singular, object of “pahāya” (having abandoned)."
+   },
+   {
+    "vi": "thinaṃ: cách 1 (trích lại), giống trung.",
+    "en": "thinaṃ: quoted nominative neuter."
+   }
+  ]
+ }
+}

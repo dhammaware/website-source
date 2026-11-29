@@ -1,0 +1,34 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+/* Nguồn của từng nghĩa: hiện khung theo chuột khi rê vào nghĩa đó; rời chuột thì ẩn.
+   Không có JavaScript thì dòng nguồn vẫn hiện sẵn dưới mỗi nghĩa. */
+(function () {
+  var d = document, root = d.documentElement;
+  root.className += " js";
+  d.addEventListener("DOMContentLoaded", function () {
+    var tip = d.createElement("div");
+    tip.className = "srctip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+    d.body.appendChild(tip);
+    function place(x, y) {
+      var w = tip.offsetWidth, h = tip.offsetHeight, vw = root.clientWidth, vh = root.clientHeight;
+      var left = x + 14, top = y + 18;
+      if (left + w > vw - 8) left = Math.max(8, vw - w - 8);
+      if (top + h > vh - 8) top = Math.max(8, y - h - 12);
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+    }
+    function show(li, x, y) {
+      var s = li.querySelector(".src"); if (!s) return;
+      tip.textContent = s.textContent; tip.hidden = false; place(x, y);
+    }
+    var items = d.querySelectorAll("ol.mean li, .tipx");
+    Array.prototype.forEach.call(items, function (li) {
+      li.setAttribute("tabindex", "0");
+      li.addEventListener("mouseenter", function (e) { show(li, e.clientX, e.clientY); });
+      li.addEventListener("mousemove", function (e) { if (!tip.hidden) place(e.clientX, e.clientY); });
+      li.addEventListener("mouseleave", function () { tip.hidden = true; });
+      li.addEventListener("focus", function () { var r = li.getBoundingClientRect(); show(li, r.left + 24, r.bottom - 6); });
+      li.addEventListener("blur", function () { tip.hidden = true; });
+    });
+  });
+})();

@@ -1,0 +1,165 @@
+{
+ "id": "piti",
+ "lemma": "pīti",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-07",
+ "ipa": "/piːt̪ɪ/",
+ "hint_vi": "",
+ "syllables": "pī·ti",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự hân hoan, niềm vui từ trong lòng; hỷ.",
+   "en": "delight; heartfelt joy; pleasure; feeling of love",
+   "src": "dpd",
+   "tag": "pīti 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: từ piya (thân thiết, đáng yêu); danh từ trừu tượng.",
+  "en": "DPD: from piya (dear, lovely); abstract noun."
+ },
+ "related": [
+  {
+   "pali": "sukha",
+   "vi": "lạc",
+   "en": "happiness"
+  },
+  {
+   "pali": "vitakka",
+   "vi": "tầm",
+   "en": "applied thought"
+  },
+  {
+   "pali": "pāmojja",
+   "vi": "sự hân hoan",
+   "en": "gladness"
+  },
+  {
+   "pali": "somanassa",
+   "vi": "hỷ tâm",
+   "en": "mental joy"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Seyyathāpi, māṇava, nissaṭṭhatiṇakaṭṭhupādāno aggi jalati tathūpamāhaṃ, māṇava, imaṃ pītiṃ vadāmi yāyaṃ pīti aññatreva kāmehi aññatra akusalehi dhammehi.",
+   "vi": "Này thanh niên, như ngọn lửa cháy không cần củi cỏ làm nhiên liệu; ta nói hỷ này cũng như vậy: hỷ có ngoài các dục, ngoài các pháp bất thiện.",
+   "ref_vi": "Majjhimanikāya, Subhasutta (MN 99) (SuttaCentral: MN 99), bản VRI/CST4; trang PTS: tập 2, tr. 204",
+   "ref_en": "Majjhimanikāya, Subhasutta (MN 99) (SuttaCentral MN 99), VRI/CST4 edition; PTS page: vol. 2, p. 204",
+   "en": "Rapture that’s apart from sensual pleasures and unskillful qualities is like a fire that doesn’t depend on grass and logs as fuel.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Pītīti balavatuṭṭhi.",
+   "vi": "“Pīti” là sự hân hoan mạnh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Poṭṭhapādasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 380",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Poṭṭhapādasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 380",
+   "en": "“Pīti” is strong joy.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Là chi thiền thứ ba, đi trước lạc (sukha)."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The third jhāna factor, preceding sukha."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "pīti",
+      "pītiyo, pītī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "pītiṃ",
+      "pītiyo, pītī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "pītiyā",
+      "pītibhi, pītībhi, pītīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "pītiyā",
+      "pītīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "pītito, pītiyā",
+      "pītibhi, pītībhi, pītīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "pītiyā",
+      "pītīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "pītiyaṃ, pītiyā",
+      "pītisu, pītīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "pīti",
+      "pītiyo, pītī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "pītiṃ: cách 2, số ít, giống cái; đối tượng của “vadāmi”.",
+    "en": "pītiṃ: accusative singular feminine; object of “vadāmi”."
+   },
+   {
+    "vi": "pīti: cách 1 (trích lại); “balavatuṭṭhi” giải thích.",
+    "en": "pīti: quoted nominative; “balavatuṭṭhi” explains it."
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "attukkamsana",
+ "lemma": "attukkaṃsana",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-21",
+ "ipa": "/ət̪t̪ukkə̃s̪ən̪ɑː/",
+ "hint_vi": "",
+ "syllables": "at·tuk·kaṃ·sa·na",
+ "pos": {
+  "vi": "danh từ ghép, giống cái",
+  "en": "compound noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự tự khen mình; sự tự đề cao.",
+   "en": "praising oneself; elevating oneself",
+   "src": "dpd",
+   "tag": "attukkaṃsanā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: atta + ukkaṃsanā (mình + sự đề cao).",
+  "en": "DPD: atta + ukkaṃsanā (self + elevating)."
+ },
+ "related": [
+  {
+   "pali": "paravambhana",
+   "vi": "sự chê bai người khác",
+   "en": "putting others down"
+  },
+  {
+   "pali": "māna",
+   "vi": "kiêu mạn",
+   "en": "conceit"
+  },
+  {
+   "pali": "atta",
+   "vi": "chính mình",
+   "en": "oneself"
+  },
+  {
+   "pali": "vambheti",
+   "vi": "khinh chê",
+   "en": "to disparage"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yampi, nigrodha, tapassī tapaṃ samādiyati, so tena tapasā attānukkaṃseti paraṃ vambheti.",
+   "vi": "Này Nigrodha, khi người khổ hạnh thọ trì sự khổ hạnh và do khổ hạnh ấy mà tự đề cao, khinh chê người khác.",
+   "ref_vi": "Dīghanikāya, Udumbarikasutta (DN 25) (SuttaCentral: DN 25), bản VRI/CST4; trang PTS: tập 3, tr. 42",
+   "ref_en": "Dīghanikāya, Udumbarikasutta (DN 25) (SuttaCentral DN 25), VRI/CST4 edition; PTS page: vol. 3, p. 42",
+   "en": "When a mortifier undertakes a practice of mortification, and on that account glorifies himself and puts others down.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Nevattānukkaṃsetīti ‘‘ahaṃ paṃsukūliko mayā upasampadamāḷeyeva paṃsukūlikaṅgaṃ gahitaṃ, ko mayā sadiso atthī’’ti attukkaṃsanaṃ na karoti.",
+   "vi": "“Không tự đề cao” nghĩa là không tự đề cao: “Ta là vị mặc y phấn tảo, ta đã thọ trì hạnh mặc y phấn tảo ngay từ khi thọ cụ túc giới; ai sánh được với ta?”",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1014",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1014",
+   "en": "“Does not exalt himself” means he does not exalt himself thinking: “I wear rag-robes; I took up the rag-robe practice right at my full ordination; who is my equal?”",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD); dạng chú giải là “attukkaṃsana”.",
+    "Trong kinh Padhāna, ý này xuất hiện ở đạo quân cuối: tự đề cao mình và khinh người khác."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD); the commentarial form is “attukkaṃsana”.",
+    "In the Padhāna verse this appears in the last army: exalting oneself and despising others."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "attukkaṃsanā",
+      "attukkaṃsanā, attukkaṃsanāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "attukkaṃsanaṃ",
+      "attukkaṃsanā, attukkaṃsanāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "attukkaṃsanā, attukkaṃsanāya",
+      "attukkaṃsanābhi, attukkaṃsanāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "attukkaṃsanāya",
+      "attukkaṃsanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "attukkaṃsanato, attukkaṃsanāto, attukkaṃsanāya",
+      "attukkaṃsanābhi, attukkaṃsanāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "attukkaṃsanāya",
+      "attukkaṃsanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "attukkaṃsanāya, attukkaṃsanāyaṃ",
+      "attukkaṃsanāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "attukkaṃsana, attukkaṃsane",
+      "attukkaṃsanā, attukkaṃsanāyo, attukkaṃsane",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "attānukkaṃseti: động từ, “tự đề cao”; paraṃ vambheti: “khinh chê người khác”.",
+    "en": "attānukkaṃseti: verb, “exalts himself”; paraṃ vambheti: “disparages others”."
+   },
+   {
+    "vi": "attukkaṃsanaṃ: cách 2, số ít, đối tượng của “na karoti”.",
+    "en": "attukkaṃsanaṃ: accusative singular, object of “na karoti”."
+   }
+  ]
+ }
+}

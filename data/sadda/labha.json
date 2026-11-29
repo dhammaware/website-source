@@ -1,0 +1,172 @@
+{
+ "id": "labha",
+ "lemma": "lābha",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-20",
+ "ipa": "/lɑːbʰə/",
+ "hint_vi": "",
+ "syllables": "lā·bha",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự được; sự thu nhận; lợi lộc.",
+   "en": "gain; acquisition; benefit; profit",
+   "src": "dpd",
+   "tag": "lābha 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "tiền công; lợi nhuận.",
+   "en": "fee; money; profit",
+   "src": "dpd",
+   "tag": "lābha 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √labh + a (nhận được).",
+  "en": "DPD: √labh + a (to obtain)."
+ },
+ "related": [
+  {
+   "pali": "sakkāra",
+   "vi": "sự tôn kính, cúng dường",
+   "en": "honour"
+  },
+  {
+   "pali": "siloka",
+   "vi": "danh tiếng",
+   "en": "fame"
+  },
+  {
+   "pali": "yasa",
+   "vi": "danh vọng",
+   "en": "repute"
+  },
+  {
+   "pali": "paṭilābha",
+   "vi": "sự thu nhận",
+   "en": "acquisition"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Lābho siloko sakkāro, micchāladdho ca yo yaso;",
+   "vi": "Lợi lộc, lời khen, sự tôn kính, và danh vọng có được một cách sai trái.",
+   "ref_vi": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral: Snp 3.2), bản VRI/CST4; trang PTS: tr. 76",
+   "ref_en": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral Snp 3.2), VRI/CST4 edition; PTS page: p. 76",
+   "en": "Profit, praise, and honor, and misbegotten fame;",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Lābhoti rūpādiārammaṇapaṭilābho, so hi pariyesanāya sati hoti.",
+   "vi": "“Lābha” là sự được các đối tượng như sắc; điều ấy có khi có sự tìm cầu.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahānidānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 499",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahānidānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 499",
+   "en": "“Lābha” is the obtaining of objects such as visible forms; that occurs when there is seeking.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Kinh Padhāna ghép “lābho siloko sakkāro” (lợi, tiếng khen, sự tôn kính) làm đạo quân thứ chín."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The Padhāna verse pairs “lābho siloko sakkāro” (gain, praise, honour) as the ninth army."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "lābho",
+      "lābhā, lābhāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "lābhaṃ",
+      "lābhe",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "lābhā, lābhena",
+      "lābhebhi, lābhehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "lābhassa, lābhāya",
+      "lābhānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "lābhato, lābhamhā, lābhasmā, lābhā",
+      "lābhato, lābhebhi, lābhehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "lābhassa",
+      "lābhāna, lābhānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "lābhamhi, lābhasmiṃ, lābhe",
+      "lābhesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "lābha, lābhā",
+      "lābhā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "lābho siloko sakkāro: ba danh từ cách 1, số ít, giống đực, liệt kê.",
+    "en": "lābho siloko sakkāro: three nominatives, singular masculine, in a list."
+   },
+   {
+    "vi": "lābho: cách 1 (trích lại); “paṭilābho” giải thích.",
+    "en": "lābho: quoted nominative; “paṭilābho” explains it."
+   }
+  ]
+ }
+}

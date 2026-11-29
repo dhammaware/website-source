@@ -1,0 +1,165 @@
+{
+ "id": "uddhacca-kukkucca",
+ "lemma": "uddhaccakukkucca",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-03",
+ "ipa": "/ud̪d̪ʰət͡ʃt͡ʃəkukkut͡ʃt͡ʃə/",
+ "hint_vi": "",
+ "syllables": "ud·dhac·ca·kuk·kuc·ca",
+ "pos": {
+  "vi": "danh từ ghép, giống trung",
+  "en": "compound noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "sự bồn chồn và áy náy: tâm dao động, không yên, kèm hối tiếc.",
+   "en": "restlessness and uneasiness; agitation and anxiety",
+   "src": "dpd",
+   "tag": "uddhaccakukkucca",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: uddhacca + kukkucca, từ ghép dvanda, tính trừu tượng.",
+  "en": "DPD: uddhacca + kukkucca, a dvanda compound, abstract."
+ },
+ "related": [
+  {
+   "pali": "uddhacca",
+   "vi": "sự bồn chồn",
+   "en": "restlessness"
+  },
+  {
+   "pali": "kukkucca",
+   "vi": "sự hối hận",
+   "en": "remorse"
+  },
+  {
+   "pali": "nīvaraṇa",
+   "vi": "triền cái",
+   "en": "hindrance"
+  },
+  {
+   "pali": "vūpasanta",
+   "vi": "lắng dịu",
+   "en": "calmed"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Uddhaccakukkuccaṃ pahāya anuddhato viharati, ajjhattaṃ vūpasantacitto, uddhaccakukkuccā cittaṃ parisodheti.",
+   "vi": "Đoạn trừ trạo cử và hối quá, vị ấy trú không dao động, tâm lắng dịu ở bên trong, làm tâm thanh tịnh khỏi trạo cử và hối quá.",
+   "ref_vi": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral: DN 2), bản VRI/CST4; trang PTS: tập 1, tr. 71",
+   "ref_en": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral DN 2), VRI/CST4 edition; PTS page: vol. 1, p. 71",
+   "en": "Giving up restlessness and remorse, they meditate without restlessness, their mind settled internally, cleansing the mind of restlessness and remorse.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Uddhaccanti ca uddhatabhāvo, taṃ avūpasamalakkhaṇaṃ.",
+   "vi": "“Uddhacca” là trạng thái dao động; đặc tướng của nó là không lắng dịu.",
+   "ref_vi": "Paṭisambhidāmagga-aṭṭhakathā (Saddhammappakāsinī), bản VRI/CST4; trang PTS: tập 1, tr. 315",
+   "ref_en": "Paṭisambhidāmagga-aṭṭhakathā (Saddhammappakāsinī), VRI/CST4 edition; PTS page: vol. 1, p. 315",
+   "en": "“Uddhacca” is the state of being agitated; its characteristic is non-calming.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Là một triền cái (thứ tư), gồm uddhacca (bồn chồn) và kukkucca (hối hận).",
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD)."
+   ],
+   "en": [
+    "One hindrance (the fourth), made of uddhacca (restlessness) and kukkucca (remorse).",
+    "Neuter a-stem noun, declined like “citta” (DPD)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "uddhaccakukkuccaṃ",
+      "uddhaccakukkuccā, uddhaccakukkuccāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "uddhaccakukkuccaṃ",
+      "uddhaccakukkuccāni, uddhaccakukkucce",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "uddhaccakukkuccā, uddhaccakukkuccena",
+      "uddhaccakukkuccebhi, uddhaccakukkuccehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "uddhaccakukkuccassa, uddhaccakukkuccāya",
+      "uddhaccakukkuccānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "uddhaccakukkuccato, uddhaccakukkuccamhā, uddhaccakukkuccasmā, uddhaccakukkuccā",
+      "uddhaccakukkuccebhi, uddhaccakukkuccehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "uddhaccakukkuccassa",
+      "uddhaccakukkuccāna, uddhaccakukkuccānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "uddhaccakukkuccamhi, uddhaccakukkuccasmiṃ, uddhaccakukkucce",
+      "uddhaccakukkuccesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "uddhaccakukkucca, uddhaccakukkuccaṃ, uddhaccakukkuccā",
+      "uddhaccakukkuccā, uddhaccakukkuccāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "uddhaccakukkuccaṃ: cách 2, số ít, đối tượng của “pahāya”.",
+    "en": "uddhaccakukkuccaṃ: accusative singular, object of “pahāya”."
+   },
+   {
+    "vi": "uddhaccaṃ: cách 1 (trích lại); “uddhatabhāvo” giải thích.",
+    "en": "uddhaccaṃ: quoted nominative; “uddhatabhāvo” explains it."
+   }
+  ]
+ }
+}

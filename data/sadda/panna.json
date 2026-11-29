@@ -1,0 +1,165 @@
+{
+ "id": "panna",
+ "lemma": "paññā",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-13",
+ "ipa": "/pəɲɲɑː/",
+ "hint_vi": "",
+ "syllables": "pañ·ñā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "trí tuệ; sự hiểu biết, thấu hiểu; tuệ.",
+   "en": "wisdom; knowledge; understanding; insight",
+   "src": "dpd",
+   "tag": "paññā 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: từ pajānāti (biết rõ); danh từ trừu tượng. (Có tính từ “pañña” “có trí”.)",
+  "en": "DPD: from pajānāti (to know clearly); abstract noun. (There is also the adjective “pañña”, wise.)"
+ },
+ "related": [
+  {
+   "pali": "vipassanā",
+   "vi": "minh sát",
+   "en": "insight"
+  },
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "sīla",
+   "vi": "giới",
+   "en": "morality"
+  },
+  {
+   "pali": "ñāṇa",
+   "vi": "trí",
+   "en": "knowledge"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idha, bhikkhave, ariyasāvako paññavā hoti udayatthagāminiyā paññāya samannāgato ariyāya nibbedhikāya, sammā dukkhakkhayagāminiyā – idaṃ vuccati, bhikkhave, paññindriyaṃ.",
+   "vi": "Này các tỳ khưu, ở đây vị đệ tử thánh có tuệ, thành tựu tuệ về sự sanh và diệt, là tuệ thánh, có sức xuyên thủng, đưa đến sự đoạn tận khổ một cách chân chính. Đó gọi là tuệ quyền.",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral: SN 48.9), bản VRI/CST4; trang PTS: tập 5, tr. 197",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral SN 48.9), VRI/CST4 edition; PTS page: vol. 5, p. 197",
+   "en": "It’s when a noble disciple is wise. They have the wisdom of arising and passing away which is noble, penetrative, and leads to the complete ending of suffering. This is called the faculty of wisdom.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Paññindriyassa pajānanalakkhaṇaṃ.",
+   "vi": "Tuệ quyền có đặc tướng là sự biết rõ.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "The faculty of wisdom has the characteristic of knowing clearly.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là quyền cuối trong năm quyền; quyền định (samādhi) đã có mục riêng."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The last of the five faculties; the faculty of concentration (samādhi) has its own entry."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "paññā",
+      "paññā, paññāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "paññaṃ",
+      "paññā, paññāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "paññā, paññāya",
+      "paññābhi, paññāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "paññāya",
+      "paññānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "paññato, paññāto, paññāya",
+      "paññābhi, paññāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "paññāya",
+      "paññānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "paññāya, paññāyaṃ",
+      "paññāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "pañña, paññe",
+      "paññā, paññāyo, paññe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "paññāya: cách 3, số ít; đi với “samannāgato” (thành tựu bằng tuệ).",
+    "en": "paññāya: instrumental singular; with “samannāgato” (endowed with wisdom)."
+   },
+   {
+    "vi": "paññindriyassa: cách 6, số ít, giống trung.",
+    "en": "paññindriyassa: genitive singular neuter."
+   }
+  ]
+ }
+}

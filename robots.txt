@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /sadda/
+Allow: /en/sadda/
+Disallow: /update/
+
+Sitemap: https://dhammaware.org/sitemap.xml

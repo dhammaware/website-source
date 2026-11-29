@@ -1,0 +1,38 @@
+[
+ {
+  "id": "samatha",
+  "lemma": "samatha",
+  "ipa": "/ˈsa.ma.t̪ʰa/",
+  "date": "2026-11-24"
+ },
+ {
+  "id": "samadhi-1",
+  "lemma": "samādhi",
+  "ipa": "/s̪əmɑːd̪ʰɪ/",
+  "date": "2026-11-25"
+ },
+ {
+  "id": "upacara-samadhi",
+  "lemma": "upacārasamādhi",
+  "ipa": "/upət͡ʃɑːɾəs̪əmɑːd̪ʰɪ/",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "jhana",
+  "lemma": "jhāna",
+  "ipa": "/d͡ʒʰɑːn̪ə/",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "nimitta",
+  "lemma": "nimitta",
+  "ipa": "/n̪ɪmɪt̪t̪ə/",
+  "date": "2026-11-28"
+ },
+ {
+  "id": "patibhaga-nimitta",
+  "lemma": "paṭibhāganimitta",
+  "ipa": "",
+  "date": "2026-11-29"
+ }
+]

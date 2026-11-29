@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Tệp cập nhật cho ứng dụng DhammaKey: luôn lấy bản mới nhất, cho phép ứng dụng đọc
+/update/latest.json
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+
+# Trang và mã trang: trình duyệt luôn hỏi lại máy chủ (dùng ETag, tệp không đổi thì không tải lại),
+# để bản mới hiện ngay sau mỗi lần cập nhật, khỏi phải Ctrl+F5 (Sư gặp 15/11/2026)
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/config.js
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+
+# Tệp cài đặt theo phiên bản: không bao giờ thay đổi, cho trình duyệt tải về
+/download/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Disposition: attachment
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'

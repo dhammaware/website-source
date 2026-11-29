@@ -1,0 +1,259 @@
+{
+ "id": "samatha",
+ "lemma": "samatha",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "ipa": "/ˈsa.ma.t̪ʰa/",
+ "hint_vi": "xá má thá",
+ "syllables": "sa·ma·tha",
+ "pos": {
+  "vi": "danh từ, giống đực (còn có nghĩa giống trung, xem nghĩa 3)",
+  "en": "noun, masculine (a neuter sense also exists, see meaning 3)"
+ },
+ "meanings": [
+  {
+   "vi": "sự lắng dịu, sự tĩnh lặng; trạng thái tâm được làm cho yên. Chú giải hiểu là sự nhất tâm. Là thiền Chỉ, một trong hai nền tảng của thiền; nền tảng kia là thiền Quán (minh sát, vipassanā).",
+   "en": "stilling, serenity, calming; in the commentaries, mental unification",
+   "src": "dpd",
+   "tag": "samatha 1.1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(thuật ngữ Luật) sự dàn xếp, giải quyết một tranh sự.",
+   "en": "(Vinaya) settlement, adjudication of a matter",
+   "src": "dpd",
+   "tag": "samatha 1.2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(giống trung) sự đồng đều, quân bình.",
+   "en": "(neuter) evenness, balance",
+   "src": "dpd",
+   "tag": "samatha 2.1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: danh từ trừu tượng, từ gốc sammati (lắng xuống, yên đi).",
+  "en": "DPD: abstract noun from the verb sammati (to become calm)."
+ },
+ "related": [
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "vipassanā",
+   "vi": "minh sát",
+   "en": "insight"
+  },
+  {
+   "pali": "vūpasama",
+   "vi": "sự lắng dịu (đồng nghĩa theo DPD)",
+   "en": "stilling (synonym, DPD)"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Dve me, bhikkhave, dhammā vijjābhāgiyā. Katame dve? Samatho ca vipassanā ca.",
+   "vi": "Này các Tỷ-kheo, có hai pháp thuộc về phần minh. Hai pháp ấy là gì? Chỉ và Quán.",
+   "ref_vi": "Aṅguttaranikāya, Dukanipāta, Bālavagga, kinh số 32 theo VRI (SuttaCentral: AN 2.31), bản VRI/CST4; trang PTS: tập 1, tr. 61",
+   "ref_en": "Aṅguttaranikāya, Dukanipāta, Bālavagga (SuttaCentral AN 2.31, Vijjābhāgiyasutta; no. 32 in VRI), VRI/CST4 edition; PTS page: vol. 1, p. 61",
+   "en": "“These two things play a part in realization. What two? Serenity and discernment.”",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "canon",
+   "pali": "Tassime dve dhammā yuganandhā vattanti – samatho ca vipassanā ca.",
+   "vi": "Với vị ấy, hai pháp này vận hành song đôi: Chỉ và Quán.",
+   "ref_vi": "Majjhimanikāya, Mahāsaḷāyatanikasutta (SuttaCentral: MN 149), bản VRI/CST4; trang PTS: tập 3, tr. 289",
+   "ref_en": "Majjhimanikāya, Mahāsaḷāyatanikasutta (SuttaCentral MN 149), VRI/CST4 edition; PTS page: vol. 3, p. 289",
+   "en": "“And these two qualities proceed in conjunction: serenity and discernment.”",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Samatho ti cittekaggatā. Vipassanā ti saṅkhārapariggāhakañāṇaṃ.",
+   "vi": "“Samatho” là sự nhất tâm. “Vipassanā” là trí nắm bắt các hành.",
+   "ref_vi": "Aṅguttaranikāya, Dukanipāta-aṭṭhakathā, chú giải kinh số 32, bản VRI/CST4; trang PTS: tập 2, tr. 119",
+   "ref_en": "Aṅguttaranikāya, Dukanipāta-aṭṭhakathā, on sutta 32, VRI/CST4 edition; PTS page: vol. 2, p. 119",
+   "en": "“Samatho” is unification of mind. “Vipassanā” is the knowledge that grasps the formations.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Nghĩa 1 và 2: danh từ trừu tượng, giống đực, từ động từ sammati (lắng xuống, yên đi); thường đi kèm sở hữu cách (sự lắng dịu của…).",
+    "Nghĩa 3: danh từ trừu tượng, giống trung, từ tính từ sama (đều, bằng).",
+    "Cấu tạo: nghĩa 1 và 2 là √sam + a + tha, hậu tố taddhita “tha”; nghĩa 3 là sama + tha. Sanskrit tương ứng: śamatha; samatva."
+   ],
+   "en": [
+    "Meanings 1 and 2: abstract noun, masculine, from the verb sammati (to become calm); usually with the genitive (the stilling of …).",
+    "Meaning 3: abstract noun, neuter, from the adjective sama (even, level).",
+    "Formation: meanings 1 and 2 are √sam + a + tha, taddhita suffix “tha”; meaning 3 is sama + tha. Sanskrit counterparts: śamatha; samatva."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực (nghĩa 1, 2), biến cách như “dhamma”",
+    "en": "Masculine (meanings 1, 2), declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "samatho",
+      "samathā, samathāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "samathaṃ",
+      "samathe",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "samathā, samathena",
+      "samathebhi, samathehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "samathassa, samathāya",
+      "samathānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "samathato, samathamhā, samathasmā, samathā",
+      "samathato, samathebhi, samathehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "samathassa",
+      "samathāna, samathānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "samathamhi, samathasmiṃ, samathe",
+      "samathesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "samatha, samathā",
+      "samathā",
+      "71"
+     ]
+    ]
+   },
+   {
+    "vi": "Giống trung (nghĩa 3), biến cách như “citta”",
+    "en": "Neuter (meaning 3), declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "samathaṃ",
+      "samathā, samathāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "samathaṃ",
+      "samathāni, samathe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "samathā, samathena",
+      "samathebhi, samathehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "samathassa, samathāya",
+      "samathānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "samathato, samathamhā, samathasmā, samathā",
+      "samathebhi, samathehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "samathassa",
+      "samathāna, samathānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "samathamhi, samathasmiṃ, samathe",
+      "samathesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "samatha, samathaṃ, samathā",
+      "samathā, samathāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "samatho: cách 1 (paṭhamā), số ít, giống đực.",
+    "en": "samatho: nominative (paṭhamā), singular, masculine."
+   },
+   {
+    "vi": "samatho: cách 1 (paṭhamā), số ít, giống đực.",
+    "en": "samatho: nominative (paṭhamā), singular, masculine."
+   },
+   {
+    "vi": "Samatho: cách 1 (paṭhamā), số ít, giống đực; “ti” đánh dấu lời giải thích.",
+    "en": "Samatho: nominative (paṭhamā), singular, masculine; “ti” marks the gloss."
+   }
+  ]
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "id": "nimitta",
+ "lemma": "nimitta",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-11-28",
+ "ipa": "/n̪ɪmɪt̪t̪ə/",
+ "hint_vi": "",
+ "syllables": "ni·mit·ta",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "dấu hiệu, tướng, biểu tượng.",
+   "en": "mark; sign; symbol; indication",
+   "src": "dpd",
+   "tag": "nimitta 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "đặc điểm của tâm; một phương diện của kinh nghiệm.",
+   "en": "mental feature; aspect of experience",
+   "src": "dpd",
+   "tag": "nimitta 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "đối tượng thiền; đề tài quán chiếu.",
+   "en": "meditation object; theme of contemplation",
+   "src": "dpd",
+   "tag": "nimitta 6",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: ni + √mā + tta (đo xuống, đánh dấu).",
+  "en": "DPD: ni + √mā + tta (measured down)."
+ },
+ "related": [
+  {
+   "pali": "samādhinimitta",
+   "vi": "tướng của định; đề mục của định",
+   "en": "sign of concentration"
+  },
+  {
+   "pali": "paṭibhāganimitta",
+   "vi": "tướng tựa (dấu hiệu tương tự)",
+   "en": "counterpart sign"
+  },
+  {
+   "pali": "animitta",
+   "vi": "vô tướng",
+   "en": "signless"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idhāvuso, bhikkhu uppannaṃ bhadrakaṃ samādhinimittaṃ anurakkhati – aṭṭhikasaññaṃ, puḷuvakasaññaṃ , vinīlakasaññaṃ, vicchiddakasaññaṃ, uddhumātakasaññaṃ.",
+   "vi": "Này chư hiền, ở đây vị tỳ khưu gìn giữ tướng của định (samādhinimitta) tốt đã sanh khởi: tưởng xương, tưởng giòi, tưởng xác xanh bầm, tưởng xác nứt rách, tưởng xác phình trương.",
+   "ref_vi": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral: DN 33), bản VRI/CST4; trang PTS: tập 3, tr. 226",
+   "ref_en": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral DN 33), VRI/CST4 edition; PTS page: vol. 3, p. 226",
+   "en": "It’s when a mendicant preserves a meditation subject that’s a fine basis of immersion: the perception of a skeleton, a worm-infested corpse, a livid corpse, a split open corpse, or a bloated corpse.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Nimittanti kāraṇaṃ.",
+   "vi": "“Nimitta” nghĩa là nguyên nhân.",
+   "ref_vi": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Sattakanipāta, bản VRI/CST4; trang PTS: tập 4, tr. 25",
+   "ref_en": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Sattakanipāta, VRI/CST4 edition; PTS page: vol. 4, p. 25",
+   "en": "“Nimitta” means cause.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "DPD ghi hơn bảy nghĩa; trong thiền Chỉ, nimitta là tướng của đề mục."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "DPD lists around eight senses; in samatha practice nimitta is the sign of the object."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "nimittaṃ",
+      "nimittā, nimittāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "nimittaṃ",
+      "nimittāni, nimitte",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "nimittā, nimittena",
+      "nimittebhi, nimittehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "nimittassa, nimittāya",
+      "nimittānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "nimittato, nimittamhā, nimittasmā, nimittā",
+      "nimittebhi, nimittehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "nimittassa",
+      "nimittāna, nimittānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "nimittamhi, nimittasmiṃ, nimitte",
+      "nimittesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "nimitta, nimittaṃ, nimittā",
+      "nimittā, nimittāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "samādhinimittaṃ: cách 2, số ít, giống trung; “anurakkhati” là động từ.",
+    "en": "samādhinimittaṃ: accusative singular neuter; the verb is “anurakkhati”."
+   },
+   {
+    "vi": "nimittaṃ: cách 1 (trích lại), giống trung; “kāraṇaṃ” giải thích.",
+    "en": "nimittaṃ: quoted nominative neuter; “kāraṇaṃ” explains it."
+   }
+  ]
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "id": "arati",
+ "lemma": "arati",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-15",
+ "ipa": "/əɾət̪ɪ/",
+ "hint_vi": "",
+ "syllables": "a·ra·ti",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự không vui; sự chán, bất mãn, không hài lòng.",
+   "en": "dissatisfaction; dislike; discontent; aversion; boredom",
+   "src": "dpd",
+   "tag": "arati 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "tên một trong ba người con gái của Māra.",
+   "en": "name of one of the three daughters of Death",
+   "src": "dpd",
+   "tag": "arati 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: na + rati (không vui).",
+  "en": "DPD: na + rati (not delight)."
+ },
+ "related": [
+  {
+   "pali": "rati",
+   "vi": "sự vui thích",
+   "en": "delight"
+  },
+  {
+   "pali": "kāma",
+   "vi": "dục",
+   "en": "sense desire"
+  },
+  {
+   "pali": "māra",
+   "vi": "Ma vương",
+   "en": "Māra"
+  },
+  {
+   "pali": "domanassa",
+   "vi": "ưu",
+   "en": "displeasure"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Aratiratisaho hoti, na ca taṃ arati sahati, uppannaṃ aratiṃ abhibhuyya viharati.",
+   "vi": "Vị ấy chiến thắng bất lạc và lạc; bất lạc không chế ngự được vị ấy; vị ấy trú, đã chế ngự bất lạc mỗi khi nó sanh khởi.",
+   "ref_vi": "Majjhimanikāya, Kāyagatāsatisutta (MN 119) (SuttaCentral: MN 119), bản VRI/CST4; trang PTS: tập 3, tr. 97",
+   "ref_en": "Majjhimanikāya, Kāyagatāsatisutta (MN 119) (SuttaCentral MN 119), VRI/CST4 edition; PTS page: vol. 3, p. 97",
+   "en": "They prevail over desire and discontent, and live having mastered desire and discontent whenever they arose.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Là đạo quân thứ hai của Māra theo kinh Padhāna."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The second army of Māra in the Padhāna Sutta."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "arati",
+      "aratiyo, aratī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "aratiṃ",
+      "aratiyo, aratī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "aratiyā",
+      "aratibhi, aratībhi, aratīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "aratiyā",
+      "aratīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "aratito, aratiyā",
+      "aratibhi, aratībhi, aratīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "aratiyā",
+      "aratīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "aratiyaṃ, aratiyā",
+      "aratisu, aratīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "arati",
+      "aratiyo, aratī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "aratiṃ: cách 2, số ít, giống cái; đối tượng của “abhibhuyya” (sau khi chế ngự).",
+    "en": "aratiṃ: accusative singular feminine; object of “abhibhuyya” (having overcome)."
+   }
+  ]
+ }
+}

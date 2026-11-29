@@ -1,0 +1,172 @@
+{
+ "id": "vitakka",
+ "lemma": "vitakka",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-05",
+ "ipa": "/ʋɪt̪əkkə/",
+ "hint_vi": "",
+ "syllables": "vi·tak·ka",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "ý nghĩ; sự suy xét, suy nghĩ.",
+   "en": "thought; reflection; pondering",
+   "src": "dpd",
+   "tag": "vitakka 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(Abhidhamma) sự hướng tâm đến đối tượng; tầm: chi thứ nhất của sơ thiền.",
+   "en": "(abhi) application of mind; initial application of attention",
+   "src": "dpd",
+   "tag": "vitakka 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: vi + √takk + a (suy nghĩ).",
+  "en": "DPD: vi + √takk + a (to think)."
+ },
+ "related": [
+  {
+   "pali": "vicāra",
+   "vi": "tứ",
+   "en": "sustained thought"
+  },
+  {
+   "pali": "pīti",
+   "vi": "hỷ",
+   "en": "rapture"
+  },
+  {
+   "pali": "sukha",
+   "vi": "lạc",
+   "en": "happiness"
+  },
+  {
+   "pali": "ekaggatā",
+   "vi": "nhất tâm",
+   "en": "one-pointedness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Tayo samādhī – savitakkasavicāro samādhi, avitakkavicāramatto samādhi, avitakkaavicāro samādhi.",
+   "vi": "Ba loại định: định có tầm có tứ; định không tầm, chỉ có tứ; định không tầm không tứ.",
+   "ref_vi": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral: DN 33), bản VRI/CST4; trang PTS: tập 3, tr. 219",
+   "ref_en": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral DN 33), VRI/CST4 edition; PTS page: vol. 3, p. 219",
+   "en": "Three kinds of immersion: Immersion with placing the mind and keeping it connected. Immersion without placing the mind, merely keeping it connected. Immersion without placing the mind or keeping it connected.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Vitakkotiādīsu pana abhiniropanalakkhaṇo vitakko, anumajjanalakkhaṇo vicāro, pharaṇalakkhaṇā pīti, sātalakkhaṇaṃ sukhaṃ, avikkhepalakkhaṇā cittekaggatāti ime pañca dhammā vattanti.",
+   "vi": "Trong các từ như “vitakka”: tầm có đặc tướng hướng tâm lên đối tượng, tứ có đặc tướng liên tục xoa nắn đối tượng, hỷ có đặc tướng lan tỏa, lạc có đặc tướng dễ chịu, nhất tâm có đặc tướng không tán loạn. Năm pháp này cùng vận hành.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Cūḷayamakavagga, bản VRI/CST4; trang PTS: tập 2, tr. 348",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Cūḷayamakavagga, VRI/CST4 edition; PTS page: vol. 2, p. 348",
+   "en": "Among terms such as “vitakka”: vitakka has the characteristic of directing the mind onto the object, vicāra of continued rubbing over it, pīti of pervading, sukha of agreeableness, ekaggatā of non-distraction. These five states occur together.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "DPD tách “vitakka” giống đực và giống trung; mục 2 là nghĩa Abhidhamma, chi thiền."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "DPD separates masculine and neuter “vitakka”; entry 2 is the Abhidhamma sense, a jhāna factor."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "vitakko",
+      "vitakkā, vitakkāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "vitakkaṃ",
+      "vitakke",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "vitakkā, vitakkena",
+      "vitakkebhi, vitakkehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "vitakkassa, vitakkāya",
+      "vitakkānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "vitakkato, vitakkamhā, vitakkasmā, vitakkā",
+      "vitakkato, vitakkebhi, vitakkehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "vitakkassa",
+      "vitakkāna, vitakkānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "vitakkamhi, vitakkasmiṃ, vitakke",
+      "vitakkesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "vitakka, vitakkā",
+      "vitakkā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "savitakka-savicāro: từ ghép tính từ, “có vitakka và có vicāra”; bổ nghĩa cho “samādhi”.",
+    "en": "savitakka-savicāro: adjectival compound, “with vitakka and vicāra”; qualifies “samādhi”."
+   },
+   {
+    "vi": "abhiniropana-lakkhaṇo: tính từ ghép “có đặc tướng là sự hướng đến”, đi với “vitakko”.",
+    "en": "abhiniropana-lakkhaṇo: adjectival compound “having the characteristic of directing onto”, with “vitakko”."
+   }
+  ]
+ }
+}

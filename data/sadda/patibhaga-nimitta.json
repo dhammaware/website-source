@@ -1,0 +1,151 @@
+{
+ "id": "patibhaga-nimitta",
+ "lemma": "paṭibhāganimitta",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-11-29",
+ "ipa": "",
+ "hint_vi": "",
+ "syllables": "pa·ṭi·bhā·ga·ni·mit·ta",
+ "pos": {
+  "vi": "danh từ ghép, giống trung",
+  "en": "compound noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "tướng tựa; dấu hiệu tương tự: hình ảnh tâm thanh tịnh, sáng rõ, sinh ra từ tướng thọ trì (uggahanimitta) khi thiền tiến sâu.",
+   "en": "counterpart sign",
+   "src": "dpd",
+   "tag": "paṭibhāganimitta",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: paṭibhāga (bản sao, tương ứng) + nimitta. DPD ghi mục này là mục chưa kiểm hết (✘).",
+  "en": "DPD: paṭibhāga (counterpart) + nimitta. DPD marks this entry as not fully checked (✘)."
+ },
+ "related": [
+  {
+   "pali": "nimitta",
+   "vi": "dấu hiệu, tướng",
+   "en": "sign"
+  },
+  {
+   "pali": "uggahanimitta",
+   "vi": "tướng thọ trì (học tướng)",
+   "en": "learning sign"
+  },
+  {
+   "pali": "parikammanimitta",
+   "vi": "tướng chuẩn bị",
+   "en": "preparatory sign"
+  },
+  {
+   "pali": "upacārasamādhi",
+   "vi": "cận định",
+   "en": "access concentration"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "commentary",
+   "pali": "Parikammapathaviyāpi uggahanimittassāpi paṭibhāganimittassāpi taṃ nimittaṃ ārammaṇaṃ katvā uppannajjhānassāpi etaṃ adhivacanaṃ.",
+   "vi": "Đây cũng là tên gọi của đất chuẩn bị (parikamma), của tướng thọ trì (uggahanimitta), của tướng tựa (paṭibhāganimitta), và của thiền đã sanh khởi nhờ lấy tướng ấy làm đối tượng.",
+   "ref_vi": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Ekakanipāta, bản VRI/CST4; trang PTS: tập 2, tr. 76",
+   "ref_en": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Ekakanipāta, VRI/CST4 edition; PTS page: vol. 2, p. 76",
+   "en": "This is also the name for the preparatory earth, the learning sign, the counterpart sign, and the jhāna that arises taking that sign as its object.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Biến cách như “nimitta” (giống trung, gốc -a); DPD chưa đưa bảng riêng cho mục này nên bảng dưới được dựng theo mẫu “citta”.",
+    "Ba tướng thường gặp trong chú giải: chuẩn bị, thọ trì, tựa."
+   ],
+   "en": [
+    "Declined like “nimitta” (neuter a-stem); DPD gives no table for this entry, so the table below is built on the “citta” pattern.",
+    "Three signs are commonly named in the commentaries: preparatory, learning and counterpart."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "paṭibhāganimittaṃ",
+      "nimittā, nimittāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "paṭibhāganimittaṃ",
+      "nimittāni, nimitte",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "nimittā, nimittena",
+      "nimittebhi, nimittehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "paṭibhāganimittassa, nimittāya",
+      "nimittānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "paṭibhāganimittato, paṭibhāganimittamhā, paṭibhāganimittasmā, nimittā",
+      "nimittebhi, nimittehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "paṭibhāganimittassa",
+      "nimittāna, nimittānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "paṭibhāganimittamhi, paṭibhāganimittasmiṃ, nimitte",
+      "nimittesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "paṭibhāganimitta, paṭibhāganimittaṃ, nimittā",
+      "nimittā, nimittāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "paṭibhāganimittassa: cách 6 (chaṭṭhī), số ít; đi cùng “uggahanimittassa”.",
+    "en": "paṭibhāganimittassa: genitive singular; parallel to “uggahanimittassa”."
+   }
+  ]
+ }
+}

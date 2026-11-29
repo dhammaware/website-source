@@ -1,0 +1,172 @@
+{
+ "id": "makkha",
+ "lemma": "makkha",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-19",
+ "ipa": "/məkkʰə/",
+ "hint_vi": "",
+ "syllables": "mak·kha",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự làm mất giá trị của người khác; chê bai, phỉ báng.",
+   "en": "depreciating; denigrating; besmirching",
+   "src": "dpd",
+   "tag": "makkha 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự che giấu; điều bí mật.",
+   "en": "concealment; secrecy",
+   "src": "dpd",
+   "tag": "makkha 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √makkh + a (làm mờ, xóa đi); chú giải cũng thường đi với thambha (cứng đầu).",
+  "en": "DPD: √makkh + a (to rub out); in the Padhāna verse it is paired with thambha (obstinacy)."
+ },
+ "related": [
+  {
+   "pali": "thambha",
+   "vi": "sự cứng đầu",
+   "en": "obstinacy"
+  },
+  {
+   "pali": "paḷāsa",
+   "vi": "sự ác ý, giành hơn",
+   "en": "contempt"
+  },
+  {
+   "pali": "issā",
+   "vi": "tật đố",
+   "en": "envy"
+  },
+  {
+   "pali": "macchariya",
+   "vi": "bỏn xẻn",
+   "en": "stinginess"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Sattamī vicikicchā te, makkho thambho te aṭṭhamo.",
+   "vi": "Thứ bảy là hoài nghi của ngươi; thứ tám của ngươi là gièm pha và cứng đầu.",
+   "ref_vi": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral: Snp 3.2), bản VRI/CST4; trang PTS: tr. 76",
+   "ref_en": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral Snp 3.2), VRI/CST4 edition; PTS page: p. 76",
+   "en": "your seventh is doubt, contempt and obstinacy are your eighth.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Paraguṇamakkhanalakkhaṇo makkho, tesaṃ vināsanaraso, tadavacchādanapaccupaṭṭhāno.",
+   "vi": "Makkha có đặc tướng là xóa bỏ, làm mất đức hạnh của người khác; phận sự là hủy hoại những đức ấy; biểu hiện là che lấp chúng.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 106",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 106",
+   "en": "Makkha has the characteristic of wiping out the virtues of others; its function is to destroy them; it appears as covering them over.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Kinh Padhāna ghép “makkha” với “thambha” làm đạo quân thứ tám; lịch của dự án ghi “makkhathambha”."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The Padhāna verse pairs “makkha” with “thambha” as the eighth army; the project calendar lists “makkhathambha”."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "makkho",
+      "makkhā, makkhāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "makkhaṃ",
+      "makkhe",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "makkhā, makkhena",
+      "makkhebhi, makkhehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "makkhassa, makkhāya",
+      "makkhānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "makkhato, makkhamhā, makkhasmā, makkhā",
+      "makkhato, makkhebhi, makkhehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "makkhassa",
+      "makkhāna, makkhānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "makkhamhi, makkhasmiṃ, makkhe",
+      "makkhesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "makkha, makkhā",
+      "makkhā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "makkho thambho: hai danh từ cách 1, số ít, giống đực, ghép đôi; “aṭṭhamo” (thứ tám).",
+    "en": "makkho thambho: two nominatives, singular masculine, paired; “aṭṭhamo” (eighth)."
+   },
+   {
+    "vi": "paraguṇamakkhana-lakkhaṇo: tính từ ghép, “có đặc tướng là xóa đức của người khác”.",
+    "en": "paraguṇamakkhana-lakkhaṇo: adjectival compound, “having the characteristic of wiping out others’ virtues”."
+   }
+  ]
+ }
+}

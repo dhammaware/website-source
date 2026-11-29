@@ -1,0 +1,172 @@
+{
+ "id": "jhana",
+ "lemma": "jhāna",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-11-27",
+ "ipa": "/d͡ʒʰɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "jhā·na",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "trạng thái định sâu và lặng; thiền na.",
+   "en": "state of deep meditative calm",
+   "src": "dpd",
+   "tag": "jhāna 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự thiền; một tầng thiền.",
+   "en": "meditation; stage of meditation",
+   "src": "dpd",
+   "tag": "jhāna 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √jhā + ana, từ động từ jhāyati (thiền định, chăm chú nhìn).",
+  "en": "DPD: √jhā + ana, from jhāyati (to meditate, to gaze)."
+ },
+ "related": [
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "vitakka",
+   "vi": "tầm",
+   "en": "applied thought"
+  },
+  {
+   "pali": "vicāra",
+   "vi": "tứ",
+   "en": "sustained thought"
+  },
+  {
+   "pali": "pīti",
+   "vi": "hỷ",
+   "en": "rapture"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "So vivicceva kāmehi, vivicca akusalehi dhammehi savitakkaṃ savicāraṃ vivekajaṃ pītisukhaṃ paṭhamaṃ jhānaṃ upasampajja viharati.",
+   "vi": "Vị ấy ly dục, ly các bất thiện pháp, chứng và trú sơ thiền: có tầm, có tứ, có hỷ và lạc do ly dục sanh.",
+   "ref_vi": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral: DN 2), bản VRI/CST4; trang PTS: tập 1, tr. 73",
+   "ref_en": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral DN 2), VRI/CST4 edition; PTS page: vol. 1, p. 73",
+   "en": "Quite secluded from sensual pleasures, secluded from unskillful qualities, they enter and remain in the first absorption, which has the rapture and bliss born of seclusion, while placing the mind and keeping it connected.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tā hi pathavīkasiṇādino ārammaṇassa upanijjhānato ārammaṇūpanijjhānanti vuccanti.",
+   "vi": "Vì các (thiền ấy) chăm chú nhìn vào đối tượng như đề mục đất (pathavīkasiṇa), nên được gọi là ārammaṇūpanijjhāna (thiền chăm chú đối tượng).",
+   "ref_vi": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Ekakanipāta, bản VRI/CST4; trang PTS: tập 2, tr. 41",
+   "ref_en": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Ekakanipāta, VRI/CST4 edition; PTS page: vol. 2, p. 41",
+   "en": "Because they gaze closely at an object such as the earth kasiṇa, they are called ārammaṇūpanijjhāna, “gazing at the object”.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Bốn tầng thiền (sơ, nhị, tam, tứ) là những thuật ngữ nhắc tới trong chú giải."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The four jhānas (first to fourth) are the standard stages in the texts."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "jhānaṃ",
+      "jhānā, jhānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "jhānaṃ",
+      "jhānāni, jhāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "jhānā, jhānena",
+      "jhānebhi, jhānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "jhānassa, jhānāya",
+      "jhānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "jhānato, jhānamhā, jhānasmā, jhānā",
+      "jhānebhi, jhānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "jhānassa",
+      "jhānāna, jhānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "jhānamhi, jhānasmiṃ, jhāne",
+      "jhānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "jhāna, jhānaṃ, jhānā",
+      "jhānā, jhānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "jhānaṃ: cách 2, số ít, giống trung; đối tượng của “upasampajja viharati”.",
+    "en": "jhānaṃ: accusative singular neuter; object of “upasampajja viharati”."
+   },
+   {
+    "vi": "upanijjhānato: cách 5 (pañcamī), chỉ lý do.",
+    "en": "upanijjhānato: ablative, giving the reason."
+   }
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "id": "sati",
+ "lemma": "sati",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-12",
+ "ipa": "/s̪ət̪ɪ/",
+ "hint_vi": "",
+ "syllables": "sa·ti",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "trí nhớ; sự nhớ lại.",
+   "en": "memory; remembering; recollection; keeping in mind",
+   "src": "dpd",
+   "tag": "sati 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự ghi nhớ; sự có mặt của tâm; niệm.",
+   "en": "mindfulness; presence; recollection; awareness",
+   "src": "dpd",
+   "tag": "sati 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √sar + ti (nhớ).",
+  "en": "DPD: √sar + ti (to remember)."
+ },
+ "related": [
+  {
+   "pali": "sampajañña",
+   "vi": "tỉnh giác",
+   "en": "clear comprehension"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "ānāpānasati",
+   "vi": "niệm hơi thở",
+   "en": "mindfulness of breathing"
+  },
+  {
+   "pali": "indriya",
+   "vi": "quyền",
+   "en": "faculty"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idha, bhikkhave, ariyasāvako satimā hoti paramena satinepakkena samannāgato cirakatampi cirabhāsitampi saritā anussaritā – idaṃ vuccati, bhikkhave, satindriyaṃ.",
+   "vi": "Này các tỳ khưu, ở đây vị đệ tử thánh có niệm, thành tựu niệm và tỉnh tối thượng, nhớ lại, nhớ đến những điều đã làm, đã nói từ lâu. Đó gọi là niệm quyền.",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral: SN 48.9), bản VRI/CST4; trang PTS: tập 5, tr. 197",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral SN 48.9), VRI/CST4 edition; PTS page: vol. 5, p. 197",
+   "en": "It’s when a noble disciple is mindful. They have utmost mindfulness and alertness, and can remember and recall what was said and done long ago. This is called the faculty of mindfulness.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Satindriyassa upaṭṭhānalakkhaṇaṃ.",
+   "vi": "Niệm quyền có đặc tướng là sự an trú (hướng tâm đến đối tượng).",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "The faculty of mindfulness has the characteristic of establishing (presence at the object).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Cẩn thận: “sati” còn là dạng vị trí cách số ít của phân từ “santa” (khi có…); DPD ghi riêng."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "Take care: “sati” is also the locative singular of the participle “santa” (when there is…); DPD lists it separately."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sati",
+      "satiyo, satī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "satiṃ",
+      "satiyo, satī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "satiyā",
+      "satibhi, satībhi, satīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "satiyā",
+      "satīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "satito, satiyā",
+      "satibhi, satībhi, satīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "satiyā",
+      "satīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "satiyaṃ, satiyā",
+      "satisu, satīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sati",
+      "satiyo, satī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "satimā: tính từ, cách 1, giống đực, “có niệm”; “satindriyaṃ” cách 1, giống trung.",
+    "en": "satimā: adjective, nominative masculine, “mindful”; “satindriyaṃ” nominative neuter."
+   },
+   {
+    "vi": "satindriyassa: cách 6, số ít, giống trung.",
+    "en": "satindriyassa: genitive singular neuter."
+   }
+  ]
+ }
+}

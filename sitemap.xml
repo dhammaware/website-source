@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://dhammaware.org/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/?lang=vi</loc>
+    <lastmod>2026-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/?lang=en"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/?lang=en</loc>
+    <lastmod>2026-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/?lang=en"/>
+  </url>
+  <!-- sadda:begin (tools/build_sadda.py tự sinh, đừng sửa tay) -->
+  <url>
+    <loc>https://dhammaware.org/sadda/jhana/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/jhana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/jhana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/jhana/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/jhana/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/jhana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/jhana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/jhana/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/nimitta/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/nimitta/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/nimitta/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/nimitta/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/patibhaga-nimitta/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/patibhaga-nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/patibhaga-nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/patibhaga-nimitta/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/patibhaga-nimitta/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/patibhaga-nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/patibhaga-nimitta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/patibhaga-nimitta/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/samadhi-1/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/samadhi-1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/samadhi-1/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/samadhi-1/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/samadhi-1/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/samadhi-1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/samadhi-1/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/samadhi-1/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/samatha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/samatha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/samatha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/samatha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/samatha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/samatha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/samatha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/samatha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/upacara-samadhi/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/upacara-samadhi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/upacara-samadhi/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/upacara-samadhi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/"/>
+  </url>
+  <!-- sadda:end -->
+</urlset>

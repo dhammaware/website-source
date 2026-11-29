@@ -1,0 +1,172 @@
+{
+ "id": "kama",
+ "lemma": "kāma",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-14",
+ "ipa": "/kɑːmə/",
+ "hint_vi": "",
+ "syllables": "kā·ma",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "dục; sự khoái lạc giác quan; đối tượng của dục lạc.",
+   "en": "sense desire; sensual pleasure (of)",
+   "src": "dpd",
+   "tag": "kāma 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) muốn, mong; thích.",
+   "en": "wishing; wanting",
+   "src": "dpd",
+   "tag": "kāma 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √kam + a (ham muốn).",
+  "en": "DPD: √kam + a (to desire)."
+ },
+ "related": [
+  {
+   "pali": "kāmacchanda",
+   "vi": "dục tham",
+   "en": "sensual desire"
+  },
+  {
+   "pali": "vatthukāma",
+   "vi": "dục là đối tượng",
+   "en": "objective sense pleasure"
+  },
+  {
+   "pali": "kilesakāma",
+   "vi": "dục là phiền não",
+   "en": "subjective sensual desire"
+  },
+  {
+   "pali": "nekkhamma",
+   "vi": "sự xuất ly",
+   "en": "renunciation"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Kāmā te paṭhamā senā, dutiyā arati vuccati;",
+   "vi": "Dục là đạo quân thứ nhất của ngươi; thứ hai được gọi là bất lạc.",
+   "ref_vi": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral: Snp 3.2), bản VRI/CST4; trang PTS: tr. 75",
+   "ref_en": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral Snp 3.2), VRI/CST4 edition; PTS page: p. 75",
+   "en": "Sensual pleasures are your first army, the second is called discontent,",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Kāmāti vatthukāmāpi kilesakāmāpi.",
+   "vi": "“Kāmā” gồm cả dục là đối tượng (vatthukāma) lẫn dục là phiền não (kilesakāma).",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Devadahavaggavaṇṇanā, bản VRI/CST4; trang PTS: tập 4, tr. 56",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Devadahavaggavaṇṇanā, VRI/CST4 edition; PTS page: vol. 4, p. 56",
+   "en": "“Kāmā” includes both objective sense pleasures (vatthukāma) and subjective sensual desire (kilesakāma).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Chú giải chia “kāma” thành vatthukāma (đối tượng) và kilesakāma (phiền não)."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The commentaries divide “kāma” into vatthukāma (object) and kilesakāma (defilement)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "kāmo",
+      "kāmā, kāmāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "kāmaṃ",
+      "kāme",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "kāmā, kāmena",
+      "kāmebhi, kāmehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "kāmassa, kāmāya",
+      "kāmānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "kāmato, kāmamhā, kāmasmā, kāmā",
+      "kāmato, kāmebhi, kāmehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "kāmassa",
+      "kāmāna, kāmānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "kāmamhi, kāmasmiṃ, kāme",
+      "kāmesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "kāma, kāmā",
+      "kāmā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "kāmā: cách 1, số nhiều, giống đực; “senā” (đạo quân) là vị ngữ.",
+    "en": "kāmā: nominative plural masculine; “senā” (army) is the predicate."
+   },
+   {
+    "vi": "kāmā: cách 1 (trích lại), số nhiều.",
+    "en": "kāmā: quoted nominative plural."
+   }
+  ]
+ }
+}

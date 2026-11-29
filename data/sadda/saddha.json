@@ -1,0 +1,172 @@
+{
+ "id": "saddha",
+ "lemma": "saddhā",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-10",
+ "ipa": "/s̪əd̪d̪ʰɑː/",
+ "hint_vi": "",
+ "syllables": "sad·dhā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "đức tin, sự tin tưởng; niềm tin (nơi…).",
+   "en": "faith; belief; trust (in)",
+   "src": "dpd",
+   "tag": "saddhā 5",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự tin chắc, quả quyết.",
+   "en": "confidence; assurance; conviction (in)",
+   "src": "dpd",
+   "tag": "saddhā 6",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sad + √dhā + ā (đặt tâm vào).",
+  "en": "DPD: sad + √dhā + ā (putting the heart)."
+ },
+ "related": [
+  {
+   "pali": "saddhindriya",
+   "vi": "tín quyền",
+   "en": "faculty of faith"
+  },
+  {
+   "pali": "pasāda",
+   "vi": "sự tịnh tín",
+   "en": "confidence"
+  },
+  {
+   "pali": "paññā",
+   "vi": "tuệ",
+   "en": "wisdom"
+  },
+  {
+   "pali": "indriya",
+   "vi": "quyền",
+   "en": "faculty"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idha, bhikkhave, ariyasāvako saddho hoti, saddahati tathāgatassa bodhiṃ – ‘itipi so bhagavā arahaṃ sammāsambuddho vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi satthā devamanussānaṃ buddho bhagavā’ti – idaṃ vuccati, bhikkhave, saddhindriyaṃ.",
+   "vi": "Này các tỳ khưu, ở đây vị đệ tử thánh có đức tin; vị ấy tin vào sự giác ngộ của Như Lai: “Đức Thế Tôn ấy là bậc A-la-hán, Chánh Đẳng Giác, đầy đủ minh và hạnh, Thiện Thệ, Thế Gian Giải, Vô Thượng Sĩ, Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.” Đó gọi là tín quyền.",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral: SN 48.9), bản VRI/CST4; trang PTS: tập 5, tr. 196",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral SN 48.9), VRI/CST4 edition; PTS page: vol. 5, p. 196",
+   "en": "It’s when a noble disciple has faith in the Realized One’s awakening: ‘That Blessed One is perfected, a fully awakened Buddha, accomplished in knowledge and conduct, holy, knower of the world, supreme guide for those fit for training, teacher of gods and humans, awakened, blessed.’ This is called the faculty of faith.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Saddhindriyassa adhimokkhalakkhaṇaṃ.",
+   "vi": "Tín quyền có đặc tướng là sự quyết định, tin chắc.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "The faculty of faith has the characteristic of resolving, being convinced.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "DPD còn ghi tính từ “saddha” và vài nghĩa khác; mục này lấy nghĩa niềm tin."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "DPD also lists the adjective “saddha” and other senses; this entry takes the sense “faith”."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "saddhā",
+      "saddhā, saddhāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "saddhaṃ",
+      "saddhā, saddhāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "saddhā, saddhāya",
+      "saddhābhi, saddhāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "saddhāya",
+      "saddhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "saddhato, saddhāto, saddhāya",
+      "saddhābhi, saddhāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "saddhāya",
+      "saddhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "saddhāya, saddhāyaṃ",
+      "saddhāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "saddha, saddhe",
+      "saddhā, saddhāyo, saddhe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "saddho: tính từ, cách 1, giống đực, “có tín”; “saddhindriyaṃ” ở cuối là cách 1, giống trung.",
+    "en": "saddho: adjective, nominative masculine, “faithful”; “saddhindriyaṃ” at the end is nominative neuter."
+   },
+   {
+    "vi": "saddhindriyassa: cách 6, số ít, giống trung.",
+    "en": "saddhindriyassa: genitive singular neuter."
+   }
+  ]
+ }
+}

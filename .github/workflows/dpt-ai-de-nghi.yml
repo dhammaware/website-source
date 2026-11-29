@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaPāṭha: nhờ AI lập danh sách đề nghị ghép câu cho các hàng "cần xem" (Sư cho phép 25/11/2026, có kiểm duyệt).
+# Chỉ chạy khi bấm tay. Không sửa trang, không commit: kết quả là tệp tải về (Artifacts) để người duyệt.
+# Khoá API đặt ở Settings → Secrets and variables → Actions (GEMINI_API_KEY, DEEPSEEK_API_KEY hoặc OPENAI_API_KEY).
+name: DhammaPāṭha — AI đề nghị ghép câu (chờ duyệt)
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Nhà cung cấp AI"
+        type: choice
+        options: [gemini, deepseek, openai]
+        default: gemini
+      limit:
+        description: "Số hàng tối đa trong lần chạy này"
+        default: "50"
+      from:
+        description: "Từ bài DN số"
+        default: "1"
+      to:
+        description: "Đến bài DN số"
+        default: "34"
+      model:
+        description: "Tên mô hình Gemini (để trống: máy tự chọn bản Flash mới nhất)"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  de-nghi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hỏi AI và lập danh sách đề nghị
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+        run: python3 tools/dpt/ai_assist.py . "${{ inputs.provider }}" "${{ inputs.limit }}" "${{ inputs.from }}" "${{ inputs.to }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dpt-ai-de-nghi
+          path: |
+            dpt-ai-de-nghi.md
+            dpt-ai-de-nghi.json
+          retention-days: 30

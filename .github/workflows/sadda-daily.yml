@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Mỗi ngày dựng lại các trang DhammaSadda từ những mục ĐÃ DUYỆT trong data/sadda (không dùng AI).
+# Mục nào tới ngày đăng thì có trang, vào danh sách, sitemap và "Từ của ngày hôm nay"; có thay đổi thì tự commit lên main,
+# Cloudflare Pages tự đưa lên dhammaware.org. Cũng chạy khi có mục mới đẩy vào data/sadda, hoặc bấm chạy tay.
+name: sadda-daily
+on:
+  schedule:
+    - cron: "5 17 * * *"   # 17:05 UTC = 00:05 giờ Việt Nam
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/sadda/**", "tools/build_sadda.py"]
+permissions:
+  contents: write
+concurrency:
+  group: sadda-daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dựng trang mục từ
+        run: python3 tools/build_sadda.py data/sadda
+      - name: Commit nếu có thay đổi
+        run: |
+          rm -rf tools/__pycache__
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "dhammaware-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A sadda en/sadda sitemap.xml
+            git commit -m "DhammaSadda: dựng trang mục từ đã duyệt (tự động, không dùng AI)"
+            git push origin HEAD:main
+          else
+            echo "Không có thay đổi."
+          fi

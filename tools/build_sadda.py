@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+"""Sinh trang tĩnh cho mục từ DhammaSadda: /sadda/<id>/ và /en/sadda/<id>/ (Khung kỹ thuật Web 1.4).
+Dùng:  python3 tools/build_sadda.py <thư mục dữ liệu> [--draft] [--today YYYY-MM-DD]
+ - Chỉ mục đã duyệt và có ngày đăng (publish_date, mặc định = approved_date) tới hạn (<= hôm nay, giờ Việt Nam) mới được sinh.
+   GitHub Actions (.github/workflows/sadda-daily.yml) chạy lệnh này mỗi ngày với data/sadda; không dùng AI.
+ - Mỗi tệp <id>.json là một mục từ. Chỉ mục có status "approved" mới sinh bản chính thức.
+ - --draft: sinh cả mục chưa duyệt để Sư xem trước; trang có biểu ngữ "nháp" và noindex, KHÔNG vào sitemap.
+Không dùng JavaScript; chữ có sẵn trong HTML."""
+import sys, json, html, pathlib, datetime, re
+from zoneinfo import ZoneInfo
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://dhammaware.org"
+esc = lambda s: html.escape(s, quote=True)
+
+L = {
+ "vi": {"lang":"vi","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
+  "mean":"Nghĩa",
+  "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng",
+  "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
+  "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
+  "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
+  "tm":"DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ thuộc về DhammaWare.","copy":"Copyright © 2026 Ujudhammo.","legal":"Chính sách & Điều khoản",
+  "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
+ "en": {"lang":"en","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
+  "mean":"Meaning",
+  "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published words",
+  "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
+  "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
+  "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
+  "tm":"DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ belong to DhammaWare.","copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
+  "ev":{"under_review":"under review","verified":"checked"},"srcname":{"dpd":"DPD"}},
+}
+
+def idx(lang): return "/sadda/" if lang=="vi" else "/en/sadda/"
+def url(lang, eid): return f"/sadda/{eid}/" if lang=="vi" else f"/en/sadda/{eid}/"
+
+LINKS = {}
+def build_links(ents, lang_unused=None):
+    """Liên kết nội bộ có chủ đích: chỉ trỏ tới mục ĐÃ đăng; khớp đúng chữ (lemma và dạng biến cách của chính mục); dạng trùng cho hai mục thì bỏ."""
+    LINKS.clear(); seen = {}
+    for e in ents:
+        forms = {e["lemma"].lower()}
+        for tb in e.get("grammar",{}).get("tables",[]):
+            for r in tb["rows"]:
+                for c in (r[3], r[4]):
+                    for f in c.split(","): forms.add(f.strip().lower())
+        for f in forms:
+            if f and seen.setdefault(f, e["id"]) != e["id"]: seen[f] = None
+    LINKS.update({f:i for f,i in seen.items() if i})
+_TOK = re.compile(r"[A-Za-zĀāĪīŪūṀṃṂṁṅñṭḍṇḷḹṛṝṣśĀ]+")
+def linkify(text, self_id, lang, used):
+    out = []; pos = 0
+    for m in _TOK.finditer(text):
+        w = m.group(0).lower(); tid = LINKS.get(w)
+        out.append(esc(text[pos:m.start()])); pos = m.end()
+        if tid and tid != self_id and tid not in used:
+            used.add(tid); out.append(f'<a class="xl" href="{url(lang, tid)}">{esc(m.group(0))}</a>')
+        else: out.append(esc(m.group(0)))
+    out.append(esc(text[pos:])); return "".join(out)
+
+def page(e, lang, draft):
+    t = L[lang]; w = e["lemma"]; other = "en" if lang=="vi" else "vi"
+    ttl = t["title" if e["examples"] else "title0"].format(w=w)
+    first = e["meanings"][0]["vi" if lang=="vi" else "en"]
+    desc = first if len(first)<=200 else first[:197].rstrip()+"…"
+    canon = SITE+url(lang, e["id"])
+    approved = e["status"]=="approved"
+    robots = '<meta name="robots" content="noindex, nofollow">' if (draft and not approved) else '<meta name="robots" content="index, follow">'
+    mean = "".join(
+      f'<li>{esc(m["vi"])}'
+      + (f'<span class="src">{esc(m["en"])} · {esc(t["srcname"][m["src"]])} {esc(m["tag"])} · {esc(t["ev"][m["evidence"]])}</span>' if lang=="vi" else '')
+      for m in e["meanings"] for _ in [0]) if lang=="vi" else "".join(
+      f'<li>{esc(m["en"])}<span class="src">{esc(t["srcname"][m["src"]])} {esc(m["tag"])} · {esc(t["ev"][m["evidence"]])}</span></li>' for m in e["meanings"])
+    if lang=="vi":
+        mean = "".join(f'<li>{esc(m["vi"])}<span class="src">{esc(m["en"])} · {esc(t["srcname"][m["src"]])} {esc(m["tag"])} · {esc(t["ev"][m["evidence"]])}</span></li>' for m in e["meanings"])
+    def exsrc(x):
+        if lang=="vi": return t["tip_mc"] if x.get("vi_src")=="mc" else t["tip_ai"]
+        return t["en_sujato"] if x["en_src"]=="sujato" else t["en_ai"]
+    used_links = set()
+    def exblock():
+        if not e["examples"]: return ""
+        out = f'<h2>{t["ex"]}</h2>'
+        for tier,lab in (("canon","t1"),("commentary","t2")):
+            xs=[x for x in e["examples"] if x["tier"]==tier]
+            if not xs: continue
+            out += f'<h3>{t[lab]}</h3>'
+            for x in xs:
+                gn = e["grammar"]["ex_notes"][e["examples"].index(x)][lang]
+                out += f'<blockquote lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{esc(gn)}</p>'
+        if t["exnote"]: out += f'<p class="exnote">{t["exnote"]}</p>'
+        return out
+    def relw(r):
+        tid = LINKS.get(r["pali"].lower())
+        return f'<a class="xl" href="{url(lang, tid)}">{esc(r["pali"])}</a>' if tid and tid != e["id"] else esc(r["pali"])
+    rel = "".join(f'<li>{relw(r)} <span>{esc(r["vi"] if lang=="vi" else r["en"])}</span></li>' for r in e["related"])
+    g = e["grammar"]
+    def gtable(tb):
+        rows = "".join(f'<tr><th scope="row"><span lang="pi">{esc(r[0])}</span> <small>({r[1]}, {esc(r[2])}; {t["gk"]} {r[5]})</small></th><td lang="pi">{esc(r[3])}</td><td lang="pi">{esc(r[4])}</td></tr>' for r in tb["rows"])
+        return f'<h3>{esc(tb[lang])}</h3><table class="decl"><thead><tr><th>{t["gcase"]}</th><th>{t["gsg"]}</th><th>{t["gpl"]}</th></tr></thead><tbody>{rows}</tbody></table>'
+    gram_html = "<ul class=\"gram\">" + "".join(f"<li>{esc(x)}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
+    cites = []
+    for x in e["examples"]:
+        c = re.split(r",? ?VRI/CST4|; (?:trang )?PTS", x["ref_en"])[0].strip()
+        if c and c not in cites: cites.append(c)
+    cites += ["Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0"]
+    if any(x.get("en_src")=="sujato" for x in e["examples"]): cites.append("Bhikkhu Sujato, translation via SuttaCentral (CC0)")
+    jsonld = {"@context":"https://schema.org","@graph":[
+      {"@type":"DefinedTerm","@id":canon+"#term","name":w,"inLanguage":"pi","description":first,
+       "inDefinedTermSet":{"@type":"DefinedTermSet","name":"DhammaSadda","url":SITE+idx(lang)},"url":canon,
+       "citation":cites},
+      {"@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"DhammaWare","item":SITE+"/"},
+        {"@type":"ListItem","position":2,"name":t["home"],"item":SITE+idx(lang)},
+        {"@type":"ListItem","position":3,"name":w,"item":canon}]}]}
+    hl = (f'<link rel="alternate" hreflang="vi" href="{SITE}{url("vi",e["id"])}">\n'
+          f'<link rel="alternate" hreflang="en" href="{SITE}{url("en",e["id"])}">\n'
+          f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("vi",e["id"])}">')
+    banner = f'<p class="draft">{t["draft"]}</p>' if (draft and not approved) else ''
+    return f'''<!DOCTYPE html>
+<!--
+ SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ Trang do tools/build_sadda.py sinh từ dữ liệu mục từ; không sửa tay. Nội dung mục từ này: CC BY-NC-SA 4.0 (nghĩa gốc DPD).
+-->
+<html lang="{t["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(ttl)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+{hl}
+{robots}
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DhammaSadda · DhammaWare">
+<meta property="og:locale" content="{'vi_VN' if lang=='vi' else 'en_US'}">
+<meta property="og:title" content="{esc(ttl)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta name="theme-color" content="#4B1E3F">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<script src="/assets/skin.js"></script>
+<link rel="stylesheet" href="/assets/sadda.css">
+<script src="/assets/sadda.js"></script>
+<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="homebtn" href="/"><span aria-hidden="true">←</span> {t["back"]}</a>
+<a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda"></a>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span><a href="{idx(lang)}">{t["home"]}</a><span>›</span>{esc(w)}</nav>
+<a class="lang" href="{url(other, e["id"])}" hreflang="{other}" lang="{other}">{t["other"]}</a>
+</div></header>
+<main><div class="wrap"><article>
+{banner}
+<h1 lang="pi">{esc(w)}</h1>
+<p class="ipa"><b>{esc(e["ipa"])}</b> · {t["syl"]}: {esc(e["syllables"])}</p>
+<p class="hint">{(t["read"]+": "+esc(e["hint_vi"])+"<br>") if lang=="vi" else ""}<small>{t["hintnote"]}</small></p>
+<span class="pos">{esc(e["pos"][lang])}</span>
+<h2>{t["mean"]}</h2>
+<ol class="mean">{mean}</ol>
+{exblock()}
+<h2>{t["form"]}</h2>
+{gram_html}
+<h2>{t["rel"]}</h2>
+<ul class="chips">{rel}</ul>
+<div class="credit">
+<p>{t["credit_dpd"]}</p>
+{('<p>'+t["excredit"]+'</p>') if e["examples"] else ''}
+</div>
+</article></div></main>
+<footer class="foot"><div class="wrap">
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">{t["legal"]}</a></p>
+<p>{t["contact"]}</p>
+<p>{t["tm"]} {t["copy"]}</p>
+</div></footer>
+</body>
+</html>
+'''
+
+def index_page(entries, lang):
+    t = L[lang]; other = "en" if lang=="vi" else "vi"
+    canon = SITE+idx(lang)
+    items = "".join(f'<li><a href="{url(lang,e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span>{esc(e["meanings"][0]["vi" if lang=="vi" else "en"])}</span></li>' for e in entries)
+    jsonld = {"@context":"https://schema.org","@graph":[
+      {"@type":"CollectionPage","name":t["idx_title"],"url":canon,"inLanguage":lang,"description":t["idx_desc"]},
+      {"@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"DhammaWare","item":SITE+"/"},
+        {"@type":"ListItem","position":2,"name":t["home"],"item":canon}]}]}
+    return f'''<!DOCTYPE html>
+<!--
+ SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ Trang do tools/build_sadda.py sinh; không sửa tay.
+-->
+<html lang="{t["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(t["idx_title"])}</title>
+<meta name="description" content="{esc(t["idx_desc"])}">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="vi" href="{SITE}/sadda/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/sadda/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/sadda/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DhammaSadda · DhammaWare">
+<meta property="og:locale" content="{'vi_VN' if lang=='vi' else 'en_US'}">
+<meta property="og:title" content="{esc(t["idx_title"])}">
+<meta property="og:description" content="{esc(t["idx_desc"])}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta name="theme-color" content="#4B1E3F">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<script src="/assets/skin.js"></script>
+<link rel="stylesheet" href="/assets/sadda.css">
+<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="homebtn" href="/"><span aria-hidden="true">←</span> {t["back"]}</a>
+<a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda"></a>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span>{t["home"]}</nav>
+<a class="lang" href="{idx(other)}" hreflang="{other}" lang="{other}">{t["other"]}</a>
+</div></header>
+<main><div class="wrap"><article>
+<h1>DhammaSadda</h1>
+<p class="lead">{t["idx_lead"]}</p>
+<h2>{t["idx_h"]}</h2>
+<ul class="wordlist">{items}</ul>
+</article></div></main>
+<footer class="foot"><div class="wrap">
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">{t["legal"]}</a></p>
+<p>{t["contact"]}</p>
+<p>{t["tm"]} {t["copy"]}</p>
+</div></footer>
+</body>
+</html>
+'''
+
+def sitemap_block(ents):
+    def u(path, last, alts):
+        return ("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n" % (SITE, path, last)
+                + "".join('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>\n' % (h, SITE, p) for h, p in alts) + "  </url>\n")
+    out = ""
+    for e in ents:
+        v, en = url("vi", e["id"]), url("en", e["id"]); alts = [("vi", v), ("en", en), ("x-default", v)]
+        last = e["approved_date"]
+        out += u(v, last, alts) + u(en, last, alts)
+    last = max(e["approved_date"] for e in ents)
+    alts = [("vi", idx("vi")), ("en", idx("en")), ("x-default", idx("vi"))]
+    return out + u(idx("vi"), last, alts) + u(idx("en"), last, alts)
+
+def main():
+    src = pathlib.Path(sys.argv[1]); draft = "--draft" in sys.argv
+    today = (sys.argv[sys.argv.index("--today")+1] if "--today" in sys.argv
+             else datetime.datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d"))
+    made = []; ents = []; upcoming = []
+    for f in sorted(src.glob("*.json")):
+        e = json.loads(f.read_text("utf-8"))
+        if not draft:
+            if e["status"]!="approved": continue
+            if (e.get("publish_date") or e["approved_date"]) > today:
+                # Từ sắp tới (đã duyệt, chưa tới ngày): chỉ lộ chữ Pāli và ngày, dùng cho dòng "nhá hàng" ở trang chủ
+                upcoming.append({"lemma":e["lemma"],"date":e.get("publish_date") or e["approved_date"]}); continue
+        ents.append(e)
+    build_links(ents)
+    for e in ents:
+        for lang in ("vi","en"):
+            d = ROOT / url(lang, e["id"]).strip("/"); d.mkdir(parents=True, exist_ok=True)
+            (d/"index.html").write_text(page(e, lang, draft), "utf-8"); made.append(str(d/"index.html"))
+    if ents and not draft:
+        for lang in ("vi","en"):
+            d = ROOT / idx(lang).strip("/"); (d/"index.html").write_text(index_page(ents, lang), "utf-8"); made.append(str(d/"index.html"))
+        words = sorted(({"id":e["id"],"lemma":e["lemma"],"ipa":e.get("ipa",""),"date":e.get("publish_date") or e["approved_date"]} for e in ents), key=lambda w:(w["date"],w["id"]))
+        (ROOT/"sadda"/"words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/words.json")
+        nxt = sorted(upcoming, key=lambda w:(w["date"],w["lemma"]))[:7]
+        (ROOT/"sadda"/"next.json").write_text(json.dumps(nxt, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/next.json")
+        sm = ROOT/"sitemap.xml"; x = sm.read_text("utf-8")
+        x = re.sub(r"(<!-- sadda:begin[^>]*-->\n).*?(  <!-- sadda:end -->)", lambda m: m.group(1)+sitemap_block(ents)+m.group(2), x, flags=re.S)
+        sm.write_text(x, "utf-8"); made.append("sitemap.xml")
+    print("\n".join(made))
+main()

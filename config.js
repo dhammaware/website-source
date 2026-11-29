@@ -1,0 +1,97 @@
+/*
+ SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ DhammaWare website - a DhammaWare project. Homepage: https://dhammaware.org
+ Copyright (C) 2026 Ujudhammo. Licensed under PolyForm Noncommercial 1.0.0; see LICENSE.
+*/
+/* =========================================================
+   CẤU HÌNH WEBSITE DHAMMAWARE
+   Sửa các giá trị ở đây khi có thông tin mới; không cần sửa chỗ khác.
+   Mục nào để chuỗi rỗng "" thì website tự hiện "sắp có".
+   ========================================================= */
+window.SITE = {
+  // Tên miền (chưa chốt): dhammaware.org hoặc dhammaware.com
+  domain: "dhammaware.org",
+  github: "https://github.com/dhammaware",
+
+  // Thống kê lượt truy cập theo quốc gia: Cloudflare Web Analytics (miễn phí, không cookie).
+  // Dán mã "token" Cloudflare cấp vào đây. Để trống thì không thống kê.
+  analytics: { cloudflareToken: "" },
+
+  // Đếm lượt tải qua GitHub Releases: TẮT, vì tệp cài nay đặt ngay trên dhammaware.org
+  // và để trình duyệt người xem không phải gọi tới máy chủ GitHub (đúng với Chính sách bảo mật).
+  githubRepo: "",
+
+  // Biểu mẫu góp ý (Google Form) — cùng biểu mẫu với trong ứng dụng
+  feedbackUrl: "",
+
+  // Địa chỉ email liên hệ chính thức (chốt 16/11/2026). Để trống thì trang Góp ý không hiện email.
+  contactEmail: "ujudhammo@dhammaware.org",
+
+  // Đường dẫn tải cố định theo ứng dụng và phiên bản (hệ sinh thái DhammaWare, chốt 15/11/2026):
+  //   https://dhammaware.org/download/<ứng dụng>/<phiên bản>/<tên tệp>, vd download/dhammakey/0.3.19/DhammaKey-0.3.19-x64.msi
+  // Mỗi phiên bản một thư mục riêng trong thư mục download/ của kho; tệp đã đăng thì KHÔNG bao giờ thay.
+  downloadBase: "https://dhammaware.org/download/",
+
+  // Microsoft Store: tạm chưa dùng (chốt 15/11/2026: chỉ dùng cách miễn phí, bộ cài chưa ký số). Để trống.
+  storeUrl: "",
+
+  // Đường dẫn kết quả quét VirusTotal của tệp cài hiện tại (khi có)
+  virustotal: "",
+
+  // Bản DhammaKey hiện tại cho Windows
+  dhammakey: {
+    version: "0.4.1.8",
+    released: "2026-11-28",             // ví dụ "2026-11-15"
+    file: "DhammaKey-0.4.1.8-win-x64.msi",   // từ 0.4.0 bản .exe Setup sẽ thay (xem doc)
+    size: "9,7 MB",
+    sha256: "784f7e267070309dff0a3b28006b65be593c5f1e70ccb9a78d1857f7e0e964f4",  // mã SHA-256 của tệp cài
+    published: true,                    // đặt true khi tệp đã nằm ở download/dhammakey/<phiên bản>/<tên tệp>
+    url: ""                             // chỉ điền khi muốn dùng một đường dẫn khác hẳn
+  },
+
+  // Mọi bản DhammaKey đã đăng, theo nền tảng và chip; khoá giống update/latest.json.
+  // Do tools/release/publish_website.py (kho dhammakey) ghi cùng lúc với latest.json, đừng sửa tay.
+  dhammakeyBuilds: {
+    "dhammakey": {
+      "version": "0.4.1.8",
+      "released": "2026-11-28",
+      "file": "DhammaKey-0.4.1.8-win-x64.msi",
+      "size": "9,7 MB",
+      "sha256": "784f7e267070309dff0a3b28006b65be593c5f1e70ccb9a78d1857f7e0e964f4",
+      "beta": false
+    },
+    "dhammakey-win-arm64": {
+      "version": "0.4.1.8",
+      "released": "2026-11-28",
+      "file": "DhammaKey-0.4.1.8-win-arm64.msi",
+      "size": "10,0 MB",
+      "sha256": "d0311c194bcbde43bb4d6eea97c6fcfaa7d3d1f3fe0b26e32b84ca4cc4626e71",
+      "beta": true
+    },
+    "dhammakey-mac-x64": {
+      "version": "0.4.1.33",
+      "released": "2026-11-28",
+      "file": "DhammaKey-0.4.1.33-mac-x64.dmg",
+      "size": "13,1 MB",
+      "sha256": "5490a3565caa4da05923f1ad40e81532f0efad8be00d41510349f7675b93ee65",
+      "beta": true
+    },
+    "dhammakey-mac-arm64": {
+      "version": "0.4.1.33",
+      "released": "2026-11-28",
+      "file": "DhammaKey-0.4.1.33-mac-arm64.dmg",
+      "size": "24,7 MB",
+      "sha256": "6ba8c9a4410bd428b8d982892db9fea0105b52426acc6f527ee3b247546c80c0",
+      "beta": true
+    },
+    "dhammakey-linux-x64": {
+      "version": "0.4.0",
+      "released": "2026-11-28",
+      "file": "DhammaKey-0.4.0-linux-x64.tar.gz",
+      "size": "0,4 MB",
+      "sha256": "64c73438ca379590ead7436e6648d50dcd22f3457feefd59179d4fbff900bcb1",
+      "beta": true
+    }
+  }
+};

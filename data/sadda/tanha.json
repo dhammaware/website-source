@@ -1,0 +1,172 @@
+{
+ "id": "tanha",
+ "lemma": "taṇhā",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-17",
+ "ipa": "/t̪əɳɦɑː/",
+ "hint_vi": "",
+ "syllables": "taṇ·hā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự khao khát; sự ham muốn; lòng ham (đối với…).",
+   "en": "craving; wanting; desire (for)",
+   "src": "dpd",
+   "tag": "taṇhā 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự dính mắc, thương yêu.",
+   "en": "attachment (to); love (for)",
+   "src": "dpd",
+   "tag": "taṇhā 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √tas + ṇhā + ā (khát).",
+  "en": "DPD: √tas + ṇhā + ā (thirst)."
+ },
+ "related": [
+  {
+   "pali": "kāmataṇhā",
+   "vi": "tham ái dục",
+   "en": "craving for sense pleasure"
+  },
+  {
+   "pali": "bhavataṇhā",
+   "vi": "tham ái hiện hữu",
+   "en": "craving for existence"
+  },
+  {
+   "pali": "vibhavataṇhā",
+   "vi": "tham ái không hiện hữu",
+   "en": "craving for non-existence"
+  },
+  {
+   "pali": "dukkhasamudaya",
+   "vi": "khổ tập khởi",
+   "en": "origin of suffering"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Taṇhā vedanānidānā vedanāsamudayā vedanājātikā vedanāpabhavā.",
+   "vi": "Ái có thọ làm nhân, có thọ làm tập khởi, có thọ làm nguồn sanh, có thọ làm gốc phát sanh.",
+   "ref_vi": "Majjhimanikāya, Mahātaṇhāsaṅkhayasutta (MN 38) (SuttaCentral: MN 38), bản VRI/CST4; trang PTS: tập 1, tr. 261",
+   "ref_en": "Majjhimanikāya, Mahātaṇhāsaṅkhayasutta (MN 38) (SuttaCentral MN 38), VRI/CST4 edition; PTS page: vol. 1, p. 261",
+   "en": "Craving has feeling as its source, its origin, its birthplace, its inception.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tattha taṇhāti dve taṇhā esanataṇhā ca, esitataṇhā ca.",
+   "vi": "Ở đó, “ái” có hai: ái đang tìm cầu (esanataṇhā) và ái đã tìm được (esitataṇhā).",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahānidānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 499",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahānidānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 499",
+   "en": "There, “craving” is of two kinds: craving in seeking (esanataṇhā) and craving for what has been sought (esitataṇhā).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là đạo quân thứ tư của Māra; cũng là sự thật thứ hai (khổ tập)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The fourth army of Māra; also the second noble truth (origin of suffering)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "taṇhā",
+      "taṇhā, taṇhāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "taṇhaṃ",
+      "taṇhā, taṇhāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "taṇhā, taṇhāya",
+      "taṇhābhi, taṇhāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "taṇhāya",
+      "taṇhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "taṇhato, taṇhāto, taṇhāya",
+      "taṇhābhi, taṇhāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "taṇhāya",
+      "taṇhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "taṇhāya, taṇhāyaṃ",
+      "taṇhāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "taṇha, taṇhe",
+      "taṇhā, taṇhāyo, taṇhe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "taṇhā: cách 1, số ít, giống cái; “vedanā-nidānā”… là các từ ghép tính từ.",
+    "en": "taṇhā: nominative singular feminine; “vedanā-nidānā”… are adjectival compounds."
+   },
+   {
+    "vi": "taṇhā: cách 1 (trích lại); “dve taṇhā” — hai thứ ái.",
+    "en": "taṇhā: quoted nominative; “dve taṇhā” — two kinds of craving."
+   }
+  ]
+ }
+}

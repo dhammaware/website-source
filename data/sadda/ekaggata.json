@@ -1,0 +1,165 @@
+{
+ "id": "ekaggata",
+ "lemma": "ekaggatā",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-09",
+ "ipa": "/eːkəggət̪ɑː/",
+ "hint_vi": "",
+ "syllables": "e·kag·ga·tā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự hợp nhất; sự chuyên nhất; nhất tâm (dịch sát: trạng thái một chỗ).",
+   "en": "unification; oneness; lit. one place state",
+   "src": "dpd",
+   "tag": "ekaggatā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: eka + agga + tā (một + đỉnh, điểm + tính trạng).",
+  "en": "DPD: eka + agga + tā (one + point + state)."
+ },
+ "related": [
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "citta",
+   "vi": "tâm",
+   "en": "mind"
+  },
+  {
+   "pali": "vikkhepa",
+   "vi": "sự tán loạn",
+   "en": "distraction"
+  },
+  {
+   "pali": "jhāna",
+   "vi": "thiền",
+   "en": "absorption"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yā kho, bho, imehi sattahaṅgehi cittassa ekaggatā parikkhatā, ayaṃ vuccati, bho, ariyo sammāsamādhi saupaniso itipi saparikkhāro itipi.",
+   "vi": "Này các vị, sự chuyên nhất của tâm được trang bị bởi bảy chi này được gọi là chánh định bậc thánh “có duyên hỗ trợ” và cũng “có những thứ trợ lực”.",
+   "ref_vi": "Dīghanikāya, Janavasabhasutta (DN 18) (SuttaCentral: DN 18), bản VRI/CST4; trang PTS: tập 2, tr. 217",
+   "ref_en": "Dīghanikāya, Janavasabhasutta (DN 18) (SuttaCentral DN 18), VRI/CST4 edition; PTS page: vol. 2, p. 217",
+   "en": "Unification of mind with these seven factors as prerequisites is called noble right immersion ‘with its vital conditions’ and also ‘with its prerequisites’.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Cittekaggatāya avikkhepalakkhaṇaṃ.",
+   "vi": "Sự chuyên nhất của tâm có đặc tướng là không tán loạn.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "One-pointedness of mind has non-distraction as its characteristic.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ trừu tượng giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Thường gặp dạng “cittekaggatā” (citta + ekaggatā)."
+   ],
+   "en": [
+    "Feminine abstract noun, ā-stem, declined like “vedanā” (DPD).",
+    "Often seen as “cittekaggatā” (citta + ekaggatā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "ekaggatā",
+      "ekaggatā, ekaggatāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "ekaggataṃ",
+      "ekaggatā, ekaggatāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "ekaggatā, ekaggatāya",
+      "ekaggatābhi, ekaggatāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "ekaggatāya",
+      "ekaggatānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "ekaggatato, ekaggatāto, ekaggatāya",
+      "ekaggatābhi, ekaggatāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "ekaggatāya",
+      "ekaggatānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "ekaggatāya, ekaggatāyaṃ",
+      "ekaggatāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "ekaggata, ekaggate",
+      "ekaggatā, ekaggatāyo, ekaggate",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "ekaggatā: cách 1, số ít, giống cái; “cittassa” (sở hữu cách) đi cùng.",
+    "en": "ekaggatā: nominative singular feminine; with “cittassa” (genitive)."
+   },
+   {
+    "vi": "cittekaggatāya: cách 4/6 (dạng -āya), số ít, giống cái.",
+    "en": "cittekaggatāya: dative/genitive (-āya form), singular feminine."
+   }
+  ]
+ }
+}

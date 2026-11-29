@@ -1,0 +1,172 @@
+{
+ "id": "bhiru",
+ "lemma": "bhīru",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-18",
+ "ipa": "/bʰiːɾu/",
+ "hint_vi": "",
+ "syllables": "bhī·ru",
+ "pos": {
+  "vi": "danh từ giống cái (còn là tính từ)",
+  "en": "feminine noun (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "sự sợ hãi; nỗi kinh sợ.",
+   "en": "fear; terror",
+   "src": "dpd",
+   "tag": "bhīru 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) nhút nhát; rụt rè; hay sợ.",
+   "en": "timid; cautious; fearful; cowardly",
+   "src": "dpd",
+   "tag": "bhīru 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √bhī + ru (sợ).",
+  "en": "DPD: √bhī + ru (to fear)."
+ },
+ "related": [
+  {
+   "pali": "bhaya",
+   "vi": "nỗi sợ",
+   "en": "fear"
+  },
+  {
+   "pali": "bhīruka",
+   "vi": "người nhát",
+   "en": "timid person"
+  },
+  {
+   "pali": "abhīru",
+   "vi": "không sợ hãi",
+   "en": "fearless"
+  },
+  {
+   "pali": "senā",
+   "vi": "đạo quân",
+   "en": "army"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Pañcamaṃ thinamiddhaṃ te, chaṭṭhā bhīrū pavuccati;",
+   "vi": "Thứ năm là hôn trầm thụy miên của ngươi; thứ sáu được gọi là sợ hãi.",
+   "ref_vi": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral: Snp 3.2), bản VRI/CST4; trang PTS: tr. 76",
+   "ref_en": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral Snp 3.2), VRI/CST4 edition; PTS page: p. 76",
+   "en": "Your fifth is dullness and drowsiness, the sixth is said to be cowardice,",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Aparampi ekamantaṃ netvā – ‘‘tvaṃ kira bhīrukajātiko’’ti pucchi.",
+   "vi": "Lại đưa (người ấy) sang một bên khác rồi hỏi: “Nghe nói ông là người có bản tính nhút nhát?”",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 523",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 523",
+   "en": "Taking him aside again, he asked: “They say you are timid by nature?”",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái gốc -u (bảng dưới, như “vāyodhātu”); tính từ cùng gốc biến cách như “bahu”.",
+    "Là đạo quân thứ sáu của Māra theo kinh Padhāna."
+   ],
+   "en": [
+    "Feminine u-stem noun (table below, like “vāyodhātu”); the adjective of the same stem declines like “bahu”.",
+    "The sixth army of Māra in the Padhāna Sutta."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vāyodhātu”",
+    "en": "Feminine, declined like “vāyodhātu”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "bhīru",
+      "bhīruyo, bhīrū",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "bhīruṃ",
+      "bhīruyo, bhīrū",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "bhīruyā",
+      "bhīrūhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "bhīruyā",
+      "bhīrūnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "bhīruto, bhīruyā",
+      "bhīrūhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "bhīruyā",
+      "bhīrūnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "bhīruyaṃ, bhīruyā",
+      "bhīrusu, bhīrūsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "bhīru",
+      "bhīruyo, bhīrū",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "bhīrū: cách 1, số ít, giống cái (kéo dài vì thơ); “chaṭṭhā” (thứ sáu) bổ nghĩa.",
+    "en": "bhīrū: nominative singular feminine (lengthened in verse); “chaṭṭhā” (sixth) qualifies it."
+   },
+   {
+    "vi": "bhīruka-jātiko: tính từ ghép, “có bản tính nhút nhát”.",
+    "en": "bhīruka-jātiko: adjectival compound, “of a timid nature”."
+   }
+  ]
+ }
+}

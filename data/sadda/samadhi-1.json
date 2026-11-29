@@ -1,0 +1,167 @@
+{
+ "id": "samadhi-1",
+ "lemma": "samādhi",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-11-25",
+ "ipa": "/s̪əmɑːd̪ʰɪ/",
+ "hint_vi": "",
+ "syllables": "sa·mā·dhi",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự an tịnh và vững vàng của tâm; định. Trong kinh và chú giải, định được giải thích là sự chuyên nhất của tâm (cittekaggatā).",
+   "en": "perfect peace of mind; stability of mind; stillness of mind; meditative composure",
+   "src": "dpd",
+   "tag": "samādhi 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự vững chắc; cái làm cho vững.",
+   "en": "stability; stabilizer",
+   "src": "dpd",
+   "tag": "samādhi 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + ā + √dhā + i (đặt, an lập cùng một chỗ); Sanskrit samādhi.",
+  "en": "DPD: saṃ + ā + √dhā + i (placing together); Sanskrit samādhi."
+ },
+ "related": [
+  {
+   "pali": "samatha",
+   "vi": "vắng lặng; thiền Chỉ",
+   "en": "serenity"
+  },
+  {
+   "pali": "ekaggatā",
+   "vi": "sự chuyên nhất của tâm",
+   "en": "unification of mind"
+  },
+  {
+   "pali": "upacārasamādhi",
+   "vi": "cận định",
+   "en": "access concentration"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yā kho, āvuso visākha, cittassa ekaggatā ayaṃ samādhi; cattāro satipaṭṭhānā samādhinimittā; cattāro sammappadhānā samādhiparikkhārā.",
+   "vi": "Này hiền giả Visākha, sự chuyên nhất của tâm là định (samādhi). Bốn niệm xứ là tướng của định. Bốn chánh cần là những thứ hỗ trợ cho định.",
+   "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 301",
+   "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 301",
+   "en": "“Unification of the mind is immersion. The four kinds of mindfulness meditation are the bases for immersion. The four right efforts are the prerequisites for immersion.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Ettha catupārisuddhisīlaṃ sīlaṃ cittekaggatā samādhi, vipassanāpaññā paññāti veditabbā.",
+   "vi": "Ở đây cần hiểu: giới là giới thanh tịnh bốn phần; định là sự chuyên nhất của tâm; tuệ là tuệ minh sát.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 537",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 537",
+   "en": "Here sīla is the fourfold purified morality, samādhi is one-pointedness of mind, and paññā is insight-wisdom.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -i, biến cách như “gahapati” (DPD).",
+    "DPD tách hai mục nghĩa; mục 1 là nghĩa dùng trong thiền."
+   ],
+   "en": [
+    "Masculine i-stem noun, declined like “gahapati” (DPD).",
+    "DPD lists two senses; sense 1 is the one used in meditation."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “gahapati”",
+    "en": "Masculine, declined like “gahapati”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "samādhi",
+      "samādhayo, samādhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "samādhiṃ",
+      "samādhayo, samādhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "samādhinā",
+      "samādhibhi, samādhībhi, samādhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "samādhino, samādhissa",
+      "samādhinaṃ, samādhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "samādhito, samādhinā, samādhimhā, samādhismā",
+      "samādhibhi, samādhībhi, samādhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "samādhino, samādhissa",
+      "samādhinaṃ, samādhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "samādhimhi, samādhismiṃ",
+      "samādhisu, samādhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "samādhi, samādhe",
+      "samādhayo, samādhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "samādhi: cách 1 (paṭhamā), số ít, giống đực; là vị ngữ của “ayaṃ”.",
+    "en": "samādhi: nominative singular masculine; predicate of “ayaṃ”."
+   },
+   {
+    "vi": "samādhi: cách 1, số ít; “cittekaggatā” giải thích nó.",
+    "en": "samādhi: nominative singular; “cittekaggatā” explains it."
+   }
+  ]
+ }
+}

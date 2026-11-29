@@ -1,0 +1,165 @@
+{
+ "id": "kamacchanda",
+ "lemma": "kāmacchanda",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-11-30",
+ "ipa": "/kɑːmət͡ʃt͡ʃʰən̪d̪ə/",
+ "hint_vi": "",
+ "syllables": "kā·mac·chan·da",
+ "pos": {
+  "vi": "danh từ ghép, giống đực",
+  "en": "compound noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự ham muốn dục lạc; dục tham; xung động hướng tới dục trần.",
+   "en": "interest in sensual pleasure; sensual desire; sensual impulse",
+   "src": "dpd",
+   "tag": "kāmacchanda",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: kāma + chanda (dục + ý muốn); thường đi với vị trí cách (+loc).",
+  "en": "DPD: kāma + chanda (sense pleasure + desire); often with the locative (+loc)."
+ },
+ "related": [
+  {
+   "pali": "kāma",
+   "vi": "dục",
+   "en": "sense desire"
+  },
+  {
+   "pali": "chanda",
+   "vi": "ý muốn",
+   "en": "wish, desire"
+  },
+  {
+   "pali": "nīvaraṇa",
+   "vi": "triền cái",
+   "en": "hindrance"
+  },
+  {
+   "pali": "byāpāda",
+   "vi": "ác ý",
+   "en": "ill will"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Kāmacchando, bhikkhave, āvaraṇo nīvaraṇo cetaso upakkileso paññāya dubbalīkaraṇo.",
+   "vi": "Này các tỳ khưu, dục tham là sự ngăn che, là triền cái, là tùy phiền não của tâm, làm yếu tuệ.",
+   "ref_vi": "Saṃyuttanikāya, Nīvaraṇasutta (SN 46.37) (SuttaCentral: SN 46.37), bản VRI/CST4; trang PTS: tập 5, tr. 94",
+   "ref_en": "Saṃyuttanikāya, Nīvaraṇa-sutta (SN 46.37) (SuttaCentral SN 46.37), VRI/CST4 edition; PTS page: vol. 5, p. 94",
+   "en": "Sensual desire, mendicants, is a screen, a hindrance, a corruption of the mind that weakens wisdom.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Kāmacchandoti pañcakāmaguṇikarāgo.",
+   "vi": "“Kāmacchanda” là lòng tham luyến năm dục trần.",
+   "ref_vi": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Mahāvagga, bản VRI/CST4; trang PTS: tập 3, tr. 263",
+   "ref_en": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Mahāvagga, VRI/CST4 edition; PTS page: vol. 3, p. 263",
+   "en": "“Kāmacchanda” is lust for the five cords of sensual pleasure.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Là triền cái thứ nhất trong năm triền cái.",
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD)."
+   ],
+   "en": [
+    "The first of the five hindrances.",
+    "Masculine a-stem noun, declined like “dhamma” (DPD)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "kāmacchando",
+      "kāmacchandā, kāmacchandāse",
+      "283"
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "kāmacchandaṃ",
+      "kāmacchande",
+      "284"
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "kāmacchandā, kāmacchandena",
+      "kāmacchandebhi, kāmacchandehi",
+      "291"
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "kāmacchandassa, kāmacchandāya",
+      "kāmacchandānaṃ",
+      "301"
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "kāmacchandato, kāmacchandamhā, kāmacchandasmā, kāmacchandā",
+      "kāmacchandato, kāmacchandebhi, kāmacchandehi",
+      "307"
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "kāmacchandassa",
+      "kāmacchandāna, kāmacchandānaṃ",
+      "315"
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "kāmacchandamhi, kāmacchandasmiṃ, kāmacchande",
+      "kāmacchandesu",
+      "319"
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "kāmacchanda, kāmacchandā",
+      "kāmacchandā",
+      "71"
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "kāmacchando: cách 1, số ít, giống đực; theo sau là các danh từ đồng vị “āvaraṇo nīvaraṇo”.",
+    "en": "kāmacchando: nominative singular masculine; followed by the appositives “āvaraṇo nīvaraṇo”."
+   },
+   {
+    "vi": "kāmacchando: cách 1 (trích lại); “pañcakāmaguṇikarāgo” là từ ghép giải thích.",
+    "en": "kāmacchando: quoted nominative; “pañcakāmaguṇikarāgo” is the explanatory compound."
+   }
+  ]
+ }
+}

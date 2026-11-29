@@ -1,0 +1,165 @@
+{
+ "id": "khuppipasa",
+ "lemma": "khuppipāsā",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-16",
+ "ipa": "/kʰuppɪpɑːs̪ɑː/",
+ "hint_vi": "",
+ "syllables": "khup·pi·pā·sā",
+ "pos": {
+  "vi": "danh từ ghép, giống cái",
+  "en": "compound noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "đói và khát.",
+   "en": "hunger and thirst",
+   "src": "dpd",
+   "tag": "khuppipāsā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: khudā + pipāsā (đói + khát); từ ghép dvanda.",
+  "en": "DPD: khudā + pipāsā (hunger + thirst); a dvanda compound."
+ },
+ "related": [
+  {
+   "pali": "khudā",
+   "vi": "cơn đói",
+   "en": "hunger"
+  },
+  {
+   "pali": "pipāsā",
+   "vi": "cơn khát",
+   "en": "thirst"
+  },
+  {
+   "pali": "senā",
+   "vi": "đạo quân",
+   "en": "army"
+  },
+  {
+   "pali": "māra",
+   "vi": "Ma vương",
+   "en": "Māra"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Tatiyā khuppipāsā te, catutthī taṇhā pavuccati.",
+   "vi": "Thứ ba là đói và khát của ngươi; thứ tư được gọi là ái.",
+   "ref_vi": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral: Snp 3.2), bản VRI/CST4; trang PTS: tr. 76",
+   "ref_en": "Suttanipāta, Padhānasutta (Snp 3.2) (SuttaCentral Snp 3.2), VRI/CST4 edition; PTS page: p. 76",
+   "en": "hunger and thirst are the third, and the fourth is said to be craving.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Te khuppipāsāturā viraḷacchāyāyaṃ nisīdiṃsu.",
+   "vi": "Họ bị đói khát hành hạ, ngồi xuống chỗ bóng râm thưa thớt.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 211",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mūlapariyāyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 211",
+   "en": "Afflicted by hunger and thirst, they sat down in the sparse shade.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Từ ghép dvanda giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là đạo quân thứ ba của Māra theo kinh Padhāna."
+   ],
+   "en": [
+    "Feminine dvanda compound, ā-stem, declined like “vedanā” (DPD).",
+    "The third army of Māra in the Padhāna Sutta."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "khuppipāsā",
+      "khuppipāsā, khuppipāsāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "khuppipāsaṃ",
+      "khuppipāsā, khuppipāsāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "khuppipāsā, khuppipāsāya",
+      "khuppipāsābhi, khuppipāsāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "khuppipāsāya",
+      "khuppipāsānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "khuppipāsato, khuppipāsāto, khuppipāsāya",
+      "khuppipāsābhi, khuppipāsāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "khuppipāsāya",
+      "khuppipāsānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "khuppipāsāya, khuppipāsāyaṃ",
+      "khuppipāsāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "khuppipāsa, khuppipāse",
+      "khuppipāsā, khuppipāsāyo, khuppipāse",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "khuppipāsā: cách 1, số ít, giống cái; “tatiyā” (thứ ba) bổ nghĩa.",
+    "en": "khuppipāsā: nominative singular feminine; “tatiyā” (third) qualifies it."
+   },
+   {
+    "vi": "khuppipāsāturā: từ ghép, “bị đói khát hành hạ”, cách 1, số nhiều.",
+    "en": "khuppipāsāturā: compound, “afflicted by hunger and thirst”, nominative plural."
+   }
+  ]
+ }
+}

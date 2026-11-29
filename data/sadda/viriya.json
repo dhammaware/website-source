@@ -1,0 +1,165 @@
+{
+ "id": "viriya",
+ "lemma": "viriya",
+ "status": "approved",
+ "approved_date": "2026-11-24",
+ "publish_date": "2026-12-11",
+ "ipa": "/ʋɪɾɪjə/",
+ "hint_vi": "",
+ "syllables": "vi·ri·ya",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "sự tinh cần; nghị lực; sức mạnh, quyền lực.",
+   "en": "effort; energy; might; power",
+   "src": "dpd",
+   "tag": "vīriya",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √vīr + iya (dạng của sự anh dũng); cũng viết vīriya.",
+  "en": "DPD: √vīr + iya (the manner of a hero); also spelt vīriya."
+ },
+ "related": [
+  {
+   "pali": "padhāna",
+   "vi": "sự nỗ lực",
+   "en": "striving"
+  },
+  {
+   "pali": "vāyāma",
+   "vi": "sự cố gắng",
+   "en": "exertion"
+  },
+  {
+   "pali": "indriya",
+   "vi": "quyền",
+   "en": "faculty"
+  },
+  {
+   "pali": "āraddhavīriya",
+   "vi": "tinh cần đã khởi lên",
+   "en": "energy roused"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idha, bhikkhave, ariyasāvako āraddhavīriyo viharati akusalānaṃ dhammānaṃ pahānāya, kusalānaṃ dhammānaṃ upasampadāya, thāmavā daḷhaparakkamo anikkhittadhuro kusalesu dhammesu – idaṃ vuccati, bhikkhave, vīriyindriyaṃ.",
+   "vi": "Này các tỳ khưu, ở đây vị đệ tử thánh trú với tinh cần đã khởi lên để đoạn trừ các pháp bất thiện và thành tựu các pháp thiện; có sức mạnh, nỗ lực kiên cố, không bỏ gánh nặng trong các pháp thiện. Đó gọi là tấn quyền.",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral: SN 48.9), bản VRI/CST4; trang PTS: tập 5, tr. 197",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta (SN 48.9) (SuttaCentral SN 48.9), VRI/CST4 edition; PTS page: vol. 5, p. 197",
+   "en": "It’s when a noble disciple lives with energy roused up for giving up unskillful qualities and embracing skillful qualities. They’re strong, staunchly vigorous, not slacking off when it comes to developing skillful qualities. This is called the faculty of energy.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Vīriyindriyassa paggahalakkhaṇaṃ.",
+   "vi": "Tấn quyền có đặc tướng là sự nâng đỡ, ra sức.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "The faculty of energy has the characteristic of supporting, exerting.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Hai cách viết viriya và vīriya đều gặp; mục này theo chính tả viriya của lịch."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "Both spellings viriya and vīriya occur; this entry follows the calendar spelling viriya."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "viriyaṃ",
+      "viriyā, viriyāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "viriyaṃ",
+      "viriyāni, viriye",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "viriyā, viriyena",
+      "viriyebhi, viriyehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "viriyassa, viriyāya",
+      "viriyānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "viriyato, viriyamhā, viriyasmā, viriyā",
+      "viriyebhi, viriyehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "viriyassa",
+      "viriyāna, viriyānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "viriyamhi, viriyasmiṃ, viriye",
+      "viriyesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "viriya, viriyaṃ, viriyā",
+      "viriyā, viriyāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "vīriyindriyaṃ: cách 1, số ít, giống trung (từ ghép vīriya + indriya).",
+    "en": "vīriyindriyaṃ: nominative singular neuter (compound vīriya + indriya)."
+   },
+   {
+    "vi": "vīriyindriyassa: cách 6, số ít, giống trung.",
+    "en": "vīriyindriyassa: genitive singular neuter."
+   }
+  ]
+ }
+}
