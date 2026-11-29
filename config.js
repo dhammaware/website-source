@@ -50,6 +50,10 @@ window.SITE = {
     url: ""                             // chỉ điền khi muốn dùng một đường dẫn khác hẳn
   },
 
+  // Tạm gỡ bản macOS khỏi trang Tải về và Hướng dẫn cài trong lúc chờ bản ký số với Apple (Tổng Biên tập dặn 30/11/2026).
+  // Đặt false khi đăng bản macOS đã ký. Không xoá dữ liệu bản macOS bên dưới, không đụng update/latest.json.
+  macPaused: true,
+
   // Mọi bản DhammaKey đã đăng, theo nền tảng và chip; khoá giống update/latest.json.
   // Do tools/release/publish_website.py (kho dhammakey) ghi cùng lúc với latest.json, đừng sửa tay.
   dhammakeyBuilds: {
