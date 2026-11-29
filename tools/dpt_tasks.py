@@ -15,7 +15,10 @@ Ghi ra một tệp SQL để nạp vào D1 (chạy lại được: hàng đã c�
   python3 tools/dpt_tasks.py > /tmp/dpt-tasks.sql
   cd workers/dpt-api && npx wrangler d1 execute dpt --remote --file /tmp/dpt-tasks.sql
 Tệp SQL chỉ chứa chữ kinh vốn đã công khai trên trang; không chứa dữ liệu người dùng.
-Tuỳ chọn: --only dn1,dn2 (chỉ vài bài), --kinds ghep_doan,thieu_viet (chỉ vài loại)."""
+Tuỳ chọn: --only dn1,dn2 (chỉ vài bài), --kinds ghep_doan,thieu_viet (chỉ vài loại), --groups dn,mn (chỉ vài bộ).
+Mặc định chỉ nạp các bộ ghi trong data/dpt/hang-viec-bo.txt (30/11/2026: dn,mn). Lý do: cả kho có hơn 77.000 hàng,
+vượt hạn mức ghi miễn phí mỗi ngày của D1 (100.000 dòng, tính cả chỉ mục); mở thêm bộ nào thì thêm vào tệp ấy,
+mỗi lần một bộ, theo thứ tự Sư chốt."""
 import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -57,10 +60,14 @@ def main(argv):
     only = kinds = None
     if "--only" in argv: only = set(argv[argv.index("--only") + 1].split(","))
     if "--kinds" in argv: kinds = set(argv[argv.index("--kinds") + 1].split(","))
+    gfile = ROOT / "data" / "dpt" / "hang-viec-bo.txt"
+    groups = set(argv[argv.index("--groups") + 1].split(",")) if "--groups" in argv else \
+             (set(re.findall(r"[a-z]+", gfile.read_text("utf-8").split("#")[0])) if gfile.exists() else None)
     pages = sorted((p.parent.name for p in (ROOT / "dpt").glob("*/index.html") if re.match(r"[a-z][a-z\-]*\d", p.parent.name)), key=sort_key)
     out, n, seq = [], 0, 0
     for name in pages:
         if only and name not in only: continue
+        if groups and not only and ORDER[sort_key(name)[0]] not in groups: continue
         h = (ROOT / "dpt" / name / "index.html").read_text("utf-8")
         for row_no, m in enumerate(ROW.finditer(h), 1):
             k = kind_of(m.group(3))
