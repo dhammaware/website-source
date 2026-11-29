@@ -29,6 +29,10 @@ def norm(s):
     s = re.sub(r"-\s*\n\s*", "", s)            # chữ bị ngắt dòng có gạch nối
     return re.sub(r"\s+", " ", s).strip().lower()
 
+def bare(s):
+    """Chỉ giữ chữ cái (bỏ dấu câu, khoảng trắng, số): để ngắt dòng, đầu trang, số chú thích của PDF không làm lệch."""
+    return re.sub(r"[\W\d_]+", "", s)
+
 def owner(uid):
     """Các tập PDF có thể chứa bài này (Tập Yếu chia hai tập: tìm cả hai)."""
     if uid.startswith("pli-tv-pvr"): return ["ttpv_08_Par_I.pdf", "ttpv_09_Par_II.pdf"]
@@ -42,7 +46,7 @@ def owner(uid):
 
 def main():
     dl, out = sys.argv[1], sys.argv[2]; os.makedirs(dl, exist_ok=True)
-    texts = {}
+    texts = {}; bares = {}
     for f in VOLS:
         p = os.path.join(dl, f)
         if not os.path.exists(p):
@@ -52,18 +56,20 @@ def main():
                 print("không tải được", f, e); continue
         subprocess.run(["pdftotext", "-enc", "UTF-8", p, p + ".txt"], check=True)
         texts[f] = norm(open(p + ".txt", encoding="utf-8", errors="replace").read())
+        bares[f] = bare(texts[f])
         print(f, len(texts[f]), "ký tự", flush=True)
     rep, tot, miss = [], 0, 0
     for uid in sorted(u for u in index() if u.startswith("pli-tv") and translator(u) == "Bhikkhu Indacanda"):
         fs = [x for x in owner(uid) if x in texts]
         if not fs: continue
-        f = ", ".join(fs); T = " ".join(texts[x] for x in fs); bad = []
+        f = ", ".join(fs); T = " ".join(texts[x] for x in fs); TB = " ".join(bares[x] for x in fs); bad = []
         for u in vi_units(uid):
             for sent in re.split(r"(?<=[.?!:;])\s+", u["text"]):
                 n = norm(sent)
                 if len(n) < 25: continue
                 tot += 1
                 if n in T: continue
+                if bare(n) in TB: continue   # chỉ khác dấu câu, khoảng trắng, ngắt dòng, số chú thích: coi như khớp
                 # thử bỏ chú thích số và dấu câu cuối trước khi coi là khác
                 n2 = re.sub(r"\(\d+\)|\[\d+\]", "", n).strip(" .,:;")
                 if n2 and n2 in T: continue
@@ -81,6 +87,7 @@ def main():
                  "Câu khác nhau có thể do lỗi số hoá, do bản in đã sửa, hoặc do máy tách chữ PDF (ngắt dòng, chú thích). Người rà soát xem từng câu.\n\n")
         fo.write("".join(rep))
     print("đã so", tot, "câu; chưa thấy", miss)
+    for line in "".join(rep).splitlines()[:40]: print(line)   # vài mẫu để xem ngay trong nhật ký chạy
 
 if __name__ == "__main__":
     main()
