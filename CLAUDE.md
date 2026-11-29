@@ -109,3 +109,11 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
 - Cloudflare phục vụ website từ kho này (dự án `website-source`, loại Workers, địa chỉ xem thử `website-source-ehk.pages.dev`). Tên miền `dhammaware.org` chỉ chuyển sau khi Sư duyệt bản xem thử.
 - Khoá ký, khoá API, mật khẩu không bao giờ nằm trong kho. Bản kê vá DhammaKey (`update/patch-*.json` và `.sig`) do Sư ký.
 - Mỗi commit có dòng `Tài-khoản: tk1`.
+
+## DhammaPāṭha: tài khoản tình nguyện viên (29/11/2026; kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`, đặc tả `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`)
+- Máy chủ là Worker riêng `workers/dpt-api` (D1 `dpt`), chỉ chạy ở `/api/dpt/*` bằng route; dự án website không đổi. Hướng dẫn bật: `workers/dpt-api/README.md`.
+- Trang `/dpt/tinh-nguyen/` (noindex; `_headers` riêng cho Turnstile, đặt SAU khối `/*`). Mọi chữ từ máy chủ đưa vào trang bằng `textContent`.
+- Ba điều giữ cứng: (1) tác giả commit luôn `DhammaWare <dev@dhammaware.org>`, không bao giờ email tình nguyện viên; (2) mã Worker không ghi email, mã đăng nhập, IP ra nhật ký; (3) sao lưu D1 chỉ lên kho công khai ở dạng đã mã hoá `age` trên máy Sư (`kho-ma-nguon-cong-khai` mục 5).
+- Công khai chỉ: đính chính đã chấp nhận + tên hiển thị người rà soát (người dùng tự chọn). Tên người kiểm lượt hai, email, bài thử, số liệu K16, việc bị hoàn lại: không công khai.
+- Hàng việc: `tools/dpt_tasks.py` dựng từ các trang `/dpt/<bài>/`; bước triển khai của Worker tự nạp (hàng đã có giữ nguyên). Đính chính: `dpt-dinh-chinh.yml` kéo về `data/dpt/dinh-chinh/` mỗi ngày 00:35.
+- Kiểm thử trước khi đẩy: `cd workers/dpt-api && npm test && bash test/run-local.sh A && bash test/run-local.sh D`.

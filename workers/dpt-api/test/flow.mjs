@@ -1,0 +1,210 @@
+// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Kiểm thử cả luồng trên máy cục bộ (wrangler dev --local, DEV_MODE=1: không gửi thư thật, không Turnstile thật).
+// Chạy: xem test/run-local.sh. Không dùng với máy chủ thật.
+import assert from 'node:assert/strict';
+
+const BASE = process.env.BASE || 'http://127.0.0.1:8787';
+const ORIGIN = 'https://dhammaware.org';
+const PHASE = process.env.PHASE || 'A';
+let step = 0;
+const ok = (msg) => console.log(`ok ${++step} - ${msg}`);
+
+async function call(path, { method = 'POST', body, cookie, origin = ORIGIN } = {}) {
+  const headers = {};
+  if (method === 'POST') headers['Content-Type'] = 'application/json';
+  if (origin) headers['Origin'] = origin;
+  if (cookie) headers['Cookie'] = cookie;
+  const r = await fetch(BASE + '/api/dpt' + path, { method, headers, body: method === 'POST' ? JSON.stringify(body || {}) : undefined });
+  const data = await r.json();
+  const set = r.headers.get('Set-Cookie');
+  return { status: r.status, data, cookie: set ? set.split(';')[0] : null, headers: r.headers };
+}
+const tokenOf = (link) => link.split('#t=')[1];
+
+async function signIn(email) {
+  const r = await call('/login', { body: { email, turnstile: 'x' } });
+  assert.equal(r.status, 200); assert.ok(r.data.dev, 'chế độ thử phải trả link');
+  const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
+  assert.equal(a.status, 200); assert.ok(a.cookie);
+  // link chỉ dùng một lần
+  const again = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
+  assert.equal(again.data.error, 'token_expired');
+  return a.cookie;
+}
+async function invite(cookie) {
+  const r = await call('/invites', { cookie });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  return r.data.link.split('#moi=')[1];
+}
+async function join(code, name, email) {
+  const r = await call('/register', { body: { invite: code, display_name: name, email, turnstile: 'x', public_name_ack: true } });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
+  assert.equal(a.status, 200);
+  return a.cookie;
+}
+
+async function phaseA() {
+  const h = await call('/health', { method: 'GET' });
+  assert.equal(h.data.phase, 'A'); ok('health');
+
+  const nobody = await call('/login', { body: { email: 'khong-co@vi-du.org', turnstile: 'x' } });
+  assert.equal(nobody.status, 200); assert.equal(nobody.data.dev, undefined); ok('email không có: trả lời như nhau, không gửi gì');
+
+  const noOrigin = await call('/login', { body: { email: 'a@vi-du.org' }, origin: 'https://evil.example' });
+  assert.equal(noOrigin.data.error, 'bad_origin'); ok('chặn yêu cầu từ trang khác');
+
+  const admin = await signIn('qt1@vi-du.org'); ok('Quản trị đăng nhập bằng link một lần');
+  const me = await call('/me', { method: 'GET', cookie: admin });
+  assert.equal(me.data.user.role, 'quan_tri'); assert.equal(me.data.user.can_invite, true); ok('/me');
+  const admin2 = await signIn('qt2@vi-du.org');
+
+  const self = await call('/register', { body: { display_name: 'Người lạ', email: 'la@vi-du.org', turnstile: 'x', public_name_ack: true } });
+  assert.equal(self.data.error, 'invite_required'); ok('giai đoạn A: không tự đăng ký được');
+
+  const code = await invite(admin);
+  const chk = await call('/invite-check', { body: { code } });
+  assert.equal(chk.data.valid, true); ok('kiểm liên kết mời');
+  const bad = await call('/register', { body: { invite: code, display_name: '0912 345 678', email: 'v@vi-du.org', turnstile: 'x', public_name_ack: true } });
+  assert.equal(bad.data.error, 'name_phone');
+  const noAck = await call('/register', { body: { invite: code, display_name: 'Tâm An', email: 'v@vi-du.org', turnstile: 'x' } });
+  assert.equal(noAck.data.error, 'ack_required'); ok('chặn tên như số điện thoại; phải xác nhận tên công khai');
+  const vol = await join(code, 'Tâm An', 'v@vi-du.org'); ok('người được mời vào làm được ngay');
+  const used = await call('/invite-check', { body: { code } });
+  assert.equal(used.data.valid, false); ok('liên kết mời dùng một lần');
+
+  const t1 = await call('/tasks/next', { cookie: vol });
+  assert.equal(t1.data.task.kind, 'ghep_doan'); ok('việc máy nghi ngờ lên trước');
+  const same = await call('/tasks/next', { cookie: vol });
+  assert.equal(same.data.task.id, t1.data.task.id); ok('đang giữ việc thì trả lại đúng việc đó');
+  const other = await call('/tasks/next', { cookie: admin2 });
+  assert.notEqual(other.data.task.id, t1.data.task.id); ok('hai người không nhận trùng một việc');
+  await call(`/tasks/${other.data.task.id}/release`, { cookie: admin2 });
+
+  const noProp = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change' } });
+  assert.equal(noProp.data.error, 'proposal_required');
+  const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: 'Câu 9.3 thuộc hàng sau', note: 'Đối chiếu PTS D.I.50' } });
+  assert.equal(s1.status, 200); ok('gửi đề xuất sửa');
+  const t2 = await call('/tasks/next', { cookie: vol });
+  await call(`/tasks/${t2.data.task.id}/submit`, { cookie: vol, body: { decision: 'keep', note: 'Ghép đúng' } });
+
+  const notRev = await call('/reviews/next', { cookie: vol });
+  assert.equal(notRev.data.error, 'reviewer_only'); ok('người rà soát không kiểm lượt hai');
+
+  const r1 = await call('/reviews/next', { cookie: admin });
+  assert.equal(r1.data.review.proposal, 'Câu 9.3 thuộc hàng sau');
+  assert.equal(r1.data.review.by, undefined); ok('người kiểm thấy đề xuất, không thấy tên người gửi');
+  assert.equal((await call(`/reviews/${r1.data.review.id}`, { cookie: admin, body: { result: 'accept' } })).status, 200);
+  const twice = await call(`/reviews/${r1.data.review.id}`, { cookie: admin2, body: { result: 'return' } });
+  assert.equal(twice.data.error, 'already_decided'); ok('giữ bản sửa; không xét hai lần');
+  const r2 = await call('/reviews/next', { cookie: admin });
+  await call(`/reviews/${r2.data.review.id}`, { cookie: admin, body: { result: 'return', note: 'Còn lệch một câu' } });
+  ok('hoàn lại: việc về hàng chờ');
+
+  // Quản trị gửi đề xuất thì Quản trị khác kiểm, không tự xác nhận
+  const ta = await call('/tasks/next', { cookie: admin });
+  await call(`/tasks/${ta.data.task.id}/submit`, { cookie: admin, body: { decision: 'keep' } });
+  const own = await call('/reviews/next', { cookie: admin });
+  assert.equal(own.data.review, null); ok('người sửa không tự xác nhận bản của mình');
+  const byOther = await call('/reviews/next', { cookie: admin2 });
+  await call(`/reviews/${byOther.data.review.id}`, { cookie: admin2, body: { result: 'accept' } });
+
+  const feed = await call('/corrections?after=0', { method: 'GET', origin: null });
+  assert.equal(feed.data.items.length, 2);
+  const c = feed.data.items[0];
+  assert.equal(c.by_name, 'Tâm An'); assert.equal(c.new_text, 'Câu 9.3 thuộc hàng sau');
+  assert.equal(JSON.stringify(feed.data).includes('@'), false, 'nguồn công khai không có email');
+  ok('nguồn đính chính công khai: chỉ bản đã giữ, có tên hiển thị, không có email');
+  const feed2 = await call(`/corrections?after=${feed.data.last}`, { method: 'GET', origin: null });
+  assert.equal(feed2.data.items.length, 0); ok('đọc tiếp từ mốc');
+
+  const st = await call('/stats', { cookie: vol });
+  assert.equal(st.data.kept, 1); assert.equal(st.data.cap, 20); assert.equal(st.data.today, 2);
+  for (let i = 0; i < 18; i++) {
+    const t = await call('/tasks/next', { cookie: vol });
+    assert.equal(t.status, 200);
+    await call(`/tasks/${t.data.task.id}/submit`, { cookie: vol, body: { decision: 'keep' } });
+  }
+  const capped = await call('/tasks/next', { cookie: vol });
+  assert.equal(capped.data.error, 'daily_cap'); ok('trần 20 việc/ngày cho người mới');
+
+  // 20 việc gần nhất được giữ dưới 60% → tự tạm dừng
+  let returned = 0;
+  for (;;) {
+    const r = await call('/reviews/next', { cookie: admin });
+    if (!r.data.review) break;
+    const res = returned < 12 ? 'return' : 'accept';
+    if (res === 'return') returned++;
+    await call(`/reviews/${r.data.review.id}`, { cookie: admin, body: { result: res } });
+  }
+  const pausedMe = await call('/me', { method: 'GET', cookie: vol });
+  assert.equal(pausedMe.data.user.status, 'paused');
+  const pausedTask = await call('/tasks/next', { cookie: vol });
+  assert.equal(pausedTask.data.error, 'paused'); ok('tự tạm dừng khi tỷ lệ giữ dưới 60%');
+
+  const ov = await call('/admin/overview', { cookie: admin });
+  assert.ok(ov.data.flags.some(f => f.kind === 'tam_dung_ty_le'));
+  assert.equal(JSON.stringify(ov.data).includes('@'), false, 'Quản trị cũng không thấy email');
+  ok('bản tổng quan có điều bất thường, không có email');
+  const notAdmin = await call('/admin/overview', { cookie: admin2 });
+  assert.equal(notAdmin.status, 200);
+
+  // Trách nhiệm dây chuyền: người kiểm duyệt mời, người được mời bị khoá vì phá hoại
+  const rvCode = await invite(admin);
+  const reviewer = await join(rvCode, 'Người Kiểm', 'k@vi-du.org');
+  const rvId = ov.data.volunteers.length + 1;
+  await call(`/admin/volunteers/${rvId}`, { cookie: admin, body: { action: 'promote' } });
+  const rvInvite = await call('/invites', { cookie: reviewer });
+  assert.equal(rvInvite.data.error, 'invite_not_allowed'); ok('giai đoạn A: người kiểm duyệt chưa được mời');
+
+  const volId = ov.data.volunteers.find(v => v.display_name === 'Tâm An').id;
+  await call(`/admin/volunteers/${volId}`, { cookie: admin, body: { action: 'lock', reason: 'pha_hoai' } });
+  const gone = await call('/me', { method: 'GET', cookie: vol });
+  assert.equal(gone.data.user, null); ok('khoá: phiên bị huỷ ngay');
+  const relogin = await call('/login', { body: { email: 'v@vi-du.org', turnstile: 'x' } });
+  assert.equal(relogin.data.dev, undefined); ok('khoá: email đã xoá, không đăng nhập lại được');
+  const feed3 = await call('/corrections?after=0', { method: 'GET', origin: null });
+  assert.ok(feed3.data.items.some(i => i.by_name === 'Tâm An')); ok('khoá: tên trong lịch sử công khai giữ nguyên');
+  const adminMe = await call('/me', { method: 'GET', cookie: admin });
+  assert.equal(adminMe.data.user.can_invite, true); ok('Quản trị không bị dừng quyền mời');
+
+  const out = await call('/logout', { cookie: admin2 });
+  assert.equal((await call('/me', { method: 'GET', cookie: admin2 })).data.user, null); ok('đăng xuất');
+}
+
+async function phaseD() {
+  const h = await call('/health', { method: 'GET' });
+  assert.equal(h.data.phase, 'D');
+  const r = await call('/register', { body: { display_name: 'Tự Đến', email: 'tu@vi-du.org', turnstile: 'x', public_name_ack: true } });
+  assert.equal(r.status, 200);
+  const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
+  const me = await call('/me', { method: 'GET', cookie: a.cookie });
+  assert.equal(me.data.user.status, 'trial'); ok('giai đoạn D: tự đăng ký vào trạng thái thử');
+  const blocked = await call('/tasks/next', { cookie: a.cookie });
+  assert.equal(blocked.data.error, 'quiz_required'); ok('chưa qua bài thử thì chưa nhận việc');
+  const q = await call('/quiz/start', { cookie: a.cookie });
+  assert.equal(q.data.items.length, 10);
+  assert.equal(JSON.stringify(q.data).includes('answer'), false); ok('bài thử 10 việc, không lộ đáp án');
+  // Trong dữ liệu thử, câu hỏi có chữ "[giữ]" là đáp án giữ nguyên.
+  const wrong = Object.fromEntries(q.data.items.map(it => [it.id, it.prompt.includes('[giữ]') ? 'change' : 'keep']));
+  const f1 = await call('/quiz/finish', { cookie: a.cookie, body: { answers: wrong } });
+  assert.equal(f1.data.passed, false);
+  const wait = await call('/quiz/start', { cookie: a.cookie });
+  assert.equal(wait.data.error, 'quiz_wait'); ok('chưa đạt: chờ 24 giờ mới làm lại');
+
+  const r2 = await call('/register', { body: { display_name: 'Người Hai', email: 'hai@vi-du.org', turnstile: 'x', public_name_ack: true } });
+  const b = await call('/auth', { body: { token: tokenOf(r2.data.dev.link) } });
+  const q2 = await call('/quiz/start', { cookie: b.cookie });
+  const right = Object.fromEntries(q2.data.items.map(it => [it.id, it.prompt.includes('[giữ]') ? 'keep' : 'change']));
+  const f2 = await call('/quiz/finish', { cookie: b.cookie, body: { answers: right } });
+  assert.equal(f2.data.passed, true); assert.equal(f2.data.score, 10);
+  assert.equal((await call('/me', { method: 'GET', cookie: b.cookie })).data.user.status, 'active'); ok('đạt bài thử thì tự kích hoạt');
+
+  const r3 = await call('/register', { body: { display_name: 'Người Ba', email: 'ba@vi-du.org', turnstile: 'x', public_name_ack: true } });
+  const c = await call('/auth', { body: { token: tokenOf(r3.data.dev.link) } });
+  assert.equal((await call('/me', { method: 'GET', cookie: c.cookie })).data.user.status, 'paused');
+  ok('tài khoản mới thứ ba cùng một IP trong ngày: tạm dừng, báo Quản trị');
+}
+
+(PHASE === 'D' ? phaseD() : phaseA()).then(() => console.log(`# pass ${step}`)).catch(e => { console.error('not ok', e); process.exit(1); });

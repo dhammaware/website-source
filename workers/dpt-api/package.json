@@ -1,0 +1,13 @@
+{
+  "name": "dpt-api",
+  "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "sh scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.0"
+  }
+}

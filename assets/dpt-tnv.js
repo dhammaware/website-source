@@ -1,0 +1,408 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaPāṭha · trang tình nguyện viên. Gọi máy chủ /api/dpt/* cùng tên miền (cookie HttpOnly, không mật khẩu).
+   Quy tắc: mọi chữ từ máy chủ (tên, kinh, đề xuất) đưa vào trang bằng textContent, không bao giờ innerHTML. */
+(() => {
+  'use strict';
+  const API = '/api/dpt';
+  const T = {
+    vi: {
+      back: 'Mục lục', logout: 'Đăng xuất', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
+      login_h: 'Đăng nhập', login_p: 'Nhập email bạn đã dùng khi nhận lời mời. Chúng tôi gửi một link đăng nhập dùng một lần, hết hạn sau 15 phút. Không có mật khẩu.',
+      email: 'Email', send_link: 'Gửi link đăng nhập',
+      no_invite: 'Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.',
+      reg_h: 'Nhận lời mời', reg_h_self: 'Đăng ký tình nguyện viên', name: 'Tên hiển thị',
+      name_hint: 'Pháp danh hoặc biệt danh đều được. Không dùng email hay số điện thoại.',
+      email_hint: 'Email chỉ dùng để gửi link đăng nhập, không hiện ở đâu.',
+      ack: 'Tôi biết tên hiển thị sẽ hiện công khai cùng các bản sửa được giữ lại.',
+      reg_btn: 'Nhận lời mời', reg_btn_self: 'Đăng ký', invited_by: 'Lời mời của: ',
+      quiz_h: 'Bài thử', quiz_p: 'Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.',
+      quiz_btn: 'Nộp bài', work_h: 'Việc của bạn', no_task: 'Hiện chưa có việc nào cho bạn. Xin cảm ơn.', row: 'hàng',
+      viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bạn thấy hàng này',
+      keep: 'Giữ nguyên (đúng chữ, ghép đúng)', change: 'Cần sửa',
+      proposal: 'Đề xuất sửa (chữ Pāli đúng, hoặc câu nào thuộc hàng nào)', note: 'Lý do, bằng chứng (không bắt buộc)',
+      scope: 'Chỉ sửa chữ Pāli viết sai, lỗi mã, lỗi chính tả, hoặc ghép đoạn lệch. Không sửa lời dịch của người dịch.',
+      submit: 'Gửi', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
+      their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
+      accept: 'Giữ', return: 'Hoàn lại', inv_h: 'Mời người cùng làm', inv_p: 'Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người bạn mời làm được ngay.',
+      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', adm_h: 'Quản trị', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
+      adm_flags: 'Điều cần xem', adm_vols: 'Tình nguyện viên', role: 'Vai trò', status: 'Trạng thái', kept: 'Giữ', acc: 'Chính xác',
+      none: '(chưa có)', resolve: 'Đã xem', promote: 'Nâng lên kiểm duyệt', demote: 'Về rà soát', pause: 'Tạm dừng', unpause: 'Cho làm lại',
+      lock: 'Khoá', lock_ask: 'Lý do khoá: gõ 1 = người ấy yêu cầu, 2 = làm hỏng có chủ ý, 3 = khác', lock_sure: 'Khoá tài khoản này? Email sẽ bị xoá, tên trong lịch sử giữ nguyên.',
+      stop_invite: 'Dừng quyền mời', allow_invite: 'Cho mời lại',
+      kind: { ghep_doan: 'máy nghi ngờ ghép đoạn', thieu_viet: 'Pāli chưa có câu Việt', thieu_pali: 'câu Việt chưa có đoạn Pāli', ra_soat: 'chưa rà soát' },
+      roles: { ra_soat: 'rà soát', kiem_duyet: 'kiểm duyệt', quan_tri: 'quản trị' },
+      states: { active: 'đang làm', paused: 'tạm dừng', locked: 'đã khoá', trial: 'chờ bài thử' },
+      dec: { keep: 'giữ nguyên', change: 'cần sửa' },
+      stats: (s) => `Đã được giữ: ${s.kept} · Hôm nay: ${s.today}${s.cap ? '/' + s.cap : ''} · Chờ kiểm: ${s.pending}`,
+      st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại' },
+      who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
+      sent: 'Nếu email có trong danh sách, link đăng nhập đã được gửi. Xin xem hộp thư (cả mục thư rác).',
+      reg_sent: 'Đã ghi nhận. Link đăng nhập đã được gửi tới email của bạn.',
+      logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.', quiz_pass: (s, n) => `Đạt ${s}/${n}. Bạn bắt đầu làm việc được.`,
+      quiz_fail: (s, n) => `Được ${s}/${n}, chưa đạt. Bạn làm lại được sau 24 giờ.`,
+      err: {
+        token_expired: 'Link đã dùng hoặc đã hết hạn. Xin gửi link mới.', invite_invalid: 'Lời mời đã dùng hoặc đã hết hạn.',
+        invite_required: 'Hiện chỉ nhận tình nguyện viên qua lời mời.', name_phone: 'Tên hiển thị trông như số điện thoại. Xin chọn tên khác.',
+        name_email: 'Tên hiển thị trông như email. Xin chọn tên khác.', name_link: 'Tên hiển thị không dùng địa chỉ trang web.',
+        name_short: 'Tên hiển thị cần ít nhất 2 chữ.', name_long: 'Tên hiển thị tối đa 40 chữ.', name_chars: 'Tên hiển thị có ký tự không dùng được.',
+        email_invalid: 'Email chưa đúng.', ack_required: 'Xin đánh dấu ô đã đọc về tên hiển thị.', too_many: 'Thử nhiều lần quá. Xin chờ một lúc.',
+        turnstile_failed: 'Chưa qua bước kiểm tra chống máy. Xin thử lại.', turnstile_required: 'Xin chờ ô kiểm tra chống máy hiện xong.',
+        daily_cap: 'Hôm nay bạn đã làm đủ số việc cho người mới. Mai làm tiếp được. Xin cảm ơn.', paused: 'Tài khoản đang tạm dừng nhận việc. Quản trị sẽ xem lại.',
+        proposal_required: 'Chọn "Cần sửa" thì xin ghi đề xuất.', not_claimed: 'Việc này đã quá giờ giữ. Xin nhận việc mới.',
+        already_decided: 'Bản này đã có người kiểm.', invite_quota: 'Bạn đã dùng đủ 3 suất mời. Suất mời được trả lại khi người bạn mời có 30 việc được giữ.',
+        invite_paused: 'Quyền mời đang tạm dừng. Quản trị sẽ xem lại.', invite_not_allowed: 'Giai đoạn này chỉ Quản trị mời được.',
+        quiz_wait: 'Bạn làm lại bài thử được sau 24 giờ.', quiz_no_more_tries: 'Bạn đã làm bài thử đủ 3 lần.', quiz_not_ready: 'Bài thử chưa sẵn sàng.',
+        login_required: 'Xin đăng nhập lại.', mail_not_configured: 'Máy chủ chưa sẵn sàng gửi thư.', turnstile_not_configured: 'Máy chủ chưa sẵn sàng.',
+        network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
+      },
+    },
+    en: {
+      back: 'Contents', logout: 'Sign out', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
+      login_h: 'Sign in', login_p: 'Enter the email you used when accepting an invitation. We send a single-use sign-in link that expires in 15 minutes. There is no password.',
+      email: 'Email', send_link: 'Send sign-in link',
+      no_invite: 'No invitation yet? DhammaPāṭha currently takes volunteers by invitation. When sign-up opens, this page will show a form.',
+      reg_h: 'Accept invitation', reg_h_self: 'Volunteer sign-up', name: 'Display name',
+      name_hint: 'A Dhamma name or a nickname is fine. Do not use an email address or a phone number.',
+      email_hint: 'Your email is only used to send sign-in links and is never shown.',
+      ack: 'I understand that my display name will be shown publicly with the corrections that are kept.',
+      reg_btn: 'Accept invitation', reg_btn_self: 'Sign up', invited_by: 'Invitation from: ',
+      quiz_h: 'Short test', quiz_p: 'Ten rows of text. For each, choose "Keep" if the letters and the pairing are right, or "Needs fixing". Eight right answers and you can start.',
+      quiz_btn: 'Submit', work_h: 'Your task', no_task: 'There is no task for you at the moment. Thank you.', row: 'row',
+      viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'This row is',
+      keep: 'Keep as is (right letters, right pairing)', change: 'Needs fixing',
+      proposal: 'Proposed fix (correct Pāli spelling, or which sentence belongs to which row)', note: 'Reason, evidence (optional)',
+      scope: 'Only fix misspelt Pāli, encoding errors, typos, or misaligned rows. Do not change the translator\'s wording.',
+      submit: 'Send', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
+      their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
+      accept: 'Keep', return: 'Send back', inv_h: 'Invite someone', inv_p: 'Each link works once and expires after 7 days. The person you invite can start right away.',
+      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', adm_h: 'Administration', adm_elig: 'Eligible to become checkers (K16)',
+      adm_flags: 'To look at', adm_vols: 'Volunteers', role: 'Role', status: 'Status', kept: 'Kept', acc: 'Accuracy',
+      none: '(none)', resolve: 'Seen', promote: 'Make checker', demote: 'Back to reviewer', pause: 'Pause', unpause: 'Resume',
+      lock: 'Lock', lock_ask: 'Reason: type 1 = they asked, 2 = deliberate damage, 3 = other', lock_sure: 'Lock this account? The email is deleted; the name in the history stays.',
+      stop_invite: 'Stop invitations', allow_invite: 'Allow invitations',
+      kind: { ghep_doan: 'machine suspects pairing', thieu_viet: 'Pāli without Vietnamese', thieu_pali: 'Vietnamese without Pāli', ra_soat: 'not reviewed yet' },
+      roles: { ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' },
+      states: { active: 'active', paused: 'paused', locked: 'locked', trial: 'awaiting test' },
+      dec: { keep: 'keep as is', change: 'needs fixing' },
+      stats: (s) => `Kept: ${s.kept} · Today: ${s.today}${s.cap ? '/' + s.cap : ''} · Awaiting check: ${s.pending}`,
+      st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left' },
+      who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
+      sent: 'If the email is on the list, a sign-in link has been sent. Please check your inbox (and spam).',
+      reg_sent: 'Done. A sign-in link has been sent to your email.',
+      logged: 'Signed in.', thanks: 'Sent. Thank you.', quiz_pass: (s, n) => `${s}/${n}. You can start now.`,
+      quiz_fail: (s, n) => `${s}/${n}, not yet. You can try again after 24 hours.`,
+      err: {
+        token_expired: 'This link was used or has expired. Please request a new one.', invite_invalid: 'This invitation was used or has expired.',
+        invite_required: 'Volunteers are currently accepted by invitation only.', name_phone: 'The display name looks like a phone number. Please choose another.',
+        name_email: 'The display name looks like an email address. Please choose another.', name_link: 'The display name cannot be a web address.',
+        name_short: 'The display name needs at least 2 characters.', name_long: 'The display name can have at most 40 characters.', name_chars: 'The display name has characters that cannot be used.',
+        email_invalid: 'The email is not valid.', ack_required: 'Please tick the box about the display name.', too_many: 'Too many tries. Please wait a while.',
+        turnstile_failed: 'The anti-bot check did not pass. Please try again.', turnstile_required: 'Please wait for the anti-bot check to finish.',
+        daily_cap: 'You have done today\'s number of tasks for new volunteers. You can continue tomorrow. Thank you.', paused: 'This account is paused. An admin will look at it.',
+        proposal_required: 'If you choose "Needs fixing", please write the proposal.', not_claimed: 'Your hold on this task has expired. Please take a new one.',
+        already_decided: 'Someone has already checked this.', invite_quota: 'You have used all 3 invitations. One comes back when a person you invited has 30 kept tasks.',
+        invite_paused: 'Invitations are paused for you. An admin will look at it.', invite_not_allowed: 'At this stage only admins can invite.',
+        quiz_wait: 'You can retake the test after 24 hours.', quiz_no_more_tries: 'You have taken the test 3 times.', quiz_not_ready: 'The test is not ready yet.',
+        login_required: 'Please sign in again.', mail_not_configured: 'The server cannot send email yet.', turnstile_not_configured: 'The server is not ready yet.',
+        network: 'Cannot reach the server.', _: 'Something went wrong. Please try later.',
+      },
+    },
+  };
+  let lang = 'vi';
+  try { if (localStorage.getItem('dw-lang') === 'en') lang = 'en'; } catch (e) {}
+  const L = () => T[lang];
+  const $ = (id) => document.getElementById(id);
+  const show = (id, on = true) => { $(id).hidden = !on; };
+  const setText = (el, s) => { el.textContent = s == null ? '' : String(s); };
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach((el) => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+    setText($('lang'), lang === 'vi' ? 'English' : 'Tiếng Việt');
+  }
+  function say(text, bad) {
+    const m = $('msg'); setText(m, text); m.hidden = !text; m.classList.toggle('bad', !!bad);
+  }
+  const errText = (code) => L().err[code] || L().err._;
+
+  async function api(path, body) {
+    const opt = body === undefined ? { method: 'GET', credentials: 'same-origin' }
+      : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    let r;
+    try { r = await fetch(API + path, opt); } catch (e) { throw new Error('network'); }
+    const d = await r.json().catch(() => ({ ok: false, error: '_' }));
+    if (!r.ok || d.ok === false) throw new Error(d.error || '_');
+    return d;
+  }
+
+  // ---- Turnstile (chống máy); chỉ tải khi máy chủ có khoá trang ----
+  let siteKey = '';
+  const tsTokens = new WeakMap();
+  function mountTurnstile(form) {
+    const box = form.querySelector('[data-ts]');
+    if (!siteKey || !box || box.dataset.done) return;
+    box.dataset.done = '1';
+    const render = () => window.turnstile.render(box, { sitekey: siteKey, language: lang, callback: (t) => tsTokens.set(form, t) });
+    if (window.turnstile) return render();
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true; s.onload = render; document.head.appendChild(s);
+  }
+  const tsToken = (form) => (siteKey ? tsTokens.get(form) || '' : 'x');
+  function resetTurnstile(form) {
+    const box = form.querySelector('[data-ts]');
+    if (siteKey && window.turnstile && box) { try { window.turnstile.reset(box.firstElementChild || box); } catch (e) {} }
+    tsTokens.delete(form);
+  }
+
+  // ---- Đọc #t= (link đăng nhập) và #moi= (lời mời) rồi xoá khỏi thanh địa chỉ ----
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const loginToken = hash.get('t');
+  const inviteCode = hash.get('moi');
+  if (loginToken || inviteCode) history.replaceState(null, '', location.pathname + (location.hash.includes('quan-tri') ? '#quan-tri' : ''));
+
+  let me = null, phase = 'A', signupOpen = false, current = null, currentReview = null;
+  const skipped = [];
+
+  async function start() {
+    applyLang();
+    if (loginToken) {
+      try { await api('/auth', { token: loginToken }); say(L().logged); } catch (e) { say(errText(e.message), true); }
+    }
+    let info;
+    try { info = await api('/me'); } catch (e) { say(errText(e.message), true); return; }
+    me = info.user; phase = info.phase; signupOpen = info.signup_open; siteKey = info.turnstile_site_key || '';
+    render();
+  }
+
+  async function render() {
+    ['v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
+    show('logout', !!me); show('who', !!me);
+    if (!me) {
+      if (inviteCode) return showRegister(true);
+      show('v-login'); mountTurnstile($('f-login'));
+      if (signupOpen) showRegister(false);
+      return;
+    }
+    setText($('who'), L().who(me));
+    if (me.status === 'trial') return loadQuiz();
+    if (me.status === 'paused') { say(errText('paused'), true); return; }
+    show('v-work'); loadTask();
+    if (me.role === 'kiem_duyet' || me.role === 'quan_tri') { show('v-review'); loadReview(); }
+    if (me.can_invite) { show('v-invite'); loadInvites(); }
+    if (me.role === 'quan_tri') { show('v-admin'); loadAdmin(); }
+  }
+
+  async function showRegister(byInvite) {
+    show('v-register');
+    const f = $('f-register');
+    setText(f.querySelector('button[type=submit]'), byInvite ? L().reg_btn : L().reg_btn_self);
+    setText($('v-register').querySelector('h2'), byInvite ? L().reg_h : L().reg_h_self);
+    setText($('reg-by'), '');
+    if (byInvite) {
+      try {
+        const c = await api('/invite-check', { code: inviteCode });
+        if (!c.valid) { say(errText('invite_invalid'), true); show('v-register', false); show('v-login'); mountTurnstile($('f-login')); return; }
+        setText($('reg-by'), L().invited_by + c.by);
+      } catch (e) { say(errText(e.message), true); }
+    }
+    mountTurnstile(f);
+  }
+
+  $('f-login').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const f = ev.target;
+    try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); say(L().sent); }
+    catch (e) { say(errText(e.message), true); }
+    resetTurnstile(f);
+  });
+
+  $('f-register').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const f = ev.target;
+    const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
+    if (inviteCode) body.invite = inviteCode;
+    try { await api('/register', body); say(L().reg_sent); f.reset(); }
+    catch (e) { say(errText(e.message), true); }
+    resetTurnstile(f);
+  });
+
+  $('logout').addEventListener('click', async () => {
+    try { await api('/logout', {}); } catch (e) {}
+    me = null; say(''); render();
+  });
+  $('lang').addEventListener('click', () => {
+    lang = lang === 'vi' ? 'en' : 'vi';
+    try { localStorage.setItem('dw-lang', lang); } catch (e) {}
+    applyLang(); render();
+  });
+
+  // ---- Bài thử ----
+  async function loadQuiz() {
+    show('v-quiz');
+    const ol = $('quiz-items'); ol.replaceChildren();
+    let d;
+    try { d = await api('/quiz/start', {}); } catch (e) { say(errText(e.message), true); show('v-quiz', false); return; }
+    for (const it of d.items) {
+      const li = document.createElement('li');
+      const p = document.createElement('p'); p.className = 'tnv-text'; p.lang = 'pi'; setText(p, it.pali);
+      const v = document.createElement('p'); v.className = 'tnv-text'; v.lang = 'vi'; setText(v, it.vi);
+      const q = document.createElement('p'); q.className = 'tnv-note'; setText(q, it.prompt);
+      const choice = document.createElement('div'); choice.className = 'tnv-row';
+      for (const [val, key] of [['keep', 'keep'], ['change', 'change']]) {
+        const lab = document.createElement('label');
+        const r = document.createElement('input'); r.type = 'radio'; r.name = 'q' + it.id; r.value = val; r.required = true;
+        lab.append(r, ' ', L()[key]); choice.append(lab);
+      }
+      li.append(q, p, v, choice); li.dataset.id = it.id; ol.append(li);
+    }
+  }
+  $('f-quiz').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const answers = {};
+    $('quiz-items').querySelectorAll('li').forEach((li) => {
+      const c = li.querySelector('input:checked'); if (c) answers[li.dataset.id] = c.value;
+    });
+    try {
+      const d = await api('/quiz/finish', { answers });
+      say(d.passed ? L().quiz_pass(d.score, d.total) : L().quiz_fail(d.score, d.total), !d.passed);
+      if (d.passed) { const i = await api('/me'); me = i.user; render(); } else show('v-quiz', false);
+    } catch (e) { say(errText(e.message), true); }
+  });
+
+  // ---- Làm việc ----
+  function fillPair(prefix, t) {
+    const a = $(prefix + '-link'); a.href = '/dpt/' + encodeURIComponent(t.sutta) + '/'; setText(a, t.sutta.toUpperCase().replace(/^([A-Z]+)/, '$1 '));
+    setText($(prefix + '-row'), t.row); setText($(prefix + '-kind'), L().kind[t.kind] || t.kind);
+    setText($(prefix + '-pali'), t.pali); setText($(prefix + '-vi'), t.vi);
+  }
+  async function loadStats() {
+    try { const s = await api('/stats', {}); setText($('stats'), L().stats(s)); } catch (e) {}
+  }
+  async function loadTask() {
+    loadStats();
+    show('task', false); show('task-empty', false);
+    try {
+      const d = await api('/tasks/next', { skip: skipped.slice(-50) });
+      current = d.task;
+      if (!current) return show('task-empty');
+      fillPair('t', current); setText($('t-note'), current.note);
+      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('task');
+    } catch (e) { say(errText(e.message), e.message !== 'daily_cap'); }
+  }
+  $('f-task').addEventListener('change', (ev) => {
+    if (ev.target.name === 'decision') show('prop-wrap', ev.target.value === 'change');
+  });
+  $('f-task').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const f = ev.target;
+    if (!current) return;
+    try {
+      await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.proposal.value, note: f.note.value });
+      say(L().thanks); loadTask();
+    } catch (e) { say(errText(e.message), true); if (e.message === 'not_claimed') loadTask(); }
+  });
+  $('skip').addEventListener('click', async () => {
+    if (!current) return;
+    try { await api(`/tasks/${current.id}/release`, {}); } catch (e) {}
+    skipped.push(current.id);   // nhả cho người khác; mình không nhận lại ngay trong phiên này
+    loadTask();
+  });
+
+  // ---- Kiểm lượt hai ----
+  async function loadReview() {
+    show('rev', false); show('rev-empty', false);
+    try {
+      const d = await api('/reviews/next', {});
+      currentReview = d.review;
+      if (!currentReview) return show('rev-empty');
+      fillPair('r', currentReview.task);
+      setText($('r-decision'), L().dec[currentReview.decision]);
+      show('r-proposal-wrap', !!currentReview.proposal); setText($('r-proposal'), currentReview.proposal);
+      show('r-note-wrap', !!currentReview.note); setText($('r-note'), currentReview.note);
+      $('f-review').reset(); show('rev');
+    } catch (e) { say(errText(e.message), true); }
+  }
+  $('f-review').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!currentReview) return;
+    const result = ev.submitter && ev.submitter.value === 'return' ? 'return' : 'accept';
+    try { await api(`/reviews/${currentReview.id}`, { result, note: ev.target.note.value }); say(L().thanks); }
+    catch (e) { say(errText(e.message), true); }
+    loadReview(); if (me.role === 'quan_tri') loadAdmin();
+  });
+
+  // ---- Mời người ----
+  async function loadInvites() {
+    const ul = $('inv-list'); ul.replaceChildren();
+    try {
+      const d = await api('/invites/list', {});
+      for (const i of d.invites.slice(0, 10)) {
+        const li = document.createElement('li');
+        const day = new Date(i.created_at).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB');
+        setText(li, `${day} · ${i.used_by_name ? '✓ ' + i.used_by_name : (i.expired ? (lang === 'vi' ? 'hết hạn' : 'expired') : (lang === 'vi' ? 'chưa dùng' : 'unused'))}`);
+        ul.append(li);
+      }
+    } catch (e) {}
+  }
+  $('mk-invite').addEventListener('click', async () => {
+    try {
+      const d = await api('/invites', {});
+      $('inv-link').value = d.link; show('inv-link-wrap'); loadInvites();
+    } catch (e) { say(errText(e.message), true); }
+  });
+  $('inv-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('inv-link').value); say(L().copied); } catch (e) { $('inv-link').select(); }
+  });
+
+  // ---- Quản trị ----
+  function button(label, fn) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-2 btn-s'; setText(b, label);
+    b.addEventListener('click', fn); return b;
+  }
+  async function act(id, action, reason) {
+    try { await api(`/admin/volunteers/${id}`, { action, reason }); loadAdmin(); } catch (e) { say(errText(e.message), true); }
+  }
+  async function loadAdmin() {
+    let d;
+    try { d = await api('/admin/overview', {}); } catch (e) { say(errText(e.message), true); return; }
+    const st = $('adm-stats'); st.replaceChildren();
+    for (const [k, label] of Object.entries(L().st)) { const li = document.createElement('li'); setText(li, `${label}: ${d.stats[k]}`); st.append(li); }
+    const el = $('adm-elig'); el.replaceChildren();
+    if (!d.eligible.length) { const li = document.createElement('li'); setText(li, L().none); el.append(li); }
+    for (const e of d.eligible) {
+      const li = document.createElement('li');
+      setText(li, `${e.name} · ${e.k16.kept} · ${Math.round(e.k16.accuracy * 100)}% · ${e.k16.weeks} ${lang === 'vi' ? 'tuần' : 'weeks'} `);
+      li.append(button(L().promote, () => act(e.id, 'promote'))); el.append(li);
+    }
+    const fl = $('adm-flags'); fl.replaceChildren();
+    if (!d.flags.length) { const li = document.createElement('li'); setText(li, L().none); fl.append(li); }
+    for (const f of d.flags) {
+      const li = document.createElement('li');
+      setText(li, `${new Date(f.created_at).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB')} · ${f.display_name || '?'} · ${f.detail || f.kind} `);
+      li.append(button(L().resolve, async () => { try { await api(`/admin/flags/${f.id}/resolve`, {}); loadAdmin(); } catch (e) {} }));
+      fl.append(li);
+    }
+    const tb = $('adm-vols'); tb.replaceChildren();
+    for (const v of d.volunteers) {
+      const tr = document.createElement('tr');
+      const cells = [v.display_name, L().roles[v.role], L().states[v.status] + (v.can_invite ? '' : ' · ✕✉'), v.k16.kept, v.k16.decided ? Math.round(v.k16.accuracy * 100) + '%' : '—'];
+      for (const c of cells) { const td = document.createElement('td'); setText(td, c); tr.append(td); }
+      const td = document.createElement('td'); td.className = 'tnv-acts';
+      if (v.status !== 'locked' && v.id !== me.id) {
+        if (v.role === 'ra_soat') td.append(button(L().promote, () => act(v.id, 'promote')));
+        if (v.role === 'kiem_duyet') td.append(button(L().demote, () => act(v.id, 'demote')));
+        if (v.status === 'paused') td.append(button(L().unpause, () => act(v.id, 'unpause')));
+        else td.append(button(L().pause, () => act(v.id, 'pause')));
+        td.append(button(v.can_invite ? L().stop_invite : L().allow_invite, () => act(v.id, v.can_invite ? 'stop_invite' : 'allow_invite')));
+        td.append(button(L().lock, () => {
+          const r = prompt(L().lock_ask, '1'); if (!r) return;
+          if (!confirm(L().lock_sure)) return;
+          act(v.id, 'lock', ({ 1: 'yeu_cau', 2: 'pha_hoai', 3: 'khac' })[r.trim()] || 'khac');
+        }));
+      }
+      tr.append(td); tb.append(tr);
+    }
+  }
+
+  start();
+})();

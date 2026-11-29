@@ -1,0 +1,561 @@
+// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// DhammaPāṭha — máy chủ nhỏ cho tình nguyện viên (Cloudflare Worker + D1), chỉ chạy ở dhammaware.org/api/dpt/*.
+// Đặc tả: `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`, kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`.
+// Nguyên tắc: không mật khẩu; chỉ lưu tên hiển thị + email; không ai duyệt từng người đăng ký; người sửa không tự
+// xác nhận bản sửa của mình; chỉ đính chính đã chấp nhận mới công khai; không ghi dữ liệu cá nhân ra nhật ký.
+
+import {
+  randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, sessionCookie,
+  clientIp, rateLimit, verifyTurnstile, sendMail, clip,
+} from './lib.js';
+import {
+  LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
+  canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS,
+} from './rules.js';
+
+const PREFIX = '/api/dpt';
+
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      return await route(request, env, ctx);
+    } catch (e) {
+      if (e instanceof HttpError) return fail(e.status, e.code);
+      console.log('loi', e && e.name, e && e.message && String(e.message).slice(0, 200));
+      return fail(500, 'server_error');
+    }
+  },
+  async scheduled(event, env, ctx) {
+    const now = Date.now();
+    await housekeeping(env, now);
+    if (event.cron === env.DIGEST_CRON) await weeklyDigest(env, now);
+  },
+};
+
+async function route(request, env) {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith(PREFIX + '/') && url.pathname !== PREFIX) return fail(404, 'not_found');
+  const path = url.pathname.slice(PREFIX.length).replace(/\/+$/, '') || '/';
+  const method = request.method;
+  const now = Date.now();
+  const phase = (env.PHASE || 'A').toUpperCase();
+
+  // Đọc công khai, không cần đăng nhập.
+  if (method === 'GET' && path === '/health') return json({ ok: true, phase });
+  if (method === 'GET' && path === '/corrections') return corrections(url, env);
+  if (method === 'GET' && path === '/me') {
+    const me = await currentUser(request, env, now);
+    return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
+      turnstile_site_key: env.TURNSTILE_SITE_KEY || '' });
+  }
+
+  if (method !== 'POST') return fail(405, 'method');
+  checkOrigin(request, env);
+  const body = await readJson(request);
+
+  switch (path) {
+    case '/login': return login(request, env, body, now);
+    case '/auth': return auth(env, body, now);
+    case '/logout': return logout(request, env);
+    case '/invite-check': return inviteCheck(env, body, now);
+    case '/register': return register(request, env, body, now, phase);
+  }
+
+  const me = await currentUser(request, env, now);
+  if (!me) return fail(401, 'login_required');
+
+  if (path === '/quiz/start') return quizStart(env, me, now);
+  if (path === '/quiz/finish') return quizFinish(env, me, body, now);
+  if (me.status !== 'active') return fail(403, me.status === 'trial' ? 'quiz_required' : 'paused');
+
+  if (path === '/stats') return myStats(env, me, now);
+  if (path === '/invites') return createInvite(env, me, now, phase);
+  if (path === '/invites/list') return listInvites(env, me, now);
+  if (path === '/tasks/next') return nextTask(env, me, now, body.skip);
+  let m;
+  if ((m = path.match(/^\/tasks\/(\d+)\/submit$/))) return submitTask(env, me, Number(m[1]), body, now);
+  if ((m = path.match(/^\/tasks\/(\d+)\/release$/))) return releaseTask(env, me, Number(m[1]), now);
+  if (path === '/reviews/next') return nextReview(env, me);
+  if ((m = path.match(/^\/reviews\/(\d+)$/))) return decideReview(env, me, Number(m[1]), body, now);
+
+  if (me.role !== 'quan_tri') return fail(403, 'admin_only');
+  if (path === '/admin/overview') return json({ ok: true, ...(await overview(env, now)) });
+  if ((m = path.match(/^\/admin\/volunteers\/(\d+)$/))) return adminVolunteer(env, me, Number(m[1]), body, now);
+  if ((m = path.match(/^\/admin\/flags\/(\d+)\/resolve$/))) {
+    await env.DB.prepare('UPDATE flags SET resolved_at = ? WHERE id = ? AND resolved_at IS NULL').bind(now, Number(m[1])).run();
+    return json({ ok: true });
+  }
+  return fail(404, 'not_found');
+}
+
+// ---------- Phiên đăng nhập ----------
+
+async function currentUser(request, env, now) {
+  const raw = readCookie(request);
+  if (!raw || raw.length > 100) return null;
+  const idHash = await sha256(raw);
+  const row = await env.DB.prepare(
+    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite
+       FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
+  if (!row || row.expires_at < now || row.status === 'locked') return null;
+  if (now - row.refreshed_at > LIMITS.sessionRefreshMs) {   // gia hạn khi đang dùng, tối đa một lần mỗi ngày
+    await env.DB.prepare('UPDATE sessions SET expires_at = ?, refreshed_at = ? WHERE id_hash = ?')
+      .bind(now + LIMITS.sessionTtlMs, now, idHash).run();
+  }
+  return row;
+}
+
+function publicMe(me, phase) {
+  return { id: me.id, name: me.display_name, role: me.role, status: me.status,
+    can_invite: !!me.can_invite && canInvite(me.role, phase) };
+}
+
+async function login(request, env, body, now) {
+  const ip = clientIp(request);
+  await verifyTurnstile(env, body.turnstile, ip);
+  const e = checkEmail(body.email);
+  if (!e.ok) return fail(400, e.code);
+  await rateLimit(env, 'login:ip:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip), LIMITS.loginMailsPerHourIp, 3600000, now);
+  await rateLimit(env, 'login:em:' + await hmac(env.RATE_PEPPER, e.email), LIMITS.loginMailsPerHourEmail, 3600000, now);
+  const v = await env.DB.prepare("SELECT id FROM volunteers WHERE email = ? AND status != 'locked'").bind(e.email).first();
+  let dev = null;
+  if (v) dev = await sendLoginLink(env, v.id, e.email, now);
+  // Trả lời giống nhau dù email có trong hệ thống hay không, để không ai dò được danh sách.
+  return json({ ok: true, ...(dev ? { dev } : {}) });
+}
+
+async function sendLoginLink(env, volunteerId, email, now) {
+  const token = randomToken();
+  await env.DB.prepare('INSERT INTO login_tokens (token_hash, volunteer_id, expires_at) VALUES (?, ?, ?)')
+    .bind(await sha256(token), volunteerId, now + LIMITS.loginTokenTtlMs).run();
+  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
+  const text = [
+    'Link đăng nhập DhammaPāṭha (dùng một lần, hết hạn sau 15 phút):',
+    link, '',
+    'Nếu bạn không yêu cầu, xin bỏ qua thư này.', '',
+    'DhammaPāṭha sign-in link (single use, expires in 15 minutes):',
+    link, '',
+    'If you did not ask for it, please ignore this email.',
+  ].join('\n');
+  const r = await sendMail(env, email, 'DhammaPāṭha: link đăng nhập / sign-in link', text);
+  return r.dev ? { link } : null;
+}
+
+async function auth(env, body, now) {
+  if (typeof body.token !== 'string' || body.token.length < 20 || body.token.length > 100) return fail(400, 'bad_token');
+  const h = await sha256(body.token);
+  const res = await env.DB.prepare(
+    'UPDATE login_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ? RETURNING volunteer_id')
+    .bind(now, h, now).first();
+  if (!res) return fail(400, 'token_expired');
+  const v = await env.DB.prepare('SELECT id, status FROM volunteers WHERE id = ?').bind(res.volunteer_id).first();
+  if (!v || v.status === 'locked') return fail(403, 'locked');
+  const sid = randomToken();
+  await env.DB.prepare('INSERT INTO sessions (id_hash, volunteer_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(await sha256(sid), v.id, now, now + LIMITS.sessionTtlMs, now).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie(sid, Math.floor(LIMITS.sessionTtlMs / 1000)) });
+}
+
+async function logout(request, env) {
+  const raw = readCookie(request);
+  if (raw) await env.DB.prepare('DELETE FROM sessions WHERE id_hash = ?').bind(await sha256(raw)).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
+}
+
+// ---------- Đăng ký: thỉnh mời (cửa 1) và tự đăng ký có bài thử (cửa 2) ----------
+
+async function findInvite(env, code, now) {
+  if (typeof code !== 'string' || code.length < 20 || code.length > 100) return null;
+  return env.DB.prepare(
+    `SELECT i.code_hash, i.created_by, v.display_name AS by_name, v.status AS by_status, v.can_invite
+       FROM invites i JOIN volunteers v ON v.id = i.created_by
+      WHERE i.code_hash = ? AND i.used_by IS NULL AND i.expires_at > ?`).bind(await sha256(code), now).first();
+}
+
+async function inviteCheck(env, body, now) {
+  const inv = await findInvite(env, body.code, now);
+  if (!inv || inv.by_status !== 'active') return json({ ok: true, valid: false });
+  return json({ ok: true, valid: true, by: inv.by_name });
+}
+
+async function register(request, env, body, now, phase) {
+  const ip = clientIp(request);
+  await verifyTurnstile(env, body.turnstile, ip);
+  const n = checkDisplayName(body.display_name);
+  if (!n.ok) return fail(400, n.code);
+  const e = checkEmail(body.email);
+  if (!e.ok) return fail(400, e.code);
+  if (body.public_name_ack !== true) return fail(400, 'ack_required');   // đã đọc: tên hiển thị sẽ công khai
+  await rateLimit(env, 'reg:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.registerPerHourIp, 3600000, now);
+
+  let invite = null;
+  if (body.invite) {
+    invite = await findInvite(env, body.invite, now);
+    if (!invite || invite.by_status !== 'active') return fail(400, 'invite_invalid');
+  } else if (!selfSignupOpen(phase)) {
+    return fail(403, 'invite_required');
+  }
+
+  const existing = await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(e.email).first();
+  if (existing) {
+    // Đã có tài khoản: không dùng lời mời, chỉ gửi lại link đăng nhập (trả lời giống trường hợp mới).
+    let dev = null;
+    if (existing.status !== 'locked') dev = await sendLoginLink(env, existing.id, e.email, now);
+    return json({ ok: true, ...(dev ? { dev } : {}) });
+  }
+
+  // Nhiều tài khoản mới cùng một IP trong một ngày: tài khoản thứ ba trở đi tạm dừng, báo Quản trị.
+  const dayKey = 'regday:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip);
+  const sameIp = await env.DB.prepare('SELECT COUNT(*) AS n FROM rate_events WHERE key = ?').bind(dayKey).first();
+  const tooMany = (sameIp?.n || 0) + 1 >= LIMITS.sameIpSignupsPerDay;
+  const status = tooMany ? 'paused' : (invite ? 'active' : 'trial');
+
+  const v = await env.DB.prepare(
+    `INSERT INTO volunteers (display_name, email, role, status, invited_by, status_note, created_at, activated_at)
+     VALUES (?, ?, 'ra_soat', ?, ?, ?, ?, ?) RETURNING id`)
+    .bind(n.name, e.email, status, invite ? invite.created_by : null, tooMany ? 'nhieu_tai_khoan_cung_ip' : null,
+      now, status === 'active' ? now : null).first();
+  const stmts = [env.DB.prepare('INSERT INTO rate_events (key, at) VALUES (?, ?)').bind(dayKey, now)];
+  if (invite) {
+    stmts.push(env.DB.prepare('UPDATE invites SET used_by = ?, used_at = ? WHERE code_hash = ? AND used_by IS NULL')
+      .bind(v.id, now, invite.code_hash));
+  }
+  if (tooMany) {
+    stmts.push(env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'nhieu_tai_khoan_cung_ip', ?, ?)")
+      .bind(v.id, `Tài khoản mới thứ ${(sameIp?.n || 0) + 1} từ cùng một địa chỉ trong ngày ${vnDayKey(now)}`, now));
+  }
+  await env.DB.batch(stmts);
+  const dev = await sendLoginLink(env, v.id, e.email, now);
+  return json({ ok: true, ...(dev ? { dev } : {}) });
+}
+
+async function createInvite(env, me, now, phase) {
+  if (!canInvite(me.role, phase)) return fail(403, 'invite_not_allowed');
+  if (!me.can_invite) return fail(403, 'invite_paused');
+  if (me.role !== 'quan_tri') {
+    const used = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM invites i
+        WHERE i.created_by = ? AND (
+          (i.used_by IS NULL AND i.expires_at > ?) OR
+          (i.used_by IS NOT NULL AND (SELECT COUNT(*) FROM submissions s WHERE s.volunteer_id = i.used_by AND s.status = 'accepted') < ?))`)
+      .bind(me.id, now, LIMITS.inviteReleaseKept).first();
+    if ((used?.n || 0) >= LIMITS.inviteQuotaReviewer) return fail(403, 'invite_quota');
+  }
+  const code = randomToken();
+  await env.DB.prepare('INSERT INTO invites (code_hash, created_by, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .bind(await sha256(code), me.id, now, now + LIMITS.inviteTtlMs).run();
+  return json({ ok: true, link: `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#moi=${code}`, expires_at: now + LIMITS.inviteTtlMs });
+}
+
+async function listInvites(env, me, now) {
+  const r = await env.DB.prepare(
+    `SELECT i.created_at, i.expires_at, i.used_at, v.display_name AS used_by_name
+       FROM invites i LEFT JOIN volunteers v ON v.id = i.used_by WHERE i.created_by = ? ORDER BY i.created_at DESC LIMIT 50`)
+    .bind(me.id).all();
+  return json({ ok: true, invites: r.results.map(x => ({ ...x, expired: !x.used_at && x.expires_at < now })) });
+}
+
+// ---------- Bài thử (cửa 2) ----------
+
+async function quizStart(env, me, now) {
+  if (me.status !== 'trial') return fail(400, 'quiz_not_needed');
+  const tries = await env.DB.prepare(
+    'SELECT id, item_ids, started_at, finished_at FROM quiz_attempts WHERE volunteer_id = ? ORDER BY started_at DESC').bind(me.id).all();
+  const list = tries.results;
+  const open = list.find(a => !a.finished_at && now - a.started_at < 3600000);
+  let ids;
+  if (open) {
+    ids = JSON.parse(open.item_ids);
+  } else {
+    const finished = list.filter(a => a.finished_at);
+    if (finished.length >= LIMITS.quizMaxTries) return fail(403, 'quiz_no_more_tries');
+    if (finished.length && now - finished[0].finished_at < LIMITS.quizRetryMs) return fail(429, 'quiz_wait');
+    const pick = await env.DB.prepare('SELECT id FROM quiz_items WHERE active = 1 ORDER BY RANDOM() LIMIT ?').bind(LIMITS.quizSize).all();
+    if (pick.results.length < LIMITS.quizSize) return fail(503, 'quiz_not_ready');
+    ids = pick.results.map(r => r.id);
+    await env.DB.prepare('INSERT INTO quiz_attempts (volunteer_id, item_ids, started_at) VALUES (?, ?, ?)')
+      .bind(me.id, JSON.stringify(ids), now).run();
+  }
+  const items = await env.DB.prepare(
+    `SELECT id, pali, vi, prompt FROM quiz_items WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
+  return json({ ok: true, items: items.results });   // không gửi đáp án
+}
+
+async function quizFinish(env, me, body, now) {
+  if (me.status !== 'trial') return fail(400, 'quiz_not_needed');
+  const a = await env.DB.prepare(
+    'SELECT id, item_ids FROM quiz_attempts WHERE volunteer_id = ? AND finished_at IS NULL ORDER BY started_at DESC LIMIT 1')
+    .bind(me.id).first();
+  if (!a) return fail(400, 'quiz_not_started');
+  const ids = JSON.parse(a.item_ids);
+  const items = await env.DB.prepare(
+    `SELECT id, answer FROM quiz_items WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
+  const { score, passed } = gradeQuiz(items.results, body.answers || {});
+  const stmts = [env.DB.prepare('UPDATE quiz_attempts SET score = ?, finished_at = ? WHERE id = ?').bind(score, now, a.id)];
+  if (passed) stmts.push(env.DB.prepare("UPDATE volunteers SET status = 'active', activated_at = ? WHERE id = ? AND status = 'trial'").bind(now, me.id));
+  await env.DB.batch(stmts);
+  return json({ ok: true, score, total: ids.length, passed });   // không báo đúng sai từng câu
+}
+
+// ---------- Hàng việc ----------
+
+async function keptCount(env, id) {
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status = 'accepted'").bind(id).first();
+  return r?.n || 0;
+}
+async function todayCount(env, id, now) {
+  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND created_at >= ?')
+    .bind(id, vnDayStart(now)).first();
+  return r?.n || 0;
+}
+
+async function myStats(env, me, now) {
+  const kept = await keptCount(env, me.id);
+  const today = await todayCount(env, me.id, now);
+  const cap = dailyCap(kept);
+  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status = 'pending'").bind(me.id).first();
+  return json({ ok: true, kept, today, cap: cap === Infinity ? null : cap, pending: pending?.n || 0 });
+}
+
+function taskView(t) {
+  return { id: t.id, sutta: t.sutta, row_no: t.row_no, row: t.row_label, kind: t.kind, pali: t.pali, vi: t.vi, note: t.machine_note,
+    claim_expires: t.claim_expires };
+}
+
+async function nextTask(env, me, now, skipRaw) {
+  // Các việc người này vừa bấm "Để người khác xem" trong phiên trình duyệt (tối đa 50), để không nhận lại ngay.
+  const skip = Array.isArray(skipRaw) ? skipRaw.filter(Number.isInteger).slice(0, 50) : [];
+  const skipSql = skip.length ? ` AND id NOT IN (${skip.map(() => '?').join(',')})` : '';
+  const held = await env.DB.prepare("SELECT * FROM tasks WHERE status = 'claimed' AND claimed_by = ? AND claim_expires > ? LIMIT 1")
+    .bind(me.id, now).first();
+  if (held) return json({ ok: true, task: taskView(held) });
+  const kept = await keptCount(env, me.id);
+  if (await todayCount(env, me.id, now) >= dailyCap(kept)) return fail(429, 'daily_cap');
+  for (let tries = 0; tries < 3; tries++) {
+    const cands = await env.DB.prepare(
+      `SELECT id FROM tasks
+        WHERE (status = 'open' OR (status = 'claimed' AND claim_expires < ?))
+          AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${skipSql}
+        ORDER BY priority DESC, id LIMIT 5`).bind(now, me.id, ...skip).all();
+    if (!cands.results.length) return json({ ok: true, task: null });
+    for (const c of cands.results) {
+      const t = await env.DB.prepare(
+        `UPDATE tasks SET status = 'claimed', claimed_by = ?, claim_expires = ?, updated_at = ?
+          WHERE id = ? AND (status = 'open' OR (status = 'claimed' AND claim_expires < ?)) RETURNING *`)
+        .bind(me.id, now + LIMITS.claimTtlMs, now, c.id, now).first();
+      if (t) return json({ ok: true, task: taskView(t) });
+    }
+  }
+  return fail(409, 'busy');
+}
+
+async function releaseTask(env, me, id, now) {
+  await env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND claimed_by = ? AND status = 'claimed'")
+    .bind(now, id, me.id).run();
+  return json({ ok: true });
+}
+
+async function submitTask(env, me, id, body, now) {
+  const decision = body.decision;
+  if (decision !== 'keep' && decision !== 'change') return fail(400, 'bad_decision');
+  const proposal = clip(body.proposal, 2000);
+  const note = clip(body.note, 1000);
+  if (decision === 'change' && !proposal) return fail(400, 'proposal_required');
+  const t = await env.DB.prepare(
+    "UPDATE tasks SET status = 'submitted', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND status = 'claimed' AND claimed_by = ? RETURNING id")
+    .bind(now, id, me.id).first();
+  if (!t) return fail(409, 'not_claimed');
+  await env.DB.prepare('INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, me.id, decision, decision === 'change' ? proposal : null, note, now).run();
+  return json({ ok: true });
+}
+
+// ---------- Kiểm lượt hai ----------
+
+async function nextReview(env, me) {
+  if (!canReview(me.role)) return fail(403, 'reviewer_only');
+  const s = await env.DB.prepare(
+    `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note
+       FROM submissions s JOIN tasks t ON t.id = s.task_id
+      WHERE s.status = 'pending' AND s.volunteer_id != ? ORDER BY s.created_at LIMIT 1`).bind(me.id).first();
+  if (!s) return json({ ok: true, review: null });
+  return json({ ok: true, review: {
+    id: s.id, decision: s.decision, proposal: s.proposal, note: s.note,
+    task: { sutta: s.sutta, row_no: s.row_no, row: s.row_label, kind: s.kind, pali: s.pali, vi: s.vi, note: s.machine_note } } });
+}
+
+async function decideReview(env, me, id, body, now) {
+  if (!canReview(me.role)) return fail(403, 'reviewer_only');
+  const result = body.result;
+  if (result !== 'accept' && result !== 'return') return fail(400, 'bad_result');
+  const note = clip(body.note, 1000);
+  const s = await env.DB.prepare(
+    `UPDATE submissions SET status = ?, reviewer_id = ?, review_note = ?, reviewed_at = ?
+      WHERE id = ? AND status = 'pending' AND volunteer_id != ? RETURNING *`)
+    .bind(result === 'accept' ? 'accepted' : 'returned', me.id, note, now, id, me.id).first();
+  if (!s) return fail(409, 'already_decided');
+  const t = await env.DB.prepare('SELECT * FROM tasks WHERE id = ?').bind(s.task_id).first();
+  if (result === 'accept') {
+    const by = await env.DB.prepare('SELECT display_name FROM volunteers WHERE id = ?').bind(s.volunteer_id).first();
+    await env.DB.batch([
+      env.DB.prepare("UPDATE tasks SET status = 'done', updated_at = ? WHERE id = ?").bind(now, t.id),
+      env.DB.prepare(
+        `INSERT INTO corrections (submission_id, sutta, row_no, row_label, kind, decision, old_text, new_text, note, by_name, accepted_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(s.id, t.sutta, t.row_no, t.row_label, t.kind, s.decision, null, s.proposal, s.note,
+          by.display_name, now),
+    ]);
+  } else {
+    // "Hoàn lại": đưa việc về hàng chờ, lịch sử giữ nguyên, không xoá.
+    await env.DB.prepare("UPDATE tasks SET status = 'open', updated_at = ? WHERE id = ? AND status = 'submitted'").bind(now, t.id).run();
+  }
+  await checkAccuracy(env, s.volunteer_id, now);
+  return json({ ok: true });
+}
+
+async function checkAccuracy(env, volunteerId, now) {
+  const r = await env.DB.prepare(
+    `SELECT status FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned') ORDER BY reviewed_at DESC LIMIT ?`)
+    .bind(volunteerId, LIMITS.pauseWindow).all();
+  if (!shouldPause(r.results.map(x => x.status === 'accepted'))) return;
+  const v = await env.DB.prepare("UPDATE volunteers SET status = 'paused', status_note = 'tam_dung_ty_le' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id")
+    .bind(volunteerId).first();
+  if (v) {
+    await env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'tam_dung_ty_le', ?, ?)")
+      .bind(volunteerId, `Dưới ${LIMITS.pauseBelow * 100}% trong ${LIMITS.pauseWindow} việc gần nhất`, now).run();
+  }
+}
+
+// ---------- Quản trị ----------
+
+async function overview(env, now) {
+  const vols = (await env.DB.prepare(
+    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at FROM volunteers ORDER BY id').all()).results;
+  const decided = (await env.DB.prepare(
+    "SELECT volunteer_id, status, reviewed_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
+  const byVol = new Map();
+  for (const d of decided) {
+    if (!byVol.has(d.volunteer_id)) byVol.set(d.volunteer_id, []);
+    byVol.get(d.volunteer_id).push({ accepted: d.status === 'accepted', at: d.reviewed_at });
+  }
+  const volunteers = vols.map(v => ({ ...v, k16: k16(byVol.get(v.id) || [], now) }));
+  const week = now - 7 * DAY_MS;
+  const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).first())?.n || 0;
+  const stats = {
+    volunteers_active: volunteers.filter(v => v.status === 'active').length,
+    new_this_week: volunteers.filter(v => v.created_at > week).length,
+    accepted_week: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'accepted' AND reviewed_at > ?", week),
+    returned_week: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'returned' AND reviewed_at > ?", week),
+    pending_reviews: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'pending'"),
+    tasks_open: await q("SELECT COUNT(*) AS n FROM tasks WHERE status != 'done'"),
+    tasks_done: await q("SELECT COUNT(*) AS n FROM tasks WHERE status = 'done'"),
+  };
+  const flags = (await env.DB.prepare(
+    `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
+      WHERE f.resolved_at IS NULL ORDER BY f.created_at DESC LIMIT 100`).all()).results;
+  return {
+    stats, flags,
+    eligible: volunteers.filter(v => v.role === 'ra_soat' && v.status === 'active' && v.k16.eligible).map(v => ({ id: v.id, name: v.display_name, k16: v.k16 })),
+    volunteers,   // không có email: Quản trị không cần liên hệ riêng
+  };
+}
+
+async function adminVolunteer(env, me, id, body, now) {
+  const action = body.action;
+  const v = await env.DB.prepare('SELECT id, role, status, invited_by FROM volunteers WHERE id = ?').bind(id).first();
+  if (!v) return fail(404, 'not_found');
+  if (v.id === me.id && action !== 'allow_invite') return fail(400, 'not_self');
+  const set = (sql, ...b) => env.DB.prepare(sql).bind(...b).run();
+  switch (action) {
+    case 'promote': await set("UPDATE volunteers SET role = 'kiem_duyet' WHERE id = ? AND role = 'ra_soat'", id); break;
+    case 'demote': await set("UPDATE volunteers SET role = 'ra_soat' WHERE id = ? AND role = 'kiem_duyet'", id); break;
+    case 'make_admin': await set("UPDATE volunteers SET role = 'quan_tri' WHERE id = ? AND status = 'active'", id); break;
+    case 'pause': await set("UPDATE volunteers SET status = 'paused', status_note = ? WHERE id = ? AND status IN ('active','trial')", clip(body.reason, 200), id); break;
+    case 'unpause': await set("UPDATE volunteers SET status = 'active', status_note = NULL, activated_at = COALESCE(activated_at, ?) WHERE id = ? AND status = 'paused'", now, id); break;
+    case 'allow_invite': await set('UPDATE volunteers SET can_invite = 1 WHERE id = ?', id); break;
+    case 'stop_invite': await set('UPDATE volunteers SET can_invite = 0 WHERE id = ?', id); break;
+    case 'lock': await lockVolunteer(env, v, body.reason, now); break;
+    default: return fail(400, 'bad_action');
+  }
+  return json({ ok: true });
+}
+
+// Khoá (không xoá): huỷ mọi phiên và mã đăng nhập, xoá email; giữ tên hiển thị và lịch sử đã công khai.
+async function lockVolunteer(env, v, reason, now) {
+  const r = ['yeu_cau', 'pha_hoai', 'khac'].includes(reason) ? reason : 'khac';
+  await env.DB.batch([
+    env.DB.prepare("UPDATE volunteers SET status = 'locked', email = NULL, lock_reason = ?, locked_at = ?, can_invite = 0 WHERE id = ?").bind(r, now, v.id),
+    env.DB.prepare('DELETE FROM sessions WHERE volunteer_id = ?').bind(v.id),
+    env.DB.prepare('DELETE FROM login_tokens WHERE volunteer_id = ?').bind(v.id),
+    env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed'").bind(now, v.id),
+    env.DB.prepare('UPDATE invites SET expires_at = ? WHERE created_by = ? AND used_by IS NULL').bind(now, v.id),
+  ]);
+  // Trách nhiệm dây chuyền: người được mời bị khoá vì phá hoại → quyền mời của người giới thiệu tạm dừng;
+  // người giới thiệu có từ 2 người như vậy → tài khoản tạm dừng. Cả hai chờ Quản trị xem, không công khai.
+  if (r === 'pha_hoai' && v.invited_by) {
+    const inviter = v.invited_by;
+    await env.DB.batch([
+      // Quản trị không bị dừng quyền mời (Quản trị tự xem lại); chỉ áp cho người kiểm duyệt.
+      env.DB.prepare("UPDATE volunteers SET can_invite = 0 WHERE id = ? AND role != 'quan_tri'").bind(inviter),
+      env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'dung_quyen_moi', 'Người được mời bị khoá vì làm hỏng có chủ ý', ?)").bind(inviter, now),
+    ]);
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM volunteers WHERE invited_by = ? AND status = 'locked' AND lock_reason = 'pha_hoai'").bind(inviter).first();
+    if ((n?.n || 0) >= LIMITS.lockedInviteesPause) {
+      const p = await env.DB.prepare("UPDATE volunteers SET status = 'paused', status_note = 'nguoi_moi_bi_khoa' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id").bind(inviter).first();
+      if (p) await env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'nguoi_moi_bi_khoa', ?, ?)")
+        .bind(inviter, `${n.n} người được mời bị khoá vì làm hỏng có chủ ý`, now).run();
+    }
+  }
+}
+
+// ---------- Đính chính công khai (Actions của kho website kéo về) ----------
+
+async function corrections(url, env) {
+  const after = Math.max(0, parseInt(url.searchParams.get('after') || '0', 10) || 0);
+  const limit = Math.min(500, Math.max(1, parseInt(url.searchParams.get('limit') || '500', 10) || 500));
+  const r = await env.DB.prepare(
+    `SELECT id, sutta, row_no, row_label, kind, decision, old_text, new_text, note, by_name, accepted_at
+       FROM corrections WHERE id > ? ORDER BY id LIMIT ?`).bind(after, limit).all();
+  const items = r.results;
+  return json({ ok: true, items, last: items.length ? items[items.length - 1].id : after }, 200,
+    { 'Cache-Control': 'public, max-age=60', 'Access-Control-Allow-Origin': '*' });
+}
+
+// ---------- Việc định kỳ ----------
+
+async function housekeeping(env, now) {
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM rate_events WHERE at < ?').bind(now - 2 * DAY_MS),
+    env.DB.prepare('DELETE FROM login_tokens WHERE expires_at < ?').bind(now - DAY_MS),
+    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
+    env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE status = 'claimed' AND claim_expires < ?").bind(now, now),
+  ]);
+}
+
+export function digestText(o) {
+  const s = o.stats;
+  const rate = s.accepted_week + s.returned_week ? Math.round(100 * s.accepted_week / (s.accepted_week + s.returned_week)) + '%' : '—';
+  const lines = [
+    'DhammaPāṭha — tóm tắt tuần', '',
+    `Tình nguyện viên đang làm: ${s.volunteers_active} (mới trong tuần: ${s.new_this_week})`,
+    `Việc được giữ trong tuần: ${s.accepted_week}; hoàn lại: ${s.returned_week}; tỷ lệ giữ: ${rate}`,
+    `Chờ kiểm lượt hai: ${s.pending_reviews}`,
+    `Hàng việc: ${s.tasks_done} xong, ${s.tasks_open} còn lại`, '',
+    'Đủ điều kiện xét lên kiểm duyệt (K16):',
+    ...(o.eligible.length ? o.eligible.map(e => `- ${e.name}: ${e.k16.kept} việc giữ, ${Math.round(e.k16.accuracy * 100)}%, ${e.k16.weeks} tuần`) : ['- (chưa có)']),
+    '', 'Điều cần xem:',
+    ...(o.flags.length ? o.flags.map(f => `- ${f.display_name || '?'}: ${f.detail || f.kind}`) : ['- (không có)']),
+    '', 'Xem và quyết ở: https://dhammaware.org/dpt/tinh-nguyen/#quan-tri',
+  ];
+  return lines.join('\n');
+}
+
+async function weeklyDigest(env, now) {
+  const o = await overview(env, now);
+  const admins = (await env.DB.prepare("SELECT email FROM volunteers WHERE role = 'quan_tri' AND status = 'active' AND email IS NOT NULL").all()).results;
+  const text = digestText(o);
+  for (const a of admins) {
+    try { await sendMail(env, a.email, 'DhammaPāṭha: tóm tắt tuần', text); } catch (e) { console.log('digest_mail_failed'); }
+  }
+}

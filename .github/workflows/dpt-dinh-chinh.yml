@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Mỗi ngày kéo các đính chính DhammaPāṭha ĐÃ CHẤP NHẬN (người rà soát + người kiểm lượt hai) về data/dpt/dinh-chinh/.
+# Kéo từ đường công khai /api/dpt/corrections: không có email, không cần khoá bí mật nào (kế hoạch đăng ký 1.2, mục 9.3).
+# Tác giả commit luôn là DhammaWare <dev@dhammaware.org>, không bao giờ là email tình nguyện viên.
+name: dpt-dinh-chinh
+on:
+  schedule:
+    - cron: "35 17 * * *"   # 17:35 UTC = 00:35 giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dpt-dinh-chinh
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kéo đính chính đã chấp nhận
+        run: python3 tools/dpt_pull_corrections.py
+      - name: Commit nếu có thay đổi
+        run: |
+          if [ -n "$(git status --porcelain data/dpt)" ]; then
+            git config user.name "DhammaWare"
+            git config user.email "dev@dhammaware.org"
+            git add data/dpt
+            git commit -m "DhammaPāṭha: đính chính đã chấp nhận (tự động)" -m "Tài-khoản: tk1"
+            git push origin HEAD:main
+          else
+            echo "Không có đính chính mới."
+          fi

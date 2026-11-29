@@ -1,0 +1,37 @@
+// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// DhammaPāṭha — Worker tài khoản tình nguyện viên. Chỉ chạy ở /api/dpt/* của dhammaware.org (route ưu tiên hơn
+// Custom Domain của dự án website, nên trang web không bị đụng tới). Khoá bí mật KHÔNG để ở đây:
+//   npx wrangler secret put TURNSTILE_SECRET | BREVO_API_KEY | RATE_PEPPER
+{
+  "name": "dpt-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "dhammaware.org/api/dpt/*", "zone_name": "dhammaware.org" },
+    { "pattern": "www.dhammaware.org/api/dpt/*", "zone_name": "dhammaware.org" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dpt",
+      // Mã nhận dạng cơ sở dữ liệu không phải bí mật (muốn đọc phải có quyền tài khoản Cloudflare).
+      // Tổng Biên tập tạo D1 tên "dpt" rồi ghi mã vào đây.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["15 1 * * 1", "20 18 * * *"] },
+  "vars": {
+    "PHASE": "A",
+    "SITE_ORIGIN": "https://dhammaware.org",
+    "ALLOWED_ORIGINS": "https://dhammaware.org,https://www.dhammaware.org",
+    "MAIL_FROM": "noreply@dhammaware.org",
+    "DIGEST_CRON": "15 1 * * 1",
+    "TURNSTILE_SITE_KEY": "",
+    "DEV_MODE": "0"
+  },
+  "observability": { "enabled": true }
+}
