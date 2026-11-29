@@ -46,6 +46,7 @@ const ICON = {
 /* ============ NỘI DUNG ============ */
 const T = {
 vi:{
+  skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
   nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp"},
   pt:{
@@ -465,6 +466,7 @@ vi:{
 },
 
 en:{
+  skipT:"Skip to content",
   skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
   nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ"},
   pt:{
@@ -914,6 +916,8 @@ document.addEventListener("click", e => {
   if(!e.target.closest("#skin-menu")) toggleSkinMenu(false);
 });
 document.addEventListener("keydown", e => { if(e.key === "Escape") toggleSkinMenu(false); });
+// "Bỏ qua tới nội dung": đưa tiêu điểm vào phần chính mà không đổi #hash (trang dùng #hash để điều hướng)
+document.getElementById("skip")?.addEventListener("click", e => { e.preventDefault(); const m = $("#app"); if(m) m.focus(); });
 applySkin();
 
 /* ============ NGÔN NGỮ ============ */
@@ -1580,6 +1584,7 @@ function render(keepScroll){
   if(h === "dhammasadda"){ location.replace(lang === "en" ? "/en/sadda/" : "/sadda/"); return; }
   if(!(h in VIEWS)) h = "";
   const [fn, navKey] = VIEWS[h];
+  const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
   $("#nav").innerHTML = Object.entries(t.nav).map(([k,v]) => `<a href="#${ROUTE_OF[k]}" title="${esc(v)}" aria-label="${esc(v)}" ${k===navKey?'aria-current="page"':''}>${MI[k]}<span class="t">${esc(v)}</span></a>`).join("");
   renderSkinMenu(); renderReadMenu();
   const cur = $("#nav a[aria-current]"), nv = $("#nav");
