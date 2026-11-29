@@ -18,8 +18,8 @@
       "binding": "DB",
       "database_name": "dpt",
       // Mã nhận dạng cơ sở dữ liệu không phải bí mật (muốn đọc phải có quyền tài khoản Cloudflare).
-      // Tổng Biên tập tạo D1 tên "dpt" rồi ghi mã vào đây.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // D1 "dpt" do Tổng Biên tập tạo 29/11/2026.
+      "database_id": "ce5e7ebb-e6f8-4cd4-b0b0-69f5b8cf0552",
       "migrations_dir": "migrations"
     }
   ],
