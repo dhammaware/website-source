@@ -30,7 +30,7 @@
     "ALLOWED_ORIGINS": "https://dhammaware.org,https://www.dhammaware.org",
     "MAIL_FROM": "noreply@dhammaware.org",
     "DIGEST_CRON": "15 1 * * 1",
-    "TURNSTILE_SITE_KEY": "",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGYjCSv3a4nunI8U",
     "DEV_MODE": "0"
   },
   "observability": { "enabled": true }
