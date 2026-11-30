@@ -8,9 +8,13 @@
 #  - Danh sách đề nghị chờ người duyệt; chỉ đề nghị đã duyệt mới được áp vào trang.
 #  - Một tài khoản, gói miễn phí, theo lô nhỏ; không luân phiên tài khoản. Khoá API chỉ nằm trong biến môi trường
 #    (GitHub Secrets khi chạy trên GitHub), không bao giờ vào kho.
-# Đầu vào: chính các trang /dpt/dnN/index.html (mỗi segment Pāli mang data-id, mỗi câu Việt là một span .sn).
+# Đầu vào: chính các trang /dpt/<bài>/index.html của mọi bộ (mỗi segment Pāli mang data-id, mỗi câu Việt là một span .sn).
+# Mô hình (Sư chọn 30/11/2026): Gemini 4 Neon. Neon chỉ có ở gói API trả phí; khoá chưa bật thanh toán thì Google từ chối,
+# máy tự chuyển sang Gemini 4 Hydrogen (có hạn mức miễn phí) và ghi tên mô hình đã trả lời vào từng đề nghị.
 # Đầu ra: dpt-ai-de-nghi.json và dpt-ai-de-nghi.md (thư mục chạy), KHÔNG ghi vào kho.
-# Chạy: python3 tools/dpt/ai_assist.py <kho website> <gemini|deepseek|openai> [số hàng tối đa] [từ bài] [đến bài]
+# Chạy: python3 tools/dpt/ai_assist.py <kho website> <gemini|deepseek|openai> [số hàng tối đa] [bộ hoặc bài]
+#   bộ hoặc bài: dn, mn, sn, an, kn, all, hoặc danh sách mã bài cách nhau dấu phẩy (mn1,sn12.2). Mặc định: all.
+#   Cách cũ "<từ> <đến>" (số bài Trường Bộ) vẫn dùng được.
 import html, json, os, re, sys, time, urllib.error, urllib.request
 
 PROVIDERS = {
@@ -19,7 +23,7 @@ PROVIDERS = {
     "openai":   ("OPENAI_API_KEY",   "https://api.openai.com/v1/chat/completions", "gpt-4o-mini"),
 }
 
-PROMPT = """You check how a Pāli sutta passage was matched, sentence by sentence, with its Vietnamese translation by Ven. Thích Minh Châu.
+PROMPT = """You check how a Pāli passage was matched, sentence by sentence, with its Vietnamese translation ({translator}).
 Rules: do NOT translate, correct or rewrite either text. Only decide which Vietnamese sentences correspond to which Pāli segments.
 Every pair you give must come with a short reason in Vietnamese and concrete evidence: Pāli words and the Vietnamese words that render them
 (names, numbers, key terms such as bhikkhave ↔ "Tỷ-kheo", vocatives, questions, quoted speech). If you cannot give evidence, say so with "evidence": [].
@@ -50,16 +54,34 @@ ROW = re.compile(r'<p class="para pali" lang="pi"><span class="n">([^<]*)</span>
                  r'<p class="para"><span class="ph">([^<]*)</span></p>', re.S)
 TXT = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
-def flagged(web, a, b):
-    for n in range(a, b + 1):
-        h = open(f"{web}/dpt/dn{n}/index.html", encoding="utf-8").read()
+KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "tha-ap", "thi-ap", "bv", "cp", "ja", "mnd", "cnd", "ps", "ne", "pe", "mil")
+def group(uid):
+    g = re.match(r"[a-z]+(?:-ap)?", uid).group(0)
+    return "kn" if g in KN else g
+
+def natural(u):
+    return [int(x) if x.isdigit() else x for x in re.findall(r"\d+|[a-z\-]+", u)]
+
+def pages(web, sel):
+    allp = [p for p in os.listdir(f"{web}/dpt") if re.match(r"[a-z][a-z\-]*\d", p) and os.path.exists(f"{web}/dpt/{p}/index.html")]
+    order = ["dn", "mn", "an", "sn", "kn"]   # thứ tự bộ kinh Sư chốt 16/11/2026
+    allp.sort(key=lambda u: (order.index(group(u)) if group(u) in order else 9, natural(u)))
+    if sel in (None, "", "all"): return allp
+    if sel in order: return [u for u in allp if group(u) == sel]
+    want = sel.split(","); return [u for u in want if u in allp]
+
+def flagged(web, uids):
+    for uid in uids:
+        h = open(f"{web}/dpt/{uid}/index.html", encoding="utf-8").read()
+        m = re.search(r'<div class="col-h">Việt · ([^<]*)</div>', h)
+        tr = html.unescape(m.group(1)) if m else "bản dịch tiếng Việt"
         rows = ROW.findall(h)
         for k, (lab, pal, vi, st) in enumerate(rows):
             if "cần xem" not in st: continue
             ctx = lambda j: (TXT(rows[j][1])[-400:], TXT(rows[j][2])[-400:]) if 0 <= j < len(rows) else ("", "")
             segs = [(i, TXT(t)) for i, t in re.findall(r'<span class="sg" data-id="([^"]+)">(.*?)</span>', pal, re.S)]
             sents = [TXT(t) for t in re.findall(r'<span class="sn">(.*?)</span>', vi, re.S)]
-            yield {"sutta": f"dn{n}", "row": lab, "status": st, "segments": segs, "sentences": sents,
+            yield {"sutta": uid, "row": lab, "status": st, "translator": tr, "segments": segs, "sentences": sents,
                    "prev": ctx(k - 1), "next": (TXT(rows[k+1][1])[:400], TXT(rows[k+1][2])[:400]) if k + 1 < len(rows) else ("", "")}
 
 _GM = None; _CANDS = None
@@ -69,7 +91,8 @@ def gemini_candidates(key):
     global _CANDS
     if _CANDS is not None: return _CANDS
     if os.environ.get("GEMINI_MODEL"):
-        _CANDS = [os.environ["GEMINI_MODEL"]]; return _CANDS
+        # Mô hình Sư chọn đứng đầu; nếu khoá không được dùng mô hình ấy thì lùi về Hydrogen (gói miễn phí)
+        _CANDS = [m for m in dict.fromkeys([os.environ["GEMINI_MODEL"], "gemini-4-hydrogen"]) if m]; return _CANDS
     pro, full, lite, tok = [], [], [], ""
     while True:
         u = f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key={key}" + (f"&pageToken={tok}" if tok else "")
@@ -128,8 +151,13 @@ def ask(provider, prompt):
             except NoQuota as e:
                 k = cands.index(_GM) + 1 if _GM in cands else len(cands)
                 if k >= len(cands):
-                    raise SystemExit(f"Hết hạn mức miễn phí ở mọi mô hình Gemini đã thử. Chi tiết: {e}")
-                print(f"  {_GM} không còn hạn mức miễn phí, chuyển sang {cands[k]}", flush=True); _GM = cands[k]
+                    raise SystemExit(f"Hết hạn mức ở mọi mô hình Gemini đã thử. Chi tiết: {e}")
+                print(f"  {_GM} không còn hạn mức, chuyển sang {cands[k]}", flush=True); _GM = cands[k]
+            except urllib.error.HTTPError as e:
+                # 400/403/404: khoá không được dùng mô hình này (ví dụ Neon cần bật thanh toán) → thử mô hình kế
+                k = cands.index(_GM) + 1 if _GM in cands else len(cands)
+                if e.code not in (400, 403, 404) or k >= len(cands): raise
+                print(f"  {_GM} bị từ chối (HTTP {e.code}: {str(e.msg)[:300]}); chuyển sang {cands[k]}", flush=True); _GM = cands[k]
         model = _GM
         text = out["candidates"][0]["content"]["parts"][0]["text"]
     else:
@@ -160,12 +188,35 @@ def check(ans, row):
 def main():
     web, provider = sys.argv[1], sys.argv[2]
     limit = int(sys.argv[3]) if len(sys.argv) > 3 else 50
-    a = int(sys.argv[4]) if len(sys.argv) > 4 else 1; b = int(sys.argv[5]) if len(sys.argv) > 5 else 34
-    out = []; fails = 0
-    for row in flagged(web, a, b):
+    if len(sys.argv) > 5 and sys.argv[4].isdigit() and sys.argv[5].isdigit():   # cách gọi cũ: số bài Trường Bộ
+        sel = ",".join(f"dn{n}" for n in range(int(sys.argv[4]), int(sys.argv[5]) + 1))
+    else:
+        sel = sys.argv[4] if len(sys.argv) > 4 else "all"
+    skip = set(); prev = []
+    if os.environ.get("DPT_AI_SKIP") and os.path.exists(os.environ["DPT_AI_SKIP"]):   # các hàng đã hỏi ở lần trước
+        skip = {(x["sutta"], x["row"]) for x in json.load(open(os.environ["DPT_AI_SKIP"], encoding="utf-8"))}
+    # Danh sách cộng dồn của các lần trước (gói miễn phí chỉ có vài chục lượt mỗi ngày, nên chạy mỗi ngày một ít)
+    if os.environ.get("DPT_AI_PREV") and os.path.exists(os.environ["DPT_AI_PREV"]):
+        prev = json.load(open(os.environ["DPT_AI_PREV"], encoding="utf-8"))
+        skip |= {(x["sutta"], x["row"]) for x in prev if x.get("valid")}   # hàng lỗi ở lần trước được hỏi lại
+        prev = [x for x in prev if x.get("valid")]
+    out = []; fails = 0; stop = None
+    try:
+        _loop(web, provider, limit, sel, skip, out)
+    except SystemExit as e:   # hết hạn mức, khoá bị từ chối…: vẫn ghi những hàng đã có rồi mới dừng
+        stop = str(e)
+    write(provider, out, prev, stop)
+    if stop:
+        print("Dừng:", stop)
+        if not out: raise SystemExit(stop)
+
+def _loop(web, provider, limit, sel, skip, out):
+    fails = 0
+    for row in flagged(web, pages(web, sel)):
+        if (row["sutta"], row["row"]) in skip: continue
         if len(out) >= limit: break
         if not row["segments"] or not row["sentences"]: continue
-        prompt = PROMPT.format(pali="\n".join(f"{i}: {t}" for i, t in row["segments"]),
+        prompt = PROMPT.format(translator=row["translator"], pali="\n".join(f"{i}: {t}" for i, t in row["segments"]),
                                vi="\n".join(f"{k+1}: {t}" for k, t in enumerate(row["sentences"])),
                                pp=row["prev"][0], pv=row["prev"][1], np=row["next"][0], nv=row["next"][1])
         try:
@@ -184,10 +235,15 @@ def main():
                         valid=not probs, problems=probs, review="chờ duyệt"))
         print(row["sutta"], row["row"], "hợp lệ" if not probs else "; ".join(probs), flush=True)
         time.sleep(4.5)   # dưới 15 lượt/phút, trong hạn mức miễn phí
+
+def write(provider, out, prev, stop):
     json.dump(out, open("dpt-ai-de-nghi.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(prev + out, open("dpt-ai-tich-luy.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    allv = prev + [x for x in out if x["valid"]]
     with open("dpt-ai-de-nghi.md", "w", encoding="utf-8") as f:
-        f.write(f"# Danh sách đề nghị ghép câu của AI — chờ duyệt\n\nNhà cung cấp: {provider}. Số hàng: {len(out)}. "
-                f"Hợp lệ (đủ lý do, bằng chứng, phủ đủ câu): {sum(x['valid'] for x in out)}.\n\n")
+        f.write(f"# Danh sách đề nghị ghép câu của AI — chờ duyệt\n\nNhà cung cấp: {provider}. Mô hình đã trả lời: {', '.join(sorted({str(x['model']) for x in out})) or '—'}. Số hàng lần này: {len(out)}. "
+                f"Hợp lệ (đủ lý do, bằng chứng, phủ đủ câu): {sum(x['valid'] for x in out)}. Cộng dồn các lần (hợp lệ): {len(allv)}.\n\n")
+        if stop: f.write(f"Máy dừng sớm: {stop[:300]}\n\n")
         for k, x in enumerate(out, 1):
             f.write(f"## {k}. {x['sutta'].upper()} {x['row']} — {'hợp lệ' if x['valid'] else 'loại: ' + '; '.join(x['problems'])}\n\n")
             for i, t in x["segments"]: f.write(f"- Pāli `{i}`: {t}\n")
@@ -198,7 +254,7 @@ def main():
                         f"Lý do: {pr.get('reason', '')}. Bằng chứng: {ev or 'không có'}.\n")
             if x["answer"].get("note"): f.write(f"\nGhi chú của AI: {x['answer']['note']}\n")
             f.write("\nDuyệt: ☐ Đồng ý ☐ Không đồng ý\n\n")
-    print("Đã ghi dpt-ai-de-nghi.md và dpt-ai-de-nghi.json (chưa áp dụng vào trang).")
+    print("Đã ghi dpt-ai-de-nghi.md, dpt-ai-de-nghi.json và dpt-ai-tich-luy.json (chưa áp dụng vào trang).")
 
 if __name__ == "__main__":
     main()

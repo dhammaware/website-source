@@ -13,16 +13,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GROUPS = [("dn", "Trường Bộ", "Dīgha Nikāya"), ("mn", "Trung Bộ", "Majjhima Nikāya"),
           ("sn", "Tương Ưng Bộ", "Saṃyutta Nikāya"), ("an", "Tăng Chi Bộ", "Aṅguttara Nikāya"),
           ("kn", "Tiểu Bộ", "Khuddaka Nikāya")]
-KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "ja", "kn")
+KN = ("kp", "dhp", "ud", "iti", "snp", "vv", "pv", "thag", "thig", "tha-ap", "thi-ap", "bv", "cp", "ja", "mnd", "cnd", "ps", "ne", "pe", "mil", "kn")
 PENDING = ("Chưa rà soát", "Máy nghi ngờ")
 
 def group_of(name):
-    m = re.match(r"[a-z]+", name).group(0)
+    m = re.match(r"[a-z]+(?:-ap)?", name).group(0)
     return "kn" if m in KN else m
 
 def main():
     cnt = {g[0]: 0 for g in GROUPS}; pending = done = paras = paras_open = 0
     for f in sorted((ROOT / "dpt").glob("*/index.html")):
+        if not re.search(r"\d", f.parent.name): continue   # trang mục lục của một bộ (/dpt/sn/…), không phải bài
         h = f.read_text("utf-8")
         st = re.findall(r'class="ph">([^<]*)', h)
         if not st: continue

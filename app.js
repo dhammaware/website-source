@@ -67,7 +67,7 @@ vi:{
       ["DhammaKey","Bộ gõ đa ngôn ngữ: gõ tiếng Việt, Pāli và Sanskrit liền mạch, không xung đột. Ở mục Tải về."]
     ],
     search:"Tìm bài, đoạn hoặc từ (vd: dn22, Kinh Đại Niệm Xứ, sati)",
-    tree:[["Kinh Tạng · Sutta","Nikāya",1],["Trường Bộ · Dīgha Nikāya","34 bài",2],["Trung Bộ · Majjhima Nikāya","152 bài",2],["Tương Ưng · Saṃyutta Nikāya","›",2],["Tăng Chi · Aṅguttara Nikāya","›",2],["Tiểu Bộ · Khuddaka Nikāya","›",2],["Luật Tạng · Vinaya","chưa có",0],["Vi Diệu Pháp · Abhidhamma","chưa có",0]],
+    tree:[["Kinh Tạng · Sutta","Nikāya",1],["Trường Bộ · Dīgha Nikāya","34 bài",2],["Trung Bộ · Majjhima Nikāya","152 bài",2],["Tương Ưng · Saṃyutta Nikāya","›",2],["Tăng Chi · Aṅguttara Nikāya","›",2],["Tiểu Bộ · Khuddaka Nikāya","›",2]],
     recentT:"Đọc gần đây", recentNone:"Chưa có bài nào", dptIntro:"Giới thiệu DhammaPāṭha",
     recT:"Bản phù hợp với máy của bạn", recFor:"Tải DhammaKey cho", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
     dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng", dkNow:"hiện có cho Windows; Linux (Beta); macOS đang chờ ký số", dkLinks:"Thông tin tải về và mã băm",
@@ -487,7 +487,7 @@ en:{
       ["DhammaKey","A multilingual keyboard: type Vietnamese, Pāli and Sanskrit seamlessly, without conflicts. Under Download."]
     ],
     search:"Search a sutta, passage or word (e.g. dn22, Mahāsatipaṭṭhāna, sati)",
-    tree:[["Sutta Piṭaka","Nikāya",1],["Dīgha Nikāya","34 suttas",2],["Majjhima Nikāya","152 suttas",2],["Saṃyutta Nikāya","›",2],["Aṅguttara Nikāya","›",2],["Khuddaka Nikāya","›",2],["Vinaya Piṭaka","not yet",0],["Abhidhamma Piṭaka","not yet",0]],
+    tree:[["Sutta Piṭaka","Nikāya",1],["Dīgha Nikāya","34 suttas",2],["Majjhima Nikāya","152 suttas",2],["Saṃyutta Nikāya","›",2],["Aṅguttara Nikāya","›",2],["Khuddaka Nikāya","›",2]],
     recentT:"Recently read", recentNone:"Nothing yet", dptIntro:"About DhammaPāṭha",
     recT:"The version for your device", recFor:"Download DhammaKey for", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
     dkDesc:"Multilingual, multi-platform keyboard", dkNow:"available for Windows; Linux (Beta); macOS awaiting signing", dkLinks:"Download details and checksum",

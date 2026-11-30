@@ -1,0 +1,3 @@
+dn,mn
+# Các bộ được nạp vào hàng việc của tình nguyện viên (D1). Thứ tự Sư chốt: dn, mn, an, sn, kn.
+# Mở thêm mỗi lần một bộ để không vượt hạn mức ghi miễn phí mỗi ngày của D1.

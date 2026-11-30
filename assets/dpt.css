@@ -125,13 +125,20 @@ footer.foot .sep{margin:0 8px}
 .toc-h{font:700 1.05rem var(--ui);color:var(--ink);margin:28px 0 10px;display:flex;align-items:baseline;gap:10px}
 .toc-h small{font:400 .8rem var(--ui);color:var(--muted)}
 .toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.toc a{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:baseline}
+.toc a{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:baseline}
 .toc a:hover{background:var(--soft)}
 .toc-n{font:600 .8rem var(--ui);color:var(--mauve)}
 .toc-p{font-style:italic}
 .toc-v{font:400 .92rem var(--ui);color:var(--muted)}
-@media (max-width:640px){.toc a{grid-template-columns:52px minmax(0,1fr)}.toc-v{grid-column:2}}
+/* mục lục nhiều tầng (Tương Ưng, Tăng Chi, Tiểu Bộ, Luật tạng): tên phẩm / chương */
+.toc-h3{font:600 .95rem var(--ui);color:var(--ink);margin:22px 0 8px}
+.toc-h a{color:inherit}
+@media (max-width:640px){.toc a{grid-template-columns:76px minmax(0,1fr)}.toc-v{grid-column:2}}
 /* Ghép câu (25/11/2026): câu tương ứng hai bên sáng lên khi rê chuột; câu máy chưa chắc có gạch chấm màu hổ phách */
 .para .s{border-radius:4px;transition:background .15s}
 .para .s.hl{background:rgba(10,124,134,.16);box-shadow:0 0 0 2px rgba(10,124,134,.16);background:color-mix(in srgb,#0A7C86 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,#0A7C86 16%,transparent)}
 .para .s.low{text-decoration:underline dotted #c4861a;text-decoration-thickness:1.5px;text-underline-offset:4px}
+/* Ghi chú chữ ṁ và ṃ (30/11/2026): khung xanh nhạt, chữ ṁ / ṃ to, dễ thấy */
+.note-nigg{margin:12px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
+.note-nigg strong{color:var(--ok)}
+.note-nigg b{font:600 1.25em var(--font);color:var(--brand);padding:0 2px}

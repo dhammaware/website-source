@@ -1,15 +1,39 @@
 {
- "total": 34,
- "pending": 34,
+ "total": 3398,
+ "pending": 3398,
  "done": 0,
- "paras": 4394,
- "paras_open": 4269,
+ "paras": 40606,
+ "paras_open": 39144,
  "groups": [
   {
    "key": "dn",
    "vi": "Trường Bộ",
    "en": "Dīgha Nikāya",
    "n": 34
+  },
+  {
+   "key": "mn",
+   "vi": "Trung Bộ",
+   "en": "Majjhima Nikāya",
+   "n": 152
+  },
+  {
+   "key": "sn",
+   "vi": "Tương Ưng Bộ",
+   "en": "Saṃyutta Nikāya",
+   "n": 1805
+  },
+  {
+   "key": "an",
+   "vi": "Tăng Chi Bộ",
+   "en": "Aṅguttara Nikāya",
+   "n": 1395
+  },
+  {
+   "key": "kn",
+   "vi": "Tiểu Bộ",
+   "en": "Khuddaka Nikāya",
+   "n": 12
   }
  ]
 }

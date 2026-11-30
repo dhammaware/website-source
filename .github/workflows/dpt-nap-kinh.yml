@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaPāṭha: nạp kinh từ kho dữ liệu của nguồn, ghép đoạn Pāli–Việt bằng máy (không dùng AI) và dựng trang đọc,
+# cho mọi bộ Kinh tạng có bản Việt (MN, SN, AN, KN). Trường Bộ giữ nguyên lời kinh. Luật tạng chưa nạp: chỉ lấy từ
+# tamtangpaliviet.net, chờ Sư tải về (Sư chốt 30/11/2026).
+# Chạy khi bấm tay, hoặc khi đẩy mã công cụ lên một nhánh "dhammapatha/…" (nút chạy tay chỉ hiện khi tệp này đã có trên main).
+# KHÔNG chạy trên nhánh main: kết quả được commit lên chính nhánh đã chọn (nhánh xem trước),
+# Sư xem bản xem thử rồi mới gộp vào main.
+# Hàng máy chưa chắc được đánh dấu "cần xem"; Gemini xem các hàng ấy ở workflow dpt-ai-de-nghi.yml (đề nghị chờ duyệt).
+name: DhammaPāṭha — nạp kinh và ghép đoạn (mọi bộ)
+on:
+  push:
+    branches: ["dhammapatha/**"]
+    paths: ["tools/dpt/*.py", ".github/workflows/dpt-nap-kinh.yml"]
+  workflow_dispatch:
+    inputs:
+      chon:
+        description: "Bộ cần nạp: all, mn, sn, an, kn, hoặc mã bài cách nhau dấu phẩy"
+        default: "all"
+permissions:
+  contents: write
+concurrency:
+  group: dpt-nap-kinh-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  nap:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: echo "DPT_SRC=$RUNNER_TEMP/src" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Lấy nguồn (SuttaCentral bilara-data, sc-data)
+        run: python3 tools/dpt/dpt_fetch.py "$DPT_SRC"
+      - name: Học từ vựng song ngữ cho từng người dịch
+        working-directory: tools/dpt
+        run: python3 train.py "$RUNNER_TEMP/models" 250
+      - name: Ghép đoạn
+        working-directory: tools/dpt
+        run: python3 run_align.py "$RUNNER_TEMP/models" "$RUNNER_TEMP/aligned" "${{ inputs.chon || 'all' }}"
+      - name: Dựng trang đọc, mục lục và số liệu
+        run: |
+          VER="$(date -u +%Y%m%d)n"
+          (cd tools/dpt && python3 build_pages_v3.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aligned" "$DPT_SRC/sources.json" "$VER")
+          python3 tools/build_dpt_stats.py
+      - name: Commit lên nhánh đang chạy
+        run: |
+          git config user.name "DhammaWare"
+          git config user.email "dev@dhammaware.org"
+          git add -A dpt
+          if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
+          git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon || 'all' }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
+          # nhánh có thể đã có commit mới trong lúc máy chạy: kéo về rồi mới đẩy (trang /dpt/ do máy sinh, không đụng mã)
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dpt-ghep-doan
+          path: |
+            ${{ runner.temp }}/src/sources.json
+            ${{ runner.temp }}/aligned
+          retention-days: 30
+
