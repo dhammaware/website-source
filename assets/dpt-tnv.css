@@ -37,8 +37,10 @@ main.tnv{padding:28px 20px 48px}
 .tnv-choice legend{font:600 .88rem var(--ui);margin-bottom:4px}
 .tnv-choice label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}
 .tnv-oauth{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.tnv-oauth .btn{margin:0;background:var(--bg);color:var(--ink);border-color:var(--line);min-width:150px}
+/* Nút đăng nhập bằng hãng: nền trắng ở mọi giao diện (Google đòi chữ "G" đặt trên nền trắng), biểu tượng chính thức bên trái. */
+.tnv-oauth .btn{margin:0;background:#fff;color:#1F1F1F;border-color:#8C8C8C;min-width:190px;display:inline-flex;align-items:center;gap:12px;justify-content:flex-start}
 .tnv-oauth .btn:hover{border-color:var(--mauve);filter:none}
+.tnv-oauth .btn img{width:20px;height:20px;flex:none}
 .tnv-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.84rem!important;margin:16px 0 4px!important}
 .tnv-or::before,.tnv-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .tnv-quiz{padding-left:22px}
@@ -49,4 +51,4 @@ main.tnv{padding:28px 20px 48px}
 .tnv-table table{border-collapse:collapse;width:100%;font:400 .88rem var(--ui)}
 .tnv-table th,.tnv-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .tnv-acts{white-space:normal}
-@media (max-width:720px){.tnv-pair{grid-template-columns:1fr}.tnv-card{padding:16px}}
+@media (max-width:720px){.tnv-pair{grid-template-columns:1fr}.tnv-card{padding:16px}.tnv-oauth .btn{width:100%}}
