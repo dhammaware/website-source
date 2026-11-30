@@ -23,9 +23,13 @@ def index():
     ref = walk(os.path.join(B, "reference", "pli", "ms"), "_reference.json")
     htm = walk(os.path.join(B, "html", "pli", "ms"), "_html.json")
     vi = walk(V, ".html")
-    # Chỉ Kinh tạng. Luật tạng và Vi Diệu Pháp không thuộc DhammaPāṭha (Sư chốt 30/11/2026, 06:36).
+    # Chỉ Kinh tạng (Sư chốt 30/11/2026, 06:36: Luật tạng và Vi Diệu Pháp không thuộc DhammaPāṭha), và chỉ bản dịch
+    # của HT Thích Minh Châu (Sư chốt 06:59: "Chúng ta chỉ xử lý lỗi kinh từ nguồn của hòa thượng Thích Minh Châu mà thôi").
+    def minh_chau(f):
+        with open(f, encoding="utf-8") as fh:
+            return "name='author' content='Thích Minh Châu'" in fh.read(4096)
     return {u: {"pli": root[u], "ref": ref.get(u), "html": htm.get(u), "vi": p} for u, p in vi.items()
-            if u in root and not u.startswith("pli-tv")}
+            if u in root and not u.startswith("pli-tv") and minh_chau(p)}
 
 def path(uid, k): return index()[uid][k]
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 # DhammaPāṭha — dựng trang đọc cho mọi bộ Kinh tạng từ kết quả ghép đoạn (run_align.py).
-# Luật tạng và Vi Diệu Pháp KHÔNG thuộc DhammaPāṭha (Sư chốt 30/11/2026, 06:36: "2 tạng này không phải là đối tượng
+# Chỉ bản dịch HT Thích Minh Châu (Sư chốt 30/11/2026, 06:59). Luật tạng và Vi Diệu Pháp KHÔNG thuộc DhammaPāṭha (Sư chốt 30/11/2026, 06:36: "2 tạng này không phải là đối tượng
 # của cỗ máy"): không trang, không mục lục, không dòng "sắp có".
 # Tự bố trí theo đúng cấu trúc của nguồn (cây SuttaCentral): bộ → phẩm / tương ưng / chương → bài.
 #   /dpt/<bài>/        trang đọc song song Pāli | Việt | trạng thái (cùng khuôn với các trang Trường Bộ)
@@ -321,8 +321,7 @@ def main_index():
     body = (head("Mục lục · DhammaPāṭha", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
             '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
             + NOTICE + '\n' + "\n".join(secs) +
-            '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: bản dịch Hòa thượng Thích Minh Châu (SuttaCentral) và bản dịch Tỳ khưu Indacanda '
-              '(Tiểu Bộ; máy lấy từ SuttaCentral). Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
+            '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
             '</div></main>\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)
 

@@ -5,7 +5,7 @@
 # Kinh tạng (DN, MN, SN, AN, KN); Luật tạng và Vi Diệu Pháp không thuộc DhammaPāṭha. Máy tự dò danh sách bài.
 #   Pāli:  SuttaCentral bilara-data (bản Mahāsaṅgīti, gốc Chaṭṭha Saṅgāyana) — root, reference, html
 #   Việt:  SuttaCentral sc-data (html_text/vi) — bản dịch HT Thích Minh Châu (DN, MN, SN, AN, một phần KN) và
-#          Tỳ khưu Indacanda (phần lớn KN). Bản của Tỳ khưu Indacanda là bản của Tam Tạng Song Ngữ Pāli–Việt
+#          Tỳ khưu Indacanda (phần lớn KN) — DhammaPāṭha chỉ dùng bản HT Minh Châu (Sư chốt 30/11/2026, 06:59; lọc ở load.py). Bản của Tỳ khưu Indacanda là bản của Tam Tạng Song Ngữ Pāli–Việt
 #          (tamtangpaliviet.net); SuttaCentral ghi rõ đã được người dịch cho phép đăng.
 # Mỗi bài ghi lại vào sources.json: kho và đường dẫn đã lấy, người dịch, nhãn nguồn và trang công khai, để trang đọc
 # tự viết dòng nguồn ("lấy ở đâu thì nêu nguồn ở đấy một cách tự động", Sư dặn 25/11/2026).
