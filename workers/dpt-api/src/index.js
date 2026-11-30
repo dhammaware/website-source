@@ -54,6 +54,9 @@ async function route(request, env) {
   checkOrigin(request, env);
   const body = await readJson(request);
 
+  // Nút "Có giúp ích không?" (bài kinh, mục từ): ai cũng bấm được, không cần đăng nhập, chỉ cộng số đếm.
+  if (path === '/helpful') return helpful(request, env, body, now);
+
   switch (path) {
     case '/login': return login(request, env, body, now);
     case '/auth': return auth(env, body, now);
@@ -87,6 +90,29 @@ async function route(request, env) {
     return json({ ok: true });
   }
   return fail(404, 'not_found');
+}
+
+// ---------- Nút "Có giúp ích không?" ----------
+// Chỉ cộng một con số theo (trang, ngày). Không lưu người bấm. Trang nào được đếm thì phải là trang nội dung
+// có thật trên dhammaware.org (bài kinh /dpt/<bài>/, mục từ /sadda/<id>/ hoặc /en/sadda/<id>/).
+export const HELPFUL_PAGE = /^\/(?:dpt|sadda|en\/sadda)\/[a-z0-9][a-z0-9.\-]{0,40}\/$/;
+async function helpful(request, env, body, now) {
+  const page = typeof body.page === 'string' ? body.page : '';
+  const vote = body.vote === 'yes' ? 'yes' : body.vote === 'no' ? 'no' : '';
+  if (!HELPFUL_PAGE.test(page) || !vote) return fail(400, 'bad_input');
+  await rateLimit(env, await hmac(env.RATE_PEPPER || '', 'helpful:' + clientIp(request)), 30, 3600 * 1000, now);
+  const day = vnDayKey(now);
+  await env.DB.prepare(
+    `INSERT INTO helpful (page, day, ${vote}) VALUES (?, ?, 1)
+     ON CONFLICT(page, day) DO UPDATE SET ${vote} = ${vote} + 1`).bind(page, day).run();
+  return json({ ok: true });
+}
+
+async function helpfulSummary(env, now, days = 30) {
+  const from = vnDayKey(now - days * DAY_MS);
+  return (await env.DB.prepare(
+    `SELECT page, SUM(yes) AS yes, SUM(no) AS no FROM helpful WHERE day > ?
+      GROUP BY page ORDER BY (SUM(yes) + SUM(no)) DESC LIMIT 50`).bind(from).all()).results;
 }
 
 // ---------- Phiên đăng nhập ----------
@@ -454,8 +480,9 @@ async function overview(env, now) {
   const flags = (await env.DB.prepare(
     `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
       WHERE f.resolved_at IS NULL ORDER BY f.created_at DESC LIMIT 100`).all()).results;
+  const helpful = await helpfulSummary(env, now, 7);
   return {
-    stats, flags,
+    stats, flags, helpful,
     eligible: volunteers.filter(v => v.role === 'ra_soat' && v.status === 'active' && v.k16.eligible).map(v => ({ id: v.id, name: v.display_name, k16: v.k16 })),
     volunteers,   // không có email: Quản trị không cần liên hệ riêng
   };
@@ -546,6 +573,8 @@ export function digestText(o) {
     ...(o.eligible.length ? o.eligible.map(e => `- ${e.name}: ${e.k16.kept} việc giữ, ${Math.round(e.k16.accuracy * 100)}%, ${e.k16.weeks} tuần`) : ['- (chưa có)']),
     '', 'Điều cần xem:',
     ...(o.flags.length ? o.flags.map(f => `- ${f.display_name || '?'}: ${f.detail || f.kind}`) : ['- (không có)']),
+    '', 'Nút "Có giúp ích không?" trong tuần (có / không):',
+    ...((o.helpful || []).length ? o.helpful.slice(0, 10).map(h => `- ${h.page}: ${h.yes} / ${h.no}`) : ['- (chưa có lượt bấm)']),
     '', 'Xem và quyết ở: https://dhammaware.org/dpt/tinh-nguyen/#quan-tri',
   ];
   return lines.join('\n');

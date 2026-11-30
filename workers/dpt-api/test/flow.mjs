@@ -169,6 +169,18 @@ async function phaseA() {
   const adminMe = await call('/me', { method: 'GET', cookie: admin });
   assert.equal(adminMe.data.user.can_invite, true); ok('Quản trị không bị dừng quyền mời');
 
+  // Nút "Có giúp ích không?": không cần đăng nhập, chỉ đếm, chặn trang lạ và trang khác gọi vào.
+  assert.equal((await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' } })).status, 200);
+  await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' } });
+  await call('/helpful', { body: { page: '/sadda/samatha/', vote: 'no' } });
+  assert.equal((await call('/helpful', { body: { page: 'https://evil.example/', vote: 'yes' } })).status, 400);
+  assert.equal((await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'maybe' } })).status, 400);
+  assert.equal((await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' }, origin: 'https://evil.example' })).status, 403);
+  const hov = await call('/admin/overview', { cookie: admin });
+  const h1 = hov.data.helpful.find(h => h.page === '/dpt/dn1/');
+  assert.equal(h1.yes, 2); assert.equal(h1.no, 0);
+  assert.equal(Object.keys(h1).sort().join(','), 'no,page,yes'); ok('nút giúp ích: chỉ đếm theo trang, chặn trang lạ và nơi gọi lạ');
+
   const out = await call('/logout', { cookie: admin2 });
   assert.equal((await call('/me', { method: 'GET', cookie: admin2 })).data.user, null); ok('đăng xuất');
 }
