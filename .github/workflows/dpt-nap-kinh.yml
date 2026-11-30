@@ -46,6 +46,7 @@ jobs:
         run: |
           VER="$(date -u +%Y%m%d)n"
           (cd tools/dpt && python3 build_pages_v3.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aligned" "$DPT_SRC/sources.json" "$VER")
+          python3 tools/dpt/fix_words.py "$GITHUB_WORKSPACE" --ver "$VER" --report "$RUNNER_TEMP/ra-chu.tsv"   # rà chữ (lớp đính chính, không AI)
           python3 tools/build_dpt_stats.py
       - name: Commit lên nhánh đang chạy
         run: |
