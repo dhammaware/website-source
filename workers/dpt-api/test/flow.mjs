@@ -3,6 +3,8 @@
 // Kiểm thử cả luồng trên máy cục bộ (wrangler dev --local, DEV_MODE=1: không gửi thư thật, không Turnstile thật).
 // Chạy: xem test/run-local.sh. Không dùng với máy chủ thật.
 import assert from 'node:assert/strict';
+import http from 'node:http';
+import { generateKeyPairSync, createSign, createHash, randomBytes } from 'node:crypto';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8787';
 const ORIGIN = 'https://dhammaware.org';
@@ -45,6 +47,102 @@ async function join(code, name, email) {
   return a.cookie;
 }
 
+// ---------- Máy chủ OIDC giả (thay Google/Microsoft/Yahoo khi chạy thử) ----------
+const OIDC_PORT = Number(process.env.OIDC_PORT || 0);
+const OIDC_BASE = `http://127.0.0.1:${OIDC_PORT}`;
+const keyA = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const keyB = generateKeyPairSync('rsa', { modulusLength: 2048 });   // khoá lạ, để thử chữ ký giả
+const jwkA = { ...keyA.publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
+const codes = new Map();   // code -> { claims, challenge, badKey }
+const b64u = (b) => Buffer.from(b).toString('base64url');
+function signJwt(claims, key) {
+  const h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1', typ: 'JWT' })), p = b64u(JSON.stringify(claims));
+  const sg = createSign('RSA-SHA256'); sg.update(h + '.' + p);
+  return h + '.' + p + '.' + sg.sign(key).toString('base64url');
+}
+let oidcServer = null;
+function startOidc() {
+  if (!OIDC_PORT) return Promise.resolve();
+  oidcServer = http.createServer((req, res) => {
+    if (req.url === '/jwks') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ keys: [jwkA] })); }
+    if (req.url === '/token' && req.method === 'POST') {
+      let body = ''; req.on('data', c => body += c); req.on('end', () => {
+        const f = new URLSearchParams(body), c = codes.get(f.get('code'));
+        const pkceOk = c && b64u(createHash('sha256').update(f.get('code_verifier') || '').digest()) === c.challenge;
+        if (!c || !pkceOk || f.get('client_secret') !== 'dev-secret') { res.writeHead(400); return res.end('{}'); }
+        codes.delete(f.get('code'));
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ id_token: signJwt(c.claims, c.badKey ? keyB.privateKey : keyA.privateKey) }));
+      });
+      return;
+    }
+    res.writeHead(404); res.end();
+  });
+  return new Promise(r => oidcServer.listen(OIDC_PORT, '127.0.0.1', r));
+}
+// Bấm nút đăng nhập bằng "hãng" giả: start → (hãng xác nhận) → callback. Trả { status, location, cookie }.
+async function oidcFlow(startBody, { sub, email, email_verified = false, nonceOverride, badKey, reuse } = {}) {
+  const st = await call('/oauth/start', { body: { provider: 'dev', ...startBody } });
+  if (st.status !== 200) return { error: st.data.error, status: st.status };
+  const u = new URL(st.data.url);
+  const code = b64u(randomBytes(16));
+  const t = Math.floor(Date.now() / 1000);
+  codes.set(code, { challenge: u.searchParams.get('code_challenge'), badKey, claims: {
+    iss: OIDC_BASE, aud: 'dev-client', sub, exp: t + 300, iat: t, nonce: nonceOverride || u.searchParams.get('nonce'),
+    ...(email ? { email, email_verified } : {}) } });
+  const cbUrl = `${BASE}/api/dpt/oauth/callback/dev?code=${code}&state=${encodeURIComponent(u.searchParams.get('state'))}`;
+  const r = await fetch(cbUrl, { redirect: 'manual', headers: { 'CF-Connecting-IP': '10.9.9.9' } });  // IP riêng, khỏi đụng luật cùng IP của các bước sau
+  const set = r.headers.get('Set-Cookie');
+  const out = { status: r.status, location: r.headers.get('Location') || '', cookie: set ? set.split(';')[0] : null, cbUrl };
+  if (reuse) { const r2 = await fetch(cbUrl, { redirect: 'manual' }); out.reuseLocation = r2.headers.get('Location') || ''; }
+  return out;
+}
+
+async function oidcTests(admin) {
+  const me0 = await call('/me', { method: 'GET' });
+  assert.ok(me0.data.providers.includes('dev')); ok('đăng nhập bằng hãng: /me báo các hãng đang bật');
+
+  const noInv = await oidcFlow({ intent: 'register', display_name: 'Người Lạ', public_name_ack: true }, { sub: 's0' });
+  assert.equal(noInv.error, 'invite_required'); ok('hãng, giai đoạn A: không mời thì không tự đăng ký được');
+  const noAck = await oidcFlow({ intent: 'register', display_name: 'Người Lạ' }, { sub: 's0' });
+  assert.equal(noAck.error, 'ack_required'); ok('hãng: phải đồng ý tên công khai trước khi sang trang của hãng');
+
+  const unknown = await oidcFlow({ intent: 'login' }, { sub: 's-unknown' });
+  assert.equal(unknown.status, 303); assert.ok(unknown.location.endsWith('#loi=chua_co_tai_khoan')); assert.equal(unknown.cookie, null);
+  ok('hãng: tài khoản chưa đăng ký thì không vào được');
+
+  const code = await invite(admin);
+  const reg = await oidcFlow({ intent: 'register', display_name: 'Bạn Hãng', public_name_ack: true, invite: code }, { sub: 's1', reuse: true });
+  assert.equal(reg.status, 303); assert.ok(reg.cookie); assert.ok(reg.location.endsWith('/dpt/tinh-nguyen/'));
+  const meR = await call('/me', { method: 'GET', cookie: reg.cookie });
+  assert.equal(meR.data.user.name, 'Bạn Hãng'); assert.equal(meR.data.user.status, 'active');
+  ok('hãng + lời mời: tạo tài khoản, vào ngay, dùng hết lời mời');
+  assert.ok(reg.reuseLocation.endsWith('#loi=state_expired')); ok('hãng: state chỉ dùng một lần');
+  assert.equal((await call('/invite-check', { body: { code } })).data.valid, false);
+
+  const again = await oidcFlow({ intent: 'login' }, { sub: 's1' });
+  assert.ok(again.cookie); assert.equal((await call('/me', { method: 'GET', cookie: again.cookie })).data.user.name, 'Bạn Hãng');
+  ok('hãng: lần sau bấm nút là vào lại đúng tài khoản');
+
+  const nonce = await oidcFlow({ intent: 'login' }, { sub: 's1', nonceOverride: 'sai' });
+  assert.ok(nonce.location.endsWith('#loi=bad_nonce')); assert.equal(nonce.cookie, null);
+  const sig = await oidcFlow({ intent: 'login' }, { sub: 's1', badKey: true });
+  assert.ok(sig.location.endsWith('#loi=bad_signature')); assert.equal(sig.cookie, null);
+  ok('hãng: chặn ID token sai nonce hoặc sai chữ ký');
+
+  const old = await oidcFlow({ intent: 'login' }, { sub: 's-admin', email: 'qt1@vi-du.org', email_verified: true });
+  assert.equal((await call('/me', { method: 'GET', cookie: old.cookie })).data.user.role, 'quan_tri');
+  const unver = await oidcFlow({ intent: 'login' }, { sub: 's-x', email: 'qt2@vi-du.org', email_verified: false });
+  assert.equal(unver.cookie, null);
+  ok('hãng: nối với tài khoản email cũ chỉ khi hãng đã xác minh email');
+
+  const vid = meR.data.user.id;
+  await call(`/admin/volunteers/${vid}`, { cookie: admin, body: { action: 'lock', reason: 'yeu_cau' } });
+  const afterLock = await oidcFlow({ intent: 'login' }, { sub: 's1' });
+  assert.equal(afterLock.cookie, null); assert.ok(afterLock.location.endsWith('#loi=chua_co_tai_khoan'));
+  ok('hãng: khoá tài khoản thì xoá luôn cách đăng nhập bằng hãng');
+}
+
 async function phaseA() {
   const h = await call('/health', { method: 'GET' });
   assert.equal(h.data.phase, 'A'); ok('health');
@@ -59,6 +157,8 @@ async function phaseA() {
   const me = await call('/me', { method: 'GET', cookie: admin });
   assert.equal(me.data.user.role, 'quan_tri'); assert.equal(me.data.user.can_invite, true); ok('/me');
   const admin2 = await signIn('qt2@vi-du.org');
+
+  await oidcTests(admin);
 
   const self = await call('/register', { body: { display_name: 'Người lạ', email: 'la@vi-du.org', turnstile: 'x', public_name_ack: true } });
   assert.equal(self.data.error, 'invite_required'); ok('giai đoạn A: không tự đăng ký được');
@@ -217,6 +317,14 @@ async function phaseD() {
   const c = await call('/auth', { body: { token: tokenOf(r3.data.dev.link) } });
   assert.equal((await call('/me', { method: 'GET', cookie: c.cookie })).data.user.status, 'paused');
   ok('tài khoản mới thứ ba cùng một IP trong ngày: tạm dừng, báo Quản trị');
+
+  const d = await oidcFlow({ intent: 'register', display_name: 'Người Bốn', public_name_ack: true }, { sub: 'd4' });
+  assert.ok(d.cookie);
+  assert.equal((await call('/me', { method: 'GET', cookie: d.cookie })).data.user.status, 'trial');
+  assert.equal((await call('/tasks/next', { cookie: d.cookie })).data.error, 'quiz_required');
+  ok('giai đoạn D: tự đăng ký bằng hãng không cần mời, vẫn phải qua bài thử');
 }
 
-(PHASE === 'D' ? phaseD() : phaseA()).then(() => console.log(`# pass ${step}`)).catch(e => { console.error('not ok', e); process.exit(1); });
+startOidc().then(() => (PHASE === 'D' ? phaseD() : phaseA()))
+  .then(() => { console.log(`# pass ${step}`); oidcServer?.close(); })
+  .catch(e => { console.error('not ok', e); process.exit(1); });

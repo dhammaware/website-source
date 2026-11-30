@@ -31,7 +31,10 @@
     "MAIL_FROM": "noreply@dhammaware.org",
     "DIGEST_CRON": "15 1 * * 1",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGYjCSv3a4nunI8U",
-    "DEV_MODE": "0"
+    "DEV_MODE": "0",
+    "GOOGLE_CLIENT_ID": "",
+    "MICROSOFT_CLIENT_ID": "",
+    "YAHOO_CLIENT_ID": ""
   },
   "observability": { "enabled": true }
 }

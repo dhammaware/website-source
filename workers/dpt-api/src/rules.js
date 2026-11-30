@@ -20,6 +20,7 @@ export const LIMITS = {
   sameIpSignupsPerDay: 3,           // từ 3 tài khoản mới cùng một IP trong một ngày thì báo
   lockedInviteesPause: 2,           // người mời có từ 2 người được mời bị khoá thì tạm dừng
   loginMailsPerHourEmail: 5, loginMailsPerHourIp: 20, registerPerHourIp: 10,
+  oauthStartsPerHourIp: 30,      // bấm nút đăng nhập bằng Google/Microsoft/Yahoo
 };
 
 // Trần số việc mỗi ngày theo số việc đã được giữ (mục 4 của kế hoạch).

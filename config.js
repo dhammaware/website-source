@@ -18,6 +18,10 @@ window.SITE = {
   // Dán mã "token" Cloudflare cấp vào đây. Để trống thì không thống kê.
   analytics: { cloudflareToken: "" },
 
+  // Nút "Tham gia" dưới khung DhammaPāṭha (Sư duyệt 30/11/2026, 23:05). Bật (true) khi Sư công bố lời mời
+  // tình nguyện viên và máy chủ dpt-api đã mở cửa tự đăng ký (PHASE = "D").
+  dptJoinOpen: false,
+
   // Đếm lượt tải qua GitHub Releases: TẮT, vì tệp cài nay đặt ngay trên dhammaware.org
   // và để trình duyệt người xem không phải gọi tới máy chủ GitHub (đúng với Chính sách bảo mật).
   githubRepo: "",

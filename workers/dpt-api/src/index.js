@@ -13,6 +13,7 @@ import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
   canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS,
 } from './rules.js';
+import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 
 const PREFIX = '/api/dpt';
 
@@ -47,8 +48,11 @@ async function route(request, env) {
   if (method === 'GET' && path === '/me') {
     const me = await currentUser(request, env, now);
     return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
-      turnstile_site_key: env.TURNSTILE_SITE_KEY || '' });
+      turnstile_site_key: env.TURNSTILE_SITE_KEY || '', providers: enabledProviders(env) });
   }
+  // Hãng (Google, Microsoft, Yahoo) gửi người dùng quay về đây sau khi đăng nhập ở trang của hãng.
+  let cb;
+  if (method === 'GET' && (cb = path.match(/^\/oauth\/callback\/([a-z]+)$/))) return oauthCallback(request, env, url, cb[1], now, phase);
 
   if (method !== 'POST') return fail(405, 'method');
   checkOrigin(request, env);
@@ -63,6 +67,7 @@ async function route(request, env) {
     case '/logout': return logout(request, env);
     case '/invite-check': return inviteCheck(env, body, now);
     case '/register': return register(request, env, body, now, phase);
+    case '/oauth/start': return oauthStart(request, env, body, now, phase);
   }
 
   const me = await currentUser(request, env, now);
@@ -231,6 +236,100 @@ async function register(request, env, body, now, phase) {
     return json({ ok: true, ...(dev ? { dev } : {}) });
   }
 
+  const v = await createVolunteer(env, { name: n.name, email: e.email, invite, ip, now });
+  const dev = await sendLoginLink(env, v.id, e.email, now);
+  return json({ ok: true, ...(dev ? { dev } : {}) });
+}
+
+// ---------- Đăng nhập bằng Google, Microsoft, Yahoo ----------
+// Ý định "register": người dùng đã điền tên hiển thị, đánh dấu đồng ý tên công khai (và mã mời nếu có) TRƯỚC khi
+// sang trang của hãng; những thứ ấy nằm trong D1 cùng state. Hãng chỉ xác nhận "đây là một tài khoản thật".
+async function oauthStart(request, env, body, now, phase) {
+  const provider = typeof body.provider === 'string' ? body.provider : '';
+  const intent = body.intent === 'register' ? 'register' : 'login';
+  const ip = clientIp(request);
+  await rateLimit(env, 'oauth:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.oauthStartsPerHourIp, 3600000, now);
+  const extra = { intent };
+  if (intent === 'register') {
+    const n = checkDisplayName(body.display_name);
+    if (!n.ok) return fail(400, n.code);
+    if (body.public_name_ack !== true) return fail(400, 'ack_required');
+    if (body.invite) {
+      const inv = await findInvite(env, body.invite, now);
+      if (!inv || inv.by_status !== 'active') return fail(400, 'invite_invalid');
+      extra.invite = inv.code_hash;
+    } else if (!selfSignupOpen(phase)) {
+      return fail(403, 'invite_required');
+    }
+    extra.display_name = n.name;
+  }
+  return json({ ok: true, url: await startAuth(env, provider, extra, now) });
+}
+
+function backToPage(env, err, cookie) {
+  const headers = { Location: `${env.SITE_ORIGIN}/dpt/tinh-nguyen/${err ? '#loi=' + encodeURIComponent(err) : ''}`,
+    'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+  if (cookie) headers['Set-Cookie'] = cookie;
+  return new Response(null, { status: 303, headers });
+}
+
+async function startSession(env, volunteerId, now) {
+  const sid = randomToken();
+  await env.DB.prepare('INSERT INTO sessions (id_hash, volunteer_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(await sha256(sid), volunteerId, now, now + LIMITS.sessionTtlMs, now).run();
+  return sessionCookie(sid, Math.floor(LIMITS.sessionTtlMs / 1000));
+}
+
+async function oauthCallback(request, env, url, provider, now, phase) {
+  // Người dùng bấm "Huỷ" ở trang của hãng: quay về, không báo lỗi to.
+  if (url.searchParams.get('error')) return backToPage(env, 'huy');
+  let r;
+  try {
+    r = await finishAuth(env, provider, url.searchParams.get('code'), url.searchParams.get('state'), now);
+  } catch (e) {
+    if (e instanceof HttpError) return backToPage(env, e.code);
+    throw e;
+  }
+  const linkIdentity = (vid) => env.DB.prepare(
+    'INSERT OR IGNORE INTO identities (id_hash, provider, volunteer_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(r.idHash, provider, vid, now, now);
+
+  // 1. Đã có cách đăng nhập này: vào luôn.
+  const known = await env.DB.prepare(
+    'SELECT v.id, v.status FROM identities i JOIN volunteers v ON v.id = i.volunteer_id WHERE i.id_hash = ?').bind(r.idHash).first();
+  if (known) {
+    if (known.status === 'locked') return backToPage(env, 'locked');
+    await env.DB.prepare('UPDATE identities SET last_used_at = ? WHERE id_hash = ?').bind(now, r.idHash).run();
+    return backToPage(env, null, await startSession(env, known.id, now));
+  }
+  // 2. Tài khoản cũ đăng ký bằng email trùng với email đã xác minh của hãng: nối vào, rồi vào.
+  if (r.email) {
+    const old = await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(r.email).first();
+    if (old) {
+      if (old.status === 'locked') return backToPage(env, 'locked');
+      await linkIdentity(old.id).run();
+      return backToPage(env, null, await startSession(env, old.id, now));
+    }
+  }
+  // 3. Chưa có tài khoản.
+  if (r.intent !== 'register') return backToPage(env, 'chua_co_tai_khoan');
+  let invite = null;
+  if (r.invite) {
+    invite = await env.DB.prepare(
+      `SELECT i.code_hash, i.created_by, v.status AS by_status FROM invites i JOIN volunteers v ON v.id = i.created_by
+        WHERE i.code_hash = ? AND i.used_by IS NULL AND i.expires_at > ?`).bind(r.invite, now).first();
+    if (!invite || invite.by_status !== 'active') return backToPage(env, 'invite_invalid');
+  } else if (!selfSignupOpen(phase)) {
+    return backToPage(env, 'invite_required');
+  }
+  const ip = clientIp(request);
+  await rateLimit(env, 'reg:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.registerPerHourIp, 3600000, now);
+  const v = await createVolunteer(env, { name: r.display_name, email: null, invite, ip, now, extra: [linkIdentity] });
+  return backToPage(env, null, await startSession(env, v.id, now));
+}
+
+// Tạo tài khoản mới (dùng chung cho đăng ký bằng email và bằng tài khoản Google, Microsoft, Yahoo).
+async function createVolunteer(env, { name, email, invite, ip, now, extra = [] }) {
   // Nhiều tài khoản mới cùng một IP trong một ngày: tài khoản thứ ba trở đi tạm dừng, báo Quản trị.
   const dayKey = 'regday:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip);
   const sameIp = await env.DB.prepare('SELECT COUNT(*) AS n FROM rate_events WHERE key = ?').bind(dayKey).first();
@@ -240,7 +339,7 @@ async function register(request, env, body, now, phase) {
   const v = await env.DB.prepare(
     `INSERT INTO volunteers (display_name, email, role, status, invited_by, status_note, created_at, activated_at)
      VALUES (?, ?, 'ra_soat', ?, ?, ?, ?, ?) RETURNING id`)
-    .bind(n.name, e.email, status, invite ? invite.created_by : null, tooMany ? 'nhieu_tai_khoan_cung_ip' : null,
+    .bind(name, email, status, invite ? invite.created_by : null, tooMany ? 'nhieu_tai_khoan_cung_ip' : null,
       now, status === 'active' ? now : null).first();
   const stmts = [env.DB.prepare('INSERT INTO rate_events (key, at) VALUES (?, ?)').bind(dayKey, now)];
   if (invite) {
@@ -251,9 +350,9 @@ async function register(request, env, body, now, phase) {
     stmts.push(env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'nhieu_tai_khoan_cung_ip', ?, ?)")
       .bind(v.id, `Tài khoản mới thứ ${(sameIp?.n || 0) + 1} từ cùng một địa chỉ trong ngày ${vnDayKey(now)}`, now));
   }
+  stmts.push(...extra.map(f => f(v.id)));
   await env.DB.batch(stmts);
-  const dev = await sendLoginLink(env, v.id, e.email, now);
-  return json({ ok: true, ...(dev ? { dev } : {}) });
+  return v;
 }
 
 async function createInvite(env, me, now, phase) {
@@ -515,6 +614,7 @@ async function lockVolunteer(env, v, reason, now) {
     env.DB.prepare("UPDATE volunteers SET status = 'locked', email = NULL, lock_reason = ?, locked_at = ?, can_invite = 0 WHERE id = ?").bind(r, now, v.id),
     env.DB.prepare('DELETE FROM sessions WHERE volunteer_id = ?').bind(v.id),
     env.DB.prepare('DELETE FROM login_tokens WHERE volunteer_id = ?').bind(v.id),
+    env.DB.prepare('DELETE FROM identities WHERE volunteer_id = ?').bind(v.id),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed'").bind(now, v.id),
     env.DB.prepare('UPDATE invites SET expires_at = ? WHERE created_by = ? AND used_by IS NULL').bind(now, v.id),
   ]);
@@ -556,6 +656,7 @@ async function housekeeping(env, now) {
     env.DB.prepare('DELETE FROM rate_events WHERE at < ?').bind(now - 2 * DAY_MS),
     env.DB.prepare('DELETE FROM login_tokens WHERE expires_at < ?').bind(now - DAY_MS),
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
+    env.DB.prepare('DELETE FROM oauth_states WHERE expires_at < ?').bind(now),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE status = 'claimed' AND claim_expires < ?").bind(now, now),
   ]);
 }

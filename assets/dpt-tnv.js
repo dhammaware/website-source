@@ -9,7 +9,8 @@
   const T = {
     vi: {
       back: 'Mục lục', logout: 'Đăng xuất', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
-      login_h: 'Đăng nhập', login_p: 'Nhập email bạn đã dùng khi nhận lời mời. Chúng tôi gửi một link đăng nhập dùng một lần, hết hạn sau 15 phút. Không có mật khẩu.',
+      login_h: 'Đăng nhập', login_p: 'Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email (dùng một lần, hết hạn sau 15 phút).',
+      or_email: 'hoặc dùng email', with_p: (p) => `Tiếp tục với ${p}`, need_name: 'Xin điền tên hiển thị và đánh dấu ô đồng ý trước.',
       email: 'Email', send_link: 'Gửi link đăng nhập',
       no_invite: 'Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.',
       reg_h: 'Nhận lời mời', reg_h_self: 'Đăng ký tình nguyện viên', name: 'Tên hiển thị',
@@ -56,11 +57,15 @@
         quiz_wait: 'Bạn làm lại bài thử được sau 24 giờ.', quiz_no_more_tries: 'Bạn đã làm bài thử đủ 3 lần.', quiz_not_ready: 'Bài thử chưa sẵn sàng.',
         login_required: 'Xin đăng nhập lại.', mail_not_configured: 'Máy chủ chưa sẵn sàng gửi thư.', turnstile_not_configured: 'Máy chủ chưa sẵn sàng.',
         network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
+        chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin đăng ký trước (ô đăng ký ở dưới, hoặc qua lời mời).', huy: 'Đã huỷ đăng nhập.',
+        state_expired: 'Phiên đăng nhập đã hết hạn. Xin bấm lại.', locked: 'Tài khoản này đã khoá.', provider_unavailable: 'Cách đăng nhập này chưa sẵn sàng.',
+        token_exchange_failed: 'Không xác nhận được với hãng. Xin thử lại.', bad_nonce: 'Không xác nhận được với hãng. Xin thử lại.', bad_signature: 'Không xác nhận được với hãng. Xin thử lại.',
       },
     },
     en: {
       back: 'Contents', logout: 'Sign out', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
-      login_h: 'Sign in', login_p: 'Enter the email you used when accepting an invitation. We send a single-use sign-in link that expires in 15 minutes. There is no password.',
+      login_h: 'Sign in', login_p: 'There is no password. Choose the account used when joining, or receive a sign-in link by email (single use, expires in 15 minutes).',
+      or_email: 'or use email', with_p: (p) => `Continue with ${p}`, need_name: 'Please fill in a display name and tick the agreement box first.',
       email: 'Email', send_link: 'Send sign-in link',
       no_invite: 'No invitation yet? DhammaPāṭha currently takes volunteers by invitation. When sign-up opens, this page will show a form.',
       reg_h: 'Accept invitation', reg_h_self: 'Volunteer sign-up', name: 'Display name',
@@ -107,6 +112,9 @@
         quiz_wait: 'You can retake the test after 24 hours.', quiz_no_more_tries: 'You have taken the test 3 times.', quiz_not_ready: 'The test is not ready yet.',
         login_required: 'Please sign in again.', mail_not_configured: 'The server cannot send email yet.', turnstile_not_configured: 'The server is not ready yet.',
         network: 'Cannot reach the server.', _: 'Something went wrong. Please try later.',
+        chua_co_tai_khoan: 'This account has not joined yet. Please register first (form below, or through an invitation).', huy: 'Sign-in cancelled.',
+        state_expired: 'The sign-in session expired. Please try again.', locked: 'This account is locked.', provider_unavailable: 'This sign-in option is not ready yet.',
+        token_exchange_failed: 'Could not confirm with the provider. Please try again.', bad_nonce: 'Could not confirm with the provider. Please try again.', bad_signature: 'Could not confirm with the provider. Please try again.',
       },
     },
   };
@@ -161,9 +169,10 @@
   const hash = new URLSearchParams(location.hash.slice(1));
   const loginToken = hash.get('t');
   const inviteCode = hash.get('moi');
-  if (loginToken || inviteCode) history.replaceState(null, '', location.pathname + (location.hash.includes('quan-tri') ? '#quan-tri' : ''));
+  const backErr = hash.get('loi');   // hãng gửi về khi đăng nhập không thành
+  if (loginToken || inviteCode || backErr) history.replaceState(null, '', location.pathname + (location.hash.includes('quan-tri') ? '#quan-tri' : ''));
 
-  let me = null, phase = 'A', signupOpen = false, current = null, currentReview = null;
+  let me = null, phase = 'A', signupOpen = false, current = null, currentReview = null, providers = [];
   const skipped = [];
 
   async function start() {
@@ -174,16 +183,52 @@
     let info;
     try { info = await api('/me'); } catch (e) { say(errText(e.message), true); return; }
     me = info.user; phase = info.phase; signupOpen = info.signup_open; siteKey = info.turnstile_site_key || '';
+    providers = (info.providers || []).filter((p) => PROVIDER_NAMES[p]);
+    if (backErr && !me) say(errText(backErr), backErr !== 'huy');
     render();
   }
 
+  // ---- Nút đăng nhập bằng Google, Microsoft, Yahoo (chỉ hiện hãng máy chủ đã bật) ----
+  const PROVIDER_NAMES = { google: 'Google', microsoft: 'Microsoft', yahoo: 'Yahoo', dev: 'Thử (dev)' };
+  function mountOauth() {
+    document.querySelectorAll('[data-oauth]').forEach((box) => {
+      box.textContent = '';
+      providers.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = L().with_p(PROVIDER_NAMES[p]);
+        b.addEventListener('click', () => oauthGo(p, box.dataset.oauth));
+        box.appendChild(b);
+      });
+      box.hidden = !providers.length;
+      const or = box.nextElementSibling;
+      if (or && or.hasAttribute('data-oauth-or')) or.hidden = !providers.length;
+    });
+  }
+  async function oauthGo(provider, intent) {
+    const body = { provider, intent };
+    if (intent === 'register') {
+      const f = $('f-register');
+      if (!f.display_name.value.trim() || !f.ack.checked) return say(L().need_name, true);
+      body.display_name = f.display_name.value; body.public_name_ack = true;
+      if (inviteCode) body.invite = inviteCode;
+    }
+    try { const r = await api('/oauth/start', body); location.assign(r.url); }
+    catch (e) { say(errText(e.message), true); }
+  }
+
   async function render() {
+    mountOauth();
     ['v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
     show('logout', !!me); show('who', !!me);
     if (!me) {
       if (inviteCode) return showRegister(true);
       show('v-login'); mountTurnstile($('f-login'));
-      if (signupOpen) showRegister(false);
+      show('no-invite', !signupOpen);
+      if (signupOpen) {
+        await showRegister(false);
+        // Nút "Tham gia" ở trang chủ dẫn tới #dang-ky: cuộn tới ô đăng ký.
+        if (location.hash === '#dang-ky') $('v-register').scrollIntoView({ block: 'start' });
+      }
       return;
     }
     setText($('who'), L().who(me));
