@@ -142,3 +142,9 @@ footer.foot .sep{margin:0 8px}
 .note-nigg{margin:12px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
 .note-nigg strong{color:var(--ok)}
 .note-nigg b{font:600 1.25em var(--font);color:var(--brand);padding:0 2px}
+/* Rà chữ (30/11/2026): chữ máy đã sửa gạch chân xanh; chỗ máy nghi nhưng chưa sửa gạch sóng đỏ; chạm để xem chữ gốc và bằng chứng */
+.fx{text-decoration:underline solid #1f7a4d;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+.fq{text-decoration:underline wavy #b3261e;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+.note-fx{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #1f7a4d;border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
+.note-fx strong{color:#1f7a4d}
+.fx-tip{position:absolute;z-index:50;max-width:min(360px,90vw);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .88rem/1.5 var(--ui);box-shadow:0 4px 16px rgba(0,0,0,.18)}

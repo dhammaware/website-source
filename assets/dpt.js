@@ -19,3 +19,22 @@
     if (s) set(s.getAttribute("data-b"));
   });
 })();
+/* Rà chữ: chạm (điện thoại) vào chữ đã sửa / chữ máy nghi thì hiện chữ gốc và bằng chứng; chữ đưa vào bằng textContent. */
+(function () {
+  var tip = null;
+  function hide() { if (tip) { tip.remove(); tip = null; } }
+  document.addEventListener("click", function (e) {
+    var w = e.target.closest && e.target.closest(".fx[title], .fq[title]");
+    hide();
+    if (!w) return;
+    tip = document.createElement("div");
+    tip.className = "fx-tip";
+    tip.setAttribute("role", "status");
+    tip.textContent = w.getAttribute("title");
+    document.body.appendChild(tip);
+    var r = w.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = (window.scrollY + r.bottom + 6) + "px";
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+})();
