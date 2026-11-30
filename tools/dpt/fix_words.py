@@ -84,6 +84,14 @@ class Lex:
             for e in ends:
                 for form, n in self.by.get(base + e, {}).items():
                     if len(form) >= len(sk) - 1: out[(form, e)] += n
+        if not out and len(sk) >= 7:                 # tên là phần đầu của một chữ ghép Pāli (Bhesakaḷā-vane)
+            if not hasattr(self, "_pre"):
+                self._pre = collections.defaultdict(list)
+                for k in self.by:
+                    if len(k) >= 7: self._pre[k[:7]].append(k)
+            for k in self._pre.get(sk[:7], []):
+                if k.startswith(sk) and len(k) >= len(sk) + 3:
+                    for form, n in self.by[k].items(): out[(form, "+")] += n
         return out
 
     def near(self, sk, k=3):
