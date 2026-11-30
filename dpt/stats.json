@@ -1,9 +1,9 @@
 {
- "total": 5233,
- "pending": 5233,
+ "total": 3398,
+ "pending": 3398,
  "done": 0,
- "paras": 77132,
- "paras_open": 75301,
+ "paras": 40606,
+ "paras_open": 39144,
  "groups": [
   {
    "key": "dn",
@@ -33,13 +33,7 @@
    "key": "kn",
    "vi": "Tiểu Bộ",
    "en": "Khuddaka Nikāya",
-   "n": 1429
-  },
-  {
-   "key": "vinaya",
-   "vi": "Luật tạng",
-   "en": "Vinaya Piṭaka",
-   "n": 418
+   "n": 12
   }
  ]
 }
