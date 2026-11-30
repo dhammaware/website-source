@@ -189,13 +189,21 @@
   }
 
   // ---- Nút đăng nhập bằng Google, Microsoft, Yahoo (chỉ hiện hãng máy chủ đã bật) ----
-  const PROVIDER_NAMES = { google: 'Google', microsoft: 'Microsoft', yahoo: 'Yahoo', dev: 'Thử (dev)' };
+  const PROVIDER_ICONS = { google: 'google-g.svg', microsoft: 'microsoft.svg', yahoo: 'yahoo.svg', facebook: 'facebook.svg', devfb: 'facebook.svg' };
+  const PROVIDER_NAMES = { google: 'Google', microsoft: 'Microsoft', yahoo: 'Yahoo', facebook: 'Facebook', dev: 'Thử (dev)', devfb: 'Thử Facebook (dev)' };
   function mountOauth() {
     document.querySelectorAll('[data-oauth]').forEach((box) => {
       box.textContent = '';
       providers.forEach((p) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'btn'; b.textContent = L().with_p(PROVIDER_NAMES[p]);
+        b.type = 'button'; b.className = 'btn';
+        // Biểu tượng chính thức của hãng (assets/brand/, lấy từ bộ thương hiệu của hãng; không vẽ lại).
+        if (PROVIDER_ICONS[p]) {
+          const img = document.createElement('img');
+          img.src = '/assets/brand/' + PROVIDER_ICONS[p]; img.alt = ''; img.width = 20; img.height = 20;
+          b.appendChild(img);
+        }
+        b.appendChild(document.createTextNode(L().with_p(PROVIDER_NAMES[p])));
         b.addEventListener('click', () => oauthGo(p, box.dataset.oauth));
         box.appendChild(b);
       });
