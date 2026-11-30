@@ -161,11 +161,13 @@ def decide(tok, lex, glex):
     evid = [f for f, _ in ev.most_common(3)]
     if best == tok: return None
     # chữ thường ngắn, không dấu (nana, kaya) dễ trùng chữ khác: chỉ đánh dấu
-    short = len(tok) <= 4 and tok.islower() and not legacy and not any(c in PALI_MARK for c in tok)
-    if n >= 0.95 * total and not short:
+    # chữ ngắn (≤ 4 chữ cái) dễ trùng chữ khác (nana / nānā / ñāṇa): chữ thường thì chỉ đánh dấu,
+    # chữ hoa chỉ sửa khi có trong bản Pāli của chính bài
+    short = len(tok) <= 4
+    if n >= 0.95 * total and not (short and tok.islower()):
         if best in here and (legacy or tok[0].isupper() or len(every) == 1):
             return ("sua", best, "bai", evid)
-        if legacy:                                 # dấu huyền của phông cũ: chắc chắn là chữ Pāli viết sai
+        if legacy and not short:                   # dấu huyền của phông cũ: chắc chắn là chữ Pāli viết sai
             return ("sua", best, "kho", evid)
     alts = sorted(every, key=lambda k: -every[k][0])
     alts = [a for a in alts if a != tok][:4]
