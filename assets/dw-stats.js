@@ -14,7 +14,7 @@
    Chữ do người dùng gửi không có ở đây; mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var GA_ID = "";                 // ví dụ "G-ABCDE12345"; để trống = tắt Google Analytics
+  var GA_ID = "G-CH6NEDJ9BD";      // luồng web dhammaware.org (Sư gửi 30/11/2026); để trống = tắt Google Analytics
   var CONSENT_KEY = "dw-consent";  // "yes" | "no"
   var CONSENT_VER = "1";          // đổi khi nội dung xin phép đổi, để hỏi lại
   var d = document, w = window;
@@ -49,22 +49,23 @@
 
   // ---------- Google Analytics, chỉ khi đã đồng ý ----------
   var gaLoaded = false;
-  function pagePath() { return location.pathname + (location.hash && location.hash.length > 1 ? location.hash : ""); }
   function loadGA() {
     if (gaLoaded || !GA_ID) return; gaLoaded = true;
     w.dataLayer = w.dataLayer || [];
     w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag("js", new Date());
     w.gtag("config", GA_ID, {
-      page_path: pagePath(), page_location: location.href,
+      page_location: location.href, page_title: d.title,
       allow_google_signals: false, allow_ad_personalization_signals: false
     });
     var s = el("script"); s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
     d.head.appendChild(s);
-    // Trang chủ đổi mục bằng #… (Hỏi đáp, Giới thiệu…): đếm mỗi mục như một trang.
+    // Trang chủ đổi mục bằng #… (Hỏi đáp, Giới thiệu…): gửi một lượt xem cho mỗi mục; mỗi mục có tiêu đề riêng
+    // (TITLES trong app.js), xem ở báo cáo theo "Tiêu đề trang". Trong GA4 phải TẮT "Thay đổi trang dựa trên
+    // sự kiện lịch sử trình duyệt" (Đo lường nâng cao) để khỏi đếm hai lần.
     w.addEventListener("hashchange", function () {
-      setTimeout(function () { w.gtag("event", "page_view", { page_path: pagePath(), page_location: location.href, page_title: d.title }); }, 50);
+      setTimeout(function () { w.gtag("event", "page_view", { page_location: location.href, page_title: d.title }); }, 80);
     });
   }
   function clearGaCookies() {
