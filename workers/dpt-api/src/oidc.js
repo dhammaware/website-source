@@ -31,6 +31,15 @@ const BUILTIN = {
     iss: (c) => typeof c.tid === 'string' && /^[0-9a-f-]{36}$/.test(c.tid) && c.iss === `https://login.microsoftonline.com/${c.tid}/v2.0`,
     scope: 'openid email', pkce: true, basicAuth: false, extra: { prompt: 'select_account' },
   },
+  facebook: {
+    // Facebook không cấp ID token trên web: đổi code lấy access token rồi hỏi Graph API mã định danh (id).
+    // Chỉ xin quyền public_profile; không xin email.
+    kind: 'graph',
+    auth: 'https://www.facebook.com/dialog/oauth',
+    token: 'https://graph.facebook.com/oauth/access_token',
+    me: 'https://graph.facebook.com/me',
+    scope: 'public_profile', pkce: false, basicAuth: false, extra: {},
+  },
   yahoo: {
     auth: 'https://api.login.yahoo.com/oauth2/request_auth',
     token: 'https://api.login.yahoo.com/oauth2/get_token',
@@ -39,7 +48,7 @@ const BUILTIN = {
     scope: 'openid email', pkce: false, basicAuth: true, extra: {},
   },
 };
-const ENV_PREFIX = { google: 'GOOGLE', microsoft: 'MICROSOFT', yahoo: 'YAHOO', dev: 'DEV' };
+const ENV_PREFIX = { google: 'GOOGLE', microsoft: 'MICROSOFT', yahoo: 'YAHOO', facebook: 'FACEBOOK', dev: 'DEV' };
 
 // Hãng nào có đủ mã khách (biến công khai *_CLIENT_ID) và khoá bí mật (Secret *_CLIENT_SECRET) thì mới bật.
 function providerConfig(env, name) {
@@ -51,6 +60,12 @@ function providerConfig(env, name) {
       scope: 'openid email', pkce: true, basicAuth: false, extra: {} };
     return { ...p, name, clientId: 'dev-client', secret: 'dev-secret' };
   }
+  if (name === 'devfb') {   // chạy thử cục bộ: Graph API giả
+    if (env.DEV_MODE !== '1' || !env.OIDC_DEV_BASE) return null;
+    const b = env.OIDC_DEV_BASE;
+    return { kind: 'graph', auth: b + '/fb/dialog', token: b + '/fb/token', me: b + '/fb/me', scope: 'public_profile',
+      pkce: false, basicAuth: false, extra: {}, name, clientId: 'dev-fb', secret: 'dev-fb-secret' };
+  }
   if (!p) return null;
   const k = ENV_PREFIX[name];
   const clientId = env[k + '_CLIENT_ID'], secret = env[k + '_CLIENT_SECRET'];
@@ -59,7 +74,7 @@ function providerConfig(env, name) {
 }
 
 export function enabledProviders(env) {
-  return ['google', 'microsoft', 'yahoo', 'dev'].filter(n => providerConfig(env, n));
+  return ['google', 'microsoft', 'yahoo', 'facebook', 'dev', 'devfb'].filter(n => providerConfig(env, n));
 }
 
 function b64url(bytes) {
@@ -89,7 +104,7 @@ export async function startAuth(env, name, extra, now) {
       now, now + STATE_TTL_MS).run();
   const q = new URLSearchParams({
     response_type: 'code', client_id: p.clientId, redirect_uri: callbackUrl(env, name),
-    scope: p.scope, state, nonce, ...p.extra,
+    scope: p.scope, state, ...(p.kind === 'graph' ? {} : { nonce }), ...p.extra,
   });
   if (p.pkce) {
     q.set('code_challenge', b64url(await crypto.subtle.digest('SHA-256', enc.encode(verifier))));
@@ -116,9 +131,14 @@ export async function finishAuth(env, name, code, state, now) {
   if (p.pkce) form.set('code_verifier', st.verifier);
   const r = await fetch(p.token, { method: 'POST', headers, body: form });
   const tok = await r.json().catch(() => ({}));
-  if (!r.ok || typeof tok.id_token !== 'string') throw new HttpError(400, 'token_exchange_failed');
-
-  const claims = await verifyIdToken(p, tok.id_token, st.nonce, now);
+  let claims;
+  if (p.kind === 'graph') {
+    if (!r.ok || typeof tok.access_token !== 'string') throw new HttpError(400, 'token_exchange_failed');
+    claims = await graphMe(p, tok.access_token);
+  } else {
+    if (!r.ok || typeof tok.id_token !== 'string') throw new HttpError(400, 'token_exchange_failed');
+    claims = await verifyIdToken(p, tok.id_token, st.nonce, now);
+  }
   const idHash = await hmac(env.RATE_PEPPER, `oidc|${name}|${claims.sub}`);
   // Email chỉ dùng tạm để nối với tài khoản cũ đăng ký bằng email; không lưu.
   const email = claims.email_verified === true || claims.email_verified === 'true'
@@ -167,4 +187,17 @@ export async function verifyIdToken(p, jwt, nonce, now) {
   if (claims.nonce !== nonce) throw new HttpError(400, 'bad_nonce');
   if (typeof claims.sub !== 'string' || !claims.sub || claims.sub.length > 255) throw new HttpError(400, 'bad_sub');
   return claims;
+}
+
+// Facebook: hỏi mã định danh của người vừa đăng nhập. appsecret_proof chứng minh lời hỏi đến từ máy chủ có khoá bí mật,
+// nên access token lọt ra ngoài cũng không dùng được ở nơi khác. Mã chỉ dùng một lần ở đây, không lưu.
+async function graphMe(p, accessToken) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(p.secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const proof = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(accessToken)))]
+    .map(x => x.toString(16).padStart(2, '0')).join('');
+  const q = new URLSearchParams({ fields: 'id', access_token: accessToken, appsecret_proof: proof });
+  const r = await fetch(`${p.me}?${q}`, { headers: { Accept: 'application/json' } });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || typeof d.id !== 'string' || !/^[0-9]{1,40}$/.test(d.id)) throw new HttpError(400, 'bad_sub');
+  return { sub: d.id };   // không có email: không nối với tài khoản email cũ
 }

@@ -4,7 +4,7 @@
 // Chạy: xem test/run-local.sh. Không dùng với máy chủ thật.
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { generateKeyPairSync, createSign, createHash, randomBytes } from 'node:crypto';
+import { generateKeyPairSync, createSign, createHash, createHmac, randomBytes } from 'node:crypto';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8787';
 const ORIGIN = 'https://dhammaware.org';
@@ -54,6 +54,7 @@ const keyA = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const keyB = generateKeyPairSync('rsa', { modulusLength: 2048 });   // khoá lạ, để thử chữ ký giả
 const jwkA = { ...keyA.publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
 const codes = new Map();   // code -> { claims, challenge, badKey }
+const fbCodes = new Map(), fbTokens = new Map();   // Graph API giả (Facebook)
 const b64u = (b) => Buffer.from(b).toString('base64url');
 function signJwt(claims, key) {
   const h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1', typ: 'JWT' })), p = b64u(JSON.stringify(claims));
@@ -64,6 +65,21 @@ let oidcServer = null;
 function startOidc() {
   if (!OIDC_PORT) return Promise.resolve();
   oidcServer = http.createServer((req, res) => {
+    if (req.url === '/fb/token' && req.method === 'POST') {
+      let body = ''; req.on('data', c => body += c); req.on('end', () => {
+        const f = new URLSearchParams(body), c = fbCodes.get(f.get('code'));
+        if (!c || f.get('client_secret') !== 'dev-fb-secret') { res.writeHead(400); return res.end('{}'); }
+        fbCodes.delete(f.get('code')); const tok = b64u(randomBytes(12)); fbTokens.set(tok, c.id);
+        res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ access_token: tok }));
+      });
+      return;
+    }
+    if (req.url.startsWith('/fb/me?')) {
+      const q = new URLSearchParams(req.url.split('?')[1]), id = fbTokens.get(q.get('access_token'));
+      const proof = createHmac('sha256', 'dev-fb-secret').update(q.get('access_token') || '').digest('hex');
+      if (!id || q.get('appsecret_proof') !== proof) { res.writeHead(400); return res.end('{}'); }
+      res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ id }));
+    }
     if (req.url === '/jwks') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ keys: [jwkA] })); }
     if (req.url === '/token' && req.method === 'POST') {
       let body = ''; req.on('data', c => body += c); req.on('end', () => {
@@ -96,6 +112,18 @@ async function oidcFlow(startBody, { sub, email, email_verified = false, nonceOv
   const out = { status: r.status, location: r.headers.get('Location') || '', cookie: set ? set.split(';')[0] : null, cbUrl };
   if (reuse) { const r2 = await fetch(cbUrl, { redirect: 'manual' }); out.reuseLocation = r2.headers.get('Location') || ''; }
   return out;
+}
+
+async function fbFlow(startBody, id) {
+  const st = await call('/oauth/start', { body: { provider: 'devfb', ...startBody } });
+  if (st.status !== 200) return { error: st.data.error };
+  const u = new URL(st.data.url);
+  assert.equal(u.searchParams.get('scope'), 'public_profile'); assert.equal(u.searchParams.get('nonce'), null);
+  const code = b64u(randomBytes(16)); fbCodes.set(code, { id });
+  const r = await fetch(`${BASE}/api/dpt/oauth/callback/devfb?code=${code}&state=${encodeURIComponent(u.searchParams.get('state'))}`,
+    { redirect: 'manual', headers: { 'CF-Connecting-IP': '10.9.9.8' } });
+  const set = r.headers.get('Set-Cookie');
+  return { status: r.status, location: r.headers.get('Location') || '', cookie: set ? set.split(';')[0] : null };
 }
 
 async function oidcTests(admin) {
@@ -135,6 +163,15 @@ async function oidcTests(admin) {
   const unver = await oidcFlow({ intent: 'login' }, { sub: 's-x', email: 'qt2@vi-du.org', email_verified: false });
   assert.equal(unver.cookie, null);
   ok('hãng: nối với tài khoản email cũ chỉ khi hãng đã xác minh email');
+
+  const fbNone = await fbFlow({ intent: 'login' }, '1000001');
+  assert.ok(fbNone.location.endsWith('#loi=chua_co_tai_khoan'));
+  const fbCode = await invite(admin);
+  const fbReg = await fbFlow({ intent: 'register', display_name: 'Bạn Facebook', public_name_ack: true, invite: fbCode }, '1000001');
+  assert.ok(fbReg.cookie);
+  const fbAgain = await fbFlow({ intent: 'login' }, '1000001');
+  assert.equal((await call('/me', { method: 'GET', cookie: fbAgain.cookie })).data.user.name, 'Bạn Facebook');
+  ok('Facebook (Graph API): chỉ xin public_profile, có appsecret_proof; đăng ký qua lời mời, lần sau vào lại đúng tài khoản');
 
   const vid = meR.data.user.id;
   await call(`/admin/volunteers/${vid}`, { cookie: admin, body: { action: 'lock', reason: 'yeu_cau' } });

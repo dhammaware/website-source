@@ -189,7 +189,7 @@
   }
 
   // ---- Nút đăng nhập bằng Google, Microsoft, Yahoo (chỉ hiện hãng máy chủ đã bật) ----
-  const PROVIDER_NAMES = { google: 'Google', microsoft: 'Microsoft', yahoo: 'Yahoo', dev: 'Thử (dev)' };
+  const PROVIDER_NAMES = { google: 'Google', microsoft: 'Microsoft', yahoo: 'Yahoo', facebook: 'Facebook', dev: 'Thử (dev)', devfb: 'Thử Facebook (dev)' };
   function mountOauth() {
     document.querySelectorAll('[data-oauth]').forEach((box) => {
       box.textContent = '';

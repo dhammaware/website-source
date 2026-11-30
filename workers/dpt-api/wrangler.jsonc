@@ -34,7 +34,8 @@
     "DEV_MODE": "0",
     "GOOGLE_CLIENT_ID": "",
     "MICROSOFT_CLIENT_ID": "",
-    "YAHOO_CLIENT_ID": ""
+    "YAHOO_CLIENT_ID": "",
+    "FACEBOOK_CLIENT_ID": ""
   },
   "observability": { "enabled": true }
 }

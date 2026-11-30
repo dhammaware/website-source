@@ -37,7 +37,7 @@ Khi khoá một tài khoản, email bị xoá; tên trong lịch sử công khai
    Tên hiển thị của Quản trị nên là tên chung (ví dụ "Quản trị 1"). Nếu Quản trị gửi bản sửa thì tên này hiện công khai cùng bản sửa, mà người sáng lập thì không công khai. Quản trị thứ hai làm như trên, hoặc nhận lời mời rồi được nâng lên.
 6. Mở `https://dhammaware.org/dpt/tinh-nguyen/` và đăng nhập bằng email ở bước 5.
 
-## Đăng nhập bằng Google, Microsoft, Yahoo (Sư chọn 30/11/2026)
+## Đăng nhập bằng Google, Microsoft, Yahoo, Facebook (Sư chọn 30/11/2026; Facebook thêm 01/12/2026)
 
 Mỗi hãng cần một "ứng dụng đăng nhập" miễn phí. Hãng nào chưa tạo thì nút của hãng ấy tự ẩn; đăng nhập bằng email vẫn chạy.
 Mã khách (`*_CLIENT_ID`) không bí mật, ghi vào `vars` của `wrangler.jsonc`; khoá (`*_CLIENT_SECRET`) đặt bằng Secret trên Cloudflare
@@ -47,6 +47,7 @@ Mã khách (`*_CLIENT_ID`) không bí mật, ghi vào `vars` của `wrangler.jso
 - Google: `https://dhammaware.org/api/dpt/oauth/callback/google`
 - Microsoft: `https://dhammaware.org/api/dpt/oauth/callback/microsoft`
 - Yahoo: `https://dhammaware.org/api/dpt/oauth/callback/yahoo`
+- Facebook: `https://dhammaware.org/api/dpt/oauth/callback/facebook`
 
 1. **Google** — console.cloud.google.com → tạo dự án "DhammaWare" → APIs & Services → OAuth consent screen: loại External, tên "DhammaWare",
    email hỗ trợ `contact@dhammaware.org`, tên miền `dhammaware.org`, đường dẫn Chính sách `https://dhammaware.org/privacy`; phạm vi chỉ
@@ -58,6 +59,13 @@ Mã khách (`*_CLIENT_ID`) không bí mật, ghi vào `vars` của `wrangler.jso
    → `MICROSOFT_CLIENT_SECRET`.
 3. **Yahoo** — developer.yahoo.com/apps/create → tên "DhammaWare", Web application, redirect URI ở trên, OpenID Connect Permissions:
    chọn Email → được `YAHOO_CLIENT_ID` (Client ID) và `YAHOO_CLIENT_SECRET`.
+4. **Facebook** — developers.facebook.com → My Apps → Create app → mục đích "Authenticate and request data from users with Facebook
+   Login" → tên "DhammaWare". Use cases → Facebook Login → Settings: "Valid OAuth Redirect URIs" gõ địa chỉ ở trên; bật "Use Strict Mode".
+   Chỉ giữ quyền `public_profile` (không thêm email). App settings → Basic: Privacy Policy URL `https://dhammaware.org/privacy`,
+   User data deletion → Data deletion instructions URL `https://dhammaware.org/#bao-mat` (mục 4 "Rút lui"), App domains `dhammaware.org`,
+   biểu tượng ứng dụng. Chuyển App Mode sang **Live**. Được `FACEBOOK_CLIENT_ID` (App ID) và `FACEBOOK_CLIENT_SECRET` (App Secret).
+   Facebook không có ID token trên web: máy chủ đổi code lấy access token, hỏi Graph API `me?fields=id` kèm `appsecret_proof`,
+   rồi bỏ token. Không có email nên tài khoản Facebook không tự nối với tài khoản email cũ.
 
 Máy chủ chỉ giữ bản băm HMAC (khoá `RATE_PEPPER`) của (hãng, mã "sub"); không giữ email, tên hay ảnh của hãng. Email đã xác minh do
 hãng trả về chỉ dùng ngay lúc ấy để nối với tài khoản cũ đăng ký bằng email. Đổi `RATE_PEPPER` thì mọi người phải nối lại một lần
