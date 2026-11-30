@@ -36,6 +36,11 @@ main.tnv{padding:28px 20px 48px}
 .tnv-choice{border:0;padding:0;margin:8px 0}
 .tnv-choice legend{font:600 .88rem var(--ui);margin-bottom:4px}
 .tnv-choice label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}
+.tnv-oauth{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tnv-oauth .btn{margin:0;background:var(--bg);color:var(--ink);border-color:var(--line);min-width:150px}
+.tnv-oauth .btn:hover{border-color:var(--mauve);filter:none}
+.tnv-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.84rem!important;margin:16px 0 4px!important}
+.tnv-or::before,.tnv-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .tnv-quiz{padding-left:22px}
 .tnv-quiz li{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .tnv-list{font:400 .92rem/1.7 var(--ui);padding-left:20px;margin:6px 0}

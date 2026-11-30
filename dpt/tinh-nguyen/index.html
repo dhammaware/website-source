@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261130r">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261129a">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261130a">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -36,13 +36,15 @@
 <!-- Đăng nhập -->
 <section id="v-login" class="tnv-card" hidden>
 <h2 data-t="login_h">Đăng nhập</h2>
-<p data-t="login_p">Nhập email bạn đã dùng khi nhận lời mời. Chúng tôi gửi một link đăng nhập dùng một lần, hết hạn sau 15 phút. Không có mật khẩu.</p>
+<p data-t="login_p">Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email.</p>
+<div class="tnv-oauth" data-oauth="login" hidden></div>
+<p class="tnv-or" data-oauth-or hidden><span data-t="or_email">hoặc dùng email</span></p>
 <form id="f-login">
 <label><span data-t="email">Email</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
 <div class="ts" data-ts></div>
 <button type="submit" class="btn" data-t="send_link">Gửi link đăng nhập</button>
 </form>
-<p class="tnv-small" data-t="no_invite">Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.</p>
+<p class="tnv-small" id="no-invite" data-t="no_invite">Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.</p>
 </section>
 
 <!-- Đăng ký (qua lời mời, hoặc tự đăng ký khi đã mở) -->
@@ -52,9 +54,11 @@
 <form id="f-register">
 <label><span data-t="name">Tên hiển thị</span><input type="text" name="display_name" required maxlength="40" autocomplete="nickname"></label>
 <p class="tnv-small" data-t="name_hint">Pháp danh hoặc biệt danh đều được. Không dùng email hay số điện thoại.</p>
+<label class="tnv-check"><input type="checkbox" name="ack" required> <span data-t="ack">Tôi biết tên hiển thị sẽ hiện công khai cùng các bản sửa được giữ lại.</span></label>
+<div class="tnv-oauth" data-oauth="register" hidden></div>
+<p class="tnv-or" data-oauth-or hidden><span data-t="or_email">hoặc dùng email</span></p>
 <label><span data-t="email">Email</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
 <p class="tnv-small" data-t="email_hint">Email chỉ dùng để gửi link đăng nhập, không hiện ở đâu.</p>
-<label class="tnv-check"><input type="checkbox" name="ack" required> <span data-t="ack">Tôi biết tên hiển thị sẽ hiện công khai cùng các bản sửa được giữ lại.</span></label>
 <div class="ts" data-ts></div>
 <button type="submit" class="btn" data-t="reg_btn">Nhận lời mời</button>
 </form>
@@ -138,6 +142,6 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261129a" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261130a" defer></script>
 </body>
 </html>

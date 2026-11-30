@@ -37,6 +37,32 @@ Khi khoá một tài khoản, email bị xoá; tên trong lịch sử công khai
    Tên hiển thị của Quản trị nên là tên chung (ví dụ "Quản trị 1"). Nếu Quản trị gửi bản sửa thì tên này hiện công khai cùng bản sửa, mà người sáng lập thì không công khai. Quản trị thứ hai làm như trên, hoặc nhận lời mời rồi được nâng lên.
 6. Mở `https://dhammaware.org/dpt/tinh-nguyen/` và đăng nhập bằng email ở bước 5.
 
+## Đăng nhập bằng Google, Microsoft, Yahoo (Sư chọn 30/11/2026)
+
+Mỗi hãng cần một "ứng dụng đăng nhập" miễn phí. Hãng nào chưa tạo thì nút của hãng ấy tự ẩn; đăng nhập bằng email vẫn chạy.
+Mã khách (`*_CLIENT_ID`) không bí mật, ghi vào `vars` của `wrangler.jsonc`; khoá (`*_CLIENT_SECRET`) đặt bằng Secret trên Cloudflare
+(Workers & Pages → `dpt-api` → Settings → Variables and Secrets), KHÔNG để trong kho.
+
+Địa chỉ quay về (redirect URI) phải gõ đúng từng chữ:
+- Google: `https://dhammaware.org/api/dpt/oauth/callback/google`
+- Microsoft: `https://dhammaware.org/api/dpt/oauth/callback/microsoft`
+- Yahoo: `https://dhammaware.org/api/dpt/oauth/callback/yahoo`
+
+1. **Google** — console.cloud.google.com → tạo dự án "DhammaWare" → APIs & Services → OAuth consent screen: loại External, tên "DhammaWare",
+   email hỗ trợ `contact@dhammaware.org`, tên miền `dhammaware.org`, đường dẫn Chính sách `https://dhammaware.org/privacy`; phạm vi chỉ
+   `openid`, `email` → Publish. Credentials → Create credentials → OAuth client ID → Web application → thêm redirect URI ở trên.
+   Được `GOOGLE_CLIENT_ID` và `GOOGLE_CLIENT_SECRET`.
+2. **Microsoft** — entra.microsoft.com (đăng nhập bằng tài khoản Microsoft) → App registrations → New registration: tên "DhammaWare",
+   loại tài khoản "Accounts in any organizational directory and personal Microsoft accounts", redirect URI loại Web ở trên.
+   Được `MICROSOFT_CLIENT_ID` (Application (client) ID). Certificates & secrets → New client secret (hạn dài nhất, ghi lịch thay trước hạn)
+   → `MICROSOFT_CLIENT_SECRET`.
+3. **Yahoo** — developer.yahoo.com/apps/create → tên "DhammaWare", Web application, redirect URI ở trên, OpenID Connect Permissions:
+   chọn Email → được `YAHOO_CLIENT_ID` (Client ID) và `YAHOO_CLIENT_SECRET`.
+
+Máy chủ chỉ giữ bản băm HMAC (khoá `RATE_PEPPER`) của (hãng, mã "sub"); không giữ email, tên hay ảnh của hãng. Email đã xác minh do
+hãng trả về chỉ dùng ngay lúc ấy để nối với tài khoản cũ đăng ký bằng email. Đổi `RATE_PEPPER` thì mọi người phải nối lại một lần
+(đăng nhập bằng email, rồi bấm nút của hãng). Mã: `src/oidc.js`, bảng `identities`, `oauth_states` (migration 0003).
+
 ## Giai đoạn
 Biến `PHASE` trong `wrangler.jsonc`:
 - `A`: nội bộ.
