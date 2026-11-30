@@ -148,7 +148,7 @@ def decide(tok, lex, glex):
         return f
     here, every = forms_of(lex), forms_of(glex)
     if not every:
-        if legacy and tok[0].isupper():
+        if legacy:                                 # có dấu phông cũ mà không khớp: đánh dấu (cả chữ thường)
             near = glex.near(sk)
             return ("nghi", " / ".join(near), "gan", near) if near else ("nghi", "", "khong", [])
         return None
@@ -177,7 +177,7 @@ def decide(tok, lex, glex):
 # ---------- trang ----------
 VI = re.compile(r'(<p class="para" lang="vi">)(.*?)(</p>)', re.S)
 PI = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>', re.S)
-OLD = re.compile(r'<span class="(?:fx|fq)" data-o="([^"]*)"[^>]*>.*?</span>')
+OLD = re.compile(r'<span class="(?:fx|fq|fx ma)" data-o="([^"]*)"[^>]*>.*?</span>')
 TEXT = re.compile(r"(>)([^<]+)(<)")
 
 def esc(s): return html.escape(s, quote=True)
@@ -202,7 +202,7 @@ def mark(tok, res):
     return f'<span class="fq" data-o="{esc(tok)}" title="{esc(tip)}">{esc(tok)}</span>'
 
 NOTE = ('<p class="note-fx"><strong>Chữ đã rà.</strong> Chữ <span class="fx">gạch chân xanh</span> là chữ máy đã sửa: '
-        'chữ Pāli đưa về đúng dấu theo bản Pāli, hoặc lỗi mã Ð đổi thành Đ. Chữ <span class="fq">gạch sóng đỏ</span> là chỗ máy nghi sai '
+        'chữ Pāli đưa về đúng dấu theo bản Pāli. Lỗi mã (Ð thay cho Đ) cũng đã sửa nhưng không gạch, để trang đỡ rối. Chữ <span class="fq">gạch sóng đỏ</span> là chỗ máy nghi sai '
         'nhưng chưa đủ bằng chứng để sửa. Rê chuột hoặc chạm vào chữ để xem chữ gốc và bằng chứng.</p>')
 NOTE_RE = re.compile(r'<p class="note-fx">.*?</p>\n?', re.S)
 
@@ -224,7 +224,7 @@ def process(page, glex, log, name):
                     new = fix_d(tok)
                     stats["ma"] += 1; log.append((name, "sua", "ma", tok, new, ""))
                     tip = f"Chữ gốc: {tok} · Lỗi mã: Ð (U+00D0) không phải chữ Việt, đúng là Đ"
-                    return "\0" + f'<span class="fx" data-o="{esc(tok)}" title="{esc(tip)}">{esc(new)}</span>' + "\0"
+                    return "\0" + f'<span class="fx ma" data-o="{esc(tok)}" title="{esc(tip)}">{esc(new)}</span>' + "\0"
                 res = decide(tok, lex, glex)
                 if not res: return tok
                 stats[res[0]] += 1; log.append((name, res[0], res[2], tok, res[1], ", ".join(res[3])))

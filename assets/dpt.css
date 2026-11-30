@@ -148,3 +148,4 @@ footer.foot .sep{margin:0 8px}
 .note-fx{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #1f7a4d;border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
 .note-fx strong{color:#1f7a4d}
 .fx-tip{position:absolute;z-index:50;max-width:min(360px,90vw);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .88rem/1.5 var(--ui);box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.fx.ma{text-decoration:none}
