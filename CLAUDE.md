@@ -97,7 +97,7 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
 - Trường Bộ: KHÔNG dựng lại lời kinh (đã có hàng việc tình nguyện viên trong D1); `build_pages_v3.py` chỉ thay cột mục lục bên trái.
 - Mục lục: `/dpt/` (chung), `/dpt/<bộ>/` (mn, sn, an, kn), cây theo SuttaCentral; cột trái chỉ mở nhánh của bài đang đọc, nhánh khác là một dòng liên kết (trang nhẹ).
 - AI (Sư chọn 30/11/2026): máy ghép trước, Gemini chỉ xem các hàng "cần xem"; đề nghị vẫn chờ duyệt như quy định 25/11. Mô hình mặc định `gemini-4-hydrogen` (Sư dặn 06:09 "Chạy hydrogen"; gói miễn phí). Gói miễn phí chỉ 20 lượt/ngày, nên (Sư cho phép 30/11/2026, 07:17) workflow `dpt-ai-de-nghi.yml` tự chạy MỖI NGÀY 15:05 giờ VN (ngay khi hạn mức mở lại), 18 hàng mỗi lần, mặc định Trung Bộ, cộng dồn kết quả qua các ngày (Artifact `dpt-ai-tich-luy`, giữ 90 ngày); lịch chỉ chạy khi tệp đã ở `main`. Trên nhánh `dhammapatha/…`: chạy khi đẩy tệp ấy với lời commit có `[chay-ai]`. Bản tóm tắt hiện ở trang của lần chạy; đề nghị vẫn chờ duyệt.
-- Luật tạng (Sư dặn 30/11/2026, 07:17): sau này, khi có điều kiện, làm ở một mục KHÁC trên web, KHÔNG tích hợp vào DhammaPāṭha.
+- Luật tạng (Sư dặn 30/11/2026, 07:17, 07:25): sau này, khi có điều kiện, làm trong mục "Tra cứu Tam tạng" (mục Tra cứu đang ẩn trên trang chủ), KHÔNG tích hợp vào DhammaPāṭha.
 
 ## Liên kết nội bộ có chủ đích (Sư dặn 24/11/2026; doc "Website DhammaWare" 1.5 mục 6c)
 - Mỗi liên kết nội bộ phải giúp người đọc tìm đúng chỗ hoặc giúp máy hiểu đúng nội dung trang. Không rải liên kết cho đủ.
