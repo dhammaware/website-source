@@ -192,10 +192,26 @@ def main():
         sel = ",".join(f"dn{n}" for n in range(int(sys.argv[4]), int(sys.argv[5]) + 1))
     else:
         sel = sys.argv[4] if len(sys.argv) > 4 else "all"
-    skip = set()
+    skip = set(); prev = []
     if os.environ.get("DPT_AI_SKIP") and os.path.exists(os.environ["DPT_AI_SKIP"]):   # các hàng đã hỏi ở lần trước
         skip = {(x["sutta"], x["row"]) for x in json.load(open(os.environ["DPT_AI_SKIP"], encoding="utf-8"))}
-    out = []; fails = 0
+    # Danh sách cộng dồn của các lần trước (gói miễn phí chỉ có vài chục lượt mỗi ngày, nên chạy mỗi ngày một ít)
+    if os.environ.get("DPT_AI_PREV") and os.path.exists(os.environ["DPT_AI_PREV"]):
+        prev = json.load(open(os.environ["DPT_AI_PREV"], encoding="utf-8"))
+        skip |= {(x["sutta"], x["row"]) for x in prev if x.get("valid")}   # hàng lỗi ở lần trước được hỏi lại
+        prev = [x for x in prev if x.get("valid")]
+    out = []; fails = 0; stop = None
+    try:
+        _loop(web, provider, limit, sel, skip, out)
+    except SystemExit as e:   # hết hạn mức, khoá bị từ chối…: vẫn ghi những hàng đã có rồi mới dừng
+        stop = str(e)
+    write(provider, out, prev, stop)
+    if stop:
+        print("Dừng:", stop)
+        if not out: raise SystemExit(stop)
+
+def _loop(web, provider, limit, sel, skip, out):
+    fails = 0
     for row in flagged(web, pages(web, sel)):
         if (row["sutta"], row["row"]) in skip: continue
         if len(out) >= limit: break
@@ -219,10 +235,15 @@ def main():
                         valid=not probs, problems=probs, review="chờ duyệt"))
         print(row["sutta"], row["row"], "hợp lệ" if not probs else "; ".join(probs), flush=True)
         time.sleep(4.5)   # dưới 15 lượt/phút, trong hạn mức miễn phí
+
+def write(provider, out, prev, stop):
     json.dump(out, open("dpt-ai-de-nghi.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(prev + out, open("dpt-ai-tich-luy.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    allv = prev + [x for x in out if x["valid"]]
     with open("dpt-ai-de-nghi.md", "w", encoding="utf-8") as f:
-        f.write(f"# Danh sách đề nghị ghép câu của AI — chờ duyệt\n\nNhà cung cấp: {provider}. Mô hình đã trả lời: {', '.join(sorted({str(x['model']) for x in out})) or '—'}. Số hàng: {len(out)}. "
-                f"Hợp lệ (đủ lý do, bằng chứng, phủ đủ câu): {sum(x['valid'] for x in out)}.\n\n")
+        f.write(f"# Danh sách đề nghị ghép câu của AI — chờ duyệt\n\nNhà cung cấp: {provider}. Mô hình đã trả lời: {', '.join(sorted({str(x['model']) for x in out})) or '—'}. Số hàng lần này: {len(out)}. "
+                f"Hợp lệ (đủ lý do, bằng chứng, phủ đủ câu): {sum(x['valid'] for x in out)}. Cộng dồn các lần (hợp lệ): {len(allv)}.\n\n")
+        if stop: f.write(f"Máy dừng sớm: {stop[:300]}\n\n")
         for k, x in enumerate(out, 1):
             f.write(f"## {k}. {x['sutta'].upper()} {x['row']} — {'hợp lệ' if x['valid'] else 'loại: ' + '; '.join(x['problems'])}\n\n")
             for i, t in x["segments"]: f.write(f"- Pāli `{i}`: {t}\n")
@@ -233,7 +254,7 @@ def main():
                         f"Lý do: {pr.get('reason', '')}. Bằng chứng: {ev or 'không có'}.\n")
             if x["answer"].get("note"): f.write(f"\nGhi chú của AI: {x['answer']['note']}\n")
             f.write("\nDuyệt: ☐ Đồng ý ☐ Không đồng ý\n\n")
-    print("Đã ghi dpt-ai-de-nghi.md và dpt-ai-de-nghi.json (chưa áp dụng vào trang).")
+    print("Đã ghi dpt-ai-de-nghi.md, dpt-ai-de-nghi.json và dpt-ai-tich-luy.json (chưa áp dụng vào trang).")
 
 if __name__ == "__main__":
     main()
