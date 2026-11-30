@@ -34,7 +34,9 @@
     document.body.appendChild(tip);
     var r = w.getBoundingClientRect();
     tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8)) + "px";
-    tip.style.top = (window.scrollY + r.bottom + 6) + "px";
+    var below = r.bottom + 6 + tip.offsetHeight <= document.documentElement.clientHeight;
+    tip.style.top = (window.scrollY + (below ? r.bottom + 6 : r.top - tip.offsetHeight - 6)) + "px";
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, { passive: true });
 })();

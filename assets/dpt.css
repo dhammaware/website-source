@@ -43,8 +43,13 @@ html[data-mode="dark"] .only-dark{display:inline-block}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;gap:20px;padding:12px 24px;min-height:64px}
 .top img{height:40px;width:auto;vertical-align:middle}
-.homebtn{font:600 .9rem var(--ui);text-decoration:none;color:var(--muted);white-space:nowrap}
-.homebtn:hover{color:var(--ink)}
+/* Nút Trang chủ (30/11/2026): viên thuốc có bánh xe Pháp DhammaWare, cao 40px */
+.homebtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:600 .92rem var(--ui);text-decoration:none;color:var(--brand);white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}
+.homebtn:hover,.homebtn:focus-visible{border-color:var(--mauve);box-shadow:0 1px 6px rgba(75,30,63,.14)}
+.homebtn .hb-wheel{width:20px;height:20px;flex:none;transition:transform .6s ease}
+.homebtn:hover .hb-wheel{transform:rotate(45deg)}
+.tool{display:inline-flex;align-items:center;gap:6px}
+.tool-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .crumb{margin-left:auto;font:400 .85rem var(--ui);color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
 .crumb span[aria-hidden]{opacity:.6}
 .tools{display:flex;gap:8px;align-items:center}
@@ -143,9 +148,30 @@ footer.foot .sep{margin:0 8px}
 .note-nigg strong{color:var(--ok)}
 .note-nigg b{font:600 1.25em var(--font);color:var(--brand);padding:0 2px}
 /* Rà chữ (30/11/2026): chữ máy đã sửa gạch chân xanh; chỗ máy nghi nhưng chưa sửa gạch sóng đỏ; chạm để xem chữ gốc và bằng chứng */
-.fx{text-decoration:underline solid #1f7a4d;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
-.fq{text-decoration:underline wavy #b3261e;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
-.note-fx{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #1f7a4d;border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
-.note-fx strong{color:#1f7a4d}
+.fx{text-decoration:underline solid var(--ok);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+.fq{text-decoration:underline wavy #d9534f;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+.note-fx{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
+.note-fx strong{color:var(--ok)}
 .fx-tip{position:absolute;z-index:50;max-width:min(360px,90vw);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .88rem/1.5 var(--ui);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .fx.ma{text-decoration:none}
+/* Điện thoại (30/11/2026): đầu trang gọn, không tràn; lời kinh lên trước, mục lục xuống sau */
+@media (max-width:900px){
+  .shell>main{order:1}
+  aside.side{order:2;border-bottom:0;border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .top-in{gap:10px;padding:10px 12px;min-height:58px}
+  .top img{height:32px}
+  .tools{margin-left:auto;gap:6px}
+  .tool{width:36px;padding:0;justify-content:center}
+  .tool-txt{display:none}
+  .homebtn{padding:0 12px 0 9px;font-size:.88rem}
+}
+@media (max-width:400px){
+  .top img{height:28px}
+  .tool[aria-label="Đổi cỡ chữ"]{display:none}
+}
+@media (max-width:330px){
+  .homebtn{width:40px;padding:0;justify-content:center}
+  .homebtn .hb-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
