@@ -9,3 +9,12 @@
     if (s && m[s]) { var r = document.documentElement; r.setAttribute("data-skin", s); r.setAttribute("data-mode", m[s]); }
   } catch (e) {}
 })();
+/* Nạp mã dùng chung (bảng xin phép thống kê, nút "Có giúp ích không?") cho các trang tĩnh /dpt/, /sadda/, /en/sadda/.
+   Trang chủ tự gọi dw-stats.js trong index.html nên ở đây bỏ qua. Đổi dw-stats.js thì đổi số ?v= dưới đây. */
+(function () {
+  try {
+    if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-stats.js"]')) return;
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-stats.js?v=20261130b";
+    document.head.appendChild(s);
+  } catch (e) {}
+})();

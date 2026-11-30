@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Khi main đổi trang có trong sitemap (trang chủ, mục từ DhammaSadda…), báo cho Bing và các máy tìm kiếm dùng
+# IndexNow. Google không dùng IndexNow; Google đọc sitemap.xml. Chỉ gửi trang có trong sitemap.xml.
+# Bấm chạy tay (workflow_dispatch) thì gửi toàn bộ sitemap, dùng một lần sau khi xác minh Bing Webmaster Tools.
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "sitemap.xml", "sadda/**", "en/sadda/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Chờ Cloudflare Pages đưa bản mới lên
+        run: sleep 150
+      - name: Báo IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 tools/indexnow.py --all
+          else
+            python3 tools/indexnow.py --changed "${{ github.event.before }}" "${{ github.sha }}"
+          fi

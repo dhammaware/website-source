@@ -38,6 +38,15 @@ jobs:
             git add -A sadda en/sadda sitemap.xml
             git commit -m "DhammaSadda: dựng trang mục từ đã duyệt (tự động, không dùng AI)"
             git push origin HEAD:main
+            echo "DA_DAY=1" >> "$GITHUB_ENV"
           else
             echo "Không có thay đổi."
           fi
+      # Commit của bot không kích hoạt workflow khác, nên báo IndexNow (Bing…) ngay tại đây.
+      # Chờ Cloudflare Pages đưa bản mới lên trước khi báo. Lỗi ở bước này không làm hỏng việc đăng.
+      - name: Báo máy tìm kiếm (IndexNow)
+        if: env.DA_DAY == '1'
+        continue-on-error: true
+        run: |
+          sleep 150
+          python3 tools/indexnow.py --changed HEAD~1 HEAD
