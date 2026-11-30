@@ -21,6 +21,20 @@
   </url>
   <!-- sadda:begin (tools/build_sadda.py tự sinh, đừng sửa tay) -->
   <url>
+    <loc>https://dhammaware.org/sadda/byapada/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/byapada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/byapada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/byapada/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/byapada/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/byapada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/byapada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/byapada/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/jhana/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/jhana/"/>
