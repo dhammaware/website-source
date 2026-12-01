@@ -119,6 +119,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/samatha/"/>
   </url>
   <url>
+    <loc>https://dhammaware.org/sadda/thina-middha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/thina-middha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/thina-middha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/thina-middha/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/upacara-samadhi/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
@@ -150,14 +164,14 @@
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
     <loc>https://dhammaware.org/hoi-dap/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
