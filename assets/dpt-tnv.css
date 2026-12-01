@@ -165,3 +165,4 @@ main.tnv{padding:24px 20px 48px}
   #task .tnv-pair.tnv-3>div+div{border-left:0;border-top:1px solid var(--line)}
   #task .tnv-pair.tnv-3>.c3{border:2px solid var(--mauve);border-radius:0 0 8px 8px}
 }
+.tnv-text .fx.ma{background:none;border-bottom:0;padding:0}

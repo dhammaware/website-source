@@ -83,12 +83,13 @@
       var body = el("span", "c3t"), cl = vi.cloneNode(true);
       while (cl.firstChild) body.appendChild(cl.firstChild);
       c3.insertBefore(body, c3.firstChild); c3.classList.add("c3");
-      var nfx = body.querySelectorAll(".fx").length, nfq = body.querySelectorAll(".fq").length;
+      var nfx = body.querySelectorAll(".fx:not(.ma)").length, nfq = body.querySelectorAll(".fq").length;
       // Cột 2: trả về chữ của bản dịch; chỗ máy đã sửa tô đỏ nhạt, chỗ máy nghi để như chữ thường
       var fxs = vi.querySelectorAll(".fx, .fq");
       for (var q = 0; q < fxs.length; q++) {
         var w = fxs[q], o = w.getAttribute("data-o") || w.textContent;
-        if (w.classList.contains("fx")) {
+        if (w.classList.contains("fx") && w.classList.contains("ma")) w.parentNode.replaceChild(document.createTextNode(o), w);   // lỗi mã: máy sửa luôn, không đánh dấu (Sư dặn 02/12/2026)
+        else if (w.classList.contains("fx")) {
           var sp = el("span", "orig", o); sp.title = "Bản dịch viết \u201c" + o + "\u201d; cột 3 máy đã sửa thành \u201c" + w.textContent + "\u201d.";
           w.parentNode.replaceChild(sp, w);
         } else w.parentNode.replaceChild(document.createTextNode(o), w);
@@ -125,7 +126,7 @@
     var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/tinh-nguyen/"; bar.appendChild(join);
     var lg = el("div", "legend");
     [["k", "đã rà"], ["w", "cần xem"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); });
-    [["orig", "Ðó", " chữ gốc, máy đã sửa"], ["fx", "Đó", " chữ máy sửa"], ["fq", "Sanghati", " chữ máy nghi"]].forEach(function (x) {
+    [["orig", "Ananda", " chữ gốc, máy đã sửa"], ["fx", "Ānanda", " chữ máy sửa"], ["fq", "Sanghati", " chữ máy nghi"]].forEach(function (x) {
       var s = el("span"); s.appendChild(el("span", x[0], x[1])); s.appendChild(document.createTextNode(x[2])); lg.appendChild(s);
     });
     bar.appendChild(lg);

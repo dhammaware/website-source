@@ -257,6 +257,7 @@ main.read{padding:24px clamp(16px,3vw,40px) 48px;max-width:1200px}
 .para .s.hl{background:var(--hl);box-shadow:0 0 0 2px var(--hl)}
 .orig{background:rgba(207,34,46,.14);border-bottom:1px dashed #CF222E;padding:0 2px;border-radius:2px;cursor:help}
 .para .fx,.legend .fx{background:var(--ok-bg);text-decoration:none;border-bottom:2px solid var(--ok);padding:0 2px;border-radius:2px}
+.para .fx.ma{background:none;border-bottom:0;padding:0}
 .legend .fq{text-decoration:underline wavy #CF222E;text-underline-offset:3px}
 .legend .orig,.legend .fx,.legend .fq{font-family:var(--font)}
 /* Cách hiện: Việt và bản rà soát (ẩn cột 1), Chỉ Việt (chỉ cột 2) */
