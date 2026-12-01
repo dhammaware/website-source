@@ -55,8 +55,8 @@ window.SITE = {
   },
 
   // Tạm gỡ bản macOS khỏi trang Tải về và Hướng dẫn cài trong lúc chờ bản ký số với Apple (Tổng Biên tập dặn 30/11/2026).
-  // Đặt false khi đăng bản macOS đã ký. Không xoá dữ liệu bản macOS bên dưới, không đụng update/latest.json.
-  macPaused: true,
+  // 01/12/2026: đã đăng bản macOS ký số 0.4.1.45, đặt false. Không xoá dữ liệu bản macOS bên dưới, không đụng update/latest.json.
+  macPaused: false,
 
   // Mọi bản DhammaKey đã đăng, theo nền tảng và chip; khoá giống update/latest.json.
   // Do tools/release/publish_website.py (kho dhammakey) ghi cùng lúc với latest.json, đừng sửa tay.
@@ -78,19 +78,19 @@ window.SITE = {
       "beta": true
     },
     "dhammakey-mac-x64": {
-      "version": "0.4.1.33",
-      "released": "2026-11-28",
-      "file": "DhammaKey-0.4.1.33-mac-x64.dmg",
-      "size": "13,1 MB",
-      "sha256": "5490a3565caa4da05923f1ad40e81532f0efad8be00d41510349f7675b93ee65",
+      "version": "0.4.1.45",
+      "released": "2026-12-01",
+      "file": "DhammaKey-0.4.1.45-mac-x64.dmg",
+      "size": "12,5 MB",
+      "sha256": "fc54698674ca4d474ebb4bad006a1bf53d200535da516e710f79a09d2a661f9a",
       "beta": true
     },
     "dhammakey-mac-arm64": {
-      "version": "0.4.1.33",
-      "released": "2026-11-28",
-      "file": "DhammaKey-0.4.1.33-mac-arm64.dmg",
-      "size": "24,7 MB",
-      "sha256": "6ba8c9a4410bd428b8d982892db9fea0105b52426acc6f527ee3b247546c80c0",
+      "version": "0.4.1.45",
+      "released": "2026-12-01",
+      "file": "DhammaKey-0.4.1.45-mac-arm64.dmg",
+      "size": "22,5 MB",
+      "sha256": "c79ba01aaf76916267aff3a769586578e07700a7d9139bbfe15f7d880027857b",
       "beta": true
     },
     "dhammakey-linux-x64": {
