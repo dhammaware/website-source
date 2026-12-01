@@ -21,10 +21,17 @@
       quiz_h: 'Bài thử', quiz_p: 'Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.',
       quiz_btn: 'Nộp bài', work_h: 'Việc của bạn', no_task: 'Hiện chưa có việc nào cho bạn. Xin cảm ơn.', row: 'hàng',
       viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bạn thấy hàng này thế nào?', keep_s: 'Chữ Pāli đúng, câu Việt đúng hàng', change_s: 'Sai chữ, lỗi mã, hoặc ghép lệch',
-      guide_h: 'Cách làm, ba bước', guide_show: 'Hướng dẫn', guide_hide: 'Đã hiểu, ẩn hướng dẫn', g1_h: 'Đọc hai cột', g2_h: 'Chọn một', g3_h: 'Gửi',
+      guide_h: 'Cách làm', pr_again: 'Làm lại hàng tập', pr_note: 'Hàng tập không gửi lên kho, không tính vào số liệu.', guide_sub: 'Số 1, 2, 3 khớp với số trên khung việc', g_scope: 'Không sửa lời dịch của Hòa thượng. Chỉ sửa chữ Pāli viết sai, lỗi mã, hoặc báo câu Việt lệch hàng.', g1_h: 'Đọc hai cột', g2_h: 'Chọn một', g3_h: 'Gửi',
       g1: 'Pāli bên trái, Việt bên phải. Xem chữ Pāli có sai không, câu Việt có đúng hàng không.',
       g2: '"Giữ nguyên" nếu đã đúng. "Cần sửa" thì sửa thẳng trên chữ Pāli đã điền sẵn.',
       g3: 'Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".',
+      pr: {
+        again: 'Làm lại hàng tập', count: (i, n) => `Hàng tập ${i}/${n}.`, note: 'Hàng tập không gửi lên kho, không tính vào số liệu.',
+        steps: ['Hàng đúng', 'Hàng sai một chữ', 'Câu Việt lệch hàng'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
+        done: 'Xong ba hàng tập. Từ hàng sau là việc thật, bản gửi sẽ có người kiểm lượt hai.',
+        task: ['Đọc kỹ hai cột rồi chọn.', 'Hàng này có một chữ Pāli viết sai. Tìm và sửa.', 'Đọc nghĩa hai cột: câu Việt có nói đúng câu Pāli không?'],
+        why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi có chữ Pāli viết sai.', 'Hàng tập: máy chưa chắc câu Việt đúng hàng.'],
+      },
       why: 'Vì sao máy đưa hàng này:', keys: 'Phím 1, 2 để chọn · Ctrl+Enter để gửi', diff_h: 'Chỗ bạn sửa:',
       keep: 'Giữ nguyên', change: 'Cần sửa',
       proposal: 'Sửa ngay trên chữ Pāli, hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
@@ -81,10 +88,17 @@
       quiz_h: 'Short test', quiz_p: 'Ten rows of text. For each, choose "Keep" if the letters and the pairing are right, or "Needs fixing". Eight right answers and you can start.',
       quiz_btn: 'Submit', work_h: 'Your task', no_task: 'There is no task for you at the moment. Thank you.', row: 'row',
       viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'How is this row?', keep_s: 'Pāli spelled right, Vietnamese on the right row', change_s: 'Wrong letters, encoding error, or wrong pairing',
-      guide_h: 'How it works, three steps', guide_show: 'Guide', guide_hide: 'Got it, hide the guide', g1_h: 'Read both columns', g2_h: 'Choose one', g3_h: 'Send',
+      guide_h: 'How it works', pr_again: 'Practice again', pr_note: 'Practice rows are not sent or counted.', guide_sub: 'Numbers 1, 2, 3 match the numbers on the work panel', g_scope: 'Do not change the translation. Only fix misspelt Pāli, encoding errors, or report a Vietnamese sentence on the wrong row.', g1_h: 'Read both columns', g2_h: 'Choose one', g3_h: 'Send',
       g1: 'Pāli on the left, Vietnamese on the right. Check the Pāli spelling and whether the Vietnamese is on the right row.',
       g2: '"Keep as is" if it is right. "Needs fixing": edit the Pāli text filled in for you.',
       g3: 'Someone else does a second check. Not sure? Choose "Leave for someone else".',
+      pr: {
+        again: 'Practice again', count: (i, n) => `Practice row ${i}/${n}.`, note: 'Practice rows are not sent or counted.',
+        steps: ['A correct row', 'One misspelt word', 'Vietnamese on the wrong row'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
+        done: 'Three practice rows done. From the next row on it is real work, and someone will do a second check.',
+        task: ['Read both columns, then choose.', 'One Pāli word on this row is misspelt. Find and fix it.', 'Compare the meaning: does the Vietnamese sentence match the Pāli?'],
+        why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt Pāli word.', 'Practice: the machine is not sure the Vietnamese is on the right row.'],
+      },
       why: 'Why the machine picked this row:', keys: 'Keys 1, 2 to choose · Ctrl+Enter to send', diff_h: 'Your changes:',
       keep: 'Keep as is', change: 'Needs fixing',
       proposal: 'Edit the Pāli text, or say which sentence belongs to which row', note: 'Reason, evidence (optional)',
@@ -359,8 +373,80 @@
       item(P.kept, s.kept); item(P.pending, s.pending);
     } catch (e) {}
   }
+
+  // ---- Hàng tập cho người mới (Sư chọn 02/12/2026, 01:47: B kết hợp C) ----
+  // Ba hàng lấy từ Satipaṭṭhāna Sutta (MN 10), làm ngay trên khung việc thật; KHÔNG gọi máy chủ, không tính số liệu.
+  // Hàng 2 cố ý bỏ dấu một chữ (sampajano); hàng 3 cố ý ghép câu Việt của hàng sau.
+  const PRACTICE = [
+    { sutta: 'mn10', row: '1.2', kind: 'ok',
+      pali: 'ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo.',
+      vi: 'Một thời Thế Tôn ở xứ Kuru (Câu-lâu), Kammāsadhamma (kiềm-ma sắt đàm) là đô thị của xứ Kuru.',
+      check: (d) => d === 'keep' ? 'ok' : d === 'skip' ? 'ok_skip' : 'no_change',
+      fb: {
+        vi: { ok: 'Đúng. Chữ Pāli không sai, câu Việt nói đúng câu Pāli. Hàng như vậy chọn "Giữ nguyên".',
+              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này thật ra đã đúng: lần sau chọn "Giữ nguyên".',
+              no_change: 'Hàng này đã đúng. Chỉ chọn "Cần sửa" khi thấy chỗ sai cụ thể. Chọn lại nhé.' },
+        en: { ok: 'Correct. The Pāli has no error and the Vietnamese matches it. A row like this is "Keep as is".',
+              ok_skip: 'When unsure, leaving it for someone else is the right thing to do. This row is in fact correct: "Keep as is".',
+              no_change: 'This row is correct. Choose "Needs fixing" only when you see a specific error. Try again.' } } },
+    { sutta: 'mn10', row: '3.2', kind: 'spell',
+      pali: 'Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajano satimā, vineyya loke abhijjhādomanassaṁ;',
+      vi: 'Này các Tỷ-kheo, ở đây Tỷ-kheo sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm để chế ngự tham ưu ở đời;',
+      check: (d, prop) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip'
+        : (/\bsampajāno\b/.test(prop) && !/\bsampajano\b/.test(prop)) ? 'ok' : 'no_fix',
+      fb: {
+        vi: { ok: 'Đúng. "sampajano" thiếu dấu, phải là "sampajāno". Lời dịch giữ nguyên.',
+              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này có chữ "sampajano" thiếu dấu, đúng là "sampajāno".',
+              no_keep: 'Còn một chữ viết sai. Đọc lại từng chữ ở cột Pāli, nhất là các chữ có ā.',
+              no_fix: 'Đã chọn đúng "Cần sửa". Còn chữ sai chưa sửa trong ô: tìm chữ thiếu dấu gạch ngang trên a.' },
+        en: { ok: 'Correct. "sampajano" is missing its mark: it should be "sampajāno". The translation stays as it is.',
+              ok_skip: 'When unsure, leaving it for someone else is right. Here "sampajano" is missing its mark: "sampajāno".',
+              no_keep: 'One word is still misspelt. Read the Pāli column word by word, especially words with ā.',
+              no_fix: '"Needs fixing" is right. The misspelt word is not fixed yet: look for an a that needs a macron.' } } },
+    { sutta: 'mn10', row: '3.1', kind: 'align',
+      pali: 'Katame cattāro?',
+      vi: 'Này các Tỷ-kheo, ở đây Tỷ-kheo sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm để chế ngự tham ưu ở đời;',
+      check: (d) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : 'ok',
+      fb: {
+        vi: { ok: 'Đúng. Câu Việt này thuộc hàng sau; câu của hàng này là "Thế nào là bốn?". Gặp lệch hàng thì ghi vào ô: câu nào thuộc hàng nào.',
+              ok_skip: 'Cũng đúng cách: không chắc thì để người khác xem. Ở đây câu Việt thuộc hàng sau; câu đúng là "Thế nào là bốn?".',
+              no_keep: 'Chưa đúng. "Katame cattāro?" nghĩa là "Thế nào là bốn?", còn câu Việt là câu của hàng sau. Câu Việt lệch hàng.' },
+        en: { ok: 'Correct. This Vietnamese sentence belongs to the next row; this row is "Thế nào là bốn?" (What are the four?). For a wrong row, write which sentence belongs where.',
+              ok_skip: 'Also right: when unsure, leave it for someone else. The Vietnamese here belongs to the next row.',
+              no_keep: 'Not yet. "Katame cattāro?" means "What are the four?", but the Vietnamese is the next row\'s sentence.' } } },
+  ];
+  const practiceDone = () => { try { return localStorage.getItem('dpt-practice') === 'done'; } catch (e) { return true; } };
+  let prIdx = practiceDone() ? -1 : 0, prPassed = false;
+  function showPractice() {
+    const P = L().pr, r = PRACTICE[prIdx];
+    current = Object.assign({ practice: true, note: P.why[prIdx] }, r);
+    fillPair('t', current); setText($('t-kind'), P.tag); setText($('t-note'), current.note); show('t-why');
+    setText($('pr-count'), P.count(prIdx + 1, PRACTICE.length)); setText($('pr-task'), P.task[prIdx]);
+    const ol = $('pr-steps'); ol.replaceChildren();
+    P.steps.forEach((t, i) => { const li = document.createElement('li'); li.className = i < prIdx ? 'done' : i === prIdx ? 'on' : ''; setText(li, (i < prIdx ? '✓ ' : '') + t); ol.append(li); });
+    const f = $('f-task'); f.reset(); f.noValidate = true; show('prop-wrap', false); show('t-diff', false); show('pr-fb', false);
+    prPassed = false; setText($('t-send'), P.check); $('t-send').disabled = true; show('skip');
+    show('practice'); show('practice-again', false); $('guide').open = true; show('task');
+  }
+  function practiceAnswer(decision) {
+    const r = PRACTICE[prIdx], f = $('f-task'), res = r.check(decision, f.proposal.value), lg = lang === 'en' ? 'en' : 'vi';
+    const box = $('pr-fb'); prPassed = res.startsWith('ok');
+    box.className = 'tnv-fb ' + (prPassed ? 'ok' : 'no'); setText(box, r.fb[lg][res]); show('pr-fb');
+    if (prPassed) { const P = L().pr; setText($('t-send'), prIdx === PRACTICE.length - 1 ? P.go : P.next); $('t-send').disabled = false; show('skip', false); }
+  }
+  function practiceNext() {
+    prIdx++;
+    if (prIdx < PRACTICE.length) return showPractice();
+    try { localStorage.setItem('dpt-practice', 'done'); } catch (e) {}
+    prIdx = -1; current = null; $('f-task').noValidate = false; show('practice', false); show('pr-fb', false); show('skip');
+    setText($('t-send'), L().submit); $('guide').open = false; show('practice-again');
+    say(L().pr.done); loadTask();
+  }
+  $('practice-again').addEventListener('click', () => { prIdx = 0; showPractice(); });
   async function loadTask() {
     loadStats();
+    if (prIdx >= 0) return showPractice();
+    show('practice-again', true); $('guide').open = false;
     show('task', false); show('task-empty', false);
     try {
       const d = await api('/tasks/next', { skip: skipped.slice(-50) });
@@ -375,6 +461,7 @@
     const f = $('f-task'); if (!current) return;
     f.querySelector(`input[name=decision][value=${v}]`).checked = true;
     $('t-send').disabled = false;
+    if (current.practice) { prPassed = false; show('pr-fb', false); setText($('t-send'), L().pr.check); show('skip'); }
     show('prop-wrap', v === 'change');
     if (v === 'change' && !f.proposal.value) f.proposal.value = current.pali || '';
     showDiff();
@@ -401,14 +488,10 @@
     if (ev.key === '1') pick('keep');
     if (ev.key === '2') pick('change');
   });
-  // Hướng dẫn ba bước: hiện cho người mới, ẩn khi đã bấm "Đã hiểu" (nhớ trên máy này)
-  const guideOff = () => { try { return localStorage.getItem('dpt-guide') === 'off'; } catch (e) { return false; } };
-  show('guide', !guideOff()); show('guide-show', guideOff());
-  $('guide-hide').addEventListener('click', () => { try { localStorage.setItem('dpt-guide', 'off'); } catch (e) {} show('guide', false); show('guide-show'); });
-  $('guide-show').addEventListener('click', () => { try { localStorage.removeItem('dpt-guide'); } catch (e) {} show('guide'); show('guide-show', false); });
   $('f-task').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
     if (!current) return;
+    if (current.practice) { if (prPassed) practiceNext(); else practiceAnswer(f.decision.value); return; }
     try {
       await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.proposal.value, note: f.note.value });
       say(L().thanks); loadTask();
@@ -416,6 +499,7 @@
   });
   $('skip').addEventListener('click', async () => {
     if (!current) return;
+    if (current.practice) { practiceAnswer('skip'); return; }
     try { await api(`/tasks/${current.id}/release`, {}); } catch (e) {}
     skipped.push(current.id);   // nhả cho người khác; mình không nhận lại ngay trong phiên này
     loadTask();

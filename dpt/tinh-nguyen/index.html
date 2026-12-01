@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261202a">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202a">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202b">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -73,17 +73,23 @@
 
 <!-- Làm việc (giao diện 2.0, Sư duyệt mẫu 02/12/2026): tiến độ một dòng, hướng dẫn ba bước cho người mới, cặp câu là điểm nhấn -->
 <section id="v-work" class="tnv-work" hidden>
-<div class="tnv-head"><h2 data-t="work_h">Việc của bạn</h2><button type="button" class="btn btn-2 btn-s" id="guide-show" data-t="guide_show">Hướng dẫn</button></div>
+<div class="tnv-head"><h2 data-t="work_h">Việc của bạn</h2><button type="button" class="btn btn-2 btn-s" id="practice-again" data-t="pr_again" hidden>Làm lại hàng tập</button></div>
 <p class="tnv-prog" id="stats"></p>
-<section class="tnv-guide" id="guide" hidden>
-<h3 data-t="guide_h">Cách làm, ba bước</h3>
+<!-- Hướng dẫn người mới (Sư chọn 02/12/2026, 01:47: phương án B kết hợp C): ba hàng tập làm ngay trên khung việc thật, không gửi lên máy chủ; chú thích đánh số 1, 2, 3 khớp với số trên khung, thu gọn được -->
+<details class="tnv-guide" id="guide">
+<summary><span data-t="guide_h">Cách làm</span><span class="tnv-small" data-t="guide_sub">Số 1, 2, 3 khớp với số trên khung việc</span></summary>
 <ol class="tnv-steps">
 <li><span class="num">1</span><span><b data-t="g1_h">Đọc hai cột</b><span data-t="g1">Pāli bên trái, Việt bên phải. Xem chữ Pāli có sai không, câu Việt có đúng hàng không.</span></span></li>
 <li><span class="num">2</span><span><b data-t="g2_h">Chọn một</b><span data-t="g2">"Giữ nguyên" nếu đã đúng. "Cần sửa" thì sửa thẳng trên chữ Pāli đã điền sẵn.</span></span></li>
 <li><span class="num">3</span><span><b data-t="g3_h">Gửi</b><span data-t="g3">Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".</span></span></li>
 </ol>
-<button type="button" class="tnv-link" id="guide-hide" data-t="guide_hide">Đã hiểu, ẩn hướng dẫn</button>
-</section>
+<p class="tnv-small" data-t="g_scope">Không sửa lời dịch của Hòa thượng. Chỉ sửa chữ Pāli viết sai, lỗi mã, hoặc báo câu Việt lệch hàng.</p>
+</details>
+<div class="tnv-practice" id="practice" hidden>
+<div class="tnv-practice-h"><b id="pr-count"></b> <span data-t="pr_note">Hàng tập không gửi lên kho, không tính vào số liệu.</span></div>
+<ol class="tnv-pr-steps" id="pr-steps"></ol>
+<p id="pr-task"></p>
+</div>
 <div id="task-empty" class="tnv-card tnv-empty" hidden><p data-t="no_task">Hiện chưa có việc nào cho bạn. Xin cảm ơn.</p></div>
 <div id="task" class="tnv-box" hidden>
 <div class="tnv-box-h"><span><a id="t-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="t-row"></span></span><span class="badge warn" id="t-kind"></span></div>
@@ -105,6 +111,7 @@
 <div class="tnv-diff" id="t-diff" hidden></div>
 <label><span data-t="note">Lý do, bằng chứng (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
 </div>
+<div class="tnv-fb" id="pr-fb" role="status" hidden></div>
 <div class="tnv-act"><span class="num">3</span><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><span class="tnv-keys" data-t="keys">Phím 1, 2 để chọn · Ctrl+Enter để gửi</span></div>
 </form>
 </div>
@@ -156,6 +163,6 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261202a" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261202b" defer></script>
 </body>
 </html>
