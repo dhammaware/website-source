@@ -184,7 +184,8 @@
     try { info = await api('/me'); } catch (e) { say(errText(e.message), true); return; }
     me = info.user; phase = info.phase; signupOpen = info.signup_open; siteKey = info.turnstile_site_key || '';
     providers = (info.providers || []).filter((p) => PROVIDER_NAMES[p]);
-    if (backErr && !me) say(errText(backErr), backErr !== 'huy');
+    // Kèm mã lỗi ngắn để người dùng báo lại khi cần (mã chỉ là tên loại lỗi, không có dữ liệu cá nhân).
+    if (backErr && !me) say(errText(backErr) + (backErr !== 'huy' && /^[a-z_]{2,40}$/.test(backErr) ? ` (${backErr})` : ''), backErr !== 'huy');
     render();
   }
 

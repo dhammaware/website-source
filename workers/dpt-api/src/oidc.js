@@ -36,8 +36,8 @@ const BUILTIN = {
     // Chỉ xin quyền public_profile; không xin email.
     kind: 'graph',
     auth: 'https://www.facebook.com/dialog/oauth',
-    token: 'https://graph.facebook.com/oauth/access_token',
-    me: 'https://graph.facebook.com/me',
+    token: 'https://graph.facebook.com/v21.0/oauth/access_token',
+    me: 'https://graph.facebook.com/v21.0/me',
     scope: 'public_profile', pkce: false, basicAuth: false, extra: {},
   },
   yahoo: {
@@ -129,8 +129,13 @@ export async function finishAuth(env, name, code, state, now) {
   if (p.basicAuth) headers.Authorization = 'Basic ' + btoa(`${p.clientId}:${p.secret}`);
   else { form.set('client_id', p.clientId); form.set('client_secret', p.secret); }
   if (p.pkce) form.set('code_verifier', st.verifier);
-  const r = await fetch(p.token, { method: 'POST', headers, body: form });
+  // Facebook nhận mã đổi bằng GET (client_id, redirect_uri, client_secret, code), không có grant_type.
+  let r;
+  if (p.kind === 'graph') { form.delete('grant_type'); r = await fetch(`${p.token}?${form}`, { headers: { Accept: 'application/json' } }); }
+  else r = await fetch(p.token, { method: 'POST', headers, body: form });
   const tok = await r.json().catch(() => ({}));
+  // Ghi loại lỗi của hãng để chẩn đoán; chỉ ghi tên hãng, mã HTTP và mã lỗi của hãng, không ghi code, token, email hay IP.
+  if (!r.ok) console.log('oauth_token_error', name, r.status, safeErr(tok));
   let claims;
   if (p.kind === 'graph') {
     if (!r.ok || typeof tok.access_token !== 'string') throw new HttpError(400, 'token_exchange_failed');
@@ -191,6 +196,13 @@ export async function verifyIdToken(p, jwt, nonce, now) {
 
 // Facebook: hỏi mã định danh của người vừa đăng nhập. appsecret_proof chứng minh lời hỏi đến từ máy chủ có khoá bí mật,
 // nên access token lọt ra ngoài cũng không dùng được ở nơi khác. Mã chỉ dùng một lần ở đây, không lưu.
+// Mã lỗi của hãng, cắt gọn: chỉ các trường mô tả loại lỗi (không có dữ liệu người dùng).
+function safeErr(d) {
+  const e = (d && typeof d.error === 'object') ? d.error : d || {};
+  const pick = (v) => typeof v === 'string' || typeof v === 'number' ? String(v).slice(0, 120) : '';
+  return [pick(e.type), pick(e.code), pick(e.error_subcode), pick(typeof d?.error === 'string' ? d.error : ''), pick(e.message)].filter(Boolean).join(' | ');
+}
+
 async function graphMe(p, accessToken) {
   const key = await crypto.subtle.importKey('raw', enc.encode(p.secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const proof = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(accessToken)))]
@@ -198,6 +210,7 @@ async function graphMe(p, accessToken) {
   const q = new URLSearchParams({ fields: 'id', access_token: accessToken, appsecret_proof: proof });
   const r = await fetch(`${p.me}?${q}`, { headers: { Accept: 'application/json' } });
   const d = await r.json().catch(() => ({}));
+  if (!r.ok) console.log('oauth_me_error', 'facebook', r.status, safeErr(d));
   if (!r.ok || typeof d.id !== 'string' || !/^[0-9]{1,40}$/.test(d.id)) throw new HttpError(400, 'bad_sub');
   return { sub: d.id };   // không có email: không nối với tài khoản email cũ
 }

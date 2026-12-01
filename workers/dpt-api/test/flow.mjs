@@ -65,14 +65,14 @@ let oidcServer = null;
 function startOidc() {
   if (!OIDC_PORT) return Promise.resolve();
   oidcServer = http.createServer((req, res) => {
-    if (req.url === '/fb/token' && req.method === 'POST') {
-      let body = ''; req.on('data', c => body += c); req.on('end', () => {
-        const f = new URLSearchParams(body), c = fbCodes.get(f.get('code'));
-        if (!c || f.get('client_secret') !== 'dev-fb-secret') { res.writeHead(400); return res.end('{}'); }
-        fbCodes.delete(f.get('code')); const tok = b64u(randomBytes(12)); fbTokens.set(tok, c.id);
-        res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ access_token: tok }));
-      });
-      return;
+    // Giống Facebook thật: đổi mã bằng GET, tham số trên địa chỉ; có redirect_uri và không cần grant_type.
+    if (req.url.startsWith('/fb/token?') && req.method === 'GET') {
+      const f = new URLSearchParams(req.url.split('?')[1]), c = fbCodes.get(f.get('code'));
+      if (!c || f.get('client_secret') !== 'dev-fb-secret' || !f.get('redirect_uri') || f.has('grant_type')) {
+        res.writeHead(400, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: { type: 'OAuthException', code: 100, message: 'Invalid verification code format.' } }));
+      }
+      fbCodes.delete(f.get('code')); const tok = b64u(randomBytes(12)); fbTokens.set(tok, c.id);
+      res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ access_token: tok }));
     }
     if (req.url.startsWith('/fb/me?')) {
       const q = new URLSearchParams(req.url.split('?')[1]), id = fbTokens.get(q.get('access_token'));
