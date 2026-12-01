@@ -20,11 +20,16 @@
       reg_btn: 'Nhận lời mời', reg_btn_self: 'Đăng ký', invited_by: 'Lời mời của: ',
       quiz_h: 'Bài thử', quiz_p: 'Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.',
       quiz_btn: 'Nộp bài', work_h: 'Việc của bạn', no_task: 'Hiện chưa có việc nào cho bạn. Xin cảm ơn.', row: 'hàng',
-      viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bạn thấy hàng này',
-      keep: 'Giữ nguyên (đúng chữ, ghép đúng)', change: 'Cần sửa',
-      proposal: 'Đề xuất sửa (chữ Pāli đúng, hoặc câu nào thuộc hàng nào)', note: 'Lý do, bằng chứng (không bắt buộc)',
+      viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bạn thấy hàng này thế nào?', keep_s: 'Chữ Pāli đúng, câu Việt đúng hàng', change_s: 'Sai chữ, lỗi mã, hoặc ghép lệch',
+      guide_h: 'Cách làm, ba bước', guide_show: 'Hướng dẫn', guide_hide: 'Đã hiểu, ẩn hướng dẫn', g1_h: 'Đọc hai cột', g2_h: 'Chọn một', g3_h: 'Gửi',
+      g1: 'Pāli bên trái, Việt bên phải. Xem chữ Pāli có sai không, câu Việt có đúng hàng không.',
+      g2: '"Giữ nguyên" nếu đã đúng. "Cần sửa" thì sửa thẳng trên chữ Pāli đã điền sẵn.',
+      g3: 'Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".',
+      why: 'Vì sao máy đưa hàng này:', keys: 'Phím 1, 2 để chọn · Ctrl+Enter để gửi', diff_h: 'Chỗ bạn sửa:',
+      keep: 'Giữ nguyên', change: 'Cần sửa',
+      proposal: 'Sửa ngay trên chữ Pāli, hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
       scope: 'Chỉ sửa chữ Pāli viết sai, lỗi mã, lỗi chính tả, hoặc ghép đoạn lệch. Không sửa lời dịch của người dịch.',
-      submit: 'Gửi', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
+      submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
       their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
       accept: 'Giữ', return: 'Hoàn lại', inv_h: 'Mời người cùng làm', inv_p: 'Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người bạn mời làm được ngay.',
       inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', adm_h: 'Quản trị', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
@@ -36,7 +41,7 @@
       roles: { ra_soat: 'rà soát', kiem_duyet: 'kiểm duyệt', quan_tri: 'quản trị' },
       states: { active: 'đang làm', paused: 'tạm dừng', locked: 'đã khoá', trial: 'chờ bài thử' },
       dec: { keep: 'giữ nguyên', change: 'cần sửa' },
-      stats: (s) => `Đã được giữ: ${s.kept} · Hôm nay: ${s.today}${s.cap ? '/' + s.cap : ''} · Chờ kiểm: ${s.pending}`,
+      prog: { today: 'Hôm nay', kept: 'Đã được giữ', pending: 'Chờ kiểm lượt hai' },
       st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại' },
       who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
       sent: 'Nếu email có trong danh sách, link đăng nhập đã được gửi. Xin xem hộp thư (cả mục thư rác).',
@@ -75,11 +80,16 @@
       reg_btn: 'Accept invitation', reg_btn_self: 'Sign up', invited_by: 'Invitation from: ',
       quiz_h: 'Short test', quiz_p: 'Ten rows of text. For each, choose "Keep" if the letters and the pairing are right, or "Needs fixing". Eight right answers and you can start.',
       quiz_btn: 'Submit', work_h: 'Your task', no_task: 'There is no task for you at the moment. Thank you.', row: 'row',
-      viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'This row is',
-      keep: 'Keep as is (right letters, right pairing)', change: 'Needs fixing',
-      proposal: 'Proposed fix (correct Pāli spelling, or which sentence belongs to which row)', note: 'Reason, evidence (optional)',
+      viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'How is this row?', keep_s: 'Pāli spelled right, Vietnamese on the right row', change_s: 'Wrong letters, encoding error, or wrong pairing',
+      guide_h: 'How it works, three steps', guide_show: 'Guide', guide_hide: 'Got it, hide the guide', g1_h: 'Read both columns', g2_h: 'Choose one', g3_h: 'Send',
+      g1: 'Pāli on the left, Vietnamese on the right. Check the Pāli spelling and whether the Vietnamese is on the right row.',
+      g2: '"Keep as is" if it is right. "Needs fixing": edit the Pāli text filled in for you.',
+      g3: 'Someone else does a second check. Not sure? Choose "Leave for someone else".',
+      why: 'Why the machine picked this row:', keys: 'Keys 1, 2 to choose · Ctrl+Enter to send', diff_h: 'Your changes:',
+      keep: 'Keep as is', change: 'Needs fixing',
+      proposal: 'Edit the Pāli text, or say which sentence belongs to which row', note: 'Reason, evidence (optional)',
       scope: 'Only fix misspelt Pāli, encoding errors, typos, or misaligned rows. Do not change the translator\'s wording.',
-      submit: 'Send', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
+      submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
       their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
       accept: 'Keep', return: 'Send back', inv_h: 'Invite someone', inv_p: 'Each link works once and expires after 7 days. The person you invite can start right away.',
       inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', adm_h: 'Administration', adm_elig: 'Eligible to become checkers (K16)',
@@ -91,7 +101,7 @@
       roles: { ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' },
       states: { active: 'active', paused: 'paused', locked: 'locked', trial: 'awaiting test' },
       dec: { keep: 'keep as is', change: 'needs fixing' },
-      stats: (s) => `Kept: ${s.kept} · Today: ${s.today}${s.cap ? '/' + s.cap : ''} · Awaiting check: ${s.pending}`,
+      prog: { today: 'Today', kept: 'Kept', pending: 'Awaiting second check' },
       st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left' },
       who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
       sent: 'If the email is on the list, a sign-in link has been sent. Please check your inbox (and spam).',
@@ -331,7 +341,23 @@
     setText($(prefix + '-pali'), t.pali); setText($(prefix + '-vi'), t.vi);
   }
   async function loadStats() {
-    try { const s = await api('/stats', {}); setText($('stats'), L().stats(s)); } catch (e) {}
+    try {
+      const s = await api('/stats', {}), P = L().prog, box = $('stats');
+      box.replaceChildren();
+      const item = (label, val, extra) => {
+        const sp = document.createElement('span'); sp.append(label + ' ');
+        const b = document.createElement('b'); setText(b, val); sp.append(b);
+        if (extra) sp.append(extra);
+        box.append(sp);
+      };
+      let bar = null;
+      if (s.cap) {   // vạch đầy dần tới mức trần mỗi ngày (người mới)
+        bar = document.createElement('span'); bar.className = 'tnv-bar';
+        const i = document.createElement('i'); i.style.width = Math.min(100, Math.round(100 * s.today / s.cap)) + '%'; bar.append(i);
+      }
+      item(P.today, s.cap ? `${s.today} / ${s.cap}` : s.today, bar);
+      item(P.kept, s.kept); item(P.pending, s.pending);
+    } catch (e) {}
   }
   async function loadTask() {
     loadStats();
@@ -340,13 +366,46 @@
       const d = await api('/tasks/next', { skip: skipped.slice(-50) });
       current = d.task;
       if (!current) return show('task-empty');
-      fillPair('t', current); setText($('t-note'), current.note);
-      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('task');
+      fillPair('t', current); setText($('t-note'), current.note); show('t-why', !!current.note);
+      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('t-diff', false); $('t-send').disabled = true; show('task');
     } catch (e) { say(errText(e.message), e.message !== 'daily_cap'); }
   }
-  $('f-task').addEventListener('change', (ev) => {
-    if (ev.target.name === 'decision') show('prop-wrap', ev.target.value === 'change');
+  // Chọn "Cần sửa": điền sẵn chữ Pāli để sửa thẳng, hiện chỗ khác nhau (chữ đưa vào bằng textContent)
+  function pick(v) {
+    const f = $('f-task'); if (!current) return;
+    f.querySelector(`input[name=decision][value=${v}]`).checked = true;
+    $('t-send').disabled = false;
+    show('prop-wrap', v === 'change');
+    if (v === 'change' && !f.proposal.value) f.proposal.value = current.pali || '';
+    showDiff();
+  }
+  function showDiff() {
+    const f = $('f-task'), d = $('t-diff');
+    const a = String(current && current.pali || '').split(/\s+/), b = f.proposal.value.split(/\s+/);
+    if (!current || f.decision.value !== 'change' || a.join(' ') === b.join(' ')) { show('t-diff', false); return; }
+    d.replaceChildren(); const h = document.createElement('div'); h.className = 'tnv-small'; setText(h, L().diff_h); d.append(h);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = a[i] || '', y = b[i] || '';
+      if (x === y) { d.append(x + ' '); continue; }
+      if (x) { const e = document.createElement('del'); setText(e, x); d.append(e, ' '); }
+      if (y) { const e = document.createElement('ins'); setText(e, y); d.append(e, ' '); }
+    }
+    show('t-diff');
+  }
+  $('f-task').addEventListener('change', (ev) => { if (ev.target.name === 'decision') pick(ev.target.value); });
+  $('f-task').proposal.addEventListener('input', showDiff);
+  document.addEventListener('keydown', (ev) => {
+    if ($('v-work').hidden || $('task').hidden) return;
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && !$('t-send').disabled) { ev.preventDefault(); $('f-task').requestSubmit(); return; }
+    if (/^(TEXTAREA|INPUT|SELECT)$/.test(ev.target.tagName) && ev.target.type !== 'radio') return;
+    if (ev.key === '1') pick('keep');
+    if (ev.key === '2') pick('change');
   });
+  // Hướng dẫn ba bước: hiện cho người mới, ẩn khi đã bấm "Đã hiểu" (nhớ trên máy này)
+  const guideOff = () => { try { return localStorage.getItem('dpt-guide') === 'off'; } catch (e) { return false; } };
+  show('guide', !guideOff()); show('guide-show', guideOff());
+  $('guide-hide').addEventListener('click', () => { try { localStorage.setItem('dpt-guide', 'off'); } catch (e) {} show('guide', false); show('guide-show'); });
+  $('guide-show').addEventListener('click', () => { try { localStorage.removeItem('dpt-guide'); } catch (e) {} show('guide'); show('guide-show', false); });
   $('f-task').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
     if (!current) return;
