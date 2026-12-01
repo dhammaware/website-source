@@ -35,7 +35,7 @@
     "GOOGLE_CLIENT_ID": "77034294929-2i4683v8hkic97hha85cq0uj26ogpbsu.apps.googleusercontent.com",
     "MICROSOFT_CLIENT_ID": "",
     "YAHOO_CLIENT_ID": "dj0yJmk9T2tPdXVNTDBqczlOJmQ9WVdrOWVISnJOV3hCV2xNbWNHbzlNQT09JnM9Y29uc3VtZXJzZWNyZXQmc3Y9MCZ4PWZl",
-    "FACEBOOK_CLIENT_ID": ""
+    "FACEBOOK_CLIENT_ID": "1529487865894465"
   },
   "observability": { "enabled": true }
 }
