@@ -261,7 +261,7 @@ vi:{
     "Bộ cài macOS đã được Apple ký số và công chứng, nên mở bằng cách bấm đúp như mọi ứng dụng khác. Bản macOS vẫn đang thử nghiệm (Beta).",
     "Chọn đúng tệp theo chip của máy: menu Apple → Giới thiệu về máy Mac này (About This Mac). Dòng \"Chip\" ghi Apple M1, M2… thì tải bản Apple Silicon; dòng \"Bộ xử lý\" (Processor) ghi Intel thì tải bản Intel."
   ],
-  instMacKey:"Trong tệp .dmg có hai mục: bộ cài DhammaKey (tệp .pkg) và bộ gỡ \"Go cai dat DhammaKey\". Cài thì bấm đúp vào bộ cài .pkg.",
+  instMacKey:"Trong tệp .dmg có hai mục: bộ cài DhammaKey (tệp .pkg) và bộ gỡ \"Uninstall DhammaKey\". Cài thì bấm đúp vào bộ cài .pkg.",
   instMacStepsT:"Các bước cài (macOS 10.13 trở lên)",
   instMacSteps:[
     "Mở tệp .dmg vừa tải. Cửa sổ hiện ra có bộ cài, ví dụ \"DhammaKey 0.4.1 (Intel).pkg\" hoặc \"DhammaKey 0.4.1 (Apple Silicon).pkg\".",
@@ -269,7 +269,7 @@ vi:{
     "Nhập mật khẩu đăng nhập máy khi được hỏi.",
     "Cài xong, DhammaKey tự thêm vào nguồn nhập và mở Bảng điều khiển. Biểu tượng bánh xe Pháp màu cam hiện trên thanh menu, phía trên bên phải. Bấm vào đó để chọn Telex, VNI, VIQR hoặc Pāli. Chuyển qua lại Việt ↔ Anh bằng Control + Shift + Cách. Nếu chưa thấy, đăng xuất rồi đăng nhập lại.",
     "Đã cài bản thử nghiệm trước đây: cứ cài đè, bộ cài tự bỏ bản cũ.",
-    "Muốn gỡ: mở lại tệp .dmg, bấm đúp vào \"Go cai dat DhammaKey\" và nhập mật khẩu khi được hỏi."
+    "Muốn gỡ: mở lại tệp .dmg, bấm đúp vào \"Uninstall DhammaKey\" và nhập mật khẩu khi được hỏi."
   ],
   instMacLineT:"Cách nhanh: một dòng lệnh trong Terminal",
   instMacLine:"Mở Terminal (Spotlight, gõ Terminal), dán dòng dưới đây rồi nhấn Enter. Lệnh tải đúng bộ cài cho chip của máy từ dhammaware.org, kiểm mã SHA-256 (không khớp thì dừng, không cài gì), kiểm chữ ký của Apple trên bộ cài, rồi cài; khi cài sẽ hỏi mật khẩu đăng nhập máy. Muốn xem trước, mở https://dhammaware.org/install-mac.sh bằng trình duyệt và đọc rồi mới chạy.",
@@ -698,7 +698,7 @@ en:{
     "The macOS installer is signed and notarized by Apple, so you open it by double-clicking, like any other app. The macOS version is still a test version (Beta).",
     "Choose the file for your Mac's chip: Apple menu → About This Mac. If the \"Chip\" line says Apple M1, M2 and so on, download the Apple Silicon version; if the \"Processor\" line says Intel, download the Intel version."
   ],
-  instMacKey:"The .dmg file contains two items: the DhammaKey installer (a .pkg file) and the uninstaller \"Go cai dat DhammaKey\". To install, double-click the .pkg installer.",
+  instMacKey:"The .dmg file contains two items: the DhammaKey installer (a .pkg file) and the uninstaller \"Uninstall DhammaKey\". To install, double-click the .pkg installer.",
   instMacStepsT:"Installation steps (macOS 10.13 and later)",
   instMacSteps:[
     "Open the downloaded .dmg file. A window appears with the installer, for example \"DhammaKey 0.4.1 (Intel).pkg\" or \"DhammaKey 0.4.1 (Apple Silicon).pkg\".",
@@ -706,7 +706,7 @@ en:{
     "Enter your login password when asked.",
     "When done, DhammaKey adds itself to your input sources and opens the Control Panel. The orange Dhamma wheel appears in the menu bar, top right. Click it to choose Telex, VNI, VIQR or Pāli. Switch between Vietnamese and English with Control + Shift + Space. If it does not appear, log out and log in again.",
     "If you installed an earlier test version: just install over it; the installer removes the old one.",
-    "To uninstall: open the .dmg file again, double-click \"Go cai dat DhammaKey\" and enter your password when asked."
+    "To uninstall: open the .dmg file again, double-click \"Uninstall DhammaKey\" and enter your password when asked."
   ],
   instMacLineT:"Quick way: one line in Terminal",
   instMacLine:"Open Terminal (Spotlight, type Terminal), paste the line below and press Enter. It downloads the installer for your Mac's chip from dhammaware.org, checks the SHA-256 (if it does not match, it stops and installs nothing) checks Apple's signature on the installer, then installs; it asks for your login password during installation. To read it first, open https://dhammaware.org/install-mac.sh in a browser.",
