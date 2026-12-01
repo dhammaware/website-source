@@ -232,24 +232,38 @@ main.read{padding:24px clamp(16px,3vw,40px) 48px;max-width:1200px}
 .legend span{white-space:nowrap}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);vertical-align:middle;margin-right:4px}
 .dot.w{background:var(--warn)}.dot.k{background:var(--ok)}
-/* Hai cột song song: Pāli · Việt. Ô trạng thái (cột thứ ba cũ) ẩn; ô cần xem hiện thành nhãn dưới hàng */
-.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:0}
-.col-h{font:600 .75rem var(--ui);letter-spacing:0;text-transform:none;color:var(--muted);border-bottom-color:var(--line)}
-.col-h.ok,.cols>.para:not([lang]){display:none}
-.cols>.para.st-flag,.cols>.para.st-ok{display:block;grid-column:1/-1;padding:0 0 12px;border-bottom:1px solid var(--line2);margin-top:-1px}
+/* Ba cột (Sư dặn 02/12/2026): 1 Pāli gốc để đối chiếu · 2 bản dịch HT Thích Minh Châu đúng như nguồn · 3 bản đã rà soát bằng máy, chờ tình nguyện viên.
+   dpt.js chép câu Việt sang cột 3 và trả cột 2 về chữ gốc; không có JavaScript thì cột 3 chỉ có nhãn trạng thái. */
+.cols{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:0}
+.col-h{font:600 .75rem var(--ui);letter-spacing:0;text-transform:none;color:var(--muted);border-bottom-color:var(--line);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.col-h small{font-weight:400}
+.col-h .num{flex:none;align-self:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font:600 .68rem/18px var(--ui);text-align:center}
 .para{font:400 1.1rem/1.8 var(--font);color:var(--ink);padding:16px 0 14px;border-bottom:1px solid var(--line2)}
-.para.has-st{border-bottom-color:transparent}
+.cols>.para:not([lang]){font:400 1.1rem/1.8 var(--font);font-style:normal;color:var(--ink)}
+.cols>.para.c3{background:var(--canvas);padding-left:12px;padding-right:12px;border-left:2px solid var(--line)}
+.cols>.para.c3.st-flag{border-left-color:var(--warn)}
+.cols>.para.c3.st-ok{border-left-color:var(--ok)}
+.c3t{display:block}
+.c3 .n{visibility:hidden}
+.c3 .ph{display:inline-block;margin-top:8px}
 .pali{font-style:normal;color:var(--ink)}
 .para .n{display:block;font:500 .72rem var(--ui);color:var(--muted);margin:0 0 2px}
 .para[lang="vi"] .n{visibility:hidden}
 .para.st-w-row .n::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:8px;vertical-align:middle}
 .para.st-k-row .n::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:8px;vertical-align:middle}
-.ph{font:500 .75rem var(--ui);font-style:normal;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn);border-radius:999px;padding:1px 9px}
+.ph{font:500 .75rem var(--ui);font-style:normal;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.st-flag .ph{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}
 .st-ok .ph{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
 .para .s.hl{background:var(--hl);box-shadow:0 0 0 2px var(--hl)}
-.cols.only-pi>.para[lang="vi"],.cols.only-pi>.col-h:nth-child(2),.cols.only-vi>.para.pali,.cols.only-vi>.col-h:nth-child(1){display:none}
-.cols.only-pi,.cols.only-vi{grid-template-columns:minmax(0,1fr);max-width:760px}
-.cols.only-vi>.para[lang="vi"] .n{visibility:visible}
+.orig{background:rgba(207,34,46,.14);border-bottom:1px dashed #CF222E;padding:0 2px;border-radius:2px;cursor:help}
+.para .fx,.legend .fx{background:var(--ok-bg);text-decoration:none;border-bottom:2px solid var(--ok);padding:0 2px;border-radius:2px}
+.legend .fq{text-decoration:underline wavy #CF222E;text-underline-offset:3px}
+.legend .orig,.legend .fx,.legend .fq{font-family:var(--font)}
+/* Cách hiện: Việt và bản rà soát (ẩn cột 1), Chỉ Việt (chỉ cột 2) */
+.cols.vi-c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols.vi-c3>.para.pali,.cols.vi-c3>.col-h:nth-child(1),.cols.only-vi>.para.pali,.cols.only-vi>.col-h:nth-child(1),.cols.only-vi>.para:not([lang]),.cols.only-vi>.col-h:nth-child(3){display:none}
+.cols.only-vi{grid-template-columns:minmax(0,1fr);max-width:760px}
+.cols.vi-c3>.para[lang="vi"] .n,.cols.only-vi>.para[lang="vi"] .n{visibility:visible}
 .fq{text-decoration-color:#CF222E}
 .review{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:6px;background:var(--canvas);font-size:.86rem}
 .pager{border-top:0;font:500 .88rem var(--ui);gap:12px}
@@ -285,5 +299,9 @@ footer.foot{font-size:.82rem}
   .para.pali{border-bottom:0;padding-bottom:4px}
   .para[lang="vi"]{padding-top:0}
   .para[lang="vi"] .n{display:none}
+  .cols>.para.c3{margin:4px 0 10px;border-left-width:3px;border-radius:0 6px 6px 0;padding-top:8px}
+  .cols>.para.c3 .n{display:none}
+  .cols.three>.para.c3::before{content:"Đã rà soát bằng máy · chờ tình nguyện viên";display:block;font:500 .72rem var(--ui);color:var(--muted);margin-bottom:2px}
+  .cols.vi-c3{grid-template-columns:minmax(0,1fr)}
   .toc a{grid-template-columns:64px minmax(0,1fr)}
 }
