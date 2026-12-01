@@ -43,6 +43,8 @@ Mỗi hãng cần một "ứng dụng đăng nhập" miễn phí. Hãng nào ch�
 Mã khách (`*_CLIENT_ID`) không bí mật, ghi vào `vars` của `wrangler.jsonc`; khoá (`*_CLIENT_SECRET`) đặt bằng Secret trên Cloudflare
 (Workers & Pages → `dpt-api` → Settings → Variables and Secrets), KHÔNG để trong kho.
 
+Lưu ý (rút từ lần đặt khoá 01/12/2026): ô Type phải chọn **Secret**, không để Text (Text hiện rõ giá trị, coi như lộ khoá; lộ thì đổi khoá ở hãng ngay). Thêm hay sửa biến trên bảng điều khiển Cloudflare sẽ dựng lại máy chủ từ bản đang chạy, có thể làm mất các `vars` vừa đổi trong kho; sau đó dựng lại từ GitHub (đẩy một thay đổi trong `workers/dpt-api/` lên `main`). Secret giữ nguyên qua các lần dựng.
+
 Địa chỉ quay về (redirect URI) phải gõ đúng từng chữ:
 - Google: `https://dhammaware.org/api/dpt/oauth/callback/google`
 - Microsoft: `https://dhammaware.org/api/dpt/oauth/callback/microsoft`
