@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261202a">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202b">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202c">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -79,11 +79,11 @@
 <details class="tnv-guide" id="guide">
 <summary><span data-t="guide_h">Cách làm</span><span class="tnv-small" data-t="guide_sub">Số 1, 2, 3 khớp với số trên khung việc</span></summary>
 <ol class="tnv-steps">
-<li><span class="num">1</span><span><b data-t="g1_h">Đọc hai cột</b><span data-t="g1">Pāli bên trái, Việt bên phải. Xem chữ Pāli có sai không, câu Việt có đúng hàng không.</span></span></li>
-<li><span class="num">2</span><span><b data-t="g2_h">Chọn một</b><span data-t="g2">"Giữ nguyên" nếu đã đúng. "Cần sửa" thì sửa thẳng trên chữ Pāli đã điền sẵn.</span></span></li>
+<li><span class="num">1</span><span><b data-t="g1_h">Đọc hai cột</b><span data-t="g1">Pāli bên trái là bản gốc để đối chiếu, không sửa. Việt bên phải là bản dịch của Hòa thượng: xem có sai chữ không, có đúng hàng không.</span></span></li>
+<li><span class="num">2</span><span><b data-t="g2_h">Chọn một</b><span data-t="g2">"Giữ nguyên" nếu câu Việt không có lỗi. "Cần sửa" thì sửa thẳng trên câu Việt đã điền sẵn.</span></span></li>
 <li><span class="num">3</span><span><b data-t="g3_h">Gửi</b><span data-t="g3">Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".</span></span></li>
 </ol>
-<p class="tnv-small" data-t="g_scope">Không sửa lời dịch của Hòa thượng. Chỉ sửa chữ Pāli viết sai, lỗi mã, hoặc báo câu Việt lệch hàng.</p>
+<p class="tnv-small" data-t="g_scope">Chỉ sửa lỗi chữ trong câu Việt (chính tả, lỗi mã, tên Pāli viết sai) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng. Cột Pāli không sửa.</p>
 </details>
 <div class="tnv-practice" id="practice" hidden>
 <div class="tnv-practice-h"><b id="pr-count"></b> <span data-t="pr_note">Hàng tập không gửi lên kho, không tính vào số liệu.</span></div>
@@ -101,13 +101,13 @@
 <form id="f-task">
 <fieldset class="tnv-choice"><legend><span class="num">2</span><span data-t="decide">Bạn thấy hàng này thế nào?</span></legend>
 <div class="tnv-opts">
-<label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Giữ nguyên</b><small data-t="keep_s">Chữ Pāli đúng, câu Việt đúng hàng</small></span><kbd>1</kbd></label>
-<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Cần sửa</b><small data-t="change_s">Sai chữ, lỗi mã, hoặc ghép lệch</small></span><kbd>2</kbd></label>
+<label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Giữ nguyên</b><small data-t="keep_s">Câu Việt không sai chữ, đúng hàng</small></span><kbd>1</kbd></label>
+<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Cần sửa</b><small data-t="change_s">Câu Việt sai chữ, lỗi mã, hoặc lệch hàng</small></span><kbd>2</kbd></label>
 </div>
 </fieldset>
 <div id="prop-wrap" hidden>
-<label><span data-t="proposal">Sửa ngay trên chữ Pāli, hoặc ghi câu nào thuộc hàng nào</span><textarea name="proposal" rows="4" maxlength="2000" lang="pi" class="tnv-pi"></textarea></label>
-<p class="tnv-small" data-t="scope">Chỉ sửa chữ Pāli viết sai, lỗi mã, lỗi chính tả, hoặc ghép đoạn lệch. Không sửa lời dịch của người dịch.</p>
+<label><span data-t="proposal">Sửa ngay trên câu Việt, hoặc ghi câu nào thuộc hàng nào</span><textarea name="proposal" rows="4" maxlength="2000" lang="vi" class="tnv-pi"></textarea></label>
+<p class="tnv-small" data-t="scope">Chỉ sửa lỗi chữ trong câu Việt (chính tả, lỗi mã, tên riêng Pāli viết sai theo cột Pāli) hoặc ghép lệch hàng. Không đổi lời dịch. Cột Pāli là bản gốc, không sửa.</p>
 <div class="tnv-diff" id="t-diff" hidden></div>
 <label><span data-t="note">Lý do, bằng chứng (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
 </div>
@@ -163,6 +163,6 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261202b" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261202c" defer></script>
 </body>
 </html>

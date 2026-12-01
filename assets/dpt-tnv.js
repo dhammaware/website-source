@@ -20,22 +20,22 @@
       reg_btn: 'Nhận lời mời', reg_btn_self: 'Đăng ký', invited_by: 'Lời mời của: ',
       quiz_h: 'Bài thử', quiz_p: 'Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.',
       quiz_btn: 'Nộp bài', work_h: 'Việc của bạn', no_task: 'Hiện chưa có việc nào cho bạn. Xin cảm ơn.', row: 'hàng',
-      viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bạn thấy hàng này thế nào?', keep_s: 'Chữ Pāli đúng, câu Việt đúng hàng', change_s: 'Sai chữ, lỗi mã, hoặc ghép lệch',
-      guide_h: 'Cách làm', pr_again: 'Làm lại hàng tập', pr_note: 'Hàng tập không gửi lên kho, không tính vào số liệu.', guide_sub: 'Số 1, 2, 3 khớp với số trên khung việc', g_scope: 'Không sửa lời dịch của Hòa thượng. Chỉ sửa chữ Pāli viết sai, lỗi mã, hoặc báo câu Việt lệch hàng.', g1_h: 'Đọc hai cột', g2_h: 'Chọn một', g3_h: 'Gửi',
-      g1: 'Pāli bên trái, Việt bên phải. Xem chữ Pāli có sai không, câu Việt có đúng hàng không.',
-      g2: '"Giữ nguyên" nếu đã đúng. "Cần sửa" thì sửa thẳng trên chữ Pāli đã điền sẵn.',
+      viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bạn thấy hàng này thế nào?', keep_s: 'Câu Việt không sai chữ, đúng hàng', change_s: 'Câu Việt sai chữ, lỗi mã, hoặc lệch hàng',
+      guide_h: 'Cách làm', pr_again: 'Làm lại hàng tập', pr_note: 'Hàng tập không gửi lên kho, không tính vào số liệu.', guide_sub: 'Số 1, 2, 3 khớp với số trên khung việc', g_scope: 'Chỉ sửa lỗi chữ trong câu Việt (chính tả, lỗi mã, tên Pāli viết sai) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng. Cột Pāli không sửa.', g1_h: 'Đọc hai cột', g2_h: 'Chọn một', g3_h: 'Gửi',
+      g1: 'Pāli bên trái là bản gốc để đối chiếu, không sửa. Việt bên phải là bản dịch của Hòa thượng: xem có sai chữ không, có đúng hàng không.',
+      g2: '"Giữ nguyên" nếu câu Việt không có lỗi. "Cần sửa" thì sửa thẳng trên câu Việt đã điền sẵn.',
       g3: 'Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".',
       pr: {
         again: 'Làm lại hàng tập', count: (i, n) => `Hàng tập ${i}/${n}.`, note: 'Hàng tập không gửi lên kho, không tính vào số liệu.',
-        steps: ['Hàng đúng', 'Hàng sai một chữ', 'Câu Việt lệch hàng'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
+        steps: ['Hàng không lỗi', 'Câu Việt sai một chữ', 'Câu Việt lệch hàng'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
         done: 'Xong ba hàng tập. Từ hàng sau là việc thật, bản gửi sẽ có người kiểm lượt hai.',
-        task: ['Đọc kỹ hai cột rồi chọn.', 'Hàng này có một chữ Pāli viết sai. Tìm và sửa.', 'Đọc nghĩa hai cột: câu Việt có nói đúng câu Pāli không?'],
-        why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi có chữ Pāli viết sai.', 'Hàng tập: máy chưa chắc câu Việt đúng hàng.'],
+        task: ['Đọc câu Việt, đối chiếu với cột Pāli rồi chọn.', 'Câu Việt có một tên riêng viết sai. Đối chiếu với cột Pāli, sửa thẳng trên câu Việt.', 'Đọc nghĩa hai cột: câu Việt có phải là câu của hàng này không?'],
+        why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi câu Việt có chữ viết sai.', 'Hàng tập: máy chưa chắc câu Việt đúng hàng.'],
       },
       why: 'Vì sao máy đưa hàng này:', keys: 'Phím 1, 2 để chọn · Ctrl+Enter để gửi', diff_h: 'Chỗ bạn sửa:',
       keep: 'Giữ nguyên', change: 'Cần sửa',
-      proposal: 'Sửa ngay trên chữ Pāli, hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
-      scope: 'Chỉ sửa chữ Pāli viết sai, lỗi mã, lỗi chính tả, hoặc ghép đoạn lệch. Không sửa lời dịch của người dịch.',
+      proposal: 'Sửa ngay trên câu Việt, hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
+      scope: 'Chỉ sửa lỗi chữ trong câu Việt (chính tả, lỗi mã, tên riêng Pāli viết sai theo cột Pāli) hoặc ghép lệch hàng. Không đổi lời dịch. Cột Pāli là bản gốc, không sửa.',
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
       their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
       accept: 'Giữ', return: 'Hoàn lại', inv_h: 'Mời người cùng làm', inv_p: 'Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người bạn mời làm được ngay.',
@@ -87,22 +87,22 @@
       reg_btn: 'Accept invitation', reg_btn_self: 'Sign up', invited_by: 'Invitation from: ',
       quiz_h: 'Short test', quiz_p: 'Ten rows of text. For each, choose "Keep" if the letters and the pairing are right, or "Needs fixing". Eight right answers and you can start.',
       quiz_btn: 'Submit', work_h: 'Your task', no_task: 'There is no task for you at the moment. Thank you.', row: 'row',
-      viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'How is this row?', keep_s: 'Pāli spelled right, Vietnamese on the right row', change_s: 'Wrong letters, encoding error, or wrong pairing',
-      guide_h: 'How it works', pr_again: 'Practice again', pr_note: 'Practice rows are not sent or counted.', guide_sub: 'Numbers 1, 2, 3 match the numbers on the work panel', g_scope: 'Do not change the translation. Only fix misspelt Pāli, encoding errors, or report a Vietnamese sentence on the wrong row.', g1_h: 'Read both columns', g2_h: 'Choose one', g3_h: 'Send',
-      g1: 'Pāli on the left, Vietnamese on the right. Check the Pāli spelling and whether the Vietnamese is on the right row.',
-      g2: '"Keep as is" if it is right. "Needs fixing": edit the Pāli text filled in for you.',
+      viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'How is this row?', keep_s: 'No letter errors in the Vietnamese, right row', change_s: 'Vietnamese has wrong letters, encoding error, or wrong row',
+      guide_h: 'How it works', pr_again: 'Practice again', pr_note: 'Practice rows are not sent or counted.', guide_sub: 'Numbers 1, 2, 3 match the numbers on the work panel', g_scope: 'Only fix letter errors in the Vietnamese (typos, encoding, misspelt Pāli names) or report a wrong row. Do not change the translation. The Pāli is not edited.', g1_h: 'Read both columns', g2_h: 'Choose one', g3_h: 'Send',
+      g1: 'The Pāli on the left is the source for checking; it is not edited. The Vietnamese on the right is the translation: check for wrong letters and the right row.',
+      g2: '"Keep as is" if the Vietnamese has no error. "Needs fixing": edit the Vietnamese text filled in for you.',
       g3: 'Someone else does a second check. Not sure? Choose "Leave for someone else".',
       pr: {
         again: 'Practice again', count: (i, n) => `Practice row ${i}/${n}.`, note: 'Practice rows are not sent or counted.',
-        steps: ['A correct row', 'One misspelt word', 'Vietnamese on the wrong row'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
+        steps: ['A row with no error', 'One misspelt word in the Vietnamese', 'Vietnamese on the wrong row'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
         done: 'Three practice rows done. From the next row on it is real work, and someone will do a second check.',
-        task: ['Read both columns, then choose.', 'One Pāli word on this row is misspelt. Find and fix it.', 'Compare the meaning: does the Vietnamese sentence match the Pāli?'],
-        why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt Pāli word.', 'Practice: the machine is not sure the Vietnamese is on the right row.'],
+        task: ['Read the Vietnamese, check it against the Pāli, then choose.', 'One proper name in the Vietnamese is misspelt. Check it against the Pāli and fix it in the Vietnamese.', 'Compare the meaning: does this Vietnamese sentence belong to this row?'],
+        why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt word in the Vietnamese.', 'Practice: the machine is not sure the Vietnamese is on the right row.'],
       },
       why: 'Why the machine picked this row:', keys: 'Keys 1, 2 to choose · Ctrl+Enter to send', diff_h: 'Your changes:',
       keep: 'Keep as is', change: 'Needs fixing',
-      proposal: 'Edit the Pāli text, or say which sentence belongs to which row', note: 'Reason, evidence (optional)',
-      scope: 'Only fix misspelt Pāli, encoding errors, typos, or misaligned rows. Do not change the translator\'s wording.',
+      proposal: 'Edit the Vietnamese text, or say which sentence belongs to which row', note: 'Reason, evidence (optional)',
+      scope: 'Only fix letter errors in the Vietnamese (typos, encoding, Pāli names misspelt against the Pāli column) or misaligned rows. Do not change the wording. The Pāli is the source and is not edited.',
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
       their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
       accept: 'Keep', return: 'Send back', inv_h: 'Invite someone', inv_p: 'Each link works once and expires after 7 days. The person you invite can start right away.',
@@ -376,44 +376,45 @@
 
   // ---- Hàng tập cho người mới (Sư chọn 02/12/2026, 01:47: B kết hợp C) ----
   // Ba hàng lấy từ Satipaṭṭhāna Sutta (MN 10), làm ngay trên khung việc thật; KHÔNG gọi máy chủ, không tính số liệu.
-  // Hàng 2 cố ý bỏ dấu một chữ (sampajano); hàng 3 cố ý ghép câu Việt của hàng sau.
+  // Ba hàng lấy từ Satipaṭṭhāna Sutta (MN 10). Cột Pāli giữ nguyên bản gốc (để đối chiếu, không sửa);
+  // lỗi cố ý chỉ nằm ở câu Việt: hàng 2 viết tên riêng theo kiểu phông cũ (Kammàsadhamma), hàng 3 ghép câu Việt của hàng khác.
   const PRACTICE = [
-    { sutta: 'mn10', row: '1.2', kind: 'ok',
-      pali: 'ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo.',
-      vi: 'Một thời Thế Tôn ở xứ Kuru (Câu-lâu), Kammāsadhamma (kiềm-ma sắt đàm) là đô thị của xứ Kuru.',
+    { sutta: 'mn10', row: '3.1', kind: 'ok',
+      pali: 'Katame cattāro?',
+      vi: 'Thế nào là bốn?',
       check: (d) => d === 'keep' ? 'ok' : d === 'skip' ? 'ok_skip' : 'no_change',
       fb: {
-        vi: { ok: 'Đúng. Chữ Pāli không sai, câu Việt nói đúng câu Pāli. Hàng như vậy chọn "Giữ nguyên".',
-              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này thật ra đã đúng: lần sau chọn "Giữ nguyên".',
-              no_change: 'Hàng này đã đúng. Chỉ chọn "Cần sửa" khi thấy chỗ sai cụ thể. Chọn lại nhé.' },
-        en: { ok: 'Correct. The Pāli has no error and the Vietnamese matches it. A row like this is "Keep as is".',
-              ok_skip: 'When unsure, leaving it for someone else is the right thing to do. This row is in fact correct: "Keep as is".',
-              no_change: 'This row is correct. Choose "Needs fixing" only when you see a specific error. Try again.' } } },
-    { sutta: 'mn10', row: '3.2', kind: 'spell',
-      pali: 'Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajano satimā, vineyya loke abhijjhādomanassaṁ;',
-      vi: 'Này các Tỷ-kheo, ở đây Tỷ-kheo sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm để chế ngự tham ưu ở đời;',
+        vi: { ok: 'Đúng. Câu Việt không sai chữ và nói đúng câu Pāli của hàng này. Hàng như vậy chọn "Giữ nguyên".',
+              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này thật ra không có lỗi: lần sau chọn "Giữ nguyên".',
+              no_change: 'Câu Việt hàng này không có lỗi. Chỉ chọn "Cần sửa" khi thấy chỗ sai cụ thể trong câu Việt. Chọn lại nhé.' },
+        en: { ok: 'Correct. The Vietnamese has no letter errors and matches the Pāli of this row. A row like this is "Keep as is".',
+              ok_skip: 'When unsure, leaving it for someone else is right. This row in fact has no error: "Keep as is".',
+              no_change: 'The Vietnamese on this row has no error. Choose "Needs fixing" only for a specific error in the Vietnamese. Try again.' } } },
+    { sutta: 'mn10', row: '1.2', kind: 'spell',
+      pali: 'ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo.',
+      vi: 'Một thời Thế Tôn ở xứ Kuru (Câu-lâu), Kammàsadhamma (kiềm-ma sắt đàm) là đô thị của xứ Kuru.',
       check: (d, prop) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip'
-        : (/\bsampajāno\b/.test(prop) && !/\bsampajano\b/.test(prop)) ? 'ok' : 'no_fix',
+        : (/Kammāsadhamma/.test(prop) && !/Kammàsadhamma/.test(prop)) ? 'ok' : 'no_fix',
       fb: {
-        vi: { ok: 'Đúng. "sampajano" thiếu dấu, phải là "sampajāno". Lời dịch giữ nguyên.',
-              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này có chữ "sampajano" thiếu dấu, đúng là "sampajāno".',
-              no_keep: 'Còn một chữ viết sai. Đọc lại từng chữ ở cột Pāli, nhất là các chữ có ā.',
-              no_fix: 'Đã chọn đúng "Cần sửa". Còn chữ sai chưa sửa trong ô: tìm chữ thiếu dấu gạch ngang trên a.' },
-        en: { ok: 'Correct. "sampajano" is missing its mark: it should be "sampajāno". The translation stays as it is.',
-              ok_skip: 'When unsure, leaving it for someone else is right. Here "sampajano" is missing its mark: "sampajāno".',
-              no_keep: 'One word is still misspelt. Read the Pāli column word by word, especially words with ā.',
-              no_fix: '"Needs fixing" is right. The misspelt word is not fixed yet: look for an a that needs a macron.' } } },
-    { sutta: 'mn10', row: '3.1', kind: 'align',
-      pali: 'Katame cattāro?',
-      vi: 'Này các Tỷ-kheo, ở đây Tỷ-kheo sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm để chế ngự tham ưu ở đời;',
+        vi: { ok: 'Đúng. Tên riêng "Kammàsadhamma" viết theo phông cũ; đối chiếu cột Pāli (kammāsadhammaṁ) thì đúng là "Kammāsadhamma". Phần còn lại của câu dịch giữ nguyên.',
+              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Ở đây câu Việt viết "Kammàsadhamma"; theo cột Pāli là "Kammāsadhamma".',
+              no_keep: 'Câu Việt còn một tên riêng viết sai. Đối chiếu từng tên riêng với cột Pāli, nhất là chữ có dấu huyền thay cho gạch ngang trên a.',
+              no_fix: 'Đã chọn đúng "Cần sửa". Tên riêng trong ô chưa sửa: viết lại cho khớp với cột Pāli (ā có gạch ngang).' },
+        en: { ok: 'Correct. "Kammàsadhamma" is written in an old font style; the Pāli column (kammāsadhammaṁ) gives "Kammāsadhamma". The rest of the translation stays as it is.',
+              ok_skip: 'When unsure, leaving it for someone else is right. Here the Vietnamese has "Kammàsadhamma"; the Pāli gives "Kammāsadhamma".',
+              no_keep: 'One proper name in the Vietnamese is misspelt. Check each name against the Pāli column, especially a grave accent where ā should be.',
+              no_fix: '"Needs fixing" is right. The name in the box is not fixed yet: make it match the Pāli column (ā with a macron).' } } },
+    { sutta: 'mn10', row: '1.1', kind: 'align',
+      pali: 'Evaṁ me sutaṁ—',
+      vi: 'Thế nào là bốn?',
       check: (d) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : 'ok',
       fb: {
-        vi: { ok: 'Đúng. Câu Việt này thuộc hàng sau; câu của hàng này là "Thế nào là bốn?". Gặp lệch hàng thì ghi vào ô: câu nào thuộc hàng nào.',
-              ok_skip: 'Cũng đúng cách: không chắc thì để người khác xem. Ở đây câu Việt thuộc hàng sau; câu đúng là "Thế nào là bốn?".',
-              no_keep: 'Chưa đúng. "Katame cattāro?" nghĩa là "Thế nào là bốn?", còn câu Việt là câu của hàng sau. Câu Việt lệch hàng.' },
-        en: { ok: 'Correct. This Vietnamese sentence belongs to the next row; this row is "Thế nào là bốn?" (What are the four?). For a wrong row, write which sentence belongs where.',
-              ok_skip: 'Also right: when unsure, leave it for someone else. The Vietnamese here belongs to the next row.',
-              no_keep: 'Not yet. "Katame cattāro?" means "What are the four?", but the Vietnamese is the next row\'s sentence.' } } },
+        vi: { ok: 'Đúng. "Evaṁ me sutaṁ" là "Như vầy tôi nghe"; câu "Thế nào là bốn?" thuộc hàng khác (Katame cattāro?). Gặp lệch hàng thì ghi vào ô: câu nào thuộc hàng nào.',
+              ok_skip: 'Cũng đúng cách: không chắc thì để người khác xem. Ở đây câu Việt thuộc hàng khác; câu đúng của hàng này là "Như vầy tôi nghe."',
+              no_keep: 'Chưa đúng. "Evaṁ me sutaṁ" nghĩa là "Như vầy tôi nghe", còn câu Việt là của hàng khác. Câu Việt lệch hàng.' },
+        en: { ok: 'Correct. "Evaṁ me sutaṁ" is "Như vầy tôi nghe" (Thus have I heard); "Thế nào là bốn?" belongs to another row. For a wrong row, write which sentence belongs where.',
+              ok_skip: 'Also right: when unsure, leave it for someone else. The Vietnamese here belongs to another row.',
+              no_keep: 'Not yet. "Evaṁ me sutaṁ" means "Thus have I heard", but the Vietnamese is another row\'s sentence.' } } },
   ];
   const practiceDone = () => { try { return localStorage.getItem('dpt-practice') === 'done'; } catch (e) { return true; } };
   let prIdx = practiceDone() ? -1 : 0, prPassed = false;
@@ -456,19 +457,19 @@
       const f = $('f-task'); f.reset(); show('prop-wrap', false); show('t-diff', false); $('t-send').disabled = true; show('task');
     } catch (e) { say(errText(e.message), e.message !== 'daily_cap'); }
   }
-  // Chọn "Cần sửa": điền sẵn chữ Pāli để sửa thẳng, hiện chỗ khác nhau (chữ đưa vào bằng textContent)
+  // Chọn "Cần sửa": điền sẵn câu Việt để sửa thẳng (cột Pāli là bản gốc, không sửa), hiện chỗ khác nhau (chữ đưa vào bằng textContent)
   function pick(v) {
     const f = $('f-task'); if (!current) return;
     f.querySelector(`input[name=decision][value=${v}]`).checked = true;
     $('t-send').disabled = false;
     if (current.practice) { prPassed = false; show('pr-fb', false); setText($('t-send'), L().pr.check); show('skip'); }
     show('prop-wrap', v === 'change');
-    if (v === 'change' && !f.proposal.value) f.proposal.value = current.pali || '';
+    if (v === 'change' && !f.proposal.value) f.proposal.value = current.vi || '';
     showDiff();
   }
   function showDiff() {
     const f = $('f-task'), d = $('t-diff');
-    const a = String(current && current.pali || '').split(/\s+/), b = f.proposal.value.split(/\s+/);
+    const a = String(current && current.vi || '').split(/\s+/), b = f.proposal.value.split(/\s+/);
     if (!current || f.decision.value !== 'change' || a.join(' ') === b.join(' ')) { show('t-diff', false); return; }
     d.replaceChildren(); const h = document.createElement('div'); h.className = 'tnv-small'; setText(h, L().diff_h); d.append(h);
     for (let i = 0; i < Math.max(a.length, b.length); i++) {
