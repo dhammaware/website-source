@@ -1111,7 +1111,7 @@ function vPortal(pane){
       <a class="pcard${on("sadda")}" href="${lang==="en" ? "/en/sadda/samatha/" : "/sadda/samatha/"}"><span><img class="pwm only-light" src="assets/dhammasadda-logo.svg" alt="DhammaSadda"><img class="pwm only-dark" src="assets/dhammasadda-logo-dark.svg" alt="DhammaSadda"><small class="sadcap">${esc(p.sadCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
     </div>
     ${SITE.dptJoinOpen ? `<div class="pjoin"><a class="btn primary pjoin-btn" href="/dpt/tinh-nguyen/#dang-ky">${MI.login}<span>${esc(t.dptJoin)}</span></a><small>${esc(t.dptJoinHint)}</small></div>` : ""}`}
-    <div class="pane${pane==="about"?" show":""}"><div class="accs">${about}</div><p class="plink"><a href="#hoi-dap">${esc(t.dwFaqNav)} ›</a></p></div>
+    <div class="pane${pane==="about"?" show":""}"><div class="accs">${about}</div><p class="plink"><a href="${PAGE_OF("faq")}">${esc(t.dwFaqNav)} ›</a></p></div>
     <div class="pane${pane==="dpt"?" show":""}">${dpt}</div>
     <div class="pane${pane==="download"?" show":""}">${dl}</div>
   </section>`;
@@ -1629,6 +1629,9 @@ function loadAnalytics(){
 
 /* ============ ĐIỀU HƯỚNG ============ */
 const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap"};
+// Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Mục #hoi-dap, #gioi-thieu vẫn mở được cho liên kết cũ.
+const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/hoi-dap/", about: lang==="en" ? "/en/about/" : "/gioi-thieu/"})[k];
+const NAV_HREF = k => PAGE_OF(k) || "#" + ROUTE_OF[k];
 const VIEWS = {
   "": [() => vPortal(""),"home"], "ung-dung":[() => vPortal(""),"apps"], "gioi-thieu":[() => vPortal("about"),"about"], "hoi-dap":[vDwFaq,"faq"],
   "dhammapatha":[() => vPortal("dpt"),"apps"], "dhammasadda":[() => vPortal("sadda"),"apps"], "phan-mem":[() => vPortal("download"),"download"],
@@ -1644,7 +1647,7 @@ function render(keepScroll){
   if(!(h in VIEWS)) h = "";
   const [fn, navKey] = VIEWS[h];
   const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
-  $("#nav").innerHTML = Object.entries(t.nav).map(([k,v]) => `<a href="#${ROUTE_OF[k]}" title="${esc(v)}" aria-label="${esc(v)}" ${k===navKey?'aria-current="page"':''}>${MI[k]}<span class="t">${esc(v)}</span></a>`).join("")
+  $("#nav").innerHTML = Object.entries(t.nav).map(([k,v]) => `<a href="${NAV_HREF(k)}" title="${esc(v)}" aria-label="${esc(v)}" ${k===navKey?'aria-current="page"':''}>${MI[k]}<span class="t">${esc(v)}</span></a>`).join("")
     // Đăng nhập tình nguyện viên DhammaPāṭha (Sư duyệt 30/11/2026, 23:05): trang riêng, không phải mục #.
     + `<a class="nav-login" href="/dpt/tinh-nguyen/" title="${esc(t.navLogin)}" aria-label="${esc(t.navLogin)}">${MI.login}<span class="t">${esc(t.navLogin)}</span></a>`;
   renderSkinMenu(); renderReadMenu();
@@ -1664,7 +1667,7 @@ function render(keepScroll){
   $("#foot").innerHTML = `
     <div class="f-mark" aria-hidden="true"></div>
     <p class="f-tag">${esc(t.foot.tag)}</p>
-    <nav class="f-links" aria-label="Footer">${[["#gioi-thieu", t.nav.about], ["#hoi-dap", t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
+    <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
     <div class="f-icons">${fic.map(([h, n, svg]) => `<a href="${esc(h)}" title="${esc(n)}" aria-label="${esc(n)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${svg}</a>`).join("")}</div>
     <div class="f-fine">${esc(t.foot.tm)}<br>Copyright © 2026 Ujudhammo</div>`;
   sadWod(); dptStats();

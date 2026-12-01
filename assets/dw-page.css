@@ -1,0 +1,14 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   Trang tĩnh Hỏi đáp, Giới thiệu (tools/build_dw_pages.mjs); dùng chung khung của sadda.css. */
+.dwp .lead{color:var(--muted);font-size:1.05em}
+.dwp h3{margin:18px 0 4px;text-transform:none;letter-spacing:0;font-size:1.05em;color:var(--ink)}
+.dwp .faq{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
+.dwp .faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+.dwp .faq summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.dwp .faq summary::-webkit-details-marker{display:none}
+.dwp .faq summary::after{content:"+";color:var(--mauve);font-weight:400;font-size:1.3rem;line-height:1}
+.dwp .faq details[open] summary::after{content:"–"}
+.dwp .faq .ans{padding:0 0 14px;color:var(--muted)}
+.dwp .faq .ans p{margin:0}
+.dwp .next{margin-top:28px}

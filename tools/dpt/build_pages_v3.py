@@ -13,6 +13,7 @@
 # Chạy: DPT_SRC=<dữ liệu> python3 build_pages_v3.py <kho website> <thư mục kết quả ghép> <sources.json> [số ?v=]
 import html, json, os, re, sys, glob
 from load import index, pli, vi_title, translator, SRC
+from seo_meta import meta as seo_meta   # thẻ cho máy tìm kiếm (Sư mở công khai 01/12/2026)
 
 WEB, ALN, SRCMAN = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8"))
 VER = sys.argv[4] if len(sys.argv) > 4 else "20261130a"
@@ -153,9 +154,9 @@ def head(title, canon):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>{esc(title)}</title>
 <link rel="canonical" href="https://dhammaware.org{esc(canon)}">
+{seo_meta(title, canon)}
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
