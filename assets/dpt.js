@@ -40,3 +40,82 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   window.addEventListener("scroll", hide, { passive: true });
 })();
+/* Giao diện 2.0 (Sư duyệt 02/12/2026): gom ba ghi chú đầu trang vào một khung "Bản đọc thử" mở được;
+   ô trạng thái từng đoạn thành nhãn và chấm màu; số liệu bài, nút Song song / Chỉ Pāli / Chỉ Việt;
+   thẻ năm bộ Nikāya ở trang Mục lục. Không có JavaScript thì trang vẫn đọc đủ (ghi chú hiện như cũ). */
+(function () {
+  var main = document.querySelector("main.read > div");
+  if (!main) return;
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var sub = main.querySelector(".title-sub") || main.querySelector(".title");
+
+  // 1. Ghi chú đầu trang
+  var notes = main.querySelectorAll(":scope > .notice, :scope > .note-nigg, :scope > .note-fx");
+  if (notes.length) {
+    var flash = el("div", "flash"), det = el("details"), sm = el("summary");
+    flash.appendChild(el("span", "badge beta", "Bản đọc thử"));
+    sm.appendChild(document.createTextNode("Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong."));
+    sm.appendChild(el("u", null, "Cách đọc trang"));
+    det.appendChild(sm);
+    for (var i = 0; i < notes.length; i++) det.appendChild(notes[i]);
+    flash.appendChild(det);
+    if (sub) sub.insertAdjacentElement("afterend", flash); else main.insertBefore(flash, main.firstChild);
+    sub = flash;
+  }
+
+  // 2. Trang đọc: trạng thái, số liệu, thanh công cụ
+  var cols = main.querySelector(".cols");
+  if (cols) {
+    var st = cols.querySelectorAll(":scope > .para:not([lang])"), nW = 0, nK = 0;
+    for (var j = 0; j < st.length; j++) {
+      var t = st[j].textContent.trim();
+      if (t === "Chưa rà soát" || !t) continue;
+      var ok = /^Đã/.test(t), a = st[j].previousElementSibling, b = a && a.previousElementSibling;
+      st[j].classList.add(ok ? "st-ok" : "st-flag");
+      [a, b].forEach(function (p) { if (p) p.classList.add("has-st", ok ? "st-k-row" : "st-w-row"); });
+      if (ok) nK++; else nW++;
+    }
+    var stats = el("p", "dpt-stats");
+    [[cols.querySelectorAll(".para.pali").length, "đoạn"], [nK, "đã rà soát"], [nW, "cần xem"]].forEach(function (x) {
+      var s = el("span"); s.appendChild(el("b", null, x[0].toLocaleString("vi-VN"))); s.appendChild(document.createTextNode(x[1])); stats.appendChild(s);
+    });
+    var bar = el("div", "dpt-bar"), seg = el("div", "seg");
+    seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Cách hiện");
+    var mode = ""; try { mode = localStorage.getItem("dpt-mode") || ""; } catch (e) {}
+    [["", "Song song"], ["only-pi", "Chỉ Pāli"], ["only-vi", "Chỉ Việt"]].forEach(function (m) {
+      var bt = el("button", null, m[1]); bt.type = "button"; bt.setAttribute("data-m", m[0]);
+      bt.addEventListener("click", function () { setMode(m[0]); try { localStorage.setItem("dpt-mode", m[0]); } catch (e) {} });
+      seg.appendChild(bt);
+    });
+    function setMode(m) {
+      cols.classList.remove("only-pi", "only-vi"); if (m) cols.classList.add(m);
+      var bs = seg.querySelectorAll("button"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-m") === m));
+    }
+    bar.appendChild(seg);
+    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/tinh-nguyen/"; bar.appendChild(join);
+    var lg = el("div", "legend");
+    [["", "chưa rà"], ["k", "đã rà"], ["w", "cần xem"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); });
+    var fx = el("span"); fx.appendChild(el("span", "fx", "gạch xanh")); fx.appendChild(document.createTextNode(" chữ đã sửa")); lg.appendChild(fx);
+    bar.appendChild(lg);
+    var title = main.querySelector(".title-sub") || main.querySelector(".title");
+    if (title) title.insertAdjacentElement("afterend", stats);
+    cols.parentNode.insertBefore(bar, cols);
+    setMode(mode);
+  }
+
+  // 3. Mục lục: thẻ năm bộ
+  var m = location.pathname.match(/^\/dpt\/(?:(mn|sn|an|kn)\/)?$/);
+  if (m && !cols && window.fetch) {
+    fetch("/dpt/stats.json").then(function (r) { return r.json(); }).then(function (d) {
+      var nik = el("nav", "nik"); nik.setAttribute("aria-label", "Năm bộ Nikāya");
+      (d.groups || []).forEach(function (g) {
+        var a = el("a", g.key === (m[1] || "dn") ? "on" : "");
+        a.href = g.key === "dn" ? "/dpt/#truong-bo" : "/dpt/" + encodeURIComponent(g.key) + "/";  // Trường Bộ nằm ngay trên /dpt/
+        a.appendChild(el("b", null, g.vi)); a.appendChild(el("i", null, g.en));
+        a.appendChild(el("span", null, Number(g.n).toLocaleString("vi-VN") + " bài"));
+        nik.appendChild(a);
+      });
+      sub.insertAdjacentElement("afterend", nik);
+    }).catch(function () {});
+  }
+})();

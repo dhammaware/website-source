@@ -16,8 +16,8 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
-<link rel="stylesheet" href="/assets/dpt.css?v=20261130r">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261201c">
+<link rel="stylesheet" href="/assets/dpt.css?v=20261202a">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202a">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -71,27 +71,41 @@
 <form id="f-quiz"><ol id="quiz-items" class="tnv-quiz"></ol><button type="submit" class="btn" data-t="quiz_btn">Nộp bài</button></form>
 </section>
 
-<!-- Làm việc -->
-<section id="v-work" class="tnv-card" hidden>
-<h2 data-t="work_h">Việc của bạn</h2>
-<p class="tnv-small" id="stats"></p>
-<div id="task-empty" hidden><p data-t="no_task">Hiện chưa có việc nào cho bạn. Xin cảm ơn.</p></div>
-<div id="task" hidden>
-<p class="tnv-meta"><a id="t-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="t-row"></span> · <span id="t-kind"></span></p>
-<p class="tnv-note" id="t-note"></p>
+<!-- Làm việc (giao diện 2.0, Sư duyệt mẫu 02/12/2026): tiến độ một dòng, hướng dẫn ba bước cho người mới, cặp câu là điểm nhấn -->
+<section id="v-work" class="tnv-work" hidden>
+<div class="tnv-head"><h2 data-t="work_h">Việc của bạn</h2><button type="button" class="btn btn-2 btn-s" id="guide-show" data-t="guide_show">Hướng dẫn</button></div>
+<p class="tnv-prog" id="stats"></p>
+<section class="tnv-guide" id="guide" hidden>
+<h3 data-t="guide_h">Cách làm, ba bước</h3>
+<ol class="tnv-steps">
+<li><span class="num">1</span><span><b data-t="g1_h">Đọc hai cột</b><span data-t="g1">Pāli bên trái, Việt bên phải. Xem chữ Pāli có sai không, câu Việt có đúng hàng không.</span></span></li>
+<li><span class="num">2</span><span><b data-t="g2_h">Chọn một</b><span data-t="g2">"Giữ nguyên" nếu đã đúng. "Cần sửa" thì sửa thẳng trên chữ Pāli đã điền sẵn.</span></span></li>
+<li><span class="num">3</span><span><b data-t="g3_h">Gửi</b><span data-t="g3">Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".</span></span></li>
+</ol>
+<button type="button" class="tnv-link" id="guide-hide" data-t="guide_hide">Đã hiểu, ẩn hướng dẫn</button>
+</section>
+<div id="task-empty" class="tnv-card tnv-empty" hidden><p data-t="no_task">Hiện chưa có việc nào cho bạn. Xin cảm ơn.</p></div>
+<div id="task" class="tnv-box" hidden>
+<div class="tnv-box-h"><span><a id="t-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="t-row"></span></span><span class="badge warn" id="t-kind"></span></div>
+<p class="tnv-why" id="t-why"><b data-t="why">Vì sao máy đưa hàng này:</b> <span id="t-note"></span></p>
 <div class="tnv-pair">
-<div><div class="col-h">Pāli</div><p class="tnv-text" lang="pi" id="t-pali"></p></div>
+<div><div class="col-h"><span class="num">1</span>Pāli</div><p class="tnv-text" lang="pi" id="t-pali"></p></div>
 <div><div class="col-h" data-t="viet">Việt · bản dịch Hòa thượng Thích Minh Châu</div><p class="tnv-text" lang="vi" id="t-vi"></p></div>
 </div>
 <form id="f-task">
-<fieldset class="tnv-choice"><legend data-t="decide">Bạn thấy hàng này</legend>
-<label><input type="radio" name="decision" value="keep" required> <span data-t="keep">Giữ nguyên (đúng chữ, ghép đúng)</span></label>
-<label><input type="radio" name="decision" value="change"> <span data-t="change">Cần sửa</span></label>
+<fieldset class="tnv-choice"><legend><span class="num">2</span><span data-t="decide">Bạn thấy hàng này thế nào?</span></legend>
+<div class="tnv-opts">
+<label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Giữ nguyên</b><small data-t="keep_s">Chữ Pāli đúng, câu Việt đúng hàng</small></span><kbd>1</kbd></label>
+<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Cần sửa</b><small data-t="change_s">Sai chữ, lỗi mã, hoặc ghép lệch</small></span><kbd>2</kbd></label>
+</div>
 </fieldset>
-<label id="prop-wrap" hidden><span data-t="proposal">Đề xuất sửa (chữ Pāli đúng, hoặc câu nào thuộc hàng nào)</span><textarea name="proposal" rows="3" maxlength="2000"></textarea></label>
-<label><span data-t="note">Lý do, bằng chứng (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+<div id="prop-wrap" hidden>
+<label><span data-t="proposal">Sửa ngay trên chữ Pāli, hoặc ghi câu nào thuộc hàng nào</span><textarea name="proposal" rows="4" maxlength="2000" lang="pi" class="tnv-pi"></textarea></label>
 <p class="tnv-small" data-t="scope">Chỉ sửa chữ Pāli viết sai, lỗi mã, lỗi chính tả, hoặc ghép đoạn lệch. Không sửa lời dịch của người dịch.</p>
-<div class="tnv-row"><button type="submit" class="btn" data-t="submit">Gửi</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button></div>
+<div class="tnv-diff" id="t-diff" hidden></div>
+<label><span data-t="note">Lý do, bằng chứng (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+</div>
+<div class="tnv-act"><span class="num">3</span><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><span class="tnv-keys" data-t="keys">Phím 1, 2 để chọn · Ctrl+Enter để gửi</span></div>
 </form>
 </div>
 </section>
@@ -142,6 +156,6 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261201d" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261202a" defer></script>
 </body>
 </html>
