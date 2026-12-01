@@ -10,15 +10,15 @@
     "notes": ""
   },
   "dhammakey-mac-arm64": {
-    "version": "0.4.1.33",
-    "url": "https://dhammaware.org/download/dhammakey/0.4.1.33/DhammaKey-0.4.1.33-mac-arm64.dmg",
-    "sha256": "6ba8c9a4410bd428b8d982892db9fea0105b52426acc6f527ee3b247546c80c0",
+    "version": "0.4.1.45",
+    "url": "https://dhammaware.org/download/dhammakey/0.4.1.45/DhammaKey-0.4.1.45-mac-arm64.dmg",
+    "sha256": "c79ba01aaf76916267aff3a769586578e07700a7d9139bbfe15f7d880027857b",
     "notes": ""
   },
   "dhammakey-mac-x64": {
-    "version": "0.4.1.33",
-    "url": "https://dhammaware.org/download/dhammakey/0.4.1.33/DhammaKey-0.4.1.33-mac-x64.dmg",
-    "sha256": "5490a3565caa4da05923f1ad40e81532f0efad8be00d41510349f7675b93ee65",
+    "version": "0.4.1.45",
+    "url": "https://dhammaware.org/download/dhammakey/0.4.1.45/DhammaKey-0.4.1.45-mac-x64.dmg",
+    "sha256": "fc54698674ca4d474ebb4bad006a1bf53d200535da516e710f79a09d2a661f9a",
     "notes": ""
   },
   "dhammakey-win-arm64": {
