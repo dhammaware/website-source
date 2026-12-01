@@ -20,6 +20,12 @@ const a = app.indexOf("\nconst T = {"), b = app.indexOf("\n};\n", a);
 if (a < 0 || b < 0) throw new Error("Không tìm thấy khối const T trong app.js");
 const T = new Function(app.slice(a, b + 3) + "\nreturn T;")();
 
+// Hỏi đáp tự cập nhật theo dữ liệu (Sư dặn 01/12/2026: "Phải làm tự động"). Số liệu kho kinh (dpt/stats.json do tools/build_dpt_stats.py đếm) điền vào {dptNow}, {dptDone} của Hỏi đáp.
+const STATS = JSON.parse(fs.readFileSync(path.join(ROOT, "dpt", "stats.json"), "utf8"));
+// Mục từ DhammaSadda đã đăng (sadda/words.json do tools/build_sadda.py sinh) điền vào {saddaNow}.
+const WORDS = JSON.parse(fs.readFileSync(path.join(ROOT, "sadda", "words.json"), "utf8"));
+const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS)).replace("{dptDone}", T[l].dptDone(STATS))
+  .replace("{saddaNow}", T[l].saddaNow(WORDS));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const text = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 
@@ -103,9 +109,9 @@ function faqPage(l) {
   const body = `<h1>${esc(t.dwFaqT)}</h1>
 <p class="lead">${esc(t.dwFaqLead)}</p>
 ${t.dwFaq.map(([h, qs]) => `<h2>${esc(h)}</h2>
-<div class="faq">${qs.map(([q, ans]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${fixLinks(ans, l)}</p></div></details>`).join("\n")}</div>`).join("\n")}`;
+<div class="faq">${qs.map(([q, ans]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`).join("\n")}</div>`).join("\n")}`;
   const ld = [{ "@type": "FAQPage", inLanguage: l, mainEntity: t.dwFaq.flatMap(([, qs]) => qs.map(([q, ans]) =>
-    ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(ans) } }))) }];
+    ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(fillDpt(ans, l)) } }))) }];
   return page({ l, key: "faq", title: `${t.dwFaqT} · DhammaWare`, h1: t.dwFaqT, desc: t.dwFaqLead, body, ld });
 }
 

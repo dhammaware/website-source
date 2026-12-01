@@ -29,13 +29,16 @@ jobs:
           python-version: "3.12"
       - name: Dựng trang mục từ
         run: python3 tools/build_sadda.py data/sadda
+      # Hỏi đáp tự cập nhật số mục từ và số liệu kho kinh (Sư dặn 01/12/2026: "Phải làm tự động")
+      - name: Dựng lại Hỏi đáp, Giới thiệu và sitemap
+        run: node tools/build_dw_pages.mjs
       - name: Commit nếu có thay đổi
         run: |
           rm -rf tools/__pycache__
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "dhammaware-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A sadda en/sadda sitemap.xml
+            git add -A sadda en sitemap.xml hoi-dap gioi-thieu
             git commit -m "DhammaSadda: dựng trang mục từ đã duyệt (tự động, không dùng AI)"
             git push origin HEAD:main
             echo "DA_DAY=1" >> "$GITHUB_ENV"
