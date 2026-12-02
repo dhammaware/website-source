@@ -221,7 +221,8 @@ def main():
     # Danh sách cộng dồn của các lần trước (gói miễn phí chỉ có vài chục lượt mỗi ngày, nên chạy mỗi ngày một ít)
     if os.environ.get("DPT_AI_PREV") and os.path.exists(os.environ["DPT_AI_PREV"]):
         prev = json.load(open(os.environ["DPT_AI_PREV"], encoding="utf-8"))
-        skip |= {(x["sutta"], x["row"]) for x in prev if x.get("valid")}   # hàng lỗi ở lần trước được hỏi lại
+        if not os.environ.get("DPT_AI_REASK"):   # DPT_AI_REASK=1: hỏi lại cả hàng đã có đề nghị (để so mô hình)
+            skip |= {(x["sutta"], x["row"]) for x in prev if x.get("valid")}   # hàng lỗi ở lần trước được hỏi lại
         prev = [x for x in prev if x.get("valid")]
     out = []; fails = 0; stop = None
     try:
@@ -273,7 +274,9 @@ def _loop(web, provider, limit, sel, skip, out):
 
 def write(provider, out, prev, stop):
     json.dump(out, open("dpt-ai-de-nghi.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(prev + out, open("dpt-ai-tich-luy.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # Lần so mô hình (DPT_AI_REASK) không đưa vào danh sách cộng dồn, để khỏi trùng hàng.
+    json.dump(prev if os.environ.get("DPT_AI_REASK") else prev + out,
+              open("dpt-ai-tich-luy.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     allv = prev + [x for x in out if x["valid"]]
     with open("dpt-ai-de-nghi.md", "w", encoding="utf-8") as f:
         f.write(f"# Danh sách đề nghị ghép câu của AI — chờ duyệt\n\nNhà cung cấp: {provider}. Mô hình đã trả lời: {', '.join(sorted({str(x['model']) for x in out})) or '—'}. Số hàng lần này: {len(out)}. "
