@@ -6,6 +6,8 @@
 (() => {
   'use strict';
   const API = '/api/dpt';
+  // Bản xem thử của nhánh (*.pages.dev) không có máy chủ /api/dpt: dùng số liệu giả (xem demoApi).
+  const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
       back: 'Mục lục', logout: 'Đăng xuất', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
@@ -211,6 +213,7 @@
   const errText = (code) => L().err[code] || L().err._;
 
   async function api(path, body) {
+    if (DEMO) return demoApi(path, body || {});
     const opt = body === undefined ? { method: 'GET', credentials: 'same-origin' }
       : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
     let r;
@@ -219,6 +222,53 @@
     if (!r.ok || d.ok === false) throw new Error(d.error || '_');
     return d;
   }
+
+  // ---- Bản xem thử (địa chỉ *.pages.dev): máy chủ /api/dpt chỉ chạy ở dhammaware.org, nên ở đây trang dùng số liệu giả
+  // trong máy, KHÔNG gọi máy chủ, không gửi gì đi. ?xem=khach | tnv | quantri để xem từng vai. Không có ở dhammaware.org.
+  function demoApi(path, b) {
+    const D = demoState, ok = (x) => Promise.resolve(Object.assign({ ok: true }, x));
+    const now = Date.now(), H = 3600e3;
+    if (path === '/me') {
+      const users = { tnv: { name: 'Tịnh Minh', status: 'active', role: 'ra_soat' }, quantri: { name: 'Quản trị', status: 'active', role: 'quan_tri' } };
+      return ok({ user: users[D.who] || null, phase: 'A', signup_open: false, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
+    }
+    if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
+    if (path === '/focus') {
+      const v = b.sutta ? String(b.sutta).toLowerCase().replace(/\s+/g, '') : null;
+      if (v && !DEMO_TOTAL[v]) return Promise.reject(new Error('unknown_sutta'));
+      D.focus = v; return ok({});
+    }
+    if (path === '/progress') return demoTask(D.focus || 'mn10').then((x) => {
+      const f = D.focus, t = DEMO_TOTAL[f], row = D.rows[f] || 11, label = x.task && x.task.row;
+      return ok({ focus: f ? { sutta: f, total: t, done: Math.min(t, row - 1 - 6), pending: 6, next_row: label || null, next_no: row, mine: row - 1 } : null,
+        suttas: [{ sutta: 'mn10', mine: (D.rows.mn10 || 11) - 1, last_at: now - H, total: DEMO_TOTAL.mn10 },
+          { sutta: 'dn1', mine: 14, last_at: now - 72 * H, total: DEMO_TOTAL.dn1 }, { sutta: 'mn1', mine: 3, last_at: now - 216 * H, total: DEMO_TOTAL.mn1 }] });
+    });
+    if (path === '/tasks/next') return demoTask(D.focus || 'mn10');
+    if (/^\/tasks\/\d+\/(submit|release)$/.test(path)) {
+      const f = D.focus || 'mn10'; D.rows[f] = (D.rows[f] || 11) + 1; if (path.endsWith('submit')) D.sent++; return ok({});
+    }
+    if (path === '/reviews/next') return ok({ review: null });
+    if (path === '/admin/overview') return ok({
+      stats: { active: 2, new_week: 1, kept_week: 29, returned_week: 1, pending: 6, done: 45, left: 261 }, eligible: [], flags: [], volunteers: [],
+      progress: { people: [{ id: 1, name: 'Tịnh Minh', focus: D.focus, sent: 22, kept: 20, last_at: now - H, last_sutta: 'mn10', last_row: '7.3' },
+        { id: 2, name: 'Diệu Hạnh', focus: null, sent: 9, kept: 9, last_at: now - 48 * H, last_sutta: 'dn1', last_row: '1.12' }],
+      suttas: [{ sutta: 'mn10', total: DEMO_TOTAL.mn10, done: 31, pending: 6 }, { sutta: 'dn1', total: DEMO_TOTAL.dn1, done: 14, pending: 0 }] } });
+    return ok({});
+  }
+  // Hàng việc giả lấy đúng chữ của trang /dpt/<bài>/ (hàng thứ row_no), như hàng việc thật.
+  async function demoTask(sutta) {
+    const no = demoState.rows[sutta] || 11;
+    try {
+      const r = await fetch('/dpt/' + sutta + '/'); const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const pi = doc.querySelectorAll('.cols > .para.pali')[no - 1]; if (!pi) return { ok: true, task: null };
+      const n = pi.querySelector('.n'), vi = pi.nextElementSibling;
+      const pali = norm(Array.from(pi.childNodes).filter((c) => !(c.classList && c.classList.contains('n'))).map((c) => c.textContent).join(''));
+      return { ok: true, task: { id: no, sutta, row_no: no, row: n ? norm(n.textContent) : String(no), kind: 'ra_soat', pali, vi: vi ? norm(vi.textContent) : '', note: '' } };
+    } catch (e) { return { ok: true, task: null }; }
+  }
+  const DEMO_TOTAL = { mn10: 94, dn1: 212, mn1: 40, dn2: 160 };
+  const demoState = { who: ({ khach: 'khach', quantri: 'quantri' })[new URLSearchParams(location.search).get('xem')] || 'tnv', focus: 'mn10', rows: {}, sent: 3 };
 
   // ---- Turnstile (chống máy); chỉ tải khi máy chủ có khoá trang ----
   let siteKey = '';
@@ -820,5 +870,18 @@
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') tipHide(); });
   window.addEventListener('scroll', () => { if (!tipPinned) tipHide(); }, { passive: true });
 
+  // Dải báo bản xem thử: số liệu giả, đổi vai để xem từng màn hình.
+  if (DEMO) {
+    const vi = lang === 'vi', bar = document.createElement('div'); bar.className = 'tnv-demo'; bar.setAttribute('role', 'note');
+    const b = document.createElement('b'); setText(b, vi ? 'Bản xem thử' : 'Preview'); bar.append(b);
+    bar.append(vi ? ': số liệu giả, không gửi gì lên máy chủ. Xem với vai: ' : ': sample data, nothing is sent. View as: ');
+    [['khach', vi ? 'Khách' : 'Guest'], ['tnv', vi ? 'Tình nguyện viên' : 'Volunteer'], ['quantri', vi ? 'Quản trị' : 'Admin']].forEach(([k, t], i) => {
+      if (i) bar.append(' · ');
+      const a = document.createElement('a'); a.href = '?xem=' + k; setText(a, t);
+      if (demoState.who === k) a.setAttribute('aria-current', 'true');
+      bar.append(a);
+    });
+    const h = document.querySelector('h1.title'); h.parentNode.insertBefore(bar, h);
+  }
   start();
 })();
