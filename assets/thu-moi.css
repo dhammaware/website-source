@@ -3,8 +3,16 @@
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
    Trang "Thư mời cùng làm với DhammaPāṭha" (/dpt/thu-moi/): trình bày kiểu thư Tây (Sư duyệt mẫu 02/12/2026).
    Dùng biến màu của dpt.css nên theo năm giao diện. */
-.letter-wrap{background:var(--canvas);padding:32px 16px 56px}
-.paper{max-width:820px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:64px 88px 64px}
+.letter-wrap{background:var(--canvas);padding:40px 16px 64px}
+/* Tờ giấy xếp một góc (Sư dặn 02/12/2026, 13:10) */
+.letter-wrap{--paper:#FFFDF8;--fold:#DDD4C3;--fold2:#F1EBDF;--pshadow:rgba(31,35,40,.10)}
+html[data-mode="dark"] .letter-wrap{--paper:#161B22;--fold:#2D333B;--fold2:#22272E;--pshadow:rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){html:not([data-mode]) .letter-wrap{--paper:#161B22;--fold:#2D333B;--fold2:#22272E;--pshadow:rgba(0,0,0,.45)}}
+html[data-skin="mangosteen"] .letter-wrap{--paper:var(--surface);--fold:var(--line);--fold2:var(--line2)}
+html[data-skin="classic"] .letter-wrap{--paper:#FBF6EA;--fold:#E4D5B2;--fold2:#EFE4CB}
+.paper{position:relative;max-width:820px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:64px 88px 64px;box-shadow:0 1px 1px var(--pshadow),0 10px 28px -6px var(--pshadow),0 22px 44px -18px var(--pshadow)}
+.paper::before{content:"";position:absolute;top:-1px;right:-1px;width:56px;height:56px;background:linear-gradient(225deg,var(--canvas) 0 50%,var(--fold) 50%,var(--fold2) 100%);border-bottom-left-radius:4px;box-shadow:-3px 3px 6px -3px var(--pshadow)}
+.paper::after{content:"";position:absolute;top:-1px;right:55px;width:1px;height:1px}
 .lh{padding-bottom:18px;border-bottom:1px solid var(--ink)}
 .lh img{height:44px;width:auto;vertical-align:bottom}
 .lh2{height:3px;border-bottom:1px solid var(--line);margin-bottom:40px}
@@ -31,5 +39,5 @@
 .cta .t{flex:1;min-width:220px}.cta b{display:block;font-weight:600}
 .cta .btn{display:inline-block;padding:7px 16px;border-radius:6px;font:500 14px var(--ui);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .cta .btn.pri{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink))}
-@media(max-width:720px){.paper{padding:36px 22px 40px}.paper h1{font-size:27px}.letter{font-size:17px}.letter p{text-align:left}.lh img{height:34px}}
-@media print{.top,.foot,.cta{display:none}.letter-wrap{background:#fff;padding:0}.paper{border:0;padding:0}}
+@media(max-width:720px){.paper::before{width:36px;height:36px}.paper{padding:36px 22px 40px}.paper h1{font-size:27px}.letter{font-size:17px}.letter p{text-align:left}.lh img{height:34px}}
+@media print{.top,.foot,.cta{display:none}.letter-wrap{background:#fff;padding:0}.paper{border:0;padding:0;box-shadow:none;background:#fff}.paper::before{display:none}}
