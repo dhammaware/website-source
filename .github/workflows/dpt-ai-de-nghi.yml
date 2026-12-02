@@ -8,8 +8,13 @@
 # commit có "[chay-ai]". Cũng bấm tay được.
 # Không sửa trang, không commit: kết quả là tệp tải về (Artifacts) và bản tóm tắt ở trang của lần chạy, để người duyệt.
 # Khoá API đặt ở Settings → Secrets and variables → Actions (GEMINI_API_KEY, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY hoặc OPENAI_API_KEY).
-# Claude (Sư cho dùng 02/12/2026): chỉ chạy khi bấm tay, chọn "claude". Trả phí theo token; mỗi lần chạy dừng khi chi phí
-# ước tính tới mức "max_usd" (mặc định 5 USD). Lịch hằng ngày vẫn dùng Gemini miễn phí.
+# BA LUỒNG (Sư giao 02/12/2026: "Dùng Haiku là chính. Sau đó Opus sẽ thẩm tra lại Hydrogen và Haiku và trình ta xem";
+# "Việc của Haiku và Hydrogen là 2 luồng độc lập, không làm dẫm lên nhau"):
+#  1. hydrogen: Gemini miễn phí, Trung Bộ (mn), 18 hàng/ngày, cộng dồn ở Artifact dpt-ai-tich-luy.
+#  2. haiku: Claude Haiku 5.5 (trả phí), các bộ còn lại (dn, an, sn, kn), cộng dồn ở Artifact dpt-ai-tich-luy-haiku.
+#     Hai luồng không chung hàng, không chung tệp, luồng này lỗi không làm hỏng luồng kia.
+#  3. opus: Claude Opus 5.5 thẩm tra đề nghị hợp lệ của cả hai luồng (hàng chưa thẩm tra), lập bảng trình Sư
+#     (Artifact dpt-ai-tham-tra). Mỗi luồng Claude dừng khi chi phí ước tính tới "max_usd".
 # Gemini gói miễn phí tính cả lượt lỗi vào 20 lượt/ngày, nên khi Gemini quá tải máy không thử lại ngay: hàng ấy để hôm sau,
 # máy nghỉ 120 giây rồi hỏi hàng kế; dừng khi đã dùng đủ 20 lượt.
 # Mô hình mặc định: Gemini 4 Hydrogen (Sư dặn 30/11/2026, 06:09: "Chạy hydrogen"). Có thể chọn Neon khi bấm tay. Neon chỉ có ở gói API trả phí (khoá phải bật thanh toán trên
@@ -26,73 +31,60 @@ on:
     paths: [".github/workflows/dpt-ai-de-nghi.yml"]
   workflow_dispatch:
     inputs:
-      provider:
-        description: "Nhà cung cấp AI"
+      luong:
+        description: "Luồng chạy"
         type: choice
-        options: [gemini, claude, deepseek, openai]
-        default: gemini
-      limit:
-        description: "Số hàng tối đa trong lần chạy này (gói miễn phí: 20 lượt mỗi ngày)"
+        options: [tat-ca, hydrogen, haiku, opus]
+        default: tat-ca
+      hydrogen_limit:
+        description: "Hydrogen: số hàng tối đa (gói miễn phí: 20 lượt mỗi ngày)"
         default: "18"
-      chon:
-        description: "Bộ hoặc bài: all, dn, mn, sn, an, kn, hoặc mã bài cách nhau dấu phẩy"
+      hydrogen_chon:
+        description: "Hydrogen: bộ hoặc bài"
         default: "mn"
-      model:
-        description: "Tên mô hình Gemini"
-        default: "gemini-4-hydrogen"
-      claude_model:
-        description: "Mô hình Claude (khi chọn claude)"
-        type: choice
-        options: [claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5]
-        default: claude-opus-5-5
-      hoi_lai:
-        description: "Hỏi lại cả hàng đã có đề nghị (để so mô hình; kết quả không đưa vào danh sách cộng dồn)"
-        type: boolean
-        default: false
+      haiku_limit:
+        description: "Haiku: số hàng tối đa"
+        default: "50"
+      haiku_chon:
+        description: "Haiku: bộ hoặc bài (không chọn mn, phần của Hydrogen)"
+        default: "dn,an,sn,kn"
+      opus_limit:
+        description: "Opus: số hàng thẩm tra tối đa"
+        default: "30"
       max_usd:
-        description: "Claude: dừng khi chi phí ước tính của lần chạy này tới bao nhiêu USD"
-        default: "5"
+        description: "Mức chặn chi phí ước tính cho MỖI luồng Claude trong lần chạy này (USD)"
+        default: "3"
 permissions:
   contents: read
   actions: read
 jobs:
-  de-nghi:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')
+  hydrogen:
+    if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')) && (github.event_name != 'workflow_dispatch' || inputs.luong == 'tat-ca' || inputs.luong == 'hydrogen')
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Cài gói anthropic (chỉ khi chọn Claude)
-        if: inputs.provider == 'claude'
-        run: pip install "anthropic>=2.16,<3"
-      - name: Lấy danh sách cộng dồn của lần trước
+      - name: Lấy danh sách cộng dồn của Hydrogen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=dpt-ai-tich-luy&per_page=1" --jq '.artifacts[0].id // empty')
-          if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > prev.zip && unzip -o -q prev.zip -d prev && echo "Đã lấy danh sách cộng dồn ($id)."; else echo "Chưa có danh sách cộng dồn."; fi
-      - name: Hỏi AI và lập danh sách đề nghị
+          if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > prev.zip && unzip -o -q prev.zip -d prev && echo "Đã lấy ($id)."; else echo "Chưa có."; fi
+      - name: Hydrogen đề nghị
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_MODEL: ${{ inputs.claude_model || 'claude-opus-5-5' }}
-          CLAUDE_EFFORT: medium
-          DPT_AI_MAX_USD: ${{ inputs.max_usd || '5' }}
-          DPT_AI_REASK: ${{ inputs.hoi_lai && '1' || '' }}
-          GEMINI_MODEL: ${{ inputs.model || 'gemini-4-hydrogen' }}
+          GEMINI_MODEL: gemini-4-hydrogen
           DPT_AI_SKIP: data/dpt/ai-da-hoi.json
           DPT_AI_PREV: prev/dpt-ai-tich-luy.json
-        run: python3 tools/dpt/ai_assist.py . "${{ inputs.provider || 'gemini' }}" "${{ inputs.limit || '18' }}" "${{ inputs.chon || 'mn' }}"
-      - name: Tóm tắt (xem ngay ở trang của lần chạy)
+        run: python3 tools/dpt/ai_assist.py . gemini "${{ inputs.hydrogen_limit || '18' }}" "${{ inputs.hydrogen_chon || 'mn' }}"
+      - name: Tóm tắt
         if: always()
-        run: |
-          if [ -f dpt-ai-de-nghi.md ]; then head -c 900000 dpt-ai-de-nghi.md >> "$GITHUB_STEP_SUMMARY"; head -n 12 dpt-ai-de-nghi.md; fi
+        run: if [ -f dpt-ai-de-nghi.md ]; then (echo "# Luồng Hydrogen"; head -c 400000 dpt-ai-de-nghi.md) >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dpt-ai-de-nghi.md') != ''
         with:
           name: dpt-ai-de-nghi
           path: |
@@ -104,4 +96,90 @@ jobs:
         with:
           name: dpt-ai-tich-luy
           path: dpt-ai-tich-luy.json
+          retention-days: 90
+
+  haiku:
+    if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')) && (github.event_name != 'workflow_dispatch' || inputs.luong == 'tat-ca' || inputs.luong == 'haiku')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=2.16,<3"
+      - name: Lấy danh sách cộng dồn của Haiku
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=dpt-ai-tich-luy-haiku&per_page=1" --jq '.artifacts[0].id // empty')
+          if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > prev.zip && unzip -o -q prev.zip -d prev && echo "Đã lấy ($id)."; else echo "Chưa có."; fi
+      - name: Haiku đề nghị
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: claude-haiku-5-5
+          CLAUDE_EFFORT: medium
+          DPT_AI_MAX_USD: ${{ inputs.max_usd || '3' }}
+          DPT_AI_PREV: prev/dpt-ai-tich-luy-haiku.json
+        run: |
+          [ -f prev/dpt-ai-tich-luy-haiku.json ] || { mkdir -p prev; echo '[]' > prev/dpt-ai-tich-luy-haiku.json; }
+          python3 tools/dpt/ai_assist.py . claude "${{ inputs.haiku_limit || '50' }}" "${{ inputs.haiku_chon || 'dn,an,sn,kn' }}"
+          mv dpt-ai-tich-luy.json dpt-ai-tich-luy-haiku.json
+      - name: Tóm tắt
+        if: always()
+        run: if [ -f dpt-ai-de-nghi.md ]; then (echo "# Luồng Haiku"; head -c 400000 dpt-ai-de-nghi.md) >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dpt-ai-de-nghi.md') != ''
+        with:
+          name: dpt-ai-de-nghi-haiku
+          path: |
+            dpt-ai-de-nghi.md
+            dpt-ai-de-nghi.json
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dpt-ai-tich-luy-haiku.json') != ''
+        with:
+          name: dpt-ai-tich-luy-haiku
+          path: dpt-ai-tich-luy-haiku.json
+          retention-days: 90
+
+  opus:
+    needs: [hydrogen, haiku]
+    if: always() && (github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')) && (github.event_name != 'workflow_dispatch' || inputs.luong == 'tat-ca' || inputs.luong == 'opus')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "anthropic>=2.16,<3"
+      - name: Lấy đề nghị cộng dồn của hai luồng và kết quả thẩm tra cũ
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p in
+          for n in dpt-ai-tich-luy dpt-ai-tich-luy-haiku dpt-ai-tham-tra; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$n&per_page=1" --jq '.artifacts[0].id // empty')
+            if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$n.zip" && unzip -o -q "$n.zip" -d in && echo "Đã lấy $n ($id)."; fi
+          done
+      - name: Gộp hai danh sách (chỉ để đọc; hai luồng vẫn giữ tệp riêng)
+        run: python3 -c "import json,os; a=[x for f in ('in/dpt-ai-tich-luy.json','in/dpt-ai-tich-luy-haiku.json') if os.path.exists(f) for x in json.load(open(f,encoding='utf-8'))]; json.dump(a,open('hai-luong.json','w',encoding='utf-8'),ensure_ascii=False); print(len(a),'đề nghị')"
+      - name: Opus thẩm tra
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REVIEW_MODEL: claude-opus-5-5
+          REVIEW_EFFORT: medium
+          DPT_AI_MAX_USD: ${{ inputs.max_usd || '3' }}
+        run: python3 tools/dpt/ai_review.py hai-luong.json in/dpt-ai-tham-tra.json "${{ inputs.opus_limit || '30' }}"
+      - name: Tóm tắt
+        if: always()
+        run: if [ -f dpt-ai-tham-tra.md ]; then head -c 900000 dpt-ai-tham-tra.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dpt-ai-tham-tra.json') != ''
+        with:
+          name: dpt-ai-tham-tra
+          path: |
+            dpt-ai-tham-tra.md
+            dpt-ai-tham-tra.json
           retention-days: 90

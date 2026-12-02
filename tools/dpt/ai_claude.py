@@ -47,7 +47,7 @@ def cost(model, tin, tout):
     pi, po = PRICE.get(model, PRICE["claude-opus-5-5"])
     return tin / 1e6 * pi + tout / 1e6 * po
 
-def ask_claude(prompt):
+def ask_claude(prompt, schema=None, model=None, effort=None):
     """Một lượt hỏi. Trả (mô hình đã trả lời, đáp án dạng dict, {"in": token vào, "out": token ra})."""
     global _client
     if _client is None:
@@ -56,10 +56,10 @@ def ask_claude(prompt):
         _client = anthropic.Anthropic(max_retries=3)   # SDK tự thử lại khi 429, 5xx; lượt lỗi không bị tính tiền
     try:
         r = _client.beta.messages.create(
-            model=model_name(),
+            model=model or model_name(),
             max_tokens=16000,
-            output_config={"effort": os.environ.get("CLAUDE_EFFORT") or "medium",
-                           "format": {"type": "json_schema", "schema": SCHEMA}},
+            output_config={"effort": effort or os.environ.get("CLAUDE_EFFORT") or "medium",
+                           "format": {"type": "json_schema", "schema": schema or SCHEMA}},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",   # nếu bộ lọc an toàn từ chối nhầm, máy chủ tự hỏi lại bằng mô hình dự phòng
             messages=[{"role": "user", "content": prompt}],

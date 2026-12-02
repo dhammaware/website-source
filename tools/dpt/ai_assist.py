@@ -72,7 +72,10 @@ def pages(web, sel):
     allp.sort(key=lambda u: (order.index(group(u)) if group(u) in order else 9, natural(u)))
     if sel in (None, "", "all"): return allp
     if sel in order: return [u for u in allp if group(u) == sel]
-    want = sel.split(","); return [u for u in want if u in allp]
+    want = sel.split(",")
+    if all(w in order for w in want):   # nhiều bộ, ví dụ "dn,sn,an,kn" (luồng Haiku)
+        return [u for u in allp if group(u) in want]
+    return [u for u in want if u in allp]
 
 def flagged(web, uids):
     for uid in uids:
@@ -222,7 +225,11 @@ def main():
     if os.environ.get("DPT_AI_PREV") and os.path.exists(os.environ["DPT_AI_PREV"]):
         prev = json.load(open(os.environ["DPT_AI_PREV"], encoding="utf-8"))
         if not os.environ.get("DPT_AI_REASK"):   # DPT_AI_REASK=1: hỏi lại cả hàng đã có đề nghị (để so mô hình)
-            skip |= {(x["sutta"], x["row"]) for x in prev if x.get("valid")}   # hàng lỗi ở lần trước được hỏi lại
+            # Bỏ qua hàng đã có đề nghị hợp lệ CỦA CÙNG nhà cung cấp; hàng lỗi được hỏi lại. Một hàng có thể có
+            # đề nghị của cả Gemini (Hydrogen) và Claude (Haiku) để Opus thẩm tra (Sư giao 02/12/2026).
+            fam = lambda m: "gemini" if str(m).startswith("gemini") else "claude" if str(m).startswith("claude") else str(m)
+            mine = "gemini" if provider == "gemini" else "claude" if provider == "claude" else provider
+            skip |= {(x["sutta"], x["row"]) for x in prev if x.get("valid") and fam(x.get("model")) == mine}
         prev = [x for x in prev if x.get("valid")]
     out = []; fails = 0; stop = None
     try:
