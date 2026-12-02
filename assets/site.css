@@ -443,6 +443,10 @@ nav.main{margin-right:auto}
 /* Logo DhammaWare 2.0 ở cổng (bộ nhận diện 2.0), bản đứng: bánh xe quay chậm ở trên, chữ có lằn chỉ và .ORG ở dưới (Sư dặn 23/11/2026) */
 .portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 18px;line-height:0}
 .dw-lock .dw-big{width:72px;height:72px;margin:0;flex:none}.dw-lock .dw-wm{height:32px;width:auto;flex:none}
+.pinvite{display:inline-flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:center;margin:2px auto 16px;padding:6px 8px 6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:500 .9rem/1.4 var(--ui,Inter,system-ui,sans-serif);color:var(--ink);text-decoration:none}
+.pinvite b{font-weight:600;color:var(--pri-ink,var(--brand-ink));background:var(--pri,var(--brand));border-radius:999px;padding:3px 12px}
+.pinvite:hover{border-color:var(--mauve)}
+@media(max-width:640px){.pinvite{border-radius:12px;padding:8px 10px 8px 14px;font-size:.85rem;gap:6px 10px}}
 .plead{color:var(--muted);margin:0 auto 14px;max-width:560px;font-size:1.05rem}
 .pmore{display:inline-block;font:500 .85rem var(--font);color:var(--brand);border-bottom:1px solid var(--mauve);text-decoration:none;margin-bottom:26px}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}

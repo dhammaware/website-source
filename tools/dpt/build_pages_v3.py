@@ -307,6 +307,9 @@ def coll_page(k):
     os.makedirs(os.path.join(WEB, "dpt", k), exist_ok=True)
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
+# Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
+INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/thu-moi/">Đọc thư mời ›</a></p>\n'
+
 def main_index():
     secs = []
     for k, pk, vi, pl, ab, anchor in COLL:
@@ -321,7 +324,7 @@ def main_index():
                         + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
     body = (head("Mục lục · DhammaPāṭha", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
             '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
-            + NOTICE + '\n' + "\n".join(secs) +
+            + INVITE_BAR + NOTICE + '\n' + "\n".join(secs) +
             '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
             '</div></main>\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)

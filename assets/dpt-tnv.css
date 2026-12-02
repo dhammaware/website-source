@@ -213,3 +213,6 @@ main.tnv{padding:24px 20px 48px}
 .tnv-demo{margin:16px 0 8px;padding:8px 12px;border:1px dashed var(--mauve);border-radius:8px;background:var(--soft);color:var(--ink);font:400 .86rem/1.5 var(--ui)}
 .tnv-demo a{color:var(--mauve)}
 .tnv-demo a[aria-current]{font-weight:600;text-decoration:none}
+/* Liên kết thư mời cạnh nút Liên hệ (Sư đồng ý 02/12/2026) */
+.tnv-contact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.tnv-contact .btn{margin:0}
+.tnv-letter{color:var(--brand);font-weight:500;text-decoration:none}.tnv-letter:hover{text-decoration:underline}
