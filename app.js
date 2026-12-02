@@ -1100,8 +1100,8 @@ function vPortal(pane){
     ${pane==="download" ? "" : `<p class="plead">${esc(p.lead)}</p>`}
     ${pane==="download" ? "" : `<a class="pmore${on("about")}" href="${href("about","gioi-thieu")}">${esc(pane==="about" ? p.less : p.more)} ${pane==="about" ? "‹" : "›"}</a>`}
     ${pane==="download" ? "" : `    <div class="pcards">
-      <a class="pcard${on("dpt")}" href="/dpt/"><span><img class="pwm dpt only-light" src="assets/dhammapatha-logo.svg" alt="DhammaPāṭha"><img class="pwm dpt only-dark" src="assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha"><small class="dptcap" aria-live="off">${esc(p.dptCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
-      <a class="pcard${on("sadda")}" href="${lang==="en" ? "/en/sadda/samatha/" : "/sadda/samatha/"}"><span><img class="pwm only-light" src="assets/dhammasadda-logo.svg" alt="DhammaSadda"><img class="pwm only-dark" src="assets/dhammasadda-logo-dark.svg" alt="DhammaSadda"><small class="sadcap">${esc(p.sadCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
+      <a class="pcard${on("dpt")}" href="/dpt/"><span><img class="pwm dpt only-light" src="assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="pwm dpt only-dark" src="assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"><small class="dptcap" aria-live="off">${esc(p.dptCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
+      <a class="pcard${on("sadda")}" href="${lang==="en" ? "/en/sadda/samatha/" : "/sadda/samatha/"}"><span><img class="pwm only-light" src="assets/dhammasadda-wordmark.svg" alt="DhammaSadda"><img class="pwm only-dark" src="assets/dhammasadda-wordmark-dark.svg" alt="DhammaSadda"><small class="sadcap">${esc(p.sadCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
     </div>
     ${SITE.dptJoinOpen ? `<div class="pjoin"><a class="btn primary pjoin-btn" href="/dpt/tinh-nguyen/#dang-ky">${MI.login}<span>${esc(t.dptJoin)}</span></a><small>${esc(t.dptJoinHint)}</small></div>` : ""}`}
     <div class="pane${pane==="about"?" show":""}"><div class="accs">${about}</div><p class="plink"><a href="${PAGE_OF("faq")}">${esc(t.dwFaqNav)} ›</a></p></div>

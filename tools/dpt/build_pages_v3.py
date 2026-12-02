@@ -172,7 +172,7 @@ def topbar(crumbs):
         c += '<span aria-hidden="true">›</span>' + (f'<a href="{esc(h)}">{esc(t)}</a>' if h else f'<span>{esc(t)}</span>')
     return f'''<header class="top"><div class="top-in">
 <a class="homebtn" href="/" title="Về trang chủ DhammaWare"><img class="hb-wheel" src="/favicon.svg" alt="" width="20" height="20"><span class="hb-txt">Trang chủ</span></a>
-<a href="/dpt/" aria-label="DhammaPāṭha · Mục lục"><img class="only-light" src="/assets/dhammapatha-logo.svg" alt="DhammaPāṭha — Right letter – right meaning"><img class="only-dark" src="/assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha — Right letter – right meaning"></a>
+<a href="/dpt/" aria-label="DhammaPāṭha · Mục lục"><img class="only-light" src="/assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="only-dark" src="/assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"></a>
 <nav class="crumb" aria-label="Vị trí hiện tại">{c}</nav>
 <div class="tools">
 <button type="button" class="tool" disabled title="Tìm kiếm: đang phát triển" aria-label="Tìm kiếm (đang phát triển)"><svg class="tool-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 L17 17"/></svg><span class="tool-txt">Tìm kiếm</span></button>

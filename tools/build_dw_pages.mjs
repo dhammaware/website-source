@@ -80,7 +80,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261201a"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261202b">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261202c">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261201a">
 <script type="application/ld+json">${json}</script>
 </head>

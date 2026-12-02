@@ -438,8 +438,8 @@ nav.main{margin-right:auto}
 @keyframes dwspin{to{transform:rotate(360deg)}}
 .portal h1{color:var(--head,var(--brand));font-family:var(--read);font-size:2.1rem;line-height:1.15;margin:0 0 12px;font-weight:600}
 /* Logo DhammaWare 2.0 ở cổng (bộ nhận diện 2.0), bản đứng: bánh xe quay chậm ở trên, chữ có lằn chỉ và .ORG ở dưới (Sư dặn 23/11/2026) */
-.portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 18px;line-height:0}
-.dw-lock .dw-big{width:120px;height:120px;margin:0;flex:none}.dw-lock .dw-wm{height:58px;width:auto;flex:none}
+.portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 18px;line-height:0}
+.dw-lock .dw-big{width:72px;height:72px;margin:0;flex:none}.dw-lock .dw-wm{height:32px;width:auto;flex:none}
 .plead{color:var(--muted);margin:0 auto 14px;max-width:560px;font-size:1.05rem}
 .pmore{display:inline-block;font:500 .85rem var(--font);color:var(--brand);border-bottom:1px solid var(--mauve);text-decoration:none;margin-bottom:26px}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
@@ -452,7 +452,7 @@ nav.main{margin-right:auto}
 .pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .pcard.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
 .pcard b{display:block;font-weight:600;font-size:1.05rem}
-.pcard .pwm{height:54px;width:auto;margin:0 0 6px -2px}.pcard small{display:block}.pcard .pwm.dpt{height:52px}
+.pcard .pwm{height:28px;width:auto;margin:0 0 8px -1px}.pcard small{display:block}.pcard .pwm.dpt{height:28px}
 .pcard small{color:var(--muted);font-size:.85rem}
 .pdot{position:absolute;top:-8px;right:10px;font:600 .7rem var(--font);padding:1px 7px;border-radius:99px;color:var(--dev);background:var(--surface);border:1px solid rgba(138,90,0,.3);background:color-mix(in srgb,var(--dev) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--dev) 30%,transparent)}
 .pdot.live{--led:#2fb344;color:var(--led-txt);background:var(--surface);border-color:rgba(47,179,68,.35);background:color-mix(in srgb,var(--led) 12%,var(--surface));border-color:color-mix(in srgb,var(--led) 35%,transparent);padding-left:6px;display:inline-flex;align-items:center;gap:5px}
@@ -525,7 +525,7 @@ html[data-mode="light"][data-mode] .pcard small.wod{--wod:#0A7C86}
 .dk-more{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.dk-more p{margin:0 0 8px}
 @media (max-width:640px){
   .pcards{grid-template-columns:1fr}
-  .portal{padding-top:30px}.dw-big{width:112px;height:112px}.dw-lock .dw-big{width:100px;height:100px}.dw-lock .dw-wm{height:46px}
+  .portal{padding-top:30px}.dw-big{width:112px;height:112px}.dw-lock .dw-big{width:64px;height:64px}.dw-lock .dw-wm{height:28px}
   nav.main{order:0!important;flex-basis:auto!important;margin:0 auto 0 0!important;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
   nav.main a{position:relative;padding:0 9px}
   nav.main a .t{position:absolute;top:42px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
