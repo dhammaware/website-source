@@ -306,3 +306,7 @@ footer.foot{font-size:.82rem}
   .cols.vi-c3{grid-template-columns:minmax(0,1fr)}
   .toc a{grid-template-columns:64px minmax(0,1fr)}
 }
+/* Dải "Thư mời cùng làm với DhammaPāṭha" trên mục lục /dpt/ (Sư đồng ý 02/12/2026; chỉ trong thời gian kêu gọi) */
+.invite-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:6px;background:var(--soft);font:15px/1.5 var(--ui)}
+.invite-bar a{color:var(--brand);font-weight:600;text-decoration:none}
+.invite-bar a:hover{text-decoration:underline}

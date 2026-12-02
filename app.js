@@ -54,7 +54,7 @@ vi:{
   pt:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để bạn có thể tự kiểm lại. Tất cả đều miễn phí.",
     more:"Đọc thêm", less:"Thu gọn", dev:"Đang phát triển", live:"Đang hoạt động", sample:"Hình minh hoạ · tính năng đang phát triển, chưa dùng được",
-    dptCap:"Rà soát chữ Pāli và kho kinh", sadCap:"Từ vựng và tri thức Pāli", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodNext:"Sắp tới",
+    invite:"Thư mời cùng làm với DhammaPāṭha", inviteBtn:"Đọc thư", dptCap:"Rà soát chữ Pāli và kho kinh", sadCap:"Từ vựng và tri thức Pāli", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodNext:"Sắp tới",
     st:{total:"Kho kinh: {n} bài", grp:"{g}: {n} bài", pending:"Đang chờ sửa: {n} bài", done:"Đã sửa xong: {n} bài", sTotal:"bài kinh", sPending:"chờ sửa", sDone:"đã xong"},
     about:[
       ["DhammaWare là gì","DhammaWare là sáng kiến chung, nơi gom các ứng dụng phục vụ việc học tiếng Pāli và kinh điển. Mỗi ứng dụng làm một việc riêng, nhưng cùng theo một cách làm: văn bản, tri thức và dữ liệu được trình bày chính xác, đúng với nguồn, ghi rõ lấy từ đâu để người đọc tự kiểm lại. Chỗ nào còn chưa chắc, hoặc các nguồn ghi khác nhau, chúng tôi ghi rõ ra chứ không tự chọn thay người đọc."],
@@ -493,7 +493,7 @@ en:{
   pt:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
     more:"Read more", less:"Show less", dev:"In development", live:"Active", sample:"Illustration · feature in development, not yet usable",
-    dptCap:"Pāli text review and a library of suttas", sadCap:"Pāli vocabulary and knowledge", wodToday:"Today's word is", wodLatest:"Latest word:", wodNext:"Coming up",
+    invite:"An invitation to work with DhammaPāṭha (in Vietnamese)", inviteBtn:"Read", dptCap:"Pāli text review and a library of suttas", sadCap:"Pāli vocabulary and knowledge", wodToday:"Today's word is", wodLatest:"Latest word:", wodNext:"Coming up",
     st:{total:"Library: {n} suttas", grp:"{g}: {n} suttas", pending:"Awaiting review: {n} suttas", done:"Reviewed: {n} suttas", sTotal:"suttas", sPending:"awaiting", sDone:"reviewed"},
     about:[
       ["What DhammaWare is","DhammaWare is a shared initiative that gathers apps for learning Pāli and its texts. Each app does its own job, but all follow one way of working: texts, knowledge and data presented accurately and faithful to their sources, with the source named so readers can check it. Where something is uncertain, or sources disagree, we say so rather than choose for the reader."],
@@ -1097,6 +1097,7 @@ function vPortal(pane){
   return `
   <section class="portal">
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></h1>
+    ${SITE.dptInvite && pane!=="download" ? `<a class="pinvite" href="/dpt/thu-moi/"><span>${esc(p.invite)}</span><b>${esc(p.inviteBtn)} ›</b></a>` : ""}
     ${pane==="download" ? "" : `<p class="plead">${esc(p.lead)}</p>`}
     ${pane==="download" ? "" : `<a class="pmore${on("about")}" href="${href("about","gioi-thieu")}">${esc(pane==="about" ? p.less : p.more)} ${pane==="about" ? "‹" : "›"}</a>`}
     ${pane==="download" ? "" : `    <div class="pcards">

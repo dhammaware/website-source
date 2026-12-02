@@ -44,7 +44,7 @@
       j_h: 'Tham gia rà soát DhammaPāṭha', j1_h: 'Nhận lời mời', j1_s: 'Liên kết mời, hoặc liên hệ để tham gia', j2_h: 'Đăng nhập', j2_s: 'Google, Microsoft, Yahoo hoặc liên kết qua email; không mật khẩu',
       j3_h: 'Bài thử', j3_s: '10 hàng, đúng 8 là đạt', j4_h: 'Vào việc', j4_s: 'Ba hàng tập, rồi việc thật',
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì liên hệ qua email, ghi tên hiển thị muốn dùng; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
-      contact_btn: 'Liên hệ để tham gia', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
+      contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
         j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Microsoft, Yahoo, hoặc nhận liên kết qua email (dùng một lần, hết hạn sau 15 phút).',
@@ -136,7 +136,7 @@
       j_h: 'Join the DhammaPāṭha review', j1_h: 'Get an invitation', j1_s: 'An invitation link, or get in touch to join', j2_h: 'Sign in', j2_s: 'Google, Microsoft, Yahoo or an email link; no password',
       j3_h: 'Short test', j3_s: '10 rows, 8 right to pass', j4_h: 'Start', j4_s: 'Three practice rows, then real work',
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, get in touch by email with the display name you would like; an admin will send an invitation link to that address.',
-      contact_btn: 'Get in touch to join', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
+      contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
         j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
         j2: 'There is no password. Sign in with Google, Microsoft or Yahoo, or receive a link by email (single use, expires in 15 minutes).',
