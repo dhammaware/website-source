@@ -32,10 +32,9 @@
   --ink:#1F2328;
   --muted:#59636E;
   --line:#D1D9E0;
-  --brand:#4B1E3F;       /* Măng cụt */
-  --brand-ink:#FFFFFF;
-  --mauve:#7A2E63;       /* liên kết, mục đang chọn (Tím nhạt #8C5A7C vẫn là màu khẩu hiệu) */
-  --soft:#F7EEF4;
+  /* Giao diện sáng theo GitHub (Sư dặn 02/12/2026: đồng bộ với tông tối): Măng cụt chỉ còn ở logo */
+  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF;
+  --pri:#1F883D; --pri-ink:#FFFFFF; --pri-bd:#1A7F37; --head:#1F2328; --topline:#D1D9E0;
   --ok:#2E7D4F; --dev:#8A5A00;
   --font:"Inter","Noto Sans","Nirmala UI","Noto Sans Devanagari","Myanmar Text","Noto Sans Myanmar","Leelawadee UI","Noto Sans Thai","Iskoola Pota","Noto Sans Sinhala","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Malgun Gothic","Yu Gothic",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -49,7 +48,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-mode]){
     --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
-    --brand:#E7C6DC; --brand-ink:#1F0B19; --mauve:#E7A6D2; --soft:#2A1A27;
+    --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#238636; --pri-ink:#FFFFFF; --pri-bd:#2EA043; --head:#F0F6FC; --topline:#3D444D;
     --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
   }
   :root:not([data-mode]) .only-light{display:none!important}
@@ -92,8 +91,8 @@ section{padding:36px 0}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font:inherit;font-weight:600;font-size:.97rem;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1.2}
-.btn.primary{background:var(--brand);color:var(--brand-ink)}
-.btn.primary:hover{filter:brightness(1.12);color:var(--brand-ink)}
+.btn.primary{background:var(--pri,var(--brand));color:var(--pri-ink,var(--brand-ink));border-color:var(--pri-bd,var(--brand))}
+.btn.primary:hover{filter:brightness(1.12);color:var(--pri-ink,var(--brand-ink))}
 .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--mauve)}
 .btn.big{padding:14px 24px;font-size:1.05rem}
@@ -322,20 +321,24 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
 /* ===== SKIN do người xem chọn (ghi đè theo hệ thống) ===== */
 html[data-skin="light"][data-skin]{
   --bg:#FFFFFF; --surface:#FFFFFF; --canvas:#F6F8FA; --line2:#E6EAEF; --ink:#1F2328; --muted:#59636E; --line:#D1D9E0;
-  --brand:#4B1E3F; --brand-ink:#FFFFFF; --mauve:#7A2E63; --soft:#F7EEF4;
+  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF; --pri:#1F883D; --pri-ink:#FFFFFF; --pri-bd:#1A7F37; --head:#1F2328; --topline:#D1D9E0;
   --ok:#2E7D4F; --dev:#8A5A00; --sheen:rgba(255,255,255,.95); --slogan:#8C5A7C; color-scheme:light;
 }
 html[data-skin="dark"][data-skin]{
   --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
-  --brand:#E7C6DC; --brand-ink:#1F0B19; --mauve:#E7A6D2; --soft:#2A1A27;
+  --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#238636; --pri-ink:#FFFFFF; --pri-bd:#2EA043; --head:#F0F6FC; --topline:#3D444D;
   --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="mangosteen"][data-skin]{
+  --pri:var(--brand); --pri-ink:var(--brand-ink); --pri-bd:var(--brand); --head:var(--brand); --topline:var(--brand);
+
   --bg:#2A0F24; --surface:#361530; --canvas:#3D1836; --line2:#45213D; --ink:#F8F4EE; --muted:#D2BBCB; --line:#51284A;
   --brand:#F1DCEA; --brand-ink:#2A0F24; --mauve:#E0B0D0; --soft:#45193D;
   --ok:#8FD3A8; --dev:#F0C064; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="classic"][data-skin]{
+  --pri:var(--brand); --pri-ink:var(--brand-ink); --pri-bd:var(--brand); --head:var(--brand); --topline:var(--brand);
+
   --bg:#EFE4C9; --surface:#F7EFDB; --canvas:#F3E9D2; --line2:#E4D5B2; --ink:#3B2716; --muted:#755A3E; --line:#D9C59C;
   --brand:#5A3A1F; --brand-ink:#F7EFDB; --mauve:#8A5D12; --soft:#E7D7B0;
   --ok:#4E7A2E; --dev:#9A5B00; --sheen:rgba(255,248,225,.95); --slogan:#8C5A7C; color-scheme:light;
@@ -436,7 +439,7 @@ nav.main{margin-right:auto}
 .portal{max-width:680px;margin:0 auto;padding:44px 0 8px;text-align:center}
 .dw-big{width:132px;height:132px;margin:0 auto 8px;display:block;animation:dwspin 120s linear infinite}
 @keyframes dwspin{to{transform:rotate(360deg)}}
-.portal h1{color:var(--brand);font-family:var(--read);font-size:2.1rem;line-height:1.15;margin:0 0 12px;font-weight:600}
+.portal h1{color:var(--head,var(--brand));font-family:var(--read);font-size:2.1rem;line-height:1.15;margin:0 0 12px;font-weight:600}
 /* Logo DhammaWare 2.0 ở cổng (bộ nhận diện 2.0), bản đứng: bánh xe quay chậm ở trên, chữ có lằn chỉ và .ORG ở dưới (Sư dặn 23/11/2026) */
 .portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 18px;line-height:0}
 .dw-lock .dw-big{width:120px;height:120px;margin:0;flex:none}.dw-lock .dw-wm{height:58px;width:auto;flex:none}
@@ -554,19 +557,19 @@ footer{text-align:center;background:var(--bg);background:color-mix(in srgb,var(-
 @media (max-width:640px){.f-tag{font-size:1.15rem}.f-icons{gap:16px}}
 
 /* Liên kết "Bỏ qua tới nội dung" cho người dùng bàn phím và trình đọc màn hình: ẩn, hiện khi được chọn bằng Tab */
-.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--brand);color:var(--brand-ink);padding:8px 14px;border-radius:8px;text-decoration:none;font:600 .95rem var(--font)}
+.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--pri,var(--brand));color:var(--pri-ink,var(--brand-ink));padding:8px 14px;border-radius:8px;text-decoration:none;font:600 .95rem var(--font)}
 .skip:focus{top:8px;color:var(--brand-ink)}
 main:focus{outline:none}
 /* Nội dung khi trình duyệt không chạy JavaScript */
 .nojs{max-width:640px;margin:0 auto;padding:40px 0;text-align:center}
-.nojs h1{font-family:var(--read);color:var(--brand);font-size:2rem;margin-bottom:12px}
+.nojs h1{font-family:var(--read);color:var(--head,var(--brand));font-size:2rem;margin-bottom:12px}
 .nojs p{color:var(--muted);margin:0 0 12px}
 .nojs ul{list-style:none;padding:0;margin:18px 0;display:flex;flex-direction:column;gap:8px}
 
 /* ===== Giao diện 2.0 (Sư duyệt 02/12/2026; tài liệu dhammaware-phong-cach-giao-dien 1.0): kiểu GitHub, Cloudflare =====
    Nền trắng, chữ #1F2328 / #59636E, viền xám rõ, nền phụ #F6F8FA; Măng cụt chỉ là màu nhấn (nút chính, mục đang chọn,
    viền mảnh mép trên đầu trang). Tối: nền đen xám trung tính. Logo, bánh xe Pháp, biểu tượng nét mảnh giữ nguyên. */
-header{background:var(--bg);backdrop-filter:none;box-shadow:inset 0 3px 0 var(--brand)}
+header{background:var(--bg);backdrop-filter:none;box-shadow:inset 0 3px 0 var(--topline,var(--brand))}
 nav.main a{border-radius:6px;color:var(--ink)}
 nav.main a:hover{background:var(--canvas);color:var(--ink)}
 nav.main a[aria-current="page"]{background:transparent;color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--mauve);border-radius:0}
