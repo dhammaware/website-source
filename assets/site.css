@@ -32,10 +32,9 @@
   --ink:#1F2328;
   --muted:#59636E;
   --line:#D1D9E0;
-  --brand:#4B1E3F;       /* Măng cụt */
-  --brand-ink:#FFFFFF;
-  --mauve:#7A2E63;       /* liên kết, mục đang chọn (Tím nhạt #8C5A7C vẫn là màu khẩu hiệu) */
-  --soft:#F7EEF4;
+  /* Giao diện sáng theo GitHub (Sư dặn 02/12/2026: đồng bộ với tông tối): Măng cụt chỉ còn ở logo */
+  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF;
+  --pri:#1F883D; --pri-ink:#FFFFFF; --pri-bd:#1A7F37; --head:#1F2328; --topline:#D1D9E0;
   --ok:#2E7D4F; --dev:#8A5A00;
   --font:"Inter","Noto Sans","Nirmala UI","Noto Sans Devanagari","Myanmar Text","Noto Sans Myanmar","Leelawadee UI","Noto Sans Thai","Iskoola Pota","Noto Sans Sinhala","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Malgun Gothic","Yu Gothic",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -322,7 +321,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
 /* ===== SKIN do người xem chọn (ghi đè theo hệ thống) ===== */
 html[data-skin="light"][data-skin]{
   --bg:#FFFFFF; --surface:#FFFFFF; --canvas:#F6F8FA; --line2:#E6EAEF; --ink:#1F2328; --muted:#59636E; --line:#D1D9E0;
-  --brand:#4B1E3F; --brand-ink:#FFFFFF; --mauve:#7A2E63; --soft:#F7EEF4;
+  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF; --pri:#1F883D; --pri-ink:#FFFFFF; --pri-bd:#1A7F37; --head:#1F2328; --topline:#D1D9E0;
   --ok:#2E7D4F; --dev:#8A5A00; --sheen:rgba(255,255,255,.95); --slogan:#8C5A7C; color-scheme:light;
 }
 html[data-skin="dark"][data-skin]{
@@ -331,11 +330,15 @@ html[data-skin="dark"][data-skin]{
   --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="mangosteen"][data-skin]{
+  --pri:var(--brand); --pri-ink:var(--brand-ink); --pri-bd:var(--brand); --head:var(--brand); --topline:var(--brand);
+
   --bg:#2A0F24; --surface:#361530; --canvas:#3D1836; --line2:#45213D; --ink:#F8F4EE; --muted:#D2BBCB; --line:#51284A;
   --brand:#F1DCEA; --brand-ink:#2A0F24; --mauve:#E0B0D0; --soft:#45193D;
   --ok:#8FD3A8; --dev:#F0C064; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="classic"][data-skin]{
+  --pri:var(--brand); --pri-ink:var(--brand-ink); --pri-bd:var(--brand); --head:var(--brand); --topline:var(--brand);
+
   --bg:#EFE4C9; --surface:#F7EFDB; --canvas:#F3E9D2; --line2:#E4D5B2; --ink:#3B2716; --muted:#755A3E; --line:#D9C59C;
   --brand:#5A3A1F; --brand-ink:#F7EFDB; --mauve:#8A5D12; --soft:#E7D7B0;
   --ok:#4E7A2E; --dev:#9A5B00; --sheen:rgba(255,248,225,.95); --slogan:#8C5A7C; color-scheme:light;
