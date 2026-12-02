@@ -24,6 +24,15 @@ const T = new Function(app.slice(a, b + 3) + "\nreturn T;")();
 const STATS = JSON.parse(fs.readFileSync(path.join(ROOT, "dpt", "stats.json"), "utf8"));
 // Mục từ DhammaSadda đã đăng (sadda/words.json do tools/build_sadda.py sinh) điền vào {saddaNow}.
 const WORDS = JSON.parse(fs.readFileSync(path.join(ROOT, "sadda", "words.json"), "utf8"));
+// Trạng thái DhammaKey trên trang Giới thiệu đọc dhammakeyBuilds, macPaused của config.js (do publish_website.py ghi), không gõ tay.
+const SITECFG = (() => { const w = {}; new Function("window", fs.readFileSync(path.join(ROOT, "config.js"), "utf8"))(w); return w.SITE || {}; })();
+function dkStatus(l) {
+  const b = SITECFG.dhammakeyBuilds || {}, ab = T[l].ab;
+  const plat = [["Windows", k => k === "dhammakey" || k.startsWith("dhammakey-win")], ["macOS", k => k.startsWith("dhammakey-mac") && !SITECFG.macPaused], ["Linux", k => k.startsWith("dhammakey-linux")]];
+  const ok = [], beta = [];
+  for (const [n, f] of plat) { const ks = Object.keys(b).filter(f); if (!ks.length) continue; (ks.some(k => !b[k].beta) ? ok : beta).push(n); }
+  return [...(ok.length ? [["ok", ok.join(ab.and)]] : []), ...(beta.length ? [["beta", `${beta.join(ab.and)} (${ab.beta})`]] : [])];
+}
 const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS)).replace("{dptDone}", T[l].dptDone(STATS))
   .replace("{saddaNow}", T[l].saddaNow(WORDS));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -81,19 +90,20 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261201a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261201a">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261202a">
+<script src="/assets/dw-page.js?v=20261202a" defer></script>
 <script type="application/ld+json">${json}</script>
 </head>
-<body>
+<body class="dwpage">
 <header class="top"><div class="wrap">
 <a class="homebtn" href="${PATHS[l].home}"><span aria-hidden="true">←</span> ${esc(t.home)}</a>
 <a href="${PATHS[l].home}" aria-label="DhammaWare"><img class="only-light" src="/assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></a>
 <nav class="crumb" aria-label="${t.crumb}"><a href="${PATHS[l].home}">DhammaWare</a><span>›</span>${esc(h1)}</nav>
 <a class="lang" href="${other}" hreflang="${t.otherLang}" lang="${t.otherLang}">${esc(t.other)}</a>
 </div></header>
-<main><div class="wrap"><article class="dwp">
+<main class="dwp">
 ${body}
-</article></div></main>
+</main>
 <footer class="foot"><div class="wrap">
 <p><a href="${PATHS[l].home}">DhammaWare</a><span class="sep">•</span><a href="${PATHS[l].about}">${esc(T[l].nav.about)}</a><span class="sep">•</span><a href="${PATHS[l].faq}">${esc(T[l].nav.faq)}</a><span class="sep">•</span><a href="${l === "en" ? "/?lang=en" : "/"}#bao-mat">${esc(t.policy)}</a></p>
 <p>${esc(t.mail)} <a href="mailto:feedback@dhammaware.org">feedback@dhammaware.org</a>.</p>
@@ -104,27 +114,71 @@ ${body}
 `;
 }
 
+// Mã neo cho từng câu hỏi (ASCII, không dấu), để gửi liên kết tới đúng câu; trùng thì thêm số.
+const slugOf = (q, seen) => {
+  let b = q.toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
+  let s = b, i = 2; while (seen.has(s)) s = `${b}-${i++}`; seen.add(s); return s;
+};
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const ICON_CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+
 function faqPage(l) {
-  const t = T[l];
-  const body = `<h1>${esc(t.dwFaqT)}</h1>
+  const t = T[l], u = t.dwUi, seen = new Set();
+  const total = t.dwFaq.reduce((n, [, qs]) => n + qs.length, 0);
+  const secId = i => `chu-de-${i + 1}`;
+  const side = t.dwFaq.map(([h, qs], i) => `<a href="#${secId(i)}"${i ? "" : ' class="on"'}>${esc(h.split(" (")[0])} <small>${qs.length}</small></a>`).join("");
+  const secs = t.dwFaq.map(([h, qs], i) => `<section class="sec" id="${secId(i)}">
+<h2>${esc(h)} <small>${qs.length} ${esc(u.qs)}</small></h2>
+<div class="box">
+${qs.map(([q, ans]) => { const id = slugOf(q, seen); return `<details id="${id}"><summary>${ICON_CHEV}<span class="q">${esc(q)}</span><a class="anc" href="#${id}" title="${esc(u.link)}" aria-label="${esc(u.link)}">#</a></summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`; }).join("\n")}
+</div>
+</section>`).join("\n");
+  const body = `<section class="hero"><div class="wrap">
+<h1>${esc(t.dwFaqT)}</h1>
 <p class="lead">${esc(t.dwFaqLead)}</p>
-${t.dwFaq.map(([h, qs]) => `<h2>${esc(h)}</h2>
-<div class="faq">${qs.map(([q, ans]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`).join("\n")}</div>`).join("\n")}`;
+<div class="search" hidden>${ICON_SEARCH}<input id="dwq" type="search" placeholder="${esc(u.find)}" aria-label="${esc(u.find)}" autocomplete="off"></div>
+<p class="meta">${esc(u.count(total, t.dwFaq.length))}</p>
+</div></section>
+<div class="wrap body">
+<nav class="side" aria-label="${esc(u.topics)}"><h2>${esc(u.topics)}</h2>${side}</nav>
+<div class="main">
+${secs}
+<p class="empty" id="dwempty" hidden>${esc(u.none)}</p>
+<aside class="help"><div><b>${esc(u.helpT)}</b><p>${esc(u.helpP)}</p></div><div class="btns"><a class="btn" href="mailto:feedback@dhammaware.org">feedback@dhammaware.org</a><a class="btn" href="mailto:contact@dhammaware.org">contact@dhammaware.org</a></div></aside>
+</div>
+</div>`;
   const ld = [{ "@type": "FAQPage", inLanguage: l, mainEntity: t.dwFaq.flatMap(([, qs]) => qs.map(([q, ans]) =>
     ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(fillDpt(ans, l)) } }))) }];
   return page({ l, key: "faq", title: `${t.dwFaqT} · DhammaWare`, h1: t.dwFaqT, desc: t.dwFaqLead, body, ld });
 }
 
 function aboutPage(l) {
-  const t = T[l], p = t.pt;
-  const sec = p.about.map(([h, txt]) => `<h2>${esc(h)}</h2>\n` + (txt ? `<p>${esc(txt)}</p>`
-    : p.members.map(([n, d]) => `<h3>${esc(n)}</h3>\n<p>${esc(d)}</p>`).join("\n"))).join("\n");
-  const body = `<h1>${esc(t.nav.about)}</h1>
-<p class="lead">${esc(p.lead)}</p>
-${sec}
-<p class="next"><a href="${PATHS[l].faq}">${esc(t.dwFaqNav)} ›</a></p>`;
+  const t = T[l], a = t.ab, home = l === "en" ? "/?lang=en" : "/";
+  const li = (c, s) => `<li><span class="dot ${c}" aria-hidden="true"></span>${esc(s)}</li>`;
+  const apps = [
+    ["DhammaPāṭha", a.dpt, "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x])],
+    ["DhammaSadda", a.sadda, l === "en" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
+    ["DhammaKey", a.dk, `${home}#phan-mem`, dkStatus(l)],
+  ];
+  const nextHref = [PATHS[l].faq, `${home}#bao-mat`, "mailto:contact@dhammaware.org"];
+  const body = `<section class="hero"><div class="wrap">
+<h1>${esc(a.h)}</h1>
+<p class="lead">${esc(a.lead)}</p>
+<ul class="facts">${a.facts.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul>
+</div></section>
+<div class="wrap ab">
+<section id="ung-dung"><h2>${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
+<div class="apps">
+${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${n}</h3><p>${esc(x.d)}</p></header>
+<div class="st"><h4>${esc(a.now)}</h4><ul>${now.map(([c, s]) => li(c, s)).join("")}</ul><h4>${esc(a.dev)}</h4><ul>${x.dev.map(s => li("dev", s)).join("")}</ul></div>
+<footer><a class="btn" href="${href}">${esc(a.open)} ${n} →</a></footer></article>`).join("\n")}
+</div></section>
+<section id="cach-lam"><h2>${esc(a.prinH)}</h2><div class="prin">${a.prin.map(([b, p]) => `<div><h3>${esc(b)}</h3><p>${esc(p)}</p></div>`).join("")}</div></section>
+<section id="giay-phep"><h2>${esc(a.freeH)}</h2><dl class="dl">${a.dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
+<section><h2>${esc(a.nextH)}</h2><div class="next">${a.next.map(([b, s], i) => `<a href="${nextHref[i]}"><b>${esc(b)} →</b><span>${esc(s)}</span></a>`).join("")}</div></section>
+</div>`;
   const ld = [{ "@type": "AboutPage", inLanguage: l, name: `${t.nav.about} · DhammaWare`, url: SITE + PATHS[l].about }];
-  return page({ l, key: "about", title: `${t.nav.about} · DhammaWare`, h1: t.nav.about, desc: p.lead, body, ld });
+  return page({ l, key: "about", title: `${t.nav.about} · DhammaWare`, h1: t.nav.about, desc: a.lead, body, ld });
 }
 
 function write(rel, s) {
