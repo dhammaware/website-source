@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261202e">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202f">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261202g">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -90,6 +90,27 @@
 <section id="v-work" class="tnv-work" hidden>
 <div class="tnv-head"><h2 data-t="work_h">Việc của bạn</h2><button type="button" class="btn btn-2 btn-s" id="practice-again" data-t="pr_again" hidden>Làm lại hàng tập</button></div>
 <p class="tnv-prog" id="stats"></p>
+<!-- Bài đang làm (Sư chọn 02/12/2026, 07:44): thanh tiến độ, "Tiếp tục từ hàng …", các bài đã làm. Chữ từ máy chủ đưa vào bằng textContent -->
+<div class="tnv-cur" id="cur" hidden>
+<div class="tnv-cur-top">
+<div class="tnv-cur-main">
+<h3><span data-t="cur_h">Bài đang làm</span> <a id="cur-link" href="/dpt/"></a> <small id="cur-title"></small><button type="button" class="tnv-i" data-i="cur" aria-label="Hướng dẫn">i</button></h3>
+<div id="cur-has">
+<div class="tnv-bar2"><i class="d" id="cur-d"></i><i class="p" id="cur-p"></i></div>
+<div class="tnv-leg" id="cur-leg"></div>
+</div>
+<p class="tnv-small" id="cur-none" data-t="cur_none" hidden>Chưa chọn bài. Máy đang đưa hàng cần xem theo thứ tự chung.</p>
+</div>
+<div class="tnv-cur-act"><button type="button" class="btn" id="cur-go" hidden></button><button type="button" class="btn btn-2" id="cur-change" data-t="cur_change">Đổi bài</button></div>
+</div>
+<form id="f-focus" class="tnv-focus" hidden>
+<label><span data-t="focus_l">Mã bài</span><input name="sutta" maxlength="20" autocomplete="off" data-ph="focus_ph" placeholder="ví dụ: mn10, dn1"></label>
+<button type="submit" class="btn btn-s" data-t="focus_go">Làm bài này</button>
+<button type="button" class="btn btn-2 btn-s" id="focus-auto" data-t="focus_auto">Để máy chọn hàng cần xem</button>
+</form>
+<details class="tnv-mine" id="mine" hidden><summary><span data-t="mine_h">Các bài bạn đã làm</span> (<span id="mine-n">0</span>)</summary>
+<table><tbody id="mine-list"></tbody></table></details>
+</div>
 <!-- Hướng dẫn người mới (Sư chọn 02/12/2026, 01:47: phương án B kết hợp C): ba hàng tập làm ngay trên khung việc thật, không gửi lên máy chủ; chú thích đánh số 1, 2, 3 khớp với số trên khung, thu gọn được -->
 <details class="tnv-guide" id="guide">
 <summary><span data-t="guide_h">Cách làm</span><span class="tnv-small" data-t="guide_sub">Số 1, 2, 3 khớp với số trên khung việc</span></summary>
@@ -170,6 +191,10 @@
 <ul id="adm-elig" class="tnv-list"></ul>
 <h3 data-t="adm_flags">Điều cần xem</h3>
 <ul id="adm-flags" class="tnv-list"></ul>
+<h3 data-t="adm_prog_p">Tiến độ theo người</h3>
+<div class="tnv-table"><table><thead><tr><th data-t="name">Tên hiển thị</th><th data-t="ap_focus">Bài đang làm</th><th data-t="ap_last">Gửi tới hàng</th><th data-t="ap_at">Lần cuối</th><th data-t="ap_sent">Đã gửi / được giữ</th></tr></thead><tbody id="adm-prog-p"></tbody></table></div>
+<h3 data-t="adm_prog_s">Tiến độ theo bài</h3>
+<div class="tnv-table"><table><thead><tr><th data-t="ap_sutta">Bài</th><th data-t="ap_done">Đã giữ / tổng số hàng</th><th data-t="ap_pending">Chờ kiểm</th></tr></thead><tbody id="adm-prog-s"></tbody></table></div>
 <h3 data-t="adm_vols">Tình nguyện viên</h3>
 <div class="tnv-table"><table><thead><tr><th data-t="name">Tên hiển thị</th><th data-t="role">Vai trò</th><th data-t="status">Trạng thái</th><th data-t="kept">Giữ</th><th data-t="acc">Chính xác</th><th></th></tr></thead><tbody id="adm-vols"></tbody></table></div>
 </section>
@@ -179,6 +204,6 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261202f" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261202g" defer></script>
 </body>
 </html>

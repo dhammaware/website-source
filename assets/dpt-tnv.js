@@ -33,6 +33,12 @@
         task: ['So cột 2 với cột 3, đối chiếu cột 1: cột 3 đã đúng chưa?', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
         why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
       },
+      cur_h: 'Bài đang làm', cur_none: 'Chưa chọn bài. Máy đang đưa hàng cần xem theo thứ tự chung.', cur_change: 'Đổi bài',
+      cur_go: (r) => `Tiếp tục từ hàng ${r}`, cur_done: 'Bài này đã có người làm hết các hàng.', cur_leg: (d, p, r, n, m) => [`Đã giữ ${d}`, `Chờ kiểm ${p}`, `Còn lại ${r}`, `Tổng ${n} hàng`, `Bạn đã làm ${m}`],
+      focus_l: 'Mã bài', focus_ph: 'ví dụ: mn10, dn1', focus_go: 'Làm bài này', focus_auto: 'Để máy chọn hàng cần xem',
+      mine_h: 'Các bài bạn đã làm', mine_go: 'Làm tiếp', mine_now: 'đang làm',
+      adm_prog_p: 'Tiến độ theo người', adm_prog_s: 'Tiến độ theo bài', ap_focus: 'Bài đang làm', ap_last: 'Gửi tới hàng', ap_at: 'Lần cuối', ap_sent: 'Đã gửi / được giữ',
+      ap_sutta: 'Bài', ap_done: 'Đã giữ / tổng số hàng', ap_pending: 'Chờ kiểm', ap_auto: '(máy chọn)',
       j_h: 'Tham gia rà soát DhammaPāṭha', j1_h: 'Nhận lời mời', j1_s: 'Liên kết mời, hoặc liên hệ để tham gia', j2_h: 'Đăng nhập', j2_s: 'Google, Microsoft, Yahoo hoặc liên kết qua email; không mật khẩu',
       j3_h: 'Bài thử', j3_s: '10 hàng, đúng 8 là đạt', j4_h: 'Vào việc', j4_s: 'Ba hàng tập, rồi việc thật',
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì liên hệ qua email, ghi tên hiển thị muốn dùng; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
@@ -48,6 +54,7 @@
         why: 'Lý do máy chọn hàng này cho bạn: chưa ai rà, máy nghi một chữ, hoặc máy nghi ghép đoạn (câu Việt có thể thuộc hàng khác).',
         decide: 'Chỉ xét lỗi chữ (chính tả, tên Pāli viết sai theo cột 1) và đúng hàng. Không đổi lời dịch của Hòa thượng. Lỗi mã như Ð thành Đ máy đã sửa sẵn. Phím 1: đồng ý; phím 2: sửa.',
         skip: 'Không chắc thì nhả hàng này cho người khác. Không bị tính là sai.',
+        cur: 'Chọn một bài thì máy đưa lần lượt từng hàng của bài ấy, từ trên xuống. Máy chủ nhớ bài đang làm: hôm sau hay đổi máy, vào lại vẫn tiếp tục đúng chỗ. Thanh tiến độ tính cả hàng người khác đã làm trong bài.',
         today: 'Số hàng bạn gửi hôm nay. Người mới có mức trần mỗi ngày.', kept: 'Số bản đã được người kiểm giữ lại.', pending: 'Số bản đang chờ người kiểm lượt hai.',
       },
       why: 'Vì sao máy đưa hàng này:', keys: 'Phím 1, 2 để chọn · Ctrl+Enter để gửi', diff_h: 'Chỗ bạn sửa so với cột 3:',
@@ -86,7 +93,7 @@
         invite_paused: 'Quyền mời đang tạm dừng. Quản trị sẽ xem lại.', invite_not_allowed: 'Giai đoạn này chỉ Quản trị mời được.',
         quiz_wait: 'Bạn làm lại bài thử được sau 24 giờ.', quiz_no_more_tries: 'Bạn đã làm bài thử đủ 3 lần.', quiz_not_ready: 'Bài thử chưa sẵn sàng.',
         login_required: 'Xin đăng nhập lại.', mail_not_configured: 'Máy chủ chưa sẵn sàng gửi thư.', turnstile_not_configured: 'Máy chủ chưa sẵn sàng.',
-        network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
+        unknown_sutta: 'Không có bài này trong hàng việc. Xin xem lại mã bài (ví dụ mn10).', network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
         chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin đăng ký trước (ô đăng ký ở dưới, hoặc qua lời mời).', huy: 'Đã huỷ đăng nhập.',
         state_expired: 'Phiên đăng nhập đã hết hạn. Xin bấm lại.', locked: 'Tài khoản này đã khoá.', provider_unavailable: 'Cách đăng nhập này chưa sẵn sàng.',
         token_exchange_failed: 'Không xác nhận được với hãng. Xin thử lại.', bad_nonce: 'Không xác nhận được với hãng. Xin thử lại.', bad_signature: 'Không xác nhận được với hãng. Xin thử lại.',
@@ -118,6 +125,12 @@
         task: ['Compare columns 2 and 3, check column 1: is column 3 right?', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
         why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
       },
+      cur_h: 'Current sutta', cur_none: 'No sutta chosen. The machine is giving rows that need checking, in the general order.', cur_change: 'Change sutta',
+      cur_go: (r) => `Continue from row ${r}`, cur_done: 'Every row of this sutta has been taken.', cur_leg: (d, p, r, n, m) => [`Kept ${d}`, `Awaiting check ${p}`, `Left ${r}`, `${n} rows`, `You did ${m}`],
+      focus_l: 'Sutta code', focus_ph: 'e.g. mn10, dn1', focus_go: 'Work on this sutta', focus_auto: 'Let the machine choose rows',
+      mine_h: 'Suttas you have worked on', mine_go: 'Continue', mine_now: 'current',
+      adm_prog_p: 'Progress by person', adm_prog_s: 'Progress by sutta', ap_focus: 'Current sutta', ap_last: 'Last row sent', ap_at: 'Last time', ap_sent: 'Sent / kept',
+      ap_sutta: 'Sutta', ap_done: 'Kept / rows', ap_pending: 'Awaiting check', ap_auto: '(machine)',
       j_h: 'Join the DhammaPāṭha review', j1_h: 'Get an invitation', j1_s: 'An invitation link, or get in touch to join', j2_h: 'Sign in', j2_s: 'Google, Microsoft, Yahoo or an email link; no password',
       j3_h: 'Short test', j3_s: '10 rows, 8 right to pass', j4_h: 'Start', j4_s: 'Three practice rows, then real work',
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, get in touch by email with the display name you would like; an admin will send an invitation link to that address.',
@@ -133,6 +146,7 @@
         why: 'Why the machine chose this row: not yet reviewed, a doubted word, or doubted pairing (the Vietnamese may belong to another row).',
         decide: 'Only letter errors (typos, Pāli names misspelt against column 1) and the right row. Do not change the translation. Encoding errors such as Ð to Đ are already fixed. Key 1: agree; key 2: edit.',
         skip: 'Not sure? Leave this row for someone else. It does not count as wrong.',
+        cur: 'Choose a sutta and the machine gives you its rows one by one, from the top. The server remembers it: tomorrow or on another device you continue from the same place. The bar counts rows done by others too.',
         today: 'Rows you sent today. New volunteers have a daily limit.', kept: 'Rows a checker has kept.', pending: 'Rows waiting for a second check.',
       },
       why: 'Why the machine picked this row:', keys: 'Keys 1, 2 to choose · Ctrl+Enter to send', diff_h: 'Your changes against column 3:',
@@ -171,7 +185,7 @@
         invite_paused: 'Invitations are paused for you. An admin will look at it.', invite_not_allowed: 'At this stage only admins can invite.',
         quiz_wait: 'You can retake the test after 24 hours.', quiz_no_more_tries: 'You have taken the test 3 times.', quiz_not_ready: 'The test is not ready yet.',
         login_required: 'Please sign in again.', mail_not_configured: 'The server cannot send email yet.', turnstile_not_configured: 'The server is not ready yet.',
-        network: 'Cannot reach the server.', _: 'Something went wrong. Please try later.',
+        unknown_sutta: 'This sutta is not in the work queue. Please check the code (e.g. mn10).', network: 'Cannot reach the server.', _: 'Something went wrong. Please try later.',
         chua_co_tai_khoan: 'This account has not joined yet. Please register first (form below, or through an invitation).', huy: 'Sign-in cancelled.',
         state_expired: 'The sign-in session expired. Please try again.', locked: 'This account is locked.', provider_unavailable: 'This sign-in option is not ready yet.',
         token_exchange_failed: 'Could not confirm with the provider. Please try again.', bad_nonce: 'Could not confirm with the provider. Please try again.', bad_signature: 'Could not confirm with the provider. Please try again.',
@@ -188,6 +202,7 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach((el) => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+    document.querySelectorAll('[data-ph]').forEach((el) => { const v = L()[el.dataset.ph]; if (typeof v === 'string') el.placeholder = v; });
     setText($('lang'), lang === 'vi' ? 'English' : 'Tiếng Việt');
   }
   function say(text, bad) {
@@ -304,7 +319,9 @@
     setText($('who'), L().who(me));
     if (me.status === 'trial') return loadQuiz();
     if (me.status === 'paused') { say(errText('paused'), true); return; }
-    show('v-work'); loadTask();
+    show('v-work');
+    if (askBai && !window.__baiDone) { window.__baiDone = true; try { await api('/focus', { sutta: askBai }); } catch (e) { say(errText(e.message), true); } }
+    loadTask();
     if (me.role === 'kiem_duyet' || me.role === 'quan_tri') { show('v-review'); loadReview(); }
     if (me.can_invite) { show('v-invite'); loadInvites(); }
     if (me.role === 'quan_tri') { show('v-admin'); loadAdmin(); }
@@ -520,7 +537,7 @@
     P.steps.forEach((t, i) => { const li = document.createElement('li'); li.className = i < prIdx ? 'done' : i === prIdx ? 'on' : ''; setText(li, (i < prIdx ? '✓ ' : '') + t); ol.append(li); });
     const f = $('f-task'); f.reset(); f.noValidate = true; show('prop-wrap', false); show('t-diff', false); show('pr-fb', false);
     prPassed = false; setText($('t-send'), P.check); $('t-send').disabled = true; show('skip');
-    show('practice'); show('practice-again', false); $('guide').open = true; show('task');
+    show('practice'); show('practice-again', false); show('cur', false); $('guide').open = true; show('task');
   }
   function practiceAnswer(decision) {
     const r = PRACTICE[prIdx], f = $('f-task'), res = r.check(decision, f.proposal.value), lg = lang === 'en' ? 'en' : 'vi';
@@ -537,8 +554,71 @@
     say(L().pr.done); loadTask();
   }
   $('practice-again').addEventListener('click', () => { prIdx = 0; showPractice(); });
+  // ---- Bài đang làm (Sư chọn 02/12/2026, 07:44) ----
+  const code = (x) => String(x || '').toUpperCase().replace(/^([A-Z]+)/, '$1 ');
+  const dayText = (ms) => { const d = new Date(ms); return d.toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB') + ' ' + d.toLocaleTimeString(lang === 'vi' ? 'vi-VN' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  const titles = new Map();
+  async function suttaTitle(sutta) {
+    if (titles.has(sutta)) return titles.get(sutta);
+    let t = '';
+    try {
+      const r = await fetch('/dpt/' + encodeURIComponent(sutta) + '/', { credentials: 'same-origin' });
+      if (r.ok) {
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+        const h = doc.querySelector('h1.title'), sub = doc.querySelector('.title-sub');
+        t = [h && h.textContent.trim(), sub && sub.textContent.trim().split(' · ')[0]].filter(Boolean).join(' · ');
+      }
+    } catch (e) {}
+    titles.set(sutta, t); return t;
+  }
+  async function loadProgress() {
+    if (prIdx >= 0) { show('cur', false); return; }
+    let d; try { d = await api('/progress', {}); } catch (e) { show('cur', false); return; }
+    const C = L(), f = d.focus;
+    show('cur'); show('f-focus', false);
+    show('cur-has', !!f); show('cur-none', !f);
+    const a = $('cur-link');
+    if (f) {
+      a.href = '/dpt/' + encodeURIComponent(f.sutta) + '/'; setText(a, code(f.sutta));
+      setText($('cur-title'), ''); suttaTitle(f.sutta).then((t) => setText($('cur-title'), t ? '· ' + t : ''));
+      const left = Math.max(0, f.total - f.done - f.pending);
+      $('cur-d').style.width = (100 * f.done / f.total) + '%'; $('cur-p').style.width = (100 * f.pending / f.total) + '%';
+      const leg = $('cur-leg'); leg.replaceChildren();
+      C.cur_leg(f.done, f.pending, left, f.total, f.mine || 0).forEach((t, i) => {
+        const sp = document.createElement('span'); if (i < 3) { const k = document.createElement('i'); k.className = ['d', 'p', 'r'][i]; sp.append(k); }
+        sp.append(t); leg.append(sp);
+      });
+      const go = $('cur-go'); show('cur-go', !!f.next_row); if (f.next_row) setText(go, C.cur_go(f.next_row));
+      if (!f.next_row) { const sp = document.createElement('span'); sp.className = 'tnv-done'; sp.append(C.cur_done); leg.append(sp); }
+    } else { setText(a, ''); setText($('cur-title'), ''); show('cur-go', false); }
+    const tb = $('mine-list'); tb.replaceChildren();
+    for (const m of d.suttas || []) {
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td'); const l = document.createElement('a'); l.href = '/dpt/' + encodeURIComponent(m.sutta) + '/'; setText(l, code(m.sutta)); td1.append(l);
+      const td2 = document.createElement('td'); const bar = document.createElement('span'); bar.className = 'tnv-mini'; const bi = document.createElement('i');
+      bi.style.width = Math.min(100, Math.round(100 * m.mine / Math.max(1, m.total))) + '%'; bar.append(bi); td2.append(bar, `${m.mine} / ${m.total}`);
+      const td3 = document.createElement('td'); setText(td3, dayText(m.last_at));
+      const td4 = document.createElement('td');
+      if (f && f.sutta === m.sutta) setText(td4, C.mine_now);
+      else { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-2 btn-s'; setText(b, C.mine_go); b.addEventListener('click', () => focusOn(m.sutta)); td4.append(b); }
+      tr.append(td1, td2, td3, td4); tb.append(tr);
+    }
+    setText($('mine-n'), (d.suttas || []).length); show('mine', (d.suttas || []).length > 0);
+  }
+  async function focusOn(sutta) {
+    try { await api('/focus', { sutta }); say(''); show('f-focus', false); loadTask(); }
+    catch (e) { say(errText(e.message), true); }
+  }
+  $('cur-change').addEventListener('click', () => { const f = $('f-focus'); show('f-focus', f.hidden); if (!f.hidden) f.sutta.focus(); });
+  $('f-focus').addEventListener('submit', (ev) => { ev.preventDefault(); const v = ev.target.sutta.value.trim(); if (v) focusOn(v); });
+  $('focus-auto').addEventListener('click', () => focusOn(null));
+  $('cur-go').addEventListener('click', () => $('task').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  // ?bai=mn10 (từ trang đọc): chọn bài ấy rồi xoá tham số khỏi thanh địa chỉ
+  const askBai = new URLSearchParams(location.search).get('bai');
+  if (askBai) history.replaceState(null, '', location.pathname + location.hash);
+
   async function loadTask() {
-    loadStats();
+    loadStats(); loadProgress();
     if (prIdx >= 0) return showPractice();
     show('practice-again', true); $('guide').open = false;
     show('task', false); show('task-empty', false);
@@ -674,6 +754,15 @@
       li.append(button(L().resolve, async () => { try { await api(`/admin/flags/${f.id}/resolve`, {}); loadAdmin(); } catch (e) {} }));
       fl.append(li);
     }
+    const P = d.progress || { people: [], suttas: [] }, cell = (tr, v) => { const td = document.createElement('td'); setText(td, v); tr.append(td); };
+    const pp = $('adm-prog-p'); pp.replaceChildren();
+    for (const x of P.people) {
+      const tr = document.createElement('tr');
+      cell(tr, x.name); cell(tr, x.focus ? code(x.focus) : L().ap_auto); cell(tr, x.last_sutta ? `${code(x.last_sutta)} · ${x.last_row}` : '—');
+      cell(tr, x.last_at ? dayText(x.last_at) : '—'); cell(tr, `${x.sent} / ${x.kept}`); pp.append(tr);
+    }
+    const ps = $('adm-prog-s'); ps.replaceChildren();
+    for (const x of P.suttas) { const tr = document.createElement('tr'); cell(tr, code(x.sutta)); cell(tr, `${x.done} / ${x.total}`); cell(tr, x.pending); ps.append(tr); }
     const tb = $('adm-vols'); tb.replaceChildren();
     for (const v of d.volunteers) {
       const tr = document.createElement('tr');
