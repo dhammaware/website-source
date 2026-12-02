@@ -287,6 +287,32 @@ async function phaseA() {
   const notAdmin = await call('/admin/overview', { cookie: admin2 });
   assert.equal(notAdmin.status, 200);
 
+  // Bài đang làm (Sư chọn 02/12/2026): chọn bài thì máy đưa lần lượt từng hàng của bài ấy; tiến độ đọc từ bản gửi
+  const badFocus = await call('/focus', { cookie: admin2, body: { sutta: 'xx99' } });
+  assert.equal(badFocus.data.error, 'unknown_sutta');
+  const f = await call('/focus', { cookie: admin2, body: { sutta: 'DN 2' } });
+  assert.equal(f.data.focus, 'dn2');
+  const fa = await call('/tasks/next', { cookie: admin2 });
+  assert.equal(fa.data.task.sutta, 'dn2');
+  const pr = await call('/progress', { cookie: admin2 });
+  assert.equal(pr.data.focus.sutta, 'dn2'); assert.ok(pr.data.focus.total > 0);
+  assert.equal(pr.data.focus.next_no, fa.data.task.row_no, 'hàng kế tiếp là hàng nhỏ nhất chưa ai làm');
+  await call(`/tasks/${fa.data.task.id}/submit`, { cookie: admin2, body: { decision: 'keep' } });
+  const fb = await call('/tasks/next', { cookie: admin2 });
+  assert.equal(fb.data.task.sutta, 'dn2'); assert.ok(fb.data.task.row_no > fa.data.task.row_no);
+  await call(`/tasks/${fb.data.task.id}/release`, { cookie: admin2 });
+  const pr2 = await call('/progress', { cookie: admin2 });
+  assert.equal(pr2.data.focus.pending >= 1, true);
+  assert.ok(pr2.data.suttas.some(x => x.sutta === 'dn2' && x.mine >= 1));
+  ok('chọn bài: máy đưa từng hàng của bài ấy từ trên xuống; tiến độ có hàng đã gửi');
+  const ovp = await call('/admin/overview', { cookie: admin });
+  const me2 = ovp.data.progress.people.find(x => x.focus === 'dn2');
+  assert.ok(me2 && me2.last_sutta === 'dn2' && me2.last_row);
+  assert.ok(ovp.data.progress.suttas.some(x => x.sutta === 'dn2'));
+  assert.equal(JSON.stringify(ovp.data.progress).includes('@'), false);
+  await call('/focus', { cookie: admin2, body: { sutta: null } });
+  ok('Quản trị thấy ai làm bài nào, tới hàng nào; không có email');
+
   // Trách nhiệm dây chuyền: người kiểm duyệt mời, người được mời bị khoá vì phá hoại
   const rvCode = await invite(admin);
   const reviewer = await join(rvCode, 'Người Kiểm', 'k@vi-du.org');
