@@ -145,14 +145,14 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261202d">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="homebtn" href="/"><span aria-hidden="true">←</span> {t["back"]}</a>
-<a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda"></a>
+<a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span><a href="{idx(lang)}">{t["home"]}</a><span>›</span>{esc(w)}</nav>
 <a class="lang" href="{url(other, e["id"])}" hreflang="{other}" lang="{other}">{t["other"]}</a>
 </div></header>
@@ -220,13 +220,13 @@ def index_page(entries, lang):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261202d">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="homebtn" href="/"><span aria-hidden="true">←</span> {t["back"]}</a>
-<a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda"></a>
+<a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span>{t["home"]}</nav>
 <a class="lang" href="{idx(other)}" hreflang="{other}" lang="{other}">{t["other"]}</a>
 </div></header>
