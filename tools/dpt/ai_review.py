@@ -7,7 +7,7 @@
 # từng đề nghị (giấu tên mô hình, đánh số 1, 2), chấm từng đề nghị và nêu cách ghép đúng kèm bằng chứng.
 # Opus chỉ THẨM TRA; kết quả vẫn chờ Sư duyệt, không sửa trang.
 # Chạy: python3 tools/dpt/ai_review.py <tệp cộng dồn đề nghị> [tệp thẩm tra cũ] [số hàng tối đa]
-# Biến môi trường: ANTHROPIC_API_KEY, REVIEW_MODEL (mặc định claude-opus-5-5), DPT_AI_MAX_USD (mặc định 3).
+# Biến môi trường: ANTHROPIC_API_KEY, REVIEW_MODEL (claude-opus-5-5 mặc định, hoặc claude-sonnet-5-5), DPT_AI_MAX_USD (mặc định 3).
 # Đầu ra: dpt-ai-tham-tra.json (cộng dồn), dpt-ai-tham-tra.md (bảng trình Sư).
 import json, os, random, sys, time
 
@@ -77,7 +77,8 @@ def main():
     rows = {}
     for x in src:
         if x.get("valid"): rows.setdefault((x["sutta"], x["row"]), {})[fam(x["model"])] = x   # mỗi mô hình giữ bản mới nhất
-    done = {(r["sutta"], r["row"], tuple(sorted(r["models"]))) for r in old}
+    # Mỗi mô hình thẩm tra có danh sách "đã làm" riêng, để Sonnet thẩm tra lại đúng các hàng Opus đã xem (so hai bên).
+    done = {(r["sutta"], r["row"], tuple(sorted(r["models"]))) for r in old if r.get("reviewer", model).startswith(model)}
     todo = [(k, v) for k, v in rows.items() if (k[0], k[1], tuple(sorted(v))) not in done]
     # Ưu tiên hàng có đủ hai đề nghị (so được hai mô hình), rồi theo thứ tự đọc.
     todo.sort(key=lambda kv: (-len(kv[1]), kv[0]))
