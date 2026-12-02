@@ -33,6 +33,23 @@
         task: ['So cột 2 với cột 3, đối chiếu cột 1: cột 3 đã đúng chưa?', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
         why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
       },
+      j_h: 'Tham gia rà soát DhammaPāṭha', j1_h: 'Nhận lời mời', j1_s: 'Liên kết mời, hoặc liên hệ để tham gia', j2_h: 'Đăng nhập', j2_s: 'Google, Microsoft, Yahoo hoặc liên kết qua email; không mật khẩu',
+      j3_h: 'Bài thử', j3_s: '10 hàng, đúng 8 là đạt', j4_h: 'Vào việc', j4_s: 'Ba hàng tập, rồi việc thật',
+      contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì liên hệ qua email, ghi tên hiển thị muốn dùng; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
+      contact_btn: 'Liên hệ để tham gia', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
+      tips: {
+        j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
+        j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Microsoft, Yahoo, hoặc nhận liên kết qua email (dùng một lần, hết hạn sau 15 phút).',
+        j3: 'Mười hàng kinh đã biết đáp án. Đúng 8 hàng là bắt đầu làm việc được. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
+        j4: 'Lần đầu, bạn làm ba hàng tập có nhận xét ngay (không gửi đi). Sau đó máy đưa từng hàng thật; mỗi bản gửi có người kiểm lượt hai.',
+        c1: 'Bản Pāli gốc (SuttaCentral), chỉ để đối chiếu tên riêng, chữ Pāli và nghĩa của hàng. Không sửa.',
+        c2: 'Bản dịch của HT Thích Minh Châu, đúng như nguồn. Đây là bản được rà soát. Không sửa.',
+        c3: 'Bản máy đã rà soát từ cột 2. Chữ tô xanh là chỗ máy đã sửa; chữ gạch sóng đỏ là chỗ máy nghi mà chưa sửa. Đồng ý nếu đã đúng, hoặc sửa thẳng trên cột 3.',
+        why: 'Lý do máy chọn hàng này cho bạn: chưa ai rà, máy nghi một chữ, hoặc máy nghi ghép đoạn (câu Việt có thể thuộc hàng khác).',
+        decide: 'Chỉ xét lỗi chữ (chính tả, tên Pāli viết sai theo cột 1) và đúng hàng. Không đổi lời dịch của Hòa thượng. Lỗi mã như Ð thành Đ máy đã sửa sẵn. Phím 1: đồng ý; phím 2: sửa.',
+        skip: 'Không chắc thì nhả hàng này cho người khác. Không bị tính là sai.',
+        today: 'Số hàng bạn gửi hôm nay. Người mới có mức trần mỗi ngày.', kept: 'Số bản đã được người kiểm giữ lại.', pending: 'Số bản đang chờ người kiểm lượt hai.',
+      },
       why: 'Vì sao máy đưa hàng này:', keys: 'Phím 1, 2 để chọn · Ctrl+Enter để gửi', diff_h: 'Chỗ bạn sửa so với cột 3:',
       keep: 'Đồng ý bản máy', change: 'Sửa bản máy',
       proposal: 'Sửa trên cột 3 (đã điền sẵn), hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
@@ -100,6 +117,23 @@
         done: 'Three practice rows done. From the next row on it is real work, and someone will do a second check.',
         task: ['Compare columns 2 and 3, check column 1: is column 3 right?', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
         why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
+      },
+      j_h: 'Join the DhammaPāṭha review', j1_h: 'Get an invitation', j1_s: 'An invitation link, or get in touch to join', j2_h: 'Sign in', j2_s: 'Google, Microsoft, Yahoo or an email link; no password',
+      j3_h: 'Short test', j3_s: '10 rows, 8 right to pass', j4_h: 'Start', j4_s: 'Three practice rows, then real work',
+      contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, get in touch by email with the display name you would like; an admin will send an invitation link to that address.',
+      contact_btn: 'Get in touch to join', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
+      tips: {
+        j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
+        j2: 'There is no password. Sign in with Google, Microsoft or Yahoo, or receive a link by email (single use, expires in 15 minutes).',
+        j3: 'Ten rows with known answers. Eight right and you can start. If not, you can retry after 24 hours, up to 3 times.',
+        j4: 'First you do three practice rows with instant feedback (not sent). Then the machine gives you real rows; each one sent gets a second check.',
+        c1: 'The Pāli source (SuttaCentral), only for checking proper names, Pāli words and the meaning of the row. Not edited.',
+        c2: 'The translation by Most Ven. Thích Minh Châu, as in the source. This is what is being reviewed. Not edited.',
+        c3: 'The machine-checked version of column 2. Green: words the machine fixed; red wavy line: words the machine doubts but did not fix. Agree if it is right, or edit column 3.',
+        why: 'Why the machine chose this row: not yet reviewed, a doubted word, or doubted pairing (the Vietnamese may belong to another row).',
+        decide: 'Only letter errors (typos, Pāli names misspelt against column 1) and the right row. Do not change the translation. Encoding errors such as Ð to Đ are already fixed. Key 1: agree; key 2: edit.',
+        skip: 'Not sure? Leave this row for someone else. It does not count as wrong.',
+        today: 'Rows you sent today. New volunteers have a daily limit.', kept: 'Rows a checker has kept.', pending: 'Rows waiting for a second check.',
       },
       why: 'Why the machine picked this row:', keys: 'Keys 1, 2 to choose · Ctrl+Enter to send', diff_h: 'Your changes against column 3:',
       keep: 'Agree with the machine', change: 'Edit the machine version',
@@ -253,12 +287,13 @@
 
   async function render() {
     mountOauth();
-    ['v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
+    ['v-join', 'v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
     show('logout', !!me); show('who', !!me);
     if (!me) {
       if (inviteCode) return showRegister(true);
+      show('v-join'); show('join-contact', !signupOpen);
+      $('contact-btn').href = 'mailto:contact@dhammaware.org?subject=' + encodeURIComponent(L().mail_subj) + '&body=' + encodeURIComponent(L().mail_body);
       show('v-login'); mountTurnstile($('f-login'));
-      show('no-invite', !signupOpen);
       if (signupOpen) {
         await showRegister(false);
         // Nút "Tham gia" ở trang chủ dẫn tới #dang-ky: cuộn tới ô đăng ký.
@@ -416,10 +451,11 @@
     try {
       const s = await api('/stats', {}), P = L().prog, box = $('stats');
       box.replaceChildren();
-      const item = (label, val, extra) => {
+      const item = (label, val, extra, key) => {
         const sp = document.createElement('span'); sp.append(label + ' ');
         const b = document.createElement('b'); setText(b, val); sp.append(b);
         if (extra) sp.append(extra);
+        if (key) sp.append(infoBtn(key));
         box.append(sp);
       };
       let bar = null;
@@ -427,8 +463,8 @@
         bar = document.createElement('span'); bar.className = 'tnv-bar';
         const i = document.createElement('i'); i.style.width = Math.min(100, Math.round(100 * s.today / s.cap)) + '%'; bar.append(i);
       }
-      item(P.today, s.cap ? `${s.today} / ${s.cap}` : s.today, bar);
-      item(P.kept, s.kept); item(P.pending, s.pending);
+      item(P.today, s.cap ? `${s.today} / ${s.cap}` : s.today, bar, 'today');
+      item(P.kept, s.kept, null, 'kept'); item(P.pending, s.pending, null, 'pending');
     } catch (e) {}
   }
 
@@ -659,6 +695,41 @@
       tr.append(td); tb.append(tr);
     }
   }
+
+  // ---- Biểu tượng (i): rê chuột hoặc chạm thì hiện hướng dẫn (Sư dặn 02/12/2026); chữ đưa vào bằng textContent ----
+  function infoBtn(key) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tnv-i'; b.dataset.i = key; b.textContent = 'i';
+    b.setAttribute('aria-label', L().info); return b;
+  }
+  let tipEl = null, tipFor = null, tipPinned = false;
+  function tipHide() { if (tipEl) tipEl.remove(); if (tipFor) tipFor.classList.remove('on'); tipEl = tipFor = null; tipPinned = false; }
+  function tipShow(btn) {
+    const txt = (L().tips || {})[btn.dataset.i]; if (!txt) return;
+    tipHide(); tipFor = btn; btn.classList.add('on');
+    tipEl = document.createElement('div'); tipEl.className = 'tnv-tip'; tipEl.setAttribute('role', 'tooltip'); tipEl.textContent = txt;
+    document.body.append(tipEl);
+    const r = btn.getBoundingClientRect(), w = tipEl.offsetWidth, vw = document.documentElement.clientWidth;
+    tipEl.style.left = Math.max(8, Math.min(window.scrollX + r.left - 12, window.scrollX + vw - w - 8)) + 'px';
+    const below = r.bottom + 8 + tipEl.offsetHeight <= document.documentElement.clientHeight;
+    tipEl.style.top = (window.scrollY + (below ? r.bottom + 8 : r.top - tipEl.offsetHeight - 8)) + 'px';
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.tnv-i[data-i]');
+    if (!b) { if (!(ev.target.closest && ev.target.closest('.tnv-tip'))) tipHide(); return; }
+    ev.preventDefault(); ev.stopPropagation();
+    if (tipFor === b && tipPinned) return tipHide();
+    tipShow(b); tipPinned = true;
+  }, true);
+  document.addEventListener('mouseover', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.tnv-i[data-i]');
+    if (b && b !== tipFor && !tipPinned) tipShow(b);
+  });
+  document.addEventListener('mouseout', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.tnv-i[data-i]');
+    if (b && b === tipFor && !tipPinned) tipHide();
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') tipHide(); });
+  window.addEventListener('scroll', () => { if (!tipPinned) tipHide(); }, { passive: true });
 
   start();
 })();
