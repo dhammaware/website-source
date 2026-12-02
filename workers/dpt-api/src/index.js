@@ -78,6 +78,8 @@ async function route(request, env) {
   if (me.status !== 'active') return fail(403, me.status === 'trial' ? 'quiz_required' : 'paused');
 
   if (path === '/stats') return myStats(env, me, now);
+  if (path === '/progress') return myProgress(env, me);
+  if (path === '/focus') return setFocus(env, me, body);
   if (path === '/invites') return createInvite(env, me, now, phase);
   if (path === '/invites/list') return listInvites(env, me, now);
   if (path === '/tasks/next') return nextTask(env, me, now, body.skip);
@@ -127,7 +129,7 @@ async function currentUser(request, env, now) {
   if (!raw || raw.length > 100) return null;
   const idHash = await sha256(raw);
   const row = await env.DB.prepare(
-    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite
+    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite, v.focus_sutta
        FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
   if (!row || row.expires_at < now || row.status === 'locked') return null;
   if (now - row.refreshed_at > LIMITS.sessionRefreshMs) {   // gia hạn khi đang dùng, tối đa một lần mỗi ngày
@@ -457,12 +459,17 @@ async function nextTask(env, me, now, skipRaw) {
   if (held) return json({ ok: true, task: taskView(held) });
   const kept = await keptCount(env, me.id);
   if (await todayCount(env, me.id, now) >= dailyCap(kept)) return fail(429, 'daily_cap');
+  // Bài đang làm: lần lượt từng hàng của bài ấy, từ trên xuống. Bài đã hết hàng thì theo thứ tự chung.
+  let focus = me.focus_sutta || null;
   for (let tries = 0; tries < 3; tries++) {
-    const cands = await env.DB.prepare(
-      `SELECT id FROM tasks
-        WHERE (status = 'open' OR (status = 'claimed' AND claim_expires < ?))
-          AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${skipSql}
-        ORDER BY priority DESC, id LIMIT 5`).bind(now, me.id, ...skip).all();
+    const where = `(status = 'open' OR (status = 'claimed' AND claim_expires < ?))
+          AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${skipSql}`;
+    let cands = focus ? await env.DB.prepare(`SELECT id FROM tasks WHERE sutta = ? AND ${where} ORDER BY row_no LIMIT 5`)
+      .bind(focus, now, me.id, ...skip).all() : null;
+    if (!cands || !cands.results.length) {
+      focus = null;
+      cands = await env.DB.prepare(`SELECT id FROM tasks WHERE ${where} ORDER BY priority DESC, id LIMIT 5`).bind(now, me.id, ...skip).all();
+    }
     if (!cands.results.length) return json({ ok: true, task: null });
     for (const c of cands.results) {
       const t = await env.DB.prepare(
@@ -473,6 +480,70 @@ async function nextTask(env, me, now, skipRaw) {
     }
   }
   return fail(409, 'busy');
+}
+
+// ---------- Bài đang làm và tiến độ (Sư chọn 02/12/2026, 07:44) ----------
+const SUTTA_ID = /^[a-z]{2,4}[0-9][0-9.\-]{0,12}$/;
+async function suttaProgress(env, sutta, meId) {
+  const r = await env.DB.prepare(
+    `SELECT COUNT(*) AS total,
+            SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) AS done,
+            SUM(CASE WHEN status = 'submitted' THEN 1 ELSE 0 END) AS pending,
+            MIN(CASE WHEN status != 'done' AND status != 'submitted'
+                      AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?) THEN row_no END) AS next_no
+       FROM tasks WHERE sutta = ?`).bind(meId, sutta).first();
+  if (!r || !r.total) return null;
+  const next = r.next_no ? await env.DB.prepare('SELECT row_label FROM tasks WHERE sutta = ? AND row_no = ?').bind(sutta, r.next_no).first() : null;
+  return { sutta, total: r.total, done: r.done || 0, pending: r.pending || 0, next_row: next ? next.row_label : null, next_no: r.next_no || null };
+}
+async function myProgress(env, me) {
+  // Các bài người này đã gửi (mới nhất trước), kèm số hàng của mình; chỉ đọc, không ghi.
+  const mine = (await env.DB.prepare(
+    `SELECT t.sutta AS sutta, COUNT(*) AS mine, MAX(s.created_at) AS last_at,
+            (SELECT COUNT(*) FROM tasks t2 WHERE t2.sutta = t.sutta) AS total
+       FROM submissions s JOIN tasks t ON t.id = s.task_id
+      WHERE s.volunteer_id = ? GROUP BY t.sutta ORDER BY last_at DESC LIMIT 30`).bind(me.id).all()).results;
+  const focus = me.focus_sutta ? await suttaProgress(env, me.focus_sutta, me.id) : null;
+  if (focus) focus.mine = (mine.find(m => m.sutta === focus.sutta) || {}).mine || 0;
+  return json({ ok: true, focus, suttas: mine });
+}
+async function setFocus(env, me, body) {
+  let sutta = body.sutta == null || body.sutta === '' ? null : String(body.sutta).trim().toLowerCase().replace(/\s+/g, '');
+  if (sutta !== null) {
+    if (!SUTTA_ID.test(sutta)) return fail(400, 'unknown_sutta');
+    const has = await env.DB.prepare('SELECT 1 AS x FROM tasks WHERE sutta = ? LIMIT 1').bind(sutta).first();
+    if (!has) return fail(404, 'unknown_sutta');
+  }
+  if (sutta !== (me.focus_sutta || null)) {
+    await env.DB.prepare('UPDATE volunteers SET focus_sutta = ? WHERE id = ?').bind(sutta, me.id).run();
+    // Đang giữ một hàng của bài khác thì nhả ra, để hàng kế tiếp là của bài vừa chọn.
+    if (sutta) await env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL WHERE claimed_by = ? AND status = 'claimed' AND sutta != ?")
+      .bind(me.id, sutta).run();
+  }
+  return json({ ok: true, focus: sutta });
+}
+async function adminProgress(env) {
+  // Quản trị: mỗi người đang làm bài nào, gửi tới hàng nào, lúc nào (chỉ tên hiển thị, không email).
+  const people = (await env.DB.prepare(
+    `SELECT v.id, v.display_name, v.focus_sutta,
+            (SELECT COUNT(*) FROM submissions s WHERE s.volunteer_id = v.id) AS sent,
+            (SELECT COUNT(*) FROM submissions s WHERE s.volunteer_id = v.id AND s.status = 'accepted') AS kept,
+            (SELECT s.task_id FROM submissions s WHERE s.volunteer_id = v.id ORDER BY s.created_at DESC LIMIT 1) AS last_task,
+            (SELECT MAX(s.created_at) FROM submissions s WHERE s.volunteer_id = v.id) AS last_at
+       FROM volunteers v WHERE v.status != 'locked' ORDER BY v.id`).all()).results;
+  for (const p of people) {
+    const t = p.last_task ? await env.DB.prepare('SELECT sutta, row_label FROM tasks WHERE id = ?').bind(p.last_task).first() : null;
+    p.last_sutta = t ? t.sutta : null; p.last_row = t ? t.row_label : null;
+    p.name = p.display_name; p.focus = p.focus_sutta;
+    delete p.last_task; delete p.display_name; delete p.focus_sutta;
+  }
+  const suttas = (await env.DB.prepare(
+    `SELECT sutta, COUNT(*) AS total, SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) AS done,
+            SUM(CASE WHEN status = 'submitted' THEN 1 ELSE 0 END) AS pending
+       FROM tasks WHERE sutta IN (SELECT DISTINCT t.sutta FROM submissions s JOIN tasks t ON t.id = s.task_id)
+         OR sutta IN (SELECT focus_sutta FROM volunteers WHERE focus_sutta IS NOT NULL)
+      GROUP BY sutta ORDER BY sutta LIMIT 200`).all()).results;
+  return { people, suttas };
 }
 
 async function releaseTask(env, me, id, now) {
@@ -581,7 +652,7 @@ async function overview(env, now) {
       WHERE f.resolved_at IS NULL ORDER BY f.created_at DESC LIMIT 100`).all()).results;
   const helpful = await helpfulSummary(env, now, 7);
   return {
-    stats, flags, helpful,
+    stats, flags, helpful, progress: await adminProgress(env),
     eligible: volunteers.filter(v => v.role === 'ra_soat' && v.status === 'active' && v.k16.eligible).map(v => ({ id: v.id, name: v.display_name, k16: v.k16 })),
     volunteers,   // không có email: Quản trị không cần liên hệ riêng
   };
