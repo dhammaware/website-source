@@ -12,13 +12,17 @@
 # Mô hình (Sư chọn 30/11/2026): Gemini 4 Neon. Neon chỉ có ở gói API trả phí; khoá chưa bật thanh toán thì Google từ chối,
 # máy tự chuyển sang Gemini 4 Hydrogen (có hạn mức miễn phí) và ghi tên mô hình đã trả lời vào từng đề nghị.
 # Đầu ra: dpt-ai-de-nghi.json và dpt-ai-de-nghi.md (thư mục chạy), KHÔNG ghi vào kho.
-# Chạy: python3 tools/dpt/ai_assist.py <kho website> <gemini|deepseek|openai> [số hàng tối đa] [bộ hoặc bài]
+# Claude (Anthropic, Sư cho dùng 02/12/2026): xem tools/dpt/ai_claude.py; khoá ANTHROPIC_API_KEY, mô hình CLAUDE_MODEL.
+# Giới hạn mỗi lần chạy: số hàng (tham số 3), DPT_AI_MAX_CALLS (số lượt gọi, Gemini miễn phí mặc định 20),
+# DPT_AI_MAX_USD (Claude: dừng khi chi phí ước tính vượt mức này, mặc định 5 USD). Số token thật ghi vào từng hàng.
+# Chạy: python3 tools/dpt/ai_assist.py <kho website> <gemini|claude|deepseek|openai> [số hàng tối đa] [bộ hoặc bài]
 #   bộ hoặc bài: dn, mn, sn, an, kn, all, hoặc danh sách mã bài cách nhau dấu phẩy (mn1,sn12.2). Mặc định: all.
 #   Cách cũ "<từ> <đến>" (số bài Trường Bộ) vẫn dùng được.
 import html, json, os, re, sys, time, urllib.error, urllib.request
 
 PROVIDERS = {
     "gemini":   ("GEMINI_API_KEY",   "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}", None),   # mô hình tự dò (xem gemini_model)
+    "claude":   ("ANTHROPIC_API_KEY", None, "claude"),   # gọi qua gói anthropic (ai_claude.py)
     "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com/chat/completions", "deepseek-chat"),
     "openai":   ("OPENAI_API_KEY",   "https://api.openai.com/v1/chat/completions", "gpt-4o-mini"),
 }
@@ -113,11 +117,18 @@ def gemini_candidates(key):
     return _CANDS
 
 class NoQuota(Exception): pass
+class Busy(Exception): pass   # Gemini quá tải (500/503): không thử lại ngay, vì mỗi lần thử bị trừ vào 20 lượt/ngày
 
-def _post(url, body, headers, timeout=180):
+CALLS = 0                     # số lượt đã gọi trong lần chạy này (kể cả lượt lỗi)
+USAGE = {"in": 0, "out": 0, "usd": 0.0}
+
+def _post(url, body, headers, timeout=180, retry_busy=True):
     """Gửi một lượt; 503/500 (máy chủ quá tải) và 429 tạm thời: chờ rồi thử lại, tối đa 4 lần.
+    retry_busy=False (Gemini gói miễn phí): 500/503 báo Busy ngay, hàng ấy để lần sau, khỏi phí thêm lượt.
     429 do hết hạn mức của mô hình (limit 0, theo ngày): báo NoQuota để đổi mô hình."""
+    global CALLS
     for attempt in range(4):
+        CALLS += 1
         try:
             req = urllib.request.Request(url, json.dumps(body).encode(), headers)
             return json.load(urllib.request.urlopen(req, timeout=timeout))
@@ -125,6 +136,8 @@ def _post(url, body, headers, timeout=180):
             msg = e.read().decode("utf-8", "replace")[:600]
             if e.code == 429 and re.search(r"limit: 0|PerDay|per day|free_tier", msg, re.I):
                 raise NoQuota(msg)
+            if e.code in (500, 503) and not retry_busy:
+                raise Busy(f"HTTP {e.code}: máy chủ quá tải")
             if e.code in (429, 500, 503) and attempt < 3:
                 wait = int(e.headers.get("Retry-After") or 0) or 20 * (attempt + 1)
                 print(f"  HTTP {e.code}, chờ {wait} giây rồi thử lại", flush=True); time.sleep(wait); continue
@@ -135,8 +148,14 @@ def _post(url, body, headers, timeout=180):
             raise
 
 def ask(provider, prompt):
-    global _GM
+    global _GM, CALLS
     env, url, model = PROVIDERS[provider]
+    if provider == "claude":
+        import ai_claude
+        CALLS += 1
+        model, ans, u = ai_claude.ask_claude(prompt)
+        u["usd"] = ai_claude.cost(ai_claude.model_name(), u["in"], u["out"])
+        return model, ans, u
     key = os.environ.get(env)
     if not key:
         raise SystemExit(f"Thiếu khoá {env} trong biến môi trường.")
@@ -146,7 +165,7 @@ def ask(provider, prompt):
         body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}}
         while True:
             try:
-                out = _post(url.format(model=_GM, key=key), body, {"Content-Type": "application/json"})
+                out = _post(url.format(model=_GM, key=key), body, {"Content-Type": "application/json"}, retry_busy=False)
                 break
             except NoQuota as e:
                 k = cands.index(_GM) + 1 if _GM in cands else len(cands)
@@ -159,17 +178,21 @@ def ask(provider, prompt):
                 if e.code not in (400, 403, 404) or k >= len(cands): raise
                 print(f"  {_GM} bị từ chối (HTTP {e.code}: {str(e.msg)[:300]}); chuyển sang {cands[k]}", flush=True); _GM = cands[k]
         model = _GM
+        um = out.get("usageMetadata", {})
+        u = {"in": um.get("promptTokenCount", 0), "out": um.get("candidatesTokenCount", 0) + um.get("thoughtsTokenCount", 0), "usd": 0.0}
         text = out["candidates"][0]["content"]["parts"][0]["text"]
     else:
         body = {"model": model, "temperature": 0, "response_format": {"type": "json_object"},
                 "messages": [{"role": "user", "content": prompt}]}
         out = _post(url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+        um = out.get("usage", {})
+        u = {"in": um.get("prompt_tokens", 0), "out": um.get("completion_tokens", 0), "usd": 0.0}
         text = out["choices"][0]["message"]["content"]
     text = text.strip().removeprefix("```json").removesuffix("```").strip()
     ans = json.loads(text)
     if isinstance(ans, list):   # có lúc AI trả thẳng danh sách cặp
         ans = {"pairs": ans}
-    return model, ans
+    return model, ans, u
 
 def check(ans, row):
     """Đề nghị chỉ hợp lệ khi phủ đủ mọi segment và mọi câu đúng một lần, và mỗi cặp có lý do + bằng chứng."""
@@ -212,16 +235,26 @@ def main():
 
 def _loop(web, provider, limit, sel, skip, out):
     fails = 0
+    max_calls = int(os.environ.get("DPT_AI_MAX_CALLS") or (20 if provider == "gemini" else 0))
+    max_usd = float(os.environ.get("DPT_AI_MAX_USD") or 5)
     for row in flagged(web, pages(web, sel)):
         if (row["sutta"], row["row"]) in skip: continue
         if len(out) >= limit: break
+        if max_calls and CALLS >= max_calls:
+            raise SystemExit(f"Đã dùng đủ {max_calls} lượt gọi cho lần chạy này.")
+        if provider == "claude" and USAGE["usd"] >= max_usd:
+            raise SystemExit(f"Chi phí ước tính đã tới {USAGE['usd']:.2f} USD (mức chặn {max_usd:g} USD).")
         if not row["segments"] or not row["sentences"]: continue
         prompt = PROMPT.format(translator=row["translator"], pali="\n".join(f"{i}: {t}" for i, t in row["segments"]),
                                vi="\n".join(f"{k+1}: {t}" for k, t in enumerate(row["sentences"])),
                                pp=row["prev"][0], pv=row["prev"][1], np=row["next"][0], nv=row["next"][1])
+        u = {"in": 0, "out": 0, "usd": 0.0}
         try:
-            model, ans = ask(provider, prompt); probs = check(ans, row)
+            model, ans, u = ask(provider, prompt); probs = check(ans, row)
         except SystemExit: raise
+        except Busy as e:   # không tính vào "ba hàng lỗi liền nhau"; nghỉ cho máy chủ đỡ tải (chờ không tốn lượt)
+            print(row["sutta"], row["row"], f"Gemini quá tải ({e}); để lần sau, nghỉ 120 giây", flush=True)
+            time.sleep(120); continue
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 402, 403, 404):   # khoá sai, hết tiền, không có quyền: dừng ngay, không hỏi tiếp vô ích
                 raise SystemExit(f"{provider} từ chối (HTTP {e.code}: {e.reason}). Dừng lại; kiểm tra khoá hoặc tài khoản.")
@@ -231,9 +264,11 @@ def _loop(web, provider, limit, sel, skip, out):
         fails = fails + 1 if probs and str(probs[0]).startswith("lỗi gọi AI") else 0
         if fails >= 3:
             raise SystemExit(f"Ba hàng liền nhau đều lỗi khi gọi AI; dừng lại. Lỗi cuối: {probs[0]}")
+        for k in USAGE: USAGE[k] += u[k]
         out.append(dict(row, model=model, asked=time.strftime("%Y-%m-%d %H:%M"), answer=ans,
-                        valid=not probs, problems=probs, review="chờ duyệt"))
-        print(row["sutta"], row["row"], "hợp lệ" if not probs else "; ".join(probs), flush=True)
+                        valid=not probs, problems=probs, review="chờ duyệt", tokens_in=u["in"], tokens_out=u["out"]))
+        print(row["sutta"], row["row"], "hợp lệ" if not probs else "; ".join(probs),
+              f"(token vào {u['in']}, ra {u['out']}" + (f", ~{u['usd']:.4f} USD)" if u["usd"] else ")"), flush=True)
         time.sleep(4.5)   # dưới 15 lượt/phút, trong hạn mức miễn phí
 
 def write(provider, out, prev, stop):
@@ -242,7 +277,10 @@ def write(provider, out, prev, stop):
     allv = prev + [x for x in out if x["valid"]]
     with open("dpt-ai-de-nghi.md", "w", encoding="utf-8") as f:
         f.write(f"# Danh sách đề nghị ghép câu của AI — chờ duyệt\n\nNhà cung cấp: {provider}. Mô hình đã trả lời: {', '.join(sorted({str(x['model']) for x in out})) or '—'}. Số hàng lần này: {len(out)}. "
-                f"Hợp lệ (đủ lý do, bằng chứng, phủ đủ câu): {sum(x['valid'] for x in out)}. Cộng dồn các lần (hợp lệ): {len(allv)}.\n\n")
+                f"Hợp lệ (đủ lý do, bằng chứng, phủ đủ câu): {sum(x['valid'] for x in out)}. Cộng dồn các lần (hợp lệ): {len(allv)}.\n\n"
+                f"Lượt gọi: {CALLS}. Token vào: {USAGE['in']}, token ra (kể cả suy nghĩ): {USAGE['out']}"
+                + (f", trung bình mỗi hàng {USAGE['in'] // max(len(out), 1)} / {USAGE['out'] // max(len(out), 1)}" if out else "")
+                + (f". Chi phí ước tính: {USAGE['usd']:.4f} USD" if USAGE["usd"] else "") + ".\n\n")
         if stop: f.write(f"Máy dừng sớm: {stop[:300]}\n\n")
         for k, x in enumerate(out, 1):
             f.write(f"## {k}. {x['sutta'].upper()} {x['row']} — {'hợp lệ' if x['valid'] else 'loại: ' + '; '.join(x['problems'])}\n\n")
