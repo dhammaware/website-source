@@ -9,11 +9,11 @@
 @font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(/assets/fonts/SourceSerif4-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(/assets/fonts/SourceSerif4-vietnamese-600.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--canvas:#F6F8FA;--line2:#E6EAEF;--ink:#1F2328;--muted:#59636E;--line:#D1D9E0;--brand:#4B1E3F;--mauve:#7A2E63;--soft:#F7EEF4;--warn:#9A6700;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0D1117;--surface:#151B23;--canvas:#151B23;--line2:#262C36;--ink:#F0F6FC;--muted:#9198A1;--line:#3D444D;--brand:#E7C6DC;--mauve:#E7A6D2;--soft:#2A1A27;--warn:#D29922;color-scheme:dark}.only-light{display:none!important}}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1117;--surface:#151B23;--canvas:#151B23;--line2:#262C36;--ink:#F0F6FC;--muted:#9198A1;--line:#3D444D;--brand:#4493F8;--mauve:#4493F8;--soft:#121D2F;--head:#F0F6FC;--topline:#3D444D;--warn:#D29922;color-scheme:dark}.only-light{display:none!important}}
 @media (prefers-color-scheme:light){.only-dark{display:none!important}}
 /* Giao diện người xem chọn ở trang chủ (assets/skin.js đặt data-skin / data-mode) */
 html[data-skin="light"][data-skin]{--bg:#FFFFFF;--surface:#FFFFFF;--canvas:#F6F8FA;--line2:#E6EAEF;--ink:#1F2328;--muted:#59636E;--line:#D1D9E0;--brand:#4B1E3F;--mauve:#7A2E63;--soft:#F7EEF4;--warn:#9A6700;color-scheme:light}
-html[data-skin="dark"][data-skin]{--bg:#0D1117;--surface:#151B23;--canvas:#151B23;--line2:#262C36;--ink:#F0F6FC;--muted:#9198A1;--line:#3D444D;--brand:#E7C6DC;--mauve:#E7A6D2;--soft:#2A1A27;--warn:#D29922;color-scheme:dark}
+html[data-skin="dark"][data-skin]{--bg:#0D1117;--surface:#151B23;--canvas:#151B23;--line2:#262C36;--ink:#F0F6FC;--muted:#9198A1;--line:#3D444D;--brand:#4493F8;--mauve:#4493F8;--soft:#121D2F;--head:#F0F6FC;--topline:#3D444D;--warn:#D29922;color-scheme:dark}
 html[data-skin="mangosteen"][data-skin]{--canvas:#3D1836;--line2:#45213D;--bg:#2A0F24;--surface:#361530;--ink:#F8F4EE;--muted:#D2BBCB;--line:#51284A;--brand:#F1DCEA;--mauve:#E0B0D0;--soft:#45193D;--warn:#F0C064;color-scheme:dark}
 html[data-skin="classic"][data-skin]{--canvas:#F3E9D2;--line2:#E4D5B2;--bg:#EFE4C9;--surface:#F7EFDB;--ink:#3B2716;--muted:#755A3E;--line:#D9C59C;--brand:#5A3A1F;--mauve:#B07A1E;--soft:#E7D7B0;--warn:#9A5B00;color-scheme:light}
 html[data-mode="dark"][data-mode] .only-light{display:none!important}
@@ -85,7 +85,7 @@ ul.wordlist a{font:600 1.15rem "Source Serif 4",Georgia,serif;margin-right:8px} 
 
 /* ===== Giao diện 2.0 (Sư duyệt 02/12/2026; luat dhammaware-phong-cach-giao-dien 1.0): kiểu GitHub, Cloudflare =====
    Nền trắng, chữ gần đen, viền xám rõ; Măng cụt chỉ là màu nhấn; nhãn viết thường. Logo giữ nguyên. */
-header.top{background:var(--bg);box-shadow:inset 0 3px 0 var(--brand);padding:16px 0 12px}
+header.top{background:var(--bg);box-shadow:inset 0 3px 0 var(--topline,var(--brand));padding:16px 0 12px}
 .homebtn{color:var(--ink);background:var(--canvas)}
 .homebtn:hover{color:var(--ink)}
 a{text-decoration-thickness:1px;text-underline-offset:3px}
