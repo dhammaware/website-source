@@ -76,6 +76,16 @@
       states: { active: 'đang làm', paused: 'tạm dừng', locked: 'đã khoá', trial: 'chờ bài thử' },
       dec: { keep: 'giữ nguyên', change: 'cần sửa' },
       prog: { today: 'Hôm nay', kept: 'Đã được giữ', pending: 'Chờ kiểm lượt hai' },
+      dev_h: 'Máy dùng DhammaKey', dev_p: 'Chỉ có loại máy, hệ điều hành, phiên bản và lượt tải. Không có tên, địa chỉ IP hay mã máy. Mỗi máy tự kiểm tra bản mới 7 ngày một lần, nên số lượt kiểm tra định kỳ trong 7 ngày gần bằng số máy đang dùng.',
+      dev: { at: 'Số tức thời lúc mở trang', all: 'Máy đang dùng', all_s: 'kiểm tra định kỳ trong 7 ngày', dl: 'Lượt tải bộ cài', dl_s: '30 ngày qua',
+        os: 'Hệ điều hành', arch: 'Chip', ver: 'Đời', app: 'Phiên bản DhammaKey', n: 'Số máy', times: 'Lượt', what: 'Việc', dls: 'Lượt tải',
+        b1: 'Theo hệ điều hành và chip', h1: '7 ngày qua. Bản cũ chưa gửi loại máy được đếm chung một dòng.',
+        b2: 'Đời hệ điều hành', h2: '7 ngày qua. Cho biết còn bao nhiêu máy đời cũ.',
+        b3: 'Phiên bản đang chạy', h3: '7 ngày qua. Cho biết bao nhiêu máy đã lên bản mới.',
+        b4: 'Hôm nay', h4: 'Từ 0 giờ, giờ Việt Nam.',
+        b5: 'Lượt tải bộ cài · 30 ngày', h5: 'Đếm khi tải tệp từ dhammaware.org/download/dhammakey/.',
+        cu: 'Bản cũ (chưa gửi loại máy)', none: 'Chưa có số liệu.',
+        why: { tuan: 'Kiểm tra hằng tuần', ngay: 'Kiểm tra khi mở máy', tay: 'Người dùng bấm kiểm tra', '': 'Kiểm tra (bản cũ)' }, tai: 'Tải bộ cài' },
       st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại' },
       who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
       sent: 'Nếu email có trong danh sách, link đăng nhập đã được gửi. Xin xem hộp thư (cả mục thư rác).',
@@ -168,6 +178,16 @@
       states: { active: 'active', paused: 'paused', locked: 'locked', trial: 'awaiting test' },
       dec: { keep: 'keep as is', change: 'needs fixing' },
       prog: { today: 'Today', kept: 'Kept', pending: 'Awaiting second check' },
+      dev_h: 'Computers using DhammaKey', dev_p: 'Only the kind of computer, operating system, version and downloads. No names, IP addresses or machine IDs. Each computer checks for a new version every 7 days, so the scheduled checks over 7 days are close to the number of computers in use.',
+      dev: { at: 'Live figures when the page opened', all: 'Computers in use', all_s: 'scheduled checks in 7 days', dl: 'Installer downloads', dl_s: 'last 30 days',
+        os: 'Operating system', arch: 'Chip', ver: 'Release', app: 'DhammaKey version', n: 'Computers', times: 'Count', what: 'Event', dls: 'Downloads',
+        b1: 'By operating system and chip', h1: 'Last 7 days. Old versions that send no device type share one row.',
+        b2: 'Operating system release', h2: 'Last 7 days. Shows how many older systems remain.',
+        b3: 'Versions in use', h3: 'Last 7 days. Shows how many computers have the new version.',
+        b4: 'Today', h4: 'Since midnight, Vietnam time.',
+        b5: 'Installer downloads · 30 days', h5: 'Counted when a file is downloaded from dhammaware.org/download/dhammakey/.',
+        cu: 'Old version (no device type)', none: 'No figures yet.',
+        why: { tuan: 'Weekly check', ngay: 'Check at start-up', tay: 'User pressed check', '': 'Check (old version)' }, tai: 'Installer download' },
       st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left' },
       who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
       sent: 'If the email is on the list, a sign-in link has been sent. Please check your inbox (and spam).',
@@ -250,10 +270,15 @@
     }
     if (path === '/reviews/next') return ok({ review: null });
     if (path === '/admin/overview') return ok({
-      stats: { active: 2, new_week: 1, kept_week: 29, returned_week: 1, pending: 6, done: 45, left: 261 }, eligible: [], flags: [], volunteers: [],
+      stats: { volunteers_active: 2, new_this_week: 1, accepted_week: 29, returned_week: 1, pending_reviews: 6, tasks_done: 45, tasks_open: 261 }, eligible: [], flags: [], volunteers: [],
       progress: { people: [{ id: 1, name: 'Tịnh Minh', focus: D.focus, sent: 22, kept: 20, last_at: now - H, last_sutta: 'mn10', last_row: '7.3' },
         { id: 2, name: 'Diệu Hạnh', focus: null, sent: 9, kept: 9, last_at: now - 48 * H, last_sutta: 'dn1', last_row: '1.12' }],
-      suttas: [{ sutta: 'mn10', total: DEMO_TOTAL.mn10, done: 31, pending: 6 }, { sutta: 'dn1', total: DEMO_TOTAL.dn1, done: 14, pending: 0 }] } });
+      suttas: [{ sutta: 'mn10', total: DEMO_TOTAL.mn10, done: 31, pending: 6 }, { sutta: 'dn1', total: DEMO_TOTAL.dn1, done: 14, pending: 0 }] },
+      devices: { may_7_ngay: [{ os: 'windows', arch: 'x64', n: 96 }, { os: 'macos', arch: 'arm64', n: 19 }, { os: 'cu', arch: '', n: 14 }, { os: 'macos', arch: 'x64', n: 8 }, { os: 'windows', arch: 'arm64', n: 3 }, { os: 'linux', arch: 'x64', n: 2 }],
+        doi_he_dieu_hanh: [{ os: 'windows', os_ver: '10.0.22631', n: 58 }, { os: 'windows', os_ver: '10.0.19045', n: 36 }, { os: 'macos', os_ver: '15.1', n: 17 }, { os: 'cu', os_ver: '', n: 14 }, { os: 'macos', os_ver: '14.7', n: 10 }, { os: 'windows', os_ver: '6.1.7601', n: 3 }, { os: 'linux', os_ver: '6.8', n: 2 }],
+        phien_ban: [{ os: 'windows', app_ver: '0.4.1.22', n: 74 }, { os: 'windows', app_ver: '0.4.1.21', n: 25 }, { os: 'macos', app_ver: '0.4.1.52', n: 22 }, { os: 'cu', app_ver: '', n: 14 }, { os: 'macos', app_ver: '0.4.1.51', n: 5 }, { os: 'linux', app_ver: '0.4.0.9', n: 2 }],
+        hom_nay: [{ kind: 'kiem', os: 'windows', arch: 'x64', ly_do: 'tuan', n: 14 }, { kind: 'kiem', os: 'windows', arch: 'x64', ly_do: 'ngay', n: 9 }, { kind: 'tai', os: 'windows', arch: 'x64', ly_do: '', n: 3 }, { kind: 'kiem', os: 'macos', arch: 'arm64', ly_do: 'tay', n: 2 }],
+        tai_30_ngay: [{ os: 'windows', arch: 'x64', app_ver: '0.4.1.22', n: 38 }, { os: 'macos', arch: 'arm64', app_ver: '0.4.1.52', n: 13 }, { os: 'macos', arch: 'x64', app_ver: '0.4.1.52', n: 6 }, { os: 'windows', arch: 'arm64', app_ver: '0.4.1.22', n: 3 }, { os: 'linux', arch: 'x64', app_ver: '0.4.0.9', n: 1 }] } });
     return ok({});
   }
   // Hàng việc giả lấy đúng chữ của trang /dpt/<bài>/ (hàng thứ row_no), như hàng việc thật.
@@ -784,11 +809,54 @@
   async function act(id, action, reason) {
     try { await api(`/admin/volunteers/${id}`, { action, reason }); loadAdmin(); } catch (e) { say(errText(e.message), true); }
   }
+  // ---- Máy dùng DhammaKey (Sư duyệt mẫu 04/12/2026): đọc mục devices của /admin/overview; chữ đưa vào bằng textContent ----
+  const OSN = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
+  function renderDevices(dv) {
+    const box = $('adm-dev'); if (!box) return;
+    if (!dv) { box.hidden = true; return; }
+    box.hidden = false;
+    const D = L().dev, osName = (o) => (o === 'cu' ? D.cu : OSN[o] || o || '—'), mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) setText(e, txt); return e; };
+    setText($('dev-at'), `${D.at} · ${dayText(Date.now())}`);
+    const m7 = dv.may_7_ngay || [], sum = (a) => a.reduce((x, r) => x + (r.n || 0), 0);
+    const tiles = $('dev-tiles'); tiles.replaceChildren();
+    const tile = (label, val, sub) => { const t = mk('div', 'tnv-dev-tile'); t.append(mk('div', 'l', label), mk('div', 'v', val), mk('div', 's', sub)); tiles.append(t); };
+    tile(D.all, sum(m7), D.all_s);
+    for (const o of ['windows', 'macos', 'linux']) {
+      const rs = m7.filter((r) => r.os === o);
+      tile(OSN[o], sum(rs), rs.map((r) => `${r.arch || '—'} ${r.n}`).join(' · ') || '—');
+    }
+    tile(D.dl, sum(dv.tai_30_ngay || []), D.dl_s);
+    const grid = $('dev-boxes'); grid.replaceChildren();
+    const table = (title, hint, cols, rows, wide) => {
+      const sec = mk('section', 'tnv-dev-box' + (wide ? ' wide' : ''));
+      sec.append(mk('h4', '', title), mk('p', '', hint));
+      if (!rows.length) { sec.append(mk('p', 'tnv-dev-none', D.none)); grid.append(sec); return; }
+      const max = Math.max(...rows.map((r) => r[r.length - 1])) || 1;
+      const wrap = mk('div', 'tnv-table'), tb = mk('table'), th = mk('thead'), hr = mk('tr'), body = mk('tbody');
+      for (const c of cols) hr.append(mk('th', '', c));
+      th.append(hr);
+      for (const r of rows) {
+        const tr = mk('tr');
+        r.slice(0, -1).forEach((c) => tr.append(mk('td', '', c)));
+        const td = mk('td', 'tnv-dev-n'), n = r[r.length - 1], bar = mk('span', 'bar');
+        bar.style.width = Math.round(n / max * 100) + '%';
+        const track = mk('span', 'track'); track.append(bar);
+        const w = mk('span', 'w'); w.append(mk('span', 'dn', n), track); td.append(w); tr.append(td); body.append(tr);
+      }
+      tb.append(th, body); wrap.append(tb); sec.append(wrap); grid.append(sec);
+    };
+    table(D.b1, D.h1, [D.os, D.arch, D.n], m7.map((r) => [osName(r.os), r.arch || '—', r.n]));
+    table(D.b2, D.h2, [D.os, D.ver, D.n], (dv.doi_he_dieu_hanh || []).filter((r) => r.os !== 'cu').map((r) => [osName(r.os), r.os_ver || '—', r.n]));
+    table(D.b3, D.h3, [D.os, D.app, D.n], (dv.phien_ban || []).filter((r) => r.os !== 'cu').map((r) => [osName(r.os), r.app_ver || '—', r.n]));
+    table(D.b4, D.h4, [D.what, D.os, D.arch, D.times], (dv.hom_nay || []).map((r) => [r.kind === 'tai' ? D.tai : (D.why[r.ly_do] || r.ly_do), osName(r.os), r.arch || '—', r.n]));
+    table(D.b5, D.h5, [D.os, D.arch, D.app, D.dls], (dv.tai_30_ngay || []).map((r) => [osName(r.os), r.arch || '—', r.app_ver || '—', r.n]), true);
+  }
   async function loadAdmin() {
     let d;
     try { d = await api('/admin/overview', {}); } catch (e) { say(errText(e.message), true); return; }
     const st = $('adm-stats'); st.replaceChildren();
     for (const [k, label] of Object.entries(L().st)) { const li = document.createElement('li'); setText(li, `${label}: ${d.stats[k]}`); st.append(li); }
+    renderDevices(d.devices);
     const el = $('adm-elig'); el.replaceChildren();
     if (!d.eligible.length) { const li = document.createElement('li'); setText(li, L().none); el.append(li); }
     for (const e of d.eligible) {
