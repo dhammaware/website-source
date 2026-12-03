@@ -447,7 +447,7 @@ vi:{
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
   legalShort:"Chính sách bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành, trong đó có DhammaKey.",
-  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ.",
+  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: đếm lượt tải bộ cài và số máy dùng DhammaKey theo loại máy (mục 2, mục 3).",
   legalConsent:"Đổi lựa chọn về Google Analytics",
   legal:[
     ["",[
@@ -460,13 +460,15 @@ vi:{
       ["Thống kê không cookie:", "Số lượt xem, trang được xem, trang dẫn tới, quốc gia, loại thiết bị và trình duyệt được đếm bằng công cụ thống kê của nhà cung cấp máy chủ. Công cụ này không dùng cookie và không nhận ra từng người."],
       ["Google Analytics, chỉ khi đồng ý:", "Lần đầu vào trang, một bảng nhỏ hỏi có cho dùng Google Analytics không. Chỉ khi bấm \"Đồng ý\" thì công cụ này mới chạy; không đồng ý thì không có cookie nào được đặt, và việc đọc vẫn như nhau.", ["Khi đã đồng ý, Google đặt cookie (tối đa 2 năm) và ghi nhận lượt xem cùng một số thao tác trên trang, như cuộn trang, bấm liên kết ra ngoài, tải tệp. Vị trí chỉ ước lượng tới thành phố. Quảng cáo cá nhân hoá được tắt; dữ liệu chi tiết giữ 2 tháng.", "Đổi ý lúc nào cũng được bằng nút ở cuối trang này. Cách Google xử lý dữ liệu: policies.google.com/privacy."]],
       ["Nút \"Có giúp ích không?\":", "Ở cuối bài kinh và mục từ. Mỗi lần bấm chỉ cộng một con số cho trang đó trong ngày; người bấm không được ghi lại."],
+      ["Đếm lượt tải:", "Mỗi lần tải bộ cài DhammaKey chỉ cộng một con số theo tệp (phiên bản, hệ điều hành, loại chip) và ngày. Người tải và địa chỉ IP không được ghi lại."],
       ["Máy tìm kiếm:", "Công cụ quản trị trang của Google và Bing cho biết những từ khoá đưa người tìm tới trang. Các công cụ này không đặt mã hay cookie nào trên dhammaware.org."],
       ["Lựa chọn lưu trong trình duyệt:", "Ngôn ngữ, giao diện, cỡ chữ, phông chữ, lựa chọn về Google Analytics và những trang đã bấm nút \"Có giúp ích không?\" được lưu ngay trong trình duyệt, không gửi đi đâu. Xoá được bằng cách xoá dữ liệu trang web trong trình duyệt."],
       ["Lưu trữ và truyền tải:", "Như mọi máy chủ web, nhà cung cấp máy chủ xử lý thông tin kỹ thuật cần để truyền tải trang và tệp (ví dụ địa chỉ IP). Phông chữ và tài nguyên của trang đều nằm trên dhammaware.org; ngoài Google Analytics khi đã đồng ý, trang không tải gì từ bên thứ ba."],
       ["Nhà cung cấp dịch vụ:", "Cloudflare (máy chủ, thống kê không cookie, cơ sở dữ liệu tình nguyện viên), Brevo (gửi thư đăng nhập), Google (Google Analytics khi đã đồng ý) và Google, Microsoft, Yahoo, Facebook (khi tình nguyện viên chọn đăng nhập bằng tài khoản của hãng ấy). Không bên nào nhận dữ liệu cho mục đích quảng cáo."]]],
     ["3. Bộ gõ DhammaKey",[
       ["Không ghi lại nội dung gõ:", "DhammaKey xử lý phím gõ ngay trên máy. Ứng dụng không ghi, không lưu và không gửi đi bất cứ nội dung nào được gõ."],
-      ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới."],
+      ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới. Ứng dụng tự kiểm tra bản mới 7 ngày một lần; tắt được trong trang Cập nhật của Bảng điều khiển."],
+      ["Đếm số máy theo loại:", "Khi kiểm tra bản mới, ứng dụng gửi kèm tên và đời hệ điều hành, loại chip, số phiên bản DhammaKey và cách kiểm (tự động hay bấm tay), ví dụ \"windows 10.0.22631; x64\". Máy chủ chỉ cộng một con số theo những thông tin ấy và ngày, để biết DhammaKey đang chạy trên bao nhiêu máy, loại máy nào. Không gửi mã nhận dạng máy hay người dùng, tên máy, tên tài khoản; không lưu địa chỉ IP; không ghi lại từng lần kiểm tra."],
       ["Góp ý:", "Góp ý trong ứng dụng được gửi qua Google Forms và chỉ gồm những gì người góp ý tự điền."]]],
     ["4. Tình nguyện viên DhammaPāṭha",[
       ["Không vô danh:", "Đọc kinh không cần tài khoản. Gửi một chỗ sửa, dù chỉ một chữ, thì cần tài khoản tình nguyện viên; sửa đổi vô danh không được nhận. Lý do: chỗ sửa được chấp nhận trở thành một phần của bản kinh công khai, nên phải truy nguyên được ai sửa và dựa trên điều gì."],
@@ -894,7 +896,7 @@ en:{
   legalT:"Privacy Policy & Terms of Use",
   legalShort:"Privacy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare, including DhammaKey.",
-  legalFrom:"Version 2 · Effective from 1 December 2026 · Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses.",
+  legalFrom:"Version 2 · Effective from 1 December 2026 · Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: counting installer downloads and DhammaKey devices by type (sections 2 and 3).",
   legalConsent:"Change Google Analytics choice",
   legal:[
     ["",[
@@ -907,13 +909,15 @@ en:{
       ["Cookieless statistics:", "Page views, pages visited, referring pages, country, device type and browser are counted with the hosting provider's statistics tool. It sets no cookies and does not identify individuals."],
       ["Google Analytics, only with consent:", "On a first visit, a small panel asks whether Google Analytics may be used. It runs only after \"Allow\" is chosen; without consent no cookie is set, and reading works the same.", ["With consent, Google sets cookies (up to 2 years) and records page views and a few actions on the page, such as scrolling, following links to other sites and downloading files. Location is estimated only to city level. Ad personalisation is off; detailed data is kept for 2 months.", "The choice can be changed at any time with the button at the end of this page. How Google handles data: policies.google.com/privacy."]],
       ["The \"Was this page helpful?\" button:", "At the end of each sutta and dictionary entry. A click only adds one to a count for that page and day; the person clicking is not recorded."],
+      ["Download counts:", "Each download of a DhammaKey installer only adds one to a count for that file (version, operating system, chip type) and day. The person downloading and the IP address are not recorded."],
       ["Search engines:", "Google's and Bing's webmaster tools show which search terms bring people to the site. They place no code or cookies on dhammaware.org."],
       ["Choices stored in the browser:", "Language, appearance, text size, font, the Google Analytics choice and the pages where the helpful button was used are saved in the browser itself and are not sent anywhere. They can be removed by clearing this site's data in the browser."],
       ["Hosting and delivery:", "Like any web host, the hosting provider processes the technical information needed to deliver pages and files (such as IP addresses). Fonts and all other resources are served from dhammaware.org; apart from Google Analytics with consent, pages load nothing from third parties."],
       ["Service providers:", "Cloudflare (hosting, cookieless statistics, the volunteer database), Brevo (sign-in emails), Google (Google Analytics, with consent) and Google, Microsoft, Yahoo, Facebook (when a volunteer chooses to sign in with that provider). None of them receives data for advertising."]]],
     ["3. The DhammaKey keyboard",[
       ["Typing is never recorded:", "DhammaKey processes keystrokes on the device itself. The app does not record, store or send anything that is typed."],
-      ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version."],
+      ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version. The app checks for new versions on its own once every 7 days; this can be turned off on the Update page of the Control Panel."],
+      ["Counting devices by type:", "When checking for a new version, the app sends the operating system name and version, the chip type, the DhammaKey version and how the check started (automatic or by hand), for example \"windows 10.0.22631; x64\". The server only adds one to a count for that information and day, to know how many devices run DhammaKey and of what kind. No device or user identifier, device name or account name is sent; IP addresses are not stored; individual checks are not recorded."],
       ["Feedback:", "Feedback sent from the app goes through Google Forms and contains only what the sender enters."]]],
     ["4. DhammaPāṭha volunteers",[
       ["Not anonymous:", "Reading needs no account. Submitting a correction, even of a single letter, requires a volunteer account; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it must be possible to trace who made it and on what basis."],

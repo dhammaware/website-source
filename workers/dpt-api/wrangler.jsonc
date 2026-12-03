@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Ujudhammo
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaPāṭha — Worker tài khoản tình nguyện viên. Chỉ chạy ở /api/dpt/* của dhammaware.org (route ưu tiên hơn
+// DhammaPāṭha — Worker tài khoản tình nguyện viên. Chạy ở /api/dpt/* của dhammaware.org (và đếm ở /update/latest.json, /download/dhammakey/*) (route ưu tiên hơn
 // Custom Domain của dự án website, nên trang web không bị đụng tới). Khoá bí mật KHÔNG để ở đây:
 //   npx wrangler secret put TURNSTILE_SECRET | BREVO_API_KEY | RATE_PEPPER
 {
@@ -11,7 +11,12 @@
   "preview_urls": false,
   "routes": [
     { "pattern": "dhammaware.org/api/dpt/*", "zone_name": "dhammaware.org" },
-    { "pattern": "www.dhammaware.org/api/dpt/*", "zone_name": "dhammaware.org" }
+    { "pattern": "www.dhammaware.org/api/dpt/*", "zone_name": "dhammaware.org" },
+    // Đếm máy dùng DhammaKey (Tổng Biên tập quyết 03/12/2026): Worker cộng số đếm rồi trả tệp tĩnh như cũ.
+    { "pattern": "dhammaware.org/update/latest.json", "zone_name": "dhammaware.org" },
+    { "pattern": "www.dhammaware.org/update/latest.json", "zone_name": "dhammaware.org" },
+    { "pattern": "dhammaware.org/download/dhammakey/*", "zone_name": "dhammaware.org" },
+    { "pattern": "www.dhammaware.org/download/dhammakey/*", "zone_name": "dhammaware.org" }
   ],
   "d1_databases": [
     {
