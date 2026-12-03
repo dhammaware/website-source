@@ -174,6 +174,7 @@ vi:{
     "Tự bật DhammaKey khi mở máy (có thể tắt).",
     "Bảo vệ ô mật khẩu: tự tắt gõ dấu ở ô mật khẩu, thanh địa chỉ trình duyệt, cửa sổ dòng lệnh, ô email và ô số.",
     "Nhiều bảng mã tiếng Việt: ngoài Unicode còn có TCVN3 (ABC), VNI Windows, VPS, VISCII, VIQR, Windows CP 1258, NCR, Unicode tổ hợp, để soạn tiếp các văn bản cũ; đổi ngay ở menu khay.",
+    "Công cụ chuyển mã văn bản: đổi một đoạn văn giữa 10 bảng mã (Unicode, TCVN3, VNI, VPS, VISCII, VIQR…), mở từ menu khay.",
     "Tự kiểm tra bản mới và cập nhật an toàn.",
     "Gửi góp ý ngay trong ứng dụng, không cần tài khoản.",
     "Cài và gỡ gọn gàng, không để lại dấu vết."
@@ -188,7 +189,6 @@ vi:{
   devFeat:[
     "Giao diện tiếng Việt và tiếng Anh, sau đó thêm giao diện bằng mỗi ngôn ngữ mới.",
     "Bộ cài có trình hướng dẫn: chọn ngôn ngữ và bộ gõ mặc định ngay khi cài.",
-    "Công cụ chuyển mã: đổi văn bản giữa các bảng mã ngay trong bộ nhớ tạm (clipboard).",
     "Gõ tắt và thay thế văn bản."
   ],
   vpTitle:"Gõ Việt và Pāli không xung đột",
@@ -251,7 +251,7 @@ vi:{
     "Nếu hiện khung xanh \"Windows đã bảo vệ máy tính của bạn\", bấm dòng chữ \"Thông tin thêm\".",
     "Bấm nút \"Vẫn chạy\" vừa hiện ra.",
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
-    "Làm theo các bước trên màn hình. Cài xong, biểu tượng bánh xe Pháp của DhammaKey hiện ở khay hệ thống, góc dưới bên phải."
+    "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
   ],
   instSafe:"Chỉ làm như trên với tệp tải từ dhammaware.org. Tệp DhammaKey từ nơi khác có thể đã bị sửa đổi.",
   instWinT:"Windows (Intel, AMD và chip ARM)",
@@ -311,7 +311,11 @@ vi:{
   log:[
     {v:"cur", items:[
       "Phím tắt Control + Shift + Cách chuyển qua lại giữa gõ tiếng Việt và gõ tiếng Anh, dùng giống nhau trên Windows, macOS và Linux (Control + ` vẫn dùng được). Tên phím tắt ghi ở phần “Kiểu gõ tiếng Việt” và trang “Phím tắt”. Menu khay bỏ mục “Tắt – gõ tiếng Anh”.",
-      "Windows: biểu tượng bánh xe Pháp thay hẳn biểu tượng “m.” ở ô chọn bộ gõ cạnh đồng hồ.",
+      "Windows: Hub DhammaWare, biểu tượng bánh xe Pháp ở khay hệ thống, là cửa vào DhammaKey, DhammaPāṭha, DhammaSadda và kiểm tra cập nhật. Ẩn được bằng mục “Ẩn biểu tượng Hub”.",
+      "Windows: bộ cài từng bước (Chào và Giấy phép, Đang cài, Xong); trang cuối có ô chạy Hub DhammaWare cùng Windows. Gỡ DhammaKey thì bỏ luôn Hub và dòng tự chạy của nó.",
+      "Windows: công cụ chuyển mã văn bản (mục “Chuyển mã văn bản…” ở menu khay): chọn bảng mã nguồn và đích trong 10 bảng mã (Unicode, TCVN3, VNI, VPS, VISCII, VIQR, CP 1258, NCR…), bấm Chuyển rồi chép kết quả. Chữ Pāli giữ nguyên.",
+      "Windows: biểu tượng khay là phím ṃ mang chữ của bộ gõ đang dùng: Vi (tiếng Việt), Pā (Pāli), EN (gõ tiếng Anh), Vi nền đỏ khi có bộ gõ khác xung đột. Bánh xe Pháp cam để dành cho Hub DhammaWare.",
+      "Windows: chữ trong Bảng điều khiển to hơn (12pt), cửa sổ rộng hơn cho vừa. Thông báo “Kiểm tra cập nhật” có dòng “Bấm để cập nhật” khi có bản mới.",
       "Popup báo đổi kiểu gõ và thông báo “Kiểm tra cập nhật” cùng một vị trí, một kiểu: kính mờ tím, bo bốn góc.",
       "Hộp “Về DhammaKey”: logo nhỏ lại; dòng nhãn hiệu thêm DhammaSadda™; dòng Copyright canh giữa, nằm riêng bên dưới.",
       "macOS: Bảng điều khiển chỉ mở một cửa sổ; mở lần nữa thì đưa cửa sổ đang có lên trước. Trình cài 6 trang; lệnh cài một dòng trong Terminal.",
@@ -363,7 +367,7 @@ vi:{
   roadLead:"Mỗi khi một tính năng ra mắt, nó được chuyển từ “Đang phát triển” sang “Đang có”.",
   road:[
     {g:"0", s:"done", t:"Lõi bộ gõ", d:"Xong (0.1)."},
-    {g:"1", s:"doing", t:"Windows", list:["Việt + Pāli, Bảng điều khiển, cập nhật, góp ý (0.2 – 0.3)","Giao diện Anh – Việt, bộ cài có trình hướng dẫn (0.4.0)","Bảo vệ ô mật khẩu (0.3.29)","Bảng mã cũ TCVN3, VNI, VIQR (0.3.20)","Công cụ chuyển mã, gõ tắt (0.5.x)"]},
+    {g:"1", s:"doing", t:"Windows", list:["Việt + Pāli, Bảng điều khiển, cập nhật, góp ý (0.2 – 0.3)","Giao diện Anh – Việt, bộ cài có trình hướng dẫn (0.4.0)","Bảo vệ ô mật khẩu (0.3.29)","Bảng mã cũ TCVN3, VNI, VIQR (0.3.20)","Công cụ chuyển mã văn bản (0.4.1)","Gõ tắt (0.5.x)"]},
     {g:"2", s:"doing", t:"macOS, Linux", list:["macOS: bản thử nghiệm (Beta), bộ cài đã ký số và công chứng với Apple (0.4.1)","Linux (IBus): bản đầu thử nghiệm (Beta) (0.4.0)"]},
     {g:"3", s:"soon", t:"Sanskrit chữ Devanāgarī, Pāli đa văn tự, Miến Điện, Thái, Hàn", d:"Kèm giao diện Miến, Thái, Hàn.", vision:"Người học Pāli ở Myanmar, Thái Lan, Sri Lanka, Ấn Độ sẽ dùng chung một bộ gõ để chép Tam Tạng bằng chính thứ chữ của mình."},
     {g:"4", s:"soon", t:"Trung, Nhật, Hán Nôm", d:"Kèm giao diện Trung giản thể, phồn thể và Nhật."},
@@ -631,6 +635,7 @@ en:{
     "Starts with Windows (can be turned off).",
     "Password field protection: tone marks switch off by themselves in password fields, browser address bars, command windows, email and number fields.",
     "Legacy Vietnamese encodings besides Unicode: TCVN3 (ABC), VNI Windows, VPS, VISCII, VIQR, Windows CP 1258, NCR, combining Unicode, to keep editing older documents; switch right from the tray menu.",
+    "Text conversion tool: convert a passage between 10 encodings (Unicode, TCVN3, VNI, VPS, VISCII, VIQR…), opened from the tray menu.",
     "Checks for new versions and updates safely.",
     "Send feedback from inside the app, no account needed.",
     "Clean install and uninstall, nothing left behind."
@@ -645,7 +650,6 @@ en:{
   devFeat:[
     "Interface in Vietnamese and English, then in each new language.",
     "Installer with a setup guide: choose the language and default keyboard while installing.",
-    "Encoding converter: convert text between encodings right in the clipboard.",
     "Abbreviations and text replacement."
   ],
   vpTitle:"Vietnamese and Pāli, without conflict",
@@ -707,7 +711,7 @@ en:{
     "If a blue \"Windows protected your PC\" box appears, click \"More info\".",
     "Click the \"Run anyway\" button that appears.",
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
-    "Follow the steps on screen. When done, DhammaKey's Dhamma wheel icon appears in the system tray, bottom right."
+    "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
   ],
   instSafe:"Only do this for files downloaded from dhammaware.org. A DhammaKey file from anywhere else may have been altered.",
   instWinT:"Windows (Intel, AMD and ARM chips)",
@@ -766,7 +770,11 @@ en:{
   log:[
     {v:"cur", items:[
       "The shortcut Control + Shift + Space switches between Vietnamese and English typing, the same on Windows, macOS and Linux (Control + ` still works). The shortcut is named in the “Vietnamese typing” section and on the Shortcuts page. The tray menu no longer has “Off – type English”.",
-      "Windows: the Dhamma wheel fully replaces the “m.” icon in the input indicator next to the clock.",
+      "Windows: the DhammaWare Hub, a Dhamma wheel icon in the system tray, opens DhammaKey, DhammaPāṭha, DhammaSadda and checks for updates. It can be hidden with “Hide the Hub icon”.",
+      "Windows: a step-by-step installer (Welcome and License, Installing, Finish); the last page has a box to run the DhammaWare Hub with Windows. Uninstalling DhammaKey also removes the Hub and its startup entry.",
+      "Windows: a text conversion tool (“Convert text…” in the tray menu): pick the source and target among 10 encodings (Unicode, TCVN3, VNI, VPS, VISCII, VIQR, CP 1258, NCR…), click Convert, then copy the result. Pāli letters are kept.",
+      "Windows: the tray icon is the ṃ key carrying the active mode: Vi (Vietnamese), Pā (Pāli), EN (English typing), Vi on red when another keyboard conflicts. The orange Dhamma wheel is kept for the DhammaWare Hub.",
+      "Windows: larger text in the control panel (12pt), with a wider window to fit. The “Check for updates” notice shows “Click to update” when a new version is available.",
       "The typing-mode popup and the “Check for updates” notice share one position and one style: frosted purple glass with four rounded corners.",
       "“About DhammaKey” box: smaller logo; the trademark line now includes DhammaSadda™; the Copyright line is centred on its own line below.",
       "macOS: the control panel opens a single window; opening it again brings the existing window to the front. A 6-page installer; a one-line Terminal install command.",
@@ -817,7 +825,7 @@ en:{
   roadLead:"When a feature ships, it moves from “In development” to “Available now”.",
   road:[
     {g:"0", s:"done", t:"Input engine core", d:"Done (0.1)."},
-    {g:"1", s:"doing", t:"Windows", list:["Vietnamese + Pāli, control panel, updates, feedback (0.2 – 0.3)","English–Vietnamese interface, guided installer (0.4.0)","Password field protection (0.3.29)","Legacy encodings TCVN3, VNI, VIQR (0.3.20)","Encoding converter, abbreviations (0.5.x)"]},
+    {g:"1", s:"doing", t:"Windows", list:["Vietnamese + Pāli, control panel, updates, feedback (0.2 – 0.3)","English–Vietnamese interface, guided installer (0.4.0)","Password field protection (0.3.29)","Legacy encodings TCVN3, VNI, VIQR (0.3.20)","Text conversion tool (0.4.1)","Abbreviations (0.5.x)"]},
     {g:"2", s:"doing", t:"macOS, Linux", list:["macOS: test version (Beta), installer signed and notarized by Apple (0.4.1)","Linux (IBus): first test version (Beta) (0.4.0)"]},
     {g:"3", s:"soon", t:"Sanskrit in Devanāgarī, Pāli in many scripts, Myanmar, Thai, Korean", d:"With Myanmar, Thai and Korean interfaces.", vision:"Pāli students in Myanmar, Thailand, Sri Lanka and India will share one keyboard to copy the Tipiṭaka in their own scripts."},
     {g:"4", s:"soon", t:"Chinese, Japanese, Hán Nôm", d:"With Simplified and Traditional Chinese and Japanese interfaces."},
@@ -1434,7 +1442,7 @@ function vLog(){
    Chưa đủ thì để trống. Thêm tính năng mới: thêm một dòng vào list (VI và EN) và một điều kiện vào ROAD_REQ cùng vị trí. */
 const WIN = ["dhammakey"], MAC = ["dhammakey-mac-x64","dhammakey-mac-arm64"], LIN = ["dhammakey-linux-x64","dhammakey-linux-arm64"];
 const ROAD_REQ = {
-  "1": [[WIN,"0.2"],[WIN,"0.4.0"],[WIN,"0.3.29"],[WIN,"0.3.20"],[WIN,"0.5.0"]],
+  "1": [[WIN,"0.2"],[WIN,"0.4.0"],[WIN,"0.3.29"],[WIN,"0.3.20"],[WIN,"0.4.1"],[WIN,"0.5.0"]],
   "2": [[MAC,"0.4.1"],[LIN,"0.4.0"]]
 };
 function verGe(a, b){
