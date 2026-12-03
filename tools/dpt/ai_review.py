@@ -9,6 +9,7 @@
 # Chạy: python3 tools/dpt/ai_review.py <tệp cộng dồn đề nghị> [tệp thẩm tra cũ] [số hàng tối đa]
 # Biến môi trường: ANTHROPIC_API_KEY, REVIEW_MODEL (claude-opus-5-5 mặc định, hoặc claude-sonnet-5-5), DPT_AI_MAX_USD (mặc định 3).
 # Đầu ra: dpt-ai-tham-tra.json (cộng dồn), dpt-ai-tham-tra.md (bảng trình Sư).
+import re
 import json, os, random, sys, time
 
 import ai_claude
@@ -101,9 +102,11 @@ def main():
             print(sutta, row, f"lỗi gọi Opus: {e}", flush=True); continue
         usd = ai_claude.cost(model, u["in"], u["out"]); spent += usd
         idmap = {str(k): n for k, n in enumerate(names, 1)}
-        verdicts = {idmap.get(c["id"], c["id"]): {"verdict": c["verdict"], "problems": c["problems"]} for c in ans["candidates"]}
+        # Mô hình có khi trả "Proposal 1" thay cho "1": chỉ lấy chữ số.
+        pid = lambda x: (re.search(r"\d+", str(x)) or [str(x)])[0]
+        verdicts = {idmap.get(pid(c["id"]), c["id"]): {"verdict": c["verdict"], "problems": c["problems"]} for c in ans["candidates"]}
         out.append({"sutta": sutta, "row": row, "models": names, "reviewer": m, "asked": time.strftime("%Y-%m-%d %H:%M"),
-                    "verdicts": verdicts, "best": idmap.get(ans["best"], "không bản nào"), "pairs": ans["pairs"],
+                    "verdicts": verdicts, "best": idmap.get(pid(ans["best"]), "không bản nào"), "pairs": ans["pairs"],
                     "confidence": ans["confidence"], "note": ans["note"], "segments": base["segments"],
                     "sentences": base["sentences"], "tokens_in": u["in"], "tokens_out": u["out"], "review": "chờ duyệt"})
         print(sutta, row, {n: v["verdict"] for n, v in verdicts.items()}, f"tốt hơn: {out[-1]['best']}",
