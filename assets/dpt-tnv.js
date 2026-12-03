@@ -357,7 +357,9 @@
     if (!me) {
       if (inviteCode) return showRegister(true);
       show('v-join'); show('join-contact', !signupOpen);
-      $('contact-btn').href = 'mailto:contact@dhammaware.org?subject=' + encodeURIComponent(L().mail_subj) + '&body=' + encodeURIComponent(L().mail_body);
+      // Mã phần trăm viết chữ thường (%c3%a0): ứng dụng Yahoo Mail trên Android đọc sai %C3, %A0... (chữ hoa), làm hỏng tiếng Việt, chữ Pāli.
+      var enc = function (x) { return encodeURIComponent(x).replace(/%[0-9A-F]{2}/g, function (m) { return m.toLowerCase(); }); };
+      $('contact-btn').href = 'mailto:contact@dhammaware.org?subject=' + enc(L().mail_subj) + '&body=' + enc(L().mail_body);
       show('v-login'); mountTurnstile($('f-login'));
       if (signupOpen) {
         await showRegister(false);
