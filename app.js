@@ -447,7 +447,7 @@ vi:{
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
   legalShort:"Chính sách bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành, trong đó có DhammaKey.",
-  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ.",
+  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3).",
   legalConsent:"Đổi lựa chọn về Google Analytics",
   legal:[
     ["",[
@@ -466,7 +466,8 @@ vi:{
       ["Nhà cung cấp dịch vụ:", "Cloudflare (máy chủ, thống kê không cookie, cơ sở dữ liệu tình nguyện viên), Brevo (gửi thư đăng nhập), Google (Google Analytics khi đã đồng ý) và Google, Microsoft, Yahoo, Facebook (khi tình nguyện viên chọn đăng nhập bằng tài khoản của hãng ấy). Không bên nào nhận dữ liệu cho mục đích quảng cáo."]]],
     ["3. Bộ gõ DhammaKey",[
       ["Không ghi lại nội dung gõ:", "DhammaKey xử lý phím gõ ngay trên máy. Ứng dụng không ghi, không lưu và không gửi đi bất cứ nội dung nào được gõ."],
-      ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới."],
+      ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới. Ứng dụng tự kiểm tra bản mới 7 ngày một lần."],
+      ["Thống kê:", "Lượt tải bộ cài và lượt kiểm tra bản mới được đếm theo loại máy, hệ điều hành và số phiên bản, để cải thiện hiệu năng về sau. Không ghi lại người dùng, không lưu địa chỉ IP."],
       ["Góp ý:", "Góp ý trong ứng dụng được gửi qua Google Forms và chỉ gồm những gì người góp ý tự điền."]]],
     ["4. Tình nguyện viên DhammaPāṭha",[
       ["Không vô danh:", "Đọc kinh không cần tài khoản. Gửi một chỗ sửa, dù chỉ một chữ, thì cần tài khoản tình nguyện viên; sửa đổi vô danh không được nhận. Lý do: chỗ sửa được chấp nhận trở thành một phần của bản kinh công khai, nên phải truy nguyên được ai sửa và dựa trên điều gì."],
@@ -894,7 +895,7 @@ en:{
   legalT:"Privacy Policy & Terms of Use",
   legalShort:"Privacy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare, including DhammaKey.",
-  legalFrom:"Version 2 · Effective from 1 December 2026 · Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses.",
+  legalFrom:"Version 2 · Effective from 1 December 2026 · Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3).",
   legalConsent:"Change Google Analytics choice",
   legal:[
     ["",[
@@ -913,7 +914,8 @@ en:{
       ["Service providers:", "Cloudflare (hosting, cookieless statistics, the volunteer database), Brevo (sign-in emails), Google (Google Analytics, with consent) and Google, Microsoft, Yahoo, Facebook (when a volunteer chooses to sign in with that provider). None of them receives data for advertising."]]],
     ["3. The DhammaKey keyboard",[
       ["Typing is never recorded:", "DhammaKey processes keystrokes on the device itself. The app does not record, store or send anything that is typed."],
-      ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version."],
+      ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version. The app checks for new versions on its own once every 7 days."],
+      ["Statistics:", "Installer downloads and update checks are counted by device type, operating system and version, to improve performance in the future. Users are not recorded and IP addresses are not stored."],
       ["Feedback:", "Feedback sent from the app goes through Google Forms and contains only what the sender enters."]]],
     ["4. DhammaPāṭha volunteers",[
       ["Not anonymous:", "Reading needs no account. Submitting a correction, even of a single letter, requires a volunteer account; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it must be possible to trace who made it and on what basis."],

@@ -14,11 +14,15 @@ import {
   canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS,
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
+import { countAndPass, deviceSummary } from './dem-may.js';
 
 const PREFIX = '/api/dpt';
 
 export default {
   async fetch(request, env, ctx) {
+    // Đếm máy dùng DhammaKey (latest.json, tải bộ cài): đếm xong trả tệp tĩnh như cũ (src/dem-may.js).
+    const passed = countAndPass(request, env, ctx);
+    if (passed) return passed;
     try {
       return await route(request, env, ctx);
     } catch (e) {
@@ -652,7 +656,7 @@ async function overview(env, now) {
       WHERE f.resolved_at IS NULL ORDER BY f.created_at DESC LIMIT 100`).all()).results;
   const helpful = await helpfulSummary(env, now, 7);
   return {
-    stats, flags, helpful, progress: await adminProgress(env),
+    stats, flags, helpful, progress: await adminProgress(env), devices: await deviceSummary(env, now),
     eligible: volunteers.filter(v => v.role === 'ra_soat' && v.status === 'active' && v.k16.eligible).map(v => ({ id: v.id, name: v.display_name, k16: v.k16 })),
     volunteers,   // không có email: Quản trị không cần liên hệ riêng
   };
