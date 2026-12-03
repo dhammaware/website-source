@@ -344,6 +344,16 @@ async function phaseA() {
   assert.equal(h1.yes, 2); assert.equal(h1.no, 0);
   assert.equal(Object.keys(h1).sort().join(','), 'no,page,yes'); ok('nút giúp ích: chỉ đếm theo trang, chặn trang lạ và nơi gọi lạ');
 
+  // Khung "Liên hệ để tham gia": không cần đăng nhập, kiểm tên và email, chặn nơi gọi lạ, Quản trị chỉ thấy số đếm.
+  assert.equal((await call('/lien-he', { body: { display_name: 'Diệu Tâm', email: 'dt@vi-du.org', note: 'Biết Pāli', turnstile: 'x' } })).status, 200);
+  assert.equal((await call('/lien-he', { body: { display_name: 'Diệu Tâm', email: 'khong-phai-email', turnstile: 'x' } })).data.error, 'email_invalid');
+  assert.equal((await call('/lien-he', { body: { display_name: 'a', email: 'dt@vi-du.org', turnstile: 'x' } })).data.error, 'name_short');
+  assert.equal((await call('/lien-he', { body: { display_name: 'Diệu Tâm', email: 'dt@vi-du.org', note: 'x'.repeat(1001), turnstile: 'x' } })).status, 400);
+  assert.equal((await call('/lien-he', { body: { display_name: 'Diệu Tâm', email: 'dt@vi-du.org', turnstile: 'x' }, origin: 'https://evil.example' })).status, 403);
+  const lov = await call('/admin/overview', { cookie: admin });
+  assert.equal(lov.data.stats.lien_he_week, 1); assert.equal(lov.data.stats.lien_he_unmailed, 0);
+  assert.ok(!JSON.stringify(lov.data).includes('dt@vi-du.org')); ok('khung liên hệ: lưu, chuyển thư, kiểm tên và email, Quản trị không thấy email');
+
   const out = await call('/logout', { cookie: admin2 });
   assert.equal((await call('/me', { method: 'GET', cookie: admin2 })).data.user, null); ok('đăng xuất');
 }

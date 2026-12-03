@@ -39,3 +39,8 @@
   ! Referrer-Policy
   Referrer-Policy: no-referrer
   Cache-Control: no-cache
+
+# Thư mời DhammaPāṭha: khung "Liên hệ để tham gia" dùng Turnstile (chống máy) như trang tình nguyện viên.
+/dpt/thu-moi/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'

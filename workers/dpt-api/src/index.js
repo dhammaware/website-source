@@ -64,6 +64,8 @@ async function route(request, env) {
 
   // Nút "Có giúp ích không?" (bài kinh, mục từ): ai cũng bấm được, không cần đăng nhập, chỉ cộng số đếm.
   if (path === '/helpful') return helpful(request, env, body, now);
+  // Khung "Liên hệ để tham gia" (thư mời, Việc của bạn): ai cũng gửi được, có Turnstile và giới hạn số lần.
+  if (path === '/lien-he') return lienHe(request, env, body, now);
 
   switch (path) {
     case '/login': return login(request, env, body, now);
@@ -101,6 +103,42 @@ async function route(request, env) {
     return json({ ok: true });
   }
   return fail(404, 'not_found');
+}
+
+// ---------- Khung "Liên hệ để tham gia" ----------
+// Thay liên kết mailto (ứng dụng thư trên máy tính bắt thiết lập tài khoản, Yahoo Mail Android đọc sai mã):
+// người gửi ghi tên hiển thị, email, đôi lời; máy chủ chuyển một thư tới contact@ (ô Trả lời là email người gửi)
+// và lưu một bản trong `lien_he` phòng khi thư không tới. Không ghi email ra nhật ký.
+export async function lienHe(request, env, body, now) {
+  const ip = clientIp(request);
+  await rateLimit(env, await hmac(env.RATE_PEPPER || '', 'lien-he:' + ip), 5, 3600 * 1000, now);
+  const n = checkDisplayName(body.display_name);
+  if (!n.ok) return fail(400, n.code);
+  const e = checkEmail(body.email);
+  if (!e.ok) return fail(400, e.code);
+  const note = clip(body.note, 1000);
+  const lang = body.lang === 'en' ? 'en' : 'vi';
+  await verifyTurnstile(env, body.turnstile, ip);
+  const row = await env.DB.prepare(
+    'INSERT INTO lien_he (created_at, display_name, email, note, lang) VALUES (?, ?, ?, ?, ?) RETURNING id')
+    .bind(now, n.name, e.email, note, lang).first();
+  const text = [
+    'Có người xin tham gia rà soát DhammaPāṭha (khung Liên hệ trên dhammaware.org).', '',
+    `Tên hiển thị muốn dùng: ${n.name}`,
+    `Email: ${e.email}`,
+    `Ngôn ngữ trang: ${lang === 'en' ? 'tiếng Anh' : 'tiếng Việt'}`, '',
+    'Đôi lời:', note || '(không ghi)', '',
+    'Bấm Trả lời để viết thẳng cho người này.',
+  ].join('\n');
+  let mailed = false;
+  try {
+    const r = await sendMail(env, env.CONTACT_TO || 'contact@dhammaware.org', `Tham gia rà soát DhammaPāṭha: ${n.name}`, text, e.email);
+    mailed = !!(r && (r.sent || r.dev));
+  } catch (err) {
+    console.log('lien_he_mail_failed', err && err.code);   // thư không tới vẫn còn bản lưu; không ghi email
+  }
+  if (mailed) await env.DB.prepare('UPDATE lien_he SET mailed = 1 WHERE id = ?').bind(row.id).run();
+  return json({ ok: true });
 }
 
 // ---------- Nút "Có giúp ích không?" ----------
@@ -650,6 +688,9 @@ async function overview(env, now) {
     pending_reviews: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'pending'"),
     tasks_open: await q("SELECT COUNT(*) AS n FROM tasks WHERE status != 'done'"),
     tasks_done: await q("SELECT COUNT(*) AS n FROM tasks WHERE status = 'done'"),
+    // Khung Liên hệ: chỉ số đếm (thư đã về contact@); lien_he_unmailed > 0 nghĩa là có thư chưa chuyển được.
+    lien_he_week: await q('SELECT COUNT(*) AS n FROM lien_he WHERE created_at > ?', week),
+    lien_he_unmailed: await q('SELECT COUNT(*) AS n FROM lien_he WHERE mailed = 0'),
   };
   const flags = (await env.DB.prepare(
     `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
@@ -732,6 +773,7 @@ async function housekeeping(env, now) {
     env.DB.prepare('DELETE FROM login_tokens WHERE expires_at < ?').bind(now - DAY_MS),
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM oauth_states WHERE expires_at < ?').bind(now),
+    env.DB.prepare('DELETE FROM lien_he WHERE created_at < ?').bind(now - 90 * DAY_MS),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE status = 'claimed' AND claim_expires < ?").bind(now, now),
   ]);
 }
