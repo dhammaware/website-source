@@ -1,0 +1,698 @@
+# Từ điển tên riêng, địa danh cho bộ rà chữ DhammaPāṭha (tools/dpt/fix_words.py). Máy dựng bằng tools/dpt/ten_rieng.py.
+# trang_thai: duyet = Sư duyệt, sửa ở mọi bài | may = máy có bằng chứng chắc, sửa ở mọi bài | cho = gợi ý, chỉ đánh dấu | di-ban = dị bản của ấn bản khác, chỉ đánh dấu | giu = không đụng
+# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su.
+viet	pali	loai	trang_thai	so_lan	bai	nguon	ghi_chu
+Abhassarà	Ābhassarā		may	2	dn15,dn33	may	sửa theo bản Pāli ở nhiều bài
+Abhibhù	Abhibhū		may	7	an3.80,dn14,mn1	may	sửa theo bản Pāli ở nhiều bài
+Aciravatì	Aciravatī	noi	may	9	an10.15,an6.62,an7.66,an8.19,sn13.4	may	sửa theo bản Pāli ở nhiều bài
+Aciravatii	Aciravatī	noi	may	3	sn13.3,sn56.53,sn56.54	may	lỗi gõ
+Aciiravatii	Acīravatī	noi	may	2	sn45.92-95,sn45.96	may	lỗi gõ
+Aggàlava	Aggāḷava		may	2	an8.23,an8.24	may	sửa theo bản Pāli ở nhiều bài
+Ajàtasattu	Ajātasattu		may	11	an4.188,an7.22	may	sửa theo bản Pāli ở nhiều bài
+Akaniṭṭḥa	Akaniṭṭha		may	1	dn21	may	lỗi gõ
+Alāra	Āḷāra		may	86	dn16,mn100,mn26,mn36,mn85	may	sửa theo bản Pāli ở nhiều bài
+Alava	Āḷava		may	3	sn10.12,sn17.23	may	sửa theo bản Pāli ở nhiều bài
+Alavaka	Āḷavaka		may	2	an1.248-257,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Alavì	Āḷavī		may	47	an3.35,an8.23,an8.24	may	sửa theo bản Pāli ở nhiều bài
+Ambalatthikà	Ambalaṭṭhikā		may	16	dn1,dn16,dn5	may	sửa theo bản Pāli ở nhiều bài
+Ananda	Ānanda		may	882	an1.219-234,an10.1,an10.115,an10.22,an10.39…	may	sửa theo bản Pāli ở nhiều bài
+Anàthapindika	Anāthapiṇḍika		may	103	an1.1-10,an1.248-257,an10.1,an10.30,an10.50…	may	sửa theo bản Pāli ở nhiều bài
+Anathapindika	Anāthapiṇḍika		may	4	an10.75,an3.109	may	sửa theo bản Pāli ở nhiều bài
+Angìrasa	Aṅgīrasa		may	5	an5.192,an5.195,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Angirasa	Aṅgīrasa		may	10	dn13,dn3,dn32,mn95,mn99	may	sửa theo bản Pāli ở nhiều bài
+Anguttarapa	Aṅguttarāpa		may	12	mn54,mn66,mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Annabhàra	Annabhāra		may	2	an4.185,an4.30	may	sửa theo bản Pāli ở nhiều bài
+Annàsi	Aññāsi		may	3	sn8.9	may	chữ ghép trong bản Pāli
+Anuràdha	Anurādha		may	42	sn22.86,sn44.2	may	sửa theo bản Pāli ở nhiều bài
+Asurà	Asurā		may	42	an8.19,an8.20,an9.39,dn21	may	sửa theo bản Pāli ở nhiều bài
+Atthaka	Aṭṭhaka		may	10	an11.16,an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Bàhuraggi	Bāhuraggi		may	2	sn1.50,sn2.24	may	sửa theo bản Pāli ở nhiều bài
+Bàrànasi	Bārāṇasi		may	4	an3.128,an6.28,an6.60,an6.61	may	sửa theo bản Pāli ở nhiều bài
+Bārānasī	Bārāṇasī		may	17	dn16,dn17,sn22.122,sn22.127,sn22.128…	may	sửa theo bản Pāli ở nhiều bài
+Bàrànasii	Bārāṇasī		may	1	sn35.232	may	lỗi gõ
+Barànasi	Bārāṇasi		may	2	sn4.4,sn44.3	may	sửa theo bản Pāli ở nhiều bài
+Bàranasi	Bārāṇasi		may	2	sn44.4,sn44.5	may	sửa theo bản Pāli ở nhiều bài
+Bhaddà	Bhaddā		may	19	an1.235-247,an5.50,dn21	may	sửa theo bản Pāli ở nhiều bài
+Bhàradvàja	Bhāradvāja		may	4	an1.188-197,an5.192,an7.52	may	chữ ghép trong bản Pāli
+Bharadvāja	Bhāradvāja		may	116	dn13,dn27,dn3,dn32,sn35.127…	may	sửa theo bản Pāli ở nhiều bài
+Bhesakalà	Bhesakaḷā		may	6	an4.55,an7.61,an8.30,sn35.131	may	sửa theo bản Pāli ở nhiều bài
+Bhesakala	Bhesakaḷa		may	2	an8.30,an8.48	may	sửa theo bản Pāli ở nhiều bài
+Bhuuri	Bhūri		may	1	sn55.67	may	lỗi gõ
+Bojjhà	Bojjhā		may	4	an8.45,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Brahmà	Brahmā		may	7	dn11	may	chữ ghép trong bản Pāli
+Campà	Campā		may	38	an10.94,an7.52,an8.10,dn16,dn17…	may	sửa theo bản Pāli ở nhiều bài
+Canda	Caṇḍa		may	1	dn32	may	chữ ghép trong bản Pāli
+Canki	Caṅki		may	34	dn13,mn95,mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Ciravàsii	Ciravāsī		may	8	sn42.11	may	lỗi gõ
+Ciita	Cīta		may	1	sn41.10	may	lỗi gõ
+Cundì	Cundī		may	10	an5.32,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Dhàna	Dhāna		may	1	an1.209-218	may	chữ ghép trong bản Pāli
+Dhananjani	Dhanañjāni		may	87	mn100,mn97	may	sửa theo bản Pāli ở nhiều bài
+Diighalatthi	Dīghalaṭṭhi		may	3	sn2.13	may	lỗi gõ
+Durasada	Durāsada		may	2	mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Ekapundarika	Ekapuṇḍarīka		may	4	mn71,mn88	may	sửa theo bản Pāli ở nhiều bài
+Gaggarà	Gaggarā		may	6	an10.81,an10.94,an8.10,sn8.11	may	sửa theo bản Pāli ở nhiều bài
+Gàmiya	Gāmiya		may	2	sn2.30	may	chữ ghép trong bản Pāli
+Ganaka	Gaṇaka		may	5	mn107	may	chữ ghép trong bản Pāli
+Gandhàrà	Gandhārā		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Gangà	Gaṅgā		may	5	dn16,sn13.3,sn13.4,sn35.241	may	sửa theo bản Pāli ở nhiều bài
+Ghosità	Ghositā		may	2	an3.72,sn35.127	may	sửa theo bản Pāli ở nhiều bài
+Gijjhakùta	Gijjhakūṭa	noi	may	42	an3.64,an3.91,an4.185,an4.188,an4.68…	may	sửa theo bản Pāli ở nhiều bài
+Gijjhakūta	Gijjhakūṭa	noi	may	7	mn116,mn14,mn144,mn29,mn74…	may	sửa theo bản Pāli ở nhiều bài
+Gijjhakuuta	Gijjhakūṭa	noi	may	6	sn10.2,sn15.10,sn22.87,sn48.58	may	lỗi gõ
+Ginjakàvasatha	Giñjakāvasatha		may	5	an6.20,an8.73,an8.74,dn16,dn18	may	sửa theo bản Pāli ở nhiều bài
+Godhà	Godhā		may	23	sn55.23,sn55.39	may	sửa theo bản Pāli ở nhiều bài
+Gosinga	Gosiṅga		may	45	an10.72,mn31,mn32	may	sửa theo bản Pāli ở nhiều bài
+Gotamì	Gotamī		may	45	an1.235-247,an8.51,an8.53,sn5.3	may	chữ ghép trong bản Pāli
+Hàliddikàni	Hāliddikāni		may	8	sn22.3,sn22.4,sn35.130	may	sửa theo bản Pāli ở nhiều bài
+Hatthipàla	Hatthipāla		may	3	an6.54,an7.73	may	sửa theo bản Pāli ở nhiều bài
+Icchànangala	Icchānaṅgala		may	22	an6.42,an8.86,sn54.11,sn54.12	may	sửa theo bản Pāli ở nhiều bài
+Indakuuta	Indakūṭa	noi	may	1	sn10.1	may	lỗi gõ
+Isidattà	Isidattā		may	22	sn41.2,sn41.3	may	sửa theo bản Pāli ở nhiều bài
+Issukii	Issukī		may	1	sn37.7	may	lỗi gõ
+Jàlinii	Jālinī		may	2	sn9.6	may	lỗi gõ
+Jambudìpa	Jambudīpa	noi	may	12	an3.80,an9.21,dn14,dn16,dn26	may	sửa theo bản Pāli ở nhiều bài
+Jànussoni	Jāṇussoṇi		may	23	an10.119,an10.177,an2.11-20,an3.55,an3.59…	may	sửa theo bản Pāli ở nhiều bài
+Jānussoni	Jāṇussoṇi		may	16	mn27,mn4,mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Jivaka	Jīvaka		may	2	an1.248-257,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Jìvaka	Jīvaka		may	19	an8.26,dn2,mn55	may	sửa theo bản Pāli ở nhiều bài
+Jiivaka	Jīvaka		may	3	sn35.160,sn35.161	may	lỗi gõ
+Jotipàla	Jotipāla		may	3	an6.54,an7.73	may	sửa theo bản Pāli ở nhiều bài
+Kaccana	Kaccāna		may	1	an1.235-247	may	chữ ghép trong bản Pāli
+Kaccàna	Kaccāna		may	28	an2.32-41,an6.28	may	chữ ghép trong bản Pāli
+Kàlàmà	Kālāmā		may	43	an3.126,an3.65	may	sửa theo bản Pāli ở nhiều bài
+Kalandakanivapa	Kalandakanivāpa		may	11	mn125,mn144,mn151,mn24,mn58…	may	sửa theo bản Pāli ở nhiều bài
+Kàmabhù	Kāmabhū		may	16	sn35.233,sn41.5,sn41.6	may	sửa theo bản Pāli ở nhiều bài
+Kambojà	Kambojā		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Kancana	Kañcana		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Kankha	Kaṅkhā		may	1	an1.198-208	may	chữ ghép trong bản Pāli
+Kasssapa	Kassapa		may	1	sn16.1	may	lỗi gõ
+Kayikà	Kāyikā		may	4	dn11	may	chữ ghép trong bản Pāli
+Keniya	Keṇiya		may	60	mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Khandadeva	Khaṇḍadeva		may	2	sn1.50,sn2.24	may	sửa theo bản Pāli ở nhiều bài
+Khattiyà	Khattiyā		may	2	dn19,dn27	may	sửa theo bản Pāli ở nhiều bài
+Khemà	Khemā		may	14	an1.235-247,an2.130-140,an8.91-117,sn17.24,sn44.1	may	sửa theo bản Pāli ở nhiều bài
+Khiddàpadosikà	Khiḍḍāpadosikā		may	2	dn1,dn24	may	sửa theo bản Pāli ở nhiều bài
+Khujjuttarà	Khujjuttarā		may	5	an2.130-140,an4.176,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Kokanadà	Kokanadā		may	6	sn1.39,sn1.40	may	sửa theo bản Pāli ở nhiều bài
+Komàrabhacca	Komārabhacca		may	6	an1.248-257,an6.120-139,an8.26	may	sửa theo bản Pāli ở nhiều bài
+Konāgamana	Koṇāgamana		may	15	dn14,dn32,sn12.8,sn15.20	may	sửa theo bản Pāli ở nhiều bài
+Kosalà	Kosalā		may	10	an10.29,an10.30	may	sửa theo bản Pāli ở nhiều bài
+Kosambì	Kosambī		may	7	an5.100,an5.106,an5.159,an5.170,an7.43	may	sửa theo bản Pāli ở nhiều bài
+Kotigāma	Koṭigāma	noi	may	6	dn16,sn56.21	may	sửa theo bản Pāli ở nhiều bài
+Kotthika	Koṭṭhika		may	57	sn22.122,sn22.127,sn22.128,sn22.129,sn22.132…	may	chữ ghép trong bản Pāli
+Kukkuta	Kukkuṭa		may	6	an5.50,sn47.21,sn47.23	may	sửa theo bản Pāli ở nhiều bài
+Kumara	Kumāra		may	1	an1.209-218	may	chữ ghép trong bản Pāli
+Kunda	Kuṇḍa		may	1	an1.209-218	may	chữ ghép trong bản Pāli
+Kusinàrà	Kusinārā		may	59	an4.76,dn16,dn17,sn6.15	may	sửa theo bản Pāli ở nhiều bài
+Kutagarasala	Kūṭāgārasāla		may	4	mn105,mn108,mn71	may	sửa theo bản Pāli ở nhiều bài
+Kuutasimbali	Kūṭasimbali	noi	may	1	sn48.70	may	lỗi gõ
+Licchavì	Licchavī		may	39	an10.72,an4.196,an5.143,an5.194,an5.195…	may	sửa theo bản Pāli ở nhiều bài
+Licchavii	Licchavī		may	2	an4.193	may	lỗi gõ
+Macchà	Macchā		may	5	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Macchikàsanda	Macchikāsaṇḍa		may	13	sn41.2,sn41.3,sn41.4,sn41.5,sn41.6…	may	sửa theo bản Pāli ở nhiều bài
+Māgandiya	Māgaṇḍiya		may	3	mn75,sn22.3	may	sửa theo bản Pāli ở nhiều bài
+Maghavà	Maghavā		may	5	sn11.12,sn11.13,sn11.18,sn11.19,sn11.20	may	sửa theo bản Pāli ở nhiều bài
+Mahàcunda	Mahācunda		may	15	an10.24,an10.85,an6.17,an6.46	may	sửa theo bản Pāli ở nhiều bài
+Mahàkaccàna	Mahākaccāna		may	10	an1.188-197,an10.172,an10.26,an6.17,an6.26	may	sửa theo bản Pāli ở nhiều bài
+Mahàkassapa	Mahākassapa		may	6	an1.188-197,an10.86,an6.17	may	sửa theo bản Pāli ở nhiều bài
+Mahàmoggallàna	Mahāmoggallāna		may	46	an10.84,an4.195,an5.100,an6.17,an7.53…	may	sửa theo bản Pāli ở nhiều bài
+Mahamoggallana	Mahāmoggallāna		may	19	mn118,mn15,mn32,mn37,mn5…	may	sửa theo bản Pāli ở nhiều bài
+Mahànàma	Mahānāma		may	117	an1.248-257,an11.11,an11.12,an3.126,an3.73…	may	sửa theo bản Pāli ở nhiều bài
+Mahànama	Mahānāma		may	11	an5.58,an6.10	may	sửa theo bản Pāli ở nhiều bài
+Màhàpàjapati	Mahāpajāpati		may	1	an1.235-247	may	chữ ghép trong bản Pāli
+Mahàpajàpatì	Mahāpajāpatī		may	21	an8.51,an8.53	may	sửa theo bản Pāli ở nhiều bài
+Mahàsìhanàda	Mahāsīhanāda		may	1	dn8	may	chữ ghép trong bản Pāli
+Mahàvana	Mahāvana	noi	may	6	an4.193,an5.194,an5.195,an8.12,an8.44…	may	sửa theo bản Pāli ở nhiều bài
+Ma-hê-sa	Mahesa		may	1	dn19	may	chữ ghép trong bản Pāli
+Mahii	Mahī		may	7	sn13.3,sn45.92-95,sn45.96,sn56.53,sn56.54	may	lỗi gõ
+Mallà	Mallā		may	83	an3.70,an4.76,dn16,dn17,dn24…	may	sửa theo bản Pāli ở nhiều bài
+Mallikà	Mallikā		may	29	an4.197,an5.49,an8.91-117,sn3.16,sn3.8…	may	sửa theo bản Pāli ở nhiều bài
+Mànavà	Māṇavā		may	1	sn2.30	may	chữ ghép trong bản Pāli
+Mānava	Māṇava		may	1	sn2.30	may	chữ ghép trong bản Pāli
+Manopadosikà	Manopadosikā		may	2	dn1,dn24	may	sửa theo bản Pāli ở nhiều bài
+Mantāniputta	Mantāṇiputta		may	27	mn24,mn86,sn22.83	may	sửa theo bản Pāli ở nhiều bài
+Màradhamma	Māradhamma		may	2	sn23.12,sn23.23-33	may	sửa theo bản Pāli ở nhiều bài
+Matanga	Mātaṅga	noi	may	5	mn116,mn56	may	sửa theo bản Pāli ở nhiều bài
+Mendaka	Meṇḍaka		may	8	an5.33,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Migadaya	Migadāya		may	2	mn141,sn4.13	may	sửa theo bản Pāli ở nhiều bài
+Migadàya	Migadāya		may	2	sn22.133,sn22.134	may	sửa theo bản Pāli ở nhiều bài
+Migaramatu	Migāramātu		may	7	mn107,mn121,mn26,mn37,mn88	may	sửa theo bản Pāli ở nhiều bài
+Migaramatupasada	Migāramātupāsāda		may	2	mn109,mn110	may	sửa theo bản Pāli ở nhiều bài
+Migasàlà	Migasālā	noi	may	19	an10.75,an6.44	may	sửa theo bản Pāli ở nhiều bài
+Miiyati	Mīyati		may	1	sn23.1	may	lỗi gõ
+Moggallàna	Moggallāna		may	139	an4.167,an4.168,an4.234,an5.100,an6.34…	may	sửa theo bản Pāli ở nhiều bài
+Mogharàjà	Mogharājā		may	3	an1.219-234,sn1.34	may	sửa theo bản Pāli ở nhiều bài
+Moliya	Moḷiya		may	23	mn21,sn12.12,sn36.21	may	chữ ghép trong bản Pāli
+Moranivapa	Moranivāpa		may	4	mn77,mn79	may	sửa theo bản Pāli ở nhiều bài
+Nàgita	Nāgita		may	64	an5.30,an6.42,an8.86	may	sửa theo bản Pāli ở nhiều bài
+Nakulamàtà	Nakulamātā		may	4	an1.258-267,an8.48	may	sửa theo bản Pāli ở nhiều bài
+Nakulapità	Nakulapitā		may	4	an1.248-257,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Nalakapàna	Naḷakapāna		may	5	an10.67,an10.68	may	sửa theo bản Pāli ở nhiều bài
+Nalandà	Nāḷandā		may	13	dn1,dn11,dn16	may	sửa theo bản Pāli ở nhiều bài
+Nàlandà	Nāḷandā		may	11	dn28,sn16.11,sn42.6,sn42.7,sn42.8…	may	sửa theo bản Pāli ở nhiều bài
+Nālanda	Nāḷanda		may	20	mn56,sn35.126	may	sửa theo bản Pāli ở nhiều bài
+Nalerupucimanda	Naḷerupucimanda		may	2	an8.11,an8.19	may	sửa theo bản Pāli ở nhiều bài
+Nandà	Nandā		may	6	an1.235-247,dn16	may	sửa theo bản Pāli ở nhiều bài
+Nandamàtà	Nandamātā		may	1	an1.258-267	may	chữ ghép trong bản Pāli
+Nan-da-na	Nandana		may	1	an5.34	may	chữ ghép trong bản Pāli
+Nàtaputta	Nāṭaputta		may	5	an8.12,an9.38	may	sửa theo bản Pāli ở nhiều bài
+Nātaputta	Nāṭaputta		may	120	dn16,dn2,dn29,dn33,mn101…	may	sửa theo bản Pāli ở nhiều bài
+Nataputtta	Nāṭaputta		may	1	mn104	may	lỗi gõ
+Nàtaputtta	Nāṭaputta		may	1	sn42.9	may	lỗi gõ
+Neranjarà	Nerañjarā		may	9	an4.21,an4.22,sn4.1,sn4.2,sn4.24…	may	sửa theo bản Pāli ở nhiều bài
+Neranjara	Nerañjara		may	3	dn16,dn21,sn48.57	may	sửa theo bản Pāli ở nhiều bài
+Niganthà	Nigaṇṭhā		may	26	an3.70,an3.74,an4.195,an8.12,dn33…	may	sửa theo bản Pāli ở nhiều bài
+Nigantha	Nigaṇṭha		may	10	an4.195,an9.38	may	sửa theo bản Pāli ở nhiều bài
+Niganthaputta	Nigaṇṭhaputta		may	46	mn35,mn36	may	sửa theo bản Pāli ở nhiều bài
+Nivapa	Nivāpa		may	1	mn44	may	chữ ghép trong bản Pāli
+Paccaniika	Paccanīka		may	1	sn7.16	may	lỗi gõ
+Paccaniikasàta	Paccanīkasāta		may	4	sn7.16	may	lỗi gõ
+Pancakanga	Pañcakaṅga	noi	may	54	mn127,mn59,mn78,sn36.19	may	sửa theo bản Pāli ở nhiều bài
+Pancàlà	Pañcālā		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Pancàla	Pañcāla		may	8	dn32,sn21.7	may	chữ ghép trong bản Pāli
+Pancàlacanda	Pañcālacaṇḍa		may	4	an9.42,sn2.7	may	sửa theo bản Pāli ở nhiều bài
+Pancasikha	Pañcasikha		may	40	dn18,dn19,dn20,dn21,sn35.119	may	sửa theo bản Pāli ở nhiều bài
+Paniitam	Paṇītaṁ		may	1	sn43.14-43	may	lỗi gõ
+Pàràyana	Pārāyana		may	6	an3.32,an3.33,an7.53	may	sửa theo bản Pāli ở nhiều bài
+Pātaliputta	Pāṭaliputta		may	13	dn16,mn52,mn94,sn45.18,sn45.19…	may	sửa theo bản Pāli ở nhiều bài
+Patibhànakuuta	Paṭibhānakūṭa	noi	may	2	sn56.42	may	lỗi gõ
+Pàtimokkha	Pātimokkha		may	39	an10.17,an10.18,an10.31,an10.32,an10.33…	may	sửa theo bản Pāli ở nhiều bài
+Patisallàna	Paṭisallāna		may	2	sn35.100,sn56.2	may	sửa theo bản Pāli ở nhiều bài
+Pavārikamba	Pāvārikamba		may	4	dn11,dn16,mn56	may	sửa theo bản Pāli ở nhiều bài
+Pàvàrikamba	Pāvārikamba		may	4	sn35.126,sn42.6,sn42.7,sn42.8	may	sửa theo bản Pāli ở nhiều bài
+Pindola	Piṇḍola		may	1	an1.188-197	may	chữ ghép trong bản Pāli
+Pingiyàni	Piṅgiyāni		may	14	an5.194,an5.195	may	sửa theo bản Pāli ở nhiều bài
+Pokkharasati	Pokkharasāti		may	11	mn95,mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Punniya	Puṇṇiya		may	15	an10.83,an8.82	may	sửa theo bản Pāli ở nhiều bài
+Puràna	Purāṇa		may	12	an10.75,an6.44	may	sửa theo bản Pāli ở nhiều bài
+Pùrana	Pūraṇa		may	23	an6.120-139,an6.57,an9.38,dn2,sn2.30…	may	sửa theo bản Pāli ở nhiều bài
+Puurana	Pūraṇa		may	2	sn2.30,sn46.56	may	lỗi gõ
+Ràhula	Rāhula		may	7	an1.209-218,an4.177	may	sửa theo bản Pāli ở nhiều bài
+Ràjagaha	Rājagaha	noi	may	42	an10.86,an10.96,an11.10,an3.143,an3.64…	may	sửa theo bản Pāli ở nhiều bài
+Rajagaha	Rājagaha	noi	may	2	an7.56,sn16.8	may	sửa theo bản Pāli ở nhiều bài
+Ramaputta	Rāmaputta		may	48	mn100,mn26,mn36,mn85	may	sửa theo bản Pāli ở nhiều bài
+Raṭṭḥapāla	Raṭṭhapāla		may	195	mn82	may	lỗi gõ
+Sàketa	Sāketa		may	3	an4.24,an5.144,an9.37	may	sửa theo bản Pāli ở nhiều bài
+Sakkà	Sakkā		may	2	sn4.21,sn4.22	may	sửa theo bản Pāli ở nhiều bài
+Sakkaccakàrii	Sakkaccakārī		may	1	sn34.8	may	lỗi gõ
+Sakuludàyi	Sakuludāyi		may	2	an4.185,an4.30	may	sửa theo bản Pāli ở nhiều bài
+Sakuludayi	Sakuludāyi		may	25	mn77,mn79	may	sửa theo bản Pāli ở nhiều bài
+Sàlhà	Sāḷhā		may	52	an3.66,an4.196	may	sửa theo bản Pāli ở nhiều bài
+Sàmandakàni	Sāmaṇḍakāni		may	2	an10.65,an10.66	may	sửa theo bản Pāli ở nhiều bài
+Sanankumāra	Sanaṅkumāra		may	56	dn18,dn19,dn20,dn27,sn6.11	may	sửa theo bản Pāli ở nhiều bài
+Sangàrava	Saṅgārava		may	33	an10.117,an10.169,an3.60,an5.193,mn100…	may	sửa theo bản Pāli ở nhiều bài
+Sangarava	Saṅgārava		may	10	an5.193,mn100	may	sửa theo bản Pāli ở nhiều bài
+Sankicca	Saṅkicca		may	3	an6.57,mn36,mn76	may	sửa theo bản Pāli ở nhiều bài
+Sarabhù	Sarabhū		may	4	an10.15,an7.66,an8.19	may	sửa theo bản Pāli ở nhiều bài
+Sarabhuu	Sarabhū		may	7	sn13.3,sn13.4,sn45.92-95,sn45.96,sn55.42…	may	lỗi gõ
+Sarabuu	Sarabū		may	2	sn45.92-95,sn45.96	may	lỗi gõ
+Sàrandada	Sārandada		may	9	an5.143,an7.21,an7.22,an8.70	may	sửa theo bản Pāli ở nhiều bài
+Sàriputta	Sāriputta		may	423	an1.188-197,an10.4,an10.52,an10.55,an10.65…	may	sửa theo bản Pāli ở nhiều bài
+Sariputta	Sāriputta		may	10	an10.4,an10.7,an11.4,an5.167,an6.37…	may	sửa theo bản Pāli ở nhiều bài
+Sariputtta	Sāriputta		may	3	mn114	may	lỗi gõ
+SatullapaKàyikà	Satullapakāyikā		may	2	sn1.36,sn1.38	may	sửa theo bản Pāli ở nhiều bài
+Sàvatthi	Sāvatthi	noi	may	72	an1.1-10,an10.27,an10.30,an10.50,an10.51…	may	sửa theo bản Pāli ở nhiều bài
+Savatthi	Sāvatthi	noi	may	3	an10.1,an3.21,an3.70	may	sửa theo bản Pāli ở nhiều bài
+Sàvatthì	Sāvatthī	noi	may	9	an6.1,an6.17,an7.42	may	sửa theo bản Pāli ở nhiều bài
+Savitti	Sāvitti		may	2	mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Sikha	Sikhā		may	2	an4.234	may	chữ ghép trong bản Pāli
+Sikhì	Sikhī		may	25	dn14,sn12.5,sn6.14	may	sửa theo bản Pāli ở nhiều bài
+Silàvatii	Silāvatī	noi	may	2	sn4.21,sn4.22	may	lỗi gõ
+Simsapà	Siṁsapā		may	17	an3.35,dn23	may	sửa theo bản Pāli ở nhiều bài
+Sìvaka	Sīvaka		may	17	an6.47,sn36.21	may	sửa theo bản Pāli ở nhiều bài
+Siivaka	Sīvaka		may	14	sn36.21	may	lỗi gõ
+Subhaddà	Subhaddā		may	14	dn17,sn22.96	may	sửa theo bản Pāli ở nhiều bài
+Subrahmà	Subrahmā		may	16	dn20,sn2.17,sn6.6,sn6.7,sn6.8	may	sửa theo bản Pāli ở nhiều bài
+Suddà	Suddā		may	9	dn27,sn36.14	may	sửa theo bản Pāli ở nhiều bài
+Suddhavàsa	Suddhāvāsa		may	7	sn6.6,sn6.7,sn6.8	may	sửa theo bản Pāli ở nhiều bài
+Sujàtà	Sujātā		may	14	an1.258-267,an7.63,dn16,sn55.8	may	sửa theo bản Pāli ở nhiều bài
+Sùkara	Sūkara		may	1	dn16	may	chữ ghép trong bản Pāli
+Sukkà	Sukkā		may	9	dn20,sn10.10,sn10.9	may	sửa theo bản Pāli ở nhiều bài
+Sùleyya	Sūleyya		may	1	dn20	may	chữ ghép trong bản Pāli
+Sumanà	Sumanā		may	13	an5.31,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Sunapa	Sunāpa		may	3	mn145	may	chữ ghép trong bản Pāli
+Sunettto	Sunetto		may	1	an6.54	may	lỗi gõ
+Supannà	Supaṇṇā		may	3	dn20,sn48.70	may	sửa theo bản Pāli ở nhiều bài
+Suppavàsà	Suppavāsā		may	9	an1.258-267,an4.57,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Suppiyà	Suppiyā		may	3	an1.258-267,an8.91-117,sn15.20	may	sửa theo bản Pāli ở nhiều bài
+Tarukkha	Tārukkha		may	3	mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Tàvatimsa	Tāvatiṁsa		may	20	an7.69,an8.36	may	sửa theo bản Pāli ở nhiều bài
+Tusità	Tusitā		may	23	an3.80,an6.10,an6.25,an6.44,an7.69…	may	sửa theo bản Pāli ở nhiều bài
+Tuṭṭḥa	Tuṭṭha		may	4	dn16,sn55.10	may	lỗi gõ
+Udàyi	Udāyi		may	45	an3.80,an4.40,an5.159,an5.166,an6.29…	may	sửa theo bản Pāli ở nhiều bài
+Ukkaṭṭḥa	Ukkaṭṭha	noi	may	9	dn14,dn3,mn1,mn49	may	lỗi gõ
+Unnàbha	Uṇṇābha		may	9	sn48.42,sn51.15	may	sửa theo bản Pāli ở nhiều bài
+Upàli	Upāli		may	71	an1.219-234,an10.31,an10.32,an10.33,an10.34…	may	sửa theo bản Pāli ở nhiều bài
+Upavàna	Upavāṇa		may	8	an4.175,an5.166	may	sửa theo bản Pāli ở nhiều bài
+Upavāna	Upavāṇa		may	48	dn16,dn29,sn12.26,sn35.70,sn7.13	may	sửa theo bản Pāli ở nhiều bài
+Uppalavannà	Uppalavaṇṇā		may	14	an1.235-247,an2.130-140,an4.176,sn5.5	may	sửa theo bản Pāli ở nhiều bài
+Uruvelà	Uruvelā		may	15	an4.21,an4.22,dn16,dn21,sn4.1…	may	sửa theo bản Pāli ở nhiều bài
+Uttarà	Uttarā		may	6	an1.258-267,an8.91-117,dn14,dn32,sn10.7	may	chữ ghép trong bản Pāli
+Uttarakurù	Uttarakurū		may	2	an3.80,dn32	may	sửa theo bản Pāli ở nhiều bài
+Vajjì	Vajjī	noi	may	159	an7.21,an7.22,an8.42,dn16	may	sửa theo bản Pāli ở nhiều bài
+Vajjii	Vajjī	noi	may	1	sn47.14	may	lỗi gõ
+Vàmadeva	Vāmadeva		may	4	an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Vamadeva	Vāmadeva		may	3	mn95,mn99	may	sửa theo bản Pāli ở nhiều bài
+Vàmaka	Vāmaka		may	4	an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Vangìsa	Vaṅgīsa		may	48	an1.209-218,sn8.1,sn8.10,sn8.11,sn8.12…	may	sửa theo bản Pāli ở nhiều bài
+Vàsavo	Vāsavo		may	2	sn11.12,sn11.13	may	sửa theo bản Pāli ở nhiều bài
+Vàsettha	Vāseṭṭha		may	13	an5.192,an6.120-139,an7.52,an8.44	may	sửa theo bản Pāli ở nhiều bài
+Vàsetthà	Vāseṭṭhā		may	18	dn16,dn33	may	sửa theo bản Pāli ở nhiều bài
+Vasettha	Vāseṭṭha		may	20	mn95,mn98	may	sửa theo bản Pāli ở nhiều bài
+Vassakàra	Vassakāra		may	17	an4.183,an4.187,an4.35,an7.22	may	sửa theo bản Pāli ở nhiều bài
+Veluvana	Veḷuvana	noi	may	57	an4.183,an5.201,an5.32,an9.34,dn31…	may	sửa theo bản Pāli ở nhiều bài
+Veranja	Verañja		may	6	an4.53,an8.11,mn42	may	sửa theo bản Pāli ở nhiều bài
+Veranjà	Verañjā		may	5	an8.11,an8.19	may	sửa theo bản Pāli ở nhiều bài
+Vesàli	Vesāli		may	44	an10.47,an10.72,an11.16,an3.125,an3.74…	may	sửa theo bản Pāli ở nhiều bài
+Vesàlì	Vesālī		may	15	an5.121,an5.143,an5.194,an5.195,an5.34…	may	sửa theo bản Pāli ở nhiều bài
+Vesali	Vesāli		may	2	an7.57,an8.21	may	sửa theo bản Pāli ở nhiều bài
+Vessàmitta	Vessāmitta		may	4	an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Vessamitta	Vessāmitta		may	9	dn13,dn3,dn32,mn95	may	sửa theo bản Pāli ở nhiều bài
+Vessavana	Vessavaṇa		may	27	an7.53,an8.8,dn18,dn19,dn21…	may	sửa theo bản Pāli ở nhiều bài
+Vidhà	Vidhā		may	2	sn45.162,sn46.41	may	sửa theo bản Pāli ở nhiều bài
+Vipassì	Vipassī		may	243	dn14,sn12.4	may	sửa theo bản Pāli ở nhiều bài
+Virùlhaka	Virūḷhaka		may	4	dn18,dn19	may	sửa theo bản Pāli ở nhiều bài
+Virùpakkha	Virūpakkha		may	6	an4.67,dn18,dn19,dn20,dn32	may	sửa theo bản Pāli ở nhiều bài
+Visàkhà	Visākhā		may	126	an1.258-267,an3.70,an4.48,an8.43,an8.47…	may	sửa theo bản Pāli ở nhiều bài
+Yamatagggi	Yamataggi		may	1	mn95	may	lỗi gõ
+Yamunà	Yamunā		may	12	an7.66,an8.19,sn13.3,sn13.4,sn45.92-95…	may	sửa theo bản Pāli ở nhiều bài
+Abhuda	Abbudā		cho	2	sn6.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Abhibhùyya	Abhibhuyya		cho	1	sn37.27	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ābhiñjika	Abhinīta		cho	2	sn16.6	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Abhinnara	Abhiññāya		cho	1	sn34.7	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Avyàpajjho	Abyāpajjo		cho	1	sn43.14-43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Addhàriyà	Addhariyā		cho	1	dn13	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Aggàvi	Aggaḷi		cho	1	sn8.2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ajàtasatu	Ajātasattu		cho	1	sn3.14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ambaravatī	Ākāravatī	noi	cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Amatadhatu	Ākāsadhātu		cho	2	mn64	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Alavakka	Āḷavaka		cho	1	sn10.12	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Alavikhà	Āḷavikā		cho	1	sn5.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Amala	Amata		cho	2	an10.89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Āmala	Amata		cho	2	mn61	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ambara	Ambāna		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ambàtavana	Ambavana	noi	cho	1	sn41.7	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ananada	Ānanda		cho	2	an10.75,an6.44	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anandaka	Ānanda		cho	1	mn146	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Aananda	Ānanda		cho	1	sn55.26	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàthàpindika	Anāthapiṇḍika		cho	1	an10.27	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàhapindika	Anāthapiṇḍika		cho	1	an10.91	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàthapinidika	Anāthapiṇḍika		cho	1	an10.93	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàthapidika	Anāthapiṇḍika		cho	1	an10.93	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàthapinika	Anāthapiṇḍika		cho	1	an10.93	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàhtapindika	Anāthapiṇḍika		cho	1	an10.93	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàthapinkida	Anāthapiṇḍika		cho	1	an4.197	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anathapinka	Anāthapiṇḍika		cho	1	mn80	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anthapindika	Anāthapiṇḍika		cho	2	mn86	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anàthapinkika	Anāthapiṇḍika		cho	1	sn8.4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ancana	Aṅgaṇa	noi	cho	1	sn46.6	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anugara	Aṅgāra		cho	1	mn77	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anitakdhamma	Anītikadhamma		cho	1	sn43.14-43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anūpamā	Anupādā		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anurudha	Anuruddha		cho	2	an8.46	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anurudda	Anuruddhā		cho	2	mn128,mn68	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Anuraddha	Anuruddha		cho	1	sn6.5	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Aradda	Āraddhā		cho	1	sn46.18	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ariyans	Ariyassa		cho	1	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Arunavàti	Aruṇavatī	noi	cho	1	sn6.14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Asamatta	Asapatta		cho	1	sn55.66	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Asipattavanta	Asipattavana	noi	cho	1	mn130	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Assutavantu	Assutavatu		cho	1	sn12.61	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Asska	Asuka		cho	1	an8.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Asùra	Asurā		cho	8	sn11.1,sn11.3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Atìmannanà	Atimaññanā		cho	1	sn8.3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Avidi	Avīci		cho	1	dn26	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ayujjàya	Ayujjhāya		cho	1	sn22.95	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Badarica	Badarā		cho	1	sn22.89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bàhiva	Bāhirā		cho	1	an1.209-218	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bàhika	Bāhirā		cho	1	sn47.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bàhuna	Bahuna		cho	16	an10.81	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Buhuputta	Bahuputta		cho	1	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bahaputta	Bahuputta		cho	1	sn16.11	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bakkula	Bākula		cho	35	an1.219-234,mn124	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Baluvà	Balavā		cho	4	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bariharana	Baliharaṇa		cho	1	an3.123	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhadhumatì	Bandhumatī		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bandhamatì	Bandhumatī		cho	2	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bàranàsi	Bārāṇasī		cho	1	an3.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bellaṭṭhiputta	Belaṭṭhaputta		cho	17	dn16,dn2,mn30,mn36,mn77…	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bahaddali	Bhaddāli		cho	2	mn65	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhadiya	Bhaddiya		cho	1	an4.193	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhàddiya	Bhaddiya		cho	1	an4.193	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhagalavatī	Bhagavatī	noi	cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhannà	Bhantā		cho	1	an4.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhanna	Bhanta		cho	1	mn117	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bharavaja	Bhāradvāja		cho	1	mn100	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhàradvàa	Bhāradvāja		cho	1	sn7.17	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhàrahvàja	Bhāradvāja		cho	1	sn7.2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhàradvàkja	Bhāradvāja		cho	1	sn7.2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Brahandu	Bharaṇḍu		cho	2	an3.126	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhagandha	Bhavañha		cho	1	sn42.11	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhayga	Bhaya		cho	1	sn22.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhessakalavana	Bhesakaḷāvana	noi	cho	1	mn50	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhìyya	Bhiyya		cho	1	sn15.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhumja	Bhūmija		cho	1	mn126	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhunjàti	Bhuñjati		cho	3	dn21	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bhesika	Bhusika		cho	13	dn12	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bodhanà	Bodhāya		cho	1	sn46.21	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Bràhmacariyà	Brahmacariyā		cho	2	dn13	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Candalakappa	Cañcalikappa		cho	9	mn100	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Canke	Caṅkī		cho	1	dn4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Catumàràjikà	Cātumahārājikā		cho	1	dn18	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Cetapariyayam	Cetopariyāyaṁ		cho	1	mn47	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Chandàvà	Chandajā		cho	1	dn13	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Cullapanthaka	Cūḷapanthaka		cho	2	an1.198-208	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Dhadda	Dadda		cho	1	sn55.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Dàructriya	Dārucīriya		cho	1	an1.209-218	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Desakà	Desanā		cho	1	sn47.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Davadatta	Devadatta		cho	1	an6.62	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Devadhītā	Devahitā		cho	8	dn32,sn7.13	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Dhànanjàni	Dhanañjāni		cho	1	mn97	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Dhannajani	Dhanañjāni		cho	1	mn97	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Dharopa	Dhāropan		cho	2	mn139	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Desakam	Dosakaṁ		cho	1	mn65	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Eràpattha	Erāpatha		cho	1	an4.67	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gunda	Gaṇḍa		cho	2	mn84	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gundhà	Gandhā		cho	1	an2.32-41	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gandhhàrì	Gandhārī		cho	1	dn11	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gotatta	Gatatta		cho	1	dn2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gavaghàtako	Gāvaghātakā		cho	1	sn19.2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Govampati	Gavampati		cho	1	sn56.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gàvesi	Gavesī		cho	3	an5.180	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gàyasiisa	Gayāsīsa		cho	1	sn35.28	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ghotamakha	Ghoṭamukha		cho	1	mn94	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gitjjhakùta	Gijjhakūṭa	noi	cho	1	an3.91	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gijihakùta	Gijjhakūṭa	noi	cho	3	an4.30,an6.54	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gijjihakuta	Gijjhakūṭa	noi	cho	4	an7.56	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gijjihakùta	Gijjhakūṭa	noi	cho	1	an7.56	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gijjakùta	Gijjhakūṭa	noi	cho	1	sn14.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gujjhakuuta	Gijjhakūṭa	noi	cho	1	sn17.35	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gujjhakùta	Gijjhakūṭa	noi	cho	2	sn19.16,sn19.7	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gijjakuuta	Gijjhakūṭa	noi	cho	1	sn22.87	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gìjjhakuuta	Gijjhakūṭa	noi	cho	1	sn56.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ginjakàvasattha	Giñjakāvasatha		cho	1	an6.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Giribaja	Giribbaja		cho	1	an9.8	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Godhàa	Godha		cho	1	sn55.23	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gulisàni	Goliyāni		cho	1	mn69	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gatama	Gotama		cho	1	an6.38	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Goama	Gotama		cho	1	sn48.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Gutijjita	Guttijita		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Haliddhaka	Hāliddika		cho	1	sn35.130	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Hasupanna	Hāsapañña		cho	1	mn111	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Hattaka	Hatthaka		cho	1	an3.70	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Hatthigàmala	Hatthigāmaka		cho	1	an1.248-257	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Himālaya	Himavata		cho	1	mn129	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Icchànangaka	Icchānaṅgala		cho	1	an6.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Icchànagala	Icchānaṅgala		cho	1	an6.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Icchànankala	Icchānaṅgala		cho	10	dn3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Icchanankala	Icchānaṅgala		cho	5	mn98	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Icchànanagalam	Icchānaṅgalaṁ		cho	1	an5.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Idapaccàyata	Idappaccayatā		cho	2	mn26,mn85	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Isìpatana	Isipatana		cho	1	sn22.59	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jambudìta	Jambudīpa	noi	cho	1	an3.80	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jayasenna	Jayasena		cho	1	mn125	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jetanava	Jetavana	noi	cho	15	an3.1,an3.10,an3.127,an3.2,an3.21…	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jatavana	Jetavana	noi	cho	1	an6.33	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jetavata	Jetavana	noi	cho	1	an6.37	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jetavanna	Jetavana	noi	cho	1	an8.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Jetanvana	Jetavana	noi	cho	1	sn35.120	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kaccàyanagotta	Kaccānagotta		cho	3	sn12.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kaccànaghotta	Kaccānagotta		cho	1	sn22.90	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kokudha	Kakudha		cho	1	sn2.18	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kakusamdha	Kakusandha		cho	1	mn50	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kàlakanjà	Kālakañcā		cho	6	dn20,dn24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kàligodhàputta	Kāḷigodhasutta		cho	1	an1.188-197	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kàlinga	Kaliṅga		cho	3	dn16,sn55.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kàlingà	Kaliṅgā		cho	1	dn19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kammàsadhama	Kammāsadhamma		cho	1	an10.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kapathika	Kāpaṭika		cho	12	mn95	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kapathipa	Kāpaṭika		cho	1	mn95	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kapathia	Kāpaṭika		cho	1	mn95	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kapilivatthu	Kapilavatthu		cho	1	sn35.243	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kareri	Kāresi		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kàsìkosala	Kāsikosalā	noi	cho	1	an8.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kapìvanta	Kasivanta		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kasspa	Kassapa		cho	2	dn23,sn6.5	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kassapogotta	Kassapagotta		cho	7	an3.91	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Katakì	Katamī		cho	1	sn52.4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kaṭissabha	Kaṭissaha		cho	4	dn16,sn55.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kakutthà	Kattha		cho	5	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kesaputta	Kesamutta		cho	8	an3.65	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ketumbaraga	Ketumbharāga		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Khandira	Khadira		cho	1	sn56.32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Khomadusa	Khomadussa		cho	1	sn7.22	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Khujjutarà	Khujjuttarā		cho	2	sn17.24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kimbila	Kimila		cho	46	an5.201,an6.40,an7.59,mn128,mn31…	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kimbilà	Kimilā		cho	5	sn35.242	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kokàlikaa	Kokālika		cho	1	an10.89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kokàika	Kokālika		cho	1	an10.89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Koravya	Korabya		cho	14	an6.54,mn82	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kosàmbi	Kosambī		cho	1	an4.170	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kotthita	Koṭṭhika		cho	8	an3.21,an4.174,an6.60,mn43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Koṭṭhita	Koṭṭhika		cho	6	sn12.67	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kulagharikà	Kulagharā		cho	1	an1.258-267	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kumodo	Kumudo		cho	2	an10.89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kusanàrà	Kusinārā		cho	2	an10.44	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Kùtadanda	Kūṭadanta	noi	cho	1	dn5	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Lakuntaka	Lakuṇḍaka		cho	1	an1.188-197	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Lakuṇṭaka	Lakuṇḍaka		cho	2	sn21.6	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Licchiva	Licchava		cho	2	an3.74	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Lichavi	Licchavī		cho	1	sn55.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Lomahansa	Lomahaṁsa		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Lomasavangìsa	Lomasakaṅgiya		cho	2	sn54.12	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Macharena	Maccharena		cho	1	sn37.8	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Macchikàasanda	Macchikāsaṇḍa		cho	1	sn41.4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Macchikassandika	Macchikāsaṇḍika		cho	1	an1.248-257	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Maṇḍisa	Mādisa		cho	2	dn6,dn7	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mangadha	Māgadha		cho	1	dn5	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Makhàdeva	Maghadeva		cho	1	mn83	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Makhadeva	Maghadeva		cho	35	mn83,mn91	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Màhakappina	Mahākappina		cho	1	an1.219-234	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Màhàkotthita	Mahākoṭṭhita		cho	1	an1.209-218	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Màhàli	Mahāli		cho	1	dn6	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahàmoggalàna	Mahāmoggallāna		cho	3	an1.188-197,an4.195	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahàanàma	Mahānāma		cho	1	sn55.24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahànàama	Mahānāma		cho	1	sn55.54	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahàsamànà	Mahāsamanā		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahàa	Mahata		cho	1	sn19.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahàvyuuha	Mahāviyūhā		cho	2	sn22.96	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mejjha	Majjha		cho	4	mn56	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Makkhàli	Makkhali		cho	1	mn36	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Màllà	Mallā		cho	2	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Màlunkyàputta	Mālukyaputta		cho	13	an4.257	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Malunkyaputta	Mālukyaputta		cho	49	mn63,mn64	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mànatthada	Mānatthaddha		cho	14	sn7.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Manimàlaka	Maṇimālika		cho	1	sn10.4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mānicara	Māṇivara		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mahissatī	Marissatī		cho	1	dn19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Madti	Matti		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Màtaposaka	Mātuposaka		cho	4	sn7.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Maihì	Mayhī		cho	1	an10.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Medalumpa	Medāḷupa		cho	3	mn89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Maghiya	Meghiya		cho	1	an9.3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Meghia	Meghiya		cho	1	an9.3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Methula	Methunā		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Magasàlà	Migasālā	noi	cho	2	an10.75	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Moggalàna	Moggallāna		cho	2	an6.34	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Moggalana	Moggallāna		cho	3	mn107,mn108,mn141	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Moggallama	Moggallāna		cho	1	mn67	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Moggahàna	Moggallāna		cho	1	sn40.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Moggattàna	Moggallāna		cho	1	sn6.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Moggallàana	Moggallāna		cho	1	sn8.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Morannivàpa	Moranivāpa		cho	3	an3.143,an3.144,an3.145	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Medulampa	Mūlampa		cho	1	mn89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Mundasau	Muṇḍassu		cho	1	an5.50	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàdika	Nadikā	noi	cho	3	an6.19,an6.20,an6.59	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàdikà	Nadikā	noi	cho	16	dn18	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nangaraka	Nagaraka	noi	cho	4	mn89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàlàka	Nāḷaka		cho	1	an10.65	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàlalagàmaka	Nālakagāmaka		cho	1	an10.66	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nànda	Nanda		cho	2	sn55.8	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nadaka	Nandaka		cho	1	sn55.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàrasa	Nārada		cho	1	an5.50	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàthaputta	Nāṭaputta		cho	1	an3.74	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nàttapuriyà	Nāṭasuriyā		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Navanavatiya	Navanavutiya		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Niganttha	Nigaṇṭha		cho	1	sn41.8	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Niganthàputta	Nigaṇṭhaputta		cho	1	an10.78	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ninka	Ninnā		cho	2	sn2.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nippapam	Nippapañcaṁ		cho	1	sn43.14-43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Nitha	Niṭṭhā		cho	2	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Oṭṭhadda	Oṭṭhaddha		cho	8	dn6	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pacinavamasadaya	Pācīnavaṁsadāya		cho	1	mn128	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Payàna	Pahāna		cho	1	mn7	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pahàràdan	Pahārāda		cho	1	an8.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Parjànàna	Pajānana		cho	1	sn35.26	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pajjuna	Pajjunna		cho	10	dn20,dn32,sn1.39,sn1.40	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pukudha	Pakudha		cho	1	mn77	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pakuddha	Pakudha		cho	1	sn44.9	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pàrileyya	Pālileyya		cho	1	sn22.81	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pankadhà	Pañcadhā		cho	9	an3.91	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Panacakanga	Pañcakaṅga	noi	cho	1	mn59	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pancàliputta	Pañcālaputta		cho	2	an4.48	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pacetana	Pantāna		cho	8	an3.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pipphalì	Papphāsī		cho	1	sn46.14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Parakusitannàtà	Parakusiṭanāṭā		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Paramimmitavasavatti	Paranimmitavasavattī		cho	1	mn120	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pàtaputta	Paraputta		cho	1	an11.16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Paràhàda	Paravāda		cho	1	an8.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pàaricchattaka	Pāricchattaka		cho	1	sn48.68	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Parikkaya	Parikkhaya		cho	1	sn45.161	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Parinibhàna	Parinibbāna		cho	1	sn6.15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Parijnnà	Pariññā		cho	1	sn35.60	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pasariya	Pasārita		cho	10	mn152	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pasaykà	Pasayha		cho	1	sn37.26	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pasanadi	Pasenadi	noi	cho	2	an10.29,an10.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pasendi	Pasenadi	noi	cho	1	sn3.14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pàtiliputta	Pāṭaliputta		cho	2	an11.16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Panàliputta	Pāṭaliputta		cho	1	an4.48	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pàlaliya	Pāṭaliya		cho	1	sn42.13	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pātikaputta	Pāthikaputta		cho	96	dn24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Patibhànakàta	Paṭibhānakūṭa	noi	cho	1	sn56.42	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pekhuniya	Pesuṇiya		cho	1	an3.66	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pilakka	Pilakkha		cho	1	mn76	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pingyiàni	Piṅgiyānī		cho	1	an5.194	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pingyàni	Piṅgiyānī		cho	1	an5.194	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pipphalivana	Pippalivana	noi	cho	2	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pijaka	Piyaka		cho	1	an5.50	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pikaka	Piyaka		cho	1	an5.50	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pokkarasati	Pokkharasāti		cho	1	mn95	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pārana	Porāṇa		cho	1	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pubbkotthaka	Pubbakoṭṭhaka		cho	1	an6.43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pubbokatthaka	Pubbakoṭṭhaka		cho	1	an6.43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pubbalotthaka	Pubbakoṭṭhaka		cho	1	mn26	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Pubbavijjhamam	Pubbavijjanaṁ		cho	1	sn35.87	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Punabbasuka	Punabbasa		cho	14	mn70	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Purtindado	Purindadoti		cho	1	sn11.13	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ràahula	Rāhula		cho	1	sn18.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ràijagaha	Rājagaha	noi	cho	1	an6.57	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ràagaha	Rājagaha	noi	cho	1	sn10.11	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ràjàgaha	Rājagaha	noi	cho	1	sn17.35	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ràjgaha	Rājagaha	noi	cho	1	sn19.12	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ràjaka	Rajaka		cho	1	sn55.11	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Rajarama	Rājakārāma	noi	cho	1	mn146	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Rakkhasam	Rakkhasā		cho	1	sn35.228	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Rohana	Rogāna		cho	1	an3.66	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sidari	Sadari		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sīsampati	Sahampati		cho	1	dn19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sahamapati	Sahampati		cho	1	sn6.2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sahavhù	Sahāvū		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàkata	Sakaṭa		cho	1	sn55.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sakaludāyin	Sakuludāyī		cho	1	mn77	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàkya	Sakyā		cho	1	an8.51	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàkyà	Sakyā		cho	1	dn27	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sālada	Samāda		cho	1	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Samanamandikà	Samaṇapaṇḍitā		cho	1	mn78	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Samanamandika	Samaṇapaṇḍita		cho	10	mn78	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàpùga	Sāmuga		cho	1	an4.194	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàpùgà	Sāmugā		cho	3	an4.194	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Saññojana	Saṁyojana		cho	1	sn12.53	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sanamkumàra	Sanaṅkumāra		cho	1	an11.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sajjanela	Sañjanetā		cho	1	an4.57	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Saniaya	Sañjaya		cho	1	mn77	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Saṁkhāra	Saṅkhāra		cho	2	sn12.72-81	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sappapon	Sappāyāni		cho	1	sn35.69	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Saràjità	Sarājikā		cho	5	sn42.3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Saranàri	Saraṇāni		cho	1	sn55.25	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàvathì	Sārathi		cho	1	an7.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàvathi	Sārathi		cho	2	an9.1,an9.4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàripuuta	Sāriputta		cho	1	an10.89	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàruputta	Sāriputta		cho	3	sn12.25,sn22.127	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàriputa	Sāriputta		cho	1	sn22.131	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàsriputta	Sāriputta		cho	1	sn22.85	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàariputta	Sāriputta		cho	1	sn28.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàriputtra	Sāriputta		cho	1	sn35.87	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sessà	Sāssa		cho	1	dn27	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sattambaka	Sattamba		cho	4	dn16,sn51.10	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Settì	Sattī		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Suttara	Sauttara		cho	1	sn15.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sarakàni	Sāvakāni		cho	13	sn55.24,sn55.25	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Savittha	Sāvattha		cho	7	an3.21	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàvavatthì	Sāvatthī	noi	cho	15	an6.34,an6.37,an6.43,an6.49,an7.63…	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sàavatthi	Sāvatthi	noi	cho	2	sn22.34,sn22.39	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Serissaka	Serīsaka		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Setabbya	Setabya		cho	2	an4.36	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Setavyà	Setabyā		cho	14	dn23	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sikhaddhi	Sikhaṇḍī		cho	1	dn21	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sambalivanam	Simbalivanaṁ		cho	1	mn130	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sigalàmàtà	Siṅgālakātā		cho	1	an1.235-247	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sinipura	Sinisūra		cho	1	dn3	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sivakat	Sīvaka		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sìvatthika	Sivathika		cho	1	sn10.8	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sabhagavana	Subhagavana	noi	cho	1	mn49	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Subhakiṇṇa	Subhakiṇhā		cho	3	dn15,mn49	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Subhakinnà	Subhakiṇhā		cho	1	dn33	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Suddàvàsà	Suddhāvāsā		cho	1	sn1.37	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Saviṭṭha	Sudiṭṭha		cho	12	sn12.68	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sudhanà	Sukhānā		cho	1	an8.91-117	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sumàgaghà	Sumāgadhā		cho	1	dn25	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Suppanna	Supaṇṇā		cho	1	mn43	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Suppagedha	Supparodha		cho	1	dn32	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Suppatìta	Suppatita		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Suriyavaccasà	Sūriyavacchasā		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sunsumaragira	Susumāragira		cho	1	mn85	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Susāvatī	Sutavatī	noi	cho	1	dn17	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Sovira	Suvīra		cho	1	dn19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tagayà	Tadāyā		cho	1	an8.64	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tagarasikkhi	Taggarasikhi		cho	2	sn3.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tandulapala	Taṇḍulapphala		cho	1	mn97	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Thaha	Ṭhāna		cho	1	sn42.11	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Thapataye	Thapatayo		cho	1	sn55.6	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Thullakotthita	Thullakoṭṭhika		cho	16	mn82	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tikana	Tikaṇṇa		cho	1	an3.58	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Timiramingalà	Timirapiṅgalā		cho	2	an8.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tindukkhānu	Tindukakhāṇu		cho	6	dn24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tivàrà	Tivarā		cho	3	sn15.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Tivàra	Tivarā		cho	1	sn15.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Uddaka	Udaka		cho	55	dn29,mn100,mn26,mn36,mn85…	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Udāyibhadda	Udayabhadda		cho	3	dn2	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Uggàta	Uggata		cho	1	an1.248-257	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ukkavelà	Ukkalā		cho	1	sn39.1-15	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upàcàla	Upacālā		cho	1	an10.72	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upasannaka	Upakaṇṇaka		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upakala	Upakāra		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upanàva	Upanāha		cho	1	an5.166	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upanemi	Upaneti		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upamanna	Upapanna		cho	7	mn99	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upasanno	Upapanno		cho	1	sn48.19	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Upasidari	Upāsikāni		cho	1	mn116	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Uppàlavanna	Uppalavaṇṇā		cho	2	sn17.24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ujunnà	Uruññā		cho	1	dn8	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Ujunna	Uruñña		cho	2	mn90	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Uttika	Uttiya		cho	1	sn45.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Uittiya	Uttiya		cho	1	sn45.30	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vaccasa	Vacasā		cho	2	dn21	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vaccasà	Vacasā		cho	3	dn21	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vaccaghotta	Vacchagotta		cho	1	mn73	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vacchagota	Vacchagotta		cho	2	sn33.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vakkàli	Vakkali		cho	1	sn22.87	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vanara	Vanāna		cho	1	an2.32-41	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vangìa	Vaṅgīsa		cho	1	sn8.1	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vànkaka	Vaṅkaka		cho	2	sn15.20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vansa	Vaṇṇa		cho	1	dn18	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vāsaṭṭha	Vāseṭṭha		cho	208	dn13,dn27,dn3,mn98	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vesettha	Vāseṭṭha		cho	2	mn98,mn99	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vàsana	Vassāna		cho	1	sn11.4	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vebhalinga	Vegaḷiṅga		cho	8	mn81	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vahapphala	Vehapphala		cho	1	mn49	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vehalinga	Vekaḷiṅga		cho	4	sn1.50,sn2.24	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vekhanassa	Vekhanasa		cho	7	mn80	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Velàmikàni	Velāsikāpi		cho	1	dn17	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Velukantaka	Veḷukaṇḍaka		cho	3	an7.53	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Velukantaki	Veḷukaṇḍakī		cho	2	an4.176	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Velukantakì	Veḷukaṇḍakī		cho	2	an7.53	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Velukantakiyà	Veḷukaṇḍakiyā		cho	2	an2.130-140	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Veluvanna	Veḷuvana	noi	cho	1	an4.35	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Veluvàna	Veḷuvana	noi	cho	1	mn73	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Venhù	Veṇḍu		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vessamita	Vessāmitta		cho	1	mn99	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vethadìpa	Veṭṭhadīpa	noi	cho	1	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vethadìpaka	Veṭṭhadīpaka		cho	2	dn16	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vidhùra	Vidhura		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vipasì	Vipākī		cho	2	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Virdddha	Viraddhā		cho	1	sn46.18	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Veṭeṇḍu	Viṭeṇḍu		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Viṭuca	Viṭucca		cho	1	dn20	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Vuddhija	Vuddhīna		cho	1	dn14	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
+Yakkaha	Yakkha		cho	1	mn37	may	gần giống chữ Pāli, chờ Sư duyệt (có thể là dị bản)
