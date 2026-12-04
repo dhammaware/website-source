@@ -435,6 +435,15 @@ async function phaseD() {
   assert.equal((await call('/me', { method: 'GET', cookie: d.cookie })).data.user.status, 'trial');
   assert.equal((await call('/tasks/next', { cookie: d.cookie })).data.error, 'quiz_required');
   ok('giai đoạn D: tự đăng ký bằng hãng không cần mời, vẫn phải qua bài thử');
+
+  // Vào việc ngay: gửi khung Liên hệ thì nhận ngay thư mời vào việc, mỗi email một lần; email đã có tài khoản thì không.
+  const admin = await signIn('qt1@vi-du.org');
+  const lh = (body) => call('/lien-he', { body: { turnstile: 'x', ...body } });
+  assert.equal((await lh({ display_name: 'Maggadassana', email: 'mg@vi-du.org' })).status, 200);
+  assert.equal((await lh({ display_name: 'Maggadassana', email: 'mg@vi-du.org', note: 'gửi lại' })).status, 200);
+  assert.equal((await lh({ display_name: 'Tự Đến', email: 'tu@vi-du.org' })).status, 200);
+  const ov = await call('/admin/overview', { cookie: admin });
+  assert.equal(ov.data.stats.lien_he_invited, 1); ok('vào việc ngay: thư mời gửi một lần mỗi email, bỏ qua email đã có tài khoản');
 }
 
 startOidc().then(() => (PHASE === 'D' ? phaseD() : phaseA()))
