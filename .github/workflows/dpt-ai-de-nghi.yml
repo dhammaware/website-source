@@ -8,13 +8,14 @@
 # commit có "[chay-ai]". Cũng bấm tay được.
 # Không sửa trang, không commit: kết quả là tệp tải về (Artifacts) và bản tóm tắt ở trang của lần chạy, để người duyệt.
 # Khoá API đặt ở Settings → Secrets and variables → Actions (GEMINI_API_KEY, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY hoặc OPENAI_API_KEY).
-# BA LUỒNG (Sư giao 02/12/2026: "Dùng Haiku là chính. Sau đó Opus sẽ thẩm tra lại Hydrogen và Haiku và trình ta xem";
-# "Việc của Haiku và Hydrogen là 2 luồng độc lập, không làm dẫm lên nhau"):
-#  1. hydrogen: Gemini miễn phí, Trung Bộ (mn), 18 hàng/ngày, cộng dồn ở Artifact dpt-ai-tich-luy.
-#  2. haiku: Claude Haiku 5.5 (trả phí), các bộ còn lại (dn, an, sn, kn), cộng dồn ở Artifact dpt-ai-tich-luy-haiku.
-#     Hai luồng không chung hàng, không chung tệp, luồng này lỗi không làm hỏng luồng kia.
-#  3. opus: Claude Opus 5.5 thẩm tra đề nghị hợp lệ của cả hai luồng (hàng chưa thẩm tra), lập bảng trình Sư
-#     (Artifact dpt-ai-tham-tra). Mỗi luồng Claude dừng khi chi phí ước tính tới "max_usd".
+# BA LUỒNG (Sư giao 02/12/2026; đổi cách thẩm tra 04/12/2026: "Haiku làm toàn bộ phần việc. Sau đó những hàng nào được đánh giá
+# sai, hoặc đúng 1 phần thì mới giao Sonnet thẩm tra lại. Hydrogen làm được bao nhiêu thì làm, đối xử tương tự Haiku"):
+#  1. hydrogen: Gemini miễn phí, Trung Bộ (mn), 18 hàng/ngày, cộng dồn ở Artifact dpt-ai-tich-luy. Bỏ qua hàng Haiku đã làm.
+#  2. haiku: Claude Haiku 5.5 (trả phí), TOÀN BỘ các bộ (dn, an, sn, kn rồi mn), 300 hàng/ngày, cộng dồn ở Artifact
+#     dpt-ai-tich-luy-haiku. Bỏ qua hàng Hydrogen đã có đề nghị hợp lệ, nên hai luồng không làm trùng hàng.
+#  3. tham-tra (tên job cũ: opus): Claude Sonnet 5.5 chỉ thẩm tra hàng mà đề nghị tự báo "máy ghép chưa đúng" (agrees_with_machine
+#     = false), cộng một mẫu 10% các hàng còn lại để đo xem hàng bị bỏ qua có lọt lỗi không; lập bảng trình Sư
+#     (Artifact dpt-ai-tham-tra). Muốn Opus: chọn khi bấm tay. Mỗi luồng Claude dừng khi chi phí ước tính tới "max_usd".
 # Gemini gói miễn phí tính cả lượt lỗi vào 20 lượt/ngày, nên khi Gemini quá tải máy không thử lại ngay: hàng ấy để hôm sau,
 # máy nghỉ 120 giây rồi hỏi hàng kế; dừng khi đã dùng đủ 20 lượt.
 # Mô hình mặc định: Gemini 4 Hydrogen (Sư dặn 30/11/2026, 06:09: "Chạy hydrogen"). Có thể chọn Neon khi bấm tay. Neon chỉ có ở gói API trả phí (khoá phải bật thanh toán trên
@@ -44,18 +45,23 @@ on:
         default: "mn"
       haiku_limit:
         description: "Haiku: số hàng tối đa"
-        default: "50"
+        default: "300"
       haiku_chon:
-        description: "Haiku: bộ hoặc bài (không chọn mn, phần của Hydrogen)"
-        default: "dn,an,sn,kn"
+        description: "Haiku: bộ hoặc bài (mn để cuối: Hydrogen làm trước, hàng của Hydrogen được bỏ qua)"
+        default: "dn,an,sn,kn,mn"
       opus_limit:
-        description: "Opus: số hàng thẩm tra tối đa"
-        default: "30"
+        description: "Thẩm tra: số hàng tối đa"
+        default: "60"
       opus_model:
         description: "Mô hình thẩm tra"
         type: choice
-        options: [claude-opus-5-5, claude-sonnet-5-5]
-        default: claude-opus-5-5
+        options: [claude-sonnet-5-5, claude-opus-5-5]
+        default: claude-sonnet-5-5
+      opus_chon:
+        description: "Thẩm tra: nghi (hàng nghi sai + mẫu 10%) hoặc tat-ca"
+        type: choice
+        options: [nghi, tat-ca]
+        default: nghi
       max_usd:
         description: "Mức chặn chi phí ước tính cho MỖI luồng Claude trong lần chạy này (USD)"
         default: "3"
@@ -78,11 +84,18 @@ jobs:
         run: |
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=dpt-ai-tich-luy&per_page=1" --jq '.artifacts[0].id // empty')
           if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > prev.zip && unzip -o -q prev.zip -d prev && echo "Đã lấy ($id)."; else echo "Chưa có."; fi
+      - name: Lấy hàng Haiku đã làm để không làm trùng
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p other; echo '[]' > other/skip.json
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=dpt-ai-tich-luy-haiku&per_page=1" --jq '.artifacts[0].id // empty')
+          if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > other.zip && unzip -o -q other.zip -d other && python3 -c "import json; a=[x for x in json.load(open('other/dpt-ai-tich-luy-haiku.json',encoding='utf-8')) if x.get('valid')]; json.dump(a,open('other/skip.json','w',encoding='utf-8')); print(len(a),'hàng Haiku đã làm, bỏ qua')"; fi
       - name: Hydrogen đề nghị
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-4-hydrogen
-          DPT_AI_SKIP: data/dpt/ai-da-hoi.json
+          DPT_AI_SKIP: other/skip.json
           DPT_AI_PREV: prev/dpt-ai-tich-luy.json
         run: python3 tools/dpt/ai_assist.py . gemini "${{ inputs.hydrogen_limit || '18' }}" "${{ inputs.hydrogen_chon || 'mn' }}"
       - name: Tóm tắt
@@ -119,16 +132,24 @@ jobs:
         run: |
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=dpt-ai-tich-luy-haiku&per_page=1" --jq '.artifacts[0].id // empty')
           if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > prev.zip && unzip -o -q prev.zip -d prev && echo "Đã lấy ($id)."; else echo "Chưa có."; fi
+      - name: Lấy hàng Hydrogen đã làm để không làm trùng
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p other; echo '[]' > other/skip.json
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=dpt-ai-tich-luy&per_page=1" --jq '.artifacts[0].id // empty')
+          if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > other.zip && unzip -o -q other.zip -d other && python3 -c "import json; a=[x for x in json.load(open('other/dpt-ai-tich-luy.json',encoding='utf-8')) if x.get('valid')]; json.dump(a,open('other/skip.json','w',encoding='utf-8')); print(len(a),'hàng Hydrogen đã làm, bỏ qua')"; fi
       - name: Haiku đề nghị
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: claude-haiku-5-5
           CLAUDE_EFFORT: medium
           DPT_AI_MAX_USD: ${{ inputs.max_usd || '3' }}
+          DPT_AI_SKIP: other/skip.json
           DPT_AI_PREV: prev/dpt-ai-tich-luy-haiku.json
         run: |
           [ -f prev/dpt-ai-tich-luy-haiku.json ] || { mkdir -p prev; echo '[]' > prev/dpt-ai-tich-luy-haiku.json; }
-          python3 tools/dpt/ai_assist.py . claude "${{ inputs.haiku_limit || '50' }}" "${{ inputs.haiku_chon || 'dn,an,sn,kn' }}"
+          python3 tools/dpt/ai_assist.py . claude "${{ inputs.haiku_limit || '300' }}" "${{ inputs.haiku_chon || 'dn,an,sn,kn,mn' }}"
           mv dpt-ai-tich-luy.json dpt-ai-tich-luy-haiku.json
       - name: Tóm tắt
         if: always()
@@ -170,13 +191,15 @@ jobs:
           done
       - name: Gộp hai danh sách (chỉ để đọc; hai luồng vẫn giữ tệp riêng)
         run: python3 -c "import json,os; a=[x for f in ('in/dpt-ai-tich-luy.json','in/dpt-ai-tich-luy-haiku.json') if os.path.exists(f) for x in json.load(open(f,encoding='utf-8'))]; json.dump(a,open('hai-luong.json','w',encoding='utf-8'),ensure_ascii=False); print(len(a),'đề nghị')"
-      - name: Opus thẩm tra
+      - name: Thẩm tra (Sonnet, chỉ hàng nghi)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          REVIEW_MODEL: ${{ inputs.opus_model || 'claude-opus-5-5' }}
+          REVIEW_MODEL: ${{ inputs.opus_model || 'claude-sonnet-5-5' }}
+          REVIEW_SELECT: ${{ inputs.opus_chon || 'nghi' }}
+          REVIEW_SAMPLE: "0.1"
           REVIEW_EFFORT: medium
           DPT_AI_MAX_USD: ${{ inputs.max_usd || '3' }}
-        run: python3 tools/dpt/ai_review.py hai-luong.json in/dpt-ai-tham-tra.json "${{ inputs.opus_limit || '30' }}"
+        run: python3 tools/dpt/ai_review.py hai-luong.json in/dpt-ai-tham-tra.json "${{ inputs.opus_limit || '60' }}"
       - name: Tóm tắt
         if: always()
         run: if [ -f dpt-ai-tham-tra.md ]; then head -c 900000 dpt-ai-tham-tra.md >> "$GITHUB_STEP_SUMMARY"; fi
