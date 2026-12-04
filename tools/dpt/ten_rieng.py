@@ -11,7 +11,8 @@ data/dpt/ten-rieng.tsv:
          Bộ rà chữ dùng dòng "may" để sửa cả ở bài mà bản Pāli không có tên ấy.
   cho    máy chỉ thấy một tên Pāli gần giống (Vāsaṭṭha ~ vāseṭṭha, Kimbila ~ kimila): chờ Sư duyệt.
          Bộ rà chữ chỉ đánh dấu (gạch sóng) kèm gợi ý.
-Sư sửa cột trang_thai: duyet (sửa ở mọi bài), di-ban (dị bản của ấn bản khác: chỉ đánh dấu), giu (không đụng),
+Sư sửa cột trang_thai: duyet (sửa ở mọi bài), theo-bai (sửa theo gốc chữ Pāli của chính từng bài), di-ban (dị bản của
+ấn bản khác: chỉ đánh dấu), giu (không đụng),
 có thể sửa cột pali, loai, ghi_chu. Chạy lại công cụ: dòng duyet, di-ban, giu và mọi dòng nguon=su giữ nguyên;
 chỉ dòng may, cho được làm mới.
 
@@ -22,13 +23,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fix_words as F
 
 COLS = ["viet", "pali", "loai", "trang_thai", "so_lan", "bai", "nguon", "ghi_chu"]
-KEEP = ("duyet", "di-ban", "giu")
+KEEP = ("duyet", "di-ban", "giu", "theo-bai")
 NOI = ("vana", "vane", "nagara", "gāma", "gama", "pabbata", "kūṭa", "kuta", "pura", "nadī", "nadi", "ārāma",
        "arama", "pokkharaṇī", "guhā", "dīpa", "nigama", "kaṭṭha", "tittha", "sālā", "vatī", "vatthī", "vatthi",
        "rājagaha", "kosala", "magadha", "kāsi", "vajjī", "malla", "aṅga", "kuru", "avanti", "ceti", "gandhāra")
 HEAD = ("# Từ điển tên riêng, địa danh cho bộ rà chữ DhammaPāṭha (tools/dpt/fix_words.py). Máy dựng bằng tools/dpt/ten_rieng.py.\n"
         "# trang_thai: duyet = Sư duyệt, sửa ở mọi bài | may = máy có bằng chứng chắc, sửa ở mọi bài | "
-        "cho = gợi ý, chỉ đánh dấu | di-ban = dị bản của ấn bản khác, chỉ đánh dấu | giu = không đụng\n"
+        "theo-bai = sửa theo gốc chữ Pāli của chính từng bài | cho = gợi ý, chỉ đánh dấu | di-ban = dị bản của ấn bản khác, chỉ đánh dấu | giu = không đụng\n"
         "# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su.\n")
 
 def guess_loai(p):
@@ -107,7 +108,7 @@ def merge(path, rows):
 
 def write(path, rows):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    order = {"duyet": 0, "may": 1, "di-ban": 2, "cho": 3, "giu": 4}
+    order = {"duyet": 0, "may": 1, "theo-bai": 2, "di-ban": 3, "cho": 4, "giu": 5}
     with open(path, "w", encoding="utf-8") as f:
         f.write(HEAD + "\t".join(COLS) + "\n")
         for key in sorted(rows, key=lambda k: (order.get(rows[k]["trang_thai"], 9), F.skel(rows[k]["pali"] or rows[k]["viet"]))):
