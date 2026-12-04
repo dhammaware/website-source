@@ -20,7 +20,13 @@
       email_hint: 'Email chỉ dùng để gửi link đăng nhập, không hiện ở đâu.',
       ack: 'Tôi biết tên hiển thị sẽ hiện công khai cùng các bản sửa được giữ lại.',
       reg_btn: 'Nhận lời mời', reg_btn_self: 'Đăng ký', invited_by: 'Lời mời của: ',
-      quiz_h: 'Bài thử', quiz_p: 'Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.',
+      quiz_h: 'Bài thử rà soát', quiz_p: 'Bài thử ngắn để làm quen việc rà soát bản dịch trước khi nhận kinh thật. Mười hàng dưới đây hiện đúng như khung việc thật: cột 3 là bản máy, chữ gạch sóng đỏ là chỗ máy nghi. Với mỗi hàng, chọn "Đồng ý bản máy" nếu cột 3 đã đúng, hoặc "Sửa bản máy" rồi sửa thẳng chữ sai.',
+      q_f1: '10 hàng đã có đáp án', q_f2: 'Đúng từ 8 hàng thì được rà soát kinh thật', q_f3: 'Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần', q_f4: 'Bài thử không gửi gì vào kho kinh',
+      q_ex_h: 'Hai hàng mẫu đã làm sẵn', q_ex_ok: 'Hàng đúng · chọn "Đồng ý bản máy"', q_ex_ok_t: 'Cột 3 giống cột 2, không có chữ máy nghi, câu Việt dịch đúng câu Pāli của hàng này.',
+      q_ex_fix: 'Hàng còn lỗi · chọn "Sửa bản máy"', q_ex_fix_t: 'Cột 1 viết saṅghāṭi, nên sửa thành Saṅghāṭi. Chỉ sửa tên ấy, lời dịch của Hòa thượng giữ nguyên.',
+      q_prog: 'Tiến độ bài thử', q_tag: 'Thử', q_why: 'Máy nghi chữ:', q_c3_h: 'Cột 3 · bản máy, việc của bạn', q_proposal: 'Sửa trên cột 3 (đã điền sẵn)',
+      q_scope: 'Chỉ sửa lỗi chữ (chính tả, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.', q_keys: 'Phím 1, 2 để chọn · Ctrl+Enter để sang hàng sau',
+      q_row: (i, n) => `Hàng ${i} / ${n}`, q_next: (n) => `Lưu và sang hàng ${n}`, q_back: (n) => `← Hàng ${n}`, q_title: (i, n) => `Bài thử · hàng ${i} / ${n}`,
       quiz_btn: 'Nộp bài', work_h: 'Việc của bạn', no_task: 'Hiện chưa có việc nào cho bạn. Xin cảm ơn.', row: 'hàng',
       viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bản máy ở cột 3 đã đúng chưa?', keep_s: 'Cột 3 không còn lỗi chữ, đúng hàng', change_s: 'Sửa thẳng trên chữ cột 3 đã điền sẵn',
       c1_h: 'Cột 1 · Pāli, để đối chiếu', c2_h: 'Cột 2 · bản dịch HT Thích Minh Châu', c3_h: 'Cột 3 · bản máy đã rà soát, việc của bạn',
@@ -30,10 +36,10 @@
       g3: 'Đồng ý nếu bản máy đã đúng. Sửa thẳng trên cột 3 nếu còn lỗi. Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".',
       pr: {
         again: 'Làm lại hàng tập', count: (i, n) => `Hàng tập ${i}/${n}.`, note: 'Hàng tập không gửi lên kho, không tính vào số liệu.',
-        steps: ['Hàng không cần sửa', 'Máy nghi một chữ', 'Máy nghi ghép đoạn'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
+        steps: ['Máy nghi chữ thiếu dấu', 'Máy nghi một tên Pāli', 'Máy nghi ghép đoạn'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
         done: 'Xong ba hàng tập. Từ hàng sau là việc thật, bản gửi sẽ có người kiểm lượt hai.',
-        task: ['So cột 2 với cột 3, đối chiếu cột 1: cột 3 đã đúng chưa?', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
-        why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
+        task: ['Cột 3 có một chữ máy nghi (gạch sóng đỏ). So với cột 1: chữ ấy đã đúng chưa? Chưa đúng thì chọn "Sửa bản máy" và sửa.', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
+        why: ['Hàng tập: máy nghi một tên Pāli thiếu dấu.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
       },
       cur_h: 'Bài đang làm', cur_none: 'Chưa chọn bài. Máy đang đưa hàng cần xem theo thứ tự chung.', cur_change: 'Đổi bài',
       cur_go: (r) => `Tiếp tục từ hàng ${r}`, cur_done: 'Bài này đã có người làm hết các hàng.', cur_leg: (d, p, r, n, m) => [`Đã giữ ${d}`, `Chờ kiểm ${p}`, `Còn lại ${r}`, `Tổng ${n} hàng`, `Bạn đã làm ${m}`],
@@ -42,14 +48,20 @@
       adm_prog_p: 'Tiến độ theo người', adm_prog_s: 'Tiến độ theo bài', ap_focus: 'Bài đang làm', ap_last: 'Gửi tới hàng', ap_at: 'Lần cuối', ap_sent: 'Đã gửi / được giữ',
       ap_sutta: 'Bài', ap_done: 'Đã giữ / tổng số hàng', ap_pending: 'Chờ kiểm', ap_auto: '(máy chọn)',
       j_h: 'Tham gia rà soát DhammaPāṭha', j1_h: 'Nhận lời mời', j1_s: 'Liên kết mời, hoặc liên hệ để tham gia', j2_h: 'Đăng nhập', j2_s: 'Google, Yahoo, Facebook hoặc liên kết qua email; không mật khẩu',
-      j3_h: 'Bài thử', j3_s: '10 hàng, đúng 8 là đạt', j4_h: 'Vào việc', j4_s: 'Ba hàng tập, rồi việc thật',
+      j3_h: 'Bài thử rà soát', j3_s: '10 hàng như việc thật, đúng 8 là đạt', j4_h: 'Vào việc', j4_s: 'Ba hàng tập, rồi việc thật',
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
         j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần; lần đầu dùng được trong 7 ngày, lần sau 15 phút).',
         start_go: 'Tạo tài khoản với tên này và mở bài thử ngắn: 10 hàng, đúng từ 8 hàng trở lên thì được rà soát kinh.',
-        j3: 'Mười hàng kinh đã biết đáp án. Đúng 8 hàng là bắt đầu làm việc được. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
+        j3: 'Mười hàng kinh đã biết đáp án, làm đúng như việc thật. Đúng 8 hàng là bắt đầu rà soát kinh. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
+        q_h: 'Bài thử ngắn trước khi nhận kinh thật. Mười hàng đã biết đáp án, làm đúng như việc thật. Đúng từ 8 hàng thì bắt đầu rà soát kinh. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
+        q_priv: 'Câu trả lời chỉ dùng để chấm bài thử. Không có chữ nào của bạn được đưa vào bản dịch.',
+        q_ex: 'Một hàng đúng và một hàng còn lỗi, làm sẵn để xem cách chọn. Đọc xong có thể thu gọn.',
+        q_dots: 'Mười chấm là mười hàng. Làm lần lượt; được quay lại hàng trước để đổi lựa chọn trước khi nộp.',
+        q_why: 'Chữ máy nghi ở hàng này (gạch sóng đỏ ở cột 3). Đối chiếu cột 1 rồi quyết định.',
+        q_send: 'Lưu lựa chọn hàng này rồi sang hàng sau. Hàng cuối là "Nộp bài". Bài thử không gửi gì vào kho kinh.',
         j4: 'Lần đầu, bạn làm ba hàng tập có nhận xét ngay (không gửi đi). Sau đó máy đưa từng hàng thật; mỗi bản gửi có người kiểm lượt hai.',
         c1: 'Bản Pāli gốc (SuttaCentral), chỉ để đối chiếu tên riêng, chữ Pāli và nghĩa của hàng. Không sửa.',
         c2: 'Bản dịch của HT Thích Minh Châu, đúng như nguồn. Đây là bản được rà soát. Không sửa.',
@@ -114,7 +126,13 @@
       email_hint: 'Your email is only used to send sign-in links and is never shown.',
       ack: 'I understand that my display name will be shown publicly with the corrections that are kept.',
       reg_btn: 'Accept invitation', reg_btn_self: 'Sign up', invited_by: 'Invitation from: ',
-      quiz_h: 'Short test', quiz_p: 'Ten rows of text. For each, choose "Keep" if the letters and the pairing are right, or "Needs fixing". Eight right answers and you can start.',
+      quiz_h: 'Review test', quiz_p: 'A short test to get used to reviewing the translation before real suttas. The ten rows below look exactly like the real work panel: column 3 is the machine version, and a red wavy line marks a word the machine doubts. For each row choose "Agree with the machine" if column 3 is right, or "Edit the machine version" and fix the wrong word.',
+      q_f1: '10 rows with known answers', q_f2: 'With 8 or more right you can review real suttas', q_f3: 'If not, retry after 24 hours, up to 3 times', q_f4: 'The test sends nothing to the sutta store',
+      q_ex_h: 'Two worked examples', q_ex_ok: 'A correct row · choose "Agree with the machine"', q_ex_ok_t: 'Column 3 matches column 2, no doubted word, and the Vietnamese translates this row\'s Pāli.',
+      q_ex_fix: 'A row with an error · choose "Edit the machine version"', q_ex_fix_t: 'Column 1 has saṅghāṭi, so fix it to Saṅghāṭi. Only that name changes; the Venerable\'s wording stays.',
+      q_prog: 'Test progress', q_tag: 'Test', q_why: 'Word the machine doubts:', q_c3_h: 'Column 3 · machine version, your task', q_proposal: 'Edit in column 3 (already filled in)',
+      q_scope: 'Fix only spelling, or Pāli names written wrongly against column 1, or report a row mismatch. Do not change the Venerable\'s wording.', q_keys: 'Keys 1, 2 to choose · Ctrl+Enter for next row',
+      q_row: (i, n) => `Row ${i} / ${n}`, q_next: (n) => `Save and go to row ${n}`, q_back: (n) => `← Row ${n}`, q_title: (i, n) => `Test · row ${i} / ${n}`,
       quiz_btn: 'Submit', work_h: 'Your task', no_task: 'There is no task for you at the moment. Thank you.', row: 'row',
       viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'Is the machine version in column 3 right?', keep_s: 'Column 3 has no letter errors and is on the right row', change_s: 'Edit the column 3 text filled in for you',
       c1_h: 'Column 1 · Pāli, for checking', c2_h: 'Column 2 · translation by Most Ven. Thích Minh Châu', c3_h: 'Column 3 · machine-checked version, your task',
@@ -124,10 +142,10 @@
       g3: 'Agree if the machine version is right. Edit column 3 if an error remains. Someone else does a second check. Not sure? Choose "Leave for someone else".',
       pr: {
         again: 'Practice again', count: (i, n) => `Practice row ${i}/${n}.`, note: 'Practice rows are not sent or counted.',
-        steps: ['A row with nothing to fix', 'The machine doubts one word', 'The machine doubts the pairing'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
+        steps: ['A name missing its marks', 'A misspelt Pāli name', 'The machine doubts the pairing'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
         done: 'Three practice rows done. From the next row on it is real work, and someone will do a second check.',
-        task: ['Compare columns 2 and 3, check column 1: is column 3 right?', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
-        why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
+        task: ['Column 3 has a word the machine doubts (red wavy line). Compare it with column 1: is it right? If not, choose "Edit the machine version" and fix it.', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
+        why: ['Practice: the machine suspects a Pāli name that lost its marks.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
       },
       cur_h: 'Current sutta', cur_none: 'No sutta chosen. The machine is giving rows that need checking, in the general order.', cur_change: 'Change sutta',
       cur_go: (r) => `Continue from row ${r}`, cur_done: 'Every row of this sutta has been taken.', cur_leg: (d, p, r, n, m) => [`Kept ${d}`, `Awaiting check ${p}`, `Left ${r}`, `${n} rows`, `You did ${m}`],
@@ -136,14 +154,20 @@
       adm_prog_p: 'Progress by person', adm_prog_s: 'Progress by sutta', ap_focus: 'Current sutta', ap_last: 'Last row sent', ap_at: 'Last time', ap_sent: 'Sent / kept',
       ap_sutta: 'Sutta', ap_done: 'Kept / rows', ap_pending: 'Awaiting check', ap_auto: '(machine)',
       j_h: 'Join the DhammaPāṭha review', j1_h: 'Get an invitation', j1_s: 'An invitation link, or get in touch to join', j2_h: 'Sign in', j2_s: 'Google, Yahoo, Facebook or an email link; no password',
-      j3_h: 'Short test', j3_s: '10 rows, 8 right to pass', j4_h: 'Start', j4_s: 'Three practice rows, then real work',
+      j3_h: 'Review test', j3_s: '10 rows like real work, 8 right to pass', j4_h: 'Start', j4_s: 'Three practice rows, then real work',
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, choose Get in touch to join and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
         j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
         j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use; valid 7 days the first time, 15 minutes after that).',
         start_go: 'Creates your account with this name and opens a short test: 10 rows; with 8 or more right you can review the sutta text.',
-        j3: 'Ten rows with known answers. Eight right and you can start. If not, you can retry after 24 hours, up to 3 times.',
+        j3: 'Ten rows with known answers, done exactly like real work. Eight right and you can start reviewing. If not, you can retry after 24 hours, up to 3 times.',
+        q_h: 'A short test before real suttas. Ten rows with known answers, done exactly like real work. Eight right and you can start reviewing. If not, retry after 24 hours, up to 3 times.',
+        q_priv: 'Your answers are used only to mark the test. None of your words go into the translation.',
+        q_ex: 'One correct row and one with an error, done for you to see how to choose. You can fold it once read.',
+        q_dots: 'Ten dots, ten rows. Go in order; you can return to an earlier row to change a choice before submitting.',
+        q_why: 'The word the machine doubts in this row (red wavy line in column 3). Check column 1, then decide.',
+        q_send: 'Saves this row\'s choice and goes on. The last row is "Submit". The test sends nothing to the sutta store.',
         j4: 'First you do three practice rows with instant feedback (not sent). Then the machine gives you real rows; each one sent gets a second check.',
         c1: 'The Pāli source (SuttaCentral), only for checking proper names, Pāli words and the meaning of the row. Not edited.',
         c2: 'The translation by Most Ven. Thích Minh Châu, as in the source. This is what is being reviewed. Not edited.',
@@ -246,9 +270,12 @@
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
     if (path === '/signup') { if (b.display_name == null) return ok({ need_name: true, name: 'Maggadassana' }); D.who = 'trial'; return ok({}); }
     // Bản xem thử: bài thử giả (10 hàng, đáp án giả), đạt thì thành tình nguyện viên như thật.
-    if (path === '/quiz/start') return ok({ items: Array.from({ length: 10 }, (_, i) => ({ id: i + 1, prompt: 'Bản xem thử, hàng ' + (i + 1) + ': giữ nguyên hay cần sửa?',
-      pali: 'Evaṃ me sutaṃ. Ekaṃ samayaṃ bhagavā.', vi: i % 3 === 0 ? 'Tôi nghe như vầy. Một thời Thế Tôn ở Sāvatthī.' : 'Tôi nghe như vầy. Một thời Thế Tôn.' })) });
-    if (path === '/quiz/finish') { const a = b.answers || {}; let sc = 0; for (let i = 1; i <= 10; i++) if (a[i] === (i % 3 === 0 ? 'change' : 'keep')) sc++; if (sc >= 8) D.who = 'tnv'; return ok({ score: sc, total: 10, passed: sc >= 8 }); }
+    if (path === '/quiz/start') return ok({ items: Array.from({ length: 10 }, (_, i) => i % 3 === 1
+      ? { id: i + 1, prompt: 'parinibbāyati', pali: 'Anupādiyaṁ na paritassati. Aparitassaṁ paccattaññeva parinibbāyati.', vi: 'Do không chấp thủ, nên không dao động (paritassati), do không dao động, vị ấy tự mình được tịch tịnh (parinibbāyati).' }
+      : i % 3 === 2
+        ? { id: i + 1, prompt: 'Sarandada', pali: 'Atha kho bhagavā yena sārandadaṁ cetiyaṁ tenupasaṅkami.', vi: 'Rồi Thế Tôn đi đến đền Sarandada.' }
+        : { id: i + 1, prompt: 'Sakkaccam', pali: 'Sakko, bhikkhave, devānamindo pubbe manussabhūto samāno sakkaccaṁ dānaṁ adāsi, tasmā sakkoti vuccati.', vi: 'Này các Tỷ-kheo, thuở xưa, khi Thiên chủ Sakka còn là người, vị ấy thường bố thí một cách trọn vẹn (Sakkaccam), do vậy được tên là Sakka.' }) });
+    if (path === '/quiz/finish') { const a = b.answers || {}; let sc = 0; for (let i = 1; i <= 10; i++) if (a[i] === ((i - 1) % 3 === 1 ? 'keep' : 'change')) sc++; if (sc >= 8) D.who = 'tnv'; return ok({ score: sc, total: 10, passed: sc >= 8 }); }
     if (path === '/focus') {
       const v = b.sutta ? String(b.sutta).toLowerCase().replace(/\s+/g, '') : null;
       if (v && !DEMO_TOTAL[v]) return Promise.reject(new Error('unknown_sutta'));
@@ -284,7 +311,7 @@
     } catch (e) { return { ok: true, task: null }; }
   }
   const DEMO_TOTAL = { mn10: 94, dn1: 212, mn1: 40, dn2: 160 };
-  const demoState = { who: ({ khach: 'khach', quantri: 'quantri' })[new URLSearchParams(location.search).get('xem')] || 'tnv', focus: 'mn10', rows: {}, sent: 3 };
+  const demoState = { who: ({ khach: 'khach', quantri: 'quantri', thu: 'trial' })[new URLSearchParams(location.search).get('xem')] || 'tnv', focus: 'mn10', rows: {}, sent: 3 };
 
   // ---- Turnstile (chống máy); chỉ tải khi máy chủ có khoá trang ----
   let siteKey = '';
@@ -479,32 +506,80 @@
     applyLang(); render();
   });
 
-  // ---- Bài thử ----
+  // ---- Bài thử rà soát (Sư duyệt mẫu 04/12/2026) ----
+  // Cùng khung ba cột với việc thật; mỗi lần một hàng; chữ máy nghi (cột `prompt` của kho bài thử) gạch sóng đỏ ở cột 3.
+  // Chỉ lựa chọn Đồng ý / Sửa được gửi đi chấm; chữ người thử sửa chỉ nằm trên trang, không gửi, không lưu.
+  const Q = { items: [], i: 0, ans: {}, prop: {} };
+  function qMark(el, text, word) {
+    el.replaceChildren();
+    const t = String(text || ''), w = String(word || '').normalize('NFC'), k = w ? t.normalize('NFC').toLowerCase().indexOf(w.toLowerCase()) : -1;
+    if (k < 0 || t.normalize('NFC') !== t) { el.append(t); return false; }
+    el.append(t.slice(0, k));
+    const sp = document.createElement('span'); sp.className = 'fq'; setText(sp, t.slice(k, k + w.length)); el.append(sp);
+    el.append(t.slice(k + w.length)); return true;
+  }
+  function qDiff() {
+    const it = Q.items[Q.i], f = $('f-quiz'), d = $('q-diff');
+    const a = String(it && it.vi || '').split(/\s+/), b = f.proposal.value.split(/\s+/);
+    if (!it || f.decision.value !== 'change' || a.join(' ') === b.join(' ')) { show('q-diff', false); return; }
+    d.replaceChildren(); const h = document.createElement('div'); h.className = 'tnv-small'; setText(h, L().diff_h); d.append(h);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = a[i] || '', y = b[i] || '';
+      if (x === y) { d.append(x + ' '); continue; }
+      if (x) { const e = document.createElement('del'); setText(e, x); d.append(e, ' '); }
+      if (y) { const e = document.createElement('ins'); setText(e, y); d.append(e, ' '); }
+    }
+    show('q-diff');
+  }
+  function qSave() {
+    const it = Q.items[Q.i], f = $('f-quiz'); if (!it) return;
+    const d = f.decision.value; if (d) Q.ans[it.id] = d;
+    Q.prop[it.id] = f.proposal.value;
+  }
+  function renderQuiz() {
+    const C = L(), n = Q.items.length, it = Q.items[Q.i], f = $('f-quiz'), last = Q.i === n - 1;
+    setText($('q-count'), C.q_row(Q.i + 1, n)); setText($('q-title'), C.q_title(Q.i + 1, n));
+    setText($('q-pali'), it.pali || ''); setText($('q-vi'), it.vi || '');
+    const marked = qMark($('q-c3'), it.vi || '', it.prompt);
+    setText($('q-note'), it.prompt || ''); show('q-why', !!(marked && it.prompt));
+    f.reset(); const d = Q.ans[it.id];
+    if (d) f.querySelector(`input[name=decision][value=${d}]`).checked = true;
+    f.proposal.value = d === 'change' ? (Q.prop[it.id] || it.vi || '') : '';
+    show('q-prop-wrap', d === 'change'); qDiff();
+    const send = $('q-send'); setText(send, last ? C.quiz_btn : C.q_next(Q.i + 2)); send.disabled = !d;
+    const back = $('q-back'); setText(back, C.q_back(Q.i)); back.hidden = Q.i === 0;
+    const ol = $('q-dots'); ol.replaceChildren();
+    Q.items.forEach((x, i) => { const li = document.createElement('li'); li.className = Q.ans[x.id] && i !== Q.i ? 'done' : i === Q.i ? 'on' : ''; setText(li, (li.className === 'done' ? '✓ ' : '') + (i + 1)); ol.append(li); });
+  }
   async function loadQuiz() {
     show('v-quiz');
-    const ol = $('quiz-items'); ol.replaceChildren();
     let d;
     try { d = await api('/quiz/start', {}); } catch (e) { say(errText(e.message), true); show('v-quiz', false); return; }
-    for (const it of d.items) {
-      const li = document.createElement('li');
-      const p = document.createElement('p'); p.className = 'tnv-text'; p.lang = 'pi'; setText(p, it.pali);
-      const v = document.createElement('p'); v.className = 'tnv-text'; v.lang = 'vi'; setText(v, it.vi);
-      const q = document.createElement('p'); q.className = 'tnv-note'; setText(q, it.prompt);
-      const choice = document.createElement('div'); choice.className = 'tnv-row';
-      for (const [val, key] of [['keep', 'keep'], ['change', 'change']]) {
-        const lab = document.createElement('label');
-        const r = document.createElement('input'); r.type = 'radio'; r.name = 'q' + it.id; r.value = val; r.required = true;
-        lab.append(r, ' ', L()[key]); choice.append(lab);
-      }
-      li.append(q, p, v, choice); li.dataset.id = it.id; ol.append(li);
-    }
+    Q.items = d.items || []; Q.i = 0; Q.ans = {}; Q.prop = {};
+    if (!Q.items.length) { show('v-quiz', false); return; }
+    renderQuiz();
   }
+  function qPick(v) {
+    const f = $('f-quiz'), it = Q.items[Q.i]; if (!it || $('v-quiz').hidden) return;
+    f.querySelector(`input[name=decision][value=${v}]`).checked = true; $('q-send').disabled = false;
+    show('q-prop-wrap', v === 'change');
+    if (v === 'change' && !f.proposal.value) f.proposal.value = it.vi || '';
+    qDiff();
+  }
+  $('f-quiz').addEventListener('change', (ev) => { if (ev.target.name === 'decision') qPick(ev.target.value); });
+  $('f-quiz').proposal.addEventListener('input', qDiff);
+  $('q-back').addEventListener('click', () => { qSave(); if (Q.i > 0) { Q.i--; renderQuiz(); } });
+  document.addEventListener('keydown', (ev) => {
+    if ($('v-quiz').hidden) return;
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && !$('q-send').disabled) { ev.preventDefault(); $('f-quiz').requestSubmit(); return; }
+    if (/^(TEXTAREA|INPUT|SELECT)$/.test(ev.target.tagName) && ev.target.type !== 'radio') return;
+    if (ev.key === '1') qPick('keep');
+    if (ev.key === '2') qPick('change');
+  });
   $('f-quiz').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const answers = {};
-    $('quiz-items').querySelectorAll('li').forEach((li) => {
-      const c = li.querySelector('input:checked'); if (c) answers[li.dataset.id] = c.value;
-    });
+    ev.preventDefault(); qSave();
+    if (Q.i < Q.items.length - 1) { Q.i++; renderQuiz(); window.scrollTo({ top: $('v-quiz').offsetTop, behavior: 'smooth' }); return; }
+    const answers = {}; Q.items.forEach((x) => { if (Q.ans[x.id]) answers[x.id] = Q.ans[x.id]; });
     try {
       const d = await api('/quiz/finish', { answers });
       say(d.passed ? L().quiz_pass(d.score, d.total) : L().quiz_fail(d.score, d.total), !d.passed);
@@ -600,17 +675,19 @@
   // KHÔNG gọi máy chủ, không tính số liệu. Việc là xử lý cột 3 (bản máy đã rà soát); cột 1, cột 2 không sửa.
     const T_SG = 'Máy nghi chữ Pāli viết sai. Có thể là: Saṅghāṭi / Saṅghāti (theo bản Pāli của chính bài này: saṅghāṭiṁ, saṅghāṭipi, saṅghāṭiyā). Chưa sửa.';
   const PRACTICE = [
-    { sutta: 'mn10', row: '1.1',
-      pali: 'Evaṁ me sutaṁ—',
-      segs: ['Như vầy tôi nghe.'],
-      check: (d) => d === 'keep' ? 'ok' : d === 'skip' ? 'ok_skip' : 'no_change',
+    { sutta: 'mn10', row: '1.2',
+      pali: 'ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo.',
+      segs: ['Một thời Thế Tôn ở xứ Kuru (Câu-lâu), ', { fq: 'Kammasadhamma', t: 'Máy nghi chữ Pāli thiếu dấu. Đối chiếu cột 1 (kammāsadhammaṁ). Chưa sửa.' }, ' (kiềm-ma sắt đàm) là đô thị của xứ Kuru.'],
+      check: (d, prop) => { const x = norm(prop); return d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : (/Kammāsadhamma/.test(x) && !/Kammasadhamma/.test(x)) ? 'ok' : 'no_fix'; },
       fb: {
-        vi: { ok: 'Đúng. Cột 3 giống cột 2, không có chữ máy nghi; câu Việt dịch đúng câu Pāli của hàng này ("Evaṁ me sutaṁ"). Hàng như vậy chọn "Đồng ý bản máy".',
-              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này thật ra không có lỗi: lần sau chọn "Đồng ý bản máy".',
-              no_change: 'Cột 3 hàng này không có lỗi: "Như vầy tôi nghe" dịch đúng "Evaṁ me sutaṁ". Chỉ chọn "Sửa bản máy" khi cột 3 còn chỗ sai cụ thể. Chọn lại nhé.' },
-        en: { ok: 'Correct. Column 3 matches column 2 with no doubted words, and the Vietnamese translates this row\'s Pāli ("Evaṁ me sutaṁ"). A row like this is "Agree with the machine".',
-              ok_skip: 'When unsure, leaving it for someone else is right. This row in fact has no error: "Agree with the machine".',
-              no_change: 'Column 3 has no error here: "Như vầy tôi nghe" translates "Evaṁ me sutaṁ". Choose "Edit" only for a specific error in column 3. Try again.' } } },
+        vi: { ok: 'Đúng. Tên Pāli trong bản dịch mất dấu; đối chiếu cột 1 (kammāsadhammaṁ) thì viết là "Kammāsadhamma". Chỉ sửa tên ấy, lời dịch còn lại giữ nguyên.',
+              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Ở đây theo cột 1 (kammāsadhammaṁ) thì "Kammasadhamma" viết là "Kammāsadhamma".',
+              no_keep: 'Chưa đúng. Cột 3 còn chữ máy nghi mà chưa sửa (gạch sóng đỏ): "Kammasadhamma". Đối chiếu cột 1 (kammāsadhammaṁ) rồi sửa trên cột 3.',
+              no_fix: 'Đã chọn đúng "Sửa bản máy". Chữ "Kammasadhamma" trong ô chưa sửa: viết lại cho khớp cột 1 (Kammāsadhamma, có ā).' },
+        en: { ok: 'Correct. The Pāli name lost its marks; column 1 (kammāsadhammaṁ) gives "Kammāsadhamma". Only that name changes; the rest of the translation stays.',
+              ok_skip: 'When unsure, leaving it for someone else is right. Here column 1 (kammāsadhammaṁ) gives "Kammāsadhamma" for "Kammasadhamma".',
+              no_keep: 'Not yet. Column 3 still has a word the machine doubts (red wavy line): "Kammasadhamma". Check column 1 (kammāsadhammaṁ) and edit column 3.',
+              no_fix: '"Edit the machine version" is right. "Kammasadhamma" in the box is not fixed yet: make it match column 1 (Kammāsadhamma, with ā).' } } },
     { sutta: 'mn10', row: '8.1',
       pali: 'Puna caparaṁ, bhikkhave, bhikkhu abhikkante paṭikkante sampajānakārī hoti, ālokite vilokite sampajānakārī hoti, samiñjite pasārite sampajānakārī hoti, saṅghāṭipattacīvaradhāraṇe sampajānakārī hoti, asite pīte khāyite sāyite sampajānakārī hoti, uccārapassāvakamme sampajānakārī hoti, gate ṭhite nisinne sutte jāgarite bhāsite tuṇhībhāve sampajānakārī hoti.',
       segs: ['Lại nữa, này các Tỷ-kheo, Tỷ-kheo, khi bước tới bước lui, biết rõ việc mình đang làm; khi ngó tới ngó lui, biết rõ việc mình đang làm; khi co tay, khi duỗi tay, biết rõ việc mình đang làm; khi mang áo ', { fq: 'Sanghati', t: T_SG }, ' (Tăng già lê), mang bát, mang y, biết rõ việc mình đang làm; khi ăn, uống, nhai, nếm, biết rõ việc mình đang làm; khi đại tiện, tiểu tiện, biết rõ việc mình đang làm; khi đi, đứng, ngồi, ngủ, thức, nói, im lặng, biết rõ việc mình đang làm.'],
@@ -626,7 +703,7 @@
               no_fix: '"Edit the machine version" is right. "Sanghati" in the box is not fixed yet: make it match column 1 (Saṅghāṭi, with ṅ, ā, ṭ).' } } },
     { sutta: 'mn10', row: '48.1–48.4',
       pali: 'Mūlasusaṁvaradhammadāyādā, Bheravānaṅgaṇākaṅkheyyavatthaṁ; Sallekhasammādiṭṭhisatipaṭṭhaṁ, Vaggavaro asamo susamatto.',
-      segs: ['Các Tỷ-kheo ấy hoan hỷ, tín thọ lời dạy của Thế Tôn.'],
+      segs: [{ fq: 'Các Tỷ-kheo ấy hoan hỷ, tín thọ lời dạy của Thế Tôn.', t: 'Máy nghi: câu Việt này có thể thuộc hàng trên (Pāli hàng này là kệ tóm tắt).' }],
       check: (d) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : 'ok',
       fb: {
         vi: { ok: 'Đúng. Câu Việt này dịch câu "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandun" ở hàng trên. Pāli hàng này là kệ tóm tắt cuối phẩm, bản dịch không có. Ghi vào ô: câu Việt thuộc hàng trên. Không đổi chữ của câu dịch.',

@@ -154,16 +154,16 @@ main.tnv{padding:24px 20px 48px}
 @media (max-width:420px){.top .homebtn [data-t="back"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.top .tnv-link{padding:6px 4px}}
 /* Ba cột (Sư dặn 02/12/2026): cột 1 Pāli đối chiếu, cột 2 bản dịch gốc, cột 3 bản máy đã rà soát (việc của tình nguyện viên) */
 .tnv-in{max-width:1180px}
-#task .tnv-pair.tnv-3{grid-template-columns:repeat(3,minmax(0,1fr));border-color:var(--line);box-shadow:none}
-#task .tnv-pair.tnv-3>.c3{border:2px solid var(--mauve);border-radius:0 8px 8px 0;background:var(--soft);margin:-1px}
-#task .tnv-pair.tnv-3 .num{width:20px;height:20px;font-size:.7rem}
+#task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{grid-template-columns:repeat(3,minmax(0,1fr));border-color:var(--line);box-shadow:none}
+#task .tnv-pair.tnv-3>.c3,#qtask .tnv-pair.tnv-3>.c3{border:2px solid var(--mauve);border-radius:0 8px 8px 0;background:var(--soft);margin:-1px}
+#task .tnv-pair.tnv-3 .num,#qtask .tnv-pair.tnv-3 .num{width:20px;height:20px;font-size:.7rem}
 .tnv-text .orig{background:rgba(207,34,46,.14);border-bottom:1px dashed #CF222E;padding:0 2px;border-radius:2px;cursor:help}
 .tnv-text .fx{background:var(--ok-bg);border-bottom:2px solid var(--ok);padding:0 2px;border-radius:2px;cursor:help}
 .tnv-text .fq{text-decoration:underline wavy #CF222E;text-underline-offset:3px;cursor:help}
 @media (max-width:820px){
-  #task .tnv-pair.tnv-3{grid-template-columns:1fr}
-  #task .tnv-pair.tnv-3>div+div{border-left:0;border-top:1px solid var(--line)}
-  #task .tnv-pair.tnv-3>.c3{border:2px solid var(--mauve);border-radius:0 0 8px 8px}
+  #task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{grid-template-columns:1fr}
+  #task .tnv-pair.tnv-3>div+div,#qtask .tnv-pair.tnv-3>div+div{border-left:0;border-top:1px solid var(--line)}
+  #task .tnv-pair.tnv-3>.c3,#qtask .tnv-pair.tnv-3>.c3{border:2px solid var(--mauve);border-radius:0 0 8px 8px}
 }
 .tnv-text .fx.ma{background:none;border-bottom:0;padding:0}
 /* Tham gia: bốn bước (phương án B, Sư chọn 02/12/2026) và biểu tượng (i) */
@@ -217,3 +217,19 @@ main.tnv{padding:24px 20px 48px}
 /* Liên kết thư mời cạnh nút Liên hệ (Sư đồng ý 02/12/2026) */
 .tnv-contact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.tnv-contact .btn{margin:0}
 .tnv-letter{color:var(--brand);font-weight:500;text-decoration:none}.tnv-letter:hover{text-decoration:underline}
+
+/* Bài thử rà soát (Sư duyệt mẫu 04/12/2026) */
+.tq-lead{font:400 .98rem/1.6 var(--ui);color:var(--ink);margin:6px 0 10px;max-width:62rem}
+.tq-facts{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:0 0 16px;font:400 .88rem var(--ui);color:var(--muted)}
+.tq-ex{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:0 0 14px;background:var(--bg)}
+.tq-ex summary{cursor:pointer;font:600 .92rem var(--ui)}
+.tq-ex-in{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.tq-ex-in>div{font:400 .86rem/1.55 var(--ui);color:var(--muted)}
+.tq-ex-in .tnv-text{font-size:.98rem;margin:4px 0 6px;color:var(--ink)}
+.tq-ex-in b.k{color:var(--ink)}
+.tq-prog{margin:0 0 6px!important}
+.tq-dots{display:flex;gap:6px;list-style:none;margin:0 0 12px;padding:0}
+.tq-dots li{flex:1;text-align:center;font:500 .8rem var(--ui);padding:4px 0;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.tq-dots li.done{color:var(--ok)}
+.tq-dots li.on{border-color:var(--mauve);color:var(--mauve);font-weight:600;background:var(--soft)}
+@media (max-width:640px){.tq-ex-in{grid-template-columns:1fr}}
