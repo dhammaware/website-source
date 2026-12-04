@@ -13,7 +13,7 @@
       h: 'Liên hệ để tham gia', name: 'Tên hiển thị muốn dùng', nameS: '(pháp danh hoặc biệt danh)',
       email: 'Email', note: 'Đôi lời', noteS: '(không bắt buộc)', send: 'Gửi', sending: 'Đang gửi…', cancel: 'Huỷ',
       priv: 'Email chỉ dùng để trả lời và gửi liên kết vào việc, không công khai. Hoặc gửi thư về ',
-      okH: 'Đã gửi.', okP: 'Một thư có nút "Vào việc ngay" vừa được gửi về email ấy; bấm nút là vào, không cần ai duyệt, dùng được trong 7 ngày. Xin kiểm cả hộp thư rác.',
+      okH: 'Đã gửi.', okP: 'Một thư có nút "Làm bài thử" vừa được gửi về email ấy; bấm nút để làm bài thử 10 hàng, đúng từ 8 hàng trở lên thì được rà soát kinh. Liên kết dùng được trong 7 ngày. Xin kiểm cả hộp thư rác.',
       demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
       tips: {
         join: 'Mở trang Việc của bạn: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Xong bài thử 10 hàng là nhận việc.',
@@ -40,7 +40,7 @@
       h: 'Get in touch to join', name: 'Display name you would like', nameS: '(Dhamma name or nickname)',
       email: 'Email', note: 'A few words', noteS: '(optional)', send: 'Send', sending: 'Sending…', cancel: 'Cancel',
       priv: 'The email is only used to reply and send the link to start, and is never shown publicly. Or write to ',
-      okH: 'Sent.', okP: 'A message with a "Start now" button has just been sent to that email; press it to come in, no approval needed, valid for 7 days. Please check the spam folder too.',
+      okH: 'Sent.', okP: 'A message with a "Take the test" button has just been sent to that email; press it to take a 10-row test, and with 8 or more right you can review the sutta text. Valid for 7 days. Please check the spam folder too.',
       demo: 'Preview build: nothing is sent.', info: 'Help',
       tips: {
         join: 'Opens the work page: sign in with Google, Yahoo, Facebook or an email link, no password. Pass the 10-row test and you can start.',

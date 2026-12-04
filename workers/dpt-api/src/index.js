@@ -175,23 +175,23 @@ export async function moiVaoViec(env, now, onlyEmail) {
     const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
     const text = [
       `Kính gửi ${r.display_name},`, '',
-      'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Nay vào việc được ngay, không cần ai duyệt:', '',
-      `Bấm liên kết này là vào: ${link}`,
-      `Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được. Bước đầu là bài thử ngắn (10 hàng, đúng 8 là đạt), xong là nhận việc.`,
+      'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bước đầu là bài thử ngắn, làm ngay được, không cần chờ ai:', '',
+      `Bấm liên kết này để làm bài thử: ${link}`,
+      `Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được. Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh. Chưa đạt thì làm lại được sau 24 giờ.`,
       'Liên kết dùng một lần, trong 7 ngày.', '',
       'Có điều cần hỏi, xin trả lời thư này.', '',
       '---', '',
-      `You can now join the DhammaPāṭha review right away, no approval needed: open ${link} (single use, 7 days), take the short test (10 rows, 8 right to pass) and start.`,
+      `The first step is a short test, which you can take right away: open ${link} (single use, 7 days). It has 10 rows; with 8 or more right you can start reviewing the sutta text.`,
     ].join('\n');
     const html = mailHtml({
-      title: 'Vào việc được ngay, không cần chờ duyệt',
-      paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bấm nút dưới đây là vào. Bước đầu là bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.'],
-      button: { href: link, label: 'Vào việc ngay' },
+      title: 'Làm bài thử ngắn để cùng rà soát kinh',
+      paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bước đầu là bài thử ngắn: 10 hàng, đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh. Bấm nút dưới đây để làm bài thử.'],
+      button: { href: link, label: 'Làm bài thử' },
       after: [`Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.'],
-      foot: 'You can now join the DhammaPāṭha review right away, no approval needed: press the button, take the short test (10 rows, 8 right to pass) and start. Single use, 7 days.',
+      foot: 'The first step is a short test (10 rows, 8 or more right to start reviewing the sutta text). Press the button to take it. Single use, 7 days.',
     });
     try {
-      const m = await sendMail(env, r.email, 'DhammaPāṭha: vào việc được ngay / you can start now', text, env.CONTACT_TO || 'contact@dhammaware.org', html);
+      const m = await sendMail(env, r.email, 'DhammaPāṭha: làm bài thử / take the short test', text, env.CONTACT_TO || 'contact@dhammaware.org', html);
       if (m.dev) dev = { link };
     } catch (err) {
       console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
@@ -266,7 +266,7 @@ async function login(request, env, body, now) {
 }
 
 // Thư đăng nhập (Sư dặn 04/12/2026: bấm là vào ngay, không cảm giác chờ). Người chưa qua bài thử (trial) nhận thư
-// "Bấm để vào việc" nói rõ không cần ai duyệt; người đang làm nhận thư đăng nhập. Cả hai có nút lớn.
+// "Làm bài thử" (đạt 8/10 mới được rà kinh); người đang làm nhận thư đăng nhập. Cả hai có nút lớn.
 async function sendLoginLink(env, volunteerId, email, now) {
   const v = await env.DB.prepare('SELECT status FROM volunteers WHERE id = ?').bind(volunteerId).first();
   const start = !v || v.status === 'trial';
@@ -277,12 +277,12 @@ async function sendLoginLink(env, volunteerId, email, now) {
   const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
   const hanVi = start ? 'dùng được trong 7 ngày' : 'hết hạn sau 15 phút';
   const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
-  const subject = start ? 'DhammaPāṭha: bấm để vào việc / start now' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
+  const subject = start ? 'DhammaPāṭha: làm bài thử / take the short test' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
   const vi = start
-    ? ['Bấm liên kết dưới đây là vào việc ngay, không cần ai duyệt.', 'Bước đầu là bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.']
+    ? ['Bấm liên kết dưới đây để làm bài thử ngắn.', 'Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh.']
     : ['Bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
   const en = start
-    ? 'Open the link to start right away, no approval needed. First a short test (10 rows, 8 right to pass), then real work.'
+    ? 'Open the link to take the short test (10 rows; 8 or more right to start reviewing the sutta text).'
     : 'Open the link to sign in and continue.';
   const text = [
     ...vi, '', link, '',
@@ -291,9 +291,9 @@ async function sendLoginLink(env, volunteerId, email, now) {
     `Single use, ${hanEn}. If you did not ask for it, please ignore this email.`,
   ].join('\n');
   const html = mailHtml({
-    title: start ? 'Bấm là vào việc, không cần chờ duyệt' : 'Đăng nhập DhammaPāṭha',
+    title: start ? 'Làm bài thử để cùng rà soát kinh' : 'Đăng nhập DhammaPāṭha',
     paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')),
-    button: { href: link, label: start ? 'Vào việc ngay' : 'Đăng nhập' },
+    button: { href: link, label: start ? 'Làm bài thử' : 'Đăng nhập' },
     after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
     foot: `${en} Single use, ${hanEn}.`,
   });
@@ -316,17 +316,17 @@ async function sendStartLink(env, email, name, now) {
   }
   const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
   const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
-  const vi = ['Bấm liên kết dưới đây là vào việc ngay, không cần ai duyệt.', 'Bước đầu là chọn tên hiển thị và làm bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.'];
-  const en = 'Open the link to start right away, no approval needed: choose a display name, take a short test (10 rows, 8 right to pass), then real work.';
+  const vi = ['Bấm liên kết dưới đây để chọn tên hiển thị và làm bài thử ngắn.', 'Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh.'];
+  const en = 'Open the link to choose a display name and take the short test (10 rows; 8 or more right to start reviewing the sutta text).';
   const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu bạn không yêu cầu, xin bỏ qua thư này.', '', '---', '', en, '', link, '',
     'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
   const html = mailHtml({
-    title: 'Bấm là vào việc, không cần chờ duyệt', paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')), button: { href: link, label: 'Vào việc ngay' },
+    title: 'Làm bài thử để cùng rà soát kinh', paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')), button: { href: link, label: 'Làm bài thử' },
     after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
     foot: en + ' Single use, valid for 7 days.',
   });
-  const r = await sendMail(env, email, 'DhammaPāṭha: bấm để vào việc / start now', text, undefined, html);
-  return r.dev ? { link, subject: 'DhammaPāṭha: bấm để vào việc / start now' } : null;
+  const r = await sendMail(env, email, 'DhammaPāṭha: làm bài thử / take the short test', text, undefined, html);
+  return r.dev ? { link, subject: 'DhammaPāṭha: làm bài thử / take the short test' } : null;
 }
 
 // Bấm liên kết #s=: lần đầu chưa có tên hoặc chưa đồng ý thì trả need_name (KHÔNG dùng mất mã) kèm tên gợi ý;
