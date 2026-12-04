@@ -185,7 +185,8 @@ export async function cuaToi(env, me, now) {
   const items = (await env.DB.prepare(
     `SELECT d.id, d.viet, d.pali, d.loai, d.viec, d.sutta, d.row_no, d.status, d.trang_thai_nhan, d.pali_nhan,
             d.review_note, d.created_at, d.reviewed_at,
-            (SELECT COUNT(*) FROM tu_dien_cung_y c WHERE c.de_xuat_id = d.id) AS cung_y
+            (SELECT COUNT(*) FROM tu_dien_cung_y c WHERE c.de_xuat_id = d.id) AS cung_y,
+            (SELECT t.row_label FROM tasks t WHERE t.sutta = d.sutta AND t.row_no = d.row_no) AS row_label
        FROM tu_dien_de_xuat d WHERE d.volunteer_id = ? ORDER BY d.created_at DESC LIMIT 50`).bind(me.id).all()).results;
   const cap = dailyGopCap(await keptCount(env, me.id));
   return json({ ok: true, items, cap, left: Math.max(0, cap - await todayGop(env, me.id, now)), paused: !!me.gop_tam_dung });
