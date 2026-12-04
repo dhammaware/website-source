@@ -50,7 +50,7 @@ vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
   nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp"},
-  navLogin:"Đăng nhập", dptJoin:"Tham gia", dptJoinHint:"Góp sức rà soát chữ trong kinh",
+  navLogin:"Đăng nhập", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Bạn đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Bạn đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để bạn có thể tự kiểm lại. Tất cả đều miễn phí.",
     more:"Đọc thêm", less:"Thu gọn", dev:"Đang phát triển", live:"Đang hoạt động", sample:"Hình minh hoạ · tính năng đang phát triển, chưa dùng được",
@@ -514,7 +514,7 @@ en:{
   skipT:"Skip to content",
   skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
   nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ"},
-  navLogin:"Sign in", dptJoin:"Join", dptJoinHint:"Help check the letters of the suttas",
+  navLogin:"Sign in", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
   pt:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
     more:"Read more", less:"Show less", dev:"In development", live:"Active", sample:"Illustration · feature in development, not yet usable",
@@ -1150,10 +1150,9 @@ function vPortal(pane){
     ${pane==="download" ? "" : `<p class="plead">${esc(p.lead)}</p>`}
     ${pane==="download" ? "" : `<a class="pmore${on("about")}" href="${href("about","gioi-thieu")}">${esc(pane==="about" ? p.less : p.more)} ${pane==="about" ? "‹" : "›"}</a>`}
     ${pane==="download" ? "" : `    <div class="pcards">
-      <a class="pcard${on("dpt")}" href="/dpt/"><span><img class="pwm dpt only-light" src="assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="pwm dpt only-dark" src="assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"><small class="dptcap" aria-live="off">${esc(p.dptCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
+      <div class="pcw${SITE.dptJoinOpen ? " hasj" : ""}"><a class="pcard${on("dpt")}" href="/dpt/"><span><img class="pwm dpt only-light" src="assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="pwm dpt only-dark" src="assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"><small class="dptcap" aria-live="off">${esc(p.dptCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>${SITE.dptJoinOpen ? `<div class="pjin" id="pjin"><a class="btn primary pjin-btn" href="/dpt/tinh-nguyen/#dang-ky" data-s="new">${MI.login}<span>${esc(t.dptJoin)}</span></a><button type="button" class="pj-i" aria-label="${esc(t.dptJoinInfo)}" aria-expanded="false">i</button><div class="pj-tip" role="tooltip">${esc(t.dptJoinTip)}</div></div>` : ""}</div>
       <a class="pcard${on("sadda")}" href="${lang==="en" ? "/en/sadda/samatha/" : "/sadda/samatha/"}"><span><img class="pwm only-light" src="assets/dhammasadda-wordmark.svg" alt="DhammaSadda"><img class="pwm only-dark" src="assets/dhammasadda-wordmark-dark.svg" alt="DhammaSadda"><small class="sadcap">${esc(p.sadCap)}</small></span><span class="pdot live">${esc(p.live)}</span></a>
-    </div>
-    ${SITE.dptJoinOpen ? `<div class="pjoin"><a class="btn primary pjoin-btn" href="/dpt/tinh-nguyen/#dang-ky">${MI.login}<span>${esc(t.dptJoin)}</span></a><small>${esc(t.dptJoinHint)}</small></div>` : ""}`}
+    </div>`}
     <div class="pane${pane==="about"?" show":""}"><div class="accs">${about}</div><p class="plink"><a href="${PAGE_OF("faq")}">${esc(t.dwFaqNav)} ›</a></p></div>
     <div class="pane${pane==="dpt"?" show":""}">${dpt}</div>
     <div class="pane${pane==="download"?" show":""}">${dl}</div>
@@ -1769,10 +1768,32 @@ async function sadNext(c){
 /* Số liệu kho kinh dưới logo DhammaPāṭha (dpt/stats.json, do tools/build_dpt_stats.py đếm từ các trang đọc).
    Hiện lần lượt từng dòng như đang gõ phím, rồi cuối cùng hiện tất cả cùng lúc. */
 let STATS = null, typeT = 0;
+/* Nút "Tham gia" trong thẻ DhammaPāṭha: hiện sau khi chữ gõ xong (Sư duyệt mẫu 04/12/2026). Người đã đạt bài thử thấy "Vào việc". */
+let JOIN_ST = null;
+async function joinState(){
+  if(JOIN_ST !== null) return JOIN_ST;
+  try{ const r = await fetch("/api/dpt/me", {credentials:"same-origin"}); const d = await r.json(); JOIN_ST = d && d.user ? d.user.status : ""; }catch(e){ JOIN_ST = ""; }
+  return JOIN_ST;
+}
+async function showJoin(){
+  const w = document.getElementById("pjin"); if(!w) return;
+  const st = await joinState(), a = w.querySelector(".pjin-btn"), tip = w.querySelector(".pj-tip"), sp = a.querySelector("span");
+  if(st === "active"){ a.href = "/dpt/tinh-nguyen/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
+  else if(st === "trial"){ a.href = "/dpt/tinh-nguyen/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
+  w.classList.add("show");
+}
+(function joinTip(){
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest(".pj-i");
+    document.querySelectorAll(".pj-i.on").forEach(x => { if(x !== b){ x.classList.remove("on"); x.setAttribute("aria-expanded","false"); } });
+    if(b){ const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on ? "true" : "false"); }
+  });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") document.querySelectorAll(".pj-i.on").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-expanded","false"); }); });
+})();
 async function dptStats(){
   const c = document.querySelector(".dptcap"); if(!c) return;
   try{
-    if(!STATS){ const r = await fetch("/dpt/stats.json"); if(!r.ok) return; STATS = await r.json(); }
+    if(!STATS){ const r = await fetch("/dpt/stats.json"); if(!r.ok){ showJoin(); return; } STATS = await r.json(); }
     if(!c.isConnected) return;
     const S = t.pt.st, f = (tpl, o) => tpl.replace(/\{(\w)\}/g, (_, k) => o[k]), nf = x => x.toLocaleString(lang === "en" ? "en" : "vi");
     const grp = g => lang === "en" ? g.en : g.vi;
@@ -1789,7 +1810,7 @@ async function dptStats(){
       chip(nf(STATS.done), S.sDone, "don");
       const bar = document.createElement("span"); bar.className = "st-bar"; bar.title = `${nf(STATS.done)} / ${nf(STATS.total)}`;
       const fill = document.createElement("i"); fill.style.width = (STATS.total ? 100 * STATS.done / STATS.total : 0) + "%"; bar.appendChild(fill);
-      c.append(row, bar);
+      c.append(row, bar); showJoin();
     };
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){ final(); return; }
     c.className = "dptcap typing"; c.textContent = "";
@@ -1809,7 +1830,7 @@ async function dptStats(){
       del = false; li++; typeT = setTimeout(tick, 280);
     };
     typeT = setTimeout(tick, 500);
-  }catch(e){}
+  }catch(e){ showJoin(); }
 }
 window.addEventListener("hashchange", () => render());
 setLang(lang);

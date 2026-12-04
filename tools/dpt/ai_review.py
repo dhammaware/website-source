@@ -81,8 +81,21 @@ def main():
     # Mỗi mô hình thẩm tra có danh sách "đã làm" riêng, để Sonnet thẩm tra lại đúng các hàng Opus đã xem (so hai bên).
     done = {(r["sutta"], r["row"], tuple(sorted(r["models"]))) for r in old if r.get("reviewer", model).startswith(model)}
     todo = [(k, v) for k, v in rows.items() if (k[0], k[1], tuple(sorted(v))) not in done]
-    # Ưu tiên hàng có đủ hai đề nghị (so được hai mô hình), rồi theo thứ tự đọc.
-    todo.sort(key=lambda kv: (-len(kv[1]), kv[0]))
+    # Chọn hàng cần thẩm tra (Sư quyết 04/12/2026: Haiku làm hết, chỉ hàng nghi sai hoặc đúng một phần mới giao Sonnet).
+    # REVIEW_SELECT=nghi: hàng mà chính đề nghị báo "máy ghép chưa đúng" (agrees_with_machine = false), CỘNG một mẫu ngẫu nhiên
+    # REVIEW_SAMPLE (mặc định 0,1) trong số hàng còn lại, để đo xem hàng bị bỏ qua có lọt lỗi không. Không đặt thì thẩm tra mọi hàng.
+    why = {}
+    if os.environ.get("REVIEW_SELECT") == "nghi":
+        sample = float(os.environ.get("REVIEW_SAMPLE") or 0.1)
+        keep = []
+        for k, v in todo:
+            if any(x["answer"].get("agrees_with_machine") is False for x in v.values()): why[k] = "nghi"
+            elif random.Random(f"mau{k[0]}{k[1]}").random() < sample: why[k] = "mau"
+            else: continue
+            keep.append((k, v))
+        todo = keep
+    # Ưu tiên hàng nghi, rồi hàng có đủ hai đề nghị (so được hai mô hình), rồi theo thứ tự đọc.
+    todo.sort(key=lambda kv: (why.get(kv[0]) != "nghi", -len(kv[1]), kv[0]))
     out, spent, stop = [], 0.0, None
     for (sutta, row), byfam in todo:
         if len(out) >= limit: break
@@ -107,7 +120,7 @@ def main():
         verdicts = {idmap.get(pid(c["id"]), c["id"]): {"verdict": c["verdict"], "problems": c["problems"]} for c in ans["candidates"]}
         out.append({"sutta": sutta, "row": row, "models": names, "reviewer": m, "asked": time.strftime("%Y-%m-%d %H:%M"),
                     "verdicts": verdicts, "best": idmap.get(pid(ans["best"]), "không bản nào"), "pairs": ans["pairs"],
-                    "confidence": ans["confidence"], "note": ans["note"], "segments": base["segments"],
+                    "confidence": ans["confidence"], "note": ans["note"], "selected": why.get((sutta, row), "tat-ca"), "segments": base["segments"],
                     "sentences": base["sentences"], "tokens_in": u["in"], "tokens_out": u["out"], "review": "chờ duyệt"})
         print(sutta, row, {n: v["verdict"] for n, v in verdicts.items()}, f"tốt hơn: {out[-1]['best']}",
               f"(token vào {u['in']}, ra {u['out']}, ~{usd:.4f} USD)", flush=True)
