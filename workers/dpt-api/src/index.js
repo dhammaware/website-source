@@ -7,7 +7,7 @@
 
 import {
   randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, sessionCookie,
-  clientIp, rateLimit, verifyTurnstile, sendMail, clip,
+  clientIp, rateLimit, verifyTurnstile, sendMail, mailHtml, clip,
 } from './lib.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
@@ -169,16 +169,23 @@ export async function moiVaoViec(env, now, onlyEmail) {
     const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/`;
     const text = [
       `Kính gửi ${r.display_name},`, '',
-      'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Nay có thể vào việc ngay, không cần chờ:', '',
+      'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Nay vào việc được ngay, không cần ai duyệt:', '',
       `1. Mở ${link}`,
       `2. Đăng nhập bằng Google, Yahoo, Facebook hoặc nhận liên kết qua email này. Tên hiển thị bạn đã ghi: ${r.display_name}.`,
       '3. Làm bài thử ngắn (10 hàng, đúng 8 là đạt), xong là nhận việc.', '',
       'Có điều cần hỏi, xin trả lời thư này.', '',
       '---', '',
-      `You can now join the DhammaPāṭha review right away: open ${link}, sign in (Google, Yahoo, Facebook or an email link), take the short test (10 rows, 8 right to pass) and start.`,
+      `You can now join the DhammaPāṭha review right away, no approval needed: open ${link}, sign in (Google, Yahoo, Facebook or an email link), take the short test (10 rows, 8 right to pass) and start.`,
     ].join('\n');
+    const html = mailHtml({
+      title: 'Vào việc được ngay, không cần chờ duyệt',
+      paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bấm nút dưới đây, đăng nhập (Google, Yahoo, Facebook hoặc liên kết qua email), làm bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.'],
+      button: { href: link + '#dang-ky', label: 'Vào việc ngay' },
+      after: [`Tên hiển thị bạn đã ghi: ${r.display_name}.`, 'Có điều cần hỏi, xin trả lời thư này.'],
+      foot: 'You can now join the DhammaPāṭha review right away, no approval needed: press the button, sign in, take the short test (10 rows, 8 right to pass) and start.',
+    });
     try {
-      await sendMail(env, r.email, 'DhammaPāṭha: mời vào việc / you can start now', text, env.CONTACT_TO || 'contact@dhammaware.org');
+      await sendMail(env, r.email, 'DhammaPāṭha: vào việc được ngay / you can start now', text, env.CONTACT_TO || 'contact@dhammaware.org', html);
     } catch (err) {
       console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
       continue;
@@ -249,21 +256,37 @@ async function login(request, env, body, now) {
   return json({ ok: true, ...(dev ? { dev } : {}) });
 }
 
+// Thư đăng nhập (Sư dặn 04/12/2026: bấm là vào ngay, không cảm giác chờ). Người chưa qua bài thử (trial) nhận thư
+// "Bấm để vào việc" nói rõ không cần ai duyệt; người đang làm nhận thư đăng nhập. Cả hai có nút lớn.
 async function sendLoginLink(env, volunteerId, email, now) {
   const token = randomToken();
   await env.DB.prepare('INSERT INTO login_tokens (token_hash, volunteer_id, expires_at) VALUES (?, ?, ?)')
     .bind(await sha256(token), volunteerId, now + LIMITS.loginTokenTtlMs).run();
   const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
+  const v = await env.DB.prepare('SELECT status FROM volunteers WHERE id = ?').bind(volunteerId).first();
+  const start = !v || v.status === 'trial';
+  const subject = start ? 'DhammaPāṭha: bấm để vào việc / start now' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
+  const vi = start
+    ? ['Bấm liên kết dưới đây là vào việc ngay, không cần ai duyệt.', 'Bước đầu là bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.']
+    : ['Bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
+  const en = start
+    ? 'Open the link to start right away, no approval needed. First a short test (10 rows, 8 right to pass), then real work.'
+    : 'Open the link to sign in and continue.';
   const text = [
-    'Link đăng nhập DhammaPāṭha (dùng một lần, hết hạn sau 15 phút):',
-    link, '',
-    'Nếu bạn không yêu cầu, xin bỏ qua thư này.', '',
-    'DhammaPāṭha sign-in link (single use, expires in 15 minutes):',
-    link, '',
-    'If you did not ask for it, please ignore this email.',
+    ...vi, '', link, '',
+    'Liên kết dùng một lần, hết hạn sau 15 phút. Nếu bạn không yêu cầu, xin bỏ qua thư này.', '',
+    '---', '', en, '', link, '',
+    'Single use, expires in 15 minutes. If you did not ask for it, please ignore this email.',
   ].join('\n');
-  const r = await sendMail(env, email, 'DhammaPāṭha: link đăng nhập / sign-in link', text);
-  return r.dev ? { link } : null;
+  const html = mailHtml({
+    title: start ? 'Bấm là vào việc, không cần chờ duyệt' : 'Đăng nhập DhammaPāṭha',
+    paras: vi,
+    button: { href: link, label: start ? 'Vào việc ngay' : 'Đăng nhập' },
+    after: ['Liên kết dùng một lần, hết hạn sau 15 phút. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
+    foot: en + ' Single use, expires in 15 minutes.',
+  });
+  const r = await sendMail(env, email, subject, text, undefined, html);
+  return r.dev ? { link, subject } : null;
 }
 
 async function auth(env, body, now) {

@@ -42,6 +42,7 @@ async function invite(cookie) {
 async function join(code, name, email) {
   const r = await call('/register', { body: { invite: code, display_name: name, email, turnstile: 'x', public_name_ack: true } });
   assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.match(r.data.dev.subject, /liên kết đăng nhập/);
   const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
   assert.equal(a.status, 200);
   return a.cookie;
@@ -402,6 +403,7 @@ async function phaseD() {
   assert.equal(h.data.phase, 'D');
   const r = await call('/register', { body: { display_name: 'Tự Đến', email: 'tu@vi-du.org', turnstile: 'x', public_name_ack: true } });
   assert.equal(r.status, 200);
+  assert.match(r.data.dev.subject, /bấm để vào việc/); ok('tự đăng ký: thư "bấm để vào việc", không chờ duyệt');
   const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
   const me = await call('/me', { method: 'GET', cookie: a.cookie });
   assert.equal(me.data.user.status, 'trial'); ok('giai đoạn D: tự đăng ký vào trạng thái thử');
