@@ -1,0 +1,1655 @@
+# Từ điển chuẩn: thực thể (nhân danh, địa danh, bộ tộc, thiên giới) trong kinh DhammaPāṭha. Máy dựng bằng tools/dpt/thuc_the.py.
+# loai: nguoi | noi | bo-toc | thien-gioi | chua-phan-loai (máy chỉ phân loại khi dấu hiệu trong câu Việt rõ ràng; Sư sửa được).
+# trang_thai: may = chữ Pāli có trong bản Pāli của từ 2 bài | cho = chỉ thấy ở 1 bài hoặc chưa thấy trong bản Pāli | duyet = Sư duyệt | giu = không đụng.
+# cach_viet = các cách người dịch viết đã gặp (ngăn bằng |); bai_pali = số bài có chữ Pāli ấy; nhom: trong-yeu = danh sách Sư đưa 04/12/2026.
+# han_viet: Sư điền tay (chỉ nhóm trong-yeu); máy không đụng.
+id	pali_chuan	loai	phan_loai	cach_viet	han_viet	so_bai	so_lan	bai_pali	bai_mau	nhom	trang_thai	nguon	ghi_chu
+L00001	Sāvatthī	noi	thành	Savatthi|Sàavatthi|Sàvathi|Sàvathì|Sàvatthi|Sàvatthì|Sàvavatthì|Sāvatthī		780	938	432	an1.1-10 an10.1 an10.27	trong-yeu	may	may	
+L00002	Jetavana	noi	tịnh xá	Jatavana|Jetanava|Jetanvana|Jetavanna|Jetavata		226	266	201	an1.1-10 an10.27 an10.30	trong-yeu	may	may	
+P00001	Gotama	nguoi	Phật	Gatama|Goama		221	2624	214	an10.116 an10.117 an10.119	trong-yeu	may	may	
+X00001	Anāthapiṇḍika	chua-phan-loai		Anathapindika|Anathapinka|Anthapindika|Anàhapindika|Anàhtapindika|Anàthapidika|Anàthapindika|Anàthapinidika|Anàthapinika|Anàthapinkida|Anàthapinkika|Anàthàpindika		219	303	202	an1.1-10 an1.248-257 an10.1		may	may	
+P00002	Ānanda	nguoi	đại đệ tử	Aananda|Anada|Ananada|Ananda|Anandaka		191	3086	183	an1.219-234 an10.1 an10.115	trong-yeu	may	may	
+P00003	Sāriputta	nguoi	đại đệ tử	Sariputta|Sariputtta|Sàariputta|Sàriputa|Sàriputta|Sàriputtra|Sàripuuta|Sàruputta|Sàsriputta		182	1717	163	an1.188-197 an10.4 an10.52	trong-yeu	may	may	
+L00003	Rājagaha	noi	thành	Rajagaha|Ràagaha|Ràijagaha|Ràjagaha|Ràjagahà|Ràjgaha|Ràjàgaha|Rājagahā		136	200	134	an10.86 an10.96 an11.10	trong-yeu	may	may	
+L00004	Kosala	noi	đại quốc	Kosalà|Kosalā		96	371	93	an10.29 an10.30 an10.67	trong-yeu	may	may	
+P00004	Sakka	nguoi		Sakkà|Sakkā|Sikkhā		89	405	80	an1.248-257 an1.268-277 an1.278-286		may	may	
+P00005	Kassapa	nguoi	đại đệ tử	Kasspa|Kasssapa		60	575	54	an1.209-218 an1.219-234 an10.86	trong-yeu	may	may	nhiều người tên Kassapa (kể cả Đức Phật Kassapa); chưa tách
+P00006	Moggallāna	nguoi	đại đệ tử	Moggahàna|Moggalana|Moggallama|Moggallana|Moggallàana|Moggallàna|Moggalàna|Moggattàna		60	471	36	an10.89 an2.130-140 an4.167	trong-yeu	may	may	thường viết ngắn của Mahāmoggallāna
+L00005	Vesālī	noi	thành	Vasali|Vesali|Vesàli|Vesàlì|Vesāli		59	179	59	an10.47 an10.72 an11.16	trong-yeu	may	may	
+L00006	Veḷuvana	noi	tịnh xá	Veluvana|Veluvanna|Veluvàna		59	64	58	an4.183 an4.35 an5.201	trong-yeu	may	may	
+L00007	Gijjhakūṭa	noi		Gijihakùta|Gijjakuuta|Gijjakùta|Gijjhakuuta|Gijjhakùta|Gijjhakùtà|Gijjhakūta|Gijjhakūṭā|Gijjihakuta|Gijjihakùta|Gitjjhakùta|Gujjhakuuta|Gujjhakùta|Gìjjhakuuta		54	71	54	an3.64 an3.91 an4.185		may	may	
+L00008	Magadha	noi	đại quốc	Mangadha|Màgadha|Māgadha		51	244	23	an10.65 an10.66 an3.70	trong-yeu	may	may	
+P00007	Pasenadi	nguoi	vua	Pasanadi|Pasendi		45	246	45	an10.29 an10.30 an5.49	trong-yeu	may	may	
+P00008	Anuruddha	nguoi	đại đệ tử	Anuraddha|Anurudda|Anuruddhā|Anurudha		38	347	37	an1.188-197 an3.129 an3.130	trong-yeu	may	may	
+L00009	Bārāṇasī	noi	thành	Baranasì|Barànasi|Bàranasi|Bàranasì|Bàranàsi|Bàrànasi|Bàrànasii|Bàrànasì|Bārānasī|Bārāṇasi|Bārāṇāsī		38	53	32	an3.128 an3.15 an6.28	trong-yeu	may	may	
+L00010	Kapilavatthu	noi	thành	Kapilivatthu		36	90	32	an10.46 an11.11 an11.12	trong-yeu	may	may	
+L00011	Kosambī	noi	thành	Kosambì|Kosambī|Kosàmbi		34	47	34	an3.72 an4.159 an4.170	trong-yeu	may	may	
+X00002	Isipatana	chua-phan-loai		Isìpatana		31	35	31	an3.128 an3.15 an6.60		may	may	
+P00009	Bhāradvāja	nguoi		Bharadvàja|Bharadvāja|Bharavaja|Bhàradvàa|Bhàradvàja|Bhàradvàjà|Bhàradvàkja|Bhàrahvàja|Bhāradvājā		30	322	22	an1.188-197 an5.192 an7.52		may	may	
+P00010	Nigrodha	nguoi				30	164	2	an10.46 an11.11 an11.12		may	may	
+L00012	Ghosita	noi		Ghosità|Ghositā		28	33	1	an3.72 an4.159 an4.170		cho	may	
+P00011	Nigaṇṭha	nguoi		Nigantha|Niganthà|Niganttha|Nigaṇṭhā		25	310	25	an3.70 an3.74 an4.195		may	may	
+P00012	Udāyi	nguoi		Udaya|Udayi|Udàyi|Udāya		23	407	21	an3.33 an3.80 an4.40		may	may	
+X00003	Nāga	chua-phan-loai		Nàga|Nàgà|Nāgā		23	69	19	an8.19 an8.22 dn2		may	may	
+P00013	Mahānāma	nguoi		Mahanama|Mahanàma|Mahàanàma|Mahànama|Mahànàama|Mahànàma		22	309	21	an1.248-257 an11.11 an11.12		may	may	
+P00014	Rāhula	nguoi	đại đệ tử	Rahula|Ràahula|Ràhula		22	229	22	an1.209-218 an4.177 mn147	trong-yeu	may	may	
+G00001	Vajji	bo-toc	bộ tộc	Vajji|Vajjii|Vajjà|Vajjì|Vajjā		22	203	16	an3.70 an3.84 an4.1	trong-yeu	may	may	cũng là một đại quốc
+G00002	Licchavi	bo-toc	bộ tộc	Licchavii|Licchavì|Licchavī|Lichavi		22	192	20	an10.47 an10.72 an3.74	trong-yeu	may	may	
+P00015	Nāṭaputta	nguoi		Nataputtta|Nàtaputta|Nàtaputtta|Nàthaputta|Nātaputta		22	128	22	an3.74 an8.12 an9.38		may	may	
+C00001	Tusita	thien-gioi	cõi trời	Tusita|Tusità		22	45	20	an10.75 an11.11 an3.70	trong-yeu	may	may	
+X00004	Māra	chua-phan-loai		Màra|Màrà|Mārā		21	87	15	an4.15 an4.182 an4.193		may	may	
+P00016	Koṭṭhika	nguoi		Kotthika|Kotthita|Koṭṭhita		21	70	11	an3.21 an4.174 an6.60		may	may	
+L00013	Kāsi	noi	đại quốc	Kasi|Kàsi		20	70	8	an10.29 an3.39 an3.70	trong-yeu	may	may	
+P00017	Rādha	nguoi		Ràdha		19	85	19	an1.219-234 sn22.71 sn23.1		may	may	
+P00018	Uruvelā	nguoi		Uruvela|Uruvelà		19	23	18	an1.219-234 an4.21 an4.22		may	may	
+P00019	Nanda	nguoi		Nandà|Nandā|Nànda		18	95	13	an1.219-234 an1.235-247 an2.130-140		may	may	
+P00020	Mahāmoggallāna	nguoi	đại đệ tử	Mahamoggallana|Mahàmoggallàna|Mahàmoggalàna		18	69	17	an1.188-197 an10.84 an4.195	trong-yeu	may	may	
+G00003	Sakya	bo-toc	bộ tộc	Sakyà|Sakyā|Sàkya|Sàkyà		18	40	5	an10.46 an8.51 dn16	trong-yeu	may	may	
+P00021	Citta	nguoi				17	125	17	an1.248-257 an2.130-140 an4.176		may	may	
+P00022	Sahampati	nguoi		Sahamapati|Sīsampati		17	67	16	an10.89 an4.21 dn16		may	may	
+P00023	Devadatta	nguoi		Davadatta		16	91	16	an4.68 an5.100 an6.62		may	may	
+P00024	Pūraṇa	nguoi		Puràna|Purāna|Purāṇa|Puurana|Pùrana		16	65	9	an10.75 an6.120-139 an6.44		may	may	
+C00002	Yāma	thien-gioi	cõi trời	Yamà|Yàma|Yàmà|Yāma|Yāmā		16	62	12	an11.11 an3.36 an3.70	trong-yeu	may	may	
+P00025	Kaccāna	nguoi	đại đệ tử	Kaccana|Kaccàna		15	173	9	an1.235-247 an2.32-41 an6.26	trong-yeu	may	may	thường viết ngắn của Mahākaccāna
+P00026	Upāli	nguoi	đại đệ tử	Upàli		15	135	15	an1.219-234 an10.31 an10.32	trong-yeu	may	may	
+P00027	Jāṇussoṇi	nguoi		Jànusoni|Jànussoni|Jānussoni|Jāṇusoṇi		15	45	13	an10.119 an10.177 an2.11-20		may	may	
+X00006	Migāra	chua-phan-loai		Migara|Migàra|Migàrà|Migārā		15	36	1	an2.32-41 an3.66 an3.70		cho	may	
+L00014	Sāketa	noi	thành	Sàkata|Sàketa|Sàketà|Sāketā		15	24	12	an4.24 an5.144 an9.37	trong-yeu	may	may	
+P00028	Cunda	nguoi				14	274	12	an10.176 an10.24 an5.32		may	may	
+L00016	Pubbārāma	noi	tịnh xá	Pubbarama|Pubbàràma		14	15	14	an3.70 an4.190 dn27	trong-yeu	may	may	
+P00029	Asurā	nguoi		Asura|Asurà|Asùra		13	67	11	an3.37 an8.19 an8.20		may	may	
+P00030	Vessa	nguoi		Vassa|Vassà|Vassā|Vessà|Vessā		13	64	8	an4.30 dn20 dn27		may	may	
+P00031	Vaṅgīsa	nguoi		Vangìa|Vangìsa		13	49	13	an1.209-218 sn8.1 sn8.10		may	may	
+P00032	Mahākassapa	nguoi	đại đệ tử	Mahàkassapa		13	45	13	an1.188-197 an10.86 an6.17	trong-yeu	may	may	
+L00015	Aciravatī	noi		Aciiravatii|Aciravatii|Aciravatì|Acīravatī		13	25	11	an10.15 an6.62 an7.66		may	may	
+P00033	Vāseṭṭha	nguoi		Vasettha|Vesettha|Vàsettha|Vàsetthà|Vāsaṭṭha|Vāseṭṭhā		12	261	12	an5.192 an6.120-139 an7.52		may	may	
+P00034	Vaccha	nguoi				12	143	12	an3.57 an6.57 mn36		may	may	
+G00004	Malla	bo-toc	bộ tộc	Malla|Mallà|Màllà		12	100	11	an3.70 an4.76 an9.41	trong-yeu	may	may	cũng là một đại quốc
+L00017	Nālandā	noi	thành	Nalandà|Nàlandà|Nālanda|Nāḷanda		12	44	11	dn1 dn11 dn16	trong-yeu	may	may	
+P00035	Makkhali	nguoi		Makkhàli		12	29	12	an1.316-332 an3.137 an6.57		may	may	
+L00018	Kuru	noi	đại quốc	Kurù|Kurū|Kūru		12	27	9	an10.20 an3.70 an8.42	trong-yeu	may	may	
+P00036	Ñātikā	nguoi		Natika|Nàdika|Nàtika|Nātika|Ñātika		12	18	7	an11.9 an6.19 an6.20		may	may	
+L00019	Nerañjarā	noi		Neranjara|Neranjarà|Nerañjara		12	12	12	an4.21 an4.22 dn16		may	may	
+P00037	Sudda	nguoi		Saddha|Suddà|Suddā		11	73	8	dn27 mn114 mn31		may	may	
+P00038	Uttara	nguoi		Uttarà|Uttarā		11	65	10	an1.258-267 an8.8 an8.91-117		may	may	
+P00039	Vacchagotta	nguoi		Vaccaghotta|Vacchagota		11	57	11	an3.57 an3.63 mn71		may	may	
+P00040	Bhadda	nguoi		Bhaddi|Bhaddà|Bhaddā		11	46	10	an1.235-247 an5.50 dn16		may	may	
+P00041	Gosāla	nguoi		Gosàla		11	23	9	an6.57 dn16 dn2		may	may	
+L00020	Aṅga	noi	đại quốc	Anga		11	19	8	an3.70 an8.42 dn18	trong-yeu	may	may	
+X00009	Bhagga	chua-phan-loai		Bhayga		11	19	10	an4.55 an6.16 an7.61		may	may	
+L00021	Yamunā	noi		Yamuna|Yamunà|Yàmunà|Yāmunā		11	15	10	an7.66 an8.19 dn19		may	may	
+X00005	Kalandakanivāpa	chua-phan-loai		Kalandakanivapa		11	12	11	dn31 mn125 mn144		may	may	
+L00022	Mahāvana	noi		Mahavana|Mahàvana		11	12	11	an4.193 an5.194 an5.195		may	may	
+P00042	Visākhā	nguoi		Visakha|Visàkhà|Visākha		10	193	10	an1.258-267 an3.70 an4.48		may	may	
+P00043	Ajātasattu	nguoi	vua	Ajàtasattu|Ajàtasatu		10	93	9	an4.188 an7.22 dn16	trong-yeu	may	may	
+P00044	Hatthaka	nguoi		Hattaka		10	64	9	an1.248-257 an2.130-140 an3.127		may	may	
+L00023	Campā	noi	thành	Campà		10	41	10	an10.94 an7.52 an8.10	trong-yeu	may	may	
+L00024	Aṭṭhaka	noi		Attaka|Atthaka		10	28	7	an11.16 an5.192 an7.52		may	may	
+P00045	Ajita	nguoi				10	27	9	an10.116 dn16 dn2		may	may	
+X00011	Gandhabba	chua-phan-loai		Gandhabbà|Gandhabbā		10	20	4	an4.187 an8.19 dn18		may	may	
+P00046	Pāṭaliputta	nguoi		Panàliputta|Pàtaliputta|Pàtiliputta|Pātaliputta		10	18	8	an11.16 an5.50 dn16		may	may	
+L00025	Bhesakaḷā	noi		Bhesakala|Bhesakalà|Bhesakaḷa|Bhesakàla|Bhesakāla		10	16	0	an4.55 an6.16 an7.61		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00026	Mahī	noi		Mahii|Mahì|Maihì		10	13	9	an10.15 an7.66 an8.19		may	may	
+L00027	Sarabhū	noi		Sarabhuu|Sarabhù|Sarabuu|Sarabū		10	13	10	an10.15 an7.66 an8.19		may	may	
+P00047	Mahākaccāna	nguoi	đại đệ tử	Mahàkaccàna		9	99	9	an1.188-197 an10.172 an10.26	trong-yeu	may	may	
+P00048	Khattiya	nguoi		Khattiyà|Khattiyā		9	92	7	dn19 dn27 mn83		may	may	
+P00049	Tissa	nguoi		Tissà|Tissā		9	85	7	an6.34 an7.56 an8.91-117		may	may	
+P00050	Samiddhi	nguoi				9	83	7	an9.14 mn133 mn136		may	may	
+P00051	Mallikā	nguoi		Mallika|Mallikà		9	63	8	an4.197 an5.49 an8.91-117		may	may	
+P00052	Seniya	nguoi				9	53	9	dn18 dn4 dn5		may	may	
+L00028	Āḷavī	noi	thành	ALavì|Alavì|Āḷavi		9	52	7	an2.130-140 an3.35 an4.176	trong-yeu	may	may	
+P00053	Ugga	nguoi				9	49	9	an1.248-257 an4.187 an5.44		may	may	
+X00012	Vepacitti	chua-phan-loai				9	45	9	dn20 sn11.23 sn11.4		may	may	
+P00054	Khemā	nguoi		Khema|Khemà		9	36	9	an1.235-247 an2.130-140 an4.176		may	may	
+P00055	Kaccāyana	nguoi				9	30	6	dn16 dn2 mn30		may	may	
+X00013	Sāla	chua-phan-loai		Sàla|Sālā		9	24	4	an4.76 an5.40 dn16		may	may	
+X00014	Macchikāsaṇḍa	chua-phan-loai		Macchikàasanda|Macchikàsanda		9	15	9	sn41.1 sn41.2 sn41.3		may	may	
+L00029	Andha	noi				9	12	0	an10.7 an6.49 sn28.1		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00030	Avanti	noi	đại quốc	Avantì|Avantī		9	10	9	an10.26 an3.70 an8.42	trong-yeu	may	may	
+L00031	Pāvārikamba	noi		Pavàrikamba|Pavārikamba|Pàvarikamba|Pàvàrikamba		9	10	0	dn11 dn16 mn56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00057	Puṇṇa	nguoi	đại đệ tử	Punna		8	146	0	an1.188-197 mn145 mn24	trong-yeu	cho	may	Puṇṇa Mantāṇiputta
+P00058	Videhi	nguoi				8	76	0	an7.22 dn16 dn2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00059	Upavāṇa	nguoi		Upavana|Upavàna|Upavāna		8	57	7	an4.175 an5.166 dn16		may	may	
+P00060	Kimila	nguoi		Kimbila|Kimbilà|Kimilā		8	51	8	an5.201 an6.40 an7.59		may	may	
+P00061	Bimbisāra	nguoi	vua			8	36	8	dn18 dn4 dn5	trong-yeu	may	may	
+X00010	Mātali	chua-phan-loai				8	34	8	dn21 dn32 mn83		may	may	
+P00062	Mahākoṭṭhita	nguoi		Mahàkotthita|Mahākotthita|Màhàkotthita		8	28	1	an1.209-218 an3.21 an4.174		cho	may	
+C00003	Tāvatiṃsa	thien-gioi	cõi trời	Tà-vatimsà|Tàvatimsa|Tàvatimsà|Tāvatiṁsā		8	27	8	an7.69 an8.36 dn17	trong-yeu	may	may	
+P00063	Sanjaya	nguoi		Saniaya		8	24	0	dn16 dn2 mn30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00064	Bhagu	nguoi				8	20	8	an5.192 an7.52 dn13		may	may	
+L00032	Gaggara	noi		Gaggarà|Gaggarā		8	18	8	an10.81 an10.94 an7.52		may	may	
+X00015	Aṅgīrasa	chua-phan-loai		Angirasa|Angìrasa		8	16	8	an5.192 an5.195 an7.52		may	may	
+L00033	Ceti	noi	đại quốc	Ceti|Cetì		8	12	8	an10.24 an10.85 an3.70	trong-yeu	may	may	
+X00016	Kammāsadhamma	chua-phan-loai		Kammàsadhama		8	10	8	an10.20 dn15 dn22		may	may	
+X00017	Ābhassara	chua-phan-loai		Abhassara|Abhassarà|Ābhassarā		8	9	4	an10.29 an7.66 dn1		may	may	
+P00065	Kālāma	nguoi		Kàlàmà|Kālāmā		7	141	7	an3.126 an3.65 dn16		may	may	
+L00034	Kusinārā	noi	thành	Kusanàrà|Kusinàra|Kusinàrà|Kusināra		7	67	6	an10.44 an3.123 an4.76	trong-yeu	may	may	
+P00066	Nandiya	nguoi		Nandiyà|Nandiyā		7	61	6	an11.13 mn128 mn31		may	may	
+P00067	Pokkharasāti	nguoi		Pokkarasati|Pokkharasati		7	60	7	dn13 dn3 dn4		may	may	
+P00068	Sanaṅkumāra	nguoi		Sanamkumàra|Sanankumara|Sanankumāra		7	60	7	an11.10 dn18 dn19		may	may	
+P00069	Soṇa	nguoi		Sona|Sonà|Soṇā		7	48	6	an1.235-247 an6.55 an8.91-117		may	may	
+L00035	Jīvaka	noi		Jiivaka|Jivaka|Jìvaka		7	47	5	an1.248-257 an6.120-139 an8.26		may	may	
+P00070	Bhaddiya	nguoi		Bhadiya|Bhàddiya		7	46	6	an1.188-197 an4.193 an5.33		may	may	
+P00071	Isidattā	nguoi		Isidatta|Isidattà		7	46	5	an10.75 an6.120-139 an6.44		may	may	
+P00072	Saṅgārava	nguoi		San-garava|Sangarava|Sangàrava		7	43	7	an10.117 an10.169 an3.60		may	may	
+X00018	Vessavaṇa	chua-phan-loai		Vessavana		7	27	7	an7.53 an8.8 dn18		may	may	
+L00036	Sineru	noi				7	26	5	an10.29 an3.80 an7.66		may	may	
+X00019	Vejayanta	chua-phan-loai				7	22	3	dn17 mn37 mn50		may	may	
+G00005	Koliya	bo-toc	bộ tộc			7	18	5	an4.194 an5.100 an8.54	trong-yeu	may	may	
+P00073	Belaṭṭhaputta	nguoi		Bellaṭṭhiputta		7	17	7	dn16 dn2 mn30		may	may	
+L00037	Jambudīpa	noi		Jambudipa|Jambudìpa|Jambudìta		7	15	7	an1.333-377 an3.80 an9.21		may	may	
+P00074	Vessāmitta	nguoi		Vessamita|Vessamitta|Vessàmitta		7	14	7	an5.192 an7.52 dn13		may	may	
+X00020	Sudhamma	chua-phan-loai		Sudhammà|Sudhammā		7	13	6	an3.37 dn18 mn83		may	may	
+P00056	Vāsava	nguoi				7	13	7	dn20 dn21 sn11.18		may	may	
+P00075	Sudatta	nguoi				7	11	5	an1.248-257 an4.58 an6.120-139		may	may	
+P00076	Suddhāvāsa	nguoi		Suddhavàsa|Suddàvàsà		7	11	7	dn14 dn20 mn12		may	may	
+X00022	Migāramātā	chua-phan-loai		Migaramatu|Migàramàtà|Migāramātu		7	9	1	an1.258-267 mn107 mn121		cho	may	
+X00023	Ajapāla	chua-phan-loai				7	7	0	sn4.1 sn4.2 sn4.24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00024	Giñjakāvasatha	chua-phan-loai		Ginjakavasatha|Ginjakàvasatha|Ginjakàvasattha		7	7	7	an6.19 an6.20 an8.73		may	may	
+L00038	Migadāya	noi		Migadaya|Migadàya		7	7	7	mn141 sn12.67 sn16.12		may	may	
+X00025	Sīha	chua-phan-loai		Sikha|Sikhā|Sìgha|Sìha|Sìhà|Sīgha|Sīhā		6	123	4	an4.234 an5.34 an7.57		may	may	
+P00077	Udena	nguoi	vua	Udāna		6	61	5	an8.70 dn16 dn24	trong-yeu	may	may	
+P00078	Rāmaputta	nguoi		Ramaputta|Ràmaputta		6	59	6	an4.187 mn100 mn26		may	may	
+P00079	Udaka	nguoi		Uddaka		6	55	6	dn29 mn100 mn26		may	may	
+P00080	Vassakāra	nguoi		Vassakàra		6	42	6	an4.183 an4.187 an4.35		may	may	
+X00026	Icchānaṅgala	chua-phan-loai		Icchanankala|Icchànagala|Icchànangaka|Icchànangala|Icchànankala		6	39	6	an6.42 an8.86 dn3		may	may	
+L00039	Pāvā	noi	thành	Pàvà		6	37	5	an10.176 dn16 dn29	trong-yeu	may	may	
+L00040	Isigili	noi				6	31	1	dn16 mn116 mn14		cho	may	
+P00082	Mahācunda	nguoi		Mahàcunda		6	24	6	an10.24 an10.85 an6.17		may	may	
+P00083	Soma	nguoi		Somà|Somā		6	22	4	an8.91-117 dn13 dn20		may	may	
+P00084	Rāhu	nguoi		Ràhu|Ràhù|Rāhū		6	20	5	an4.15 an4.50 an5.197		may	may	
+P00085	Pakudha	nguoi		Pakuddha|Pukudha		6	17	6	dn16 dn2 mn30		may	may	
+P00108	Videha	nguoi		Vedeha|Videhà|Videhā		6	17	3	dn19 mn50 mn83		may	may	
+P00086	Kappa	nguoi				6	16	3	sn22.124 sn22.125 sn6.4		may	may	
+X00027	Sārandada	chua-phan-loai		Sàrandada		6	15	6	an5.143 an7.21 an7.22		may	may	
+X00028	Nakulapitā	chua-phan-loai		Nakulapità		6	14	4	an1.248-257 an6.120-139 sn22.1		may	may	
+X00029	Vāmadeva	chua-phan-loai		Vamadeva|Vàmadeva		6	14	6	an5.192 an7.52 dn13		may	may	
+X00030	Vāmaka	chua-phan-loai		Vàmaka		6	14	6	an5.192 an7.52 dn13		may	may	
+X00031	Caṇḍa	chua-phan-loai		Canda|Chanda		6	10	2	dn32 sn12.83-92 sn2.9		may	may	
+P00087	Todeyya	nguoi				6	9	6	an4.187 dn13 mn100		may	may	
+L00041	Ambāṭaka	noi				6	8	0	sn41.1 sn41.2 sn41.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00089	Sujampati	nguoi				6	6	6	sn11.12 sn11.13 sn11.18		may	may	
+P00090	Aggivessana	nguoi				5	266	5	dn2 mn125 mn35		may	may	
+P00091	Channa	nguoi				5	97	5	an3.71 dn16 mn144		may	may	
+P00092	Āḷāra	nguoi		Alāra		5	86	5	dn16 mn100 mn26		may	may	
+X00032	Nāgita	chua-phan-loai		Nagita|Nàgita		5	74	4	an5.30 an6.42 an8.86		may	may	
+P00093	Nandaka	nguoi		Nadaka		5	62	5	an1.219-234 an3.66 an9.4		may	may	
+P00094	Ariṭṭha	nguoi		Arittha		5	48	5	an6.120-139 dn32 mn116		may	may	
+P00095	Rama	nguoi		Rāma		5	42	0	dn29 mn100 mn26		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00096	Pañcasikha	nguoi		Pancasikha		5	40	5	dn18 dn19 dn20		may	may	
+P00097	Mahāpajāpatī	nguoi		Mahàpajàpatì|Mahāpajāpati|Màhàpàjapati		5	39	3	an1.235-247 an8.51 an8.53		may	may	
+P00098	Caṅki	nguoi		Canke|Canki|Cankì|Caṅkī		5	36	4	dn13 dn4 mn95		may	may	
+P00099	Abhaya	nguoi		Abhiya		5	30	4	an3.74 an4.196 mn127		may	may	
+P00100	Revata	nguoi				5	30	5	an1.198-208 an6.17 mn118		may	may	
+P00101	Mantāṇiputta	nguoi		Mantàniputta|Mantāniputta		5	28	4	an1.188-197 mn24 mn86		may	may	
+P00081	Sikhī	nguoi		Sikhi|Sikhì		5	28	4	an3.80 dn14 dn32		may	may	
+P00102	Abhibhu	nguoi		Abhibhù|Abhibhū		5	27	4	an3.80 dn14 mn1		may	may	
+P00103	Kakusandha	nguoi		Kakusamdha		5	26	5	dn14 dn32 mn50		may	may	
+L00042	Ambapāli	noi		Ambapàla|Ambapàli|Ambapāla		5	25	1	an7.66 dn16 sn47.1		cho	may	
+P00104	Upaka	nguoi				5	25	5	an4.188 mn26 mn85		may	may	
+P00105	Kālī	nguoi		Kalì|Kàli|Kàlì|Kāli		5	20	2	an1.258-267 an10.26 mn21		may	may	
+X00033	Komārabhacca	chua-phan-loai		Komàrabhacca		5	17	5	an1.248-257 an6.120-139 an8.26		may	may	
+P00106	Sujātā	nguoi		Sujàtà|Sujāta		5	17	5	an1.258-267 an7.63 dn16		may	may	
+X00035	Apāna	chua-phan-loai				5	16	0	mn54 mn66 mn92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00036	Subrahmā	chua-phan-loai		Subrahmà		5	16	5	dn20 sn2.17 sn6.6		may	may	
+P00107	Uppalavaṇṇā	nguoi		Uppalavannà|Uppàlavanna		5	16	5	an1.235-247 an2.130-140 an4.176		may	may	
+X00037	Kaliṅga	chua-phan-loai		Kalinga|Kàlinga|Kàlingà		5	11	2	dn16 dn19 mn56		may	may	
+L00043	Ukkaṭṭhā	noi	thành	Ukkatthà|Ukkaṭṭhā|Ukkaṭṭḥa		5	11	5	an4.36 dn14 dn3	trong-yeu	may	may	
+X00038	Yamataggi	chua-phan-loai		Yamatagggi		5	11	4	an7.52 dn13 dn3		may	may	
+P00109	Candana	nguoi				5	10	5	dn20 dn32 mn134		may	may	
+P00236	Kakkaṭa	chua-phan-loai		Kakkata|Kukkuta|Kukkuṭa		5	10	1	an10.72 an5.50 sn47.21		cho	may	
+X00039	Moranivāpa	chua-phan-loai		Moranivapa|Moranivàpa|Morannivàpa		5	10	3	an3.143 an3.144 an3.145		may	may	
+L00044	Pañcāla	noi	đại quốc	Pancàla|Pancàlà|Pañcāla		5	10	2	an3.70 an8.42 dn18	trong-yeu	may	may	
+L00045	Suṁsumāra	noi		Sumsumàra		5	9	0	an4.55 an7.61 an7.62		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00040	Gaya	chua-phan-loai		Gayà|Gàya|Gāya		5	7	2	mn26 mn7 mn85		may	may	
+L00046	Gaṅgā	noi		Ganga|Gangà|Gaṅga		5	6	5	dn16 mn73 sn13.3		may	may	
+L00047	Kūṭāgārasālā	noi	tịnh xá	Kutagarasala|Kùtàgàrasàla|Kūtāgārasālā|Kūṭāgārasālā		5	6	5	an8.12 mn105 mn108	trong-yeu	may	may	
+P00111	Virūpakkha	nguoi		Virùpakkha		5	6	5	an4.67 dn18 dn19		may	may	
+C00004	Yakkha	thien-gioi		Yakkaha		5	6	5	an3.56 dn18 dn32		may	may	
+X00042	Maghavā	chua-phan-loai		Maghavà		5	5	5	sn11.12 sn11.13 sn11.18		may	may	
+P00088	Satthu	nguoi		Satthà|Sàtthi|Sātha|Sātthi		5	5	1	dn16 mn116 sn11.8		cho	may	
+X00043	Sunakkhatta	chua-phan-loai				4	153	4	dn24 dn6 mn105		may	may	
+P00112	Bhaggava	nguoi				4	94	4	dn24 mn140 sn1.50		may	may	
+X00044	Mahāli	chua-phan-loai		Mahali|Mahàli|Màhàli		4	80	4	an10.47 dn6 sn11.13		may	may	
+P00113	Mālukyaputta	nguoi		Malunkyaputta|Màlukyaputta|Màlunkyàputta		4	78	4	an4.257 mn63 mn64		may	may	
+P00114	Jotipāla	nguoi		Jotipala|Jotipàla		4	68	4	an6.54 an7.73 dn19		may	may	
+P00115	Sāḷhā	nguoi		Salaḷa|Salha|Sàlha|Sàlhà|Sāḷha		4	61	3	an3.66 an4.196 dn21		may	may	
+P00116	Kokālika	nguoi		Kokalika|Kokàika|Kokàlika|Kokàlikaa		4	57	4	an10.89 sn6.10 sn6.7		may	may	
+P00117	Phagguna	nguoi				4	57	4	an6.56 mn21 sn12.12		may	may	
+P00118	Subhadda	nguoi		Subhaddà|Subhaddā		4	57	3	dn16 dn17 sn22.96		may	may	
+X00045	Pañcakaṅga	chua-phan-loai		Panacakanga|Pancakanga		4	55	4	mn127 mn59 mn78		may	may	
+P00119	Gotamī	nguoi		Gotamì		4	45	2	an1.235-247 an8.51 an8.53		may	may	
+P00121	Thera	nguoi				4	39	4	sn21.10 sn41.2 sn41.3		may	may	
+P00122	Sīvaka	nguoi		Siivaka|Sivakat|Sìvaka		4	32	2	an6.47 dn32 sn10.8		may	may	
+P00123	Subha	nguoi				4	32	4	dn10 mn116 mn135		may	may	
+X00046	Nakula	chua-phan-loai		NakuLa|Nakulà|Nakulā		4	31	0	an4.55 an6.16 an6.17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00124	Sakuludāyi	nguoi		Sakaludāyin|Sakuludayi|Sakuludàyi|Sakuludāyī		4	28	4	an4.185 an4.30 mn77		may	may	
+L00048	Kusāvatī	noi		Kusāvātī		4	26	1	dn16 dn17 mn129		cho	may	
+P00125	Kumāra	nguoi		Kumara		4	23	2	an1.209-218 dn23 dn3		may	may	
+P00126	Koṇḍañño	nguoi		Kondanno		4	22	3	an1.188-197 dn14 sn56.11		may	may	
+P00127	Kakudha	nguoi		Kokudha		4	19	3	an5.100 dn16 sn2.18		may	may	
+X00047	Ambalaṭṭhikā	chua-phan-loai		Ambalatthikà|Ambalaṭṭhika		4	18	4	dn1 dn16 dn5		may	may	
+P00128	Kaṇha	nguoi		Kanhà|Kankha|Kaṅkhā|Kaṇhā		4	16	3	an1.198-208 dn3 mn116		may	may	
+P00129	Suppiya	nguoi		Suppiyà|Suppiyā		4	16	4	an1.258-267 an8.91-117 dn1		may	may	
+P00130	Koṇāgamana	nguoi		Konāgamana		4	15	4	dn14 dn32 sn12.8		may	may	
+P00131	Kappina	nguoi				4	14	2	sn21.11 sn21.12 sn54.7		may	may	
+P00132	Kesakambali	nguoi		Kesakambalì|Kesakambalī		4	14	4	dn16 dn2 mn30		may	may	
+P00133	Madhura	nguoi		Madhurà		4	14	1	an2.32-41 an4.53 an5.220		cho	may	
+L00049	Vepulla	noi				4	13	4	dn20 mn116 sn15.10		may	may	
+P00135	Aṅguttarāpa	nguoi		Anguttarapa		4	12	4	mn54 mn66 mn92		may	may	
+X00048	Asibandhakaputta	chua-phan-loai				4	12	4	sn42.6 sn42.7 sn42.8		may	may	
+X00049	Inda	chua-phan-loai				4	12	1	dn13 dn18 dn20		cho	may	
+P00136	Kisā	nguoi		Kisa|Kisà		4	12	3	an6.57 mn36 mn76		may	may	
+P00137	Verañja	nguoi		Veranja|Veranjà|Verañjā		4	11	4	an4.53 an8.11 an8.19		may	may	
+L00050	Andhavana	noi				4	10	4	mn147 mn23 mn24		may	may	
+X00050	Pajjunna	chua-phan-loai		Pajjuna		4	10	4	dn20 dn32 sn1.39		may	may	
+X00052	Upavattana	chua-phan-loai				4	10	4	an4.76 dn16 dn17		may	may	
+X00053	Gotamaka	chua-phan-loai				4	8	4	an8.70 dn16 dn24		may	may	
+P00138	Bahuputta	nguoi		Bahaputta|Buhuputta		4	7	4	dn16 dn24 sn16.11		may	may	
+P00110	Khujjuttarā	nguoi		Khujjutarà|Khujjuttarà		4	7	4	an2.130-140 an4.176 an8.91-117		may	may	
+C00005	Nimmānarati	thien-gioi		Nimmànaratì|Nimmānaratī		4	7	4	dn11 dn18 mn120		may	may	
+X00054	Pajāpati	chua-phan-loai				4	7	2	dn13 dn21 dn32		may	may	
+X00055	Sumbha	chua-phan-loai		Sumbhà|Sumbhā		4	7	4	mn116 sn46.30 sn47.19		may	may	
+P00139	Vasavattī	nguoi		Vasavattì		4	7	3	an8.36 dn11 dn18		may	may	
+C00020	Āḷavaka	thien-gioi		Alavaka|Alavakka		4	6	4	an1.248-257 an6.120-139 dn32		may	may	
+X00056	Dhataraṭṭha	chua-phan-loai		Dhataratthà|Dhataraṭṭhā		4	6	4	dn18 dn19 dn20		may	may	
+P00140	Magha	nguoi		Māgha		4	6	4	sn11.12 sn11.13 sn11.23		may	may	
+L00060	Gandhāra	noi	đại quốc	Gandhara|Gandhàrà|Gandhārā		4	5	3	an3.70 an8.42 dn16	trong-yeu	may	may	
+L00051	Nandana	noi		Nan-da-na		4	5	4	an5.34 mn75 sn2.14		may	may	
+C00006	Subhakiṇha	thien-gioi		Subhakinha|Subhakinnà|Subhakiṇhā|Subhakiṇṇa		4	5	4	dn15 dn33 mn49		may	may	
+X00059	Jeta	chua-phan-loai				4	4	1	dn14 dn30 mn116		cho	may	
+X00060	Kesakambala	chua-phan-loai				4	4	4	dn2 mn36 sn3.1		may	may	
+X00061	Satullapa	chua-phan-loai				4	4	0	sn1.31 sn1.32 sn1.33		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00141	Vipassī	nguoi		Vipassì|Vipasì		3	251	3	dn14 dn32 sn12.4		may	may	
+P00142	Ambaṭṭha	nguoi		Ambattha		3	161	1	an1.248-257 an6.120-139 dn3		cho	may	
+P00143	Dhanañjāni	nguoi		Dhanajani|Dhananjani|Dhananjàni|Dhannajani|Dhànanjàni		3	95	3	mn100 mn97 sn7.1		may	may	
+X00062	Ghaṭikāra	chua-phan-loai		Ghatikara|Ghatìkara		3	74	1	mn81 sn1.50 sn2.24		cho	may	
+P00144	Sela	nguoi		Selà|Selā		3	70	3	mn92 sn5.9 snp3.7		may	may	
+P00145	Susīma	nguoi		Susima|Susìma		3	67	2	sn11.2 sn12.70 sn2.29		may	may	
+P00146	Doṇa	nguoi		Dona		3	53	3	an4.36 an5.192 dn16		may	may	
+P00147	Nigaṇṭhaputta	nguoi		Niganthaputta|Niganthàputta		3	47	2	an10.78 mn35 mn36		may	may	
+P00148	Subhūti	nguoi	đại đệ tử	Subhuti|Subhùti		3	47	3	an1.198-208 an11.14 mn139	trong-yeu	may	may	
+L00052	Gosiṅga	noi		Gosinga		3	45	0	an10.72 mn31 mn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00149	Assaji	nguoi				3	41	2	mn35 mn70 sn22.88		may	may	
+P00150	Nàdikà	nguoi		Nàdika|Nādika		3	31	0	dn16 dn18 mn31		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00151	Nemi	nguoi				3	29	2	dn32 mn116 mn83		may	may	
+P00152	Todeyyaputta	nguoi				3	29	3	dn10 mn135 mn99		may	may	
+P00153	Uttiya	nguoi		Uittiya|Uttika		3	27	3	an10.95 sn45.30 sn47.16		may	may	
+P00154	Dhammadinna	nguoi		Dhammadinnà|Dhammadinnā		3	22	3	an1.235-247 mn44 sn55.53		may	may	
+P00155	Moḷiya	nguoi		Moliya		3	22	0	mn21 sn12.12 sn36.21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00156	Bāhiya	nguoi		Bàhiya		3	19	3	an4.243 sn35.89 sn47.15		may	may	
+L00053	Mithilā	noi	thành	Mithilà|Mithilā		3	19	3	dn19 mn83 mn91	trong-yeu	may	may	
+P00157	Sumanā	nguoi		Sumana|Sumanà		3	19	3	an5.31 an6.49 an8.91-117		may	may	
+X00064	Cāpāla	chua-phan-loai		Capala|Capàla|Càpàla		3	18	3	an8.70 dn16 sn51.10		may	may	
+X00065	Dīgha	chua-phan-loai		Dìgha		3	18	3	dn32 mn31 mn89		may	may	
+L00054	Siṁsapā	noi		Simsapà		3	17	0	an3.35 dn23 sn56.31		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00158	Kāmabhū	nguoi		Kàmabhù		3	16	3	sn35.233 sn41.5 sn41.6		may	may	
+P00159	Pukkusāti	nguoi		Pukkusati		3	15	3	mn140 sn1.50 sn2.24		may	may	
+P00160	Uruvelakappa	nguoi				3	13	3	an9.41 sn42.11 sn48.52		may	may	
+P00161	Rohitassa	nguoi				3	12	3	an4.45 an4.46 sn2.26		may	may	
+P00217	Sañjīva	nguoi		Sajìva|Sanjiva|Sanjìva		3	12	1	dn14 mn50 sn15.20		cho	may	
+P00162	Vessabhū	nguoi		Vessabhù		3	12	3	dn14 dn32 sn12.6		may	may	
+L00055	Balavā	noi		Baluvà|Beluva		3	11	1	dn16 dn21 sn47.9		cho	may	
+P00163	Cundī	nguoi		Candi|Cundì		3	11	2	an5.32 an8.91-117 mn95		may	may	
+L00056	Tapoda	noi		Tapodà|Tapodā		3	11	3	an10.96 mn133 sn1.20		may	may	
+P00164	Vidhura	nguoi		Vidhùra		3	11	1	dn14 mn50 sn15.20		cho	may	
+P00165	Jāliya	nguoi				3	10	3	dn24 dn6 dn7		may	may	
+P00134	Kokanada	chua-phan-loai		Kokanadà|Kokanadā		3	10	3	mn85 sn1.39 sn1.40		may	may	
+L00057	Subhaga	noi				3	10	0	dn14 mn1 mn99		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00066	Valāhaka	chua-phan-loai				3	10	3	dn17 mn129 sn22.96		may	may	
+X00067	Pubbakoṭṭhaka	chua-phan-loai		Pubbakotthaka|Pubbalotthaka|Pubbkotthaka|Pubbokatthaka		3	9	3	an6.43 mn26 sn48.44		may	may	
+P00167	Sukkā	nguoi		Sukkà		3	9	3	dn20 sn10.10 sn10.9		may	may	
+X00068	Suppavāsā	chua-phan-loai		Suppavàsà		3	9	3	an1.258-267 an4.57 an8.91-117		may	may	
+P00168	Brahmadatta	nguoi				3	8	3	dn1 dn14 dn19		may	may	
+X00069	Hāliddikāni	chua-phan-loai		Hàliddikàni		3	8	3	sn22.3 sn22.4 sn35.130		may	may	
+X00070	Naḷakapāna	chua-phan-loai		Nalakapana|Nalakapàna|Nalakapāna		3	7	3	an10.67 an10.68 mn68		may	may	
+L00058	Sīta	noi		Sìta		3	7	1	an6.55 dn16 sn10.8		cho	may	
+P00169	Tārukkha	nguoi		Tarukkha		3	7	3	dn13 mn98 mn99		may	may	
+P00170	Ujjaya	nguoi				3	7	3	an4.39 an8.55 mn116		may	may	
+X00071	Varuṇa	chua-phan-loai		Varunà		3	7	2	dn20 dn32 sn11.3		may	may	
+P00166	Veḷukaṇḍaki	nguoi		Velukandaki|Velukantaki|Velukantakì|Veḷukaṇḍakī		3	7	2	an4.176 an6.37 an7.53		may	may	
+L00059	Devadaha	noi	thành			3	6	3	mn101 sn22.2 sn35.134	trong-yeu	may	may	
+P00171	Kaṭissaha	nguoi		Katissaha|Kaṭissabha		3	6	3	an10.72 dn16 sn55.10		may	may	
+L00061	Maccha	noi	đại quốc	Maccha|Macchà		3	6	2	an3.70 an8.42 dn18	trong-yeu	may	may	
+P00172	Santusita	nguoi		Santusità|Santusitā		3	6	2	an8.36 dn11 sn40.11		may	may	
+L00062	Sappini	noi		Sappinī		3	6	0	an4.185 an4.30 sn6.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00173	Sunimmita	nguoi				3	6	3	an8.36 dn11 sn40.11		may	may	
+L00063	Sūrasena	noi	đại quốc	Surasenà|Sùrasena|Sùrasenà|Sūrasena		3	6	2	an3.70 an8.42 dn18	trong-yeu	may	may	
+P00174	Suyāma	nguoi		Suyàma		3	6	3	an8.36 dn11 sn40.11		may	may	
+X00073	Abbuda	chua-phan-loai		Abbudà|Abbudā|Abhuda		3	5	3	an10.89 an4.3 sn10.1		may	may	
+P00175	Dakkhiṇāgiri	nguoi		Dakkhinagiri|Dakkhinàgiri		3	5	1	an7.53 mn97 sn16.11		cho	may	
+L00064	Maddakucchi	noi				3	5	3	dn16 sn1.38 sn4.13		may	may	
+X00074	Nirabbuda	chua-phan-loai		Nirabbudà|Nirabbudā		3	5	3	an10.89 an4.3 sn6.10		may	may	
+X00075	Sāmagāma	chua-phan-loai		Samagama|Sàmagàma|Sāmāgāma		3	5	1	an6.21 dn29 mn104		cho	may	
+L00065	Tapodārāma	noi		Tapodàràma		3	5	3	an10.96 dn16 sn1.20		may	may	
+L00066	Agama	noi		Agàma		3	4	0	an10.44 an3.20 an6.51		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00076	Āḷakamandā	chua-phan-loai		Alakamandà		3	4	3	dn16 dn17 dn32		may	may	
+X00077	Bhante	chua-phan-loai		Bhanda|Bhaṇḍa		3	4	1	an4.1 dn16 sn16.6		cho	may	
+L00067	Kamboja	noi	đại quốc	Kamboja|Kambojà		3	4	2	an3.70 an8.42 mn93	trong-yeu	may	may	
+P00176	Mahākappina	nguoi		Mahàkappina|Màhakappina		3	4	3	an1.219-234 an6.17 mn118		may	may	
+L00068	Nigrodhārāma	noi	tịnh xá	Nigrodharama		3	4	2	dn16 mn18 sn22.80	trong-yeu	may	may	
+X00078	Paduma	chua-phan-loai		Padumà|Padumā		3	4	3	an10.89 an8.91-117 mn116		may	may	
+X00789	Pātāla	chua-phan-loai		Pàtàla|Pātali		3	4	1	dn14 sn36.4 sn42.13		cho	may	
+X00147	Piṇḍola	chua-phan-loai		Pindola|Pindolo		3	4	1	an1.188-197 mn116 sn48.49		cho	may	
+X00079	Sakkāya	chua-phan-loai		Sakkaya		3	4	2	mn44 sn38.15 sn55.54		may	may	
+X00080	Sattamba	chua-phan-loai		Sattambaka		3	4	3	an8.70 dn16 dn24		may	may	
+X00081	Supaṇṇā	chua-phan-loai		Supannà|Suppanna		3	4	2	dn20 mn43 sn48.70		may	may	
+X00932	Susumāragira	chua-phan-loai		Sumsumaragira|Sunsumaragira		3	4	1	mn15 mn50 mn85		cho	may	
+X00082	Virūḷhaka	chua-phan-loai		Virùlhaka		3	4	2	dn18 dn19 dn32		may	may	
+X00083	Aggāḷava	chua-phan-loai		Aggàlava|Aggālava		3	3	3	an8.23 an8.24 sn8.1		may	may	
+L00083	Assaka	noi	đại quốc	Assaka|Assakà|Asska		3	3	1	an3.70 an8.42 dn19	trong-yeu	cho	may	
+L00069	Baliharaṇa	noi		Baliharana|Bariharana		3	3	3	an10.44 an3.123 mn103		may	may	
+X00084	Bhoja	chua-phan-loai				3	3	0	an4.45 an4.46 sn2.26		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00085	Giribbaja	chua-phan-loai		Giribaja		3	3	3	an9.7 an9.8 mn5		may	may	
+X00087	Nala	chua-phan-loai		Nàla|Nāla		3	3	0	dn20 dn32 sn47.13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00088	Osadhi	chua-phan-loai				3	3	0	an10.29 dn16 mn77		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00089	Panāda	chua-phan-loai				3	3	2	dn20 dn26 dn32		may	may	
+X00090	Pariñña	chua-phan-loai		Parijnnà|Parinna|Parinnà|Pariññā		3	3	2	sn22.23 sn35.60 sn45.161		may	may	
+X00091	Puṇṇaka	chua-phan-loai		Punnaka		3	3	1	an3.32 an4.41 dn32		cho	may	
+X00092	Sahajāti	chua-phan-loai		Sahajati|Sahajàti		3	3	2	an10.24 an10.85 an6.46		may	may	
+X00093	Samaṇa	chua-phan-loai		Samànà|Samānā		3	3	2	dn20 dn27 dn32		may	may	
+X00094	Saṅkicca	chua-phan-loai		Sankicca		3	3	3	an6.57 mn36 mn76		may	may	
+X00095	Siri	chua-phan-loai				3	3	1	dn1 dn2 mn49		cho	may	
+C00007	Sujā	thien-gioi		Sujà		3	3	2	sn11.12 sn11.13 sn11.23		may	may	
+X00097	Sūra	chua-phan-loai		Sùra		3	3	1	an1.248-257 an6.120-139 dn32		cho	may	
+X00100	Upatissa	chua-phan-loai				3	3	0	mn116 mn24 sn21.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00177	Varadhara	nguoi				3	3	3	an4.185 an4.30 mn77		may	may	
+P00178	Raṭṭhapāla	nguoi		Ratthapàla|Raṭṭḥapāla		2	196	2	an1.209-218 mn82		may	may	
+P00179	Govinda	nguoi				2	91	2	an6.54 dn19		may	may	
+P00180	Māgaṇḍiya	nguoi		Magandiya|Māgandiya		2	77	1	mn75 sn22.3		cho	may	
+P00181	Lohicca	nguoi				2	70	2	dn12 sn35.132		may	may	
+P00182	Keṇiya	nguoi		Keniya		2	60	2	mn92 snp3.7		may	may	
+P00183	Bhūmija	nguoi		Bhumija|Bhumja|Bhùmija		2	58	2	mn126 sn12.25		may	may	
+L00070	Sunāparanta	noi		Sunaparanta		2	55	2	mn145 sn35.88		may	may	
+P00184	Vakkali	nguoi		Vakkàli		2	52	2	an1.198-208 sn22.87		may	may	
+P00185	Saccaka	nguoi				2	46	2	mn35 mn36		may	may	
+P00186	Anurādha	nguoi		Anuràdha		2	42	2	sn22.86 sn44.2		may	may	
+X00101	Pahārāda	chua-phan-loai		Pahàràda|Pahàràdan|Pahārada		2	38	2	an8.19 dn20		may	may	
+P00187	Sati	nguoi				2	38	1	mn38 sn12.83-92		cho	may	
+P00268	Maghadeva	nguoi		Makhadeva|Makhàdeva		2	36	1	mn83 mn91		cho	may	
+P00188	Bākula	nguoi		Bakkula		2	35	2	an1.219-234 mn124		may	may	
+P00120	Tapassi	nguoi		Tapassu		2	34	1	an1.248-257 mn56		cho	may	
+P00189	Yamaka	nguoi				2	33	2	an4.187 sn22.85		may	may	
+P00190	Bodhi	nguoi				2	31	2	mn116 mn85		may	may	
+P00191	Baka	nguoi				2	30	2	mn49 sn6.4		may	may	
+P00192	Nārada	nguoi		Nàrada|Nàrasa		2	29	2	an5.50 sn12.68		may	may	
+P00193	Migajāla	nguoi		Migajala		2	28	2	sn35.63 sn35.64		may	may	
+P00194	Hatthisāriputta	nguoi		Hatthisàriputta		2	27	2	an6.60 dn9		may	may	
+X00063	Potaliya	nguoi				2	26	2	an4.100 mn54		may	may	
+P00195	Bandhumā	nguoi		Bandhuma|Bandhumà		2	24	2	dn14 mn116		may	may	
+P00196	Godhā	nguoi		Godha|Godhà|Godhàa		2	24	2	sn55.23 sn55.39		may	may	
+P00197	Jayasena	nguoi		Jayasenna		2	24	2	mn125 mn126		may	may	
+P00198	Mahaka	nguoi		Mahàa		2	24	1	sn19.1 sn41.4		cho	may	
+P00199	Sundarika	nguoi		Sundarikà|Sundarikā		2	22	2	mn7 sn7.9		may	may	
+P00200	Migasālā	nguoi		Magasàlà|Migasàlà		2	21	2	an10.75 an6.44		may	may	
+P00201	Gopaka	nguoi		Gopakà|Gopakā		2	20	2	dn21 mn108		may	may	
+P00202	Suvīra	nguoi		Sovira|Suvìra		2	20	1	dn19 sn11.1		cho	may	
+P00203	Saviṭṭha	nguoi		Savittha		2	19	0	an3.21 sn12.68		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00205	Kajaṅgalā	nguoi		Kajangala|Kajangalà|Kjangalà		2	17	1	an10.28 mn152		cho	may	
+X00102	Kiki	chua-phan-loai		Kikì|Kikī		2	17	2	dn14 mn81		may	may	
+P00204	Piṅgiyāni	nguoi		Pingiyani|Pingiyàni|Pingyiàni|Pingyàni|Piṅgiyānī		2	17	2	an5.194 an5.195		may	may	
+X00103	Setabyā	chua-phan-loai		Setabbya|Setabya|Setavyà		2	16	2	an4.36 dn23		may	may	
+X00237	Vajjiyamāhita	chua-phan-loai		Vajjiyamahita|Vajjiyamahito|Vajjiyamàhita		2	16	1	an10.94 an6.120-139		cho	may	
+P00206	Puṇṇiya	nguoi		Punniya		2	15	2	an10.83 an8.82		may	may	
+P00207	Sūriya	nguoi		Suriya		2	15	1	dn21 sn2.10		cho	may	
+P00208	Dāsaka	nguoi		Desakà		2	14	1	sn22.89 sn47.19		cho	may	
+X00104	Dasama	chua-phan-loai				2	14	2	an11.16 mn52		may	may	
+P00209	Korabya	nguoi		Koravya		2	14	2	an6.54 mn82		may	may	
+P00210	Sunetta	nguoi				2	14	2	an7.66 an7.73		may	may	
+C00013	Sambara	thien-gioi		Sambhara		2	13	1	sn11.10 sn11.23		cho	may	
+X00105	Sandhāna	chua-phan-loai		Sandhàna		2	13	2	an6.120-139 dn25		may	may	
+X00106	Sarakàni	chua-phan-loai				2	13	0	sn55.24 sn55.25		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00107	Sumedha	chua-phan-loai		Sunidha		2	13	1	dn14 dn16		cho	may	
+P00211	Kassapagotta	nguoi		Kassapogotta		2	12	2	an3.91 sn9.3		may	may	
+P00212	Sirivaḍḍha	nguoi				2	12	2	mn88 sn47.29		may	may	
+P00213	Upasena	nguoi				2	12	2	an1.209-218 sn35.69		may	may	
+P00214	Vedehiputta	nguoi				2	12	2	an4.188 dn16		may	may	
+P00215	Araka	nguoi				2	11	2	an7.73 an7.74		may	may	
+P00216	Asokā	nguoi		Asoka|Asokà		2	11	2	dn14 sn55.9		may	may	
+X00034	Āḷavikā	nguoi		Alavikhà|Alavikà|Āḷavika		2	10	1	sn10.12 sn5.1		cho	may	
+P00218	Asita	nguoi				2	10	2	mn116 mn93		may	may	
+P00219	Piṇḍolabhāradvāja	nguoi				2	10	2	sn35.127 sn48.49		may	may	
+X00108	Sakula	chua-phan-loai		Sakulà|Sakulā		2	10	1	an1.235-247 mn90		cho	may	
+P00220	Viḍūḍabha	nguoi	vua			2	10	0	mn87 mn90	trong-yeu	cho	may	
+L00071	Bāhukā	noi		Bahuka|Bàhika|Bàhukà		2	9	1	mn7 sn47.15		cho	may	
+P00221	Uṇṇābha	nguoi		Unnàbha		2	9	2	sn48.42 sn51.15		may	may	
+P00222	Vijayà	nguoi		Vijaya		2	9	0	an6.120-139 sn5.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00223	Cālā	nguoi		Càla|Càlà|Cāla		2	8	2	an10.72 sn5.6		may	may	
+P00224	Devahitā	nguoi		Devadhītā		2	8	1	dn32 sn7.13		cho	may	
+X00109	Koli	chua-phan-loai				2	8	1	an4.57 dn16		cho	may	
+X00110	Meṇḍaka	chua-phan-loai		Mendaka		2	8	1	an5.33 an6.120-139		cho	may	
+P00225	Sutavā	nguoi		Sutava|Sutavà		2	8	2	an9.7 mn116		may	may	
+P00437	Tapussa	nguoi				2	8	2	an6.119 an9.41		may	may	
+P00226	Thullatissā	nguoi				2	8	1	sn16.10 sn16.11		cho	may	
+P00228	Gavampati	nguoi		Govampati		2	7	2	dn23 sn56.30		may	may	
+X00111	Haliddavasana	chua-phan-loai				2	7	2	mn57 sn46.54		may	may	
+X00112	Pācīnavaṁsadāya	chua-phan-loai		Pacinavamasadaya|Pacinavamsadaya|Pacìnavamsadàya|Pàcìnavamsadàya		2	7	2	an8.30 mn128		may	may	
+L00072	Beluvagāmaka	noi		Beluvagamaka|Beluvagàmaka		2	6	2	an11.16 mn52		may	may	
+X00113	Bhoganagara	chua-phan-loai				2	6	2	an4.180 dn16		may	may	
+X00114	Ekasālaka	chua-phan-loai		Ekasalaka		2	6	2	dn9 mn78		may	may	
+L00073	Jantu	noi				2	6	1	an9.3 sn2.25		cho	may	
+X00115	Kālakañcā	chua-phan-loai		Kàlakanjà		2	6	1	dn20 dn24		cho	may	
+L00074	Kallavàlamutta	noi				2	6	0	an7.61 an7.62		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00229	Kosiya	nguoi				2	6	2	dn21 mn37		may	may	
+X00116	Koṭigāma	chua-phan-loai		Kotigāma		2	6	2	dn16 sn56.21		may	may	
+P00230	Rohita	nguoi				2	6	1	sn15.20 sn2.26		cho	may	
+X00117	Serīsaka	chua-phan-loai		Serisaka|Serissaka		2	6	2	dn23 dn32		may	may	
+X00118	Andhakavinda	chua-phan-loai				2	5	2	an5.114 sn6.13		may	may	
+C00008	Ātappā	thien-gioi		Atappà|Ātappa		2	5	0	dn14 sn12.83-92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00075	Kāḷasilā	noi		Kalasila|Kàlasilà|Kāḷasila		2	5	2	mn14 sn4.23		may	may	
+C00009	Kāyikā	thien-gioi		Kayikà|Kàyikà		2	5	0	dn11 dn33		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+C00010	Kumbhaṇḍa	thien-gioi				2	5	2	dn20 dn32		may	may	
+X00119	Kuvera	chua-phan-loai				2	5	2	dn20 dn32		may	may	
+X00120	Mātaṅga	chua-phan-loai		Matanga		2	5	1	mn116 mn56		cho	may	
+X00121	Nagaraka	chua-phan-loai		Nangaraka		2	5	2	mn121 mn89		may	may	
+P00231	Pañcālacaṇḍa	nguoi		Pancalacanda|Pancàlacanda		2	5	2	an9.42 sn2.7		may	may	
+C00011	Paranimmitavasavatti	thien-gioi		Paramimmitavasavatti|Paranimmitavasavattī		2	5	2	dn11 mn120		may	may	
+X00122	Timbaru	chua-phan-loai		Timbarù|Timbarū		2	5	2	dn20 dn21		may	may	
+X00123	Tudu	chua-phan-loai				2	5	0	an10.89 sn6.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00233	Upacālā	nguoi		Upacàla|Upacàlà|Upacāla|Upàcàla		2	5	2	an10.72 sn5.7		may	may	
+X00124	Ababa	chua-phan-loai		Ababà|Ababā		2	4	2	an10.89 sn6.10		may	may	
+X00125	Ahaha	chua-phan-loai				2	4	2	an10.89 sn6.10		may	may	
+L00076	Amala	noi		Āmala		2	4	0	an10.89 mn61		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00234	Bojjhā	nguoi		Bojjhà		2	4	2	an8.45 an8.91-117		may	may	
+X00126	Ekapuṇḍarīka	chua-phan-loai		Ekapundarika		2	4	2	mn71 mn88		may	may	
+L00077	Hatthi	noi				2	4	1	an8.22 sn35.125		cho	may	
+X00127	Īsāna	chua-phan-loai				2	4	1	dn13 sn11.3		cho	may	
+P00235	Kaccānagotta	nguoi		Kaccànaghotta|Kaccàyanagotta		2	4	2	sn12.15 sn22.90		may	may	
+X00128	Kāḷaka	chua-phan-loai		Kàlaka		2	4	0	an10.87 an4.24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00007	Komudi	chua-phan-loai				2	4	2	dn2 mn118		may	may	
+X00129	Kuraraghara	chua-phan-loai				2	4	2	an10.26 sn35.130		may	may	
+P00237	Metteyya	nguoi				2	4	1	an6.61 dn26		cho	may	
+X00130	Nakulamātā	chua-phan-loai		Nakulamàtà		2	4	2	an1.258-267 an8.48		may	may	
+P00238	Santuṭṭha	nguoi				2	4	2	dn16 sn55.10		may	may	
+X00131	Sattambaka	chua-phan-loai				2	4	0	dn16 sn51.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00132	Sogandhika	chua-phan-loai				2	4	2	an10.89 sn6.10		may	may	
+P00232	Sudassana	nguoi				2	4	2	mn116 sn3.13		may	may	
+P00239	Tuṭṭha	nguoi		Tuṭṭḥa		2	4	2	dn16 sn55.10		may	may	
+X00134	Vajirapāṇi	chua-phan-loai		Vajirapani|Vajirapānī|Vajirapāṇī		2	4	2	dn3 mn35		may	may	
+L00078	Vaṃsa	noi	đại quốc	Vamsà|Vaṁsā		2	4	0	an8.42 dn18	trong-yeu	cho	may	Sư ghi Vatsa (Sanskrit)
+L00079	Vebhāra	noi				2	4	1	dn16 mn116		cho	may	
+X00135	Vehalinga	chua-phan-loai				2	4	0	sn1.50 sn2.24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00136	Āḷava	chua-phan-loai		Alava		2	3	2	sn10.12 sn17.23		may	may	
+L00080	Anjana	noi				2	3	0	sn2.18 sn48.43		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00137	Aranemi	chua-phan-loai				2	3	2	an6.54 an7.73		may	may	
+X00138	Aruṇa	chua-phan-loai		Arunà|Aruṇā		2	3	2	dn14 dn20		may	may	
+P00240	Asama	nguoi		Asamà|Asamā		2	3	2	dn20 sn2.30		may	may	
+X00139	Hatthipāla	chua-phan-loai		Hatthipàla		2	3	2	an6.54 an7.73		may	may	
+X00141	Kāla	chua-phan-loai				2	3	1	dn16 mn116		cho	may	
+X00142	Kaṇṇakatthala	chua-phan-loai				2	3	2	dn8 mn90		may	may	
+L00081	Khemiyā	noi		Khemiya|Khemiyà		2	3	1	dn20 mn94		cho	may	
+P00241	Lakuṇḍaka	nguoi		Lakuntaka|Lakuṇṭaka		2	3	1	an1.188-197 sn21.6		cho	may	
+X00143	Māyā	chua-phan-loai		Màyà		2	3	2	dn14 dn20		may	may	
+P00242	Mogharājā	nguoi		Mogharàjà		2	3	2	an1.219-234 sn1.34		may	may	
+X00144	Mūgapakkha	chua-phan-loai		Mugapakkha|Mùgapakkha		2	3	2	an6.54 an7.73		may	may	
+X00145	Pārichattaka	chua-phan-loai		Pàaricchattaka		2	3	1	mn134 sn48.68		cho	may	
+X00798	Pesalā	chua-phan-loai		Pisila		2	3	1	mn139 sn8.3		cho	may	
+X00148	Puṇḍarīka	chua-phan-loai		Pundarika		2	3	1	an10.89 sn6.10		cho	may	
+P00243	Sahali	nguoi		Sahalì|Sahalī		2	3	2	dn20 sn2.30		may	may	
+X00362	Saṅkha	chua-phan-loai		Sakha|Sankha		2	3	1	dn26 sn6.15		cho	may	
+X00149	Tatha	chua-phan-loai		Tathà|Tathā		2	3	2	mn116 sn56.20		may	may	
+P00244	Ujunna	nguoi		Ujunnà		2	3	0	dn8 mn90		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00150	Uppala	chua-phan-loai				2	3	2	mn116 sn6.10		may	may	
+P00245	Veḷukaṇḍakiyā	nguoi		Velukandakiyà|Velukantakiyà		2	3	2	an2.130-140 sn17.24		may	may	
+X00152	Accutā	chua-phan-loai		Accuta|Accutà		2	2	1	dn20 mn116		cho	may	
+L00082	Aciiravattii	noi				2	2	0	sn45.92-95 sn45.96		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+C00012	Akaniṭṭha	thien-gioi		Akanitthà|Akaniṭṭhā|Akaniṭṭḥa		2	2	2	dn14 dn21		may	may	
+X00153	Annabhāra	chua-phan-loai		Annabhàra		2	2	2	an4.185 an4.30		may	may	
+L00084	Assapura	noi				2	2	2	mn39 mn40		may	may	
+P00246	Āvuso	nguoi				2	2	2	mn26 mn85		may	may	
+X00154	Bāhuraggi	chua-phan-loai		Bàhuraggi		2	2	2	sn1.50 sn2.24		may	may	
+X00155	Bhallika	chua-phan-loai		Bhallikà|Bhallikā		2	2	1	an1.248-257 an6.120-139		cho	may	
+X00156	Bhanna	chua-phan-loai		Bhannà		2	2	0	an4.30 mn117		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00157	Bhava	chua-phan-loai				2	2	2	mn43 sn12.72-81		may	may	
+X00158	Cetana	chua-phan-loai		Cetanā		2	2	1	mn57 sn12.38		cho	may	
+X00159	Cetiya	chua-phan-loai				2	2	1	dn10 sn51.10		cho	may	
+X00160	Cittasena	chua-phan-loai				2	2	2	dn20 dn32		may	may	
+P00247	Dārupattika	nguoi				2	2	0	dn6 dn7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00161	Dhammadhātu	chua-phan-loai		Dhammadhatu		2	2	2	mn58 sn12.32		may	may	
+X00162	Durāsada	chua-phan-loai		Durasada		2	2	2	mn92 snp3.7		may	may	
+X00163	Ekantaka	chua-phan-loai				2	2	0	sn47.19 sn47.20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00164	Ganthā	chua-phan-loai		Ganthà|Gundhà		2	2	1	an2.32-41 sn45.174		cho	may	
+X00165	Gayāsīsa	chua-phan-loai		Gayasisa|Gàyasiisa		2	2	2	an8.64 sn35.28		may	may	
+L00085	Ghositārāma	noi	tịnh xá			2	2	2	dn6 dn7	trong-yeu	may	may	
+X00166	Idappaccayatā	chua-phan-loai		Idapaccàyata		2	2	1	mn26 mn85		cho	may	
+P00248	Janesabha	nguoi				2	2	2	dn20 dn32		may	may	
+X00167	Jāti	chua-phan-loai		Jàti		2	2	2	an5.33 sn12.72-81		may	may	
+X00168	Kadali	chua-phan-loai				2	2	0	an3.63 dn2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00169	Kalandaka	chua-phan-loai				2	2	0	dn16 mn44		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00170	Kāmaseṭṭha	chua-phan-loai				2	2	2	dn20 dn32		may	may	
+X00171	Kañcana	chua-phan-loai		Kancana		2	2	2	an3.70 an8.42		may	may	
+X00172	Kaṇikāra	chua-phan-loai				2	2	0	dn16 mn77		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00173	Kaṇṭakī	chua-phan-loai		Kantakì		2	2	0	sn52.5 sn52.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00086	Kantakii	noi				2	2	0	sn47.26 sn52.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00174	Karavīka	chua-phan-loai				2	2	1	dn14 dn30		cho	may	
+X00176	Kāya	chua-phan-loai		Kaya|Khaya		2	2	1	mn123 sn46.26		cho	may	
+X00177	Khaṇḍadeva	chua-phan-loai		Khandadeva		2	2	2	sn1.50 sn2.24		may	may	
+X00178	Khiḍḍāpadosikā	chua-phan-loai		Khiddàpadosikà		2	2	2	dn1 dn24		may	may	
+X00179	Kinnughaṇḍu	chua-phan-loai				2	2	1	dn20 dn32		cho	may	
+L00087	Kukkuṭārāma	noi		Kukkutarama|Kukkutàràma		2	2	2	mn52 sn45.18		may	may	
+X00180	Kulaghara	chua-phan-loai		Kulagharikà		2	2	0	sn22.3 sn22.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00181	Macchikāsaṇḍika	chua-phan-loai		Macchikassandika|Macchikàsandika		2	2	2	an1.248-257 an6.120-139		may	may	
+X00182	Màlunkyà	chua-phan-loai				2	2	0	mn63 mn64		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00183	Mandalamala	chua-phan-loai				2	2	0	mn92 snp3.7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00249	Maṇḍisa	nguoi				2	2	0	dn6 dn7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00184	Manopadosikā	chua-phan-loai		Manopadosikà		2	2	2	dn1 dn24		may	may	
+X00185	Māradhamma	chua-phan-loai		Màradhamma		2	2	2	sn23.12 sn23.23-33		may	may	
+X00021	Matula	chua-phan-loai		Matulà|Methula		2	2	1	dn26 mn116		cho	may	
+X00051	Migāramātupāsāda	chua-phan-loai		Migaramatupasada		2	2	2	mn109 mn110		may	may	
+X00186	Mutti	chua-phan-loai		Madti		2	2	1	dn20 sn43.14-43		cho	may	
+L00088	Nàlàka	noi		Nālaka		2	2	0	an10.65 sn38.1		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00187	Naḷerupucimanda	chua-phan-loai		Nalerupucimanda		2	2	0	an8.11 an8.19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00188	Nāmarūpa	chua-phan-loai				2	2	2	sn12.58 sn12.72-81		may	may	
+X00189	Nighaṇḍu	chua-phan-loai				2	2	2	dn20 dn32		may	may	
+X00190	Ogha	chua-phan-loai				2	2	2	sn38.11 sn45.171		may	may	
+X00191	Opamañño	chua-phan-loai				2	2	2	dn20 dn32		may	may	
+L00089	Palasa	noi		Palàsa|Paḷāsa		2	2	0	an10.67 mn68		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00192	Parihānaṁ	chua-phan-loai		Parihànam		2	2	0	sn35.96 sn47.23		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00194	Paṭiccasamuppāda	chua-phan-loai		Paticcasamuppada		2	2	1	mn26 mn85		cho	may	
+X00195	Paṭisallāna	chua-phan-loai		Patisallàna		2	2	2	sn35.100 sn56.2		may	may	
+L00090	Pāvārikambavana	noi		Pavārikambavana		2	2	2	dn16 dn28		may	may	
+X00196	Pāyāgā	chua-phan-loai		Payàga|Pàyàgà		2	2	1	dn20 mn7		cho	may	
+X00197	Phalaganda	chua-phan-loai				2	2	0	sn1.50 sn2.24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00198	Pingiya	chua-phan-loai				2	2	0	sn1.50 sn2.24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00816	Purindado	chua-phan-loai		Purtindado		2	2	1	sn11.12 sn11.13		cho	may	
+X00057	Sāgata	chua-phan-loai		Sagāthā|Sàgata		2	2	1	an1.219-234 sn14.16		cho	may	
+X00199	Sahassa	chua-phan-loai				2	2	0	sn11.12 sn11.13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00250	Sāmaṇḍakāni	nguoi		Sàmandakàni		2	2	2	an10.65 an10.66		may	may	
+X00200	Samatha	chua-phan-loai				2	2	1	mn43 sn43.2		cho	may	
+X00201	Sāmāvati	chua-phan-loai		Sàmavatì|Sàmàvati|Sāmāvatī		2	2	2	an1.258-267 an8.91-117		may	may	
+X00202	Sambhava	chua-phan-loai				2	2	1	dn14 sn6.14		cho	may	
+X00203	Santaṁ	chua-phan-loai		Sanam|Santam		2	2	1	dn3 sn43.14-43		cho	may	
+X00204	Sātacca	chua-phan-loai		Sàtacca		2	2	0	sn12.83-92 sn34.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00205	Satti	chua-phan-loai		Settì		2	2	1	dn32 sn20.5		cho	may	
+X00206	Satullapakāyikā	chua-phan-loai		SatullapaKàyikà|Satullapakàyikà		2	2	2	sn1.36 sn1.38		may	may	
+X00207	Sāvitti	chua-phan-loai		Savitti		2	2	2	mn92 snp3.7		may	may	
+X00208	Sedaka	chua-phan-loai				2	2	2	sn47.19 sn47.20		may	may	
+X00209	Silāvatī	chua-phan-loai		Silàvatii		2	2	2	sn4.21 sn4.22		may	may	
+X00210	Sobhita	chua-phan-loai				2	2	2	an1.219-234 mn116		may	may	
+X00211	Taṇhā	chua-phan-loai		Tanhà		2	2	2	sn12.72-81 sn45.170		may	may	
+X00212	Ṭhānaṁ	chua-phan-loai		Thànam|Thànà|Ṭhānā		2	2	1	sn37.32 sn46.23		cho	may	
+X00213	Uggata	chua-phan-loai		Uggàta		2	2	2	an1.248-257 an6.120-139		may	may	
+X00214	Ukkacela	chua-phan-loai		Ukkacelà|Ukkacelā		2	2	2	mn34 sn47.14		may	may	
+X00098	Ukkala	chua-phan-loai		Ukkalā|Ukkavelà		2	2	1	an4.30 mn117		cho	may	
+X00058	Upādāna	chua-phan-loai				2	2	2	sn12.52 sn12.72-81		may	may	
+X00215	Upahacca	chua-phan-loai				2	2	0	sn48.15 sn48.66		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00216	Upananda	chua-phan-loai				2	2	2	mn108 mn116		may	may	
+X00217	Uttarakurū	chua-phan-loai		Uttarakurù		2	2	1	an3.80 dn32		cho	may	
+X00096	Vāsavo	chua-phan-loai		Vàsavo		2	2	2	sn11.12 sn11.13		may	may	
+X00219	Vidhā	chua-phan-loai		Vidhà		2	2	2	sn45.162 sn46.41		may	may	
+X00220	Viññāṇa	chua-phan-loai				2	2	2	sn12.59 sn12.72-81		may	may	
+X00221	Vipula	chua-phan-loai				2	2	1	sn2.30 sn55.64		cho	may	
+X00222	Viraddha	chua-phan-loai		Virdddha		2	2	2	sn45.33 sn47.33		may	may	
+X00223	Visāṇā	chua-phan-loai		Visànà|Vàsana		2	2	1	dn32 sn11.4		cho	may	
+P00251	Poṭṭhapāda	nguoi				1	129	1	dn9		cho	may	
+P00252	Pāthikaputta	nguoi		Pātikaputta		1	96	1	dn24		cho	may	
+P00253	Bhaddāli	nguoi		Bahaddali|Bhaddali|Bhaddàli		1	90	1	mn65		cho	may	
+P00254	Soṇadaṇḍa	nguoi				1	84	1	dn4		cho	may	
+P00255	Kevaddha	nguoi				1	69	0	dn11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00256	Kūṭadanta	nguoi		Kùtadanda		1	64	1	dn5		cho	may	
+P00257	Brahmāyu	nguoi		Brahmayu|Brahmàyu		1	61	1	mn91		cho	may	
+P00258	Dhammika	nguoi				1	60	1	an6.54		cho	may	
+P00259	Sandaka	nguoi				1	55	1	mn76		cho	may	
+P00260	Assalāyana	nguoi		Assalayana		1	54	1	mn93		cho	may	
+P00261	Aṅgulimāla	nguoi		Angulimala|Angulimàla		1	49	1	mn86		cho	may	
+P00262	Khemaka	nguoi				1	45	1	sn22.89		cho	may	
+X00224	Byagghapajja	chua-phan-loai				1	40	1	an8.54		cho	may	
+P00263	Reṇu	nguoi		Renu		1	39	1	dn19		cho	may	
+P00264	Meghiya	nguoi		Maghiya|Meghia		1	37	1	an9.3		cho	may	
+L00091	Bandhumatī	noi		Bandhamatì|Bandhumatì|Bhadhumatì		1	34	1	dn14		cho	may	
+P00265	Pāyāsi	nguoi				1	34	1	dn23		cho	may	
+P00266	Sarabha	nguoi				1	33	1	an3.64		cho	may	
+P00267	Gavesī	nguoi		Gavesì|Gàvesi		1	32	1	an5.180		cho	may	
+X00225	Dīghatapassi	chua-phan-loai		Dighatapassi		1	31	1	mn56		cho	may	
+P00269	Mahāvijita	nguoi				1	26	1	dn5		cho	may	
+P00270	Timbaruka	nguoi				1	25	1	sn12.18		cho	may	
+P00271	Dīghāvu	nguoi		Dighàvu|Dìghàvu		1	24	1	sn55.3		cho	may	
+P00272	Disampati	nguoi				1	24	1	dn19		cho	may	
+P00273	Koviḷāra	nguoi		Kovilàra		1	24	1	an7.69		cho	may	
+P00274	Kuṇḍaliya	nguoi		Kundaliya		1	24	1	sn46.6		cho	may	
+P00275	Vappa	nguoi				1	24	1	an4.195		cho	may	
+P00276	Godhika	nguoi				1	23	1	sn4.23		cho	may	
+X00226	Khāṇumata	chua-phan-loai		Khānumata		1	23	1	dn5		cho	may	
+X00227	Pāricchattaka	chua-phan-loai		Pàaricchattaka|Pàricchattaka		1	22	1	an7.69		cho	may	
+P00277	Muṇḍa	nguoi		Munda		1	20	1	an5.50		cho	may	
+X00228	Opāsāda	chua-phan-loai		Opasada		1	20	1	mn95		cho	may	
+P00278	Pessa	nguoi				1	20	1	mn51		cho	may	
+X00229	Pukkusa	chua-phan-loai				1	19	1	dn16		cho	may	
+X00230	Dūsi	chua-phan-loai		Dusi		1	18	1	mn50		cho	may	
+P00279	Pāṭaligāma	nguoi		Pātaligāma		1	18	1	dn16		cho	may	
+P00280	Potaliputta	nguoi				1	18	1	mn136		cho	may	
+P00281	Sandha	nguoi				1	18	0	an11.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00231	Vyagghapajjà	chua-phan-loai				1	18	0	an4.194		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00232	Korakkhattiya	chua-phan-loai				1	17	1	dn24		cho	may	
+X00233	Verahaccāni	chua-phan-loai		Verahaccàni		1	17	1	sn35.133		cho	may	
+P00282	Bàhuna	nguoi				1	16	0	an10.81		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00234	Suppatittha	chua-phan-loai				1	16	0	an6.54		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00235	Thullakoṭṭhika	chua-phan-loai		Thullakotthita		1	16	1	mn82		cho	may	
+P00283	Vedehika	nguoi				1	16	1	mn21		cho	may	
+X00236	Kesi	chua-phan-loai				1	15	1	an4.111		cho	may	
+P00284	Eḷeyya	nguoi		Eleyya		1	14	1	an4.187		cho	may	
+P00285	Mànatthada	nguoi				1	14	0	sn7.15		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00286	Musīla	nguoi				1	14	0	sn12.68		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00287	Punabbasuka	nguoi				1	14	0	mn70		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00288	Sañjikāputta	nguoi		Sanjikaputta		1	14	1	mn85		cho	may	
+P00289	Bhesika	nguoi				1	13	0	dn12		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00290	Girimānanda	nguoi		Girimananda|Girimànanda		1	13	1	an10.60		cho	may	
+P00291	Khandha	nguoi				1	13	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00238	Manasākaṭa	chua-phan-loai		Manasākata		1	13	1	dn13		cho	may	
+X00239	Naḷakāra	chua-phan-loai		Nalakara		1	13	0	mn99		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00292	Piyaka	nguoi		Pijaka|Pikaka		1	13	1	an5.50		cho	may	
+P00293	Cātuma	nguoi		Catuma|Càtumà|Cātumā		1	12	1	mn67		cho	may	
+P00295	Kāpaṭika	nguoi		Kapathia|Kapathika|Kapathipa		1	12	1	mn95		cho	may	
+P00296	Velāma	nguoi		Velàma		1	12	1	an9.20		cho	may	
+X00146	Aciravata	chua-phan-loai				1	11	1	mn125		cho	may	
+P00438	Ghoṭamukha	nguoi		Ghotamakha|Ghotamukha		1	11	1	mn94		cho	may	
+X00240	Janavāsabha	chua-phan-loai				1	11	0	dn18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00297	Kandaraka	nguoi				1	11	1	mn51		cho	may	
+X00241	Kaṇhāyanā	chua-phan-loai		Kanhàyanà|Kaṇhāyana		1	11	1	dn3		cho	may	
+X00242	Kārāyana	chua-phan-loai		Karayana		1	11	1	mn89		cho	may	
+P00298	Okkāka	nguoi				1	11	1	dn3		cho	may	
+X00243	Rattapāṇi	chua-phan-loai		Rattapani		1	11	1	mn56		cho	may	
+X00244	Samaṇamuṇḍika	chua-phan-loai		Samanamandika|Samanamandikà		1	11	0	mn78		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00299	Uggāhamāna	nguoi		Uggahamana		1	11	1	mn78		cho	may	
+P00300	Brahmadeva	nguoi				1	10	1	sn6.3		cho	may	
+X00245	Ciravāsī	chua-phan-loai		Ciravàsi|Ciravàsii|Ciravāsi		1	10	1	sn42.11		cho	may	
+X00246	Icchānaṅgalaṁ	chua-phan-loai		Icchànanagalam|Icchànangalam		1	10	1	an5.30		cho	may	
+X00247	Kandaramasuka	chua-phan-loai				1	10	0	dn24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00301	Koliyaputta	nguoi				1	10	1	mn57		cho	may	
+P00302	Pasariya	nguoi				1	10	0	mn152		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00303	Tāyana	nguoi		Tàyana		1	10	1	sn2.8		cho	may	
+P00304	Candalakappa	nguoi				1	9	0	mn100		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00305	Candikāputta	nguoi		Candikàputta		1	9	1	an9.26		cho	may	
+P00306	Devala	nguoi				1	9	1	mn93		cho	may	
+L00092	Indasāla	noi				1	9	0	dn21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00307	Lakkhaṇa	nguoi				1	9	1	sn19.1		cho	may	
+P00308	Nāgadatta	nguoi		Nàgadatta		1	9	1	sn9.7		cho	may	
+P00309	Pankadhà	nguoi				1	9	0	an3.91		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00248	Sālavatikā	chua-phan-loai		Sàlavatikà		1	9	1	dn12		cho	may	
+P00310	Vajirā	nguoi		Vajirà		1	9	1	sn5.10		cho	may	
+X00249	Cundaka	chua-phan-loai				1	8	1	dn16		cho	may	
+L00093	Hatthigāma	noi		Hatthigama|Hatthigàma		1	8	1	an8.22		cho	may	
+P00311	Kesamutta	nguoi		Kesaputta		1	8	1	an3.65		cho	may	
+P00312	Lomasakaṅgiya	nguoi		Lomasakangiya|Lomasavangìsa		1	8	1	mn134		cho	may	
+P00313	Oṭṭhaddha	nguoi		Oṭṭhadda		1	8	1	dn6		cho	may	
+P00314	Pacetana	nguoi				1	8	0	an3.15		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00315	Rammaka	nguoi				1	8	1	mn26		cho	may	
+L00094	Uggaha	noi				1	8	1	an5.33		cho	may	
+X00250	Vebhalinga	chua-phan-loai				1	8	0	mn81		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00251	Veḷudvāra	chua-phan-loai		Veludvàra		1	8	1	sn55.7		cho	may	
+X00252	Akasa	chua-phan-loai				1	7	0	mn90		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00316	Ambasaṇḍa	nguoi		Ambasandà|Ambasaṇḍā		1	7	1	dn21		cho	may	
+X00253	Āṭānāṭiyā	chua-phan-loai		Atànàtiyà|Āṭānāṭiya		1	7	1	dn32		cho	may	
+P00317	Bhaddaji	nguoi				1	7	1	an5.170		cho	may	
+X00254	Bharaṇḍu	chua-phan-loai		Bharandu|Brahandu		1	7	1	an3.126		cho	may	
+P00318	Dārupatti	nguoi				1	7	0	dn24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00319	Kaḷāra	nguoi				1	7	0	sn12.32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00255	Khomadussa	chua-phan-loai		Khomadusa		1	7	1	sn7.22		cho	may	
+P00320	Medakathālikā	nguoi		Medakathàlikà		1	7	1	sn47.19		cho	may	
+X00256	Nagaravinda	chua-phan-loai				1	7	1	mn150		cho	may	
+X00279	Pāṭaliya	chua-phan-loai		Pataliya|Pàlaliya|Pàtaliya		1	7	1	sn42.13		cho	may	
+P00321	Tālapuṭa	nguoi		Talaputa		1	7	1	sn42.2		cho	may	
+P00322	Uggatasarīra	nguoi		Uggatasarìra		1	7	1	an7.47		cho	may	
+X00257	Upamanna	chua-phan-loai				1	7	0	mn99		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00095	Vediya	noi				1	7	1	dn21		cho	may	
+P00439	Vekhanasa	nguoi		Vekhanassa		1	7	1	mn80		cho	may	
+P00323	Ahiṁsaka	nguoi				1	6	1	sn7.5		cho	may	
+P00324	Akkosaka	nguoi				1	6	0	sn7.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00325	Aṅgaka	nguoi		Angaka		1	6	1	dn4		cho	may	
+P00326	Candanaṅgalika	nguoi		Candanangalika		1	6	1	sn3.12		cho	may	
+P00327	Daḷhanemi	nguoi				1	6	1	dn26		cho	may	
+L00096	Kāḷakhemaka	noi		Kalakhemaka		1	6	1	mn122		cho	may	
+X00258	Kāmada	chua-phan-loai		Kàmada		1	6	1	sn2.6		cho	may	
+X00259	Koṭi	chua-phan-loai				1	6	0	dn17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00260	Pañcasālā	chua-phan-loai				1	6	1	sn4.18		cho	may	
+X00261	Punabbasu	chua-phan-loai				1	6	1	sn10.7		cho	may	
+P00328	Sajjha	nguoi				1	6	1	an9.8		cho	may	
+X00262	Sānu	chua-phan-loai		Sanu		1	6	1	sn10.5		cho	may	
+C00014	Sūciloma	thien-gioi		Suciloma		1	6	1	sn10.3		cho	may	
+P00329	Sunetto	nguoi		Sunettto		1	6	1	an6.54		cho	may	
+P00330	Tindukkhānu	nguoi				1	6	0	dn24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00097	Toraṇavatthu	noi		Toranavatthu		1	6	1	sn44.1		cho	may	
+X00263	Uttarakuruka	chua-phan-loai		Uttarakurukà|Uttarakurukā		1	6	1	an9.21		cho	may	
+C00015	Verocana	thien-gioi				1	6	1	sn11.8		cho	may	
+P00331	Vissakamma	nguoi				1	6	1	dn17		cho	may	
+P00332	Aggika	nguoi				1	5	0	sn7.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00264	Aruṇavati	chua-phan-loai		Arunavati|Arunavàti|Aruṇavatī		1	5	1	sn6.14		cho	may	
+X00265	Bhaṇḍagāma	chua-phan-loai				1	5	1	dn16		cho	may	
+P00333	Bilaṅgika	nguoi		Bilangika		1	5	1	sn7.4		cho	may	
+X00266	Bīraṇa	chua-phan-loai		Bìrana		1	5	0	dn24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00334	Candima	nguoi				1	5	1	sn2.9		cho	may	
+P00335	Dāmali	nguoi		Dàmali		1	5	1	sn2.5		cho	may	
+L00098	Dhavajàlikà	noi				1	5	0	an8.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00336	Dīghanakha	nguoi		Dighanakha|Dìghanakha		1	5	1	mn74		cho	may	
+X00267	Dummukha	chua-phan-loai				1	5	1	mn35		cho	may	
+P00337	Esukāri	nguoi		Esukari|Esukàrì|Esukārī		1	5	1	mn96		cho	may	
+P00338	Gaṇaka	nguoi		Ganaka		1	5	1	mn107		cho	may	
+P00339	Godatta	nguoi				1	5	1	sn41.7		cho	may	
+L00099	Kakutthà	noi				1	5	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00340	Licchaviputta	nguoi				1	5	1	mn105		cho	may	
+X00268	Mahisavatthu	chua-phan-loai				1	5	1	an8.8		cho	may	
+X00269	Mandārava	chua-phan-loai				1	5	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00270	Maṇicūḷaka	chua-phan-loai		Manicùlaka		1	5	1	sn42.10		cho	may	
+P00341	Navakammika	nguoi				1	5	0	sn7.17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00342	Sabhiya	nguoi				1	5	1	sn44.11		cho	may	
+L00100	Saṅkheyyaka	noi		Sankheyyaka		1	5	1	an8.8		cho	may	
+X00271	Saràjità	chua-phan-loai				1	5	0	sn42.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00343	Siṅgālaka	nguoi		Singàlaka		1	5	1	dn31		cho	may	
+P00344	Sīsupacālā	nguoi		Sisupacàlà		1	5	1	sn5.8		cho	may	
+P00345	Surādha	nguoi				1	5	1	sn22.72		cho	may	
+X00272	Vaccasà	chua-phan-loai		Vaccasa		1	5	0	dn21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00101	Venāgapura	noi		Venàgapura		1	5	1	an3.63		cho	may	
+P00346	Asurindaka	nguoi				1	4	0	sn7.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00347	Avantiputta	nguoi				1	4	1	mn84		cho	may	
+C00016	Avihā	thien-gioi		Avihà		1	4	1	dn14		cho	may	
+P00348	Bhikkhaka	nguoi				1	4	1	sn7.20		cho	may	
+X00273	Caṇḍāla	chua-phan-loai		Candàla		1	4	0	an9.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00349	Cirā	nguoi		Cirà		1	4	0	sn10.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00102	Dandaka	noi				1	4	0	mn56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00274	Jotika	chua-phan-loai				1	4	1	sn55.3		cho	may	
+P00350	Kāraṇapāli	nguoi		Karanapàli|Kàranapàli		1	4	1	an5.194		cho	may	
+L00103	Kimikāḷā	noi		Kimikàla|Kimikàlà|Kimikāḷa		1	4	1	an9.3		cho	may	
+X00275	Kīṭāgiri	chua-phan-loai		Kitagiri|Kìtàgiri		1	4	1	mn70		cho	may	
+P00351	Maṇḍikāputta	nguoi		Mandikàputta		1	4	1	an4.188		cho	may	
+P00352	Mātuposaka	nguoi		Màtaposaka		1	4	1	sn7.19		cho	may	
+L00105	Mejjha	noi				1	4	0	mn56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00353	Nāgasamāla	nguoi		Nagasamala		1	4	1	mn12		cho	may	
+P00354	Nāḷijaṅgha	nguoi		Nalijangha		1	4	1	mn87		cho	may	
+X00276	Nikkha	chua-phan-loai				1	4	0	sn17.13-20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00355	Paccanīkasāta	nguoi		Paccaniikasàta		1	4	1	sn7.16		cho	may	
+P00356	Paṇḍuputta	nguoi		Panduputta		1	4	1	mn5		cho	may	
+X00277	Parajana	chua-phan-loai				1	4	1	mn31		cho	may	
+P00357	Piṅgalakoccha	nguoi		Pingalakoccha		1	4	1	mn30		cho	may	
+X00278	Rāsiya	chua-phan-loai		Ràsiya		1	4	1	sn42.12		cho	may	
+P00358	Sàpùgà	nguoi		Sàpùga		1	4	0	an4.194		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00359	Siva	nguoi				1	4	1	sn2.21		cho	may	
+P00360	Suddhika	nguoi				1	4	0	sn7.7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00280	Suvideha	chua-phan-loai				1	4	1	mn34		cho	may	
+P00361	Tikaṇṇa	nguoi		Tikana|Tikanna		1	4	1	an3.58		cho	may	
+P00362	Tivarā	nguoi		Tivàra|Tivàrà		1	4	1	sn15.20		cho	may	
+P00363	Udumbarika	nguoi		Udumbarikà|Udumbarikā		1	4	1	dn25		cho	may	
+P00364	Vacchāyana	nguoi		Vacchayana|Vacchàyana		1	4	1	mn27		cho	may	
+X00281	Vajiri	chua-phan-loai				1	4	1	mn87		cho	may	
+X00282	Vāsabha	chua-phan-loai				1	4	1	mn87		cho	may	
+X00283	Aggivessa	chua-phan-loai				1	3	1	an4.187		cho	may	
+P00365	Ākoṭaka	nguoi		Akotaka		1	3	1	sn2.30		cho	may	
+X00284	Allakappa	chua-phan-loai				1	3	1	dn16		cho	may	
+X00285	Ānaka	chua-phan-loai		Anaka		1	3	1	sn20.7		cho	may	
+P00366	Aññāsi	nguoi		Annàsi		1	3	0	sn8.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00106	Anupiya	noi				1	3	1	dn24		cho	may	
+P00367	Ārāmadaṇḍa	nguoi		Aràmadanda		1	3	1	an2.32-41		cho	may	
+X00286	Bhadraka	chua-phan-loai				1	3	1	sn42.11		cho	may	
+X00287	Bhūjati	chua-phan-loai		Bhunjàti		1	3	1	dn21		cho	may	
+P00368	Candimasa	nguoi				1	3	1	sn2.11		cho	may	
+P00369	Dīghajāṇu	nguoi		Dìghajanu|Dìghajànu		1	3	1	an8.54		cho	may	
+P00370	Dīghalaṭṭhi	nguoi		Diighalatthi		1	3	1	sn2.13		cho	may	
+X00288	Indaka	chua-phan-loai				1	3	1	sn10.1		cho	may	
+X00289	Jālinī	chua-phan-loai		Jàlinii|Jàlinì		1	3	1	sn9.6		cho	may	
+P00371	Jaṭābhāradvāja	nguoi		Jatabhàradvàja		1	3	1	sn7.6		cho	may	
+X00290	Jatilàgàha	chua-phan-loai				1	3	0	an9.37		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00291	Kāḷigodhā	chua-phan-loai		Kàligodhà		1	3	1	sn55.39		cho	may	
+X00292	Ketumatī	chua-phan-loai				1	3	1	dn26		cho	may	
+X00293	Khuddarùpi	chua-phan-loai		Khuddàrùpi		1	3	0	dn3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00440	Kokanuda	nguoi				1	3	1	an10.96		cho	may	
+X00294	Māgadhaka	chua-phan-loai		Magadhaka		1	3	1	sn15.20		cho	may	
+X00295	Mahāroruva	chua-phan-loai		Mahàroruva		1	3	1	sn3.20		cho	may	
+X00296	Mānadinna	chua-phan-loai		Mànadinna		1	3	1	sn47.30		cho	may	
+X00297	Maṇibhadda	chua-phan-loai		Manibhadda		1	3	1	sn10.4		cho	may	
+X00298	Medāḷupa	chua-phan-loai		Medalumpa		1	3	1	mn89		cho	may	
+X00299	Moggalla	chua-phan-loai				1	3	1	an4.187		cho	may	
+X00300	Nāvindaki	chua-phan-loai		Nàvindaki		1	3	1	an4.187		cho	may	
+X00301	Pācīnavaṁsa	chua-phan-loai		Pacinavamsa|Pàcìnavamsa		1	3	1	sn15.20		cho	may	
+X00302	Pālileyyaka	chua-phan-loai				1	3	1	sn22.81		cho	may	
+X00303	Paṭibhānakūṭa	chua-phan-loai		Patibhànakuuta|Patibhànakàta		1	3	1	sn56.42		cho	may	
+P00372	Pilotika	nguoi				1	3	1	mn27		cho	may	
+X00304	Piyaṅkara	chua-phan-loai		Piyankara		1	3	1	sn10.6		cho	may	
+L00107	Rāmagāma	noi		Ràmagàma		1	3	1	dn16		cho	may	
+X00305	Samiti	chua-phan-loai				1	3	0	mn5		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00373	Serī	nguoi		Serì		1	3	1	sn2.23		cho	may	
+P00374	Soṇakāyana	nguoi		Sonakàyana		1	3	1	an4.234		cho	may	
+P00375	Sūcimukhi	nguoi		Sùcimukhi		1	3	1	sn28.10		cho	may	
+C00017	Sudassī	thien-gioi		Sudassì		1	3	1	dn14		cho	may	
+L00108	Sumāgadhā	noi		Sumàgadhà|Sumàgaghà		1	3	1	dn25		cho	may	
+L00109	Sunāpa	noi		Sunapa		1	3	0	mn145		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00110	Supassa	noi				1	3	1	sn15.20		cho	may	
+X00306	Tala	chua-phan-loai				1	3	0	mn49		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00376	Udayabhadda	nguoi		Udāyibhadda		1	3	1	dn2		cho	may	
+L00111	Vaṅkaka	noi		Vankaka|Vànkaka		1	3	1	sn15.20		cho	may	
+X00357	Veḷukaṇḍaka	chua-phan-loai		Velukantaka		1	3	1	an7.53		cho	may	
+P00377	Veṇḍu	nguoi		Venhù		1	3	1	sn2.12		cho	may	
+P00378	Verañjaka	nguoi		Veranjaka		1	3	1	mn42		cho	may	
+P00379	Vetambarì	nguoi				1	3	0	sn2.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00380	Ābhiñjika	nguoi				1	2	0	sn16.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00307	Abhuda	chua-phan-loai				1	2	0	sn6.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00381	Addhariyā	nguoi		Addhariyà|Addhàriyà		1	2	1	dn13		cho	may	
+P00382	Amatadhatu	nguoi				1	2	0	mn64		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00383	Aruṇavā	nguoi		Arunavà		1	2	1	sn6.14		cho	may	
+X00308	Aṭaṭa	chua-phan-loai				1	2	1	sn6.10		cho	may	
+X00309	Aṭaṭo	chua-phan-loai		Atato		1	2	1	an10.89		cho	may	
+X00310	Ātumā	chua-phan-loai		Atumà		1	2	1	dn16		cho	may	
+X00311	Bahuputtaka	chua-phan-loai				1	2	1	an8.70		cho	may	
+L00112	Bālakaloṇakāra	noi		Balakalonakara		1	2	0	mn128		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00113	Beluvalaṭṭhika	noi		Beluvalatthika		1	2	1	mn18		cho	may	
+X00312	Bharata	chua-phan-loai				1	2	1	dn19		cho	may	
+X00313	Bhāvitatta	chua-phan-loai		Bhavitatta		1	2	1	mn116		cho	may	
+X00314	Brahandu	chua-phan-loai				1	2	0	an3.126		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00384	Bràhmacariyà	nguoi				1	2	0	dn13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00315	Brāhmaṇā	chua-phan-loai		Bràhmanà		1	2	1	dn27		cho	may	
+X00316	Buli	chua-phan-loai				1	2	1	dn16		cho	may	
+X00317	Bumu	chua-phan-loai				1	2	0	dn24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00318	Cālikā	chua-phan-loai		Càlikà		1	2	1	an9.3		cho	may	
+X00319	Celī	chua-phan-loai		Celì		1	2	0	an8.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00385	Chabyāputta	nguoi		Chabyaputta|Chabyàputta		1	2	1	an4.67		cho	may	
+P00386	Chandavā	nguoi		Chandavà|Chandàvà		1	2	0	dn13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00387	Chandokā	nguoi		Chandokà		1	2	1	dn13		cho	may	
+X00320	Corapapāta	chua-phan-loai				1	2	1	dn16		cho	may	
+X00321	Cūḷapanthaka	chua-phan-loai		Cullapanthaka		1	2	1	an1.198-208		cho	may	
+X00322	Daṇḍakappaka	chua-phan-loai		Dandakappaka		1	2	1	an6.62		cho	may	
+X00323	Dasārahā	chua-phan-loai		Dasàrahà		1	2	1	sn20.7		cho	may	
+X00324	Devakatasobbha	chua-phan-loai				1	2	1	mn76		cho	may	
+X00325	Dhammādāsa	chua-phan-loai		Dhammadasa		1	2	1	mn115		cho	may	
+X00326	Dharanì	chua-phan-loai				1	2	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00327	Dhāropan	chua-phan-loai		Dharopa		1	2	1	mn139		cho	may	
+X00328	Erāpatha	chua-phan-loai		Eràpatha|Eràpattha		1	2	1	an4.67		cho	may	
+P00388	Gagga	nguoi				1	2	1	mn86		cho	may	
+X00329	Gāmiya	chua-phan-loai		Gàmiya		1	2	0	sn2.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00114	Ghaṭāya	noi		Ghataya		1	2	1	mn122		cho	may	
+X00330	Gomagga	chua-phan-loai				1	2	1	an3.35		cho	may	
+X00331	Goyogapilakkha	chua-phan-loai				1	2	1	an3.128		cho	may	
+P00389	Gulissani	nguoi				1	2	0	mn69		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00115	Gunda	noi				1	2	0	mn84		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00116	Hiraññavatī	noi		Hiraṇṇavatī		1	2	1	dn16		cho	may	
+X00333	Iddhi	chua-phan-loai				1	2	1	sn51.19		cho	may	
+X00334	Jambu	chua-phan-loai				1	2	1	sn48.67		cho	may	
+P00390	Jambukhādaka	nguoi		Jambukhàdaka		1	2	1	sn38.1		cho	may	
+X00335	Jarāmaraṇa	chua-phan-loai				1	2	1	sn12.71		cho	may	
+X00336	Jhāyakā	chua-phan-loai		Jhàyakà		1	2	1	dn27		cho	may	
+X00140	Jhāyanti	chua-phan-loai				1	2	1	dn27		cho	may	
+L00117	Jīvakambavana	noi		Jìvakambavana		1	2	1	dn16		cho	may	
+X00337	Kalala	chua-phan-loai				1	2	1	sn10.1		cho	may	
+P00391	Kaḷimbha	nguoi		Kalimbha		1	2	1	an10.72		cho	may	
+X00338	Kāṇā	chua-phan-loai		Kànà		1	2	1	an8.91-117		cho	may	
+P00392	Kandarāyana	nguoi		Kandaràyana		1	2	1	an2.32-41		cho	may	
+X00339	Kaṇhāgotamaka	chua-phan-loai		Kanhàgotamaka		1	2	1	an4.67		cho	may	
+C00018	Khara	thien-gioi				1	2	1	sn10.3		cho	may	
+P00393	Kiṁpurisā	nguoi		Kimpurisà		1	2	1	an2.52-63		cho	may	
+X00340	Kuddālaka	chua-phan-loai		Kuddalaka|Kuddàlaka		1	2	1	an6.54		cho	may	
+X00341	Kudrūsa	chua-phan-loai		Kudrusa		1	2	1	dn26		cho	may	
+X00342	Kumbhīra	chua-phan-loai				1	2	1	dn20		cho	may	
+X00072	Kumuda	chua-phan-loai				1	2	1	sn6.10		cho	may	
+X00343	Kumudo	chua-phan-loai		Kumodo		1	2	1	an10.89		cho	may	
+X00344	Kūṭāgāra	chua-phan-loai		Kùtagàra		1	2	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00378	Licchava	chua-phan-loai		Licchiva		1	2	1	an3.74		cho	may	
+P00394	Lomasavangiisa	nguoi				1	2	0	sn54.12		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00395	Lomasavangìsa	nguoi				1	2	0	sn54.12		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00345	Mahābyūha	chua-phan-loai		Mahàvyuuha		1	2	1	sn22.96		cho	may	
+P00396	Mahāsudassana	nguoi				1	2	1	dn16		cho	may	
+X00346	Māṇava	chua-phan-loai		Mànavà|Mānava|Māṇavā		1	2	0	sn2.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00347	Maṇḍala	chua-phan-loai				1	2	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00348	Mandhātā	chua-phan-loai		Mandhàtà		1	2	1	an4.15		cho	may	
+P00397	Moḷiyasīvaka	nguoi		Moliyasìvaka		1	2	1	an6.47		cho	may	
+G00006	Moriya	bo-toc	bộ tộc	Moriyà		1	2	1	dn16	trong-yeu	cho	may	
+X00349	Nandivisāla	chua-phan-loai		Nandivisàla		1	2	1	sn2.28		cho	may	
+P00398	Nikata	nguoi				1	2	0	an10.72		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00350	Ninka	chua-phan-loai				1	2	0	sn2.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00351	Nitha	chua-phan-loai				1	2	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00352	Paccanīka	chua-phan-loai		Paccaniika|Paccanìka		1	2	0	sn7.16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00399	Pañcālaputta	nguoi		Pancàliputta		1	2	1	an4.48		cho	may	
+L00118	Paṇḍava	noi				1	2	1	mn116		cho	may	
+X00353	Paṇḍitakumārako	chua-phan-loai		Panditakumàrako		1	2	1	an3.74		cho	may	
+X00354	Pati	chua-phan-loai				1	2	0	mn139		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00355	Patta	chua-phan-loai				1	2	0	mn139		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00356	Pesī	chua-phan-loai		Pesì		1	2	1	sn10.1		cho	may	
+L00119	Pippalivana	noi		Pipphalivana		1	2	1	dn16		cho	may	
+X00358	Piyadassī	chua-phan-loai				1	2	1	mn116		cho	may	
+X00359	Pona	chua-phan-loai				1	2	0	mn139		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00360	Rāja	chua-phan-loai				1	2	1	dn27		cho	may	
+L00120	Rājakārāma	noi		Rajakarama|Rajarama		1	2	1	mn146		cho	may	
+X00361	Rohaṇeyyo	chua-phan-loai		Rohaneyyo		1	2	1	an7.7		cho	may	
+P00400	Sahaka	nguoi				1	2	1	sn48.57		cho	may	
+P00401	Sāmaṇḍaka	nguoi		Sàmandaka		1	2	1	sn39.1-15		cho	may	
+X00363	Saṅkhāra	chua-phan-loai		Saṁkhāra		1	2	1	sn12.72-81		cho	may	
+L00121	Sappasoṇḍikā	noi				1	2	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00402	Sāragga	nguoi		Sàragga		1	2	1	an6.120-139		cho	may	
+X00364	Sarava	chua-phan-loai				1	2	0	mn139		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00122	Sattapaṇṇi	noi				1	2	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00365	Sobha	chua-phan-loai				1	2	1	dn14		cho	may	
+X00366	Soṇo	chua-phan-loai		Sono		1	2	1	an1.198-208		cho	may	
+L00123	Subhagavana	noi		Sabhagavana		1	2	1	mn49		cho	may	
+C00019	Sudassā	thien-gioi		Sudassà		1	2	1	dn14		cho	may	
+X00367	Suddhodana	chua-phan-loai				1	2	1	dn14		cho	may	
+X00368	Suppatita	chua-phan-loai		Suppatìta|Suppatīta		1	2	1	dn14		cho	may	
+X00369	Sutanu	chua-phan-loai				1	2	0	sn52.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00133	Tagarasikhī	chua-phan-loai				1	2	1	mn116		cho	may	
+X00455	Taggarasikhi	chua-phan-loai		Tagarasikkhi		1	2	1	sn3.20		cho	may	
+P00403	Theranāmaka	nguoi		Theranàmaka		1	2	1	sn21.10		cho	may	
+L00124	Tikaṇḍaki	noi		Tikandaki		1	2	0	an5.144		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00370	Timi	chua-phan-loai				1	2	1	an8.19		cho	may	
+X00371	Timiṅgalā	chua-phan-loai		Timingalà		1	2	1	an8.19		cho	may	
+X00372	Timirapiṅgala	chua-phan-loai		Timiramingalà		1	2	1	an8.19		cho	may	
+X00373	Tissaka	chua-phan-loai				1	2	0	sn6.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00404	Tittiriyā	nguoi		Tittiriyà		1	2	1	dn13		cho	may	
+X00374	Ubbhataka	chua-phan-loai				1	2	1	dn33		cho	may	
+X00375	Upariṭṭha	chua-phan-loai				1	2	1	mn116		cho	may	
+X00376	Upāsabha	chua-phan-loai		Upasabha		1	2	1	mn116		cho	may	
+X00377	Uppalako	chua-phan-loai				1	2	1	an10.89		cho	may	
+X00151	Uttaraka	chua-phan-loai				1	2	1	dn24		cho	may	
+X00379	Vedehamuni	chua-phan-loai				1	2	1	sn16.10		cho	may	
+X00380	Vehapphala	chua-phan-loai		Vahapphala		1	2	1	mn49		cho	may	
+L00125	Veidya	noi				1	2	0	dn21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00405	Veṭṭhadīpaka	nguoi		Vethadìpaka		1	2	1	dn16		cho	may	
+X00381	Vittha	chua-phan-loai				1	2	0	mn139		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00382	Yamadaggi	chua-phan-loai				1	2	1	an5.192		cho	may	
+X00383	Yasassi	chua-phan-loai				1	2	1	mn116		cho	may	
+X00384	Yodhājīvo	chua-phan-loai		Yodhàjivo		1	2	1	sn42.3		cho	may	
+X00385	Yona	chua-phan-loai				1	2	0	mn93		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00386	Abhibhuyya	chua-phan-loai		Abhibhùyya		1	1	1	sn37.27		cho	may	
+X00387	Abhinandana	chua-phan-loai				1	1	0	sn14.35		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00388	Abhinivesa	chua-phan-loai				1	1	0	sn22.157		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00389	Abhinnara	chua-phan-loai				1	1	0	sn34.7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00390	Abhiññattha	chua-phan-loai		Abhinnattha		1	1	1	mn43		cho	may	
+X00391	Abhutam	chua-phan-loai				1	1	0	sn43.14-43		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00392	Acariṁ	chua-phan-loai				1	1	1	sn14.32		cho	may	
+X00393	Acchariyaṁ	chua-phan-loai		Acchariyam		1	1	1	sn43.14-43		cho	may	
+L00126	Accutagāma	noi		Accutagama		1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00394	Acela	chua-phan-loai				1	1	1	sn41.9		cho	may	
+X00395	Addhānaṁ	chua-phan-loai		Addhànam		1	1	0	sn45.42-47		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00396	Adhideve	chua-phan-loai				1	1	1	mn90		cho	may	
+X00397	Adhikakkā	chua-phan-loai		Adhikakkà		1	1	0	mn7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00398	Aggāḷavi	chua-phan-loai		Aggàlavi		1	1	1	sn8.3		cho	may	
+X00399	Aggàvi	chua-phan-loai				1	1	0	sn8.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00406	Aggidatta	nguoi				1	1	1	dn14		cho	may	
+X00400	Ahirikamūlaka	chua-phan-loai				1	1	0	sn14.19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00401	Aijayà	chua-phan-loai				1	1	0	sn5.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00402	Ajajjaraṁ	chua-phan-loai		Ajajjaram		1	1	1	sn43.14-43		cho	may	
+X00403	Ajapālanigrodha	chua-phan-loai				1	1	1	dn16		cho	may	
+X00404	Ajjhatta	chua-phan-loai				1	1	1	sn22.150		cho	may	
+X00405	Amataṁ	chua-phan-loai		Amatam		1	1	1	sn43.14-43		cho	may	
+L00127	Ambagāma	noi				1	1	1	dn16		cho	may	
+X00406	Ambara	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00407	Ambaravatī	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00128	Ambàtavana	noi				1	1	0	sn41.7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00408	Amount	chua-phan-loai				1	1	0	kp8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00409	Anālayo	chua-phan-loai		Anàlayo		1	1	1	sn43.14-43		cho	may	
+P00407	Anandaka	nguoi				1	1	0	mn146		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00410	Anāsava	chua-phan-loai		Anasava		1	1	1	mn116		cho	may	
+X00411	Anathapinka	chua-phan-loai				1	1	0	mn80		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00412	Anàthapinkida	chua-phan-loai				1	1	0	an4.197		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00413	Anattānupassī	chua-phan-loai				1	1	1	sn22.149		cho	may	
+X00414	Ancana	chua-phan-loai				1	1	0	sn46.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00415	Anejakā	chua-phan-loai		Anejakà		1	1	1	dn20		cho	may	
+X00416	Angira	chua-phan-loai				1	1	0	sn3.12		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00417	Aniccānupassī	chua-phan-loai				1	1	1	sn22.147		cho	may	
+X00418	Anidassanaṁ	chua-phan-loai		Anidassanam		1	1	1	sn43.14-43		cho	may	
+X00419	Anigha	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00420	Anītika	chua-phan-loai		Anìtika		1	1	1	sn43.14-43		cho	may	
+X00421	Anītikadhamma	chua-phan-loai		Anitakdhamma		1	1	1	sn43.14-43		cho	may	
+L00129	Añjanavana	noi		Anjanavana		1	1	1	an9.37		cho	may	
+X00422	Anna	chua-phan-loai				1	1	0	an1.188-197		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00423	Annàsativà	chua-phan-loai				1	1	0	sn46.57		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00464	Aññāta	chua-phan-loai		Annàta		1	1	0	sn56.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00424	Aññatarabrāhmaṇa	chua-phan-loai				1	1	0	sn12.46		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00425	Anotattā	chua-phan-loai		Anotattà		1	1	1	an7.66		cho	may	
+X00426	Anottappamūlaka	chua-phan-loai				1	1	0	sn14.20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00427	Anottappī	chua-phan-loai				1	1	1	sn16.2		cho	may	
+X00428	Antam	chua-phan-loai				1	1	0	sn43.13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00408	Anugara	nguoi				1	1	0	mn77		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00429	Anūpamā	chua-phan-loai				1	1	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00430	Apalokitaṁ	chua-phan-loai		Apalokitam		1	1	1	sn43.14-43		cho	may	
+X00431	Aparagoyānā	chua-phan-loai		Aparagoyànà		1	1	1	an3.80		cho	may	
+X00432	Aparājita	chua-phan-loai		Aparajita		1	1	1	mn116		cho	may	
+X00433	Aparihāni	chua-phan-loai		Aparihàni		1	1	1	sn46.25		cho	may	
+X00434	Appamāda	chua-phan-loai				1	1	1	sn12.93-213		cho	may	
+X00435	Appassutamūlaka	chua-phan-loai				1	1	0	sn14.21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00436	Appaṭivānī	chua-phan-loai				1	1	0	sn12.83-92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00437	Āraddhā	chua-phan-loai		Aradda		1	1	1	sn46.18		cho	may	
+X00438	Ārammaṇa	chua-phan-loai		Arammana		1	1	0	sn34.5		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00439	Arani	chua-phan-loai				1	1	0	sn48.39		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00440	Aranna	chua-phan-loai				1	1	0	mn125		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00441	Arati	chua-phan-loai				1	1	1	sn8.2		cho	may	
+X00442	Ariṭṭhakā	chua-phan-loai		Aritthakà		1	1	1	dn20		cho	may	
+X00443	Ariya	chua-phan-loai				1	1	1	mn116		cho	may	
+X00444	Ariyans	chua-phan-loai				1	1	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00445	Asamāhita	chua-phan-loai				1	1	1	sn14.23		cho	may	
+X00446	Asamatta	chua-phan-loai				1	1	0	sn55.66		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00447	Asappurisa	chua-phan-loai				1	1	1	sn45.25		cho	may	
+X00448	Āsava	chua-phan-loai				1	1	1	dn20		cho	may	
+X00449	Asavatthaniya	chua-phan-loai				1	1	0	mn65		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00450	Asayha	chua-phan-loai				1	1	1	mn116		cho	may	
+L00130	Asipattavana	noi		Asipattavanta		1	1	1	mn130		cho	may	
+X00451	Assaddhamūlaka	chua-phan-loai				1	1	0	sn14.18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00452	Assaddhasaṁsandana	chua-phan-loai				1	1	0	sn14.17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00453	Assāsa	chua-phan-loai		Assàsa		1	1	1	sn38.5		cho	may	
+X00454	Assatara	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00456	Assutavatu	chua-phan-loai		Assutavantu		1	1	1	sn12.61		cho	may	
+X00457	Āṭānāṭā	chua-phan-loai		Atànàtà		1	1	1	dn32		cho	may	
+X00458	Āṭānāṭiyarakkhā	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00459	Atha	chua-phan-loai				1	1	1	dn32		cho	may	
+X00460	Athassumegha	chua-phan-loai				1	1	1	mn116		cho	may	
+X00461	Aticari	chua-phan-loai				1	1	0	sn37.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00462	Atìmannanà	chua-phan-loai				1	1	0	sn8.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00463	Attabhāva	chua-phan-loai		Attabhava		1	1	1	mn79		cho	may	
+X00465	Attānudiṭṭhi	chua-phan-loai				1	1	1	sn22.156		cho	may	
+X00466	Aṭṭhama	chua-phan-loai		Atthama		1	1	1	mn116		cho	may	
+X00467	Aṭṭhaṅgika	chua-phan-loai				1	1	0	sn14.28		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00468	Atthikavāda	chua-phan-loai		Atthikavada		1	1	1	mn76		cho	may	
+X00469	Atthirāga	chua-phan-loai				1	1	0	sn12.64		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00470	Āveṇika	chua-phan-loai		Avenika		1	1	1	sn37.3		cho	may	
+X00471	Avidi	chua-phan-loai				1	1	0	dn26		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00472	Avijjāpaccaya	chua-phan-loai				1	1	1	sn12.35		cho	may	
+X00473	Avyàpajjho	chua-phan-loai				1	1	0	sn43.14-43		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00474	Ayoniso	chua-phan-loai				1	1	1	sn46.24		cho	may	
+X00475	Ayu	chua-phan-loai				1	1	1	mn43		cho	may	
+X00476	Ayujjhāya	chua-phan-loai		Ayujjàya		1	1	1	sn22.95		cho	may	
+X00477	Āyusaṅkhāra	chua-phan-loai		Ayusankhara		1	1	1	mn43		cho	may	
+X00478	Ayyo	chua-phan-loai				1	1	1	sn41.3		cho	may	
+X00479	Badarika	chua-phan-loai		Badarica		1	1	0	sn22.89		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00480	Bāhitika	chua-phan-loai		Bàhitika		1	1	1	mn88		cho	may	
+X00481	Bàhiva	chua-phan-loai				1	1	0	an1.209-218		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00482	Bahudhīti	chua-phan-loai		Bahudhiti		1	1	1	sn7.10		cho	may	
+X00483	Bāhumatī	chua-phan-loai		Bàhumatì		1	1	1	mn7		cho	may	
+X00484	Balaka	chua-phan-loai				1	1	0	mn56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00485	Bali	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00486	Bandhana	chua-phan-loai				1	1	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00487	Bandhujīvaka	chua-phan-loai				1	1	0	mn77		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00409	Bhaddekaratta	nguoi				1	1	1	mn131		cho	may	
+X00488	Bhadhumatì	chua-phan-loai				1	1	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00489	Bhadra	chua-phan-loai				1	1	1	sn42.11		cho	may	
+X00490	Bhagavatī	chua-phan-loai		Bhagalavatī		1	1	1	dn32		cho	may	
+X00642	Bhāradvāji	chua-phan-loai		Bharadvaji		1	1	1	mn75		cho	may	
+X00491	Bhavaggaṁ	chua-phan-loai		Bhavaggam		1	1	1	sn22.76		cho	may	
+X00492	Bhavanirodha	chua-phan-loai				1	1	1	mn60		cho	may	
+X00493	Bhavasatto	chua-phan-loai				1	1	1	sn35.91		cho	may	
+X00494	Bhāvetabba	chua-phan-loai		Bhavetabba		1	1	1	mn43		cho	may	
+X00495	Bhesaka	chua-phan-loai				1	1	0	sn22.1		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00131	Bhesakaḷāvana	noi		Bhessakalavana		1	1	1	mn50		cho	may	
+X00496	Bhiyya	chua-phan-loai		Bhìyya		1	1	1	sn15.20		cho	may	
+X00497	Bhiyyosa	chua-phan-loai				1	1	1	dn14		cho	may	
+X00498	Bhūri	chua-phan-loai		Bhuuri		1	1	0	sn55.67		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00499	Bhūta	chua-phan-loai				1	1	1	sn12.31		cho	may	
+X00500	Bimbī	chua-phan-loai		Bimbì		1	1	1	an8.91-117		cho	may	
+X00501	Bodhanà	chua-phan-loai				1	1	0	sn46.21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00502	Brahmadaṇḍa	chua-phan-loai				1	1	1	dn16		cho	may	
+X00503	Buddhānubuddhasāvakā	chua-phan-loai				1	1	1	sn16.5		cho	may	
+X00504	Byamaka	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00505	Candūpama	chua-phan-loai				1	1	1	sn16.3		cho	may	
+X00506	Catudhātu	chua-phan-loai				1	1	0	sn14.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00507	Catumàràjikà	chua-phan-loai				1	1	0	dn18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00508	Catuppadam	chua-phan-loai				1	1	0	mn70		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00509	Ceit	chua-phan-loai				1	1	0	dn18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00510	Celam	chua-phan-loai				1	1	0	sn47.14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00511	Cetaso	chua-phan-loai				1	1	1	mn111		cho	may	
+X00512	Cetopariyāyaṁ	chua-phan-loai		Cetapariyayam		1	1	1	mn47		cho	may	
+X00513	Chaddantā	chua-phan-loai		Chaddantà		1	1	1	an7.66		cho	may	
+X00514	Chandam	chua-phan-loai				1	1	0	sn47.37		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00515	Chando	chua-phan-loai				1	1	1	sn51.13		cho	may	
+X00516	Chiggala	chua-phan-loai				1	1	0	sn56.45		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00517	Cintā	chua-phan-loai		Cintà		1	1	1	sn56.8		cho	may	
+X00518	Cīta	chua-phan-loai		Ciita		1	1	0	sn41.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00519	Citrā	chua-phan-loai		Citrà		1	1	1	dn20		cho	may	
+X00520	Cittapāṭali	chua-phan-loai		Cittapàtali		1	1	1	sn48.69		cho	may	
+X00521	Cittasaṅkhāra	chua-phan-loai		Cittasankhara		1	1	1	mn62		cho	may	
+X00522	Cīvara	chua-phan-loai				1	1	0	sn16.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00523	Cīvarakamma	chua-phan-loai		Civarakamma		1	1	1	mn65		cho	may	
+X00524	Cùla	chua-phan-loai				1	1	0	sn1.40		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00525	Dabba	chua-phan-loai				1	1	1	an1.209-218		cho	may	
+X00526	Dabbila	chua-phan-loai				1	1	1	mn116		cho	may	
+X00527	Dadhimukha	chua-phan-loai				1	1	1	dn32		cho	may	
+X00528	Dakkhiṇā	chua-phan-loai		Dakkhinà		1	1	1	dn32		cho	may	
+X00529	Daliddo	chua-phan-loai				1	1	1	sn46.46		cho	may	
+X00530	Dānaveghasā	chua-phan-loai		Dànaveghasà		1	1	1	dn20		cho	may	
+X00531	Daṇḍamāṇavakā	chua-phan-loai		Dandamànavakà		1	1	1	dn32		cho	may	
+X00532	Dandana	chua-phan-loai				1	1	0	sn9.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00533	Daṇḍapāṇi	chua-phan-loai		Dandapani		1	1	1	mn18		cho	may	
+L00132	Dantapūra	noi				1	1	0	dn19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00534	Dàructriya	chua-phan-loai				1	1	0	an1.209-218		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00535	Dasakammapatha	chua-phan-loai				1	1	0	sn14.27		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00536	Dasaṅga	chua-phan-loai				1	1	1	sn14.29		cho	may	
+L00133	Devavana	noi				1	1	1	mn95		cho	may	
+P00410	Dhadda	nguoi				1	1	0	sn55.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00537	Dhajaggaṁ	chua-phan-loai		Dhajaggam		1	1	1	sn11.3		cho	may	
+X00538	Dhammādhikaraṇaṁ	chua-phan-loai		Dhammadhikaranam		1	1	1	mn91		cho	may	
+X00539	Dhammanvaya	chua-phan-loai				1	1	1	mn89		cho	may	
+X00540	Dhammasamādhi	chua-phan-loai		Dhammasamàdhi		1	1	1	sn42.13		cho	may	
+X00541	Dhammata	chua-phan-loai				1	1	1	mn48		cho	may	
+X00542	Dhammaveda	chua-phan-loai				1	1	1	mn48		cho	may	
+X00543	Dhāna	chua-phan-loai		Dhàna		1	1	0	an1.209-218		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00544	Dhanavatī	chua-phan-loai		Dhanavatì		1	1	1	dn14		cho	may	
+X00545	Dhuvaṁ	chua-phan-loai		Dhuvam		1	1	1	sn43.14-43		cho	may	
+X00546	Dīpa	chua-phan-loai				1	1	1	sn43.14-43		cho	may	
+X00547	Disā	chua-phan-loai		Disà		1	1	1	dn3		cho	may	
+X00548	Discourse	chua-phan-loai				1	1	0	kp8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00549	Dosakaṁ	chua-phan-loai		Desakam		1	1	1	mn65		cho	may	
+X00550	Dukkhalakkhaṇa	chua-phan-loai				1	1	0	sn14.34		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00551	Dukkhānupassī	chua-phan-loai				1	1	1	sn22.148		cho	may	
+X00552	Dukkhatā	chua-phan-loai		Dukkhatà		1	1	1	sn45.165		cho	may	
+X00553	Dukùla	chua-phan-loai				1	1	0	dn17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00554	Duppañña	chua-phan-loai		Duppanna		1	1	1	sn46.44		cho	may	
+X00555	Durannaya	chua-phan-loai				1	1	1	mn116		cho	may	
+X00556	Dussīla	chua-phan-loai				1	1	1	sn14.24		cho	may	
+X00557	Dutiyābhinivesa	chua-phan-loai				1	1	0	sn22.158		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00558	Dutiyamahārukkha	chua-phan-loai				1	1	0	sn12.56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00134	Dutiyañāṇavatthu	noi				1	1	0	sn12.34		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00559	Dutiyapañcabhayavera	chua-phan-loai				1	1	0	sn12.42		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00411	Dutiyasamaṇabrāhmaṇa	nguoi				1	1	0	sn14.38		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00560	Ejā	chua-phan-loai		Ejà		1	1	1	sn35.90		cho	may	
+X00561	Ekanāḷā	chua-phan-loai		Ekanàlà		1	1	1	sn7.11		cho	may	
+X00562	Ekasālā	chua-phan-loai				1	1	1	sn4.14		cho	may	
+X00563	Ekāsanabhojana	chua-phan-loai		Ekasanabhojana		1	1	1	mn65		cho	may	
+L00135	Erāvaṇa	noi				1	1	1	dn20		cho	may	
+X00564	Etaṁmama	chua-phan-loai				1	1	0	sn22.151		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00565	Finished	chua-phan-loai				1	1	0	kp8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00041	Gandhārī	chua-phan-loai		Gandhhàrì		1	1	1	dn11		cho	may	
+X00566	Gatatta	chua-phan-loai		Gotatta		1	1	1	dn2		cho	may	
+X00567	Gavaghàtako	chua-phan-loai				1	1	0	sn19.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00568	Ghana	chua-phan-loai				1	1	1	sn10.1		cho	may	
+P00294	Ghoṭamukhi	chua-phan-loai		Ghotamukhi		1	1	1	mn94		cho	may	
+X00569	Gijjha	chua-phan-loai				1	1	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00570	Gijjhakū	chua-phan-loai		Gijjhakù		1	1	0	sn35.87		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00571	Gocara	chua-phan-loai				1	1	0	sn34.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00572	Gohdà	chua-phan-loai				1	1	0	sn55.23		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00573	Gopikā	chua-phan-loai				1	1	1	dn21		cho	may	
+X00574	Guḷa	chua-phan-loai		Gula		1	1	1	dn32		cho	may	
+X00575	Gulisàni	chua-phan-loai				1	1	0	mn69		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00576	Gūthaniraya	chua-phan-loai		Guthaniraya		1	1	1	mn130		cho	may	
+X00577	Guttijita	chua-phan-loai		Gutijjita		1	1	1	mn116		cho	may	
+X00578	Haliddhaka	chua-phan-loai				1	1	0	sn35.130		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00579	Hāragajā	chua-phan-loai				1	1	1	dn20		cho	may	
+X00580	Harayo	chua-phan-loai				1	1	1	dn20		cho	may	
+X00581	Hārika	chua-phan-loai		Hàrika		1	1	1	sn19.16		cho	may	
+X00582	Hārita	chua-phan-loai				1	1	1	dn20		cho	may	
+X00583	Hāsa	chua-phan-loai		Hàsa		1	1	0	sn55.71		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00584	Hāsapañña	chua-phan-loai		Hasupanna		1	1	1	mn111		cho	may	
+X00585	Haṭaka	chua-phan-loai		Hataka		1	1	1	an8.42		cho	may	
+X00586	Hatthigām	chua-phan-loai		Hatthigam		1	1	1	dn16		cho	may	
+X00587	Hatthigāmaka	chua-phan-loai		Hatthigàmala		1	1	1	an1.248-257		cho	may	
+X00588	Hatthiniya	chua-phan-loai				1	1	0	dn3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00589	Hemavata	chua-phan-loai				1	1	1	dn32		cho	may	
+X00590	Himālaya	chua-phan-loai				1	1	0	mn129		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00591	Himavanta	chua-phan-loai				1	1	0	sn2.25		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00804	Hiṅga	chua-phan-loai		Hinga		1	1	1	mn116		cho	may	
+X00332	Hiṅgu	chua-phan-loai		Hingu		1	1	1	mn116		cho	may	
+X00592	Hirī	chua-phan-loai		Hirì		1	1	1	dn32		cho	may	
+P00412	Ime	nguoi				1	1	1	mn116		cho	may	
+X00593	Indakhīlo	chua-phan-loai		Indakhilo		1	1	1	sn56.39		cho	may	
+X00594	Indakūṭa	chua-phan-loai		Indakuuta		1	1	1	sn10.1		cho	may	
+X00595	Isi	chua-phan-loai				1	1	1	mn116		cho	may	
+X00596	Issara	chua-phan-loai				1	1	1	dn24		cho	may	
+X00597	Issukī	chua-phan-loai		Issukii		1	1	1	sn37.7		cho	may	
+X00598	Itosamuṭṭhāna	chua-phan-loai		Itosamutthana		1	1	1	mn78		cho	may	
+P00413	Jali	nguoi				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00136	Jambugāma	noi				1	1	1	dn16		cho	may	
+X00599	Janogha	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00817	Jayanta	chua-phan-loai				1	1	1	mn116		cho	may	
+X00600	Jevanìyam	chua-phan-loai				1	1	0	an7.67		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00601	Jhānābhiñña	chua-phan-loai				1	1	0	sn16.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00602	Jiṇṇa	chua-phan-loai				1	1	0	sn16.5		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00603	Jita	chua-phan-loai				1	1	1	mn116		cho	may	
+X00604	Jīva	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00605	Jotināmā	chua-phan-loai		Jotinàmà		1	1	1	dn20		cho	may	
+X00606	Kaddamada	chua-phan-loai				1	1	0	an2.32-41		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00607	Kàdi	chua-phan-loai				1	1	0	an5.44		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00608	Kahāpaṇa	chua-phan-loai		Kahāpana		1	1	0	mn94		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00609	Kakkarapatta	chua-phan-loai				1	1	1	an8.54		cho	may	
+X00008	Kalandakanivāpe	chua-phan-loai		Kalandakanivape		1	1	1	mn73		cho	may	
+X00610	Kaḷārajanaka	chua-phan-loai		Kalarajanaka		1	1	1	mn83		cho	may	
+P00414	Kàligodhàputta	nguoi				1	1	0	an1.188-197		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00611	Kallavā	chua-phan-loai		Kallavà		1	1	0	sn34.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00612	Kāḷudāyī	chua-phan-loai		Kàludàyì		1	1	1	an1.219-234		cho	may	
+X00613	Kāma	chua-phan-loai		Kàma		1	1	0	sn11.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00441	Kāmabhā	nguoi		Kàmabhà		1	1	1	sn41.6		cho	may	
+X00614	Kāmaṇḍāya	chua-phan-loai		Kàmandàya		1	1	1	sn35.133		cho	may	
+X00615	Kambala	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00616	Kammaṭṭhānaṁ	chua-phan-loai		Kammatthanam		1	1	1	mn99		cho	may	
+X00617	Kaṇṇamuṇḍa	chua-phan-loai		Kannamunda		1	1	1	an7.66		cho	may	
+P00415	Kapathia	nguoi				1	1	0	mn95		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00416	Kapathipa	nguoi				1	1	0	mn95		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00618	Kāpilānī	chua-phan-loai		Kapilànì		1	1	1	an1.235-247		cho	may	
+X00619	Kapìvanta	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00620	Karaṇḍu	chua-phan-loai				1	1	0	dn3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00621	Karaṇīya	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00622	Kareri	chua-phan-loai				1	1	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00623	Karumhà	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00624	Kàsìkosala	chua-phan-loai				1	1	0	an8.42		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00442	Kassap	nguoi				1	1	1	dn23		cho	may	
+X00625	Katakì	chua-phan-loai				1	1	0	sn52.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00626	Katamodaka	chua-phan-loai				1	1	0	sn6.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00837	Kātiyāna	chua-phan-loai				1	1	1	sn2.30		cho	may	
+X00175	Kātiyānī	chua-phan-loai		Kàtiyànì		1	1	1	an1.258-267		cho	may	
+X00627	Kaṭṭhahāra	chua-phan-loai		Katthahàra		1	1	1	sn7.18		cho	may	
+X00628	Kaṭṭhakā	chua-phan-loai		Katthakà		1	1	1	dn20		cho	may	
+X00629	Ketuma	chua-phan-loai				1	1	1	mn116		cho	may	
+X00630	Ketumbharāga	chua-phan-loai		Ketumbaraga		1	1	1	mn116		cho	may	
+X00631	Khadira	chua-phan-loai		Khandira		1	1	0	sn56.32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00632	Khadiravaniya	chua-phan-loai				1	1	1	an1.198-208		cho	may	
+X00633	Kharodakanadi	chua-phan-loai				1	1	0	mn130		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00634	Khattiyāni	chua-phan-loai		Khattiyàni		1	1	1	sn22.96		cho	may	
+X00635	Khemābhirata	chua-phan-loai		Khemabhirata		1	1	1	mn116		cho	may	
+X00636	Khemaṁ	chua-phan-loai		Khemam		1	1	1	sn43.14-43		cho	may	
+X00637	Khemaṅkara	chua-phan-loai		Khemankara		1	1	1	dn14		cho	may	
+X00638	Khemavatī	chua-phan-loai		Khemavatì		1	1	1	dn14		cho	may	
+X00639	Khilà	chua-phan-loai				1	1	0	sn45.166		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00841	Khujjuttar	chua-phan-loai				1	1	1	an1.258-267		cho	may	
+X00640	Kiṁsukā	chua-phan-loai		Kimsukà		1	1	1	sn35.245		cho	may	
+X00641	Kisāgotami	chua-phan-loai		Kisàgotami		1	1	1	an1.235-247		cho	may	
+X00643	Kokilà	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00644	Kolaṭṭhi	chua-phan-loai		Kolatthi		1	1	0	an10.89		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00645	Kolita	chua-phan-loai				1	1	0	sn21.1		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00646	Koḷiviso	chua-phan-loai		Koliviso		1	1	1	an1.198-208		cho	may	
+X00647	Koliyadhīta	chua-phan-loai		Koliyadhita		1	1	1	an1.258-267		cho	may	
+X00648	Korakkhatta	chua-phan-loai				1	1	1	dn24		cho	may	
+X00649	Kosambiya	chua-phan-loai				1	1	1	mn48		cho	may	
+X00650	Kosātaki	chua-phan-loai		Kosàtaki		1	1	0	an1.306-315		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00651	Kuddāla	chua-phan-loai		Kuddàla		1	1	1	an7.73		cho	may	
+X00652	Kukkulaniraya	chua-phan-loai				1	1	1	mn130		cho	may	
+P00417	Kulagharikà	nguoi				1	1	0	an1.258-267		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00653	Kulūpaka	chua-phan-loai				1	1	1	sn16.4		cho	may	
+X00654	Kuṇālā	chua-phan-loai		Kunàlà		1	1	1	an7.66		cho	may	
+X00655	Kuṇḍa	chua-phan-loai		Kunda		1	1	0	an1.209-218		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00418	Kuṇḍadhana	nguoi				1	1	0	mn68		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00656	Kuṇḍalakesā	chua-phan-loai		Kundalakesà		1	1	1	an1.235-247		cho	may	
+X00657	Kusa	chua-phan-loai				1	1	0	an3.156-162		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00658	Kusināṭā	chua-phan-loai		Kusinàtà		1	1	1	dn32		cho	may	
+X00659	Kusīta	chua-phan-loai				1	1	1	sn37.12		cho	may	
+X00660	Kusītamūlaka	chua-phan-loai				1	1	0	sn14.22		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00661	Kūṭa	chua-phan-loai				1	1	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00662	Kūṭasimbali	chua-phan-loai		Kuutasimbali		1	1	1	sn48.70		cho	may	
+X00663	Kuṭeṇḍu	chua-phan-loai				1	1	1	dn20		cho	may	
+X00664	Kuṭikaṇṇa	chua-phan-loai		Kutikanna		1	1	1	an1.198-208		cho	may	
+X00665	Kutūhalasālā	chua-phan-loai				1	1	1	sn44.9		cho	may	
+X00666	Lāmā	chua-phan-loai		Làmà		1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00667	Lambītakā	chua-phan-loai		Lambitakà		1	1	1	dn20		cho	may	
+X00668	Leṇa	chua-phan-loai		Lena		1	1	1	sn43.14-43		cho	may	
+X00669	Lohita	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00670	Loka	chua-phan-loai				1	1	1	sn12.44		cho	may	
+X00671	Lokāyatika	chua-phan-loai				1	1	1	sn12.48		cho	may	
+X00672	Lomahaṁsa	chua-phan-loai		Lomahansa		1	1	1	mn116		cho	may	
+X00673	Macharena	chua-phan-loai				1	1	0	sn37.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00674	Magandika	chua-phan-loai				1	1	0	an5.308-1152		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00419	Mahākaccāyana	nguoi		Mahakaccayana		1	1	1	mn118		cho	may	
+X00675	Mahāpanthaka	chua-phan-loai		Mahàpanthaka		1	1	1	an1.198-208		cho	may	
+X00676	Mahārukkha	chua-phan-loai				1	1	1	sn12.55		cho	may	
+X00677	Mahāsāla	chua-phan-loai		Mahàsàla		1	1	0	sn7.14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00678	Mahāsamanā	chua-phan-loai		Mahàsamànà		1	1	1	dn20		cho	may	
+X00679	Mahāsīhanāda	chua-phan-loai		Mahàsìhanàda		1	1	0	dn8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00680	Mahiddhi	chua-phan-loai				1	1	0	dn13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00681	Mahissatī	chua-phan-loai				1	1	0	dn19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00682	Makhadevamba	chua-phan-loai				1	1	0	mn83		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00683	Makkarakata	chua-phan-loai				1	1	1	sn35.132		cho	may	
+X00684	Makuṭa	chua-phan-loai				1	1	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00685	Malam	chua-phan-loai				1	1	0	sn45.167		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00420	Mallaputta	nguoi				1	1	1	an1.209-218		cho	may	
+X00686	Mānatthaddha	chua-phan-loai		Manatthaddha|Mànatthada		1	1	1	mn116		cho	may	
+X00687	Manda	chua-phan-loai				1	1	1	dn20		cho	may	
+X00688	Mandākinī	chua-phan-loai		Mandàkinì		1	1	1	an7.66		cho	may	
+X00689	Mandiya	chua-phan-loai				1	1	1	dn32		cho	may	
+X00690	Maṅgala	chua-phan-loai		Mangala		1	1	1	mn116		cho	may	
+X00691	Maṇi	chua-phan-loai				1	1	1	dn32		cho	may	
+X00692	Mānicara	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00693	Maṇicūḷaṁ	chua-phan-loai		Manicùlam		1	1	0	sn42.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00694	Maṇika	chua-phan-loai				1	1	1	dn11		cho	may	
+X00695	Maṇimālika	chua-phan-loai		Manimàlaka		1	1	1	sn10.4		cho	may	
+X00696	Maññamāna	chua-phan-loai		Mannamàna		1	1	1	sn35.248		cho	may	
+X00697	Manomaya	chua-phan-loai				1	1	1	mn116		cho	may	
+X00698	Manosatta	chua-phan-loai				1	1	1	mn56		cho	may	
+X00699	Mantani	chua-phan-loai				1	1	0	mn86		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00700	Manujā	chua-phan-loai		Manujà		1	1	1	an8.91-117		cho	may	
+X00701	Mānusā	chua-phan-loai		Mànusà		1	1	1	dn20		cho	may	
+X00702	Mānusuttamā	chua-phan-loai		Mànusuttamà		1	1	1	dn20		cho	may	
+X00703	Mārapaññatti	chua-phan-loai		Màrapannatti		1	1	1	sn35.65		cho	may	
+X00704	Māretā	chua-phan-loai		Màretà		1	1	1	sn23.1		cho	may	
+X00705	Medulampa	chua-phan-loai				1	1	0	mn89		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00706	Micchādiṭṭhi	chua-phan-loai				1	1	1	sn22.154		cho	may	
+X00707	Migā	chua-phan-loai		Migà		1	1	0	dn27		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00708	Migapathaka	chua-phan-loai				1	1	1	sn41.1		cho	may	
+X00086	Migāramātupāsāde	chua-phan-loai		Migaramatupasade		1	1	1	mn118		cho	may	
+X00709	Missakā	chua-phan-loai		Missakà		1	1	1	dn20		cho	may	
+X00710	Mīyati	chua-phan-loai		Miiyati		1	1	1	sn23.1		cho	may	
+X00711	Mleccha	chua-phan-loai				1	1	0	sn56.62		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00712	Moggahàna	chua-phan-loai				1	1	0	sn40.1		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00713	Moggattàna	chua-phan-loai				1	1	0	sn6.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00421	Mohā	nguoi		Mohà		1	1	0	sn55.18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00422	Moḷiyaphagguṇa	nguoi				1	1	0	sn12.32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00714	Mucalinda	chua-phan-loai				1	1	1	dn32		cho	may	
+L00137	Mukheluvana	noi				1	1	0	mn152		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00715	Mundasau	chua-phan-loai				1	1	0	an5.50		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00716	Muni	chua-phan-loai				1	1	0	sn12.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00717	Muttā	chua-phan-loai		Muttà		1	1	1	an8.91-117		cho	may	
+X00718	Muṭṭhassati	chua-phan-loai		Mutthassati		1	1	1	sn37.13		cho	may	
+X00719	Mynah	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00720	Myrobalan	chua-phan-loai				1	1	0	mn67		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00721	Nābhāsa	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00138	Nagara	noi				1	1	1	sn12.65		cho	may	
+X00722	Nālakagāmaka	chua-phan-loai		Nàlalagàmaka		1	1	1	an10.66		cho	may	
+X00723	Naḷakalāpī	chua-phan-loai				1	1	1	sn12.67		cho	may	
+X00724	Namucī	chua-phan-loai		Namucì		1	1	1	dn20		cho	may	
+L00139	Ñāṇavatthu	noi				1	1	1	sn12.33		cho	may	
+X00725	Nandamātā	chua-phan-loai		Nandamàtà		1	1	0	an1.258-267		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00726	Nappajānāti	chua-phan-loai		Nappajanati		1	1	1	mn43		cho	may	
+P00423	Nàrasa	nguoi				1	1	0	an5.50		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00727	Nàttapuriyà	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00728	Natumha	chua-phan-loai				1	1	0	sn12.37		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00729	Navanavutiya	chua-phan-loai		Navanavatiya		1	1	1	dn32		cho	may	
+X00730	Neru	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00731	Nibbedha	chua-phan-loai				1	1	1	sn46.28		cho	may	
+X00732	Nibbedhika	chua-phan-loai				1	1	1	sn55.74		cho	may	
+X00733	Nibbidābahula	chua-phan-loai				1	1	1	sn22.146		cho	may	
+X00734	Nidāna	chua-phan-loai				1	1	1	sn12.60		cho	may	
+X00735	Nippapam	chua-phan-loai				1	1	0	sn43.14-43		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00736	Nipuṇaṁ	chua-phan-loai		Nipunam		1	1	1	sn43.14-43		cho	may	
+X00737	Nirabbudānaṁ	chua-phan-loai		Nirabbudànam		1	1	1	sn6.4		cho	may	
+X00738	Nirodhadhamma	chua-phan-loai				1	1	1	sn23.22		cho	may	
+X00739	Nivāpa	chua-phan-loai		Nivapa		1	1	0	mn44		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00740	Nīvaraṇa	chua-phan-loai				1	1	0	mn25		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00741	Niyyānikā	chua-phan-loai		Niyyànikà		1	1	1	sn46.19		cho	may	
+X00742	Nocamesiyā	chua-phan-loai				1	1	0	sn22.153		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00743	Nocedaṁ	chua-phan-loai				1	1	0	sn14.33		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00744	Ojasi	chua-phan-loai				1	1	1	dn32		cho	may	
+X00745	Okkāmukha	chua-phan-loai				1	1	1	dn3		cho	may	
+X00746	Okoṭimako	chua-phan-loai		Okotimako		1	1	1	sn11.22		cho	may	
+X00747	Ovāda	chua-phan-loai				1	1	0	sn16.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00140	Pabbata	noi				1	1	1	mn116		cho	may	
+X00748	Pabhāvatī	chua-phan-loai		Pabhàvatì		1	1	1	dn14		cho	may	
+X00749	Pacchimā	chua-phan-loai		Pacchimà		1	1	1	dn32		cho	may	
+X00750	Padumuttara	chua-phan-loai				1	1	1	mn116		cho	may	
+X00751	Pahāna	chua-phan-loai		Pahàna|Payàna		1	1	1	sn45.161		cho	may	
+X00752	Pahānattha	chua-phan-loai		Pahanattha		1	1	1	mn43		cho	may	
+X00753	Pahāso	chua-phan-loai		Pahàso		1	1	1	sn42.2		cho	may	
+X00754	Pajānāti	chua-phan-loai		Pajànàti		1	1	0	sn35.111		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00755	Pajjota	chua-phan-loai				1	1	1	mn108		cho	may	
+X00756	Pakudhaka	chua-phan-loai				1	1	1	sn2.30		cho	may	
+L00141	Palāsavana	noi		Palàsavana		1	1	1	an10.68		cho	may	
+X00757	Pālileyya	chua-phan-loai		Pàrileyya		1	1	1	sn22.81		cho	may	
+X00758	Paloka	chua-phan-loai				1	1	0	sn35.84		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00759	Pamādavihāri	chua-phan-loai		Pamàdavihàri		1	1	1	sn35.97		cho	may	
+X00760	Pànà	chua-phan-loai				1	1	0	sn56.36		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00424	Panàliputta	nguoi				1	1	0	an4.48		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00761	Pañcabhayavera	chua-phan-loai				1	1	0	sn12.41		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00762	Pañcasikkhāpada	chua-phan-loai				1	1	0	sn14.25		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00763	Pañcaveraṁ	chua-phan-loai		Pancaveram		1	1	1	sn37.14		cho	may	
+X00764	Pañcavidhabandhanaṁ	chua-phan-loai		Pancavidhabandhanam		1	1	1	mn130		cho	may	
+X00765	Paṇḍukambala	chua-phan-loai				1	1	0	mn134		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00766	Paṅga	chua-phan-loai		Panga		1	1	1	mn116		cho	may	
+X00767	Paṇītaṁ	chua-phan-loai		Paniitam		1	1	1	sn43.14-43		cho	may	
+X00768	Pāragā	chua-phan-loai		Pàragà		1	1	1	dn20		cho	may	
+X00769	Paràhàda	chua-phan-loai				1	1	0	an8.19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00770	Parakusināṭā	chua-phan-loai		Parakusinàtà		1	1	1	dn32		cho	may	
+X00771	Parakusiṭanāṭā	chua-phan-loai		Parakusitannàtà		1	1	1	dn32		cho	may	
+X00772	Pāraṁ	chua-phan-loai		Pàram		1	1	1	sn43.14-43		cho	may	
+X00773	Paramattha	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00774	Paraṁmaraṇa	chua-phan-loai				1	1	0	sn16.12		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00775	Paràyanam	chua-phan-loai				1	1	0	sn43.44		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00776	Parikkhaya	chua-phan-loai		Parikkaya		1	1	1	sn45.161		cho	may	
+X00777	Parinibbāna	chua-phan-loai		Parinibhàna		1	1	1	sn6.15		cho	may	
+X00778	Parinimiitta	chua-phan-loai				1	1	0	dn18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00779	Pariññattha	chua-phan-loai		Parinnattha		1	1	1	mn43		cho	may	
+X00780	Pariññeyyaṁ	chua-phan-loai		Parinneyyam		1	1	1	mn43		cho	may	
+X00781	Parivīmaṁsana	chua-phan-loai				1	1	0	sn12.51		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00782	Pariyàdinnam	chua-phan-loai				1	1	0	sn35.61		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00783	Pariyāya	chua-phan-loai		Pariyàya		1	1	1	sn46.52		cho	may	
+X00784	Parjànàna	chua-phan-loai				1	1	0	sn35.26		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00785	Pāsādikā	chua-phan-loai		Pàsàdikà		1	1	1	dn29		cho	may	
+X00786	Pasākha	chua-phan-loai		Pasàkha		1	1	1	sn10.1		cho	may	
+X00787	Pasaykà	chua-phan-loai				1	1	0	sn37.26		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00193	Passi	chua-phan-loai				1	1	1	mn116		cho	may	
+X00788	Paṭācārā	chua-phan-loai		Patàcàrà		1	1	1	an1.235-247		cho	may	
+P00425	Pàtaputta	nguoi				1	1	0	an11.16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00790	Paṭipadā	chua-phan-loai				1	1	1	dn28		cho	may	
+X00791	Paṭipanno	chua-phan-loai		Patipanno		1	1	1	sn48.18		cho	may	
+X00792	Paṭipatti	chua-phan-loai		Patipatti		1	1	0	sn45.31		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00793	Pāvārika	chua-phan-loai		Pavārika		1	1	0	mn56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00794	Pavatta	chua-phan-loai				1	1	1	mn116		cho	may	
+X00795	Pāyā	chua-phan-loai		Pàyà		1	1	0	dn23		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00796	Payàna	chua-phan-loai				1	1	0	mn7		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00797	Pekhuniya	chua-phan-loai				1	1	0	an3.66		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00799	Peta	chua-phan-loai				1	1	1	dn32		cho	may	
+X00983	Phassa	chua-phan-loai				1	1	1	sn12.72-81		cho	may	
+X00800	Pijaka	chua-phan-loai				1	1	0	an5.50		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00801	Pikaka	chua-phan-loai				1	1	0	an5.50		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00802	Pilakka	chua-phan-loai				1	1	0	mn76		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00803	Pilindavaccha	chua-phan-loai				1	1	1	an1.209-218		cho	may	
+X00805	Pippali	chua-phan-loai		Pipphalì		1	1	0	sn46.14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00806	Porāṇa	chua-phan-loai		Pārana		1	1	1	dn16		cho	may	
+X00807	Potana	chua-phan-loai				1	1	1	dn19		cho	may	
+X00808	Pubbajira	chua-phan-loai				1	1	1	mn144		cho	may	
+X00809	Pubbavidehā	chua-phan-loai		Pubbavidehà		1	1	1	an3.80		cho	may	
+X00810	Pubbavijjhamam	chua-phan-loai				1	1	0	sn35.87		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00811	Pubbesambodha	chua-phan-loai				1	1	0	sn14.31		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00812	Puggala	chua-phan-loai				1	1	1	mn114		cho	may	
+X00813	Puḷavaka	chua-phan-loai		Pulavaka		1	1	0	sn46.58		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00814	Puṇṇika	chua-phan-loai				1	1	1	mn99		cho	may	
+X00815	Purimā	chua-phan-loai		Purimà		1	1	1	dn32		cho	may	
+X00818	Puthu	chua-phan-loai				1	1	0	sn55.63		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00426	Putta	nguoi				1	1	0	sn42.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00819	Puttamaṁsūpama	chua-phan-loai				1	1	0	sn12.63		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00820	Rāgavinaya	chua-phan-loai		Ràgavinaya		1	1	0	sn45.57-61		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00821	Ràjaka	chua-phan-loai				1	1	0	sn55.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00822	Rakkhasam	chua-phan-loai				1	1	0	sn35.228		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00823	Rakkhita	chua-phan-loai				1	1	1	mn116		cho	may	
+X00824	Rathakārā	chua-phan-loai		Rathakàrà		1	1	1	an7.66		cho	may	
+X00825	Rdha	chua-phan-loai				1	1	0	sn23.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00826	Rohana	chua-phan-loai				1	1	0	an3.66		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00827	Rojā	chua-phan-loai		Rojà		1	1	1	dn20		cho	may	
+X00828	Roruka	chua-phan-loai				1	1	1	dn19		cho	may	
+X00829	Roruva	chua-phan-loai				1	1	1	sn1.39		cho	may	
+X00830	Rūpī	chua-phan-loai		Rùpì		1	1	0	an8.91-117		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00831	Sabba	chua-phan-loai				1	1	1	mn49		cho	may	
+P00427	Sabbamitta	nguoi				1	1	1	dn14		cho	may	
+X00832	Saccaṁ	chua-phan-loai		Saccam		1	1	1	sn43.14-43		cho	may	
+X00833	Saccanāma	chua-phan-loai		Saccanama		1	1	1	mn116		cho	may	
+X00834	Sadāmattā	chua-phan-loai		Sadàmattà		1	1	1	dn20		cho	may	
+X00835	Saddhammappatirūpaka	chua-phan-loai				1	1	1	sn16.13		cho	may	
+X00836	Sādhuka	chua-phan-loai		Sàdhuka		1	1	1	sn55.6		cho	may	
+X00838	Sahabhu	chua-phan-loai		Sahavhù		1	1	1	dn20		cho	may	
+X00839	Sahadhammā	chua-phan-loai		Sahadhammà		1	1	1	dn20		cho	may	
+X00840	Sahañcanika	chua-phan-loai		Sahancanika		1	1	1	sn56.30		cho	may	
+X00842	Sajjanela	chua-phan-loai				1	1	0	an4.57		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00843	Sakkaccakārī	chua-phan-loai		Sakkaccakàrii		1	1	1	sn34.8		cho	may	
+X00844	Sakkaccaṁ	chua-phan-loai		Sakkaccam		1	1	1	sn11.12		cho	may	
+X00845	Sakkara	chua-phan-loai				1	1	0	sn45.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00846	Sakkāyadiṭṭhi	chua-phan-loai				1	1	1	sn22.155		cho	may	
+X00847	Sakuṇagghi	chua-phan-loai		Sakunagghi		1	1	1	sn47.6		cho	may	
+P00428	Sālada	nguoi				1	1	0	dn16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00848	Salākaṁ	chua-phan-loai		Salàkam		1	1	0	an7.67		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00142	Sālavana	noi		Salavana		1	1	1	mn95		cho	may	
+X00849	Saḷāyatana	chua-phan-loai				1	1	1	sn12.72-81		cho	may	
+X00850	Sāleyyaka	chua-phan-loai		Sàleyyaka		1	1	1	mn41		cho	may	
+X00851	Sāli	chua-phan-loai		Sàli		1	1	0	sn8.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00852	Sallakkheyya	chua-phan-loai				1	1	0	an6.41		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00853	Sama	chua-phan-loai				1	1	1	mn104		cho	may	
+P00429	Samaṇabrāhmaṇa	nguoi				1	1	0	sn14.37		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00854	Samāpatti	chua-phan-loai		Samàpatti		1	1	1	sn14.11		cho	may	
+X00855	Samattaṁ	chua-phan-loai		Samattam		1	1	1	sn47.27		cho	may	
+X00856	Sambhejja	chua-phan-loai				1	1	0	sn56.53		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00857	Sammasa	chua-phan-loai				1	1	1	sn12.66		cho	may	
+X00858	Sampajañña	chua-phan-loai				1	1	0	sn12.83-92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00859	Samudācaranti	chua-phan-loai		Samudàcaranti		1	1	1	sn35.151		cho	may	
+X00860	Samudayadhamma	chua-phan-loai				1	1	1	sn23.21		cho	may	
+X00861	Saṁvara	chua-phan-loai		Samvara		1	1	1	sn35.98		cho	may	
+X00862	Saṁvegā	chua-phan-loai		Samvegà		1	1	1	sn46.57		cho	may	
+X00863	Samyojanam	chua-phan-loai				1	1	0	sn45.42-47		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00864	Sandiṭṭhika	chua-phan-loai		Sanditthika		1	1	1	sn35.70		cho	may	
+X00865	Saṅgha	chua-phan-loai		Sangha		1	1	1	mn116		cho	may	
+X00866	Saniaya	chua-phan-loai				1	1	0	mn77		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00867	Sañjānāti	chua-phan-loai		Sanjanati		1	1	1	mn43		cho	may	
+X00868	Saṅkāsanā	chua-phan-loai		Sankàsanà		1	1	1	sn56.19		cho	may	
+X00869	Sañña	chua-phan-loai		Sanna		1	1	1	mn43		cho	may	
+X00870	Saññāsamāpatti	chua-phan-loai		Sannàsamàpatti		1	1	1	sn14.11		cho	may	
+X00871	Saññojana	chua-phan-loai				1	1	0	sn12.53		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00872	Santacitta	chua-phan-loai				1	1	1	mn116		cho	may	
+X00873	Santakam	chua-phan-loai				1	1	0	sn36.16		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00874	Sappatibhaga	chua-phan-loai				1	1	0	mn47		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00875	Sappāṭihāriyaṁ	chua-phan-loai		Sappatihariyam		1	1	1	mn77		cho	may	
+X00876	Sappāyaṁ	chua-phan-loai		Sappàyam		1	1	0	sn34.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00877	Sappinikàti	chua-phan-loai				1	1	0	an3.64		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00878	Sappinnikàti	chua-phan-loai				1	1	0	an3.64		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00879	Sappurisa	chua-phan-loai				1	1	0	mn100		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00880	Sarabhaṅga	chua-phan-loai		Sarabhanga		1	1	1	mn116		cho	may	
+X00881	Saraṇaṁ	chua-phan-loai		Saranam		1	1	1	sn43.14-43		cho	may	
+X00882	Saraṇāni	chua-phan-loai		Saranàni|Saranàri		1	1	1	sn55.24		cho	may	
+X00883	Saranàri	chua-phan-loai				1	1	0	sn55.25		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00884	Sarassatī	chua-phan-loai		Sarassatì		1	1	1	mn7		cho	may	
+X00885	Sàripuuta	chua-phan-loai				1	1	0	an10.89		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00886	Sāruppa	chua-phan-loai		Sàruppa		1	1	0	sn35.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00887	Sāsanakaro	chua-phan-loai		Sasanakaro		1	1	1	mn73		cho	may	
+X00888	Sātā	chua-phan-loai		Sàtà		1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00889	Sātāgira	chua-phan-loai				1	1	1	dn32		cho	may	
+X01033	Satta	chua-phan-loai				1	1	1	sn35.66		cho	may	
+X00890	Sattabhū	chua-phan-loai		Sattabhù		1	1	1	dn19		cho	may	
+X00891	Sattakammapatha	chua-phan-loai				1	1	0	sn14.26		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00892	Sattaṭṭhāna	chua-phan-loai		Sattatthàna		1	1	0	sn22.57		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00893	Sattāvāsa	chua-phan-loai		Sattavasa		1	1	1	sn22.76		cho	may	
+X00894	Sattisata	chua-phan-loai				1	1	1	sn56.35		cho	may	
+X00895	Savings	chua-phan-loai				1	1	0	kp8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00430	Sayha	nguoi				1	1	1	mn116		cho	may	
+P00431	Senā	nguoi		Senà		1	1	0	sn4.5		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00896	Senàndìhità	chua-phan-loai				1	1	0	an1.258-267		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00897	Sessà	chua-phan-loai				1	1	0	dn27		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00143	Sessavana	noi				1	1	0	mn37		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00898	Seta	chua-phan-loai				1	1	1	an6.43		cho	may	
+X00899	Setaka	chua-phan-loai				1	1	1	sn46.30		cho	may	
+X00900	Sidari	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00901	Sigalàmàtà	chua-phan-loai				1	1	0	an1.235-247		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00902	Sīhapapātā	chua-phan-loai		Sìhapapàtà		1	1	1	an7.66		cho	may	
+X00903	Sikhaddhi	chua-phan-loai				1	1	0	dn21		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00904	Simbalivanaṁ	chua-phan-loai		Sambalivanam		1	1	1	mn130		cho	may	
+L00144	Sinipura	noi				1	1	0	dn3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00905	Sirimà	chua-phan-loai				1	1	0	an8.91-117		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00906	Sīsampati	chua-phan-loai				1	1	0	dn19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+L00145	Sītavana	noi				1	1	1	sn35.69		cho	may	
+X00907	Sīvali	chua-phan-loai		Sivali		1	1	1	an1.198-208		cho	may	
+X00908	Sivaṁ	chua-phan-loai		Sivam		1	1	1	sn43.14-43		cho	may	
+X00909	Sìvatthika	chua-phan-loai				1	1	0	sn10.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00910	Sobhavatī	chua-phan-loai		Sobhavatì		1	1	1	dn14		cho	may	
+X00911	Sorata	chua-phan-loai				1	1	1	mn116		cho	may	
+X00912	Sotthija	chua-phan-loai				1	1	1	dn14		cho	may	
+X00913	Subāhu	chua-phan-loai		Subahu		1	1	1	mn116		cho	may	
+X00914	Sūcako	chua-phan-loai		Sùcako		1	1	0	sn19.8		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00915	Sucitti	chua-phan-loai				1	1	1	dn20		cho	may	
+X01034	Sudassan	chua-phan-loai				1	1	1	mn116		cho	may	
+X00916	Sudāṭha	chua-phan-loai		Sudatha		1	1	1	mn116		cho	may	
+X00917	Sudhanà	chua-phan-loai				1	1	0	an8.91-117		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00918	Sududdasaṁ	chua-phan-loai		Sududdasam		1	1	1	sn43.14-43		cho	may	
+X00919	Sūka	chua-phan-loai		Sùka		1	1	1	sn45.9		cho	may	
+X00920	Sūkarakhata	chua-phan-loai				1	1	1	mn74		cho	may	
+X00921	Sukiya	chua-phan-loai				1	1	0	sn45.154		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00922	Sumàgaghà	chua-phan-loai				1	1	0	dn25		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00923	Sumaṅgala	chua-phan-loai		Sumangala		1	1	1	mn116		cho	may	
+X00924	Summuràma	chua-phan-loai				1	1	0	an8.48		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00925	Sumukha	chua-phan-loai				1	1	1	dn32		cho	may	
+X00926	Sundara	chua-phan-loai				1	1	1	mn116		cho	may	
+X00927	Suññataṁ	chua-phan-loai		Sunnatam		1	1	1	mn121		cho	may	
+X00928	Supatiṭṭhita	chua-phan-loai		Supatitthita		1	1	1	mn116		cho	may	
+X00929	Suppagedha	chua-phan-loai				1	1	0	dn32		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00930	Sūriyavacchasā	chua-phan-loai		Suriyavaccasà		1	1	1	dn20		cho	may	
+X00931	Susāvatī	chua-phan-loai				1	1	0	dn17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00933	Suta	chua-phan-loai				1	1	1	mn43		cho	may	
+X00934	Sūto	chua-phan-loai		Sùto		1	1	1	sn19.8		cho	may	
+X00935	Suttara	chua-phan-loai				1	1	0	sn15.20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00936	Tacchakā	chua-phan-loai		Tacchakà		1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00937	Tadadhimutta	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00938	Tadaṅganibbuto	chua-phan-loai		Tadanganibbuto		1	1	1	sn22.43		cho	may	
+X00939	Tagayà	chua-phan-loai				1	1	0	an8.64		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00940	Tāṇaṁ	chua-phan-loai		Tànam		1	1	1	sn43.14-43		cho	may	
+X00941	Taṇḍulapāla	chua-phan-loai		Tandulapala		1	1	0	mn97		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00942	Ṭaṅkita	chua-phan-loai		Tankita		1	1	0	sn10.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00943	Taruṇarukkha	chua-phan-loai				1	1	0	sn12.57		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00944	Tasinā	chua-phan-loai		Tasinà		1	1	1	sn45.170		cho	may	
+X00945	Tathata	chua-phan-loai				1	1	0	mn68		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00432	Tatiyasamaṇabrāhmaṇa	nguoi				1	1	0	sn14.39		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00946	Tatojasī	chua-phan-loai				1	1	1	dn32		cho	may	
+X00947	Tatolā	chua-phan-loai		Tatolà		1	1	1	dn32		cho	may	
+X00948	Tatotalā	chua-phan-loai		Tatotalà		1	1	1	dn32		cho	may	
+X00949	Tattalā	chua-phan-loai		Tattalà		1	1	1	dn32		cho	may	
+X00950	Tavakaṇṇika	chua-phan-loai		Tavakannika		1	1	1	an6.120-139		cho	may	
+X00951	Tejasi	chua-phan-loai				1	1	1	dn32		cho	may	
+X00952	Tevijjā	chua-phan-loai				1	1	1	dn13		cho	may	
+X00953	Thaha	chua-phan-loai				1	1	0	sn42.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00954	Thālipāka	chua-phan-loai		Thàlipàka		1	1	1	dn17		cho	may	
+X00955	Thapataye	chua-phan-loai				1	1	0	sn55.6		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00956	Ṭhitatta	chua-phan-loai				1	1	1	dn2		cho	may	
+X00957	Tudubrahmà	chua-phan-loai				1	1	0	sn6.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00958	Uccaṅgamāya	chua-phan-loai		Uccangamaya		1	1	1	mn116		cho	may	
+X00959	Uddhumātaka	chua-phan-loai		Uddhumàtaka		1	1	0	sn46.61		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00960	Ujjhānasaññā	chua-phan-loai		Ujjhànasannà		1	1	1	sn1.35		cho	may	
+X01035	Ukkali	chua-phan-loai				1	1	1	sn22.62		cho	may	
+X00961	Ukkavelà	chua-phan-loai				1	1	0	sn39.1-15		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00962	Ummà	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00099	Upādānaṁ	chua-phan-loai		Upàdànam		1	1	1	sn38.12		cho	may	
+X00963	Upaddham	chua-phan-loai				1	1	0	sn45.2		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00964	Upadhi	chua-phan-loai				1	1	1	mn105		cho	may	
+X00965	Upadhiviveka	chua-phan-loai				1	1	1	mn64		cho	may	
+X00966	Upakala	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00967	Upanāhi	chua-phan-loai		Upanàhi		1	1	1	sn37.6		cho	may	
+P00433	Upanàva	nguoi				1	1	0	an5.166		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00968	Upanemi	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00969	Upanita	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00970	Upasannaka	chua-phan-loai				1	1	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00971	Upasanno	chua-phan-loai				1	1	0	sn48.19		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00972	Upasidari	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00973	Upassaya	chua-phan-loai				1	1	0	sn16.10		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00974	Upayanti	chua-phan-loai				1	1	1	sn12.69		cho	may	
+X00975	Upāyāsā	chua-phan-loai		Upàyàsà		1	1	0	sn1.20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00976	Uppāda	chua-phan-loai				1	1	1	sn14.36		cho	may	
+X00977	Usabha	chua-phan-loai				1	1	0	mn116		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00978	Ussoḷhī	chua-phan-loai				1	1	0	sn12.83-92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01036	Uttarika	chua-phan-loai				1	1	1	sn10.7		cho	may	
+X00979	Uttika	chua-phan-loai				1	1	0	sn45.30		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00980	Vabhalinga	chua-phan-loai				1	1	0	mn81		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00981	Vādānuvāda	chua-phan-loai		Vadanuvada		1	1	1	mn101		cho	may	
+P00434	Vajjiputta	nguoi				1	1	1	sn9.9		cho	may	
+X00982	Vajjiputtaka	chua-phan-loai				1	1	1	sn9.9		cho	may	
+X00984	Vanara	chua-phan-loai				1	1	0	an2.32-41		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00985	Vanena	chua-phan-loai				1	1	0	dn13		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00986	Vaṅgā	chua-phan-loai		Vangà		1	1	1	an3.70		cho	may	
+P00435	Vaṅgantaputta	nguoi		Vangantaputta		1	1	1	an1.209-218		cho	may	
+X00987	Vansa	chua-phan-loai				1	1	0	dn18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00988	Vāsavanesī	chua-phan-loai				1	1	1	dn20		cho	may	
+X00989	Vasù	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00990	Vatta	chua-phan-loai				1	1	0	sn46.4		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00991	Vaya	chua-phan-loai				1	1	0	sn35.33-42		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01037	Vedanā	chua-phan-loai				1	1	1	sn12.72-81		cho	may	
+X00992	Vedaniya	chua-phan-loai				1	1	1	mn43		cho	may	
+X00993	Vedeti	chua-phan-loai				1	1	1	mn43		cho	may	
+X00218	Vedhaññā	chua-phan-loai		Vedhannà		1	1	1	dn29		cho	may	
+P00227	Veghanasā	chua-phan-loai		Veghanasà		1	1	1	dn20		cho	may	
+X00994	Velāmikā	chua-phan-loai		Velàmikà		1	1	1	sn22.96		cho	may	
+X00995	Velàmikàni	chua-phan-loai				1	1	0	dn17		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00996	Veluva	chua-phan-loai				1	1	0	sn47.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00997	Venaga	chua-phan-loai				1	1	0	an3.63		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00998	Venhù	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X00999	Veroca	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01000	Vesà	chua-phan-loai				1	1	0	dn24		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01001	Vesālika	chua-phan-loai		Vesàlika		1	1	1	an1.248-257		cho	may	
+X01002	Veṭṭhadīpa	chua-phan-loai		Vethadìpa		1	1	1	dn16		cho	may	
+X01003	Vicakkhaṇā	chua-phan-loai		Vicakkhanà		1	1	1	dn20		cho	may	
+X01004	Vicchiddaka	chua-phan-loai				1	1	0	sn46.60		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01005	Videbi	chua-phan-loai				1	1	0	sn3.14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01006	Viggāhikā	chua-phan-loai		Viggàhikà		1	1	0	sn56.9		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01007	Vijita	chua-phan-loai				1	1	1	mn116		cho	may	
+X01008	Vijjāvimutti	chua-phan-loai		Vijjàvimutti		1	1	0	sn45.42-47		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01009	Vinīlaka	chua-phan-loai		Vinilaka		1	1	0	sn46.59		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01010	Vipassana	chua-phan-loai				1	1	0	mn43		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01011	Virà	chua-phan-loai				1	1	0	sn10.11		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01012	Virāgo	chua-phan-loai		Viràgo		1	1	1	sn43.14-43		cho	may	
+X01013	Virdddha	chua-phan-loai				1	1	0	sn46.18		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01014	Viriya	chua-phan-loai				1	1	0	sn12.83-92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01015	Virūḷha	chua-phan-loai		Virùlha		1	1	1	dn20		cho	may	
+X01016	Visāradā	chua-phan-loai		Visàradà		1	1	1	sn37.25		cho	may	
+X01017	Vissuta	chua-phan-loai				1	1	0	dn27		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01018	Vītarāga	chua-phan-loai		Vitaraga		1	1	1	mn116		cho	may	
+X01019	Viṭeṇḍu	chua-phan-loai		Veṭeṇḍu		1	1	1	dn20		cho	may	
+X01020	Vitu	chua-phan-loai				1	1	0	dn20		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01021	Viṭucca	chua-phan-loai		Viṭuca		1	1	1	dn20		cho	may	
+X01022	Vuddhija	chua-phan-loai				1	1	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01023	Vuṭṭhāna	chua-phan-loai		Vutthàna		1	1	0	sn34.3		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01024	Vuṭṭhānima	chua-phan-loai		Vutthanima		1	1	1	mn50		cho	may	
+X01025	Xxy	chua-phan-loai				1	1	0	dn33		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+P00436	Yaññadatta	nguoi				1	1	1	dn14		cho	may	
+X01026	Yasa	chua-phan-loai				1	1	1	dn20		cho	may	
+X01027	Yasavatī	chua-phan-loai				1	1	0	dn14		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01028	Yatatto	chua-phan-loai				1	1	1	dn2		cho	may	
+X01029	Yoga	chua-phan-loai				1	1	0	sn12.83-92		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01030	Yogo	chua-phan-loai				1	1	0	sn45.172		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01031	Yoniso	chua-phan-loai				1	1	0	sn45.56		cho	may	chưa thấy chữ Pāli tương ứng trong bản Pāli của các bài này
+X01032	Yugandhara	chua-phan-loai				1	1	1	dn32		cho	may	
