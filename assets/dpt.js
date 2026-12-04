@@ -48,7 +48,7 @@
   if (!main) return;
   // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Liên hệ để tham gia" ngay tại chỗ, không rời
   // trang. Chỉ tải dpt-lien-he.js/.css khi bấm, nên trang kinh không nặng thêm. Đã đăng nhập thì đưa thẳng vào Việc của bạn.
-  var joinReady = false, joinWho = null, JV = "20261204o";
+  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261204p";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
@@ -56,18 +56,25 @@
     var sc = document.createElement("script"); sc.src = "/assets/dpt-lien-he.js?v=" + JV; sc.onload = function () { joinReady = true; cb(); };
     document.head.appendChild(sc);
   }
-  function joinBtn(cls, txt, tip) {
-    var b = el("a", cls, txt); b.href = "/dpt/tinh-nguyen/#dang-ky"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
+  // Rà soát kinh chỉ dành cho người đã đạt bài thử (8/10). Người khác được mời làm bài thử trước (Sư dặn 04/12/2026, 12:36).
+  function joinSet(b) { b.textContent = joinWho ? b.dataset.ta : b.dataset.tq; }
+  function joinWhoLoad(cb) {
+    if (joinWho !== null) return cb();
+    fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); })
+      .then(function (d) { joinSt = d && d.user ? d.user.status : ""; joinWho = joinSt === "active"; }, function () { joinSt = ""; joinWho = false; })
+      .then(function () { joinBtns.forEach(joinSet); cb(); });
+  }
+  function joinBtn(cls, txtActive, txtQuiz, tip) {
+    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = "/dpt/tinh-nguyen/#dang-ky"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
     b.addEventListener("click", function (ev) {
       if (b.dataset.go) { delete b.dataset.go; return; }   // bấm lại sau khi đã kiểm: để khung mở như thường
       ev.preventDefault(); ev.stopImmediatePropagation();
       var finish = function () {
         if (joinWho) { location.href = "/dpt/tinh-nguyen/?bai=" + encodeURIComponent(suttaId()); return; }
+        if (joinSt === "trial") { location.href = "/dpt/tinh-nguyen/"; return; }   // đã đăng nhập, chưa đạt: tới bài thử
         joinLoad(function () { b.dataset.go = "1"; b.click(); });
       };
-      if (joinWho !== null) return finish();
-      fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); })
-        .then(function (d) { joinWho = !!(d && d.user && d.user.status === "active"); }, function () { joinWho = false; }).then(finish);
+      joinWhoLoad(finish);
     }, true);
     return b;
   }
@@ -129,7 +136,7 @@
         var jr = el("div", "join-row"); jr.setAttribute("data-lien-he-box", "");
         var nn = pis[j].querySelector(".n"), lab = nn ? nn.textContent.trim() : String(j + 1);
         jr.setAttribute("data-lh-note", "Muốn rà " + suttaId().toUpperCase() + ", đoạn " + lab + ".");
-        jr.appendChild(joinBtn("join-mini", "Tôi muốn rà đoạn này", "row")); c3.appendChild(jr);
+        jr.appendChild(joinBtn("join-mini", "Tôi muốn rà đoạn này", "Làm bài thử để rà đoạn này", "row")); c3.appendChild(jr);
       }
       c3.classList.add(ok ? "st-ok" : flag ? "st-flag" : "st-n");
       if (ok || flag) [pis[j], vi].forEach(function (p) { p.classList.add(ok ? "st-k-row" : "st-w-row"); });
@@ -159,12 +166,12 @@
     var endc = el("section", "join-end"); endc.id = "tham-gia"; endc.setAttribute("data-lien-he-box", "");
     endc.setAttribute("data-lh-note", "Muốn rà " + suttaId().toUpperCase() + ".");
     endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
-    endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Mỗi lần vài phút, làm ngay trên trình duyệt, không cần mật khẩu."));
-    var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Tham gia", "end"));
+    endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Rà kinh cần qua bài thử trước: 10 hàng, đúng từ 8 hàng trở lên. Làm ngay trên trình duyệt, không cần mật khẩu."));
+    var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Làm bài thử để tham gia", "end"));
     var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/thu-moi/"; jrow.appendChild(rl); endc.appendChild(jrow);
     cols.insertAdjacentElement("afterend", endc);
     join.addEventListener("click", function (ev) { ev.preventDefault(); endc.scrollIntoView({ behavior: "smooth", block: "center" }); var g = endc.querySelector(".je-go"); if (g) setTimeout(function () { g.click(); }, 350); });
-    if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); }, 1500);
+    if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
     var lg = el("div", "legend");
     [["k", "đã rà"], ["w", "cần xem"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); });
     [["orig", "Ananda", " chữ gốc, máy đã sửa"], ["fx", "Ānanda", " chữ máy sửa"], ["fq", "Sanghati", " chữ máy nghi"]].forEach(function (x) {
