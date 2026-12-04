@@ -1,0 +1,698 @@
+# Từ điển tên riêng, địa danh cho bộ rà chữ DhammaPāṭha (tools/dpt/fix_words.py). Máy dựng bằng tools/dpt/ten_rieng.py.
+# trang_thai: duyet = Sư duyệt, sửa ở mọi bài | may = máy có bằng chứng chắc, sửa ở mọi bài | theo-bai = sửa theo gốc chữ Pāli của chính từng bài | cho = gợi ý, chỉ đánh dấu | di-ban = dị bản của ấn bản khác, chỉ đánh dấu | giu = không đụng
+# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su.
+viet	pali	loai	trang_thai	so_lan	bai	nguon	ghi_chu
+Abhassarà	Ābhassarā		may	2	dn15,dn33	may	sửa theo bản Pāli ở nhiều bài
+Abhibhù	Abhibhū		may	7	an3.80,dn14,mn1	may	sửa theo bản Pāli ở nhiều bài
+Aciravatì	Aciravatī	noi	may	9	an10.15,an6.62,an7.66,an8.19,sn13.4	may	sửa theo bản Pāli ở nhiều bài
+Aciravatii	Aciravatī	noi	may	3	sn13.3,sn56.53,sn56.54	may	lỗi gõ
+Aciiravatii	Acīravatī	noi	may	2	sn45.92-95,sn45.96	may	lỗi gõ
+Aggàlava	Aggāḷava		may	2	an8.23,an8.24	may	sửa theo bản Pāli ở nhiều bài
+Ajàtasattu	Ajātasattu		may	11	an4.188,an7.22	may	sửa theo bản Pāli ở nhiều bài
+Akaniṭṭḥa	Akaniṭṭha		may	1	dn21	may	lỗi gõ
+Alāra	Āḷāra		may	86	dn16,mn100,mn26,mn36,mn85	may	sửa theo bản Pāli ở nhiều bài
+Alava	Āḷava		may	3	sn10.12,sn17.23	may	sửa theo bản Pāli ở nhiều bài
+Alavaka	Āḷavaka		may	2	an1.248-257,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Alavì	Āḷavī		may	47	an3.35,an8.23,an8.24	may	sửa theo bản Pāli ở nhiều bài
+Ambalatthikà	Ambalaṭṭhikā		may	16	dn1,dn16,dn5	may	sửa theo bản Pāli ở nhiều bài
+Ananda	Ānanda		may	882	an1.219-234,an10.1,an10.115,an10.22,an10.39…	may	sửa theo bản Pāli ở nhiều bài
+Anàthapindika	Anāthapiṇḍika		may	103	an1.1-10,an1.248-257,an10.1,an10.30,an10.50…	may	sửa theo bản Pāli ở nhiều bài
+Anathapindika	Anāthapiṇḍika		may	4	an10.75,an3.109	may	sửa theo bản Pāli ở nhiều bài
+Angìrasa	Aṅgīrasa		may	5	an5.192,an5.195,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Angirasa	Aṅgīrasa		may	10	dn13,dn3,dn32,mn95,mn99	may	sửa theo bản Pāli ở nhiều bài
+Anguttarapa	Aṅguttarāpa		may	12	mn54,mn66,mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Annabhàra	Annabhāra		may	2	an4.185,an4.30	may	sửa theo bản Pāli ở nhiều bài
+Annàsi	Aññāsi		may	3	sn8.9	may	chữ ghép trong bản Pāli
+Anuràdha	Anurādha		may	42	sn22.86,sn44.2	may	sửa theo bản Pāli ở nhiều bài
+Asurà	Asurā		may	42	an8.19,an8.20,an9.39,dn21	may	sửa theo bản Pāli ở nhiều bài
+Atthaka	Aṭṭhaka		may	10	an11.16,an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Bàhuraggi	Bāhuraggi		may	2	sn1.50,sn2.24	may	sửa theo bản Pāli ở nhiều bài
+Bàrànasi	Bārāṇasi		may	4	an3.128,an6.28,an6.60,an6.61	may	sửa theo bản Pāli ở nhiều bài
+Bārānasī	Bārāṇasī		may	17	dn16,dn17,sn22.122,sn22.127,sn22.128…	may	sửa theo bản Pāli ở nhiều bài
+Bàrànasii	Bārāṇasī		may	1	sn35.232	may	lỗi gõ
+Barànasi	Bārāṇasi		may	2	sn4.4,sn44.3	may	sửa theo bản Pāli ở nhiều bài
+Bàranasi	Bārāṇasi		may	2	sn44.4,sn44.5	may	sửa theo bản Pāli ở nhiều bài
+Bhaddà	Bhaddā		may	19	an1.235-247,an5.50,dn21	may	sửa theo bản Pāli ở nhiều bài
+Bhàradvàja	Bhāradvāja		may	4	an1.188-197,an5.192,an7.52	may	chữ ghép trong bản Pāli
+Bharadvāja	Bhāradvāja		may	116	dn13,dn27,dn3,dn32,sn35.127…	may	sửa theo bản Pāli ở nhiều bài
+Bhesakalà	Bhesakaḷā		may	6	an4.55,an7.61,an8.30,sn35.131	may	sửa theo bản Pāli ở nhiều bài
+Bhesakala	Bhesakaḷa		may	2	an8.30,an8.48	may	sửa theo bản Pāli ở nhiều bài
+Bhuuri	Bhūri		may	1	sn55.67	may	lỗi gõ
+Bojjhà	Bojjhā		may	4	an8.45,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Brahmà	Brahmā		may	7	dn11	may	chữ ghép trong bản Pāli
+Campà	Campā		may	38	an10.94,an7.52,an8.10,dn16,dn17…	may	sửa theo bản Pāli ở nhiều bài
+Canda	Caṇḍa		may	1	dn32	may	chữ ghép trong bản Pāli
+Canki	Caṅki		may	34	dn13,mn95,mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Ciravàsii	Ciravāsī		may	8	sn42.11	may	lỗi gõ
+Ciita	Cīta		may	1	sn41.10	may	lỗi gõ
+Cundì	Cundī		may	10	an5.32,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Dhàna	Dhāna		may	1	an1.209-218	may	chữ ghép trong bản Pāli
+Dhananjani	Dhanañjāni		may	87	mn100,mn97	may	sửa theo bản Pāli ở nhiều bài
+Diighalatthi	Dīghalaṭṭhi		may	3	sn2.13	may	lỗi gõ
+Durasada	Durāsada		may	2	mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Ekapundarika	Ekapuṇḍarīka		may	4	mn71,mn88	may	sửa theo bản Pāli ở nhiều bài
+Gaggarà	Gaggarā		may	6	an10.81,an10.94,an8.10,sn8.11	may	sửa theo bản Pāli ở nhiều bài
+Gàmiya	Gāmiya		may	2	sn2.30	may	chữ ghép trong bản Pāli
+Ganaka	Gaṇaka		may	5	mn107	may	chữ ghép trong bản Pāli
+Gandhàrà	Gandhārā		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Gangà	Gaṅgā		may	5	dn16,sn13.3,sn13.4,sn35.241	may	sửa theo bản Pāli ở nhiều bài
+Ghosità	Ghositā		may	2	an3.72,sn35.127	may	sửa theo bản Pāli ở nhiều bài
+Gijjhakùta	Gijjhakūṭa	noi	may	42	an3.64,an3.91,an4.185,an4.188,an4.68…	may	sửa theo bản Pāli ở nhiều bài
+Gijjhakūta	Gijjhakūṭa	noi	may	7	mn116,mn14,mn144,mn29,mn74…	may	sửa theo bản Pāli ở nhiều bài
+Gijjhakuuta	Gijjhakūṭa	noi	may	6	sn10.2,sn15.10,sn22.87,sn48.58	may	lỗi gõ
+Ginjakàvasatha	Giñjakāvasatha		may	5	an6.20,an8.73,an8.74,dn16,dn18	may	sửa theo bản Pāli ở nhiều bài
+Godhà	Godhā		may	23	sn55.23,sn55.39	may	sửa theo bản Pāli ở nhiều bài
+Gosinga	Gosiṅga		may	45	an10.72,mn31,mn32	may	sửa theo bản Pāli ở nhiều bài
+Gotamì	Gotamī		may	45	an1.235-247,an8.51,an8.53,sn5.3	may	chữ ghép trong bản Pāli
+Hàliddikàni	Hāliddikāni		may	8	sn22.3,sn22.4,sn35.130	may	sửa theo bản Pāli ở nhiều bài
+Hatthipàla	Hatthipāla		may	3	an6.54,an7.73	may	sửa theo bản Pāli ở nhiều bài
+Icchànangala	Icchānaṅgala		may	22	an6.42,an8.86,sn54.11,sn54.12	may	sửa theo bản Pāli ở nhiều bài
+Indakuuta	Indakūṭa	noi	may	1	sn10.1	may	lỗi gõ
+Isidattà	Isidattā		may	22	sn41.2,sn41.3	may	sửa theo bản Pāli ở nhiều bài
+Issukii	Issukī		may	1	sn37.7	may	lỗi gõ
+Jàlinii	Jālinī		may	2	sn9.6	may	lỗi gõ
+Jambudìpa	Jambudīpa	noi	may	12	an3.80,an9.21,dn14,dn16,dn26	may	sửa theo bản Pāli ở nhiều bài
+Jànussoni	Jāṇussoṇi		may	23	an10.119,an10.177,an2.11-20,an3.55,an3.59…	may	sửa theo bản Pāli ở nhiều bài
+Jānussoni	Jāṇussoṇi		may	16	mn27,mn4,mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Jivaka	Jīvaka		may	2	an1.248-257,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Jìvaka	Jīvaka		may	19	an8.26,dn2,mn55	may	sửa theo bản Pāli ở nhiều bài
+Jiivaka	Jīvaka		may	3	sn35.160,sn35.161	may	lỗi gõ
+Jotipàla	Jotipāla		may	3	an6.54,an7.73	may	sửa theo bản Pāli ở nhiều bài
+Kaccana	Kaccāna		may	1	an1.235-247	may	chữ ghép trong bản Pāli
+Kaccàna	Kaccāna		may	28	an2.32-41,an6.28	may	chữ ghép trong bản Pāli
+Kàlàmà	Kālāmā		may	43	an3.126,an3.65	may	sửa theo bản Pāli ở nhiều bài
+Kalandakanivapa	Kalandakanivāpa		may	11	mn125,mn144,mn151,mn24,mn58…	may	sửa theo bản Pāli ở nhiều bài
+Kàmabhù	Kāmabhū		may	16	sn35.233,sn41.5,sn41.6	may	sửa theo bản Pāli ở nhiều bài
+Kambojà	Kambojā		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Kancana	Kañcana		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Kankha	Kaṅkhā		may	1	an1.198-208	may	chữ ghép trong bản Pāli
+Kasssapa	Kassapa		may	1	sn16.1	may	lỗi gõ
+Kayikà	Kāyikā		may	4	dn11	may	chữ ghép trong bản Pāli
+Keniya	Keṇiya		may	60	mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Khandadeva	Khaṇḍadeva		may	2	sn1.50,sn2.24	may	sửa theo bản Pāli ở nhiều bài
+Khattiyà	Khattiyā		may	2	dn19,dn27	may	sửa theo bản Pāli ở nhiều bài
+Khemà	Khemā		may	14	an1.235-247,an2.130-140,an8.91-117,sn17.24,sn44.1	may	sửa theo bản Pāli ở nhiều bài
+Khiddàpadosikà	Khiḍḍāpadosikā		may	2	dn1,dn24	may	sửa theo bản Pāli ở nhiều bài
+Khujjuttarà	Khujjuttarā		may	5	an2.130-140,an4.176,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Kokanadà	Kokanadā		may	6	sn1.39,sn1.40	may	sửa theo bản Pāli ở nhiều bài
+Komàrabhacca	Komārabhacca		may	6	an1.248-257,an6.120-139,an8.26	may	sửa theo bản Pāli ở nhiều bài
+Konāgamana	Koṇāgamana		may	15	dn14,dn32,sn12.8,sn15.20	may	sửa theo bản Pāli ở nhiều bài
+Kosalà	Kosalā		may	10	an10.29,an10.30	may	sửa theo bản Pāli ở nhiều bài
+Kosambì	Kosambī		may	7	an5.100,an5.106,an5.159,an5.170,an7.43	may	sửa theo bản Pāli ở nhiều bài
+Kotigāma	Koṭigāma	noi	may	6	dn16,sn56.21	may	sửa theo bản Pāli ở nhiều bài
+Kotthika	Koṭṭhika		may	57	sn22.122,sn22.127,sn22.128,sn22.129,sn22.132…	may	chữ ghép trong bản Pāli
+Kukkuta	Kukkuṭa		may	6	an5.50,sn47.21,sn47.23	may	sửa theo bản Pāli ở nhiều bài
+Kumara	Kumāra		may	1	an1.209-218	may	chữ ghép trong bản Pāli
+Kunda	Kuṇḍa		may	1	an1.209-218	may	chữ ghép trong bản Pāli
+Kusinàrà	Kusinārā		may	59	an4.76,dn16,dn17,sn6.15	may	sửa theo bản Pāli ở nhiều bài
+Kutagarasala	Kūṭāgārasāla		may	4	mn105,mn108,mn71	may	sửa theo bản Pāli ở nhiều bài
+Kuutasimbali	Kūṭasimbali	noi	may	1	sn48.70	may	lỗi gõ
+Licchavì	Licchavī		may	39	an10.72,an4.196,an5.143,an5.194,an5.195…	may	sửa theo bản Pāli ở nhiều bài
+Licchavii	Licchavī		may	2	an4.193	may	lỗi gõ
+Macchà	Macchā		may	5	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Macchikàsanda	Macchikāsaṇḍa		may	13	sn41.2,sn41.3,sn41.4,sn41.5,sn41.6…	may	sửa theo bản Pāli ở nhiều bài
+Māgandiya	Māgaṇḍiya		may	3	mn75,sn22.3	may	sửa theo bản Pāli ở nhiều bài
+Maghavà	Maghavā		may	5	sn11.12,sn11.13,sn11.18,sn11.19,sn11.20	may	sửa theo bản Pāli ở nhiều bài
+Mahàcunda	Mahācunda		may	15	an10.24,an10.85,an6.17,an6.46	may	sửa theo bản Pāli ở nhiều bài
+Mahàkaccàna	Mahākaccāna		may	10	an1.188-197,an10.172,an10.26,an6.17,an6.26	may	sửa theo bản Pāli ở nhiều bài
+Mahàkassapa	Mahākassapa		may	6	an1.188-197,an10.86,an6.17	may	sửa theo bản Pāli ở nhiều bài
+Mahàmoggallàna	Mahāmoggallāna		may	46	an10.84,an4.195,an5.100,an6.17,an7.53…	may	sửa theo bản Pāli ở nhiều bài
+Mahamoggallana	Mahāmoggallāna		may	19	mn118,mn15,mn32,mn37,mn5…	may	sửa theo bản Pāli ở nhiều bài
+Mahànàma	Mahānāma		may	117	an1.248-257,an11.11,an11.12,an3.126,an3.73…	may	sửa theo bản Pāli ở nhiều bài
+Mahànama	Mahānāma		may	11	an5.58,an6.10	may	sửa theo bản Pāli ở nhiều bài
+Màhàpàjapati	Mahāpajāpati		may	1	an1.235-247	may	chữ ghép trong bản Pāli
+Mahàpajàpatì	Mahāpajāpatī		may	21	an8.51,an8.53	may	sửa theo bản Pāli ở nhiều bài
+Mahàsìhanàda	Mahāsīhanāda		may	1	dn8	may	chữ ghép trong bản Pāli
+Mahàvana	Mahāvana	noi	may	6	an4.193,an5.194,an5.195,an8.12,an8.44…	may	sửa theo bản Pāli ở nhiều bài
+Ma-hê-sa	Mahesa		may	1	dn19	may	chữ ghép trong bản Pāli
+Mahii	Mahī		may	7	sn13.3,sn45.92-95,sn45.96,sn56.53,sn56.54	may	lỗi gõ
+Mallà	Mallā		may	83	an3.70,an4.76,dn16,dn17,dn24…	may	sửa theo bản Pāli ở nhiều bài
+Mallikà	Mallikā		may	29	an4.197,an5.49,an8.91-117,sn3.16,sn3.8…	may	sửa theo bản Pāli ở nhiều bài
+Mànavà	Māṇavā		may	1	sn2.30	may	chữ ghép trong bản Pāli
+Mānava	Māṇava		may	1	sn2.30	may	chữ ghép trong bản Pāli
+Manopadosikà	Manopadosikā		may	2	dn1,dn24	may	sửa theo bản Pāli ở nhiều bài
+Mantāniputta	Mantāṇiputta		may	27	mn24,mn86,sn22.83	may	sửa theo bản Pāli ở nhiều bài
+Màradhamma	Māradhamma		may	2	sn23.12,sn23.23-33	may	sửa theo bản Pāli ở nhiều bài
+Matanga	Mātaṅga	noi	may	5	mn116,mn56	may	sửa theo bản Pāli ở nhiều bài
+Mendaka	Meṇḍaka		may	8	an5.33,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Migadaya	Migadāya		may	2	mn141,sn4.13	may	sửa theo bản Pāli ở nhiều bài
+Migadàya	Migadāya		may	2	sn22.133,sn22.134	may	sửa theo bản Pāli ở nhiều bài
+Migaramatu	Migāramātu		may	7	mn107,mn121,mn26,mn37,mn88	may	sửa theo bản Pāli ở nhiều bài
+Migaramatupasada	Migāramātupāsāda		may	2	mn109,mn110	may	sửa theo bản Pāli ở nhiều bài
+Migasàlà	Migasālā	noi	may	19	an10.75,an6.44	may	sửa theo bản Pāli ở nhiều bài
+Miiyati	Mīyati		may	1	sn23.1	may	lỗi gõ
+Moggallàna	Moggallāna		may	139	an4.167,an4.168,an4.234,an5.100,an6.34…	may	sửa theo bản Pāli ở nhiều bài
+Mogharàjà	Mogharājā		may	3	an1.219-234,sn1.34	may	sửa theo bản Pāli ở nhiều bài
+Moliya	Moḷiya		may	23	mn21,sn12.12,sn36.21	may	chữ ghép trong bản Pāli
+Moranivapa	Moranivāpa		may	4	mn77,mn79	may	sửa theo bản Pāli ở nhiều bài
+Nàgita	Nāgita		may	64	an5.30,an6.42,an8.86	may	sửa theo bản Pāli ở nhiều bài
+Nakulamàtà	Nakulamātā		may	4	an1.258-267,an8.48	may	sửa theo bản Pāli ở nhiều bài
+Nakulapità	Nakulapitā		may	4	an1.248-257,an6.120-139	may	sửa theo bản Pāli ở nhiều bài
+Nalakapàna	Naḷakapāna		may	5	an10.67,an10.68	may	sửa theo bản Pāli ở nhiều bài
+Nalandà	Nāḷandā		may	13	dn1,dn11,dn16	may	sửa theo bản Pāli ở nhiều bài
+Nàlandà	Nāḷandā		may	11	dn28,sn16.11,sn42.6,sn42.7,sn42.8…	may	sửa theo bản Pāli ở nhiều bài
+Nālanda	Nāḷanda		may	20	mn56,sn35.126	may	sửa theo bản Pāli ở nhiều bài
+Nalerupucimanda	Naḷerupucimanda		may	2	an8.11,an8.19	may	sửa theo bản Pāli ở nhiều bài
+Nandà	Nandā		may	6	an1.235-247,dn16	may	sửa theo bản Pāli ở nhiều bài
+Nandamàtà	Nandamātā		may	1	an1.258-267	may	chữ ghép trong bản Pāli
+Nan-da-na	Nandana		may	1	an5.34	may	chữ ghép trong bản Pāli
+Nàtaputta	Nāṭaputta		may	5	an8.12,an9.38	may	sửa theo bản Pāli ở nhiều bài
+Nātaputta	Nāṭaputta		may	120	dn16,dn2,dn29,dn33,mn101…	may	sửa theo bản Pāli ở nhiều bài
+Nataputtta	Nāṭaputta		may	1	mn104	may	lỗi gõ
+Nàtaputtta	Nāṭaputta		may	1	sn42.9	may	lỗi gõ
+Neranjarà	Nerañjarā		may	9	an4.21,an4.22,sn4.1,sn4.2,sn4.24…	may	sửa theo bản Pāli ở nhiều bài
+Neranjara	Nerañjara		may	3	dn16,dn21,sn48.57	may	sửa theo bản Pāli ở nhiều bài
+Niganthà	Nigaṇṭhā		may	26	an3.70,an3.74,an4.195,an8.12,dn33…	may	sửa theo bản Pāli ở nhiều bài
+Nigantha	Nigaṇṭha		may	10	an4.195,an9.38	may	sửa theo bản Pāli ở nhiều bài
+Niganthaputta	Nigaṇṭhaputta		may	46	mn35,mn36	may	sửa theo bản Pāli ở nhiều bài
+Nivapa	Nivāpa		may	1	mn44	may	chữ ghép trong bản Pāli
+Paccaniika	Paccanīka		may	1	sn7.16	may	lỗi gõ
+Paccaniikasàta	Paccanīkasāta		may	4	sn7.16	may	lỗi gõ
+Pancakanga	Pañcakaṅga	noi	may	54	mn127,mn59,mn78,sn36.19	may	sửa theo bản Pāli ở nhiều bài
+Pancàlà	Pañcālā		may	2	an3.70,an8.42	may	sửa theo bản Pāli ở nhiều bài
+Pancàla	Pañcāla		may	8	dn32,sn21.7	may	chữ ghép trong bản Pāli
+Pancàlacanda	Pañcālacaṇḍa		may	4	an9.42,sn2.7	may	sửa theo bản Pāli ở nhiều bài
+Pancasikha	Pañcasikha		may	40	dn18,dn19,dn20,dn21,sn35.119	may	sửa theo bản Pāli ở nhiều bài
+Paniitam	Paṇītaṁ		may	1	sn43.14-43	may	lỗi gõ
+Pàràyana	Pārāyana		may	6	an3.32,an3.33,an7.53	may	sửa theo bản Pāli ở nhiều bài
+Pātaliputta	Pāṭaliputta		may	13	dn16,mn52,mn94,sn45.18,sn45.19…	may	sửa theo bản Pāli ở nhiều bài
+Patibhànakuuta	Paṭibhānakūṭa	noi	may	2	sn56.42	may	lỗi gõ
+Pàtimokkha	Pātimokkha		may	39	an10.17,an10.18,an10.31,an10.32,an10.33…	may	sửa theo bản Pāli ở nhiều bài
+Patisallàna	Paṭisallāna		may	2	sn35.100,sn56.2	may	sửa theo bản Pāli ở nhiều bài
+Pavārikamba	Pāvārikamba		may	4	dn11,dn16,mn56	may	sửa theo bản Pāli ở nhiều bài
+Pàvàrikamba	Pāvārikamba		may	4	sn35.126,sn42.6,sn42.7,sn42.8	may	sửa theo bản Pāli ở nhiều bài
+Pindola	Piṇḍola		may	1	an1.188-197	may	chữ ghép trong bản Pāli
+Pingiyàni	Piṅgiyāni		may	14	an5.194,an5.195	may	sửa theo bản Pāli ở nhiều bài
+Pokkharasati	Pokkharasāti		may	11	mn95,mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Punniya	Puṇṇiya		may	15	an10.83,an8.82	may	sửa theo bản Pāli ở nhiều bài
+Puràna	Purāṇa		may	12	an10.75,an6.44	may	sửa theo bản Pāli ở nhiều bài
+Pùrana	Pūraṇa		may	23	an6.120-139,an6.57,an9.38,dn2,sn2.30…	may	sửa theo bản Pāli ở nhiều bài
+Puurana	Pūraṇa		may	2	sn2.30,sn46.56	may	lỗi gõ
+Ràhula	Rāhula		may	7	an1.209-218,an4.177	may	sửa theo bản Pāli ở nhiều bài
+Ràjagaha	Rājagaha	noi	may	42	an10.86,an10.96,an11.10,an3.143,an3.64…	may	sửa theo bản Pāli ở nhiều bài
+Rajagaha	Rājagaha	noi	may	2	an7.56,sn16.8	may	sửa theo bản Pāli ở nhiều bài
+Ramaputta	Rāmaputta		may	48	mn100,mn26,mn36,mn85	may	sửa theo bản Pāli ở nhiều bài
+Raṭṭḥapāla	Raṭṭhapāla		may	195	mn82	may	lỗi gõ
+Sàketa	Sāketa		may	3	an4.24,an5.144,an9.37	may	sửa theo bản Pāli ở nhiều bài
+Sakkà	Sakkā		may	2	sn4.21,sn4.22	may	sửa theo bản Pāli ở nhiều bài
+Sakkaccakàrii	Sakkaccakārī		may	1	sn34.8	may	lỗi gõ
+Sakuludàyi	Sakuludāyi		may	2	an4.185,an4.30	may	sửa theo bản Pāli ở nhiều bài
+Sakuludayi	Sakuludāyi		may	25	mn77,mn79	may	sửa theo bản Pāli ở nhiều bài
+Sàlhà	Sāḷhā		may	52	an3.66,an4.196	may	sửa theo bản Pāli ở nhiều bài
+Sàmandakàni	Sāmaṇḍakāni		may	2	an10.65,an10.66	may	sửa theo bản Pāli ở nhiều bài
+Sanankumāra	Sanaṅkumāra		may	56	dn18,dn19,dn20,dn27,sn6.11	may	sửa theo bản Pāli ở nhiều bài
+Sangàrava	Saṅgārava		may	33	an10.117,an10.169,an3.60,an5.193,mn100…	may	sửa theo bản Pāli ở nhiều bài
+Sangarava	Saṅgārava		may	10	an5.193,mn100	may	sửa theo bản Pāli ở nhiều bài
+Sankicca	Saṅkicca		may	3	an6.57,mn36,mn76	may	sửa theo bản Pāli ở nhiều bài
+Sarabhù	Sarabhū		may	4	an10.15,an7.66,an8.19	may	sửa theo bản Pāli ở nhiều bài
+Sarabhuu	Sarabhū		may	7	sn13.3,sn13.4,sn45.92-95,sn45.96,sn55.42…	may	lỗi gõ
+Sarabuu	Sarabū		may	2	sn45.92-95,sn45.96	may	lỗi gõ
+Sàrandada	Sārandada		may	9	an5.143,an7.21,an7.22,an8.70	may	sửa theo bản Pāli ở nhiều bài
+Sàriputta	Sāriputta		may	423	an1.188-197,an10.4,an10.52,an10.55,an10.65…	may	sửa theo bản Pāli ở nhiều bài
+Sariputta	Sāriputta		may	10	an10.4,an10.7,an11.4,an5.167,an6.37…	may	sửa theo bản Pāli ở nhiều bài
+Sariputtta	Sāriputta		may	3	mn114	may	lỗi gõ
+SatullapaKàyikà	Satullapakāyikā		may	2	sn1.36,sn1.38	may	sửa theo bản Pāli ở nhiều bài
+Sàvatthi	Sāvatthi	noi	may	72	an1.1-10,an10.27,an10.30,an10.50,an10.51…	may	sửa theo bản Pāli ở nhiều bài
+Savatthi	Sāvatthi	noi	may	3	an10.1,an3.21,an3.70	may	sửa theo bản Pāli ở nhiều bài
+Sàvatthì	Sāvatthī	noi	may	9	an6.1,an6.17,an7.42	may	sửa theo bản Pāli ở nhiều bài
+Savitti	Sāvitti		may	2	mn92,snp3.7	may	sửa theo bản Pāli ở nhiều bài
+Sikha	Sikhā		may	2	an4.234	may	chữ ghép trong bản Pāli
+Sikhì	Sikhī		may	25	dn14,sn12.5,sn6.14	may	sửa theo bản Pāli ở nhiều bài
+Silàvatii	Silāvatī	noi	may	2	sn4.21,sn4.22	may	lỗi gõ
+Simsapà	Siṁsapā		may	17	an3.35,dn23	may	sửa theo bản Pāli ở nhiều bài
+Sìvaka	Sīvaka		may	17	an6.47,sn36.21	may	sửa theo bản Pāli ở nhiều bài
+Siivaka	Sīvaka		may	14	sn36.21	may	lỗi gõ
+Subhaddà	Subhaddā		may	14	dn17,sn22.96	may	sửa theo bản Pāli ở nhiều bài
+Subrahmà	Subrahmā		may	16	dn20,sn2.17,sn6.6,sn6.7,sn6.8	may	sửa theo bản Pāli ở nhiều bài
+Suddà	Suddā		may	9	dn27,sn36.14	may	sửa theo bản Pāli ở nhiều bài
+Suddhavàsa	Suddhāvāsa		may	7	sn6.6,sn6.7,sn6.8	may	sửa theo bản Pāli ở nhiều bài
+Sujàtà	Sujātā		may	14	an1.258-267,an7.63,dn16,sn55.8	may	sửa theo bản Pāli ở nhiều bài
+Sùkara	Sūkara		may	1	dn16	may	chữ ghép trong bản Pāli
+Sukkà	Sukkā		may	9	dn20,sn10.10,sn10.9	may	sửa theo bản Pāli ở nhiều bài
+Sùleyya	Sūleyya		may	1	dn20	may	chữ ghép trong bản Pāli
+Sumanà	Sumanā		may	13	an5.31,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Sunapa	Sunāpa		may	3	mn145	may	chữ ghép trong bản Pāli
+Sunettto	Sunetto		may	1	an6.54	may	lỗi gõ
+Supannà	Supaṇṇā		may	3	dn20,sn48.70	may	sửa theo bản Pāli ở nhiều bài
+Suppavàsà	Suppavāsā		may	9	an1.258-267,an4.57,an8.91-117	may	sửa theo bản Pāli ở nhiều bài
+Suppiyà	Suppiyā		may	3	an1.258-267,an8.91-117,sn15.20	may	sửa theo bản Pāli ở nhiều bài
+Tarukkha	Tārukkha		may	3	mn98,mn99	may	sửa theo bản Pāli ở nhiều bài
+Tàvatimsa	Tāvatiṁsa		may	20	an7.69,an8.36	may	sửa theo bản Pāli ở nhiều bài
+Tusità	Tusitā		may	23	an3.80,an6.10,an6.25,an6.44,an7.69…	may	sửa theo bản Pāli ở nhiều bài
+Tuṭṭḥa	Tuṭṭha		may	4	dn16,sn55.10	may	lỗi gõ
+Udàyi	Udāyi		may	45	an3.80,an4.40,an5.159,an5.166,an6.29…	may	sửa theo bản Pāli ở nhiều bài
+Ukkaṭṭḥa	Ukkaṭṭha	noi	may	9	dn14,dn3,mn1,mn49	may	lỗi gõ
+Unnàbha	Uṇṇābha		may	9	sn48.42,sn51.15	may	sửa theo bản Pāli ở nhiều bài
+Upàli	Upāli		may	71	an1.219-234,an10.31,an10.32,an10.33,an10.34…	may	sửa theo bản Pāli ở nhiều bài
+Upavàna	Upavāṇa		may	8	an4.175,an5.166	may	sửa theo bản Pāli ở nhiều bài
+Upavāna	Upavāṇa		may	48	dn16,dn29,sn12.26,sn35.70,sn7.13	may	sửa theo bản Pāli ở nhiều bài
+Uppalavannà	Uppalavaṇṇā		may	14	an1.235-247,an2.130-140,an4.176,sn5.5	may	sửa theo bản Pāli ở nhiều bài
+Uruvelà	Uruvelā		may	15	an4.21,an4.22,dn16,dn21,sn4.1…	may	sửa theo bản Pāli ở nhiều bài
+Uttarà	Uttarā		may	6	an1.258-267,an8.91-117,dn14,dn32,sn10.7	may	chữ ghép trong bản Pāli
+Uttarakurù	Uttarakurū		may	2	an3.80,dn32	may	sửa theo bản Pāli ở nhiều bài
+Vajjì	Vajjī	noi	may	159	an7.21,an7.22,an8.42,dn16	may	sửa theo bản Pāli ở nhiều bài
+Vajjii	Vajjī	noi	may	1	sn47.14	may	lỗi gõ
+Vàmadeva	Vāmadeva		may	4	an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Vamadeva	Vāmadeva		may	3	mn95,mn99	may	sửa theo bản Pāli ở nhiều bài
+Vàmaka	Vāmaka		may	4	an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Vangìsa	Vaṅgīsa		may	48	an1.209-218,sn8.1,sn8.10,sn8.11,sn8.12…	may	sửa theo bản Pāli ở nhiều bài
+Vàsavo	Vāsavo		may	2	sn11.12,sn11.13	may	sửa theo bản Pāli ở nhiều bài
+Vàsettha	Vāseṭṭha		may	13	an5.192,an6.120-139,an7.52,an8.44	may	sửa theo bản Pāli ở nhiều bài
+Vàsetthà	Vāseṭṭhā		may	18	dn16,dn33	may	sửa theo bản Pāli ở nhiều bài
+Vasettha	Vāseṭṭha		may	20	mn95,mn98	may	sửa theo bản Pāli ở nhiều bài
+Vassakàra	Vassakāra		may	17	an4.183,an4.187,an4.35,an7.22	may	sửa theo bản Pāli ở nhiều bài
+Veluvana	Veḷuvana	noi	may	57	an4.183,an5.201,an5.32,an9.34,dn31…	may	sửa theo bản Pāli ở nhiều bài
+Veranja	Verañja		may	6	an4.53,an8.11,mn42	may	sửa theo bản Pāli ở nhiều bài
+Veranjà	Verañjā		may	5	an8.11,an8.19	may	sửa theo bản Pāli ở nhiều bài
+Vesàli	Vesāli		may	44	an10.47,an10.72,an11.16,an3.125,an3.74…	may	sửa theo bản Pāli ở nhiều bài
+Vesàlì	Vesālī		may	15	an5.121,an5.143,an5.194,an5.195,an5.34…	may	sửa theo bản Pāli ở nhiều bài
+Vesali	Vesāli		may	2	an7.57,an8.21	may	sửa theo bản Pāli ở nhiều bài
+Vessàmitta	Vessāmitta		may	4	an5.192,an7.52	may	sửa theo bản Pāli ở nhiều bài
+Vessamitta	Vessāmitta		may	9	dn13,dn3,dn32,mn95	may	sửa theo bản Pāli ở nhiều bài
+Vessavana	Vessavaṇa		may	27	an7.53,an8.8,dn18,dn19,dn21…	may	sửa theo bản Pāli ở nhiều bài
+Vidhà	Vidhā		may	2	sn45.162,sn46.41	may	sửa theo bản Pāli ở nhiều bài
+Vipassì	Vipassī		may	243	dn14,sn12.4	may	sửa theo bản Pāli ở nhiều bài
+Virùlhaka	Virūḷhaka		may	4	dn18,dn19	may	sửa theo bản Pāli ở nhiều bài
+Virùpakkha	Virūpakkha		may	6	an4.67,dn18,dn19,dn20,dn32	may	sửa theo bản Pāli ở nhiều bài
+Visàkhà	Visākhā		may	126	an1.258-267,an3.70,an4.48,an8.43,an8.47…	may	sửa theo bản Pāli ở nhiều bài
+Yamatagggi	Yamataggi		may	1	mn95	may	lỗi gõ
+Yamunà	Yamunā		may	12	an7.66,an8.19,sn13.3,sn13.4,sn45.92-95…	may	sửa theo bản Pāli ở nhiều bài
+Abhuda	Abbudā		theo-bai	2	sn6.10	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Abhibhùyya	Abhibhuyya		duyet	1	sn37.27	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ābhiñjika	Abhinīta		theo-bai	2	sn16.6	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Abhinnara	Abhiññāya		theo-bai	1	sn34.7	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Avyàpajjho	Abyāpajjo		theo-bai	1	sn43.14-43	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Addhàriyà	Addhariyā		duyet	1	dn13	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Aggàvi	Aggaḷi		theo-bai	1	sn8.2	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ajàtasatu	Ajātasattu		duyet	1	sn3.14	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ambaravatī	Ākāravatī	noi	theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Amatadhatu	Ākāsadhātu		theo-bai	2	mn64	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Alavakka	Āḷavaka		duyet	1	sn10.12	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Alavikhà	Āḷavikā		duyet	1	sn5.1	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Amala	Amata		theo-bai	2	an10.89	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Āmala	Amata		theo-bai	2	mn61	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ambara	Ambāna		theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ambàtavana	Ambavana	noi	theo-bai	1	sn41.7	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ananada	Ānanda		duyet	2	an10.75,an6.44	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anandaka	Ānanda		theo-bai	1	mn146	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Aananda	Ānanda		duyet	1	sn55.26	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàthàpindika	Anāthapiṇḍika		duyet	1	an10.27	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàhapindika	Anāthapiṇḍika		duyet	1	an10.91	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàthapinidika	Anāthapiṇḍika		duyet	1	an10.93	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàthapidika	Anāthapiṇḍika		duyet	1	an10.93	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàthapinika	Anāthapiṇḍika		duyet	1	an10.93	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàhtapindika	Anāthapiṇḍika		duyet	1	an10.93	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàthapinkida	Anāthapiṇḍika		theo-bai	1	an4.197	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Anathapinka	Anāthapiṇḍika		theo-bai	1	mn80	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Anthapindika	Anāthapiṇḍika		duyet	2	mn86	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anàthapinkika	Anāthapiṇḍika		theo-bai	1	sn8.4	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ancana	Aṅgaṇa	noi	theo-bai	1	sn46.6	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Anugara	Aṅgāra		theo-bai	1	mn77	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Anitakdhamma	Anītikadhamma		duyet	1	sn43.14-43	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anūpamā	Anupādā		theo-bai	1	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Anurudha	Anuruddha		duyet	2	an8.46	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anurudda	Anuruddhā		duyet	2	mn128,mn68	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Anuraddha	Anuruddha		duyet	1	sn6.5	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Aradda	Āraddhā		duyet	1	sn46.18	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ariyans	Ariyassa		theo-bai	1	dn16	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Arunavàti	Aruṇavatī	noi	duyet	1	sn6.14	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Asamatta	Asapatta		theo-bai	1	sn55.66	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Asipattavanta	Asipattavana	noi	duyet	1	mn130	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Assutavantu	Assutavatu		duyet	1	sn12.61	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Asska	Asuka		theo-bai	1	an8.42	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Asùra	Asurā		duyet	8	sn11.1,sn11.3	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Atìmannanà	Atimaññanā		theo-bai	1	sn8.3	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Avidi	Avīci		theo-bai	1	dn26	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ayujjàya	Ayujjhāya		duyet	1	sn22.95	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Badarica	Badarā		theo-bai	1	sn22.89	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bàhiva	Bāhirā		theo-bai	1	an1.209-218	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bàhika	Bāhirā		theo-bai	1	sn47.15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bàhuna	Bahuna		theo-bai	16	an10.81	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Buhuputta	Bahuputta		duyet	1	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bahaputta	Bahuputta		duyet	1	sn16.11	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bakkula	Bākula		theo-bai	35	an1.219-234,mn124	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Baluvà	Balavā		duyet	4	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bariharana	Baliharaṇa		theo-bai	1	an3.123	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhadhumatì	Bandhumatī		theo-bai	1	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bandhamatì	Bandhumatī		duyet	2	dn14	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bàranàsi	Bārāṇasī		theo-bai	1	an3.15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bellaṭṭhiputta	Belaṭṭhaputta		theo-bai	17	dn16,dn2,mn30,mn36,mn77…	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bahaddali	Bhaddāli		duyet	2	mn65	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhadiya	Bhaddiya		duyet	1	an4.193	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhàddiya	Bhaddiya		duyet	1	an4.193	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhagalavatī	Bhagavatī	noi	duyet	1	dn32	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhannà	Bhantā		theo-bai	1	an4.30	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhanna	Bhanta		theo-bai	1	mn117	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bharavaja	Bhāradvāja		duyet	1	mn100	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhàradvàa	Bhāradvāja		theo-bai	1	sn7.17	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhàrahvàja	Bhāradvāja		theo-bai	1	sn7.2	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhàradvàkja	Bhāradvāja		duyet	1	sn7.2	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Brahandu	Bharaṇḍu		theo-bai	2	an3.126	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhagandha	Bhavañha		theo-bai	1	sn42.11	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhayga	Bhaya		theo-bai	1	sn22.1	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhessakalavana	Bhesakaḷāvana	noi	duyet	1	mn50	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhìyya	Bhiyya		duyet	1	sn15.20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhumja	Bhūmija		duyet	1	mn126	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Bhunjàti	Bhuñjati		theo-bai	3	dn21	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bhesika	Bhusika		theo-bai	13	dn12	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bodhanà	Bodhāya		theo-bai	1	sn46.21	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Bràhmacariyà	Brahmacariyā		theo-bai	2	dn13	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Candalakappa	Cañcalikappa		theo-bai	9	mn100	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Canke	Caṅkī		theo-bai	1	dn4	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Catumàràjikà	Cātumahārājikā		theo-bai	1	dn18	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Cetapariyayam	Cetopariyāyaṁ		duyet	1	mn47	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Chandàvà	Chandajā		theo-bai	1	dn13	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Cullapanthaka	Cūḷapanthaka		duyet	2	an1.198-208	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Dhadda	Dadda		theo-bai	1	sn55.10	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Dàructriya	Dārucīriya		theo-bai	1	an1.209-218	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Desakà	Desanā		theo-bai	1	sn47.19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Davadatta	Devadatta		duyet	1	an6.62	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Devadhītā	Devahitā		duyet	8	dn32,sn7.13	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Dhànanjàni	Dhanañjāni		duyet	1	mn97	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Dhannajani	Dhanañjāni		duyet	1	mn97	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Dharopa	Dhāropan		duyet	2	mn139	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Desakam	Dosakaṁ		duyet	1	mn65	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Eràpattha	Erāpatha		duyet	1	an4.67	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gunda	Gaṇḍa		theo-bai	2	mn84	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Gundhà	Gandhā		theo-bai	1	an2.32-41	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Gandhhàrì	Gandhārī		duyet	1	dn11	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gotatta	Gatatta		duyet	1	dn2	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gavaghàtako	Gāvaghātakā		theo-bai	1	sn19.2	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Govampati	Gavampati		duyet	1	sn56.30	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gàvesi	Gavesī		duyet	3	an5.180	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gàyasiisa	Gayāsīsa		duyet	1	sn35.28	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ghotamakha	Ghoṭamukha		duyet	1	mn94	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gitjjhakùta	Gijjhakūṭa	noi	duyet	1	an3.91	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gijihakùta	Gijjhakūṭa	noi	theo-bai	3	an4.30,an6.54	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Gijjihakuta	Gijjhakūṭa	noi	duyet	4	an7.56	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gijjihakùta	Gijjhakūṭa	noi	duyet	1	an7.56	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gijjakùta	Gijjhakūṭa	noi	duyet	1	sn14.15	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gujjhakuuta	Gijjhakūṭa	noi	theo-bai	1	sn17.35	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Gujjhakùta	Gijjhakūṭa	noi	duyet	2	sn19.16,sn19.7	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gijjakuuta	Gijjhakūṭa	noi	duyet	1	sn22.87	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gìjjhakuuta	Gijjhakūṭa	noi	duyet	1	sn56.42	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ginjakàvasattha	Giñjakāvasatha		duyet	1	an6.19	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Giribaja	Giribbaja		duyet	1	an9.8	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Godhàa	Godha		duyet	1	sn55.23	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gulisàni	Goliyāni		theo-bai	1	mn69	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Gatama	Gotama		duyet	1	an6.38	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Goama	Gotama		duyet	1	sn48.42	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Gutijjita	Guttijita		duyet	1	mn116	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Haliddhaka	Hāliddika		theo-bai	1	sn35.130	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Hasupanna	Hāsapañña		duyet	1	mn111	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Hattaka	Hatthaka		theo-bai	1	an3.70	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Hatthigàmala	Hatthigāmaka		theo-bai	1	an1.248-257	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Himālaya	Himavata		theo-bai	1	mn129	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Icchànangaka	Icchānaṅgala		theo-bai	1	an6.42	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Icchànagala	Icchānaṅgala		duyet	1	an6.42	may	Sư duyệt bản 04/12/2026; lỗi gõ, dạng đúng có trong bản Pāli của bài
+Icchànankala	Icchānaṅgala		duyet	10	dn3	may	Sư duyệt bản 04/12/2026; lỗi gõ, dạng đúng có trong bản Pāli của bài
+Icchanankala	Icchānaṅgala		theo-bai	5	mn98	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Icchànanagalam	Icchānaṅgalaṁ		duyet	1	an5.30	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Idapaccàyata	Idappaccayatā		duyet	2	mn26,mn85	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Isìpatana	Isipatana		duyet	1	sn22.59	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Jambudìta	Jambudīpa	noi	theo-bai	1	an3.80	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Jayasenna	Jayasena		duyet	1	mn125	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Jetanava	Jetavana	noi	duyet	15	an3.1,an3.10,an3.127,an3.2,an3.21…	may	Sư duyệt bản 04/12/2026; lỗi gõ, dạng đúng có trong bản Pāli của bài
+Jatavana	Jetavana	noi	duyet	1	an6.33	may	Sư duyệt bản 04/12/2026; lỗi gõ, dạng đúng có trong bản Pāli của bài
+Jetavata	Jetavana	noi	theo-bai	1	an6.37	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Jetavanna	Jetavana	noi	duyet	1	an8.1	may	Sư duyệt bản 04/12/2026; lỗi gõ, dạng đúng có trong bản Pāli của bài
+Jetanvana	Jetavana	noi	duyet	1	sn35.120	may	Sư duyệt bản 04/12/2026; lỗi gõ, dạng đúng có trong bản Pāli của bài
+Kaccàyanagotta	Kaccānagotta		duyet	3	sn12.15	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kaccànaghotta	Kaccānagotta		duyet	1	sn22.90	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kokudha	Kakudha		duyet	1	sn2.18	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kakusamdha	Kakusandha		duyet	1	mn50	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kàlakanjà	Kālakañcā		theo-bai	6	dn20,dn24	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kàligodhàputta	Kāḷigodhasutta		theo-bai	1	an1.188-197	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kàlinga	Kaliṅga		theo-bai	3	dn16,sn55.10	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kàlingà	Kaliṅgā		theo-bai	1	dn19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kammàsadhama	Kammāsadhamma		duyet	1	an10.20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kapathika	Kāpaṭika		theo-bai	12	mn95	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kapathipa	Kāpaṭika		theo-bai	1	mn95	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kapathia	Kāpaṭika		theo-bai	1	mn95	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kapilivatthu	Kapilavatthu		theo-bai	1	sn35.243	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kareri	Kāresi		theo-bai	1	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kàsìkosala	Kāsikosalā	noi	theo-bai	1	an8.42	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kapìvanta	Kasivanta		theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kasspa	Kassapa		duyet	2	dn23,sn6.5	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kassapogotta	Kassapagotta		duyet	7	an3.91	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Katakì	Katamī		theo-bai	1	sn52.4	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kaṭissabha	Kaṭissaha		duyet	4	dn16,sn55.10	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kakutthà	Kattha		theo-bai	5	dn16	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kesaputta	Kesamutta		theo-bai	8	an3.65	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ketumbaraga	Ketumbharāga		duyet	1	mn116	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Khandira	Khadira		theo-bai	1	sn56.32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Khomadusa	Khomadussa		duyet	1	sn7.22	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Khujjutarà	Khujjuttarā		duyet	2	sn17.24	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kimbila	Kimila		theo-bai	46	an5.201,an6.40,an7.59,mn128,mn31…	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kimbilà	Kimilā		theo-bai	5	sn35.242	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kokàlikaa	Kokālika		duyet	1	an10.89	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kokàika	Kokālika		duyet	1	an10.89	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Koravya	Korabya		theo-bai	14	an6.54,mn82	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kosàmbi	Kosambī		theo-bai	1	an4.170	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kotthita	Koṭṭhika		theo-bai	8	an3.21,an4.174,an6.60,mn43	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Koṭṭhita	Koṭṭhika		theo-bai	6	sn12.67	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kulagharikà	Kulagharā		theo-bai	1	an1.258-267	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kumodo	Kumudo		duyet	2	an10.89	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Kusanàrà	Kusinārā		theo-bai	2	an10.44	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Kùtadanda	Kūṭadanta	noi	theo-bai	1	dn5	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Lakuntaka	Lakuṇḍaka		theo-bai	1	an1.188-197	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Lakuṇṭaka	Lakuṇḍaka		theo-bai	2	sn21.6	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Licchiva	Licchava		duyet	2	an3.74	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Lichavi	Licchavī		duyet	1	sn55.30	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Lomahansa	Lomahaṁsa		duyet	1	mn116	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Lomasavangìsa	Lomasakaṅgiya		theo-bai	2	sn54.12	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Macharena	Maccharena		theo-bai	1	sn37.8	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Macchikàasanda	Macchikāsaṇḍa		duyet	1	sn41.4	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Macchikassandika	Macchikāsaṇḍika		duyet	1	an1.248-257	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Maṇḍisa	Mādisa		theo-bai	2	dn6,dn7	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Mangadha	Māgadha		duyet	1	dn5	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Makhàdeva	Maghadeva		theo-bai	1	mn83	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Makhadeva	Maghadeva		theo-bai	35	mn83,mn91	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Màhakappina	Mahākappina		duyet	1	an1.219-234	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Màhàkotthita	Mahākoṭṭhita		duyet	1	an1.209-218	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Màhàli	Mahāli		duyet	1	dn6	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Mahàmoggalàna	Mahāmoggallāna		duyet	3	an1.188-197,an4.195	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Mahàanàma	Mahānāma		duyet	1	sn55.24	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Mahànàama	Mahānāma		duyet	1	sn55.54	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Mahàsamànà	Mahāsamanā		duyet	1	dn20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Mahàa	Mahata		theo-bai	1	sn19.1	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Mahàvyuuha	Mahāviyūhā		theo-bai	2	sn22.96	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Mejjha	Majjha		theo-bai	4	mn56	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Makkhàli	Makkhali		duyet	1	mn36	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Màllà	Mallā		duyet	2	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Màlunkyàputta	Mālukyaputta		theo-bai	13	an4.257	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Malunkyaputta	Mālukyaputta		theo-bai	49	mn63,mn64	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Mànatthada	Mānatthaddha		theo-bai	14	sn7.15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Manimàlaka	Maṇimālika		duyet	1	sn10.4	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Mānicara	Māṇivara		theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Mahissatī	Marissatī		theo-bai	1	dn19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Madti	Matti		theo-bai	1	dn20	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Màtaposaka	Mātuposaka		duyet	4	sn7.19	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Maihì	Mayhī		theo-bai	1	an10.15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Medalumpa	Medāḷupa		duyet	3	mn89	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Maghiya	Meghiya		duyet	1	an9.3	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Meghia	Meghiya		duyet	1	an9.3	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Methula	Methunā		theo-bai	1	mn116	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Magasàlà	Migasālā	noi	duyet	2	an10.75	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Moggalàna	Moggallāna		duyet	2	an6.34	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Moggalana	Moggallāna		duyet	3	mn107,mn108,mn141	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Moggallama	Moggallāna		duyet	1	mn67	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Moggahàna	Moggallāna		theo-bai	1	sn40.1	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Moggattàna	Moggallāna		theo-bai	1	sn6.10	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Moggallàana	Moggallāna		duyet	1	sn8.10	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Morannivàpa	Moranivāpa		duyet	3	an3.143,an3.144,an3.145	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Medulampa	Mūlampa		theo-bai	1	mn89	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Mundasau	Muṇḍassu		theo-bai	1	an5.50	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nàdika	Nadikā	noi	theo-bai	3	an6.19,an6.20,an6.59	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nàdikà	Nadikā	noi	theo-bai	16	dn18	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nangaraka	Nagaraka	noi	duyet	4	mn89	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Nàlàka	Nāḷaka		theo-bai	1	an10.65	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nàlalagàmaka	Nālakagāmaka		theo-bai	1	an10.66	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nànda	Nanda		duyet	2	sn55.8	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Nadaka	Nandaka		duyet	1	sn55.30	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Nàrasa	Nārada		theo-bai	1	an5.50	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nàthaputta	Nāṭaputta		duyet	1	an3.74	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Nàttapuriyà	Nāṭasuriyā		theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Navanavatiya	Navanavutiya		duyet	1	dn32	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Niganttha	Nigaṇṭha		duyet	1	sn41.8	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Niganthàputta	Nigaṇṭhaputta		theo-bai	1	an10.78	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ninka	Ninnā		theo-bai	2	sn2.30	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nippapam	Nippapañcaṁ		theo-bai	1	sn43.14-43	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Nitha	Niṭṭhā		theo-bai	2	mn116	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Oṭṭhadda	Oṭṭhaddha		duyet	8	dn6	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pacinavamasadaya	Pācīnavaṁsadāya		duyet	1	mn128	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Payàna	Pahāna		theo-bai	1	mn7	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pahàràdan	Pahārāda		duyet	1	an8.19	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Parjànàna	Pajānana		theo-bai	1	sn35.26	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pajjuna	Pajjunna		theo-bai	10	dn20,dn32,sn1.39,sn1.40	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pukudha	Pakudha		duyet	1	mn77	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pakuddha	Pakudha		duyet	1	sn44.9	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pàrileyya	Pālileyya		theo-bai	1	sn22.81	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pankadhà	Pañcadhā		theo-bai	9	an3.91	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Panacakanga	Pañcakaṅga	noi	duyet	1	mn59	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pancàliputta	Pañcālaputta		duyet	2	an4.48	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pacetana	Pantāna		theo-bai	8	an3.15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pipphalì	Papphāsī		theo-bai	1	sn46.14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Parakusitannàtà	Parakusiṭanāṭā		duyet	1	dn32	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Paramimmitavasavatti	Paranimmitavasavattī		duyet	1	mn120	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pàtaputta	Paraputta		theo-bai	1	an11.16	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Paràhàda	Paravāda		theo-bai	1	an8.19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pàaricchattaka	Pāricchattaka		theo-bai	1	sn48.68	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Parikkaya	Parikkhaya		duyet	1	sn45.161	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Parinibhàna	Parinibbāna		theo-bai	1	sn6.15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Parijnnà	Pariññā		theo-bai	1	sn35.60	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pasariya	Pasārita		theo-bai	10	mn152	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pasaykà	Pasayha		theo-bai	1	sn37.26	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pasanadi	Pasenadi	noi	duyet	2	an10.29,an10.30	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pasendi	Pasenadi	noi	duyet	1	sn3.14	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pàtiliputta	Pāṭaliputta		duyet	2	an11.16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Panàliputta	Pāṭaliputta		theo-bai	1	an4.48	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pàlaliya	Pāṭaliya		theo-bai	1	sn42.13	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pātikaputta	Pāthikaputta		theo-bai	96	dn24	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Patibhànakàta	Paṭibhānakūṭa	noi	duyet	1	sn56.42	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pekhuniya	Pesuṇiya		theo-bai	1	an3.66	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pilakka	Pilakkha		theo-bai	1	mn76	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pingyiàni	Piṅgiyānī		duyet	1	an5.194	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pingyàni	Piṅgiyānī		duyet	1	an5.194	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pipphalivana	Pippalivana	noi	duyet	2	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pijaka	Piyaka		theo-bai	1	an5.50	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pikaka	Piyaka		theo-bai	1	an5.50	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pokkarasati	Pokkharasāti		duyet	1	mn95	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pārana	Porāṇa		duyet	1	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pubbkotthaka	Pubbakoṭṭhaka		duyet	1	an6.43	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pubbokatthaka	Pubbakoṭṭhaka		duyet	1	an6.43	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Pubbalotthaka	Pubbakoṭṭhaka		theo-bai	1	mn26	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Pubbavijjhamam	Pubbavijjanaṁ		theo-bai	1	sn35.87	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Punabbasuka	Punabbasa		theo-bai	14	mn70	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Purtindado	Purindadoti		theo-bai	1	sn11.13	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ràahula	Rāhula		duyet	1	sn18.1	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ràijagaha	Rājagaha	noi	duyet	1	an6.57	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ràagaha	Rājagaha	noi	duyet	1	sn10.11	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ràjàgaha	Rājagaha	noi	duyet	1	sn17.35	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ràjgaha	Rājagaha	noi	duyet	1	sn19.12	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ràjaka	Rajaka		theo-bai	1	sn55.11	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Rajarama	Rājakārāma	noi	duyet	1	mn146	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Rakkhasam	Rakkhasā		theo-bai	1	sn35.228	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Rohana	Rogāna		theo-bai	1	an3.66	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sidari	Sadari		theo-bai	1	mn116	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sīsampati	Sahampati		theo-bai	1	dn19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sahamapati	Sahampati		duyet	1	sn6.2	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sahavhù	Sahāvū		theo-bai	1	dn20	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàkata	Sakaṭa		theo-bai	1	sn55.10	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sakaludāyin	Sakuludāyī		duyet	1	mn77	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sàkya	Sakyā		theo-bai	1	an8.51	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàkyà	Sakyā		duyet	1	dn27	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sālada	Samāda		theo-bai	1	dn16	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Samanamandikà	Samaṇapaṇḍitā		theo-bai	1	mn78	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Samanamandika	Samaṇapaṇḍita		theo-bai	10	mn78	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàpùga	Sāmuga		theo-bai	1	an4.194	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàpùgà	Sāmugā		theo-bai	3	an4.194	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Saññojana	Saṁyojana		theo-bai	1	sn12.53	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sanamkumàra	Sanaṅkumāra		duyet	1	an11.10	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sajjanela	Sañjanetā		theo-bai	1	an4.57	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Saniaya	Sañjaya		theo-bai	1	mn77	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Saṁkhāra	Saṅkhāra		duyet	2	sn12.72-81	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sappapon	Sappāyāni		theo-bai	1	sn35.69	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Saràjità	Sarājikā		theo-bai	5	sn42.3	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Saranàri	Saraṇāni		theo-bai	1	sn55.25	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàvathì	Sārathi		theo-bai	1	an7.1	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàvathi	Sārathi		theo-bai	2	an9.1,an9.4	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàripuuta	Sāriputta		theo-bai	1	an10.89	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàruputta	Sāriputta		duyet	3	sn12.25,sn22.127	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sàriputa	Sāriputta		duyet	1	sn22.131	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sàsriputta	Sāriputta		duyet	1	sn22.85	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sàariputta	Sāriputta		duyet	1	sn28.1	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sàriputtra	Sāriputta		duyet	1	sn35.87	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sessà	Sāssa		theo-bai	1	dn27	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sattambaka	Sattamba		theo-bai	4	dn16,sn51.10	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Settì	Sattī		theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Suttara	Sauttara		theo-bai	1	sn15.20	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sarakàni	Sāvakāni		theo-bai	13	sn55.24,sn55.25	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Savittha	Sāvattha		theo-bai	7	an3.21	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàvavatthì	Sāvatthī	noi	theo-bai	15	an6.34,an6.37,an6.43,an6.49,an7.63…	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sàavatthi	Sāvatthi	noi	theo-bai	2	sn22.34,sn22.39	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Serissaka	Serīsaka		duyet	1	dn32	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Setabbya	Setabya		theo-bai	2	an4.36	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Setavyà	Setabyā		theo-bai	14	dn23	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sikhaddhi	Sikhaṇḍī		theo-bai	1	dn21	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sambalivanam	Simbalivanaṁ		duyet	1	mn130	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sigalàmàtà	Siṅgālakātā		theo-bai	1	an1.235-247	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sinipura	Sinisūra		theo-bai	1	dn3	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sivakat	Sīvaka		duyet	1	dn32	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sìvatthika	Sivathika		theo-bai	1	sn10.8	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sabhagavana	Subhagavana	noi	duyet	1	mn49	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Subhakiṇṇa	Subhakiṇhā		theo-bai	3	dn15,mn49	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Subhakinnà	Subhakiṇhā		theo-bai	1	dn33	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Suddàvàsà	Suddhāvāsā		theo-bai	1	sn1.37	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Saviṭṭha	Sudiṭṭha		theo-bai	12	sn12.68	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sudhanà	Sukhānā		theo-bai	1	an8.91-117	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sumàgaghà	Sumāgadhā		theo-bai	1	dn25	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Suppanna	Supaṇṇā		theo-bai	1	mn43	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Suppagedha	Supparodha		theo-bai	1	dn32	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Suppatìta	Suppatita		duyet	1	dn14	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Suriyavaccasà	Sūriyavacchasā		duyet	1	dn20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Sunsumaragira	Susumāragira		duyet	1	mn85	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Susāvatī	Sutavatī	noi	theo-bai	1	dn17	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Sovira	Suvīra		theo-bai	1	dn19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Tagayà	Tadāyā		theo-bai	1	an8.64	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Tagarasikkhi	Taggarasikhi		duyet	2	sn3.20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Tandulapala	Taṇḍulapphala		theo-bai	1	mn97	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Thaha	Ṭhāna		theo-bai	1	sn42.11	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Thapataye	Thapatayo		theo-bai	1	sn55.6	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Thullakotthita	Thullakoṭṭhika		theo-bai	16	mn82	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Tikana	Tikaṇṇa		duyet	1	an3.58	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Timiramingalà	Timirapiṅgalā		theo-bai	2	an8.19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Tindukkhānu	Tindukakhāṇu		theo-bai	6	dn24	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Tivàrà	Tivarā		duyet	3	sn15.20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Tivàra	Tivarā		duyet	1	sn15.20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Uddaka	Udaka		theo-bai	55	dn29,mn100,mn26,mn36,mn85…	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Udāyibhadda	Udayabhadda		duyet	3	dn2	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Uggàta	Uggata		duyet	1	an1.248-257	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ukkavelà	Ukkalā		theo-bai	1	sn39.1-15	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upàcàla	Upacālā		duyet	1	an10.72	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Upasannaka	Upakaṇṇaka		theo-bai	1	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upakala	Upakāra		theo-bai	1	mn116	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upanàva	Upanāha		theo-bai	1	an5.166	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upanemi	Upaneti		theo-bai	1	mn116	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upamanna	Upapanna		theo-bai	7	mn99	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upasanno	Upapanno		theo-bai	1	sn48.19	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Upasidari	Upāsikāni		theo-bai	1	mn116	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Uppàlavanna	Uppalavaṇṇā		duyet	2	sn17.24	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Ujunnà	Uruññā		theo-bai	1	dn8	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Ujunna	Uruñña		theo-bai	2	mn90	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Uttika	Uttiya		theo-bai	1	sn45.30	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Uittiya	Uttiya		duyet	1	sn45.30	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vaccasa	Vacasā		theo-bai	2	dn21	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vaccasà	Vacasā		theo-bai	3	dn21	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vaccaghotta	Vacchagotta		duyet	1	mn73	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vacchagota	Vacchagotta		duyet	2	sn33.1	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vakkàli	Vakkali		duyet	1	sn22.87	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vanara	Vanāna		theo-bai	1	an2.32-41	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vangìa	Vaṅgīsa		duyet	1	sn8.1	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vànkaka	Vaṅkaka		duyet	2	sn15.20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vansa	Vaṇṇa		theo-bai	1	dn18	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vāsaṭṭha	Vāseṭṭha		duyet	208	dn13,dn27,dn3,mn98	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vesettha	Vāseṭṭha		duyet	2	mn98,mn99	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vàsana	Vassāna		theo-bai	1	sn11.4	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vebhalinga	Vegaḷiṅga		theo-bai	8	mn81	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vahapphala	Vehapphala		duyet	1	mn49	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vehalinga	Vekaḷiṅga		theo-bai	4	sn1.50,sn2.24	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vekhanassa	Vekhanasa		duyet	7	mn80	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Velàmikàni	Velāsikāpi		theo-bai	1	dn17	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Velukantaka	Veḷukaṇḍaka		theo-bai	3	an7.53	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Velukantaki	Veḷukaṇḍakī		theo-bai	2	an4.176	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Velukantakì	Veḷukaṇḍakī		theo-bai	2	an7.53	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Velukantakiyà	Veḷukaṇḍakiyā		theo-bai	2	an2.130-140	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Veluvanna	Veḷuvana	noi	duyet	1	an4.35	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Veluvàna	Veḷuvana	noi	duyet	1	mn73	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Venhù	Veṇḍu		theo-bai	1	dn20	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vessamita	Vessāmitta		duyet	1	mn99	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vethadìpa	Veṭṭhadīpa	noi	duyet	1	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vethadìpaka	Veṭṭhadīpaka		duyet	2	dn16	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vidhùra	Vidhura		theo-bai	1	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Vipasì	Vipākī		theo-bai	2	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Virdddha	Viraddhā		theo-bai	1	sn46.18	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Veṭeṇḍu	Viṭeṇḍu		duyet	1	dn20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Viṭuca	Viṭucca		duyet	1	dn20	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài
+Vuddhija	Vuddhīna		theo-bai	1	dn14	su	Sư dặn 04/12/2026: sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp
+Yakkaha	Yakkha		duyet	1	mn37	may	Sư duyệt bản 04/12/2026; dạng đúng có trong bản Pāli của bài

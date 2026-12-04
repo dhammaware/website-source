@@ -26,15 +26,15 @@
 /* Bộ nhận diện DhammaWare 1.3 — Măng cụt, Vỏ sẫm, Tím nhạt, Cơm trắng; phông Inter.
    Layout: tối giản kiểu Windows 11, một cột rộng tối đa 1120px, nhiều khoảng trắng, góc bo nhẹ. */
 :root{
-  --bg:#F8F4EE;          /* Cơm trắng */
+  --bg:#FFFFFF;          /* Giao diện 2.0 (02/12/2026): nền trắng kiểu GitHub */
   --surface:#FFFFFF;
-  --ink:#2A0F24;         /* Vỏ sẫm */
-  --muted:#6E5A69;
-  --line:#E8E0D8;
-  --brand:#4B1E3F;       /* Măng cụt */
-  --brand-ink:#FFFFFF;
-  --mauve:#8C5A7C;       /* Tím nhạt */
-  --soft:#F1E8EE;
+  --canvas:#F6F8FA; --line2:#E6EAEF;
+  --ink:#1F2328;
+  --muted:#59636E;
+  --line:#D1D9E0;
+  /* Giao diện sáng theo GitHub (Sư dặn 02/12/2026: đồng bộ với tông tối): Măng cụt chỉ còn ở logo */
+  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF;
+  --pri:#1F883D; --pri-ink:#FFFFFF; --pri-bd:#1A7F37; --head:#1F2328; --topline:#D1D9E0;
   --ok:#2E7D4F; --dev:#8A5A00;
   --font:"Inter","Noto Sans","Nirmala UI","Noto Sans Devanagari","Myanmar Text","Noto Sans Myanmar","Leelawadee UI","Noto Sans Thai","Iskoola Pota","Noto Sans Sinhala","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Malgun Gothic","Yu Gothic",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -47,8 +47,8 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-mode]){
-    --bg:#1C0A18; --surface:#2A0F24; --ink:#F8F4EE; --muted:#C2ADBC; --line:#45213D;
-    --brand:#D9C3D2; --brand-ink:#2A0F24; --mauve:#C79BB9; --soft:#371530;
+    --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
+    --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#238636; --pri-ink:#FFFFFF; --pri-bd:#2EA043; --head:#F0F6FC; --topline:#3D444D;
     --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
   }
   :root:not([data-mode]) .only-light{display:none!important}
@@ -91,8 +91,8 @@ section{padding:36px 0}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font:inherit;font-weight:600;font-size:.97rem;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1.2}
-.btn.primary{background:var(--brand);color:var(--brand-ink)}
-.btn.primary:hover{filter:brightness(1.12);color:var(--brand-ink)}
+.btn.primary{background:var(--pri,var(--brand));color:var(--pri-ink,var(--brand-ink));border-color:var(--pri-bd,var(--brand))}
+.btn.primary:hover{filter:brightness(1.12);color:var(--pri-ink,var(--brand-ink))}
 .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--mauve)}
 .btn.big{padding:14px 24px;font-size:1.05rem}
@@ -320,22 +320,26 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
 
 /* ===== SKIN do người xem chọn (ghi đè theo hệ thống) ===== */
 html[data-skin="light"][data-skin]{
-  --bg:#F8F4EE; --surface:#FFFFFF; --ink:#2A0F24; --muted:#6E5A69; --line:#E8E0D8;
-  --brand:#4B1E3F; --brand-ink:#FFFFFF; --mauve:#8C5A7C; --soft:#F1E8EE;
+  --bg:#FFFFFF; --surface:#FFFFFF; --canvas:#F6F8FA; --line2:#E6EAEF; --ink:#1F2328; --muted:#59636E; --line:#D1D9E0;
+  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF; --pri:#1F883D; --pri-ink:#FFFFFF; --pri-bd:#1A7F37; --head:#1F2328; --topline:#D1D9E0;
   --ok:#2E7D4F; --dev:#8A5A00; --sheen:rgba(255,255,255,.95); --slogan:#8C5A7C; color-scheme:light;
 }
 html[data-skin="dark"][data-skin]{
-  --bg:#1A1A1B; --surface:#242426; --ink:#ECECEE; --muted:#A3A3A9; --line:#363639;
-  --brand:#ECECEE; --brand-ink:#1A1A1B; --mauve:#C9A3BD; --soft:#2E2E31;
+  --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
+  --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#238636; --pri-ink:#FFFFFF; --pri-bd:#2EA043; --head:#F0F6FC; --topline:#3D444D;
   --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="mangosteen"][data-skin]{
-  --bg:#2A0F24; --surface:#361530; --ink:#F8F4EE; --muted:#D2BBCB; --line:#51284A;
+  --pri:var(--brand); --pri-ink:var(--brand-ink); --pri-bd:var(--brand); --head:var(--brand); --topline:var(--brand);
+
+  --bg:#2A0F24; --surface:#361530; --canvas:#3D1836; --line2:#45213D; --ink:#F8F4EE; --muted:#D2BBCB; --line:#51284A;
   --brand:#F1DCEA; --brand-ink:#2A0F24; --mauve:#E0B0D0; --soft:#45193D;
   --ok:#8FD3A8; --dev:#F0C064; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="classic"][data-skin]{
-  --bg:#EFE4C9; --surface:#F7EFDB; --ink:#3B2716; --muted:#755A3E; --line:#D9C59C;
+  --pri:var(--brand); --pri-ink:var(--brand-ink); --pri-bd:var(--brand); --head:var(--brand); --topline:var(--brand);
+
+  --bg:#EFE4C9; --surface:#F7EFDB; --canvas:#F3E9D2; --line2:#E4D5B2; --ink:#3B2716; --muted:#755A3E; --line:#D9C59C;
   --brand:#5A3A1F; --brand-ink:#F7EFDB; --mauve:#8A5D12; --soft:#E7D7B0;
   --ok:#4E7A2E; --dev:#9A5B00; --sheen:rgba(255,248,225,.95); --slogan:#8C5A7C; color-scheme:light;
   --font:Cambria,"Noto Serif",Georgia,"Noto Sans Devanagari","Noto Sans Myanmar","Noto Sans Thai",serif;
@@ -435,23 +439,33 @@ nav.main{margin-right:auto}
 .portal{max-width:680px;margin:0 auto;padding:44px 0 8px;text-align:center}
 .dw-big{width:132px;height:132px;margin:0 auto 8px;display:block;animation:dwspin 120s linear infinite}
 @keyframes dwspin{to{transform:rotate(360deg)}}
-.portal h1{color:var(--brand);font-family:var(--read);font-size:2.1rem;line-height:1.15;margin:0 0 12px;font-weight:600}
+.portal h1{color:var(--head,var(--brand));font-family:var(--read);font-size:2.1rem;line-height:1.15;margin:0 0 12px;font-weight:600}
 /* Logo DhammaWare 2.0 ở cổng (bộ nhận diện 2.0), bản đứng: bánh xe quay chậm ở trên, chữ có lằn chỉ và .ORG ở dưới (Sư dặn 23/11/2026) */
-.portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 18px;line-height:0}
-.dw-lock .dw-big{width:120px;height:120px;margin:0;flex:none}.dw-lock .dw-wm{height:58px;width:auto;flex:none}
+.portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 18px;line-height:0}
+.dw-lock .dw-big{width:72px;height:72px;margin:0;flex:none}.dw-lock .dw-wm{height:32px;width:auto;flex:none}
+.pinvite{display:inline-flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:center;margin:2px auto 16px;padding:6px 8px 6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:500 .9rem/1.4 var(--ui,Inter,system-ui,sans-serif);color:var(--ink);text-decoration:none}
+.pinvite b{font-weight:600;color:var(--pri-ink,var(--brand-ink));background:var(--pri,var(--brand));border-radius:999px;padding:3px 12px}
+.pinvite:hover{border-color:var(--mauve)}
+@media(max-width:640px){.pinvite{border-radius:12px;padding:8px 10px 8px 14px;font-size:.85rem;gap:6px 10px}}
 .plead{color:var(--muted);margin:0 auto 14px;max-width:560px;font-size:1.05rem}
 .pmore{display:inline-block;font:500 .85rem var(--font);color:var(--brand);border-bottom:1px solid var(--mauve);text-decoration:none;margin-bottom:26px}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 /* Nút "Tham gia" dưới thẻ DhammaPāṭha (bật bằng SITE.dptJoinOpen). */
-.pjoin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;text-align:left}
-.pjoin>.pjoin-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;grid-column:1;margin:0}
-.pjoin>small{grid-column:1;color:var(--muted);font-size:.82rem;text-align:center;margin-top:-4px}
-.pjoin-btn svg{width:1.1em;height:1.1em}
-@media(max-width:640px){.pjoin{grid-template-columns:1fr}}
-.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+/* Nút Tham gia nằm trong thẻ DhammaPāṭha, hiện sau khi chữ gõ xong */
+.pcw{position:relative;display:flex}.pcw>.pcard{flex:1}
+.pcw.hasj>.pcard{padding-bottom:74px}
+.pjin{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px;opacity:0;visibility:hidden;transition:opacity .4s}
+.pjin.show{opacity:1;visibility:visible}
+.pjin-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:44px}
+.pjin-btn svg{width:1.1em;height:1.1em}
+.pj-i{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font:italic 600 .85rem Georgia,serif;cursor:pointer;padding:0}
+.pj-i:hover,.pj-i:focus-visible,.pj-i.on{color:var(--ink);border-color:var(--brand)}
+.pj-tip{display:none;position:absolute;left:0;right:0;bottom:calc(100% + 8px);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:.85rem;line-height:1.5;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:2}
+.pj-i:hover~.pj-tip,.pj-i:focus-visible~.pj-tip,.pj-i.on~.pj-tip{display:block}
+.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--ink)}
 .pcard.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
 .pcard b{display:block;font-weight:600;font-size:1.05rem}
-.pcard .pwm{height:54px;width:auto;margin:0 0 6px -2px}.pcard small{display:block}.pcard .pwm.dpt{height:52px}
+.pcard .pwm{height:28px;width:auto;margin:0 0 8px -1px}.pcard small{display:block}.pcard .pwm.dpt{height:28px}
 .pcard small{color:var(--muted);font-size:.85rem}
 .pdot{position:absolute;top:-8px;right:10px;font:600 .7rem var(--font);padding:1px 7px;border-radius:99px;color:var(--dev);background:var(--surface);border:1px solid rgba(138,90,0,.3);background:color-mix(in srgb,var(--dev) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--dev) 30%,transparent)}
 .pdot.live{--led:#2fb344;color:var(--led-txt);background:var(--surface);border-color:rgba(47,179,68,.35);background:color-mix(in srgb,var(--led) 12%,var(--surface));border-color:color-mix(in srgb,var(--led) 35%,transparent);padding-left:6px;display:inline-flex;align-items:center;gap:5px}
@@ -524,7 +538,7 @@ html[data-mode="light"][data-mode] .pcard small.wod{--wod:#0A7C86}
 .dk-more{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.dk-more p{margin:0 0 8px}
 @media (max-width:640px){
   .pcards{grid-template-columns:1fr}
-  .portal{padding-top:30px}.dw-big{width:112px;height:112px}.dw-lock .dw-big{width:100px;height:100px}.dw-lock .dw-wm{height:46px}
+  .portal{padding-top:30px}.dw-big{width:112px;height:112px}.dw-lock .dw-big{width:64px;height:64px}.dw-lock .dw-wm{height:28px}
   nav.main{order:0!important;flex-basis:auto!important;margin:0 auto 0 0!important;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
   nav.main a{position:relative;padding:0 9px}
   nav.main a .t{position:absolute;top:42px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
@@ -553,11 +567,32 @@ footer{text-align:center;background:var(--bg);background:color-mix(in srgb,var(-
 @media (max-width:640px){.f-tag{font-size:1.15rem}.f-icons{gap:16px}}
 
 /* Liên kết "Bỏ qua tới nội dung" cho người dùng bàn phím và trình đọc màn hình: ẩn, hiện khi được chọn bằng Tab */
-.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--brand);color:var(--brand-ink);padding:8px 14px;border-radius:8px;text-decoration:none;font:600 .95rem var(--font)}
+.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--pri,var(--brand));color:var(--pri-ink,var(--brand-ink));padding:8px 14px;border-radius:8px;text-decoration:none;font:600 .95rem var(--font)}
 .skip:focus{top:8px;color:var(--brand-ink)}
 main:focus{outline:none}
 /* Nội dung khi trình duyệt không chạy JavaScript */
 .nojs{max-width:640px;margin:0 auto;padding:40px 0;text-align:center}
-.nojs h1{font-family:var(--read);color:var(--brand);font-size:2rem;margin-bottom:12px}
+.nojs h1{font-family:var(--read);color:var(--head,var(--brand));font-size:2rem;margin-bottom:12px}
 .nojs p{color:var(--muted);margin:0 0 12px}
 .nojs ul{list-style:none;padding:0;margin:18px 0;display:flex;flex-direction:column;gap:8px}
+
+/* ===== Giao diện 2.0 (Sư duyệt 02/12/2026; tài liệu dhammaware-phong-cach-giao-dien 1.0): kiểu GitHub, Cloudflare =====
+   Nền trắng, chữ #1F2328 / #59636E, viền xám rõ, nền phụ #F6F8FA; Măng cụt chỉ là màu nhấn (nút chính, mục đang chọn,
+   viền mảnh mép trên đầu trang). Tối: nền đen xám trung tính. Logo, bánh xe Pháp, biểu tượng nét mảnh giữ nguyên. */
+header{background:var(--bg);backdrop-filter:none;box-shadow:inset 0 3px 0 var(--topline,var(--brand))}
+nav.main a{border-radius:6px;color:var(--ink)}
+nav.main a:hover{background:var(--canvas);color:var(--ink)}
+nav.main a[aria-current="page"]{background:transparent;color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--mauve);border-radius:0}
+.langs-switch{border-radius:8px;background:var(--canvas)}
+.langs-switch button{border-radius:6px;color:var(--ink)}
+.langs-switch button:hover{background:var(--line2)}
+.btn{border-radius:6px;font-weight:500}
+.btn.ghost{background:var(--canvas)}
+.btn.ghost:hover{border-color:var(--mauve);background:var(--line2)}
+.card,.pcard,.dk-card,.dl-card{border-radius:8px;border-color:var(--line)}
+.card:hover,.pcard:hover{border-color:var(--mauve)}
+.demo{border-radius:8px;box-shadow:none}
+.tag.plan{background:var(--canvas);border:1px solid var(--line)}
+.acc summary,.psec h3{letter-spacing:0;text-transform:none;font-size:.85rem}
+footer{background:var(--canvas);border-top:1px solid var(--line)}
+kbd{background:var(--canvas)}

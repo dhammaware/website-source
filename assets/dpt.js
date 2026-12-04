@@ -24,7 +24,7 @@
   var tip = null;
   function hide() { if (tip) { tip.remove(); tip = null; } }
   document.addEventListener("click", function (e) {
-    var w = e.target.closest && e.target.closest(".fx[title], .fq[title]");
+    var w = e.target.closest && e.target.closest(".fx[title], .fq[title], .orig[title]");
     hide();
     if (!w) return;
     tip = document.createElement("div");
@@ -39,4 +39,117 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   window.addEventListener("scroll", hide, { passive: true });
+})();
+/* Giao diện 2.0 (Sư duyệt 02/12/2026): gom ba ghi chú đầu trang vào một khung "Bản đọc thử" mở được;
+   ba cột Pāli · Việt · bản rà soát bằng máy; số liệu bài, nút Ba cột / Việt và bản rà soát / Chỉ Việt;
+   thẻ năm bộ Nikāya ở trang Mục lục. Không có JavaScript thì trang vẫn đọc đủ (ghi chú hiện như cũ). */
+(function () {
+  var main = document.querySelector("main.read > div");
+  if (!main) return;
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var sub = main.querySelector(".title-sub") || main.querySelector(".title");
+
+  // 1. Ghi chú đầu trang
+  var notes = main.querySelectorAll(":scope > .notice, :scope > .note-nigg, :scope > .note-fx");
+  if (notes.length) {
+    var flash = el("div", "flash"), det = el("details"), sm = el("summary");
+    flash.appendChild(el("span", "badge beta", "Bản đọc thử"));
+    sm.appendChild(document.createTextNode("Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong."));
+    sm.appendChild(el("u", null, "Cách đọc trang"));
+    det.appendChild(sm);
+    for (var i = 0; i < notes.length; i++) det.appendChild(notes[i]);
+    flash.appendChild(det);
+    if (sub) sub.insertAdjacentElement("afterend", flash); else main.insertBefore(flash, main.firstChild);
+    sub = flash;
+  }
+
+  // 2. Trang đọc ba cột (Sư dặn 02/12/2026): cột 1 Pāli gốc để đối chiếu; cột 2 bản dịch HT Thích Minh Châu
+  //    đúng như nguồn (chữ gốc lấy lại từ data-o); cột 3 bản đã rà soát bằng máy, chờ tình nguyện viên xử lý.
+  //    Mọi chữ đưa vào bằng textContent hoặc chép nút có sẵn trong trang; không dùng innerHTML.
+  var cols = main.querySelector(".cols");
+  if (cols) {
+    var heads = cols.querySelectorAll(":scope > .col-h");
+    [["1", "Pāli", "bản gốc, để đối chiếu"], ["2", "Việt · bản dịch HT Thích Minh Châu", "đúng như nguồn"], ["3", "Đã rà soát bằng máy", "chờ tình nguyện viên"]].forEach(function (h, i) {
+      if (!heads[i]) return;
+      heads[i].textContent = ""; heads[i].appendChild(el("span", "num", h[0])); heads[i].appendChild(document.createTextNode(h[1] + " "));
+      heads[i].appendChild(el("small", null, "· " + h[2]));
+    });
+    var pis = cols.querySelectorAll(":scope > .para.pali"), nW = 0, nK = 0;
+    for (var j = 0; j < pis.length; j++) {
+      var vi = pis[j].nextElementSibling, c3 = vi && vi.nextElementSibling;
+      if (!vi || vi.getAttribute("lang") !== "vi" || !c3 || c3.hasAttribute("lang")) continue;
+      var chip = c3.querySelector(".ph"), t = chip ? chip.textContent.trim() : "";
+      // Cột 3: chép câu Việt (đã có chữ máy sửa .fx, chữ máy nghi .fq) lên trên nhãn trạng thái
+      var body = el("span", "c3t"), cl = vi.cloneNode(true);
+      while (cl.firstChild) body.appendChild(cl.firstChild);
+      c3.insertBefore(body, c3.firstChild); c3.classList.add("c3");
+      var nfx = body.querySelectorAll(".fx:not(.ma)").length, nfq = body.querySelectorAll(".fq").length;
+      // Cột 2: trả về chữ của bản dịch; chỗ máy đã sửa tô đỏ nhạt, chỗ máy nghi để như chữ thường
+      var fxs = vi.querySelectorAll(".fx, .fq");
+      for (var q = 0; q < fxs.length; q++) {
+        var w = fxs[q], o = w.getAttribute("data-o") || w.textContent;
+        if (w.classList.contains("fx") && w.classList.contains("ma")) w.parentNode.replaceChild(document.createTextNode(o), w);   // lỗi mã: máy sửa luôn, không đánh dấu (Sư dặn 02/12/2026)
+        else if (w.classList.contains("fx")) {
+          var sp = el("span", "orig", o); sp.title = "Bản dịch viết \u201c" + o + "\u201d; cột 3 máy đã sửa thành \u201c" + w.textContent + "\u201d.";
+          w.parentNode.replaceChild(sp, w);
+        } else w.parentNode.replaceChild(document.createTextNode(o), w);
+      }
+      var ok = /^Đã/.test(t), flag = !ok && t && t !== "Chưa rà soát";
+      if (!ok && !flag && chip) {
+        if (nfq) { flag = true; chip.textContent = "Máy nghi " + nfq + " chữ, chưa sửa: cần xem"; }
+        else if (nfx) chip.textContent = "Máy đã sửa " + nfx + " chỗ: chờ tình nguyện viên";
+        else chip.textContent = "Chờ tình nguyện viên";
+      }
+      c3.classList.add(ok ? "st-ok" : flag ? "st-flag" : "st-n");
+      if (ok || flag) [pis[j], vi].forEach(function (p) { p.classList.add(ok ? "st-k-row" : "st-w-row"); });
+      if (ok) nK++; else if (flag) nW++;
+    }
+    var stats = el("p", "dpt-stats");
+    [[pis.length, "đoạn"], [nK, "đã rà soát"], [nW, "cần xem"]].forEach(function (x) {
+      var s = el("span"); s.appendChild(el("b", null, x[0].toLocaleString("vi-VN"))); s.appendChild(document.createTextNode(x[1])); stats.appendChild(s);
+    });
+    var bar = el("div", "dpt-bar"), seg = el("div", "seg");
+    seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Cách hiện");
+    var MODES = ["", "vi-c3", "only-vi"], mode = "";
+    try { mode = localStorage.getItem("dpt-mode") || ""; } catch (e) {}
+    if (MODES.indexOf(mode) < 0) mode = "";   // giá trị cũ "only-pi" (giao diện hai cột) về Ba cột
+    [["", "Ba cột"], ["vi-c3", "Việt và bản rà soát"], ["only-vi", "Chỉ Việt"]].forEach(function (m) {
+      var bt = el("button", null, m[1]); bt.type = "button"; bt.setAttribute("data-m", m[0]);
+      bt.addEventListener("click", function () { setMode(m[0]); try { localStorage.setItem("dpt-mode", m[0]); } catch (e) {} });
+      seg.appendChild(bt);
+    });
+    function setMode(m) {
+      cols.classList.remove("vi-c3", "only-vi"); if (m) cols.classList.add(m);
+      var bs = seg.querySelectorAll("button"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-m") === m));
+    }
+    bar.appendChild(seg);
+    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/tinh-nguyen/"; bar.appendChild(join);
+    var lg = el("div", "legend");
+    [["k", "đã rà"], ["w", "cần xem"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); });
+    [["orig", "Ananda", " chữ gốc, máy đã sửa"], ["fx", "Ānanda", " chữ máy sửa"], ["fq", "Sanghati", " chữ máy nghi"]].forEach(function (x) {
+      var s = el("span"); s.appendChild(el("span", x[0], x[1])); s.appendChild(document.createTextNode(x[2])); lg.appendChild(s);
+    });
+    bar.appendChild(lg);
+    var title = main.querySelector(".title-sub") || main.querySelector(".title");
+    if (title) title.insertAdjacentElement("afterend", stats);
+    cols.parentNode.insertBefore(bar, cols);
+    cols.classList.add("three");
+    setMode(mode);
+  }
+
+  // 3. Mục lục: thẻ năm bộ
+  var m = location.pathname.match(/^\/dpt\/(?:(mn|sn|an|kn)\/)?$/);
+  if (m && !cols && window.fetch) {
+    fetch("/dpt/stats.json").then(function (r) { return r.json(); }).then(function (d) {
+      var nik = el("nav", "nik"); nik.setAttribute("aria-label", "Năm bộ Nikāya");
+      (d.groups || []).forEach(function (g) {
+        var a = el("a", g.key === (m[1] || "dn") ? "on" : "");
+        a.href = g.key === "dn" ? "/dpt/#truong-bo" : "/dpt/" + encodeURIComponent(g.key) + "/";  // Trường Bộ nằm ngay trên /dpt/
+        a.appendChild(el("b", null, g.vi)); a.appendChild(el("i", null, g.en));
+        a.appendChild(el("span", null, Number(g.n).toLocaleString("vi-VN") + " bài"));
+        nik.appendChild(a);
+      });
+      sub.insertAdjacentElement("afterend", nik);
+    }).catch(function () {});
+  }
 })();

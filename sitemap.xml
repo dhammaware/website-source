@@ -119,6 +119,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/samatha/"/>
   </url>
   <url>
+    <loc>https://dhammaware.org/sadda/thina-middha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/thina-middha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/thina-middha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/thina-middha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/thina-middha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/uddhacca-kukkucca/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/uddhacca-kukkucca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/uddhacca-kukkucca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/uddhacca-kukkucca/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/uddhacca-kukkucca/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/uddhacca-kukkucca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/uddhacca-kukkucca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/uddhacca-kukkucca/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/upacara-samadhi/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
@@ -131,6 +159,20 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/upacara-samadhi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/vicikiccha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/vicikiccha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/vicikiccha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/vicikiccha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/vicikiccha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/vicikiccha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/vicikiccha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/vicikiccha/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/sadda/</loc>
@@ -150,28 +192,28 @@
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
     <loc>https://dhammaware.org/hoi-dap/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/gioi-thieu/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/gioi-thieu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/gioi-thieu/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/about/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/gioi-thieu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/gioi-thieu/"/>
@@ -13789,6 +13831,10 @@
   <url>
     <loc>https://dhammaware.org/dpt/snp3.7/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/dpt/thu-moi/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <!-- dpt:end -->
 </urlset>

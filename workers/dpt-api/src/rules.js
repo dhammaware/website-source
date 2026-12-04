@@ -8,6 +8,7 @@ export const VN_OFFSET_MS = 7 * 3600000; // ngày tính theo giờ Việt Nam
 
 export const LIMITS = {
   loginTokenTtlMs: 15 * 60000,      // link đăng nhập: 15 phút, dùng một lần
+  moiTokenTtlMs: 7 * 24 * 3600000,  // nút "Làm bài thử" trong thư Mời vào việc: 7 ngày, dùng một lần
   sessionTtlMs: 30 * DAY_MS,        // phiên đăng nhập 30 ngày, gia hạn khi đang dùng
   sessionRefreshMs: DAY_MS,         // gia hạn tối đa một lần mỗi ngày
   inviteTtlMs: 7 * DAY_MS,          // liên kết mời hết hạn sau 7 ngày
@@ -95,4 +96,16 @@ export function gradeQuiz(items, answers) {
   let score = 0;
   for (const it of items) if (answers && answers[it.id] === it.answer) score++;
   return { score, passed: score >= LIMITS.quizPass };
+}
+
+// ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
+export const KIEU_LECH = ['tren', 'duoi', 'thieu_viet', 'thieu_pali', 'cat_sai', 'khac'];
+export const GHEP_LOI_DAY = 30; // số lần báo mỗi người mỗi ngày (giờ Việt Nam)
+// Kiểm dữ liệu báo: kiểu phải có trong danh sách; "khác" bắt buộc ghi chú; ghi chú tối đa 300 chữ.
+export function checkGhepLoi(body) {
+  const kieu = body && body.kieu;
+  if (!KIEU_LECH.includes(kieu)) return { ok: false, code: 'bad_kieu' };
+  const ghi = String(body.ghi_chu == null ? '' : body.ghi_chu).trim().slice(0, 300);
+  if (kieu === 'khac' && !ghi) return { ok: false, code: 'note_required' };
+  return { ok: true, kieu, ghi: ghi || null };
 }

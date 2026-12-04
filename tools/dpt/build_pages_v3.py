@@ -172,7 +172,7 @@ def topbar(crumbs):
         c += '<span aria-hidden="true">›</span>' + (f'<a href="{esc(h)}">{esc(t)}</a>' if h else f'<span>{esc(t)}</span>')
     return f'''<header class="top"><div class="top-in">
 <a class="homebtn" href="/" title="Về trang chủ DhammaWare"><img class="hb-wheel" src="/favicon.svg" alt="" width="20" height="20"><span class="hb-txt">Trang chủ</span></a>
-<a href="/dpt/" aria-label="DhammaPāṭha · Mục lục"><img class="only-light" src="/assets/dhammapatha-logo.svg" alt="DhammaPāṭha — Right letter – right meaning"><img class="only-dark" src="/assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha — Right letter – right meaning"></a>
+<a href="/dpt/" aria-label="DhammaPāṭha · Mục lục"><img class="only-light" src="/assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="only-dark" src="/assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"></a>
 <nav class="crumb" aria-label="Vị trí hiện tại">{c}</nav>
 <div class="tools">
 <button type="button" class="tool" disabled title="Tìm kiếm: đang phát triển" aria-label="Tìm kiếm (đang phát triển)"><svg class="tool-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 L17 17"/></svg><span class="tool-txt">Tìm kiếm</span></button>
@@ -307,6 +307,9 @@ def coll_page(k):
     os.makedirs(os.path.join(WEB, "dpt", k), exist_ok=True)
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
+# Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
+INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/thu-moi/">Đọc thư mời ›</a></p>\n'
+
 def main_index():
     secs = []
     for k, pk, vi, pl, ab, anchor in COLL:
@@ -321,7 +324,7 @@ def main_index():
                         + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
     body = (head("Mục lục · DhammaPāṭha", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
             '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
-            + NOTICE + '\n' + "\n".join(secs) +
+            + INVITE_BAR + NOTICE + '\n' + "\n".join(secs) +
             '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
             '</div></main>\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)
