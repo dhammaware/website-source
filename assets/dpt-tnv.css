@@ -338,3 +338,11 @@ html[data-mode="dark"]{
 .tnv-usermenu .it:hover{background:var(--soft)}
 .tnv-usermenu .it button{flex:1;text-align:left;font:500 .9rem var(--ui);color:var(--ink);background:none;border:0;padding:6px 8px;cursor:pointer}
 @media (max-width:640px){.tnv-userbtn{max-width:150px;padding:5px 6px}}
+/* Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026, docs PR #27) */
+.tnv-opt-w{display:flex;align-items:center;gap:4px}
+.tnv-opt-w .tnv-opt{flex:1}
+.tnv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tnv-chip-w{display:flex;align-items:center;gap:2px}
+.tnv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:500 .88rem var(--ui);cursor:pointer;background:var(--bg);color:var(--ink)}
+.tnv-chip input{margin:0}
+.tnv-chip:has(input:checked){border-color:var(--brand);background:var(--soft);font-weight:600}
