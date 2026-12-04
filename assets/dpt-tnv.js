@@ -230,7 +230,7 @@
     const now = Date.now(), H = 3600e3;
     if (path === '/me') {
       const users = { tnv: { name: 'Tịnh Minh', status: 'active', role: 'ra_soat' }, quantri: { name: 'Quản trị', status: 'active', role: 'quan_tri' } };
-      return ok({ user: users[D.who] || null, phase: 'A', signup_open: false, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
+      return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
     }
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
     if (path === '/focus') {
@@ -357,6 +357,16 @@
     if (!me) {
       if (inviteCode) return showRegister(true);
       show('v-join'); show('join-contact', !signupOpen);
+      // Mở tự đăng ký (Sư duyệt "vào việc ngay" 04/12/2026): bỏ bước "Nhận lời mời", còn ba bước, đánh số lại.
+      if (signupOpen) {
+        const moi = document.querySelector('.tnv-path [data-i="j1"]');
+        const li = moi && moi.closest('li');
+        if (li) {
+          const ol = li.parentNode; li.remove();
+          ol.classList.add('ba-buoc');
+          Array.from(ol.children).forEach((x, k) => { const n = x.querySelector('.n'); if (n) n.textContent = String(k + 1); x.classList.toggle('now', k === 0); });
+        }
+      }
       // Mã phần trăm viết chữ thường (%c3%a0): ứng dụng Yahoo Mail trên Android đọc sai %C3, %A0... (chữ hoa), làm hỏng tiếng Việt, chữ Pāli.
       var enc = function (x) { return encodeURIComponent(x).replace(/%[0-9A-F]{2}/g, function (m) { return m.toLowerCase(); }); };
       $('contact-btn').href = 'mailto:contact@dhammaware.org?subject=' + enc(L().mail_subj) + '&body=' + enc(L().mail_body);

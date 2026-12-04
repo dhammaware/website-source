@@ -168,6 +168,7 @@ main.tnv{padding:24px 20px 48px}
 .tnv-text .fx.ma{background:none;border-bottom:0;padding:0}
 /* Tham gia: bốn bước (phương án B, Sư chọn 02/12/2026) và biểu tượng (i) */
 .tnv-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 14px;padding:0;list-style:none}
+.tnv-path.ba-buoc{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tnv-path li{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);margin-left:-1px;background:var(--bg)}
 .tnv-path li:first-child{border-radius:8px 0 0 8px;margin-left:0}
 .tnv-path li:last-child{border-radius:0 8px 8px 0}
@@ -179,7 +180,7 @@ main.tnv{padding:24px 20px 48px}
 .tnv-i{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--muted);background:var(--bg);color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help;vertical-align:middle;text-transform:none}
 .tnv-i:hover,.tnv-i.on,.tnv-i:focus-visible{border-color:var(--mauve);color:var(--mauve);background:var(--soft);outline:none}
 .tnv-tip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .86rem/1.5 var(--ui);box-shadow:0 6px 18px rgba(0,0,0,.14)}
-@media (max-width:720px){.tnv-path{grid-template-columns:1fr}.tnv-path li{margin:-1px 0 0;border-radius:0!important}.tnv-path li:first-child{border-radius:8px 8px 0 0!important;margin-top:0}.tnv-path li:last-child{border-radius:0 0 8px 8px!important}}
+@media (max-width:720px){.tnv-path,.tnv-path.ba-buoc{grid-template-columns:1fr}.tnv-path li{margin:-1px 0 0;border-radius:0!important}.tnv-path li:first-child{border-radius:8px 8px 0 0!important;margin-top:0}.tnv-path li:last-child{border-radius:0 0 8px 8px!important}}
 /* Bài đang làm (Sư chọn 02/12/2026): thanh tiến độ của bài, nút "Tiếp tục từ hàng …", danh sách bài mình đã làm */
 .tnv-cur{border:1px solid var(--line);border-top:3px solid var(--mauve);border-radius:8px;background:var(--surface);padding:12px 16px;margin:0 0 14px}
 .tnv-cur-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}

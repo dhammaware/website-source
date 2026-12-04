@@ -11,10 +11,21 @@
   const T = {
     vi: {
       h: 'Liên hệ để tham gia', name: 'Tên hiển thị muốn dùng', nameS: '(pháp danh hoặc biệt danh)',
-      email: 'Email để nhận lời mời', note: 'Đôi lời', noteS: '(không bắt buộc)', send: 'Gửi', sending: 'Đang gửi…', cancel: 'Huỷ',
-      priv: 'Email chỉ dùng để gửi lời mời, không công khai. Hoặc gửi thư về ',
-      okH: 'Đã gửi.', okP: 'Lời mời sẽ được gửi về email vừa ghi. Xin kiểm cả hộp thư rác.',
-      demo: 'Bản xem thử: không gửi đi đâu.',
+      email: 'Email', note: 'Đôi lời', noteS: '(không bắt buộc)', send: 'Gửi', sending: 'Đang gửi…', cancel: 'Huỷ',
+      priv: 'Email chỉ dùng để trả lời và gửi liên kết vào việc, không công khai. Hoặc gửi thư về ',
+      okH: 'Đã gửi.', okP: 'Nếu chưa có tài khoản, một thư kèm liên kết để vào việc ngay vừa được gửi về email ấy. Xin kiểm cả hộp thư rác.',
+      demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
+      tips: {
+        join: 'Mở trang Việc của bạn: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Xong bài thử 10 hàng là nhận việc.',
+        ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; ai chưa có tài khoản cũng nhận kèm liên kết để vào việc.',
+        open: 'Mở khung ngay trên trang này để ghi tên hiển thị và email. Không mở ứng dụng thư, không cần thiết lập gì. Quản trị sẽ gửi lời mời về email ấy.',
+        work: 'Trang làm việc của tình nguyện viên. Đã có liên kết mời hoặc đã tham gia thì vào thẳng đây để đăng nhập và làm tiếp.',
+        letter: 'Thư mời cùng làm: DhammaPāṭha là gì, ai có thể tham gia và cách tham gia.',
+        name: 'Tên sẽ hiện cạnh những chỗ sửa được chấp nhận. Dùng pháp danh hoặc biệt danh, 2 đến 40 chữ. Không dùng email, số điện thoại hay đường dẫn.',
+        email: 'Thư trả lời và liên kết vào việc được gửi về địa chỉ này. Email không công khai.',
+        note: 'Không bắt buộc. Có thể ghi biết Pāli tới đâu, muốn rà bộ kinh nào, thường rảnh lúc nào.',
+        send: 'Gửi: chuyển thư tới contact@dhammaware.org, có bước kiểm tra chống máy. Huỷ: đóng khung, không gửi gì.',
+      },
       err: {
         name_required: 'Xin ghi tên hiển thị.', name_short: 'Tên hiển thị cần ít nhất 2 chữ.', name_long: 'Tên hiển thị tối đa 40 chữ.',
         name_chars: 'Tên hiển thị có ký tự không dùng được.', name_email: 'Tên hiển thị không được là email.',
@@ -27,10 +38,21 @@
     },
     en: {
       h: 'Get in touch to join', name: 'Display name you would like', nameS: '(Dhamma name or nickname)',
-      email: 'Email for the invitation', note: 'A few words', noteS: '(optional)', send: 'Send', sending: 'Sending…', cancel: 'Cancel',
-      priv: 'The email is only used to send the invitation and is never shown publicly. Or write to ',
-      okH: 'Sent.', okP: 'The invitation will be sent to the email you gave. Please check the spam folder too.',
-      demo: 'Preview build: nothing is sent.',
+      email: 'Email', note: 'A few words', noteS: '(optional)', send: 'Send', sending: 'Sending…', cancel: 'Cancel',
+      priv: 'The email is only used to reply and send the link to start, and is never shown publicly. Or write to ',
+      okH: 'Sent.', okP: 'If you have no account yet, a message with a link to start right away has just been sent to that email. Please check the spam folder too.',
+      demo: 'Preview build: nothing is sent.', info: 'Help',
+      tips: {
+        join: 'Opens the work page: sign in with Google, Yahoo, Facebook or an email link, no password. Pass the 10-row test and you can start.',
+        ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; if you have no account yet you also get a link to start.',
+        open: 'Opens a form right on this page for your display name and email. No mail app opens and nothing needs setting up. An admin will send the invitation to that email.',
+        work: 'The volunteers\' work page. If you already have an invitation link or have joined, go straight there to sign in and continue.',
+        letter: 'The invitation letter: what DhammaPāṭha is, who can take part and how.',
+        name: 'Shown next to your accepted corrections. Use a Dhamma name or nickname, 2 to 40 characters. No email, phone number or link.',
+        email: 'The reply and the link to start are sent to this address. The email is never public.',
+        note: 'Optional. You might say how much Pāli you know, which collection you would like to review, or when you are usually free.',
+        send: 'Send: passes the message to contact@dhammaware.org, with an anti-bot check. Cancel: closes the form without sending anything.',
+      },
       err: {
         name_required: 'Please enter a display name.', name_short: 'The display name needs at least 2 characters.', name_long: 'The display name can be at most 40 characters.',
         name_chars: 'The display name has characters that cannot be used.', name_email: 'The display name cannot be an email.',
@@ -49,6 +71,50 @@
     if (text != null) e.textContent = text;
     return e;
   };
+
+  // ---- Biểu tượng (i) (Sư dặn 04/12/2026: chỗ nào người dùng can thiệp được đều có (i), rê chuột là hiểu).
+  // Cùng cách với .tnv-i của trang Việc của bạn: rê chuột hiện, chạm hoặc bấm thì ghim, chạm chỗ khác hoặc Esc thì đóng.
+  // Lớp riêng (.lh-i) để không lẫn với chữ hướng dẫn của dpt-tnv.js. Chữ đưa vào bằng textContent.
+  const infoBtn = (key) => { const b = el('button', { type: 'button', class: 'lh-i', 'data-lh-i': key, 'aria-label': L().info }, 'i'); return b; };
+  let tipEl = null, tipFor = null, tipPinned = false;
+  function tipHide() { if (tipEl) tipEl.remove(); if (tipFor) tipFor.classList.remove('on'); tipEl = tipFor = null; tipPinned = false; }
+  function tipShow(btn) {
+    const txt = L().tips[btn.getAttribute('data-lh-i')]; if (!txt) return;
+    tipHide(); tipFor = btn; btn.classList.add('on');
+    tipEl = el('div', { class: 'lh-tip', role: 'tooltip' }, txt);
+    document.body.appendChild(tipEl);
+    const r = btn.getBoundingClientRect(), w = tipEl.offsetWidth, vw = document.documentElement.clientWidth;
+    tipEl.style.left = Math.max(8, Math.min(window.scrollX + r.left - 12, window.scrollX + vw - w - 8)) + 'px';
+    const below = r.bottom + 8 + tipEl.offsetHeight <= document.documentElement.clientHeight;
+    tipEl.style.top = (window.scrollY + (below ? r.bottom + 8 : r.top - tipEl.offsetHeight - 8)) + 'px';
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.lh-i[data-lh-i]');
+    if (!b) { if (!(ev.target.closest && ev.target.closest('.lh-tip'))) tipHide(); return; }
+    ev.preventDefault(); ev.stopPropagation();
+    if (tipFor === b && tipPinned) return tipHide();
+    tipShow(b); tipPinned = true;
+  }, true);
+  document.addEventListener('mouseover', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.lh-i[data-lh-i]');
+    if (b && b !== tipFor && !tipPinned) tipShow(b);
+  });
+  document.addEventListener('mouseout', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.lh-i[data-lh-i]');
+    if (b && b === tipFor && !tipPinned) tipHide();
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') tipHide(); });
+  window.addEventListener('scroll', () => { if (!tipPinned) tipHide(); }, { passive: true });
+  // Nút có sẵn trên trang: phần tử có data-lh-tip="<khoá>" được gắn (i) ngay sau nó.
+  function markStatic() {
+    // Nút và (i) bọc chung một khối để (i) không bị rớt xuống dòng riêng.
+    document.querySelectorAll('[data-lh-tip]').forEach((e) => {
+      if (e.parentElement && e.parentElement.classList.contains('lh-wrap')) return;
+      const w = el('span', { class: 'lh-wrap' });
+      e.parentNode.insertBefore(w, e); w.appendChild(e); w.appendChild(infoBtn(e.getAttribute('data-lh-tip')));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markStatic); else markStatic();
 
   let siteKeyP = null;
   function siteKey() {
@@ -71,21 +137,22 @@
     keep.forEach(c => { c.hidden = true; });
     const f = el('form', { class: 'lh-form', novalidate: '' });
     f.appendChild(el('b', { class: 'lh-h' }, t.h));
-    const field = (key, label, small, node) => {
+    const field = (key, label, small, node, tip) => {
       const lab = el('label', { for: 'lh-' + key }, label + ' ');
       if (small) lab.appendChild(el('small', null, small));
+      if (tip) lab.appendChild(infoBtn(tip));
       node.id = 'lh-' + key; node.name = key;
       f.appendChild(lab); f.appendChild(node);
       return node;
     };
-    const nameIn = field('display_name', t.name, t.nameS, el('input', { type: 'text', maxlength: '40', autocomplete: 'nickname', required: '' }));
-    const mailIn = field('email', t.email, '', el('input', { type: 'email', maxlength: '254', autocomplete: 'email', required: '' }));
-    const noteIn = field('note', t.note, t.noteS, el('textarea', { maxlength: '1000', rows: '3' }));
+    const nameIn = field('display_name', t.name, t.nameS, el('input', { type: 'text', maxlength: '40', autocomplete: 'nickname', required: '' }), 'name');
+    const mailIn = field('email', t.email, '', el('input', { type: 'email', maxlength: '254', autocomplete: 'email', required: '' }), 'email');
+    const noteIn = field('note', t.note, t.noteS, el('textarea', { maxlength: '1000', rows: '3' }), 'note');
     const ts = el('div', { class: 'lh-ts' }); f.appendChild(ts);
     const row = el('div', { class: 'lh-row' });
     const send = el('button', { type: 'submit', class: 'pri' }, t.send);
     const cancel = el('button', { type: 'button' }, t.cancel);
-    row.append(send, cancel); f.appendChild(row);
+    row.append(send, cancel, infoBtn('send')); f.appendChild(row);
     const err = el('p', { class: 'lh-err', role: 'alert', hidden: '' }); f.appendChild(err);
     const note = el('p', { class: 'lh-note' }, t.priv);
     note.appendChild(el('a', { href: 'mailto:contact@dhammaware.org' }, 'contact@dhammaware.org'));
@@ -103,7 +170,7 @@
       });
     }).catch(() => {});
 
-    const close = () => { f.remove(); keep.forEach(c => { c.hidden = false; }); btn.focus(); };
+    const close = () => { tipHide(); f.remove(); keep.forEach(c => { c.hidden = false; }); btn.focus(); };
     cancel.addEventListener('click', close);
     f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
@@ -127,7 +194,7 @@
           const d = await r.json().catch(() => ({ ok: false, error: '_' }));
           if (!r.ok || d.ok === false) throw new Error(d.error || '_');
         }
-        f.remove();
+        tipHide(); f.remove();
         const ok = el('div', { class: 'lh-ok', role: 'status' });
         ok.appendChild(el('span', { class: 'c', 'aria-hidden': 'true' }));
         const txt = el('div'); txt.appendChild(el('b', null, t.okH)); txt.appendChild(document.createTextNode(t.okP));
