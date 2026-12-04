@@ -150,9 +150,10 @@ export async function lienHe(request, env, body, now) {
   }
   if (mailed) await env.DB.prepare('UPDATE lien_he SET mailed = 1 WHERE id = ?').bind(row.id).run();
   // Mở tự đăng ký (PHASE "D"): gửi ngay thư mời vào việc cho chính người này, không chờ ai duyệt.
-  let dev = null;
-  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) dev = (await moiVaoViec(env, now, e.email)).dev;
-  return json({ ok: true, ...(dev ? { dev } : {}) });
+  // Thư không gửi được thì nói thật với người bấm (cron mỗi giờ sẽ thử lại), không báo "đã gửi" suông.
+  let dev = null, invFailed = false;
+  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) { const m = await moiVaoViec(env, now, e.email); dev = m.dev; invFailed = m.failed > 0; }
+  return json({ ok: true, ...(invFailed ? { invite_failed: true } : {}), ...(dev ? { dev } : {}) });
 }
 
 // Thư "Mời vào việc" (Sư dặn 04/12/2026: "những người đã gửi đăng ký rồi thì tự động có hiệu lực"; "vào việc ngay
@@ -168,7 +169,7 @@ export async function moiVaoViec(env, now, onlyEmail) {
       WHERE ${onlyEmail ? 'l.email = ?' : `l.invited_at IS NULL
         AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)`}
       GROUP BY l.email ORDER BY MIN(l.created_at) LIMIT 50`).bind(...(onlyEmail ? [onlyEmail] : [])).all()).results;
-  let sent = 0;
+  let sent = 0, failed = 0;
   for (const r of rows) {
     // Nút trong thư mở thẳng bước chọn tên rồi vào bài thử, không phải đăng nhập lại (7 ngày, dùng một lần).
     const token = await newStartToken(env, r.email, r.display_name, now, LIMITS.moiTokenTtlMs);
@@ -195,12 +196,13 @@ export async function moiVaoViec(env, now, onlyEmail) {
       if (m.dev) dev = { link };
     } catch (err) {
       console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
+      failed++;
       continue;
     }
     await env.DB.prepare('UPDATE lien_he SET invited_at = ? WHERE email = ? AND invited_at IS NULL').bind(now, r.email).run();
     sent++;
   }
-  return { sent, dev };
+  return { sent, failed, dev };
 }
 
 // ---------- Nút "Có giúp ích không?" ----------
