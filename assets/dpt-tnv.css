@@ -217,3 +217,7 @@ main.tnv{padding:24px 20px 48px}
 /* Liên kết thư mời cạnh nút Liên hệ (Sư đồng ý 02/12/2026) */
 .tnv-contact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.tnv-contact .btn{margin:0}
 .tnv-letter{color:var(--brand);font-weight:500;text-decoration:none}.tnv-letter:hover{text-decoration:underline}
+
+/* Một khung vào việc: nút hãng cùng hàng với (i) */
+.tnv-oauth .tnv-orow{display:flex;align-items:center;gap:6px;width:100%}
+.tnv-oauth .tnv-orow .btn{flex:1;min-width:0}

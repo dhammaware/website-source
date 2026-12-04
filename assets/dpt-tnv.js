@@ -15,7 +15,8 @@
       or_email: 'hoặc dùng email', with_p: (p) => `Tiếp tục với ${p}`, need_name: 'Xin điền tên hiển thị và đánh dấu ô đồng ý trước.',
       email: 'Email', send_link: 'Gửi link đăng nhập',
       no_invite: 'Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.',
-      reg_h: 'Nhận lời mời', reg_h_self: 'Đăng ký tình nguyện viên', name: 'Tên hiển thị',
+      reg_h: 'Nhận lời mời', reg_h_self: 'Vào việc',
+      one_p: 'Không mật khẩu, không chờ duyệt. Chọn một cách bên dưới, làm bài thử ngắn là nhận việc.', one_btn: 'Gửi thư vào việc', name: 'Tên hiển thị',
       name_hint: 'Pháp danh hoặc biệt danh đều được. Không dùng email hay số điện thoại.',
       email_hint: 'Email chỉ dùng để gửi link đăng nhập, không hiện ở đâu.',
       ack: 'Tôi biết tên hiển thị sẽ hiện công khai cùng các bản sửa được giữ lại.',
@@ -48,6 +49,10 @@
       tips: {
         j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần; lần đầu dùng được trong 7 ngày, lần sau 15 phút).',
+        f_name: 'Chỉ cần ở lần đầu. Đã có tài khoản thì để trống.',
+        f_oauth: 'Vào bằng tài khoản Google, Yahoo hoặc Facebook, không cần email hay mật khẩu. Lần đầu, điền tên hiển thị và đánh dấu ô đồng ý ở trên trước.',
+        f_email: 'Nhập email, bấm "Gửi thư vào việc": thư có nút "Vào việc ngay" sẽ tới, bấm là vào. Dùng được trong 7 ngày. Đã có tài khoản thì thư là liên kết đăng nhập.',
+        f_send: 'Gửi một thư có nút vào việc tới email ở trên. Không cần ai duyệt.',
         start_go: 'Tạo tài khoản với tên này và mở bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc. Không cần ai duyệt.',
         j3: 'Mười hàng kinh đã biết đáp án. Đúng 8 hàng là bắt đầu làm việc được. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
         j4: 'Lần đầu, bạn làm ba hàng tập có nhận xét ngay (không gửi đi). Sau đó máy đưa từng hàng thật; mỗi bản gửi có người kiểm lượt hai.',
@@ -98,7 +103,7 @@
         quiz_wait: 'Bạn làm lại bài thử được sau 24 giờ.', quiz_no_more_tries: 'Bạn đã làm bài thử đủ 3 lần.', quiz_not_ready: 'Bài thử chưa sẵn sàng.',
         login_required: 'Xin đăng nhập lại.', mail_not_configured: 'Máy chủ chưa sẵn sàng gửi thư.', turnstile_not_configured: 'Máy chủ chưa sẵn sàng.',
         unknown_sutta: 'Không có bài này trong hàng việc. Xin xem lại mã bài (ví dụ mn10).', network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
-        chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin đăng ký trước (ô đăng ký ở dưới, hoặc qua lời mời).', huy: 'Đã huỷ đăng nhập.',
+        chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin điền tên hiển thị, đánh dấu ô đồng ý rồi bấm lại.', huy: 'Đã huỷ đăng nhập.',
         state_expired: 'Phiên đăng nhập đã hết hạn. Xin bấm lại.', locked: 'Tài khoản này đã khoá.', provider_unavailable: 'Cách đăng nhập này chưa sẵn sàng.',
         token_exchange_failed: 'Không xác nhận được với hãng. Xin thử lại.', bad_nonce: 'Không xác nhận được với hãng. Xin thử lại.', bad_signature: 'Không xác nhận được với hãng. Xin thử lại.',
       },
@@ -109,7 +114,8 @@
       or_email: 'or use email', with_p: (p) => `Continue with ${p}`, need_name: 'Please fill in a display name and tick the agreement box first.',
       email: 'Email', send_link: 'Send sign-in link',
       no_invite: 'No invitation yet? DhammaPāṭha currently takes volunteers by invitation. When sign-up opens, this page will show a form.',
-      reg_h: 'Accept invitation', reg_h_self: 'Volunteer sign-up', name: 'Display name',
+      reg_h: 'Accept invitation', reg_h_self: 'Start',
+      one_p: 'No password, no waiting for approval. Choose one way below, take a short test, then start.', one_btn: 'Send the start email', name: 'Display name',
       name_hint: 'A Dhamma name or a nickname is fine. Do not use an email address or a phone number.',
       email_hint: 'Your email is only used to send sign-in links and is never shown.',
       ack: 'I understand that my display name will be shown publicly with the corrections that are kept.',
@@ -142,6 +148,10 @@
       tips: {
         j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
         j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use; valid 7 days the first time, 15 minutes after that).',
+        f_name: 'Only needed the first time. If you already have an account, leave it empty.',
+        f_oauth: 'Sign in with Google, Yahoo or Facebook, no email or password needed. The first time, fill in a display name and tick the box above first.',
+        f_email: 'Enter your email and press the button: a message with a "Start now" button arrives, press it to come in. Valid for 7 days. If you already have an account, the message is a sign-in link.',
+        f_send: 'Sends one message with a start button to the email above. No approval needed.',
         start_go: 'Creates your account with this name and opens a short test: 10 rows, 8 right to pass, then real work. No approval needed.',
         j3: 'Ten rows with known answers. Eight right and you can start. If not, you can retry after 24 hours, up to 3 times.',
         j4: 'First you do three practice rows with instant feedback (not sent). Then the machine gives you real rows; each one sent gets a second check.',
@@ -192,7 +202,7 @@
         quiz_wait: 'You can retake the test after 24 hours.', quiz_no_more_tries: 'You have taken the test 3 times.', quiz_not_ready: 'The test is not ready yet.',
         login_required: 'Please sign in again.', mail_not_configured: 'The server cannot send email yet.', turnstile_not_configured: 'The server is not ready yet.',
         unknown_sutta: 'This sutta is not in the work queue. Please check the code (e.g. mn10).', network: 'Cannot reach the server.', _: 'Something went wrong. Please try later.',
-        chua_co_tai_khoan: 'This account has not joined yet. Please register first (form below, or through an invitation).', huy: 'Sign-in cancelled.',
+        chua_co_tai_khoan: 'This account has not joined yet. Please fill in a display name, tick the agreement box and try again.', huy: 'Sign-in cancelled.',
         state_expired: 'The sign-in session expired. Please try again.', locked: 'This account is locked.', provider_unavailable: 'This sign-in option is not ready yet.',
         token_exchange_failed: 'Could not confirm with the provider. Please try again.', bad_nonce: 'Could not confirm with the provider. Please try again.', bad_signature: 'Could not confirm with the provider. Please try again.',
       },
@@ -360,7 +370,9 @@
   }
   async function oauthGo(provider, intent) {
     const body = { provider, intent };
-    if (intent === 'register') {
+    if (intent === 'register' && $('f-register').dataset.mode === 'one' && !$('f-register').display_name.value.trim()) {
+      body.intent = 'login';   // một khung: tên để trống nghĩa là đã có tài khoản
+    } else if (intent === 'register') {
       const f = $('f-register');
       if (!f.display_name.value.trim() || !f.ack.checked) return say(L().need_name, true);
       body.display_name = f.display_name.value; body.public_name_ack = true;
@@ -424,12 +436,29 @@
     $('v-register').scrollIntoView({ block: 'start' });
   }
 
+  // Một khung vào việc (Sư duyệt mẫu 04/12/2026): khi mở tự đăng ký và không có mã mời, bỏ khung "Đăng nhập" riêng.
+  // Tên để trống thì là người đã có tài khoản (đăng nhập / nhận thư); điền tên thì là người mới.
+  function oneFrame(f) {
+    show('v-login', false); f.dataset.mode = 'one';
+    setText($('v-register').querySelector('h2'), L().reg_h_self); setText($('reg-by'), L().one_p);
+    f.display_name.required = false; f.ack.required = false;
+    setText(f.querySelector('button[type=submit]'), L().one_btn);
+    const inLabel = (input, key) => { const sp = input.closest('label').firstElementChild; if (!sp.querySelector('[data-i="' + key + '"]')) sp.append(infoBtn(key)); };
+    inLabel(f.display_name, 'f_name'); inLabel(f.email, 'f_email');
+    const sb = f.querySelector('button[type=submit]');
+    if (!(sb.nextElementSibling && sb.nextElementSibling.dataset.i)) sb.after(infoBtn('f_send'));
+    f.querySelectorAll('.tnv-oauth > .btn').forEach((bt) => {   // mỗi nút hãng nằm cùng hàng với (i)
+      const row = document.createElement('div'); row.className = 'tnv-orow'; bt.replaceWith(row); row.append(bt, infoBtn('f_oauth'));
+    });
+  }
+
   async function showRegister(byInvite) {
     show('v-register');
     const f = $('f-register');
     setText(f.querySelector('button[type=submit]'), byInvite ? L().reg_btn : L().reg_btn_self);
     setText($('v-register').querySelector('h2'), byInvite ? L().reg_h : L().reg_h_self);
     setText($('reg-by'), '');
+    if (!byInvite && signupOpen) oneFrame(f);
     if (byInvite) {
       try {
         const c = await api('/invite-check', { code: inviteCode });
@@ -458,6 +487,12 @@
       } catch (e) { say(errText(e.message), true); }
       return;
     }
+    if (f.dataset.mode === 'one' && !f.display_name.value.trim()) {   // đã có tài khoản: chỉ cần email
+      try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); f.reset(); }
+      catch (e) { say(errText(e.message), true); }
+      resetTurnstile(f); return;
+    }
+    if (f.dataset.mode === 'one' && !f.ack.checked) return say(L().need_name, true);
     const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
     if (inviteCode) body.invite = inviteCode;
     try { await api('/register', body); sayNear(f, L().reg_sent(body.email.trim())); f.reset(); }
