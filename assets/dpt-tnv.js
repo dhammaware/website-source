@@ -36,10 +36,10 @@
       g3: 'Đồng ý nếu bản máy đã đúng. Sửa thẳng trên cột 3 nếu còn lỗi. Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".',
       pr: {
         again: 'Làm lại hàng tập', count: (i, n) => `Hàng tập ${i}/${n}.`, note: 'Hàng tập không gửi lên kho, không tính vào số liệu.',
-        steps: ['Hàng không cần sửa', 'Máy nghi một chữ', 'Máy nghi ghép đoạn'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
+        steps: ['Máy nghi chữ thiếu dấu', 'Máy nghi một tên Pāli', 'Máy nghi ghép đoạn'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
         done: 'Xong ba hàng tập. Từ hàng sau là việc thật, bản gửi sẽ có người kiểm lượt hai.',
-        task: ['So cột 2 với cột 3, đối chiếu cột 1: cột 3 đã đúng chưa?', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
-        why: ['Hàng tập: máy đưa một hàng để làm quen.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
+        task: ['Cột 3 có một chữ máy nghi (gạch sóng đỏ). So với cột 1: chữ ấy đã đúng chưa? Chưa đúng thì chọn "Sửa bản máy" và sửa.', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
+        why: ['Hàng tập: máy nghi một tên Pāli thiếu dấu.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
       },
       cur_h: 'Bài đang làm', cur_none: 'Chưa chọn bài. Máy đang đưa hàng cần xem theo thứ tự chung.', cur_change: 'Đổi bài',
       cur_go: (r) => `Tiếp tục từ hàng ${r}`, cur_done: 'Bài này đã có người làm hết các hàng.', cur_leg: (d, p, r, n, m) => [`Đã giữ ${d}`, `Chờ kiểm ${p}`, `Còn lại ${r}`, `Tổng ${n} hàng`, `Bạn đã làm ${m}`],
@@ -142,10 +142,10 @@
       g3: 'Agree if the machine version is right. Edit column 3 if an error remains. Someone else does a second check. Not sure? Choose "Leave for someone else".',
       pr: {
         again: 'Practice again', count: (i, n) => `Practice row ${i}/${n}.`, note: 'Practice rows are not sent or counted.',
-        steps: ['A row with nothing to fix', 'The machine doubts one word', 'The machine doubts the pairing'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
+        steps: ['A name missing its marks', 'A misspelt Pāli name', 'The machine doubts the pairing'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
         done: 'Three practice rows done. From the next row on it is real work, and someone will do a second check.',
-        task: ['Compare columns 2 and 3, check column 1: is column 3 right?', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
-        why: ['Practice: a row to get used to the work.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
+        task: ['Column 3 has a word the machine doubts (red wavy line). Compare it with column 1: is it right? If not, choose "Edit the machine version" and fix it.', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
+        why: ['Practice: the machine suspects a Pāli name that lost its marks.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
       },
       cur_h: 'Current sutta', cur_none: 'No sutta chosen. The machine is giving rows that need checking, in the general order.', cur_change: 'Change sutta',
       cur_go: (r) => `Continue from row ${r}`, cur_done: 'Every row of this sutta has been taken.', cur_leg: (d, p, r, n, m) => [`Kept ${d}`, `Awaiting check ${p}`, `Left ${r}`, `${n} rows`, `You did ${m}`],
@@ -270,10 +270,12 @@
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
     if (path === '/signup') { if (b.display_name == null) return ok({ need_name: true, name: 'Maggadassana' }); D.who = 'trial'; return ok({}); }
     // Bản xem thử: bài thử giả (10 hàng, đáp án giả), đạt thì thành tình nguyện viên như thật.
-    if (path === '/quiz/start') return ok({ items: Array.from({ length: 10 }, (_, i) => i % 3 === 0
-      ? { id: i + 1, prompt: 'Sakkaccam', pali: 'Sakko, bhikkhave, devānamindo pubbe manussabhūto samāno sakkaccaṁ dānaṁ adāsi, tasmā sakkoti vuccati.', vi: 'Này các Tỷ-kheo, thuở xưa, khi Thiên chủ Sakka còn là người, vị ấy thường bố thí một cách trọn vẹn (Sakkaccam), do vậy được tên là Sakka.' }
-      : { id: i + 1, prompt: 'parinibbāyati', pali: 'Anupādiyaṁ na paritassati. Aparitassaṁ paccattaññeva parinibbāyati.', vi: 'Do không chấp thủ, nên không dao động (paritassati), do không dao động, vị ấy tự mình được tịch tịnh (parinibbāyati).' }) });
-    if (path === '/quiz/finish') { const a = b.answers || {}; let sc = 0; for (let i = 1; i <= 10; i++) if (a[i] === (i % 3 === 0 ? 'change' : 'keep')) sc++; if (sc >= 8) D.who = 'tnv'; return ok({ score: sc, total: 10, passed: sc >= 8 }); }
+    if (path === '/quiz/start') return ok({ items: Array.from({ length: 10 }, (_, i) => i % 3 === 1
+      ? { id: i + 1, prompt: 'parinibbāyati', pali: 'Anupādiyaṁ na paritassati. Aparitassaṁ paccattaññeva parinibbāyati.', vi: 'Do không chấp thủ, nên không dao động (paritassati), do không dao động, vị ấy tự mình được tịch tịnh (parinibbāyati).' }
+      : i % 3 === 2
+        ? { id: i + 1, prompt: 'Sarandada', pali: 'Atha kho bhagavā yena sārandadaṁ cetiyaṁ tenupasaṅkami.', vi: 'Rồi Thế Tôn đi đến đền Sarandada.' }
+        : { id: i + 1, prompt: 'Sakkaccam', pali: 'Sakko, bhikkhave, devānamindo pubbe manussabhūto samāno sakkaccaṁ dānaṁ adāsi, tasmā sakkoti vuccati.', vi: 'Này các Tỷ-kheo, thuở xưa, khi Thiên chủ Sakka còn là người, vị ấy thường bố thí một cách trọn vẹn (Sakkaccam), do vậy được tên là Sakka.' }) });
+    if (path === '/quiz/finish') { const a = b.answers || {}; let sc = 0; for (let i = 1; i <= 10; i++) if (a[i] === ((i - 1) % 3 === 1 ? 'keep' : 'change')) sc++; if (sc >= 8) D.who = 'tnv'; return ok({ score: sc, total: 10, passed: sc >= 8 }); }
     if (path === '/focus') {
       const v = b.sutta ? String(b.sutta).toLowerCase().replace(/\s+/g, '') : null;
       if (v && !DEMO_TOTAL[v]) return Promise.reject(new Error('unknown_sutta'));
@@ -673,17 +675,19 @@
   // KHÔNG gọi máy chủ, không tính số liệu. Việc là xử lý cột 3 (bản máy đã rà soát); cột 1, cột 2 không sửa.
     const T_SG = 'Máy nghi chữ Pāli viết sai. Có thể là: Saṅghāṭi / Saṅghāti (theo bản Pāli của chính bài này: saṅghāṭiṁ, saṅghāṭipi, saṅghāṭiyā). Chưa sửa.';
   const PRACTICE = [
-    { sutta: 'mn10', row: '1.1',
-      pali: 'Evaṁ me sutaṁ—',
-      segs: ['Như vầy tôi nghe.'],
-      check: (d) => d === 'keep' ? 'ok' : d === 'skip' ? 'ok_skip' : 'no_change',
+    { sutta: 'mn10', row: '1.2',
+      pali: 'ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo.',
+      segs: ['Một thời Thế Tôn ở xứ Kuru (Câu-lâu), ', { fq: 'Kammasadhamma', t: 'Máy nghi chữ Pāli thiếu dấu. Đối chiếu cột 1 (kammāsadhammaṁ). Chưa sửa.' }, ' (kiềm-ma sắt đàm) là đô thị của xứ Kuru.'],
+      check: (d, prop) => { const x = norm(prop); return d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : (/Kammāsadhamma/.test(x) && !/Kammasadhamma/.test(x)) ? 'ok' : 'no_fix'; },
       fb: {
-        vi: { ok: 'Đúng. Cột 3 giống cột 2, không có chữ máy nghi; câu Việt dịch đúng câu Pāli của hàng này ("Evaṁ me sutaṁ"). Hàng như vậy chọn "Đồng ý bản máy".',
-              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Hàng này thật ra không có lỗi: lần sau chọn "Đồng ý bản máy".',
-              no_change: 'Cột 3 hàng này không có lỗi: "Như vầy tôi nghe" dịch đúng "Evaṁ me sutaṁ". Chỉ chọn "Sửa bản máy" khi cột 3 còn chỗ sai cụ thể. Chọn lại nhé.' },
-        en: { ok: 'Correct. Column 3 matches column 2 with no doubted words, and the Vietnamese translates this row\'s Pāli ("Evaṁ me sutaṁ"). A row like this is "Agree with the machine".',
-              ok_skip: 'When unsure, leaving it for someone else is right. This row in fact has no error: "Agree with the machine".',
-              no_change: 'Column 3 has no error here: "Như vầy tôi nghe" translates "Evaṁ me sutaṁ". Choose "Edit" only for a specific error in column 3. Try again.' } } },
+        vi: { ok: 'Đúng. Tên Pāli trong bản dịch mất dấu; đối chiếu cột 1 (kammāsadhammaṁ) thì viết là "Kammāsadhamma". Chỉ sửa tên ấy, lời dịch còn lại giữ nguyên.',
+              ok_skip: 'Không chắc thì để người khác xem là đúng cách. Ở đây theo cột 1 (kammāsadhammaṁ) thì "Kammasadhamma" viết là "Kammāsadhamma".',
+              no_keep: 'Chưa đúng. Cột 3 còn chữ máy nghi mà chưa sửa (gạch sóng đỏ): "Kammasadhamma". Đối chiếu cột 1 (kammāsadhammaṁ) rồi sửa trên cột 3.',
+              no_fix: 'Đã chọn đúng "Sửa bản máy". Chữ "Kammasadhamma" trong ô chưa sửa: viết lại cho khớp cột 1 (Kammāsadhamma, có ā).' },
+        en: { ok: 'Correct. The Pāli name lost its marks; column 1 (kammāsadhammaṁ) gives "Kammāsadhamma". Only that name changes; the rest of the translation stays.',
+              ok_skip: 'When unsure, leaving it for someone else is right. Here column 1 (kammāsadhammaṁ) gives "Kammāsadhamma" for "Kammasadhamma".',
+              no_keep: 'Not yet. Column 3 still has a word the machine doubts (red wavy line): "Kammasadhamma". Check column 1 (kammāsadhammaṁ) and edit column 3.',
+              no_fix: '"Edit the machine version" is right. "Kammasadhamma" in the box is not fixed yet: make it match column 1 (Kammāsadhamma, with ā).' } } },
     { sutta: 'mn10', row: '8.1',
       pali: 'Puna caparaṁ, bhikkhave, bhikkhu abhikkante paṭikkante sampajānakārī hoti, ālokite vilokite sampajānakārī hoti, samiñjite pasārite sampajānakārī hoti, saṅghāṭipattacīvaradhāraṇe sampajānakārī hoti, asite pīte khāyite sāyite sampajānakārī hoti, uccārapassāvakamme sampajānakārī hoti, gate ṭhite nisinne sutte jāgarite bhāsite tuṇhībhāve sampajānakārī hoti.',
       segs: ['Lại nữa, này các Tỷ-kheo, Tỷ-kheo, khi bước tới bước lui, biết rõ việc mình đang làm; khi ngó tới ngó lui, biết rõ việc mình đang làm; khi co tay, khi duỗi tay, biết rõ việc mình đang làm; khi mang áo ', { fq: 'Sanghati', t: T_SG }, ' (Tăng già lê), mang bát, mang y, biết rõ việc mình đang làm; khi ăn, uống, nhai, nếm, biết rõ việc mình đang làm; khi đại tiện, tiểu tiện, biết rõ việc mình đang làm; khi đi, đứng, ngồi, ngủ, thức, nói, im lặng, biết rõ việc mình đang làm.'],
@@ -699,7 +703,7 @@
               no_fix: '"Edit the machine version" is right. "Sanghati" in the box is not fixed yet: make it match column 1 (Saṅghāṭi, with ṅ, ā, ṭ).' } } },
     { sutta: 'mn10', row: '48.1–48.4',
       pali: 'Mūlasusaṁvaradhammadāyādā, Bheravānaṅgaṇākaṅkheyyavatthaṁ; Sallekhasammādiṭṭhisatipaṭṭhaṁ, Vaggavaro asamo susamatto.',
-      segs: ['Các Tỷ-kheo ấy hoan hỷ, tín thọ lời dạy của Thế Tôn.'],
+      segs: [{ fq: 'Các Tỷ-kheo ấy hoan hỷ, tín thọ lời dạy của Thế Tôn.', t: 'Máy nghi: câu Việt này có thể thuộc hàng trên (Pāli hàng này là kệ tóm tắt).' }],
       check: (d) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : 'ok',
       fb: {
         vi: { ok: 'Đúng. Câu Việt này dịch câu "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandun" ở hàng trên. Pāli hàng này là kệ tóm tắt cuối phẩm, bản dịch không có. Ghi vào ô: câu Việt thuộc hàng trên. Không đổi chữ của câu dịch.',
