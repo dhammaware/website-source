@@ -55,6 +55,7 @@
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
+        logout: 'Thoát khỏi tài khoản trên máy này. Lần sau muốn vào việc, đăng nhập lại.',
         j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần; lần đầu dùng được trong 7 ngày, lần sau 15 phút).',
         start_go: 'Tạo tài khoản với tên này và mở bài thử ngắn: 10 hàng, đúng từ 8 hàng trở lên thì được rà soát kinh.',
@@ -95,6 +96,7 @@
       prog: { today: 'Hôm nay', kept: 'Đã được giữ', pending: 'Chờ kiểm lượt hai' },
       st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại', tu_dien_cho: 'Đề xuất từ điển chờ duyệt' },
       who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
+      roleName: { ra_soat: 'Người rà soát', kiem_duyet: 'Người kiểm duyệt', quan_tri: 'Quản trị' },
       sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút trong thư là vào. Không thấy thư thì xem mục thư rác.`,
       reg_sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút "Làm bài thử": đúng từ 8 trong 10 hàng thì được rà soát kinh. Không thấy thư thì xem mục thư rác.`,
       start_h: 'Chọn tên hiển thị để vào việc', start_btn: 'Vào bài thử', logged_start: 'Đã vào. Bước đầu là bài thử ngắn.',
@@ -165,6 +167,7 @@
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, choose Get in touch to join and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
+        logout: 'Sign out of your account on this device. To work again, sign in once more.',
         j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
         j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use; valid 7 days the first time, 15 minutes after that).',
         start_go: 'Creates your account with this name and opens a short test: 10 rows; with 8 or more right you can review the sutta text.',
@@ -205,6 +208,7 @@
       prog: { today: 'Today', kept: 'Kept', pending: 'Awaiting second check' },
       st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left', tu_dien_cho: 'Dictionary suggestions waiting' },
       who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
+      roleName: { ra_soat: 'Reviewer', kiem_duyet: 'Checker', quan_tri: 'Admin' },
       sent: (e) => `A message has been sent to ${e}. Open it and press the button to come in. If it is not there, check spam.`,
       reg_sent: (e) => `A message has been sent to ${e}. Open it and press "Take the test": with 8 of 10 rows right you can review the sutta text. If it is not there, check spam.`,
       start_h: 'Choose a display name to start', start_btn: 'Start the test', logged_start: 'You are in. First, a short test.',
@@ -412,7 +416,7 @@
   async function render() {
     mountOauth();
     ['v-join', 'v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
-    show('logout', !!me); show('who', !!me);
+    show('user', !!me); show('who', !!me); if (!me) userMenu(false);
     if (!me) {
       if (pendingStart) return showStartName();
       if (inviteCode) return showRegister(true);
@@ -439,6 +443,8 @@
       return;
     }
     setText($('who'), L().who(me));
+    setText($('user-nm'), me.name); setText($('user-full'), me.name); setText($('user-role'), (L().roleName || {})[me.role] || '');
+    $('user-btn').title = me.name;
     if (me.status === 'trial') return loadQuiz();
     if (me.status === 'paused') { say(errText('paused'), true); return; }
     show('v-work');
@@ -504,6 +510,16 @@
     resetTurnstile(f);
   });
 
+  // Menu tên người đăng nhập (Sư duyệt mẫu 04/12/2026): tên + vai trò + Đăng xuất; Esc hay bấm chỗ khác thì đóng.
+  function userMenu(open) {
+    $('user-menu').hidden = !open; $('user-btn').setAttribute('aria-expanded', open ? 'true' : 'false'); $('user-btn').classList.toggle('open', open);
+  }
+  (function () {
+    const it = $('logout').parentNode; if (!it.querySelector('.tnv-i')) it.append(infoBtn('logout'));
+  })();
+  $('user-btn').addEventListener('click', (ev) => { ev.stopPropagation(); userMenu($('user-menu').hidden); });
+  document.addEventListener('click', (ev) => { if (!$('user-menu').hidden && !(ev.target.closest && ev.target.closest('#user-menu'))) userMenu(false); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') userMenu(false); });
   $('logout').addEventListener('click', async () => {
     try { await api('/logout', {}); } catch (e) {}
     me = null; say(''); render();
