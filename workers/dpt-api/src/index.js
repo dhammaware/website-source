@@ -75,6 +75,7 @@ async function route(request, env) {
   switch (path) {
     case '/login': return login(request, env, body, now);
     case '/auth': return auth(env, body, now);
+    case '/signup': return signup(request, env, body, now, phase);
     case '/logout': return logout(request, env);
     case '/invite-check': return inviteCheck(env, body, now);
     case '/register': return register(request, env, body, now, phase);
@@ -149,43 +150,49 @@ export async function lienHe(request, env, body, now) {
   }
   if (mailed) await env.DB.prepare('UPDATE lien_he SET mailed = 1 WHERE id = ?').bind(row.id).run();
   // Mở tự đăng ký (PHASE "D"): gửi ngay thư mời vào việc cho chính người này, không chờ ai duyệt.
-  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) await moiVaoViec(env, now, e.email);
-  return json({ ok: true });
+  let dev = null;
+  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) dev = (await moiVaoViec(env, now, e.email)).dev;
+  return json({ ok: true, ...(dev ? { dev } : {}) });
 }
 
 // Thư "Mời vào việc" (Sư dặn 04/12/2026: "những người đã gửi đăng ký rồi thì tự động có hiệu lực"; "vào việc ngay
 // sau quy trình kiểm tra thử và vượt qua bài kiểm"). Chỉ khi mở tự đăng ký. Mỗi email MỘT thư: bỏ qua email đã có
-// tài khoản; gửi xong ghi invited_at cho mọi dòng của email ấy. Liên kết tới trang đăng nhập, KHÔNG phải mã mời
-// (mã mời cho vào việc không qua bài thử). Mỗi lần chạy tối đa 50 thư. Không ghi email ra nhật ký.
+// tài khoản; gửi xong ghi invited_at cho mọi dòng của email ấy. Người vừa gửi khung Liên hệ (onlyEmail) thì luôn nhận
+// thư ngay, kể cả đã có tài khoản (Sư dặn 04/12/2026: gửi email xong phải nhận lại liên kết, hiệu lực 7 ngày). Nút trong thư là thẻ vào
+// việc (signup_tokens): bấm thì chọn tên rồi vào bài thử; KHÔNG phải mã mời (mã mời bỏ qua bài thử). Mỗi lần chạy tối đa 50 thư. Không ghi email ra nhật ký.
 export async function moiVaoViec(env, now, onlyEmail) {
   if (!selfSignupOpen((env.PHASE || 'A').toUpperCase())) return { sent: 0 };
+  let dev = null;   // chạy thử cục bộ: trả lại liên kết để kiểm thử
   const rows = (await env.DB.prepare(
     `SELECT l.email, MAX(l.display_name) AS display_name, MAX(l.lang) AS lang FROM lien_he l
-      WHERE l.invited_at IS NULL ${onlyEmail ? 'AND l.email = ?' : ''}
-        AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)
+      WHERE ${onlyEmail ? 'l.email = ?' : `l.invited_at IS NULL
+        AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)`}
       GROUP BY l.email ORDER BY MIN(l.created_at) LIMIT 50`).bind(...(onlyEmail ? [onlyEmail] : [])).all()).results;
   let sent = 0;
   for (const r of rows) {
-    const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/`;
+    // Nút trong thư mở thẳng bước chọn tên rồi vào bài thử, không phải đăng nhập lại (7 ngày, dùng một lần).
+    const token = await newStartToken(env, r.email, r.display_name, now, LIMITS.moiTokenTtlMs);
+    const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
     const text = [
       `Kính gửi ${r.display_name},`, '',
       'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Nay vào việc được ngay, không cần ai duyệt:', '',
-      `1. Mở ${link}`,
-      `2. Đăng nhập bằng Google, Yahoo, Facebook hoặc nhận liên kết qua email này. Tên hiển thị bạn đã ghi: ${r.display_name}.`,
-      '3. Làm bài thử ngắn (10 hàng, đúng 8 là đạt), xong là nhận việc.', '',
+      `Bấm liên kết này là vào: ${link}`,
+      `Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được. Bước đầu là bài thử ngắn (10 hàng, đúng 8 là đạt), xong là nhận việc.`,
+      'Liên kết dùng một lần, trong 7 ngày.', '',
       'Có điều cần hỏi, xin trả lời thư này.', '',
       '---', '',
-      `You can now join the DhammaPāṭha review right away, no approval needed: open ${link}, sign in (Google, Yahoo, Facebook or an email link), take the short test (10 rows, 8 right to pass) and start.`,
+      `You can now join the DhammaPāṭha review right away, no approval needed: open ${link} (single use, 7 days), take the short test (10 rows, 8 right to pass) and start.`,
     ].join('\n');
     const html = mailHtml({
       title: 'Vào việc được ngay, không cần chờ duyệt',
-      paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bấm nút dưới đây, đăng nhập (Google, Yahoo, Facebook hoặc liên kết qua email), làm bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.'],
-      button: { href: link + '#dang-ky', label: 'Vào việc ngay' },
-      after: [`Tên hiển thị bạn đã ghi: ${r.display_name}.`, 'Có điều cần hỏi, xin trả lời thư này.'],
-      foot: 'You can now join the DhammaPāṭha review right away, no approval needed: press the button, sign in, take the short test (10 rows, 8 right to pass) and start.',
+      paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bấm nút dưới đây là vào. Bước đầu là bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.'],
+      button: { href: link, label: 'Vào việc ngay' },
+      after: [`Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.'],
+      foot: 'You can now join the DhammaPāṭha review right away, no approval needed: press the button, take the short test (10 rows, 8 right to pass) and start. Single use, 7 days.',
     });
     try {
-      await sendMail(env, r.email, 'DhammaPāṭha: vào việc được ngay / you can start now', text, env.CONTACT_TO || 'contact@dhammaware.org', html);
+      const m = await sendMail(env, r.email, 'DhammaPāṭha: vào việc được ngay / you can start now', text, env.CONTACT_TO || 'contact@dhammaware.org', html);
+      if (m.dev) dev = { link };
     } catch (err) {
       console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
       continue;
@@ -193,7 +200,7 @@ export async function moiVaoViec(env, now, onlyEmail) {
     await env.DB.prepare('UPDATE lien_he SET invited_at = ? WHERE email = ? AND invited_at IS NULL').bind(now, r.email).run();
     sent++;
   }
-  return { sent };
+  return { sent, dev };
 }
 
 // ---------- Nút "Có giúp ích không?" ----------
@@ -249,9 +256,11 @@ async function login(request, env, body, now) {
   if (!e.ok) return fail(400, e.code);
   await rateLimit(env, 'login:ip:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip), LIMITS.loginMailsPerHourIp, 3600000, now);
   await rateLimit(env, 'login:em:' + await hmac(env.RATE_PEPPER, e.email), LIMITS.loginMailsPerHourEmail, 3600000, now);
-  const v = await env.DB.prepare("SELECT id FROM volunteers WHERE email = ? AND status != 'locked'").bind(e.email).first();
+  const v = await env.DB.prepare("SELECT id, status FROM volunteers WHERE email = ?").bind(e.email).first();
   let dev = null;
-  if (v) dev = await sendLoginLink(env, v.id, e.email, now);
+  if (v && v.status !== 'locked') dev = await sendLoginLink(env, v.id, e.email, now);
+  // Mở tự đăng ký: email chưa có tài khoản cũng nhận thư "Bấm để vào việc" (bấm thì chọn tên rồi vào bài thử).
+  else if (!v && selfSignupOpen((env.PHASE || 'A').toUpperCase())) dev = await sendStartLink(env, e.email, null, now);
   // Trả lời giống nhau dù email có trong hệ thống hay không, để không ai dò được danh sách.
   return json({ ok: true, ...(dev ? { dev } : {}) });
 }
@@ -259,12 +268,15 @@ async function login(request, env, body, now) {
 // Thư đăng nhập (Sư dặn 04/12/2026: bấm là vào ngay, không cảm giác chờ). Người chưa qua bài thử (trial) nhận thư
 // "Bấm để vào việc" nói rõ không cần ai duyệt; người đang làm nhận thư đăng nhập. Cả hai có nút lớn.
 async function sendLoginLink(env, volunteerId, email, now) {
-  const token = randomToken();
-  await env.DB.prepare('INSERT INTO login_tokens (token_hash, volunteer_id, expires_at) VALUES (?, ?, ?)')
-    .bind(await sha256(token), volunteerId, now + LIMITS.loginTokenTtlMs).run();
-  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
   const v = await env.DB.prepare('SELECT status FROM volunteers WHERE id = ?').bind(volunteerId).first();
   const start = !v || v.status === 'trial';
+  // Người chưa qua bài thử: liên kết vào việc dùng được 7 ngày. Người đang làm: liên kết đăng nhập 15 phút.
+  const token = randomToken();
+  await env.DB.prepare('INSERT INTO login_tokens (token_hash, volunteer_id, expires_at) VALUES (?, ?, ?)')
+    .bind(await sha256(token), volunteerId, now + (start ? LIMITS.moiTokenTtlMs : LIMITS.loginTokenTtlMs)).run();
+  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
+  const hanVi = start ? 'dùng được trong 7 ngày' : 'hết hạn sau 15 phút';
+  const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
   const subject = start ? 'DhammaPāṭha: bấm để vào việc / start now' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
   const vi = start
     ? ['Bấm liên kết dưới đây là vào việc ngay, không cần ai duyệt.', 'Bước đầu là bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.']
@@ -274,19 +286,73 @@ async function sendLoginLink(env, volunteerId, email, now) {
     : 'Open the link to sign in and continue.';
   const text = [
     ...vi, '', link, '',
-    'Liên kết dùng một lần, hết hạn sau 15 phút. Nếu bạn không yêu cầu, xin bỏ qua thư này.', '',
+    `Liên kết dùng một lần, ${hanVi}. Nếu bạn không yêu cầu, xin bỏ qua thư này.`, '',
     '---', '', en, '', link, '',
-    'Single use, expires in 15 minutes. If you did not ask for it, please ignore this email.',
+    `Single use, ${hanEn}. If you did not ask for it, please ignore this email.`,
   ].join('\n');
   const html = mailHtml({
     title: start ? 'Bấm là vào việc, không cần chờ duyệt' : 'Đăng nhập DhammaPāṭha',
-    paras: vi,
+    paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')),
     button: { href: link, label: start ? 'Vào việc ngay' : 'Đăng nhập' },
-    after: ['Liên kết dùng một lần, hết hạn sau 15 phút. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
-    foot: en + ' Single use, expires in 15 minutes.',
+    after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
+    foot: `${en} Single use, ${hanEn}.`,
   });
   const r = await sendMail(env, email, subject, text, undefined, html);
   return r.dev ? { link, subject } : null;
+}
+
+// ---------- Thẻ "vào việc" cho email chưa có tài khoản (migration 0009) ----------
+async function newStartToken(env, email, name, now, ttl) {
+  const token = randomToken();
+  await env.DB.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(await sha256(token), email, name || null, now, now + ttl).run();
+  return token;
+}
+
+async function sendStartLink(env, email, name, now) {
+  if (!name) {   // đã ghi tên ở khung Liên hệ thì điền sẵn
+    const l = await env.DB.prepare('SELECT display_name FROM lien_he WHERE email = ? ORDER BY created_at DESC LIMIT 1').bind(email).first();
+    name = l ? l.display_name : null;
+  }
+  const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
+  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
+  const vi = ['Bấm liên kết dưới đây là vào việc ngay, không cần ai duyệt.', 'Bước đầu là chọn tên hiển thị và làm bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc.'];
+  const en = 'Open the link to start right away, no approval needed: choose a display name, take a short test (10 rows, 8 right to pass), then real work.';
+  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu bạn không yêu cầu, xin bỏ qua thư này.', '', '---', '', en, '', link, '',
+    'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
+  const html = mailHtml({
+    title: 'Bấm là vào việc, không cần chờ duyệt', paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')), button: { href: link, label: 'Vào việc ngay' },
+    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
+    foot: en + ' Single use, valid for 7 days.',
+  });
+  const r = await sendMail(env, email, 'DhammaPāṭha: bấm để vào việc / start now', text, undefined, html);
+  return r.dev ? { link, subject: 'DhammaPāṭha: bấm để vào việc / start now' } : null;
+}
+
+// Bấm liên kết #s=: lần đầu chưa có tên hoặc chưa đồng ý thì trả need_name (KHÔNG dùng mất mã) kèm tên gợi ý;
+// có đủ thì tạo tài khoản bài thử (trial), dùng mã, mở phiên. Email đã có tài khoản thì mở phiên luôn.
+async function signup(request, env, body, now, phase) {
+  if (typeof body.token !== 'string' || body.token.length < 20 || body.token.length > 100) return fail(400, 'bad_token');
+  const h = await sha256(body.token);
+  const t = await env.DB.prepare('SELECT email, display_name FROM signup_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?')
+    .bind(h, now).first();
+  if (!t) return fail(400, 'token_expired');
+  const use = () => env.DB.prepare('UPDATE signup_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL RETURNING email').bind(now, h).first();
+  const old = await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(t.email).first();
+  if (old) {
+    if (old.status === 'locked') return fail(403, 'locked');
+    if (!(await use())) return fail(400, 'token_expired');
+    return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, old.id, now) });
+  }
+  if (!selfSignupOpen(phase)) return fail(403, 'invite_required');
+  if (body.display_name == null || body.public_name_ack !== true) return json({ ok: true, need_name: true, name: t.display_name || '' });
+  const n = checkDisplayName(body.display_name);
+  if (!n.ok) return fail(400, n.code);
+  const ip = clientIp(request);
+  await rateLimit(env, 'reg:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.registerPerHourIp, 3600000, now);
+  if (!(await use())) return fail(400, 'token_expired');
+  const v = await createVolunteer(env, { name: n.name, email: t.email, invite: null, ip, now });
+  return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, v.id, now) });
 }
 
 async function auth(env, body, now) {
@@ -848,6 +914,7 @@ async function housekeeping(env, now) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM rate_events WHERE at < ?').bind(now - 2 * DAY_MS),
     env.DB.prepare('DELETE FROM login_tokens WHERE expires_at < ?').bind(now - DAY_MS),
+    env.DB.prepare('DELETE FROM signup_tokens WHERE expires_at < ?').bind(now - DAY_MS),
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM oauth_states WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM lien_he WHERE created_at < ?').bind(now - 90 * DAY_MS),

@@ -47,7 +47,8 @@
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
         j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
-        j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần, hết hạn sau 15 phút).',
+        j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần; lần đầu dùng được trong 7 ngày, lần sau 15 phút).',
+        start_go: 'Tạo tài khoản với tên này và mở bài thử ngắn: 10 hàng, đúng 8 là đạt, đạt là nhận việc. Không cần ai duyệt.',
         j3: 'Mười hàng kinh đã biết đáp án. Đúng 8 hàng là bắt đầu làm việc được. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
         j4: 'Lần đầu, bạn làm ba hàng tập có nhận xét ngay (không gửi đi). Sau đó máy đưa từng hàng thật; mỗi bản gửi có người kiểm lượt hai.',
         c1: 'Bản Pāli gốc (SuttaCentral), chỉ để đối chiếu tên riêng, chữ Pāli và nghĩa của hàng. Không sửa.',
@@ -78,8 +79,9 @@
       prog: { today: 'Hôm nay', kept: 'Đã được giữ', pending: 'Chờ kiểm lượt hai' },
       st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại', tu_dien_cho: 'Đề xuất từ điển chờ duyệt' },
       who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
-      sent: 'Nếu email có trong danh sách, link đăng nhập đã được gửi. Xin xem hộp thư (cả mục thư rác).',
-      reg_sent: 'Đã ghi nhận. Link đăng nhập đã được gửi tới email của bạn.',
+      sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút trong thư là vào. Không thấy thư thì xem mục thư rác.`,
+      reg_sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút "Vào việc ngay" là vào, không cần ai duyệt. Không thấy thư thì xem mục thư rác.`,
+      start_h: 'Chọn tên hiển thị để vào việc', start_btn: 'Vào bài thử', logged_start: 'Đã vào. Bước đầu là bài thử ngắn.',
       logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.', quiz_pass: (s, n) => `Đạt ${s}/${n}. Bạn bắt đầu làm việc được.`,
       quiz_fail: (s, n) => `Được ${s}/${n}, chưa đạt. Bạn làm lại được sau 24 giờ.`,
       err: {
@@ -139,7 +141,8 @@
       contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
         j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
-        j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use, expires in 15 minutes).',
+        j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use; valid 7 days the first time, 15 minutes after that).',
+        start_go: 'Creates your account with this name and opens a short test: 10 rows, 8 right to pass, then real work. No approval needed.',
         j3: 'Ten rows with known answers. Eight right and you can start. If not, you can retry after 24 hours, up to 3 times.',
         j4: 'First you do three practice rows with instant feedback (not sent). Then the machine gives you real rows; each one sent gets a second check.',
         c1: 'The Pāli source (SuttaCentral), only for checking proper names, Pāli words and the meaning of the row. Not edited.',
@@ -170,8 +173,9 @@
       prog: { today: 'Today', kept: 'Kept', pending: 'Awaiting second check' },
       st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left', tu_dien_cho: 'Dictionary suggestions waiting' },
       who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
-      sent: 'If the email is on the list, a sign-in link has been sent. Please check your inbox (and spam).',
-      reg_sent: 'Done. A sign-in link has been sent to your email.',
+      sent: (e) => `A message has been sent to ${e}. Open it and press the button to come in. If it is not there, check spam.`,
+      reg_sent: (e) => `A message has been sent to ${e}. Open it and press "Start now" to begin, no approval needed. If it is not there, check spam.`,
+      start_h: 'Choose a display name to start', start_btn: 'Start the test', logged_start: 'You are in. First, a short test.',
       logged: 'Signed in.', thanks: 'Sent. Thank you.', quiz_pass: (s, n) => `${s}/${n}. You can start now.`,
       quiz_fail: (s, n) => `${s}/${n}, not yet. You can try again after 24 hours.`,
       err: {
@@ -210,6 +214,13 @@
   function say(text, bad) {
     const m = $('msg'); setText(m, text); m.hidden = !text; m.classList.toggle('bad', !!bad);
   }
+  // Báo "đã gửi" ngay dưới nút vừa bấm (trên điện thoại, dòng báo ở đầu trang nằm ngoài màn hình).
+  function sayNear(form, text) {
+    say('');
+    let n = form.querySelector('.tnv-sent');
+    if (!n) { n = document.createElement('p'); n.className = 'notice tnv-sent'; n.setAttribute('role', 'status'); form.append(n); }
+    setText(n, text); n.hidden = false; n.scrollIntoView({ block: 'center' });
+  }
   const errText = (code) => L().err[code] || L().err._;
 
   async function api(path, body) {
@@ -233,6 +244,7 @@
       return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
     }
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
+    if (path === '/signup') { if (b.display_name == null) return ok({ need_name: true, name: 'Maggadassana' }); D.who = 'tnv'; return ok({}); }
     if (path === '/focus') {
       const v = b.sutta ? String(b.sutta).toLowerCase().replace(/\s+/g, '') : null;
       if (v && !DEMO_TOTAL[v]) return Promise.reject(new Error('unknown_sutta'));
@@ -293,10 +305,12 @@
   // ---- Đọc #t= (link đăng nhập) và #moi= (lời mời) rồi xoá khỏi thanh địa chỉ ----
   const hash = new URLSearchParams(location.hash.slice(1));
   const loginToken = hash.get('t');
+  const startToken = hash.get('s');   // thẻ vào việc (thư Mời vào việc, hoặc email chưa có tài khoản): 7 ngày
   const inviteCode = hash.get('moi');
   const backErr = hash.get('loi');   // hãng gửi về khi đăng nhập không thành
-  if (loginToken || inviteCode || backErr) history.replaceState(null, '', location.pathname + (location.hash.includes('quan-tri') ? '#quan-tri' : ''));
+  if (loginToken || startToken || inviteCode || backErr) history.replaceState(null, '', location.pathname + (location.hash.includes('quan-tri') ? '#quan-tri' : ''));
 
+  let pendingStart = null;   // { token, name } khi thẻ vào việc còn chờ chọn tên
   let me = null, phase = 'A', signupOpen = false, current = null, currentReview = null, providers = [];
   const skipped = [];
 
@@ -304,6 +318,12 @@
     applyLang();
     if (loginToken) {
       try { await api('/auth', { token: loginToken }); say(L().logged); } catch (e) { say(errText(e.message), true); }
+    }
+    if (startToken) {
+      try {
+        const r = await api('/signup', { token: startToken });
+        if (r.need_name) pendingStart = { token: startToken, name: r.name || '' }; else say(L().logged);
+      } catch (e) { say(errText(e.message), true); }
     }
     let info;
     try { info = await api('/me'); } catch (e) { say(errText(e.message), true); return; }
@@ -355,6 +375,7 @@
     ['v-join', 'v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
     show('logout', !!me); show('who', !!me);
     if (!me) {
+      if (pendingStart) return showStartName();
       if (inviteCode) return showRegister(true);
       show('v-join'); show('join-contact', !signupOpen);
       // Mở tự đăng ký (Sư duyệt "vào việc ngay" 04/12/2026): bỏ bước "Nhận lời mời", còn ba bước, đánh số lại.
@@ -390,6 +411,19 @@
     if (window.dptTuDien) window.dptTuDien.render();
   }
 
+  // Bấm thẻ vào việc lần đầu: chỉ còn tên hiển thị (điền sẵn) và ô đồng ý; không email, không hãng, không Turnstile.
+  function showStartName() {
+    show('v-register');
+    const f = $('f-register'); f.dataset.mode = 'start';
+    setText($('v-register').querySelector('h2'), L().start_h); setText($('reg-by'), '');
+    const btn = f.querySelector('button[type=submit]'); setText(btn, L().start_btn);
+    if (!btn.nextElementSibling || !btn.nextElementSibling.classList.contains('tnv-i')) btn.after(infoBtn('start_go'));
+    f.email.required = false;
+    [f.email.closest('label'), ...f.querySelectorAll('[data-t="email_hint"], [data-oauth], [data-oauth-or], [data-ts]')].forEach((x) => { x.style.display = 'none'; });
+    f.display_name.value = pendingStart.name; f.display_name.focus();
+    $('v-register').scrollIntoView({ block: 'start' });
+  }
+
   async function showRegister(byInvite) {
     show('v-register');
     const f = $('f-register');
@@ -408,16 +442,25 @@
 
   $('f-login').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
-    try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); say(L().sent); }
+    try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); }
     catch (e) { say(errText(e.message), true); }
     resetTurnstile(f);
   });
 
   $('f-register').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
+    if (f.dataset.mode === 'start') {
+      if (!f.ack.checked) return say(L().need_name, true);
+      try {
+        await api('/signup', { token: pendingStart.token, display_name: f.display_name.value, public_name_ack: true });
+        pendingStart = null; delete f.dataset.mode; say(L().logged_start);
+        const i = await api('/me'); me = i.user; render();
+      } catch (e) { say(errText(e.message), true); }
+      return;
+    }
     const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
     if (inviteCode) body.invite = inviteCode;
-    try { await api('/register', body); say(L().reg_sent); f.reset(); }
+    try { await api('/register', body); sayNear(f, L().reg_sent(body.email.trim())); f.reset(); }
     catch (e) { say(errText(e.message), true); }
     resetTurnstile(f);
   });
