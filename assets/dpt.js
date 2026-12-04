@@ -48,7 +48,7 @@
   if (!main) return;
   // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Liên hệ để tham gia" ngay tại chỗ, không rời
   // trang. Chỉ tải dpt-lien-he.js/.css khi bấm, nên trang kinh không nặng thêm. Đã đăng nhập thì đưa thẳng vào Việc của bạn.
-  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261204p";
+  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261204q";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
