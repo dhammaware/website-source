@@ -42,7 +42,7 @@
         again: 'Làm lại hàng tập', count: (i, n) => `Hàng tập ${i}/${n}.`, note: 'Hàng tập không gửi lên kho, không tính vào số liệu.',
         steps: ['Máy nghi chữ thiếu dấu', 'Máy nghi một tên Pāli', 'Máy nghi ghép đoạn'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
         done: 'Xong ba hàng tập. Từ hàng sau là việc thật, bản gửi sẽ có người kiểm lượt hai.',
-        task: ['Cột 3 có một chữ máy nghi (gạch sóng đỏ). So với cột 1: chữ ấy đã đúng chưa? Chưa đúng thì chọn "Sửa bản máy" và sửa.', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không?'],
+        task: ['Cột 3 có một chữ máy nghi (gạch sóng đỏ). So với cột 1: chữ ấy đã đúng chưa? Chưa đúng thì chọn "Sửa bản máy" và sửa.', 'Cột 3 có một chữ máy nghi (gạch sóng đỏ) mà chưa sửa. Đối chiếu cột 1 rồi chọn.', 'Đọc nghĩa: câu Việt ở cột 3 có phải là bản dịch của câu Pāli hàng này không? Nếu không, chọn "Đoạn ghép lệch".'],
         why: ['Hàng tập: máy nghi một tên Pāli thiếu dấu.', 'Hàng tập: máy nghi một tên Pāli viết sai.', 'Hàng tập: máy nghi ngờ ghép đoạn.'],
       },
       cur_h: 'Bài đang làm', cur_none: 'Chưa chọn bài. Máy đang đưa hàng cần xem theo thứ tự chung.', cur_change: 'Đổi bài',
@@ -56,6 +56,16 @@
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
+        lech: 'Chọn khi cột 1 và cột 2 không nói cùng một ý: câu Việt thuộc hàng khác, hoặc một bên thiếu câu. Không sửa chữ cột 3. Bạn chỉ báo kiểu lệch; hàng chuyển sang Quản trị xem, bạn sang hàng sau. Lời dịch không bị đổi.',
+        kieu_h: 'Chọn một kiểu gần nhất. Không chắc thì chọn "Khác" và ghi vài chữ.',
+        kieu_tren: 'Câu Việt ở hàng này dịch câu Pāli của hàng ngay trên. Ví dụ: "Các Tỷ-kheo ấy hoan hỷ…" dịch "Attamanā te bhikkhū…" ở hàng trên.',
+        kieu_duoi: 'Câu Việt ở hàng này dịch câu Pāli của hàng ngay dưới.',
+        kieu_thieu_viet: 'Cột 1 có câu Pāli mà cột 2 không có câu dịch tương ứng, ví dụ kệ tóm tắt mà bản dịch bỏ qua.',
+        kieu_thieu_pali: 'Cột 2 có câu dịch mà cột 1 không có câu Pāli tương ứng.',
+        kieu_cat_sai: 'Hàng thừa hoặc thiếu một vài câu ở đầu hoặc cuối; phần còn lại khớp.',
+        kieu_khac: 'Lệch kiểu khác. Ghi ngắn điều bạn thấy vào ô ghi chú.',
+        ghi_chu_lech: 'Chỉ Quản trị đọc. Không bắt buộc, trừ khi chọn "Khác".',
+        tab_ghep: 'Tình nguyện viên báo hàng có câu Việt không ứng với câu Pāli. Nhận thì hàng được ghi để ghép lại; "Không lệch" thì hàng về hàng việc.',
         tab_vol: 'Việc rà soát của tình nguyện viên: số liệu trong tuần, người đủ điều kiện lên kiểm duyệt, điều cần xem, tiến độ theo người và theo bài, danh sách tình nguyện viên.',
         tab_dev: 'Số máy đang dùng DhammaKey theo hệ điều hành, chip, đời máy và phiên bản, cùng lượt tải bộ cài. Chỉ có số đếm, không có tên, địa chỉ IP hay mã máy. Trang nhớ tab đã chọn lần trước.',
         logout: 'Thoát khỏi tài khoản trên máy này. Lần sau muốn vào việc, đăng nhập lại.',
@@ -86,6 +96,13 @@
       },
       why: 'Vì sao máy đưa hàng này:', keys: 'Phím 1, 2 để chọn · Ctrl+Enter để gửi', diff_h: 'Chỗ bạn sửa so với cột 3:',
       keep: 'Đồng ý bản máy', change: 'Sửa bản máy',
+      lech: 'Đoạn ghép lệch', lech_s: 'Câu Việt không ứng với câu Pāli của hàng này', lech_submit: 'Báo và sang hàng sau', kieu_h: 'Lệch kiểu nào?',
+      kieu: { tren: 'Câu Việt thuộc hàng trên', duoi: 'Câu Việt thuộc hàng dưới', thieu_viet: 'Hàng này thiếu câu Việt', thieu_pali: 'Hàng này thiếu câu Pāli', cat_sai: 'Cắt đoạn sai chỗ', khac: 'Khác' },
+      ghi_chu_lech: 'Ghi chú (không bắt buộc, trừ khi chọn "Khác"; tối đa 300 chữ)', lech_done: 'Đã báo đoạn ghép lệch. Hàng chuyển sang Quản trị xem; mời bạn làm hàng sau.',
+      lech_no: 'Chưa đúng. Nếu câu Việt không ứng với câu Pāli của hàng này thì chọn "Đoạn ghép lệch". Chỉ chọn "Sửa bản máy" khi lỗi là chữ.',
+      tab_ghep: 'Đoạn ghép lỗi', ghep_p: 'Hàng tình nguyện viên báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.',
+      ghep_what: 'Bài · hàng', ghep_kind: 'Kiểu lệch', ghep_pair: 'Cột 1 / cột 2 (đầu câu)', ghep_who: 'Số người báo', ghep_note: 'Ghi chú', ghep_act: 'Việc',
+      ghep_accept: 'Nhận, ghi để ghép lại', ghep_return: 'Không lệch, trả về', ghep_nhan: 'Đã ghi để ghép lại', ghep_done: 'Đã ghi nhận.',
       proposal: 'Sửa trên cột 3 (đã điền sẵn), hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
       scope: 'Chỉ sửa lỗi chữ (chính tả, lỗi mã, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.',
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
@@ -127,6 +144,7 @@
         email_invalid: 'Email chưa đúng.', ack_required: 'Xin đánh dấu ô đã đọc về tên hiển thị.', too_many: 'Thử nhiều lần quá. Xin chờ một lúc.',
         turnstile_failed: 'Chưa qua bước kiểm tra chống máy. Xin thử lại.', turnstile_required: 'Xin chờ ô kiểm tra chống máy hiện xong.',
         daily_cap: 'Hôm nay bạn đã làm đủ số việc cho người mới. Mai làm tiếp được. Xin cảm ơn.', paused: 'Tài khoản đang tạm dừng nhận việc. Quản trị sẽ xem lại.',
+        bad_kieu: 'Chọn một kiểu lệch trước khi báo.', note_required: 'Chọn "Khác" thì xin ghi chú ngắn.', ghep_loi_daily_cap: 'Hôm nay đã báo đủ 30 đoạn. Mai báo tiếp.',
         proposal_required: 'Chọn "Cần sửa" thì xin ghi đề xuất.', not_claimed: 'Việc này đã quá giờ giữ. Xin nhận việc mới.',
         already_decided: 'Bản này đã có người kiểm.', invite_quota: 'Bạn đã dùng đủ 3 suất mời. Suất mời được trả lại khi người bạn mời có 30 việc được giữ.',
         invite_paused: 'Quyền mời đang tạm dừng. Quản trị sẽ xem lại.', invite_not_allowed: 'Giai đoạn này chỉ Quản trị mời được.',
@@ -171,7 +189,7 @@
         again: 'Practice again', count: (i, n) => `Practice row ${i}/${n}.`, note: 'Practice rows are not sent or counted.',
         steps: ['A name missing its marks', 'A misspelt Pāli name', 'The machine doubts the pairing'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
         done: 'Three practice rows done. From the next row on it is real work, and someone will do a second check.',
-        task: ['Column 3 has a word the machine doubts (red wavy line). Compare it with column 1: is it right? If not, choose "Edit the machine version" and fix it.', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli?'],
+        task: ['Column 3 has a word the machine doubts (red wavy line). Compare it with column 1: is it right? If not, choose "Edit the machine version" and fix it.', 'Column 3 has a word the machine doubts (red wavy line) but did not fix. Check column 1, then choose.', 'Compare the meaning: is the Vietnamese in column 3 the translation of this row\'s Pāli? If not, choose "Misaligned join".'],
         why: ['Practice: the machine suspects a Pāli name that lost its marks.', 'Practice: the machine suspects a misspelt Pāli name.', 'Practice: the machine suspects the pairing.'],
       },
       cur_h: 'Current sutta', cur_none: 'No sutta chosen. The machine is giving rows that need checking, in the general order.', cur_change: 'Change sutta',
@@ -185,6 +203,16 @@
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, choose Get in touch to join and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
+        lech: 'Choose this when columns 1 and 2 do not say the same thing: the Vietnamese belongs to another row, or one side is missing. Do not edit column 3. You only report the kind of mismatch; the row goes to an administrator and you move on. The translation is not changed.',
+        kieu_h: 'Pick the closest kind. If unsure, choose "Other" and add a few words.',
+        kieu_tren: 'The Vietnamese here translates the Pāli of the row just above. For example, "The monks rejoiced…" translates "Attamanā te bhikkhū…" on the row above.',
+        kieu_duoi: 'The Vietnamese here translates the Pāli of the row just below.',
+        kieu_thieu_viet: 'Column 1 has Pāli with no matching Vietnamese, for example a summary verse the translation leaves out.',
+        kieu_thieu_pali: 'Column 2 has a translation with no matching Pāli in column 1.',
+        kieu_cat_sai: 'The row has a sentence or two too many or too few at its start or end; the rest matches.',
+        kieu_khac: 'Another kind of mismatch. Note briefly what you see in the note box.',
+        ghi_chu_lech: 'Only administrators read this. Optional, unless you choose "Other".',
+        tab_ghep: 'Volunteers reported rows whose Vietnamese does not match the Pāli. Accept marks the row for re-alignment; "Not misaligned" returns it to the work queue.',
         tab_vol: 'Volunteer review work: this week\'s figures, people eligible to become checkers, things to look at, progress by person and by text, and the list of volunteers.',
         tab_dev: 'Computers using DhammaKey by operating system, chip, system release and version, plus installer downloads. Counts only: no names, IP addresses or machine IDs. The page remembers the tab chosen last time.',
         logout: 'Sign out of your account on this device. To work again, sign in once more.',
@@ -215,6 +243,13 @@
       },
       why: 'Why the machine picked this row:', keys: 'Keys 1, 2 to choose · Ctrl+Enter to send', diff_h: 'Your changes against column 3:',
       keep: 'Agree with the machine', change: 'Edit the machine version',
+      lech: 'Misaligned join', lech_s: 'The Vietnamese sentence does not match the Pāli sentence of this row', lech_submit: 'Report and go to the next row', kieu_h: 'Which kind of mismatch?',
+      kieu: { tren: 'Vietnamese belongs to the row above', duoi: 'Vietnamese belongs to the row below', thieu_viet: 'This row lacks Vietnamese', thieu_pali: 'This row lacks Pāli', cat_sai: 'Wrong cut point', khac: 'Other' },
+      ghi_chu_lech: 'Note (optional, required for "Other"; up to 300 characters)', lech_done: 'Misaligned join reported. The row goes to an administrator; you can move on to another row.',
+      lech_no: 'Not yet. If the Vietnamese sentence does not match the Pāli sentence of this row, choose "Misaligned join". Choose "Edit the machine version" only for a wording fault.',
+      tab_ghep: 'Misaligned joins', ghep_p: 'Rows where volunteers reported a misaligned join. Accept puts the row on the re-alignment list; return sends it back to the work queue.',
+      ghep_what: 'Text · row', ghep_kind: 'Kind', ghep_pair: 'Column 1 / column 2 (start)', ghep_who: 'Reporters', ghep_note: 'Note', ghep_act: 'Action',
+      ghep_accept: 'Accept, mark for re-alignment', ghep_return: 'Not misaligned, return', ghep_nhan: 'Marked for re-alignment', ghep_done: 'Recorded.',
       proposal: 'Edit column 3 (filled in for you), or say which sentence belongs to which row', note: 'Reason, evidence (optional)',
       scope: 'Only fix letter errors (typos, encoding, Pāli names misspelt against column 1) or report a wrong row. Do not change the translation.',
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
@@ -256,6 +291,7 @@
         email_invalid: 'The email is not valid.', ack_required: 'Please tick the box about the display name.', too_many: 'Too many tries. Please wait a while.',
         turnstile_failed: 'The anti-bot check did not pass. Please try again.', turnstile_required: 'Please wait for the anti-bot check to finish.',
         daily_cap: 'You have done today\'s number of tasks for new volunteers. You can continue tomorrow. Thank you.', paused: 'This account is paused. An admin will look at it.',
+        bad_kieu: 'Choose a kind of mismatch before reporting.', note_required: 'If you choose "Other", please write a short note.', ghep_loi_daily_cap: 'You have reported 30 rows today. Please report more tomorrow.',
         proposal_required: 'If you choose "Needs fixing", please write the proposal.', not_claimed: 'Your hold on this task has expired. Please take a new one.',
         already_decided: 'Someone has already checked this.', invite_quota: 'You have used all 3 invitations. One comes back when a person you invited has 30 kept tasks.',
         invite_paused: 'Invitations are paused for you. An admin will look at it.', invite_not_allowed: 'At this stage only admins can invite.',
@@ -804,13 +840,15 @@
     { sutta: 'mn10', row: '48.1–48.4',
       pali: 'Mūlasusaṁvaradhammadāyādā, Bheravānaṅgaṇākaṅkheyyavatthaṁ; Sallekhasammādiṭṭhisatipaṭṭhaṁ, Vaggavaro asamo susamatto.',
       segs: [{ fq: 'Các Tỷ-kheo ấy hoan hỷ, tín thọ lời dạy của Thế Tôn.', t: 'Máy nghi: câu Việt này có thể thuộc hàng trên (Pāli hàng này là kệ tóm tắt).' }],
-      check: (d) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : 'ok',
+      check: (d) => d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : d === 'lech' ? 'ok' : 'no_change',
       fb: {
-        vi: { ok: 'Đúng. Câu Việt này dịch câu "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandun" ở hàng trên. Pāli hàng này là kệ tóm tắt cuối phẩm, bản dịch không có. Ghi vào ô: câu Việt thuộc hàng trên. Không đổi chữ của câu dịch.',
+        vi: { ok: 'Đúng. Câu Việt này dịch câu "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandun" ở hàng trên. Pāli hàng này là kệ tóm tắt cuối phẩm, bản dịch không có. Chọn "Đoạn ghép lệch": câu Việt thuộc hàng trên. Không đổi chữ của câu dịch.',
               ok_skip: 'Cũng đúng cách: không chắc thì để người khác xem. Ở đây câu Việt thuộc hàng trên; Pāli hàng này là kệ tóm tắt, bản dịch không có.',
+              no_change: 'Chưa đúng. Câu Việt này thuộc hàng trên, nên chọn "Đoạn ghép lệch". Không sửa chữ cột 3 cho việc ấy.',
               no_keep: 'Chưa đúng. Pāli hàng này là kệ tóm tắt tên các kinh (Mūlapariyāya, Sabbāsava…), còn câu Việt là "các Tỷ-kheo hoan hỷ…", thuộc hàng trên. Câu Việt lệch hàng.' },
-        en: { ok: 'Correct. This Vietnamese translates "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandun" on the row above. The Pāli here is the closing summary verse, which the translation leaves out. Write in the box that the sentence belongs to the row above. Do not change its words.',
+        en: { ok: 'Correct. This Vietnamese translates "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandun" on the row above. The Pāli here is the closing summary verse, which the translation leaves out. Choose "Misaligned join": the sentence belongs to the row above. Do not change its words.',
               ok_skip: 'Also right: when unsure, leave it for someone else. The Vietnamese belongs to the row above; this Pāli is the summary verse.',
+              no_change: 'Not yet. This Vietnamese sentence belongs to the row above, so choose "Misaligned join". Do not edit column 3 for that.',
               no_keep: 'Not yet. This Pāli is a verse listing sutta names (Mūlapariyāya, Sabbāsava…), but the Vietnamese says "the monks rejoiced…", which belongs to the row above.' } } },
   ];
   const practiceDone = () => { try { return localStorage.getItem('dpt-practice') === 'done'; } catch (e) { return true; } };
@@ -822,14 +860,14 @@
     setText($('pr-count'), P.count(prIdx + 1, PRACTICE.length)); setText($('pr-task'), P.task[prIdx]);
     const ol = $('pr-steps'); ol.replaceChildren();
     P.steps.forEach((t, i) => { const li = document.createElement('li'); li.className = i < prIdx ? 'done' : i === prIdx ? 'on' : ''; setText(li, (i < prIdx ? '✓ ' : '') + t); ol.append(li); });
-    const f = $('f-task'); f.reset(); f.noValidate = true; show('prop-wrap', false); show('t-diff', false); show('pr-fb', false);
+    const f = $('f-task'); f.reset(); f.noValidate = true; show('prop-wrap', false); show('lech-wrap', false); show('t-diff', false); show('pr-fb', false);
     prPassed = false; setText($('t-send'), P.check); $('t-send').disabled = true; show('skip');
     show('practice'); show('practice-again', false); show('cur', false); $('guide').open = true; show('task');
   }
   function practiceAnswer(decision) {
-    const r = PRACTICE[prIdx], f = $('f-task'), res = r.check(decision, f.proposal.value), lg = lang === 'en' ? 'en' : 'vi';
+    const r = PRACTICE[prIdx], f = $('f-task'), res = decision === 'lech' && prIdx < 2 ? 'no_lech' : r.check(decision, f.proposal.value), lg = lang === 'en' ? 'en' : 'vi';
     const box = $('pr-fb'); prPassed = res.startsWith('ok');
-    box.className = 'tnv-fb ' + (prPassed ? 'ok' : 'no'); setText(box, r.fb[lg][res]); show('pr-fb');
+    box.className = 'tnv-fb ' + (prPassed ? 'ok' : 'no'); setText(box, res === 'no_lech' ? L().lech_no : r.fb[lg][res]); show('pr-fb');
     if (prPassed) { const P = L().pr; setText($('t-send'), prIdx === PRACTICE.length - 1 ? P.go : P.next); $('t-send').disabled = false; show('skip', false); }
   }
   function practiceNext() {
@@ -915,14 +953,17 @@
       if (!current) return show('task-empty');
       fillPair('t', current); fillCols(current, null); setText($('t-note'), current.note); show('t-why', !!current.note);
       const t0 = current; loadSegs(t0).then((sg) => { if (sg && current === t0) fillCols(t0, sg); });
-      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('t-diff', false); $('t-send').disabled = true; show('task');
+      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('lech-wrap', false); show('t-diff', false); $('t-send').disabled = true; show('task');
     } catch (e) { say(errText(e.message), e.message !== 'daily_cap'); }
   }
   // Chọn "Sửa bản máy": điền sẵn chữ cột 3 để sửa thẳng (cột 1, cột 2 không sửa), hiện chỗ khác nhau (chữ đưa vào bằng textContent)
   function pick(v) {
     const f = $('f-task'); if (!current) return;
     f.querySelector(`input[name=decision][value=${v}]`).checked = true;
-    $('t-send').disabled = false;
+    const lech = v === 'lech' && !current.practice;   // hàng tập chỉ hỏi chọn, không hỏi kiểu lệch
+    show('lech-wrap', lech);
+    $('t-send').disabled = lech && !f.kieu.value;
+    setText($('t-send'), lech ? L().lech_submit : L().submit);
     if (current.practice) { prPassed = false; show('pr-fb', false); setText($('t-send'), L().pr.check); show('skip'); }
     show('prop-wrap', v === 'change');
     if (v === 'change' && !f.proposal.value) f.proposal.value = current.c3 || current.vi || '';
@@ -941,7 +982,10 @@
     }
     show('t-diff');
   }
-  $('f-task').addEventListener('change', (ev) => { if (ev.target.name === 'decision') pick(ev.target.value); });
+  $('f-task').addEventListener('change', (ev) => {
+    if (ev.target.name === 'decision') pick(ev.target.value);
+    if (ev.target.name === 'kieu' && current && !current.practice) $('t-send').disabled = !ev.target.checked;
+  });
   $('f-task').proposal.addEventListener('input', showDiff);
   document.addEventListener('keydown', (ev) => {
     if ($('v-work').hidden || $('task').hidden) return;
@@ -949,12 +993,17 @@
     if (/^(TEXTAREA|INPUT|SELECT)$/.test(ev.target.tagName) && ev.target.type !== 'radio') return;
     if (ev.key === '1') pick('keep');
     if (ev.key === '2') pick('change');
+    if (ev.key === '3') pick('lech');
   });
   $('f-task').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
     if (!current) return;
     if (current.practice) { if (prPassed) practiceNext(); else practiceAnswer(f.decision.value); return; }
     try {
+      if (f.decision.value === 'lech') {
+        await api(`/tasks/${current.id}/ghep-loi`, { kieu: f.kieu.value, ghi_chu: f.ghi_chu.value });
+        say(L().lech_done); loadTask(); return;
+      }
       await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.proposal.value, note: f.note.value });
       say(L().thanks); loadTask();
     } catch (e) { say(errText(e.message), true); if (e.message === 'not_claimed') loadTask(); }
@@ -1065,7 +1114,7 @@
   }
   // ---- Hai tab trong Quản trị (Sư duyệt mẫu 04/12/2026); nhớ tab đã chọn ở dpt-adm-tab ----
   function admTab(k, save) {
-    for (const t of ['vol', 'dev']) {
+    for (const t of ['vol', 'ghep', 'dev']) {
       const on = t === k, b = $('tab-' + t), p = $('pane-' + t); if (!b || !p) continue;
       b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; p.hidden = !on;
     }
@@ -1077,8 +1126,39 @@
   document.addEventListener('keydown', (ev) => {
     const b = ev.target.closest && ev.target.closest('.tnv-tabs [role=tab]');
     if (!b || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
-    const k = b.id === 'tab-vol' ? 'dev' : 'vol'; admTab(k, true); $('tab-' + k).focus(); ev.preventDefault();
+    const tabs = [...document.querySelectorAll('.tnv-tabs [role=tab]')].filter((x) => !x.parentNode.hidden);
+    const i = tabs.indexOf(b), n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    admTab(n.id.slice(4), true); n.focus(); ev.preventDefault();
   });
+  // ---- Đoạn ghép lệch do tình nguyện viên báo (Sư duyệt mẫu 04/12/2026) ----
+  async function loadGhep() {
+    let d; try { d = await api('/admin/ghep-loi', {}); } catch (e) { return; }
+    setText($('cnt-ghep'), d.cho ? String(d.cho) : '');
+    const tb = $('adm-ghep'); tb.replaceChildren();
+    if (!d.items.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 6; setText(td, L().none); tr.append(td); tb.append(tr); return; }
+    for (const it of d.items) {
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td'); setText(td1, code(it.sutta) + ' · ' + it.row);
+      const td2 = document.createElement('td'); setText(td2, (L().kieu || {})[it.reports[0].kieu] || it.reports[0].kieu);
+      const td3 = document.createElement('td'), p1 = document.createElement('div'), p2 = document.createElement('div');
+      p1.lang = 'pi'; setText(p1, it.pali.slice(0, 60)); setText(p2, it.vi.slice(0, 60)); td3.append(p1, p2);
+      const td4 = document.createElement('td'); setText(td4, String(it.reports.length)); td4.title = [...new Set(it.reports.map((r) => r.name))].join(', ');
+      const td5 = document.createElement('td'); setText(td5, it.reports.map((r) => r.ghi_chu).filter(Boolean).join(' · '));
+      const td6 = document.createElement('td');
+      if (it.trang_thai === 'cho') {
+        const a = document.createElement('button'); a.type = 'button'; a.className = 'btn btn-s'; setText(a, L().ghep_accept);
+        a.addEventListener('click', () => ghepXet(it.task_id, 'nhan'));
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-2 btn-s'; setText(b, L().ghep_return);
+        b.addEventListener('click', () => ghepXet(it.task_id, 'tra'));
+        td6.append(a, b);
+      } else setText(td6, L().ghep_nhan);
+      tr.append(td1, td2, td3, td4, td5, td6); tb.append(tr);
+    }
+  }
+  async function ghepXet(taskId, kq) {
+    try { await api(`/admin/ghep-loi/${taskId}`, { ket_qua: kq }); say(L().ghep_done); loadGhep(); }
+    catch (e) { say(errText(e.message), true); }
+  }
   async function loadAdmin() {
     let d;
     try { d = await api('/admin/overview', {}); } catch (e) { say(errText(e.message), true); return; }
@@ -1089,7 +1169,8 @@
     setText($('cnt-dev'), d.devices ? String((d.devices.may_7_ngay || []).reduce((x, r) => x + (r.n || 0), 0)) : '');
     $('tab-dev').parentNode.hidden = !d.devices;
     let saved = 'vol'; try { saved = localStorage.getItem('dpt-adm-tab') || 'vol'; } catch (e) { /* không đọc được thì về tab đầu */ }
-    admTab(saved === 'dev' && d.devices ? 'dev' : 'vol', false);
+    admTab(saved === 'dev' ? (d.devices ? 'dev' : 'vol') : (saved === 'ghep' ? 'ghep' : 'vol'), false);
+    loadGhep();
     const el = $('adm-elig'); el.replaceChildren();
     if (!d.eligible.length) { const li = document.createElement('li'); setText(li, L().none); el.append(li); }
     for (const e of d.eligible) {
