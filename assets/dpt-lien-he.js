@@ -13,11 +13,11 @@
       h: 'Liên hệ để tham gia', name: 'Tên hiển thị muốn dùng', nameS: '(pháp danh hoặc biệt danh)',
       email: 'Email', note: 'Đôi lời', noteS: '(không bắt buộc)', send: 'Gửi', sending: 'Đang gửi…', cancel: 'Huỷ',
       priv: 'Email chỉ dùng để trả lời và gửi liên kết vào việc, không công khai. Hoặc gửi thư về ',
-      okH: 'Đã gửi.', okP: 'Nếu chưa có tài khoản, một thư kèm liên kết để vào việc ngay vừa được gửi về email ấy. Xin kiểm cả hộp thư rác.',
+      okFail: 'Lời nhắn đã tới, nhưng thư có nút "Làm bài thử" chưa gửi đi được. Máy sẽ tự thử lại trong vòng một giờ; xin kiểm hộp thư và thư rác sau đó.', okH: 'Đã gửi.', okP: 'Một thư có nút "Làm bài thử" vừa được gửi về email ấy; bấm nút để làm bài thử 10 hàng, đúng từ 8 hàng trở lên thì được rà soát kinh. Liên kết dùng được trong 7 ngày. Xin kiểm cả hộp thư rác.',
       demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
       tips: {
         join: 'Mở trang Việc của bạn: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Xong bài thử 10 hàng là nhận việc.',
-        ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; ai chưa có tài khoản cũng nhận kèm liên kết để vào việc.',
+        ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; người gửi nhận ngay một thư có nút vào việc (7 ngày).',
         open: 'Mở khung ngay trên trang này để ghi tên hiển thị và email. Không mở ứng dụng thư, không cần thiết lập gì. Quản trị sẽ gửi lời mời về email ấy.',
         work: 'Trang làm việc của tình nguyện viên. Đã có liên kết mời hoặc đã tham gia thì vào thẳng đây để đăng nhập và làm tiếp.',
         letter: 'Thư mời cùng làm: DhammaPāṭha là gì, ai có thể tham gia và cách tham gia.',
@@ -40,11 +40,11 @@
       h: 'Get in touch to join', name: 'Display name you would like', nameS: '(Dhamma name or nickname)',
       email: 'Email', note: 'A few words', noteS: '(optional)', send: 'Send', sending: 'Sending…', cancel: 'Cancel',
       priv: 'The email is only used to reply and send the link to start, and is never shown publicly. Or write to ',
-      okH: 'Sent.', okP: 'If you have no account yet, a message with a link to start right away has just been sent to that email. Please check the spam folder too.',
+      okFail: 'Your note arrived, but the message with the "Take the test" button could not be sent yet. It will be retried automatically within an hour; please check your inbox and spam later.', okH: 'Sent.', okP: 'A message with a "Take the test" button has just been sent to that email; press it to take a 10-row test, and with 8 or more right you can review the sutta text. Valid for 7 days. Please check the spam folder too.',
       demo: 'Preview build: nothing is sent.', info: 'Help',
       tips: {
         join: 'Opens the work page: sign in with Google, Yahoo, Facebook or an email link, no password. Pass the 10-row test and you can start.',
-        ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; if you have no account yet you also get a link to start.',
+        ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; you also get a message with a start button right away (7 days).',
         open: 'Opens a form right on this page for your display name and email. No mail app opens and nothing needs setting up. An admin will send the invitation to that email.',
         work: 'The volunteers\' work page. If you already have an invitation link or have joined, go straight there to sign in and continue.',
         letter: 'The invitation letter: what DhammaPāṭha is, who can take part and how.',
@@ -177,6 +177,7 @@
       err.hidden = true;
       send.disabled = true; send.textContent = t.sending;
       const body = { display_name: nameIn.value, email: mailIn.value, note: noteIn.value, lang: L() === T.en ? 'en' : 'vi', turnstile: token };
+      let okFail = false;
       try {
         // Kiểm sơ bộ như máy chủ (rules.js), để báo ngay; máy chủ vẫn kiểm lại đầy đủ.
         const nm = nameIn.value.replace(/\s+/g, ' ').trim();
@@ -193,11 +194,12 @@
           } catch (e) { throw new Error('network'); }
           const d = await r.json().catch(() => ({ ok: false, error: '_' }));
           if (!r.ok || d.ok === false) throw new Error(d.error || '_');
+          if (d.invite_failed) okFail = true;
         }
         tipHide(); f.remove();
         const ok = el('div', { class: 'lh-ok', role: 'status' });
         ok.appendChild(el('span', { class: 'c', 'aria-hidden': 'true' }));
-        const txt = el('div'); txt.appendChild(el('b', null, t.okH)); txt.appendChild(document.createTextNode(t.okP));
+        const txt = el('div'); txt.appendChild(el('b', null, t.okH)); txt.appendChild(document.createTextNode(okFail ? t.okFail : t.okP));
         ok.appendChild(txt); box.appendChild(ok);
       } catch (e) {
         err.textContent = t.err[e.message] || t.err._; err.hidden = false;

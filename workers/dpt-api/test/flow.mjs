@@ -42,6 +42,7 @@ async function invite(cookie) {
 async function join(code, name, email) {
   const r = await call('/register', { body: { invite: code, display_name: name, email, turnstile: 'x', public_name_ack: true } });
   assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.match(r.data.dev.subject, /liên kết đăng nhập/);
   const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
   assert.equal(a.status, 200);
   return a.cookie;
@@ -402,6 +403,7 @@ async function phaseD() {
   assert.equal(h.data.phase, 'D');
   const r = await call('/register', { body: { display_name: 'Tự Đến', email: 'tu@vi-du.org', turnstile: 'x', public_name_ack: true } });
   assert.equal(r.status, 200);
+  assert.match(r.data.dev.subject, /làm bài thử/); ok('tự đăng ký: thư "làm bài thử", không chờ duyệt');
   const a = await call('/auth', { body: { token: tokenOf(r.data.dev.link) } });
   const me = await call('/me', { method: 'GET', cookie: a.cookie });
   assert.equal(me.data.user.status, 'trial'); ok('giai đoạn D: tự đăng ký vào trạng thái thử');
@@ -434,16 +436,38 @@ async function phaseD() {
   assert.ok(d.cookie);
   assert.equal((await call('/me', { method: 'GET', cookie: d.cookie })).data.user.status, 'trial');
   assert.equal((await call('/tasks/next', { cookie: d.cookie })).data.error, 'quiz_required');
+  for (const [pth, body] of [['/tasks/1/submit', { decision: 'keep' }], ['/tasks/1/release', {}], ['/reviews/next', {}], ['/reviews/1', { decision: 'accept' }],
+    ['/tu-dien/gop', { viet: 'x', pali: 'y', viec: 'sua' }], ['/focus', { sutta: 'mn10' }], ['/invites', {}]]) {
+    const r = await call(pth, { cookie: d.cookie, body });
+    assert.equal(r.status, 403, pth); assert.equal(r.data.error, 'quiz_required', pth);
+  }
+  ok('chưa đạt bài thử: mọi đường gửi đề xuất, duyệt, góp từ điển đều bị chặn ở máy chủ');
   ok('giai đoạn D: tự đăng ký bằng hãng không cần mời, vẫn phải qua bài thử');
 
   // Vào việc ngay: gửi khung Liên hệ thì nhận ngay thư mời vào việc, mỗi email một lần; email đã có tài khoản thì không.
   const admin = await signIn('qt1@vi-du.org');
   const lh = (body) => call('/lien-he', { body: { turnstile: 'x', ...body } });
-  assert.equal((await lh({ display_name: 'Maggadassana', email: 'mg@vi-du.org' })).status, 200);
-  assert.equal((await lh({ display_name: 'Maggadassana', email: 'mg@vi-du.org', note: 'gửi lại' })).status, 200);
-  assert.equal((await lh({ display_name: 'Tự Đến', email: 'tu@vi-du.org' })).status, 200);
+const sTok = (link) => link.split('#s=')[1];
+  const m1 = await lh({ display_name: 'Maggadassana', email: 'mg@vi-du.org' });
+  assert.equal(m1.status, 200); assert.ok(m1.data.dev && sTok(m1.data.dev.link), 'gửi khung Liên hệ phải nhận ngay thẻ vào việc');
+  const s1 = await call('/signup', { body: { token: sTok(m1.data.dev.link) } });
+  assert.equal(s1.data.need_name, true); assert.equal(s1.data.name, 'Maggadassana'); assert.ok(!s1.cookie);
+  const s2 = await call('/signup', { body: { token: sTok(m1.data.dev.link), display_name: 'Maggadassana', public_name_ack: true } });
+  assert.equal(s2.status, 200); assert.ok(s2.cookie);
+  // Cùng một IP thử đã tạo nhiều tài khoản trong ngày nên tài khoản này bị tạm dừng; tên thì phải đúng.
+  const meS = (await call('/me', { method: 'GET', cookie: s2.cookie })).data.user;
+  assert.equal(meS.name, 'Maggadassana'); assert.ok(['trial', 'paused'].includes(meS.status));
+  assert.equal((await call('/signup', { body: { token: sTok(m1.data.dev.link), display_name: 'Maggadassana', public_name_ack: true } })).data.error, 'token_expired');
+  ok('thẻ vào việc: tên điền sẵn, đồng ý rồi vào bài thử; dùng một lần');
+  const m2 = await lh({ display_name: 'Tự Đến', email: 'tu@vi-du.org' });
+  const s3 = await call('/signup', { body: { token: sTok(m2.data.dev.link) } });
+  assert.equal(s3.status, 200); assert.ok(s3.cookie); assert.equal(s3.data.need_name, undefined);
+  ok('đã có tài khoản: gửi khung Liên hệ vẫn nhận thẻ, bấm là vào thẳng');
+  const l1 = await call('/login', { body: { email: 'moi-den@vi-du.org', turnstile: 'x' } });
+  assert.match(l1.data.dev.subject, /làm bài thử/); assert.ok(sTok(l1.data.dev.link));
+  ok('email chưa có tài khoản ở ô đăng nhập: nhận thư làm bài thử');
   const ov = await call('/admin/overview', { cookie: admin });
-  assert.equal(ov.data.stats.lien_he_invited, 1); ok('vào việc ngay: thư mời gửi một lần mỗi email, bỏ qua email đã có tài khoản');
+  assert.equal(ov.data.stats.lien_he_invited, 2); ok('vào việc ngay: đếm số email đã nhận thư');
 }
 
 startOidc().then(() => (PHASE === 'D' ? phaseD() : phaseA()))
