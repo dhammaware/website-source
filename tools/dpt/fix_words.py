@@ -360,6 +360,31 @@ def load_td(path):
             if row.get("viet") and row.get("trang_thai"):
                 TD[td_key(row["viet"])] = row
 
+def load_entities(path):
+    """Bảng thực thể chuẩn (thuc-the.tsv): mỗi cách viết sai của một thực thể đã chắc (may, duyet) thành một dòng tạm
+    của từ điển, chỉ thêm khi từ điển tên riêng chưa có chữ ấy. Sửa chỉ khi bản Pāli của chính bài có chữ đó (xem td_decide)."""
+    if not path or not os.path.exists(path): return
+    head = None
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip() or line.startswith("#"): continue
+            cols = line.rstrip("\n").split("\t")
+            if head is None: head = cols; continue
+            r = dict(zip(head, cols + [""] * (len(head) - len(cols))))
+            if r.get("trang_thai") not in TD_FIX or not r.get("pali_chuan"): continue
+            for v in filter(None, r.get("cach_viet", "").split("|")):
+                k = td_key(v)
+                if k in TD or k == td_key(r["pali_chuan"]): continue
+                TD[k] = {"viet": v, "pali": r["pali_chuan"], "trang_thai": "may", "nguon": "thuc-the", "bai": r.get("bai_mau", "").split(" ")[0]}
+
+def _in_sutta(pali, lex):
+    s = unicodedata.normalize("NFC", pali.lower())
+    for form, end in lex.candidates(skel(s)):
+        if end == "+": continue
+        stem = form[:len(form) - len(end)] if end else form
+        if form == s or skel(stem) == skel(s) or skel(stem) == skel(s)[:-1]: return True
+    return False
+
 def td_form(tok, pali):
     """Dạng trong từ điển, giữ chữ hoa đầu như người dịch viết."""
     pali = unicodedata.normalize("NFC", pali)
@@ -377,6 +402,11 @@ def td_decide(tok, lex=None):
         if r[0] == "mo":
             return ("nghi", " / ".join(r[1][:4]), "theobai?", r[1][:4])
         return None if r[0] == tok else ("sua", r[0], "theobai", r[1])
+    if row.get("nguon") == "thuc-the" and new and new != tok:
+        # đổi đuôi (Visākha/Visākhā, Udāya/Udāyi, Sumana/Sumanā) có thể là hai người khác nhau: chỉ đánh dấu
+        if lex is not None and _in_sutta(row["pali"], lex) and new[-1:].lower() == tok[-1:].lower():
+            return ("sua", new, "thucthe", [row.get("bai", "")] if row.get("bai") else [])
+        return ("nghi", new, "thucthe", [row.get("bai", "")] if row.get("bai") else [])
     if st in TD_FIX and new and new != tok:
         return ("sua", new, "tudien", [row.get("bai", "")] if row.get("bai") else [])
     if st in ("cho", "di-ban") and new and new != tok:
@@ -632,6 +662,8 @@ def main(argv):
         PDF.update({skel(x) for x in w})
     glex = Lex(allw)
     load_td(argv[argv.index("--tu-dien") + 1] if "--tu-dien" in argv else os.path.join(repo, "data", "dpt", "ten-rieng.tsv"))
+    if "--khong-thuc-the" not in argv:
+        load_entities(os.path.join(repo, "data", "dpt", "thuc-the.tsv"))
     main_common(pages)
     log, tot = [], collections.Counter()
     for p in pages:
