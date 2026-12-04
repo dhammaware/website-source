@@ -24,13 +24,16 @@
       q_f1: '10 hàng đã có đáp án', q_f2: 'Đúng từ 8 hàng thì được rà soát kinh thật', q_f3: 'Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần', q_f4: 'Bài thử không gửi gì vào kho kinh',
       q_ex_h: 'Hai hàng mẫu đã làm sẵn', q_ex_ok: 'Hàng đúng · chọn "Đồng ý bản máy"', q_ex_ok_t: 'Cột 3 giống cột 2, không có chữ máy nghi, câu Việt dịch đúng câu Pāli của hàng này.',
       q_ex_fix: 'Hàng còn lỗi · chọn "Sửa bản máy"', q_ex_fix_t: 'Cột 1 viết saṅghāṭi, nên sửa thành Saṅghāṭi. Chỉ sửa tên ấy, lời dịch của Hòa thượng giữ nguyên.',
-      q_prog: 'Tiến độ bài thử', q_tag: 'Thử', q_why: 'Máy nghi chữ:', q_c3_h: 'Cột 3 · bản máy, việc của bạn', q_proposal: 'Sửa trên cột 3 (đã điền sẵn)',
+      q_prog: 'Tiến độ bài thử', q_tag: 'Thử', q_why: 'Máy nghi chữ:', q_c3_h: 'Cột 3 · bản máy', q_proposal: 'Sửa trên cột 3 (đã điền sẵn)',
       q_scope: 'Chỉ sửa lỗi chữ (chính tả, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.', q_keys: 'Phím 1, 2 để chọn · Ctrl+Enter để sang hàng sau',
       q_row: (i, n) => `Hàng ${i} / ${n}`, q_next: (n) => `Lưu và sang hàng ${n}`, q_back: (n) => `← Hàng ${n}`, q_title: (i, n) => `Bài thử · hàng ${i} / ${n}`,
       quiz_btn: 'Nộp bài', work_h: 'Việc của bạn', no_task: 'Hiện chưa có việc nào cho bạn. Xin cảm ơn.', row: 'hàng',
       viet: 'Việt · bản dịch Hòa thượng Thích Minh Châu', decide: 'Bản máy ở cột 3 đã đúng chưa?', keep_s: 'Cột 3 không còn lỗi chữ, đúng hàng', change_s: 'Sửa thẳng trên chữ cột 3 đã điền sẵn',
-      c1_h: 'Cột 1 · Pāli, để đối chiếu', c2_h: 'Cột 2 · bản dịch HT Thích Minh Châu', c3_h: 'Cột 3 · bản máy đã rà soát, việc của bạn',
-      guide_h: 'Cách làm', pr_again: 'Làm lại hàng tập', pr_note: 'Hàng tập không gửi lên kho, không tính vào số liệu.', guide_sub: 'Số 1, 2, 3 khớp với số trên khung việc', g_scope: 'Không đổi lời dịch của Hòa thượng. Cột 1 và cột 2 không sửa; chỉ cột 3 là việc của bạn.', g1_h: 'So cột 2 với cột 3', g2_h: 'Đối chiếu khi cần', g3_h: 'Đồng ý hoặc sửa cột 3',
+      c1_h: 'Cột 1 · Pāli', c2_h: 'Cột 2 · bản dịch HT Thích Minh Châu', c3_h: 'Cột 3 · bản máy',
+      tg1: 'Đối chiếu · chỉ đọc', tg2: 'Bản gốc · chỉ đọc', tg3: '✎ Việc của bạn', noedit: 'Không sửa',
+      lg_h: 'Chú giải màu', lg_r: '⚠ gạch sóng đỏ', lg_r_s: 'nghi lỗi, cần xem', lg_y: 'nền vàng', lg_y_s: 'lưu ý, giữ nguyên', lg_g: '✓ nền xanh', lg_g_s: 'máy đã sửa',
+      cnt_r: 'nghi lỗi', cnt_y: 'lưu ý', cnt_g: 'máy đã sửa', cnt_none: 'Máy không đánh dấu chữ nào',
+      guide_h: 'Cách làm', pr_again: 'Làm lại hàng tập', pr_note: 'Hàng tập không gửi lên kho, không tính vào số liệu.', guide_sub: 'Mỗi cột có màu riêng; chú giải màu ở ngay trên khung việc', g_scope: 'Không đổi lời dịch của Hòa thượng. Cột 1 và cột 2 không sửa; chỉ cột 3 là việc của bạn.', g1_h: 'So cột 2 với cột 3', g2_h: 'Đối chiếu khi cần', g3_h: 'Đồng ý hoặc sửa cột 3',
       g1: 'Cột 2 là bản dịch gốc. Cột 3 là bản máy đã rà soát: chỗ máy sửa tô xanh, chỗ máy nghi gạch sóng đỏ. Lỗi mã (như Ð thành Đ) máy đã sửa sẵn, không cần xem.',
       g2: 'Tên riêng và chữ Pāli thì so với cột 1. Xem câu Việt có đúng là bản dịch của câu Pāli hàng này không.',
       g3: 'Đồng ý nếu bản máy đã đúng. Sửa thẳng trên cột 3 nếu còn lỗi. Một người khác kiểm lượt hai. Không chắc thì bấm "Để người khác xem".',
@@ -56,6 +59,7 @@
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần; lần đầu dùng được trong 7 ngày, lần sau 15 phút).',
         start_go: 'Tạo tài khoản với tên này và mở bài thử ngắn: 10 hàng, đúng từ 8 hàng trở lên thì được rà soát kinh.',
         j3: 'Mười hàng kinh đã biết đáp án, làm đúng như việc thật. Đúng 8 hàng là bắt đầu rà soát kinh. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
+        lg: 'Máy rà soát cột 3 và đánh dấu bằng màu. Đỏ gạch sóng kèm ⚠: máy nghi chữ này sai, cần bạn xem. Vàng: lưu ý, giữ nguyên. Xanh kèm ✓: máy đã sửa, bạn chỉ cần xem lại. Màu luôn đi kèm ký hiệu và chữ.',
         q_h: 'Bài thử ngắn trước khi nhận kinh thật. Mười hàng đã biết đáp án, làm đúng như việc thật. Đúng từ 8 hàng thì bắt đầu rà soát kinh. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
         q_priv: 'Câu trả lời chỉ dùng để chấm bài thử. Không có chữ nào của bạn được đưa vào bản dịch.',
         q_ex: 'Một hàng đúng và một hàng còn lỗi, làm sẵn để xem cách chọn. Đọc xong có thể thu gọn.',
@@ -130,13 +134,16 @@
       q_f1: '10 rows with known answers', q_f2: 'With 8 or more right you can review real suttas', q_f3: 'If not, retry after 24 hours, up to 3 times', q_f4: 'The test sends nothing to the sutta store',
       q_ex_h: 'Two worked examples', q_ex_ok: 'A correct row · choose "Agree with the machine"', q_ex_ok_t: 'Column 3 matches column 2, no doubted word, and the Vietnamese translates this row\'s Pāli.',
       q_ex_fix: 'A row with an error · choose "Edit the machine version"', q_ex_fix_t: 'Column 1 has saṅghāṭi, so fix it to Saṅghāṭi. Only that name changes; the Venerable\'s wording stays.',
-      q_prog: 'Test progress', q_tag: 'Test', q_why: 'Word the machine doubts:', q_c3_h: 'Column 3 · machine version, your task', q_proposal: 'Edit in column 3 (already filled in)',
+      q_prog: 'Test progress', q_tag: 'Test', q_why: 'Word the machine doubts:', q_c3_h: 'Column 3 · machine version', q_proposal: 'Edit in column 3 (already filled in)',
       q_scope: 'Fix only spelling, or Pāli names written wrongly against column 1, or report a row mismatch. Do not change the Venerable\'s wording.', q_keys: 'Keys 1, 2 to choose · Ctrl+Enter for next row',
       q_row: (i, n) => `Row ${i} / ${n}`, q_next: (n) => `Save and go to row ${n}`, q_back: (n) => `← Row ${n}`, q_title: (i, n) => `Test · row ${i} / ${n}`,
       quiz_btn: 'Submit', work_h: 'Your task', no_task: 'There is no task for you at the moment. Thank you.', row: 'row',
       viet: 'Vietnamese · translation by Most Ven. Thích Minh Châu', decide: 'Is the machine version in column 3 right?', keep_s: 'Column 3 has no letter errors and is on the right row', change_s: 'Edit the column 3 text filled in for you',
-      c1_h: 'Column 1 · Pāli, for checking', c2_h: 'Column 2 · translation by Most Ven. Thích Minh Châu', c3_h: 'Column 3 · machine-checked version, your task',
-      guide_h: 'How it works', pr_again: 'Practice again', pr_note: 'Practice rows are not sent or counted.', guide_sub: 'Numbers 1, 2, 3 match the numbers on the work panel', g_scope: 'Do not change the translation. Columns 1 and 2 are not edited; only column 3 is your task.', g1_h: 'Compare columns 2 and 3', g2_h: 'Check when needed', g3_h: 'Agree or edit column 3',
+      c1_h: 'Column 1 · Pāli', c2_h: 'Column 2 · translation by Most Ven. Thích Minh Châu', c3_h: 'Column 3 · machine version',
+      tg1: 'For checking · read only', tg2: 'Original · read only', tg3: '✎ Your task', noedit: 'Not edited',
+      lg_h: 'Colour key', lg_r: '⚠ red wavy line', lg_r_s: 'doubted, please check', lg_y: 'yellow', lg_y_s: 'note, keep as is', lg_g: '✓ green', lg_g_s: 'fixed by the machine',
+      cnt_r: 'doubted', cnt_y: 'notes', cnt_g: 'fixed by machine', cnt_none: 'The machine marked no word',
+      guide_h: 'How it works', pr_again: 'Practice again', pr_note: 'Practice rows are not sent or counted.', guide_sub: 'Each column has its own colour; the colour key sits right above the panel', g_scope: 'Do not change the translation. Columns 1 and 2 are not edited; only column 3 is your task.', g1_h: 'Compare columns 2 and 3', g2_h: 'Check when needed', g3_h: 'Agree or edit column 3',
       g1: 'Column 2 is the original translation. Column 3 is the machine-checked version: machine fixes in green, machine doubts with a red wavy line. Encoding errors (such as Ð to Đ) are already fixed and need no check.',
       g2: 'Check proper names and Pāli words against column 1. Make sure the Vietnamese really translates this row\'s Pāli.',
       g3: 'Agree if the machine version is right. Edit column 3 if an error remains. Someone else does a second check. Not sure? Choose "Leave for someone else".',
@@ -162,6 +169,7 @@
         j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use; valid 7 days the first time, 15 minutes after that).',
         start_go: 'Creates your account with this name and opens a short test: 10 rows; with 8 or more right you can review the sutta text.',
         j3: 'Ten rows with known answers, done exactly like real work. Eight right and you can start reviewing. If not, you can retry after 24 hours, up to 3 times.',
+        lg: 'The machine checks column 3 and marks it with colour. Red wavy line with ⚠: the machine doubts this word, please check. Yellow: a note, keep as is. Green with ✓: fixed by the machine, just look it over. Colour always comes with a symbol and words.',
         q_h: 'A short test before real suttas. Ten rows with known answers, done exactly like real work. Eight right and you can start reviewing. If not, retry after 24 hours, up to 3 times.',
         q_priv: 'Your answers are used only to mark the test. None of your words go into the translation.',
         q_ex: 'One correct row and one with an error, done for you to see how to choose. You can fold it once read.',
@@ -540,7 +548,7 @@
     const C = L(), n = Q.items.length, it = Q.items[Q.i], f = $('f-quiz'), last = Q.i === n - 1;
     setText($('q-count'), C.q_row(Q.i + 1, n)); setText($('q-title'), C.q_title(Q.i + 1, n));
     setText($('q-pali'), it.pali || ''); setText($('q-vi'), it.vi || '');
-    const marked = qMark($('q-c3'), it.vi || '', it.prompt);
+    const marked = qMark($('q-c3'), it.vi || '', it.prompt); markCounts($('q-c3'), $('q-cnt'));
     setText($('q-note'), it.prompt || ''); show('q-why', !!(marked && it.prompt));
     f.reset(); const d = Q.ans[it.id];
     if (d) f.querySelector(`input[name=decision][value=${d}]`).checked = true;
@@ -644,9 +652,21 @@
       return segsFromPara(vi);
     } catch (e) { return null; }
   }
+  // Chân cột 3: đếm bằng chữ số chữ máy đánh dấu (không chỉ dựa vào màu)
+  function markCounts(src, box) {
+    const C = L(), n = { r: src.querySelectorAll('.fq').length, y: src.querySelectorAll('.note').length, g: src.querySelectorAll('.fx:not(.ma)').length };
+    box.replaceChildren();
+    const any = n.r + n.y + n.g > 0;
+    if (!any) { setText(box, C.cnt_none); return; }
+    for (const k of ['r', 'y', 'g']) {
+      if (!n[k]) continue;
+      const sp = document.createElement('span'); sp.className = 'cnt ' + k;
+      const b = document.createElement('b'); setText(b, n[k]); sp.append(b, ' ' + C['cnt_' + k]); box.append(sp);
+    }
+  }
   function fillCols(t, segs) {
     const sg = segs || [String(t.vi || '')];
-    segsInto($('t-vi'), sg, 2); segsInto($('t-c3'), sg, 3);
+    segsInto($('t-vi'), sg, 2); segsInto($('t-c3'), sg, 3); markCounts($('t-c3'), $('t-cnt'));
     t.c3 = norm(segsText(sg));
   }
   async function loadStats() {
