@@ -46,6 +46,8 @@
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
+        tab_vol: 'Việc rà soát của tình nguyện viên: số liệu trong tuần, người đủ điều kiện lên kiểm duyệt, điều cần xem, tiến độ theo người và theo bài, danh sách tình nguyện viên.',
+        tab_dev: 'Số máy đang dùng DhammaKey theo hệ điều hành, chip, đời máy và phiên bản, cùng lượt tải bộ cài. Chỉ có số đếm, không có tên, địa chỉ IP hay mã máy. Trang nhớ tab đã chọn lần trước.',
         j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi bạn một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần, hết hạn sau 15 phút).',
         j3: 'Mười hàng kinh đã biết đáp án. Đúng 8 hàng là bắt đầu làm việc được. Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần.',
@@ -66,7 +68,7 @@
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
       their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
       accept: 'Giữ', return: 'Hoàn lại', inv_h: 'Mời người cùng làm', inv_p: 'Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người bạn mời làm được ngay.',
-      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', adm_h: 'Quản trị', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
+      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', adm_h: 'Quản trị', tab_vol: 'Tình nguyện viên', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
       adm_flags: 'Điều cần xem', adm_vols: 'Tình nguyện viên', role: 'Vai trò', status: 'Trạng thái', kept: 'Giữ', acc: 'Chính xác',
       none: '(chưa có)', resolve: 'Đã xem', promote: 'Nâng lên kiểm duyệt', demote: 'Về rà soát', pause: 'Tạm dừng', unpause: 'Cho làm lại',
       lock: 'Khoá', lock_ask: 'Lý do khoá: gõ 1 = người ấy yêu cầu, 2 = làm hỏng có chủ ý, 3 = khác', lock_sure: 'Khoá tài khoản này? Email sẽ bị xoá, tên trong lịch sử giữ nguyên.',
@@ -148,6 +150,8 @@
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, choose Get in touch to join and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
+        tab_vol: 'Volunteer review work: this week\'s figures, people eligible to become checkers, things to look at, progress by person and by text, and the list of volunteers.',
+        tab_dev: 'Computers using DhammaKey by operating system, chip, system release and version, plus installer downloads. Counts only: no names, IP addresses or machine IDs. The page remembers the tab chosen last time.',
         j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
         j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use, expires in 15 minutes).',
         j3: 'Ten rows with known answers. Eight right and you can start. If not, you can retry after 24 hours, up to 3 times.',
@@ -168,7 +172,7 @@
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
       their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
       accept: 'Keep', return: 'Send back', inv_h: 'Invite someone', inv_p: 'Each link works once and expires after 7 days. The person you invite can start right away.',
-      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', adm_h: 'Administration', adm_elig: 'Eligible to become checkers (K16)',
+      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', adm_h: 'Administration', tab_vol: 'Volunteers', adm_elig: 'Eligible to become checkers (K16)',
       adm_flags: 'To look at', adm_vols: 'Volunteers', role: 'Role', status: 'Status', kept: 'Kept', acc: 'Accuracy',
       none: '(none)', resolve: 'Seen', promote: 'Make checker', demote: 'Back to reviewer', pause: 'Pause', unpause: 'Resume',
       lock: 'Lock', lock_ask: 'Reason: type 1 = they asked, 2 = deliberate damage, 3 = other', lock_sure: 'Lock this account? The email is deleted; the name in the history stays.',
@@ -853,12 +857,33 @@
     table(D.b4, D.h4, [D.what, D.os, D.arch, D.times], (dv.hom_nay || []).map((r) => [r.kind === 'tai' ? D.tai : (D.why[r.ly_do] || r.ly_do), osName(r.os), r.arch || '—', r.n]));
     table(D.b5, D.h5, [D.os, D.arch, D.app, D.dls], (dv.tai_30_ngay || []).map((r) => [osName(r.os), r.arch || '—', r.app_ver || '—', r.n]), true);
   }
+  // ---- Hai tab trong Quản trị (Sư duyệt mẫu 04/12/2026); nhớ tab đã chọn ở dpt-adm-tab ----
+  function admTab(k, save) {
+    for (const t of ['vol', 'dev']) {
+      const on = t === k, b = $('tab-' + t), p = $('pane-' + t); if (!b || !p) continue;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+    }
+    if (save) try { localStorage.setItem('dpt-adm-tab', k); } catch (e) { /* trình duyệt chặn lưu thì thôi */ }
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.tnv-tabs [role=tab]'); if (b) admTab(b.id.slice(4), true);
+  });
+  document.addEventListener('keydown', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.tnv-tabs [role=tab]');
+    if (!b || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
+    const k = b.id === 'tab-vol' ? 'dev' : 'vol'; admTab(k, true); $('tab-' + k).focus(); ev.preventDefault();
+  });
   async function loadAdmin() {
     let d;
     try { d = await api('/admin/overview', {}); } catch (e) { say(errText(e.message), true); return; }
     const st = $('adm-stats'); st.replaceChildren();
     for (const [k, label] of Object.entries(L().st)) { const li = document.createElement('li'); setText(li, `${label}: ${d.stats[k]}`); st.append(li); }
     renderDevices(d.devices);
+    setText($('cnt-vol'), d.stats && d.stats.volunteers_active != null ? String(d.stats.volunteers_active) : '');
+    setText($('cnt-dev'), d.devices ? String((d.devices.may_7_ngay || []).reduce((x, r) => x + (r.n || 0), 0)) : '');
+    $('tab-dev').parentNode.hidden = !d.devices;
+    let saved = 'vol'; try { saved = localStorage.getItem('dpt-adm-tab') || 'vol'; } catch (e) { /* không đọc được thì về tab đầu */ }
+    admTab(saved === 'dev' && d.devices ? 'dev' : 'vol', false);
     const el = $('adm-elig'); el.replaceChildren();
     if (!d.eligible.length) { const li = document.createElement('li'); setText(li, L().none); el.append(li); }
     for (const e of d.eligible) {

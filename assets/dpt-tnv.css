@@ -216,10 +216,20 @@ main.tnv{padding:24px 20px 48px}
 /* Liên kết thư mời cạnh nút Liên hệ (Sư đồng ý 02/12/2026) */
 .tnv-contact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.tnv-contact .btn{margin:0}
 .tnv-letter{color:var(--brand);font-weight:500;text-decoration:none}.tnv-letter:hover{text-decoration:underline}
-/* Máy dùng DhammaKey trong thẻ Quản trị (Sư duyệt mẫu 04/12/2026) */
-.tnv-dev{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.tnv-dev-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
-.tnv-dev-hd h3{margin:0}
+/* Hai tab trong thẻ Quản trị (Sư duyệt mẫu 04/12/2026): gạch dưới kiểu GitHub, (i) cạnh mỗi tab */
+.tnv-tabs{display:flex;border-bottom:1px solid var(--line);margin:4px 0 16px;overflow-x:auto}
+.tnv-tabs .tw{display:flex;align-items:center;margin-right:10px}
+.tnv-tabs .tw .tnv-i{margin-left:0}
+.tnv-tabs .tw[hidden]{display:none}
+.tnv-card .tnv-tabs [role=tab]{appearance:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0 0 -1px;padding:10px 14px;font:500 .95rem var(--ui);color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tnv-card .tnv-tabs [role=tab]:hover{color:var(--ink);box-shadow:inset 0 -2px 0 var(--line)}
+.tnv-card .tnv-tabs [role=tab][aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brand)}
+.tnv-card .tnv-tabs [role=tab]:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.tnv-tabs .cnt{font:500 .75rem var(--ui);background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:0 7px;line-height:18px;color:var(--muted)}
+.tnv-tabs .cnt:empty{display:none}
+@media (max-width:640px){.tnv-tabs .tw{flex:1;margin-right:0}.tnv-card .tnv-tabs [role=tab]{flex:1;justify-content:center;padding:10px 6px;font-size:.88rem;white-space:normal;text-align:center}.tnv-tabs .cnt{display:none}}
+/* Máy dùng DhammaKey: nội dung tab thứ hai */
+.tnv-dev-hd{display:flex;justify-content:flex-end}
 .tnv-dev-at{font:400 .82rem var(--ui);color:var(--muted)}
 .tnv-card .tnv-dev-p{font-size:.88rem;color:var(--muted);margin:6px 0 14px}
 .tnv-dev-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
