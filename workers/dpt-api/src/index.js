@@ -15,6 +15,7 @@ import {
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
+import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 
 const PREFIX = '/api/dpt';
 
@@ -49,6 +50,7 @@ async function route(request, env) {
   // Đọc công khai, không cần đăng nhập.
   if (method === 'GET' && path === '/health') return json({ ok: true, phase });
   if (method === 'GET' && path === '/corrections') return corrections(url, env);
+  if (method === 'GET' && path === '/tu-dien/da-nhan') return daNhan(url, env);
   if (method === 'GET' && path === '/me') {
     const me = await currentUser(request, env, now);
     return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
@@ -93,6 +95,11 @@ async function route(request, env) {
   if ((m = path.match(/^\/tasks\/(\d+)\/submit$/))) return submitTask(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/tasks\/(\d+)\/release$/))) return releaseTask(env, me, Number(m[1]), now);
   if (path === '/reviews/next') return nextReview(env, me);
+  // Góp bổ sung từ điển tên riêng (src/tu-dien.js).
+  if (path === '/tu-dien/gop') return gop(env, me, body, now);
+  if (path === '/tu-dien/cua-toi') return cuaToi(env, me, now);
+  if (path === '/tu-dien/cho') return hangCho(env, me, body, now);
+  if ((m = path.match(/^\/tu-dien\/(\d+)\/xet$/))) return xet(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/reviews\/(\d+)$/))) return decideReview(env, me, Number(m[1]), body, now);
 
   if (me.role !== 'quan_tri') return fail(403, 'admin_only');
@@ -171,7 +178,8 @@ async function currentUser(request, env, now) {
   if (!raw || raw.length > 100) return null;
   const idHash = await sha256(raw);
   const row = await env.DB.prepare(
-    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite, v.focus_sutta
+    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite, v.focus_sutta,
+            v.duyet_tu_dien, v.gop_tam_dung
        FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
   if (!row || row.expires_at < now || row.status === 'locked') return null;
   if (now - row.refreshed_at > LIMITS.sessionRefreshMs) {   // gia hạn khi đang dùng, tối đa một lần mỗi ngày
@@ -183,7 +191,7 @@ async function currentUser(request, env, now) {
 
 function publicMe(me, phase) {
   return { id: me.id, name: me.display_name, role: me.role, status: me.status,
-    can_invite: !!me.can_invite && canInvite(me.role, phase) };
+    can_invite: !!me.can_invite && canInvite(me.role, phase), can_dict: canReviewDict(me), gop_paused: !!me.gop_tam_dung };
 }
 
 async function login(request, env, body, now) {
@@ -669,7 +677,7 @@ async function checkAccuracy(env, volunteerId, now) {
 
 async function overview(env, now) {
   const vols = (await env.DB.prepare(
-    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at FROM volunteers ORDER BY id').all()).results;
+    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at, duyet_tu_dien, gop_tam_dung FROM volunteers ORDER BY id').all()).results;
   const decided = (await env.DB.prepare(
     "SELECT volunteer_id, status, reviewed_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
   const byVol = new Map();
@@ -691,6 +699,7 @@ async function overview(env, now) {
     // Khung Liên hệ: chỉ số đếm (thư đã về contact@); lien_he_unmailed > 0 nghĩa là có thư chưa chuyển được.
     lien_he_week: await q('SELECT COUNT(*) AS n FROM lien_he WHERE created_at > ?', week),
     lien_he_unmailed: await q('SELECT COUNT(*) AS n FROM lien_he WHERE mailed = 0'),
+    tu_dien_cho: await q("SELECT COUNT(*) AS n FROM tu_dien_de_xuat WHERE status = 'cho'"),
   };
   const flags = (await env.DB.prepare(
     `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
@@ -718,6 +727,9 @@ async function adminVolunteer(env, me, id, body, now) {
     case 'allow_invite': await set('UPDATE volunteers SET can_invite = 1 WHERE id = ?', id); break;
     case 'stop_invite': await set('UPDATE volunteers SET can_invite = 0 WHERE id = ?', id); break;
     case 'lock': await lockVolunteer(env, v, body.reason, now); break;
+    case 'grant_dict': await set("UPDATE volunteers SET duyet_tu_dien = 1 WHERE id = ? AND status = 'active'", id); break;
+    case 'revoke_dict': await set('UPDATE volunteers SET duyet_tu_dien = 0 WHERE id = ?', id); break;
+    case 'unpause_gop': await set('UPDATE volunteers SET gop_tam_dung = 0 WHERE id = ?', id); break;
     default: return fail(400, 'bad_action');
   }
   return json({ ok: true });

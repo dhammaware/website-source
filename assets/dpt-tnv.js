@@ -66,7 +66,7 @@
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
       their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
       accept: 'Giữ', return: 'Hoàn lại', inv_h: 'Mời người cùng làm', inv_p: 'Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người bạn mời làm được ngay.',
-      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', adm_h: 'Quản trị', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
+      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', dict_grant: 'Giao duyệt từ điển', dict_revoke: 'Thôi duyệt từ điển', gop_unpause: 'Mở lại nút góp', adm_h: 'Quản trị', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
       adm_flags: 'Điều cần xem', adm_vols: 'Tình nguyện viên', role: 'Vai trò', status: 'Trạng thái', kept: 'Giữ', acc: 'Chính xác',
       none: '(chưa có)', resolve: 'Đã xem', promote: 'Nâng lên kiểm duyệt', demote: 'Về rà soát', pause: 'Tạm dừng', unpause: 'Cho làm lại',
       lock: 'Khoá', lock_ask: 'Lý do khoá: gõ 1 = người ấy yêu cầu, 2 = làm hỏng có chủ ý, 3 = khác', lock_sure: 'Khoá tài khoản này? Email sẽ bị xoá, tên trong lịch sử giữ nguyên.',
@@ -76,7 +76,7 @@
       states: { active: 'đang làm', paused: 'tạm dừng', locked: 'đã khoá', trial: 'chờ bài thử' },
       dec: { keep: 'giữ nguyên', change: 'cần sửa' },
       prog: { today: 'Hôm nay', kept: 'Đã được giữ', pending: 'Chờ kiểm lượt hai' },
-      st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại' },
+      st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại', tu_dien_cho: 'Đề xuất từ điển chờ duyệt' },
       who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
       sent: 'Nếu email có trong danh sách, link đăng nhập đã được gửi. Xin xem hộp thư (cả mục thư rác).',
       reg_sent: 'Đã ghi nhận. Link đăng nhập đã được gửi tới email của bạn.',
@@ -158,7 +158,7 @@
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
       their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
       accept: 'Keep', return: 'Send back', inv_h: 'Invite someone', inv_p: 'Each link works once and expires after 7 days. The person you invite can start right away.',
-      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', adm_h: 'Administration', adm_elig: 'Eligible to become checkers (K16)',
+      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', dict_grant: 'Allow dictionary review', dict_revoke: 'Stop dictionary review', gop_unpause: 'Re-enable suggestions', adm_h: 'Administration', adm_elig: 'Eligible to become checkers (K16)',
       adm_flags: 'To look at', adm_vols: 'Volunteers', role: 'Role', status: 'Status', kept: 'Kept', acc: 'Accuracy',
       none: '(none)', resolve: 'Seen', promote: 'Make checker', demote: 'Back to reviewer', pause: 'Pause', unpause: 'Resume',
       lock: 'Lock', lock_ask: 'Reason: type 1 = they asked, 2 = deliberate damage, 3 = other', lock_sure: 'Lock this account? The email is deleted; the name in the history stays.',
@@ -168,7 +168,7 @@
       states: { active: 'active', paused: 'paused', locked: 'locked', trial: 'awaiting test' },
       dec: { keep: 'keep as is', change: 'needs fixing' },
       prog: { today: 'Today', kept: 'Kept', pending: 'Awaiting second check' },
-      st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left' },
+      st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left', tu_dien_cho: 'Dictionary suggestions waiting' },
       who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
       sent: 'If the email is on the list, a sign-in link has been sent. Please check your inbox (and spam).',
       reg_sent: 'Done. A sign-in link has been sent to your email.',
@@ -377,6 +377,7 @@
     if (me.role === 'kiem_duyet' || me.role === 'quan_tri') { show('v-review'); loadReview(); }
     if (me.can_invite) { show('v-invite'); loadInvites(); }
     if (me.role === 'quan_tri') { show('v-admin'); loadAdmin(); }
+    if (window.dptTuDien) window.dptTuDien.render();
   }
 
   async function showRegister(byInvite) {
@@ -827,6 +828,9 @@
         if (v.status === 'paused') td.append(button(L().unpause, () => act(v.id, 'unpause')));
         else td.append(button(L().pause, () => act(v.id, 'pause')));
         td.append(button(v.can_invite ? L().stop_invite : L().allow_invite, () => act(v.id, v.can_invite ? 'stop_invite' : 'allow_invite')));
+        // Góp từ điển (assets/dpt-tu-dien.js): giao hoặc thôi quyền duyệt; mở lại nút góp khi bị tạm khoá.
+        if (v.status === 'active') td.append(button(v.duyet_tu_dien ? L().dict_revoke : L().dict_grant, () => act(v.id, v.duyet_tu_dien ? 'revoke_dict' : 'grant_dict')), infoBtn('dict_grant'));
+        if (v.gop_tam_dung) td.append(button(L().gop_unpause, () => act(v.id, 'unpause_gop')), infoBtn('gop_unpause'));
         td.append(button(L().lock, () => {
           const r = prompt(L().lock_ask, '1'); if (!r) return;
           if (!confirm(L().lock_sure)) return;
@@ -836,6 +840,10 @@
       tr.append(td); tb.append(tr);
     }
   }
+
+  // Cho assets/dpt-tu-dien.js (góp và duyệt từ điển) dùng chung máy gọi, người đăng nhập, hàng đang làm, ngôn ngữ.
+  window.dptTnv = { api, demo: DEMO, me: () => me, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin(),
+    info: (key) => infoBtn(key), addTips: (vi, en) => { Object.assign(T.vi.tips, vi); Object.assign(T.en.tips, en); } };
 
   // ---- Biểu tượng (i): rê chuột hoặc chạm thì hiện hướng dẫn (Sư dặn 02/12/2026); chữ đưa vào bằng textContent ----
   function infoBtn(key) {
