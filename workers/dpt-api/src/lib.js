@@ -98,9 +98,9 @@ export async function verifyTurnstile(env, token, ip) {
 
 // Gửi thư qua Brevo từ noreply@dhammaware.org. Chạy thử cục bộ (DEV_MODE=1, không có khoá) thì trả lại nội dung
 // để kiểm thử đọc được link, không gửi đi đâu.
-export async function sendMail(env, to, subject, text, replyTo) {
+export async function sendMail(env, to, subject, text, replyTo, html) {
   if (!env.BREVO_API_KEY) {
-    if (env.DEV_MODE === '1') return { dev: true, subject, text };
+    if (env.DEV_MODE === '1') return { dev: true, subject, text, html };
     throw new HttpError(503, 'mail_not_configured');
   }
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -109,12 +109,28 @@ export async function sendMail(env, to, subject, text, replyTo) {
     body: JSON.stringify({
       sender: { name: 'DhammaWare', email: env.MAIL_FROM || 'noreply@dhammaware.org' },
       to: [{ email: to }],
-      subject, textContent: text,
+      subject, textContent: text, ...(html ? { htmlContent: html } : {}),
       ...(replyTo ? { replyTo: { email: replyTo } } : {}),
     }),
   });
   if (!r.ok) { console.log('mail_failed', r.status); throw new HttpError(502, 'mail_failed'); }
   return { sent: true };
+}
+
+// Thư có nút bấm lớn (Sư dặn 04/12/2026: thư phải nói rõ "bấm là vào việc", nút lớn). Bản chữ thường vẫn gửi kèm.
+// paras: các đoạn chữ thường (sẽ được thoát HTML); button: { href, label }; foot: dòng nhỏ cuối thư.
+export function mailHtml({ title, paras = [], button, after = [], foot = '' }) {
+  const e = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const p = (x) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#1F2328">${e(x)}</p>`;
+  const btn = button ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 22px"><tr><td style="border-radius:8px;background:#1F883D">
+<a href="${e(button.href)}" style="display:inline-block;padding:16px 34px;font-size:19px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px;border:1px solid #1A7F37">${e(button.label)}</a></td></tr></table>` : '';
+  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title></head>
+<body style="margin:0;padding:0;background:#F6F8FA"><div style="max-width:560px;margin:0 auto;padding:28px 18px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<div style="background:#FFFFFF;border:1px solid #D1D9E0;border-radius:8px;padding:26px 24px">
+<p style="margin:0 0 18px;font-family:Georgia,serif;font-size:22px;font-weight:600"><span style="color:#4B1E3F">Dhamma</span><span style="color:#8C5A7C">Pāṭha</span></p>
+<h1 style="margin:0 0 14px;font-size:22px;line-height:1.35;color:#1F2328">${e(title)}</h1>
+${paras.map(p).join('\n')}${btn}${after.map((x) => `<p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:#59636E">${e(x)}</p>`).join('\n')}
+</div>${foot ? `<p style="margin:16px 4px 0;font-size:13px;line-height:1.5;color:#59636E">${e(foot)}</p>` : ''}</div></body></html>`;
 }
 
 export function clip(s, max) {
