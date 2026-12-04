@@ -11,7 +11,7 @@ import {
 } from './lib.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
-  canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS,
+  canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS, checkGhepLoi, GHEP_LOI_DAY,
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
@@ -98,6 +98,7 @@ async function route(request, env) {
   let m;
   if ((m = path.match(/^\/tasks\/(\d+)\/submit$/))) return submitTask(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/tasks\/(\d+)\/release$/))) return releaseTask(env, me, Number(m[1]), now);
+  if ((m = path.match(/^\/tasks\/(\d+)\/ghep-loi$/))) return ghepLoi(env, me, Number(m[1]), body, now);
   if (path === '/reviews/next') return nextReview(env, me);
   // Góp bổ sung từ điển tên riêng (src/tu-dien.js).
   if (path === '/tu-dien/gop') return gop(env, me, body, now);
@@ -108,6 +109,8 @@ async function route(request, env) {
 
   if (me.role !== 'quan_tri') return fail(403, 'admin_only');
   if (path === '/admin/overview') return json({ ok: true, ...(await overview(env, now)) });
+  if (path === '/admin/ghep-loi') return adminGhepLoi(env);
+  if ((m = path.match(/^\/admin\/ghep-loi\/(\d+)$/))) return adminGhepLoiXet(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/volunteers\/(\d+)$/))) return adminVolunteer(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/flags\/(\d+)\/resolve$/))) {
     await env.DB.prepare('UPDATE flags SET resolved_at = ? WHERE id = ? AND resolved_at IS NULL').bind(now, Number(m[1])).run();
@@ -150,9 +153,10 @@ export async function lienHe(request, env, body, now) {
   }
   if (mailed) await env.DB.prepare('UPDATE lien_he SET mailed = 1 WHERE id = ?').bind(row.id).run();
   // Mở tự đăng ký (PHASE "D"): gửi ngay thư mời vào việc cho chính người này, không chờ ai duyệt.
-  let dev = null;
-  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) dev = (await moiVaoViec(env, now, e.email)).dev;
-  return json({ ok: true, ...(dev ? { dev } : {}) });
+  // Thư không gửi được thì nói thật với người bấm (cron mỗi giờ sẽ thử lại), không báo "đã gửi" suông.
+  let dev = null, invFailed = false;
+  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) { const m = await moiVaoViec(env, now, e.email); dev = m.dev; invFailed = m.failed > 0; }
+  return json({ ok: true, ...(invFailed ? { invite_failed: true } : {}), ...(dev ? { dev } : {}) });
 }
 
 // Thư "Mời vào việc" (Sư dặn 04/12/2026: "những người đã gửi đăng ký rồi thì tự động có hiệu lực"; "vào việc ngay
@@ -168,7 +172,7 @@ export async function moiVaoViec(env, now, onlyEmail) {
       WHERE ${onlyEmail ? 'l.email = ?' : `l.invited_at IS NULL
         AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)`}
       GROUP BY l.email ORDER BY MIN(l.created_at) LIMIT 50`).bind(...(onlyEmail ? [onlyEmail] : [])).all()).results;
-  let sent = 0;
+  let sent = 0, failed = 0;
   for (const r of rows) {
     // Nút trong thư mở thẳng bước chọn tên rồi vào bài thử, không phải đăng nhập lại (7 ngày, dùng một lần).
     const token = await newStartToken(env, r.email, r.display_name, now, LIMITS.moiTokenTtlMs);
@@ -195,12 +199,13 @@ export async function moiVaoViec(env, now, onlyEmail) {
       if (m.dev) dev = { link };
     } catch (err) {
       console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
+      failed++;
       continue;
     }
     await env.DB.prepare('UPDATE lien_he SET invited_at = ? WHERE email = ? AND invited_at IS NULL').bind(now, r.email).run();
     sent++;
   }
-  return { sent, dev };
+  return { sent, failed, dev };
 }
 
 // ---------- Nút "Có giúp ích không?" ----------
@@ -634,6 +639,8 @@ async function nextTask(env, me, now, skipRaw) {
   // Các việc người này vừa bấm "Để người khác xem" trong phiên trình duyệt (tối đa 50), để không nhận lại ngay.
   const skip = Array.isArray(skipRaw) ? skipRaw.filter(Number.isInteger).slice(0, 50) : [];
   const skipSql = skip.length ? ` AND id NOT IN (${skip.map(() => '?').join(',')})` : '';
+  // Hàng đã báo ghép lệch (đang chờ hoặc đã nhận) không hiện cho ai; hàng người này báo thì không hiện lại cho người ấy.
+  const ghepSql = " AND id NOT IN (SELECT task_id FROM ghep_loi WHERE volunteer_id = ? OR trang_thai IN ('cho','nhan'))";
   const held = await env.DB.prepare("SELECT * FROM tasks WHERE status = 'claimed' AND claimed_by = ? AND claim_expires > ? LIMIT 1")
     .bind(me.id, now).first();
   if (held) return json({ ok: true, task: taskView(held) });
@@ -643,12 +650,12 @@ async function nextTask(env, me, now, skipRaw) {
   let focus = me.focus_sutta || null;
   for (let tries = 0; tries < 3; tries++) {
     const where = `(status = 'open' OR (status = 'claimed' AND claim_expires < ?))
-          AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${skipSql}`;
+          AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${ghepSql}${skipSql}`;
     let cands = focus ? await env.DB.prepare(`SELECT id FROM tasks WHERE sutta = ? AND ${where} ORDER BY row_no LIMIT 5`)
-      .bind(focus, now, me.id, ...skip).all() : null;
+      .bind(focus, now, me.id, me.id, ...skip).all() : null;
     if (!cands || !cands.results.length) {
       focus = null;
-      cands = await env.DB.prepare(`SELECT id FROM tasks WHERE ${where} ORDER BY priority DESC, id LIMIT 5`).bind(now, me.id, ...skip).all();
+      cands = await env.DB.prepare(`SELECT id FROM tasks WHERE ${where} ORDER BY priority DESC, id LIMIT 5`).bind(now, me.id, me.id, ...skip).all();
     }
     if (!cands.results.length) return json({ ok: true, task: null });
     for (const c of cands.results) {
@@ -744,6 +751,55 @@ async function submitTask(env, me, id, body, now) {
   if (!t) return fail(409, 'not_claimed');
   await env.DB.prepare('INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(id, me.id, decision, decision === 'change' ? proposal : null, note, now).run();
+  return json({ ok: true });
+}
+
+// ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
+// Người rà báo "câu Việt không ứng với câu Pāli của hàng này": hàng rời hàng việc của người báo và chờ Quản trị.
+// Không đổi chữ cột 2, cột 3. Không tính vào tỉ lệ đúng/sai.
+async function ghepLoi(env, me, id, body, now) {
+  const c = checkGhepLoi(body);
+  if (!c.ok) return fail(400, c.code);
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE volunteer_id = ? AND created_at >= ?')
+    .bind(me.id, vnDayStart(now)).first();
+  if ((n?.n || 0) >= GHEP_LOI_DAY) return fail(429, 'ghep_loi_daily_cap');
+  const t = await env.DB.prepare(
+    "UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND status = 'claimed' AND claimed_by = ? RETURNING id")
+    .bind(now, id, me.id).first();
+  if (!t) return fail(409, 'not_claimed');
+  await env.DB.prepare('INSERT INTO ghep_loi (task_id, volunteer_id, kieu, ghi_chu, trang_thai, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, me.id, c.kieu, c.ghi, 'cho', now).run();
+  return json({ ok: true });
+}
+// Quản trị: các hàng đang chờ hoặc đã nhận, gom theo hàng; tên người báo chỉ cho Quản trị xem.
+async function adminGhepLoi(env) {
+  const rows = (await env.DB.prepare(
+    `SELECT g.task_id, g.kieu, g.ghi_chu, g.trang_thai, g.created_at, t.sutta, t.row_label, t.pali, t.vi, t.machine_note,
+            v.display_name AS name
+       FROM ghep_loi g JOIN tasks t ON t.id = g.task_id JOIN volunteers v ON v.id = g.volunteer_id
+      WHERE g.trang_thai IN ('cho','nhan') ORDER BY g.created_at DESC LIMIT 300`).all()).results;
+  const byTask = new Map();
+  for (const r of rows) {
+    let it = byTask.get(r.task_id);
+    if (!it) {
+      it = { task_id: r.task_id, sutta: r.sutta, row: r.row_label, pali: r.pali, vi: r.vi, note: r.machine_note,
+        trang_thai: r.trang_thai, last_at: r.created_at, reports: [] };
+      byTask.set(r.task_id, it);
+    }
+    it.reports.push({ kieu: r.kieu, ghi_chu: r.ghi_chu, name: r.name, at: r.created_at });
+  }
+  const items = [...byTask.values()];
+  return json({ ok: true, cho: items.filter(i => i.trang_thai === 'cho').length, items });
+}
+// Quản trị "nhận" (ghi để ghép lại, hàng vẫn ngoài hàng việc) hoặc "tra" (hàng về hàng việc).
+async function adminGhepLoiXet(env, me, taskId, body, now) {
+  const kq = body && body.ket_qua;
+  if (kq !== 'nhan' && kq !== 'tra') return fail(400, 'bad_result');
+  const r = await env.DB.prepare(
+    "UPDATE ghep_loi SET trang_thai = ?, reviewer_id = ?, reviewed_at = ? WHERE task_id = ? AND trang_thai IN ('cho','nhan') RETURNING id")
+    .bind(kq, me.id, now, taskId).all();
+  if (!r.results.length) return fail(409, 'already_decided');
+  if (kq === 'tra') await env.DB.prepare("UPDATE tasks SET status = 'open', updated_at = ? WHERE id = ? AND status = 'open'").bind(now, taskId).run();
   return json({ ok: true });
 }
 

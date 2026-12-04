@@ -5,7 +5,7 @@
 """Ca kiểm thử bộ rà chữ DhammaPāṭha (chữ ghép, tên tách gạch nối, lỗi gõ, từ điển tên riêng).
 
   python3 tools/dpt/test_fix_words.py
-Chữ trong các ca lấy từ trang thật (AN 1.235–247, AN 10.24, SN 36.21, MN 82, AN 5.34, AN 10.89, DN 14, MN 87).
+Chữ trong các ca lấy từ trang thật (AN 1.235–247, AN 10.24, SN 36.21, MN 82, AN 5.34, AN 10.89, DN 14, MN 87, AN 5.201, DN 23, MN 63, MN 78, MN 152, SN 55.6).
 """
 import collections, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +117,44 @@ class KhongLotImLang(unittest.TestCase):
     def test_ten_gan_giong_duoc_danh_dau(self):  # trước đây im lặng: Vāsaṭṭha không khớp chữ Pāli nào
         _, log = run("vāseṭṭha vāseṭṭho", "Này Vāsaṭṭha")
         self.assertIn("Vāsaṭṭha", flagged(log))
+
+class TheoBai(unittest.TestCase):
+    """Sư dặn 04/12/2026: tên riêng, địa danh sửa theo gốc chữ Pāli của chính bài, xét ngữ pháp."""
+    def setUp(self):
+        F.TD.clear(); F.COMMON.clear(); F.PDF.clear()
+        for v in ("Kimbila", "Pasariya", "Upamanna", "Samanamandika", "Thapataye", "Setavyà", "Màlunkyàputta"):
+            F.TD[F.td_key(v)] = {"viet": v, "pali": "", "trang_thai": "theo-bai"}
+
+    def test_kimbila_theo_ban_pali(self):        # AN 5.201: bản Pāli viết kimila
+        _, log = run("āyasmā kimilo bhagavantaṁ etadavoca", "Tôn giả Kimbila bạch Thế Tôn")
+        self.assertIn(("Kimbila", "Kimila"), fixed(log))
+
+    def test_giong_cai_giu_a_dai(self):          # DN 23: setabyā là giống cái, người dịch ghi Setavyà
+        _, log = run("setabyā uttarena setabyāyaṁ viharati", "phía bắc Setavyà")
+        self.assertIn(("Setavyà", "Setabyā"), fixed(log))
+
+    def test_bo_am_m_va_dau(self):               # MN 63
+        _, log = run("āyasmato mālukyaputtassa", "Tôn giả Màlunkyàputta")
+        self.assertIn(("Màlunkyàputta", "Mālukyaputta"), fixed(log))
+
+    def test_phan_truoc_chu_ghep(self):          # MN 78: samaṇamuṇḍikāputto
+        F.PDF.update({"putto"})
+        _, log = run("uggāhamāno samaṇamuṇḍikāputto", "Uggahamana Samanamandika")
+        self.assertIn(("Samanamandika", "Samaṇamuṇḍika"), fixed(log))
+
+    def test_dong_tu_khong_phai_ten(self):       # MN 152: pasāreyya là động từ
+        _, log = run("bāhaṁ pasāreyya", "Pasariya")
+        self.assertNotIn("Pasariya", {t for t, _ in fixed(log)})
+        self.assertIn("Pasariya", flagged(log))
+
+    def test_doi_phu_am_xa_khong_sua(self):      # upapanno không phải Upamanna (chữ thường gặp ở nhiều bài)
+        F.PDF.update({"upapanno": 300, "upapanna": 300})
+        _, log = run("upapanno hoti upapannā", "Upamanna")
+        self.assertNotIn("Upamanna", {t for t, _ in fixed(log)})
+
+    def test_so_nhieu_goc_i(self):               # SN 55.6: thapatayo (thợ mộc) không ra Thapataya
+        _, log = run("isidattapurāṇā thapatayo", "Thapataye")
+        self.assertNotIn("Thapataye", {t for t, _ in fixed(log)})
 
 class ChayLai(unittest.TestCase):
     def setUp(self): F.TD.clear(); F.COMMON.clear()
