@@ -17,8 +17,9 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261202m">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261204s">
-<link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261204b">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261204x">
+<link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261204h">
+<link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261204b">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -26,7 +27,10 @@
 <a href="/dpt/" aria-label="DhammaPāṭha"><img class="only-light" src="/assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="only-dark" src="/assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"></a>
 <span class="tnv-sp"></span>
 <button type="button" class="tnv-link" id="lang">English</button>
-<button type="button" class="tnv-link" id="logout" hidden data-t="logout">Đăng xuất</button>
+<span class="tnv-user" id="user" hidden>
+<button type="button" class="tnv-userbtn" id="user-btn" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg><span class="nm" id="user-nm"></span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+<div class="tnv-usermenu" id="user-menu" hidden><div class="hd"><b id="user-full"></b><span id="user-role"></span></div><div class="it"><button type="button" id="logout" data-t="logout">Đăng xuất</button></div></div>
+</span>
 </div></header>
 
 <main class="tnv"><div class="tnv-in">
@@ -40,13 +44,13 @@
 <ol class="tnv-path">
 <li class="now"><span class="n">1</span><span><b data-t="j1_h">Nhận lời mời</b><button type="button" class="tnv-i" data-i="j1" aria-label="Hướng dẫn">i</button><small data-t="j1_s">Liên kết mời, hoặc liên hệ để tham gia</small></span></li>
 <li><span class="n">2</span><span><b data-t="j2_h">Đăng nhập</b><button type="button" class="tnv-i" data-i="j2" aria-label="Hướng dẫn">i</button><small data-t="j2_s">Google, Yahoo, Facebook hoặc liên kết qua email; không mật khẩu</small></span></li>
-<li><span class="n">3</span><span><b data-t="j3_h">Bài thử</b><button type="button" class="tnv-i" data-i="j3" aria-label="Hướng dẫn">i</button><small data-t="j3_s">10 hàng, đúng 8 là đạt</small></span></li>
+<li><span class="n">3</span><span><b data-t="j3_h">Bài thử rà soát</b><button type="button" class="tnv-i" data-i="j3" aria-label="Hướng dẫn">i</button><small data-t="j3_s">10 hàng như việc thật, đúng 8 là đạt</small></span></li>
 <li><span class="n">4</span><span><b data-t="j4_h">Vào việc</b><button type="button" class="tnv-i" data-i="j4" aria-label="Hướng dẫn">i</button><small data-t="j4_s">Ba hàng tập, rồi việc thật</small></span></li>
 </ol>
 <div id="join-contact" data-lien-he-box hidden>
 <h3 data-t="contact_h">Chưa có lời mời</h3>
 <p class="tnv-small" data-t="contact_p">Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.</p>
-<p class="tnv-contact"><a class="btn" id="contact-btn" data-lien-he href="mailto:contact@dhammaware.org" data-t="contact_btn">Liên hệ để tham gia</a> <a class="tnv-letter" href="/dpt/thu-moi/" data-t="letter">Đọc thư mời</a></p>
+<p class="tnv-contact"><a class="btn" id="contact-btn" data-lien-he data-lh-tip="open" href="mailto:contact@dhammaware.org" data-t="contact_btn">Liên hệ để tham gia</a> <a class="tnv-letter" href="/dpt/thu-moi/" data-t="letter" data-lh-tip="letter">Đọc thư mời</a></p>
 </div>
 </section>
 
@@ -80,13 +84,55 @@
 </form>
 </section>
 
-<!-- Bài thử (tự đăng ký) -->
-<section id="v-quiz" class="tnv-card" hidden>
-<h2 data-t="quiz_h">Bài thử</h2>
-<p data-t="quiz_p">Mười hàng kinh. Với mỗi hàng, chọn "Giữ nguyên" nếu chữ và cách ghép đã đúng, hoặc "Cần sửa". Đúng từ 8 hàng là bắt đầu làm việc được.</p>
-<form id="f-quiz"><ol id="quiz-items" class="tnv-quiz"></ol><button type="submit" class="btn" data-t="quiz_btn">Nộp bài</button></form>
+<!-- Bài thử rà soát (Sư duyệt mẫu 04/12/2026): cùng khung ba cột với việc thật, mỗi lần một hàng, có (i) ở mọi chỗ -->
+<section id="v-quiz" class="tnv-work" hidden>
+<div class="tnv-head"><h2><span data-t="quiz_h">Bài thử rà soát</span><button type="button" class="tnv-i" data-i="q_h" aria-label="Hướng dẫn">i</button></h2><span class="tnv-small" id="q-count"></span></div>
+<p class="tq-lead" data-t="quiz_p">Bài thử ngắn để làm quen việc rà soát bản dịch trước khi nhận kinh thật.</p>
+<ul class="tq-facts">
+<li data-t="q_f1">10 hàng đã có đáp án</li>
+<li data-t="q_f2">Đúng từ 8 hàng thì được rà soát kinh thật</li>
+<li data-t="q_f3">Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần</li>
+<li><span data-t="q_f4">Bài thử không gửi gì vào kho kinh</span><button type="button" class="tnv-i" data-i="q_priv" aria-label="Hướng dẫn">i</button></li>
+</ul>
+<details class="tq-ex" id="q-ex" open>
+<summary><span data-t="q_ex_h">Hai hàng mẫu đã làm sẵn</span><button type="button" class="tnv-i" data-i="q_ex" aria-label="Hướng dẫn">i</button></summary>
+<div class="tq-ex-in">
+<div><b class="k" data-t="q_ex_ok">Hàng đúng · chọn "Đồng ý bản máy"</b>
+<p class="tnv-text" lang="pi">Evaṁ me sutaṁ—</p>
+<p class="tnv-text" lang="vi">Như vầy tôi nghe.</p>
+<span data-t="q_ex_ok_t">Cột 3 giống cột 2, không có chữ máy nghi, câu Việt dịch đúng câu Pāli của hàng này.</span></div>
+<div><b class="k" data-t="q_ex_fix">Hàng còn lỗi · chọn "Sửa bản máy"</b>
+<p class="tnv-text" lang="vi">… khi mang áo <span class="fq">Sanghati</span> (Tăng già lê), mang bát, mang y …</p>
+<span data-t="q_ex_fix_t">Cột 1 viết saṅghāṭi, nên sửa thành Saṅghāṭi. Chỉ sửa tên ấy, lời dịch của Hòa thượng giữ nguyên.</span></div>
+</div>
+</details>
+<p class="tnv-small tq-prog"><span data-t="q_prog">Tiến độ bài thử</span><button type="button" class="tnv-i" data-i="q_dots" aria-label="Hướng dẫn">i</button></p>
+<ol class="tq-dots" id="q-dots"></ol>
+<div id="qtask" class="tnv-box">
+<div class="tnv-box-h"><span id="q-title"></span><span class="badge warn" data-t="q_tag">Thử</span></div>
+<p class="tnv-why" id="q-why" hidden><b data-t="q_why">Máy nghi chữ:</b> <span id="q-note"></span><button type="button" class="tnv-i" data-i="q_why" aria-label="Hướng dẫn">i</button></p>
+<div class="tnv-legend"><b data-t="lg_h">Chú giải màu</b><button type="button" class="tnv-i" data-i="lg" aria-label="Hướng dẫn">i</button><span><span class="lg r" data-t="lg_r">⚠ gạch sóng đỏ</span> <span data-t="lg_r_s">nghi lỗi, cần xem</span></span><span><span class="lg y" data-t="lg_y">nền vàng</span> <span data-t="lg_y_s">lưu ý, giữ nguyên</span></span><span><span class="lg g" data-t="lg_g">✓ nền xanh</span> <span data-t="lg_g_s">máy đã sửa</span></span></div>
+<div class="tnv-pair tnv-3">
+<div class="c1"><div class="col-h"><span class="num">1</span><span data-t="c1_h">Cột 1 · Pāli</span><span class="col-tag" data-t="tg1">Đối chiếu · chỉ đọc</span><button type="button" class="tnv-i" data-i="c1" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="pi" id="q-pali"></p><div class="col-ft" data-t="noedit">Không sửa</div></div>
+<div class="c2"><div class="col-h"><span class="num">2</span><span data-t="c2_h">Cột 2 · bản dịch HT Thích Minh Châu</span><span class="col-tag" data-t="tg2">Bản gốc · chỉ đọc</span><button type="button" class="tnv-i" data-i="c2" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="q-vi"></p><div class="col-ft" data-t="noedit">Không sửa</div></div>
+<div class="c3"><div class="col-h"><span class="num">3</span><span data-t="q_c3_h">Cột 3 · bản máy</span><span class="col-tag" data-t="tg3">✎ Việc của bạn</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="q-c3"></p><div class="col-ft" id="q-cnt"></div></div>
+</div>
+<form id="f-quiz">
+<fieldset class="tnv-choice"><legend><span class="num">3</span><span data-t="decide">Bản máy ở cột 3 đã đúng chưa?</span><button type="button" class="tnv-i" data-i="decide" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-opts">
+<label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Đồng ý bản máy</b><small data-t="keep_s">Cột 3 không còn lỗi chữ, đúng hàng</small></span><kbd>1</kbd></label>
+<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Sửa bản máy</b><small data-t="change_s">Sửa thẳng trên chữ cột 3 đã điền sẵn</small></span><kbd>2</kbd></label>
+</div>
+</fieldset>
+<div id="q-prop-wrap" hidden>
+<label><span data-t="q_proposal">Sửa trên cột 3 (đã điền sẵn)</span><textarea name="proposal" rows="4" maxlength="2000" lang="vi" class="tnv-pi"></textarea></label>
+<p class="tnv-small" data-t="q_scope">Chỉ sửa lỗi chữ (chính tả, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.</p>
+<div class="tnv-diff" id="q-diff" hidden></div>
+</div>
+<div class="tnv-act"><button type="submit" class="btn" id="q-send" disabled></button><button type="button" class="btn btn-2" id="q-back"></button><button type="button" class="tnv-i" data-i="q_send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="q_keys">Phím 1, 2 để chọn · Ctrl+Enter để sang hàng sau</span></div>
+</form>
+</div>
 </section>
-
 <!-- Làm việc (giao diện 2.0, Sư duyệt mẫu 02/12/2026): tiến độ một dòng, hướng dẫn ba bước cho người mới, cặp câu là điểm nhấn -->
 <section id="v-work" class="tnv-work" hidden>
 <div class="tnv-head"><h2 data-t="work_h">Việc của bạn</h2><button type="button" class="btn btn-2 btn-s" id="practice-again" data-t="pr_again" hidden>Làm lại hàng tập</button></div>
@@ -131,10 +177,11 @@
 <div id="task" class="tnv-box" hidden>
 <div class="tnv-box-h"><span><a id="t-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="t-row"></span></span><span class="badge warn" id="t-kind"></span></div>
 <p class="tnv-why" id="t-why"><b data-t="why">Vì sao máy đưa hàng này:</b> <span id="t-note"></span><button type="button" class="tnv-i" data-i="why" aria-label="Hướng dẫn">i</button></p>
+<div class="tnv-legend"><b data-t="lg_h">Chú giải màu</b><button type="button" class="tnv-i" data-i="lg" aria-label="Hướng dẫn">i</button><span><span class="lg r" data-t="lg_r">⚠ gạch sóng đỏ</span> <span data-t="lg_r_s">nghi lỗi, cần xem</span></span><span><span class="lg y" data-t="lg_y">nền vàng</span> <span data-t="lg_y_s">lưu ý, giữ nguyên</span></span><span><span class="lg g" data-t="lg_g">✓ nền xanh</span> <span data-t="lg_g_s">máy đã sửa</span></span></div>
 <div class="tnv-pair tnv-3">
-<div class="c1"><div class="col-h"><span class="num">2</span><span data-t="c1_h">Cột 1 · Pāli, để đối chiếu</span><button type="button" class="tnv-i" data-i="c1" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="pi" id="t-pali"></p></div>
-<div class="c2"><div class="col-h"><span class="num">1</span><span data-t="c2_h">Cột 2 · bản dịch HT Thích Minh Châu</span><button type="button" class="tnv-i" data-i="c2" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-vi"></p></div>
-<div class="c3"><div class="col-h"><span class="num">1</span><span data-t="c3_h">Cột 3 · bản máy đã rà soát, việc của bạn</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-c3"></p></div>
+<div class="c1"><div class="col-h"><span class="num">1</span><span data-t="c1_h">Cột 1 · Pāli</span><span class="col-tag" data-t="tg1">Đối chiếu · chỉ đọc</span><button type="button" class="tnv-i" data-i="c1" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="pi" id="t-pali"></p><div class="col-ft" data-t="noedit">Không sửa</div></div>
+<div class="c2"><div class="col-h"><span class="num">2</span><span data-t="c2_h">Cột 2 · bản dịch HT Thích Minh Châu</span><span class="col-tag" data-t="tg2">Bản gốc · chỉ đọc</span><button type="button" class="tnv-i" data-i="c2" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-vi"></p><div class="col-ft" data-t="noedit">Không sửa</div></div>
+<div class="c3"><div class="col-h"><span class="num">3</span><span data-t="c3_h">Cột 3 · bản máy</span><span class="col-tag" data-t="tg3">✎ Việc của bạn</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-c3"></p><div class="col-ft" id="t-cnt"></div></div>
 </div>
 <form id="f-task">
 <fieldset class="tnv-choice"><legend><span class="num">3</span><span data-t="decide">Bản máy ở cột 3 đã đúng chưa?</span><button type="button" class="tnv-i" data-i="decide" aria-label="Hướng dẫn">i</button></legend>
@@ -217,7 +264,8 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261204s" defer></script>
-<script src="/assets/dpt-lien-he.js?v=20261204b" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261204x" defer></script>
+<script src="/assets/dpt-tu-dien.js?v=20261204b" defer></script>
+<script src="/assets/dpt-lien-he.js?v=20261204t" defer></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ data/dpt/ten-rieng.tsv:
   cho    máy chỉ thấy một tên Pāli gần giống (Vāsaṭṭha ~ vāseṭṭha, Kimbila ~ kimila): chờ Sư duyệt.
          Bộ rà chữ chỉ đánh dấu (gạch sóng) kèm gợi ý.
 Sư sửa cột trang_thai: duyet (sửa ở mọi bài), di-ban (dị bản của ấn bản khác: chỉ đánh dấu), giu (không đụng),
-có thể sửa cột pali, loai, ghi_chu. Chạy lại công cụ: dòng duyet, di-ban, giu và mọi dòng nguon=su giữ nguyên;
+có thể sửa cột pali, loai, ghi_chu. Chạy lại công cụ: dòng duyet, di-ban, giu và mọi dòng nguon=su hoặc gop giữ nguyên;
 chỉ dòng may, cho được làm mới.
 
   python3 tools/dpt/ten_rieng.py <kho website>
@@ -23,13 +23,14 @@ import fix_words as F
 
 COLS = ["viet", "pali", "loai", "trang_thai", "so_lan", "bai", "nguon", "ghi_chu"]
 KEEP = ("duyet", "di-ban", "giu")
+KEEP_SRC = ("su", "gop")   # su: Sư sửa tay; gop: tình nguyện viên góp, đã duyệt (tools/dpt/tu_dien_nhap.py)
 NOI = ("vana", "vane", "nagara", "gāma", "gama", "pabbata", "kūṭa", "kuta", "pura", "nadī", "nadi", "ārāma",
        "arama", "pokkharaṇī", "guhā", "dīpa", "nigama", "kaṭṭha", "tittha", "sālā", "vatī", "vatthī", "vatthi",
        "rājagaha", "kosala", "magadha", "kāsi", "vajjī", "malla", "aṅga", "kuru", "avanti", "ceti", "gandhāra")
 HEAD = ("# Từ điển tên riêng, địa danh cho bộ rà chữ DhammaPāṭha (tools/dpt/fix_words.py). Máy dựng bằng tools/dpt/ten_rieng.py.\n"
         "# trang_thai: duyet = Sư duyệt, sửa ở mọi bài | may = máy có bằng chứng chắc, sửa ở mọi bài | "
         "cho = gợi ý, chỉ đánh dấu | di-ban = dị bản của ấn bản khác, chỉ đánh dấu | giu = không đụng\n"
-        "# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su.\n")
+        "# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su | gop (tình nguyện viên góp, đã duyệt).\n")
 
 def guess_loai(p):
     p = p.lower()
@@ -99,7 +100,7 @@ def merge(path, rows):
         old = dict(F.TD)
     out = {}
     for key, r in old.items():
-        if r.get("trang_thai") in KEEP or r.get("nguon") == "su":
+        if r.get("trang_thai") in KEEP or r.get("nguon") in KEEP_SRC:
             out[key] = {c: r.get(c, "") for c in COLS}
     for key, r in rows.items():
         if key not in out: out[key] = r
