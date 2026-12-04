@@ -53,8 +53,8 @@
 .td-pill.duyet{background:var(--soft);color:var(--brand);border-color:var(--brand)}
 /* Kiểm duyệt */
 .td-filt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
-.td-filt button{font:400 .8rem var(--ui);color:var(--ink);padding:3px 10px;border-radius:12px;border:1px solid var(--line);background:var(--canvas);cursor:pointer}
-.td-filt button.on{background:var(--soft);border-color:var(--brand);color:var(--brand);font-weight:600}
+.td-filt button:not(.tnv-i){font:400 .8rem var(--ui);color:var(--ink);padding:3px 10px;border-radius:12px;border:1px solid var(--line);background:var(--canvas);cursor:pointer}
+.td-filt button.on:not(.tnv-i){background:var(--soft);border-color:var(--brand);color:var(--brand);font-weight:600}
 .td-body{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:200px}
 .td-list{border-right:1px solid var(--line);max-height:720px;overflow:auto}
 .td-it{display:block;width:100%;text-align:left;font:400 .86rem var(--ui);color:var(--ink);background:var(--surface);border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer}
@@ -96,3 +96,8 @@
   .td-arrow{display:none}
   .td-two{grid-template-columns:1fr}
 }
+.td-mh{font:600 .78rem var(--ui);color:var(--muted);margin-bottom:4px;display:flex;align-items:center}
+.td-selwrap{position:absolute;z-index:50;display:inline-flex;align-items:center;gap:2px}
+.td-selwrap .td-selbtn{position:static}
+.td-head .td-small{display:inline-flex;align-items:center}
+.td-filt .tnv-i{align-self:center}

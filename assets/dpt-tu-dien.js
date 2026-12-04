@@ -117,6 +117,56 @@
       },
     },
   };
+
+  // ---- Hướng dẫn (i) cho mọi chỗ người dùng thao tác (Sư dặn 04/12/2026, 08:13) ----
+  H().addTips({
+    td_what: 'Góp cách viết đúng của một tên riêng, địa danh. Đề xuất vào hàng chờ; người duyệt xem rồi mới đưa vào từ điển. Trang kinh chưa đổi gì cho tới khi được duyệt.',
+    td_viet: 'Chữ đúng như Hòa thượng viết ở cột 2, máy tự điền. Không sửa ô này.',
+    td_pali: 'Cách viết Pāli đúng của tên ấy, theo cột 1. Bấm vào một chữ ở cột 1 để lấy chữ ấy, rồi bỏ đuôi biến cách nếu có (mālukyaputtassa → Mālukyaputta).',
+    td_loai: 'Tên người, tên nơi chốn (làng, thành, sông, núi, tinh xá), hoặc khác. Chỉ để sắp xếp từ điển; không chắc thì để Người.',
+    td_viec: 'Sửa: máy đổi chữ này thành chữ Pāli ở mọi bài. Dị bản: ấn bản khác viết thế, máy chỉ gạch sóng. Giữ nguyên: không phải lỗi, máy thôi đánh dấu.',
+    td_note: 'Vì sao bạn chắc: chữ ở cột 1, bài khác cũng viết thế, từ điển nào ghi. Người duyệt đọc phần này trước.',
+    td_mach: 'Máy so trước: chữ Pāli có trong cột 1 của hàng này không, và từ điển đang ghi gì cho chữ ấy. Chỉ để bạn và người duyệt tham khảo; máy không tự chặn.',
+    td_send: 'Gửi đề xuất vào hàng chờ. Bạn vẫn làm tiếp hàng đang làm. Mỗi ngày góp được 10 đề xuất (30 khi đã có 30 việc được giữ).',
+    td_sel: 'Chữ máy chưa đánh dấu: bôi đen chữ ấy rồi bấm nút này để góp vào từ điển.',
+    td_mine: 'Các đề xuất bạn đã gửi. Chờ duyệt: chưa ai xem. Đã nhận: vào từ điển ở PR đêm ấy, Sư gộp thì trang kinh đổi. Chưa nhận: xem lời người duyệt bên dưới.',
+    td_left: 'Số đề xuất bạn còn gửi được hôm nay. Tính lại lúc 0 giờ (giờ Việt Nam).',
+    td_rv: 'Quản trị và người được giao duyệt từ điển xem từng đề xuất ở đây. Không ai duyệt được đề xuất của chính mình.',
+    td_filt: 'Chờ duyệt: chưa ai xét. Cần Quản trị: đụng dòng Sư đã quyết. Đã nhận: chờ PR đêm nay. Không nhận: đã từ chối trong 30 ngày qua.',
+    td_k: 'Máy so chữ Pāli với cột 1 của hàng, đo độ giống với chữ Việt khi bỏ dấu, và đếm số chỗ sẽ đổi nếu nhận.',
+    td_d: 'Dòng đang có trong tệp từ điển cho chữ Việt này: trạng thái, chữ Pāli, các bài có chữ ấy (bấm để mở).',
+    td_ctx: 'Hàng kinh nơi người góp thấy chữ này: cột Pāli và bản dịch, chữ được tô vàng.',
+    td_dec_pali: 'Chữ Pāli sẽ ghi vào từ điển. Sửa được nếu người góp viết chưa đúng.',
+    td_dec_st: 'duyet: máy sửa ở mọi bài. di-ban: chỉ gạch sóng kèm gợi ý. giu: không đụng chữ này nữa.',
+    td_reason: 'Lời ngắn cho người góp, hiện trong thẻ đề xuất của họ. Bấm một lý do có sẵn hoặc tự ghi.',
+    dict_grant: 'Cho người này duyệt đề xuất từ điển của người khác (thẻ "Từ điển · kiểm duyệt"). Dòng Sư đã quyết vẫn chỉ Quản trị đổi được. Bấm lần nữa để thôi.',
+    gop_unpause: 'Nút góp từ điển của người này đang tạm khoá vì nhiều đề xuất gần đây chưa được nhận. Bấm để mở lại.',
+    td_acts: 'Nhận (phím Y): vào PR đêm nay. Không nhận (N): ghi lý do cho người góp. Để sau (→): sang đề xuất kế, chưa quyết.',
+  }, {
+    td_what: 'Suggest the correct spelling of a proper name or place name. The suggestion goes into a queue; a reviewer checks it before it enters the dictionary. Nothing changes on the sutta pages until then.',
+    td_viet: 'The word exactly as the Venerable wrote it in column 2, filled in for you. Do not change it.',
+    td_pali: 'The correct Pāli spelling of the name, from column 1. Click a word in column 1 to take it, then drop any case ending (mālukyaputtassa → Mālukyaputta).',
+    td_loai: 'A person, a place (village, city, river, mountain, monastery), or other. Only for sorting the dictionary; if unsure, leave Person.',
+    td_viec: 'Correct: the machine changes this word to the Pāli in every sutta. Variant: another edition spells it this way; the machine only underlines it. Leave: not an error; the machine stops flagging it.',
+    td_note: 'Why you are sure: the word in column 1, other suttas spell it the same, which dictionary gives it. The reviewer reads this first.',
+    td_mach: 'Checks made beforehand: whether the Pāli is in column 1 of this row, and what the dictionary has for the word. For reference only; nothing is blocked.',
+    td_send: 'Send the suggestion to the queue. You carry on with the current row. Up to 10 suggestions a day (30 once 30 of your tasks have been kept).',
+    td_sel: 'For words the machine did not flag: select the word, then press this button to suggest a dictionary entry.',
+    td_mine: 'Suggestions you have sent. Waiting: not reviewed yet. Accepted: goes into that night\'s PR, and the pages change once the editor merges it. Not accepted: see the reviewer\'s note below.',
+    td_left: 'How many suggestions you can still send today. Resets at midnight Vietnam time.',
+    td_rv: 'Administrators and those asked to review the dictionary check each suggestion here. Nobody can review their own suggestion.',
+    td_filt: 'Waiting: not yet decided. Needs admin: touches a row the editor decided. Accepted: waiting for tonight\'s PR. Not accepted: declined in the last 30 days.',
+    td_k: 'The machine looks for the Pāli in column 1 of the row, measures similarity to the Vietnamese spelling without diacritics, and counts how many places would change.',
+    td_d: 'The row the dictionary file has now for this word: status, Pāli, and the suttas where it occurs (click to open).',
+    td_ctx: 'The row where the contributor saw the word: Pāli and translation, with the word highlighted.',
+    td_dec_pali: 'The Pāli that will be recorded. Edit it if the contributor\'s spelling is not quite right.',
+    td_dec_st: 'duyet: corrected in every sutta. di-ban: underlined with a hint only. giu: the word is left alone.',
+    td_reason: 'A short note for the contributor, shown on their suggestion. Pick a ready reason or write your own.',
+    dict_grant: 'Let this person review other people\'s dictionary suggestions (the "Dictionary · review" card). Rows the editor decided still need an administrator. Press again to stop.',
+    gop_unpause: 'This person\'s suggestion button is paused because many recent suggestions were not accepted. Press to re-enable.',
+    td_acts: 'Accept (Y): goes into tonight\'s PR. Do not accept (N): give the contributor a reason. Later (→): move to the next suggestion without deciding.',
+  });
+  const info = (key) => H().info(key);
   const L = () => T[H().lang()] || T.vi;
   const err = (code) => L().err[code] || H().errText(code);
   const call = (p, b) => (H().demo ? demo(p, b || {}) : H().api(p, b || {}));
@@ -203,15 +253,16 @@
     const cur = H().current(); if (!cur) return;
     const t = L();
     pop = el('form', 'td-pop'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', t.pop_h);
-    pop.append(el('span', 'td-arrow'), el('h3', '', t.pop_h), el('div', 'td-from', `${code(cur.sutta)} · ${t.row} ${cur.row} · ${t.auto}`));
+    const h3 = el('h3', '', t.pop_h); h3.append(info('td_what'));
+    pop.append(el('span', 'td-arrow'), h3, el('div', 'td-from', `${code(cur.sutta)} · ${t.row} ${cur.row} · ${t.auto}`));
     const two = el('div', 'td-two');
-    const l1 = el('label'); l1.append(el('span', '', t.viet)); const iv = el('input', 'td-ro'); iv.type = 'text'; iv.readOnly = true; iv.value = viet; iv.lang = 'vi'; l1.append(iv);
-    const l2 = el('label'); const s2 = el('span', '', t.pali + ' '); s2.append(el('small', '', t.pali_hint)); l2.append(s2);
+    const l1 = el('label'); const s1 = el('span', '', t.viet); s1.append(info('td_viet')); l1.append(s1); const iv = el('input', 'td-ro'); iv.type = 'text'; iv.readOnly = true; iv.value = viet; iv.lang = 'vi'; l1.append(iv);
+    const l2 = el('label'); const s2 = el('span', '', t.pali + ' '); s2.append(el('small', '', t.pali_hint), info('td_pali')); l2.append(s2);
     const ip = el('input'); ip.type = 'text'; ip.name = 'pali'; ip.lang = 'pi'; ip.maxLength = 60; ip.value = guess; ip.autocomplete = 'off'; ip.spellcheck = false; l2.append(ip);
     two.append(l1, l2); pop.append(two);
-    pop.append(el('div', 'td-lbl', t.loai));
+    const lb1 = el('div', 'td-lbl', t.loai); lb1.append(info('td_loai')); pop.append(lb1);
     const sLoai = seg('loai', Object.entries(t.loai_v), 'nguoi'); pop.append(sLoai);
-    pop.append(el('div', 'td-lbl', t.viec));
+    const lb2 = el('div', 'td-lbl', t.viec); lb2.append(info('td_viec')); pop.append(lb2);
     const radios = el('div', 'td-radios');
     for (const [v, [b, s]] of Object.entries(t.viec_v)) {
       const lab = el('label', 'td-radio' + (v === 'sua' ? ' on' : ''));
@@ -220,19 +271,20 @@
     }
     radios.addEventListener('change', () => radios.querySelectorAll('.td-radio').forEach((x) => x.classList.toggle('on', x.querySelector('input').checked)));
     pop.append(radios);
-    const l3 = el('label'); const s3 = el('span', '', t.note + ' '); s3.append(el('small', '', t.note_opt)); l3.append(s3);
+    const l3 = el('label'); const s3 = el('span', '', t.note + ' '); s3.append(el('small', '', t.note_opt), info('td_note')); l3.append(s3);
     const nt = el('textarea'); nt.rows = 2; nt.maxLength = 500; l3.append(nt); pop.append(l3);
     const mach = el('div', 'td-mach'); pop.append(mach);
     const act = el('div', 'td-act'); act.append(el('span', 'td-small', t.wait_note));
     const btns = el('span', 'td-btns');
     const bc = el('button', 'btn btn-2', t.cancel); bc.type = 'button'; bc.addEventListener('click', closePop);
     const bs = el('button', 'btn', t.send); bs.type = 'submit';
-    btns.append(bc, bs); act.append(btns); pop.append(act);
+    btns.append(bc, bs, info('td_send')); act.append(btns); pop.append(act);
     document.body.append(pop); place(pop, rect);
 
     const d = await loadDict();
     const refresh = () => {
       mach.replaceChildren();
+      const mh = el('div', 'td-mh', L().k_h); mh.append(info('td_mach')); mach.append(mh);
       const viec = (pop && pop.viec && pop.viec.value) || 'sua';
       if (viec !== 'giu' || ip.value.trim()) {
         const w = ip.value.trim() ? paliInRow(ip.value, cur.pali) : null;
@@ -296,9 +348,9 @@
     if (!host.closest || !host.closest('#t-c3, #t-vi') || text.length < 2 || text.length > 60 || /[0-9<>{}]/.test(text)) return;
     hideSelBtn();
     const rect = r.getBoundingClientRect();
-    selBtn = el('button', 'td-selbtn', L().gop); selBtn.type = 'button';
+    selBtn = el('span', 'td-selwrap'); const sb = el('button', 'td-selbtn', L().gop); sb.type = 'button'; selBtn.append(sb, info('td_sel'));
     selBtn.style.left = (rect.left + window.scrollX) + 'px'; selBtn.style.top = (rect.bottom + window.scrollY + 6) + 'px';
-    selBtn.addEventListener('click', (ev) => { ev.stopPropagation(); hideSelBtn(); openPop(text.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''), '', rect); });
+    sb.addEventListener('click', (ev) => { ev.stopPropagation(); hideSelBtn(); openPop(text.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''), '', rect); });
     document.body.append(selBtn);
   }, 0);
   document.addEventListener('mouseup', onSelect);
@@ -315,8 +367,8 @@
     const me = H().me(), s = section('v-gop', 'v-work');
     if (!me || me.status !== 'active') { s.hidden = true; return; }
     const t = L(); s.replaceChildren();
-    const head = el('div', 'td-head'); head.append(el('h2', '', t.mine_h));
-    const left = el('span', 'td-small'); head.append(left); s.append(head);
+    const head = el('div', 'td-head'); const h2 = el('h2', '', t.mine_h); h2.append(info('td_mine')); head.append(h2);
+    const leftW = el('span', 'td-small'); const left = el('span'); leftW.append(left, info('td_left')); head.append(leftW); s.append(head);
     s.append(el('p', 'td-small', me.gop_paused ? t.mine_paused : t.mine_how));
     const ul = el('ul', 'td-mine'); s.append(ul); s.hidden = false;
     let d;
@@ -343,7 +395,7 @@
     const me = H().me(), s = section('v-tudien', 'v-gop');
     if (!me || !(me.can_dict || me.role === 'quan_tri') || me.status !== 'active') { s.hidden = true; return; }
     const t = L(); s.hidden = false; s.replaceChildren();
-    s.append(el('h2', '', t.rv_h), el('p', 'td-small', t.rv_lead));
+    const rh = el('h2', '', t.rv_h); rh.append(info('td_rv')); s.append(rh, el('p', 'td-small', t.rv_lead));
     let d;
     try { d = await call('/tu-dien/cho', { loc: rvLoc }); } catch (e) { H().say(err(e.message), true); return; }
     rvItems = d.items; rvAdmin = !!d.admin;
@@ -354,7 +406,7 @@
       b.addEventListener('click', () => { rvLoc = k; rvSel = null; loadReview(); });
       filt.append(b);
     }
-    s.append(filt);
+    filt.append(info('td_filt')); s.append(filt);
     const body = el('div', 'td-body'), list = el('div', 'td-list'), det = el('div', 'td-det'); det.id = 'td-det';
     body.append(list, det); s.append(body);
     if (!rvItems.length) { list.append(el('div', 'td-small td-empty', t.rv_none)); return; }
@@ -384,7 +436,7 @@
     p.append((from ? '… ' : '') + s.slice(from, i)); p.append(el('mark', '', s.slice(i, i + word.length))); p.append(s.slice(i + word.length, to) + (to < s.length ? ' …' : ''));
     return p;
   }
-  function box(title) { const b = el('div', 'td-box'); b.append(el('h4', '', title)); return b; }
+  function box(title, tip) { const b = el('div', 'td-box'), h = el('h4', '', title); if (tip) h.append(info(tip)); b.append(h); return b; }
 
   function showDetail(it) {
     const det = $('td-det'); if (!det || !it) return;
@@ -396,12 +448,12 @@
     head.append(pill(it.status, t.s_v[it.status])); det.append(head);
     det.append(el('div', 'td-meta', [t.loai_v[it.loai] || '', t.viec_v[it.viec][0], t.by(it.by_name, it.cung_y_names || ''), `${code(it.sutta)} · ${t.row} ${it.row_label || it.row_no}`].filter(Boolean).join(' · ')));
     const g = el('div', 'td-grid');
-    const bk = box(t.k_h);
+    const bk = box(t.k_h, 'td_k');
     if (it.pali) bk.append(k.in_row ? chk('ok', t.k_row(k.in_row)) : chk('w', t.k_norow));
     if (k.giong != null) bk.append(chk(k.giong >= 70 ? 'ok' : 'w', t.k_sim(k.giong)));
     if (dd && dd.so_lan) bk.append(chk('w', t.k_effect(dd.so_lan, String(dd.bai || '').split(',').filter(Boolean).length)));
     if (k.can_qt) bk.append(chk('w', t.locked));
-    const bd = box(t.d_h);
+    const bd = box(t.d_h, 'td_d');
     if (!dd) bd.append(el('div', 'td-small', t.d_none));
     else {
       const tb = el('table', 'td-dict');
@@ -416,7 +468,7 @@
       row(t.d_bai, links); bd.append(tb);
     }
     g.append(bk, bd); det.append(g);
-    const bc = box(t.ctx_h);
+    const bc = box(t.ctx_h, 'td_ctx');
     const c1 = el('div', 'td-ctx'); c1.append(el('small', '', `${code(it.sutta)} · ${it.row_label || it.row_no} · ${t.ctx_pali}`), marked(it.row_pali, k.in_row)); c1.lang = 'pi';
     const c2 = el('div', 'td-ctx'); c2.append(el('small', '', `${code(it.sutta)} · ${it.row_label || it.row_no} · ${t.ctx_vi}`), marked(it.row_vi, it.viet)); c2.lang = 'vi';
     const a = el('a', 'td-small', `/dpt/${it.sutta}/`); a.href = `/dpt/${it.sutta}/`; a.target = '_blank'; a.rel = 'noopener';
@@ -431,14 +483,14 @@
     }
     const dec = el('form', 'td-dec');
     const r1 = el('div', 'td-decrow');
-    const lp = el('label'); const sp = el('span', '', t.dec_pali + ' '); sp.append(el('small', '', t.dec_edit)); lp.append(sp);
+    const lp = el('label'); const sp = el('span', '', t.dec_pali + ' '); sp.append(el('small', '', t.dec_edit), info('td_dec_pali')); lp.append(sp);
     const ip = el('input'); ip.type = 'text'; ip.lang = 'pi'; ip.maxLength = 60; ip.value = it.pali || ''; lp.append(ip);
-    const ls = el('div'); ls.append(el('div', 'td-lbl', t.dec_st));
+    const ls = el('div'); const lsh = el('div', 'td-lbl', t.dec_st); lsh.append(info('td_dec_st')); ls.append(lsh);
     const sSt = seg('st', Object.entries(t.dec_st_v), ({ sua: 'duyet', di_ban: 'di-ban', giu: 'giu' })[it.viec]); ls.append(sSt);
-    const ll = el('div'); ll.append(el('div', 'td-lbl', t.loai));
+    const ll = el('div'); const llh = el('div', 'td-lbl', t.loai); llh.append(info('td_loai')); ll.append(llh);
     const sLo = seg('loai', Object.entries(t.loai_v), it.loai || 'nguoi'); ll.append(sLo);
     r1.append(lp, ls, ll); dec.append(r1);
-    const lr = el('label'); lr.append(el('span', '', t.reason)); const ir = el('input'); ir.type = 'text'; ir.maxLength = 300; lr.append(ir); dec.append(lr);
+    const lr = el('label'); const lrs = el('span', '', t.reason); lrs.append(info('td_reason')); lr.append(lrs); const ir = el('input'); ir.type = 'text'; ir.maxLength = 300; lr.append(ir); dec.append(lr);
     const chips = el('div', 'td-reasons');
     for (const r of t.reasons) { const c = el('button', '', r); c.type = 'button'; c.addEventListener('click', () => { ir.value = r; }); chips.append(c); }
     dec.append(chips);
@@ -449,7 +501,7 @@
     const bLater = el('button', 'btn btn-2', t.later); bLater.type = 'button'; bLater.append(el('kbd', '', '→'));
     if (it.mine || lockedForMe) bOk.disabled = true;
     if (it.mine) bNo.disabled = true;
-    acts.append(bOk, bNo, bLater);
+    acts.append(bOk, bNo, bLater, info('td_acts'));
     if (it.mine) acts.append(el('span', 'td-small', t.own));
     else if (lockedForMe) acts.append(el('span', 'td-small', t.locked));
     dec.append(acts); det.append(dec);

@@ -829,8 +829,8 @@
         else td.append(button(L().pause, () => act(v.id, 'pause')));
         td.append(button(v.can_invite ? L().stop_invite : L().allow_invite, () => act(v.id, v.can_invite ? 'stop_invite' : 'allow_invite')));
         // Góp từ điển (assets/dpt-tu-dien.js): giao hoặc thôi quyền duyệt; mở lại nút góp khi bị tạm khoá.
-        if (v.status === 'active') td.append(button(v.duyet_tu_dien ? L().dict_revoke : L().dict_grant, () => act(v.id, v.duyet_tu_dien ? 'revoke_dict' : 'grant_dict')));
-        if (v.gop_tam_dung) td.append(button(L().gop_unpause, () => act(v.id, 'unpause_gop')));
+        if (v.status === 'active') td.append(button(v.duyet_tu_dien ? L().dict_revoke : L().dict_grant, () => act(v.id, v.duyet_tu_dien ? 'revoke_dict' : 'grant_dict')), infoBtn('dict_grant'));
+        if (v.gop_tam_dung) td.append(button(L().gop_unpause, () => act(v.id, 'unpause_gop')), infoBtn('gop_unpause'));
         td.append(button(L().lock, () => {
           const r = prompt(L().lock_ask, '1'); if (!r) return;
           if (!confirm(L().lock_sure)) return;
@@ -842,7 +842,8 @@
   }
 
   // Cho assets/dpt-tu-dien.js (góp và duyệt từ điển) dùng chung máy gọi, người đăng nhập, hàng đang làm, ngôn ngữ.
-  window.dptTnv = { api, demo: DEMO, me: () => me, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin() };
+  window.dptTnv = { api, demo: DEMO, me: () => me, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin(),
+    info: (key) => infoBtn(key), addTips: (vi, en) => { Object.assign(T.vi.tips, vi); Object.assign(T.en.tips, en); } };
 
   // ---- Biểu tượng (i): rê chuột hoặc chạm thì hiện hướng dẫn (Sư dặn 02/12/2026); chữ đưa vào bằng textContent ----
   function infoBtn(key) {
