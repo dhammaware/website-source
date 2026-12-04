@@ -19,6 +19,8 @@
         join: 'Mở trang Việc của bạn: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Xong bài thử 10 hàng là nhận việc.',
         ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; người gửi nhận ngay một thư có nút vào việc (7 ngày).',
         open: 'Mở khung ngay trên trang này để ghi tên hiển thị và email. Không mở ứng dụng thư, không cần thiết lập gì. Quản trị sẽ gửi lời mời về email ấy.',
+        row: 'Mở khung ngay dưới đoạn này: ghi tên hiển thị và email, nhận một thư có nút "Vào việc ngay". Đoạn và bài này được ghi sẵn vào phần "Đôi lời". Đã đăng nhập thì bấm là vào thẳng đoạn này.',
+        end: 'Mở khung ngay trên trang này, không chuyển trang. Ghi tên hiển thị và email, nhận một thư có nút "Vào việc ngay", không cần ai duyệt. Đã đăng nhập thì bấm là vào thẳng bài này.',
         work: 'Trang làm việc của tình nguyện viên. Đã có liên kết mời hoặc đã tham gia thì vào thẳng đây để đăng nhập và làm tiếp.',
         letter: 'Thư mời cùng làm: DhammaPāṭha là gì, ai có thể tham gia và cách tham gia.',
         name: 'Tên sẽ hiện cạnh những chỗ sửa được chấp nhận. Dùng pháp danh hoặc biệt danh, 2 đến 40 chữ. Không dùng email, số điện thoại hay đường dẫn.',
@@ -46,6 +48,8 @@
         join: 'Opens the work page: sign in with Google, Yahoo, Facebook or an email link, no password. Pass the 10-row test and you can start.',
         ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; you also get a message with a start button right away (7 days).',
         open: 'Opens a form right on this page for your display name and email. No mail app opens and nothing needs setting up. An admin will send the invitation to that email.',
+        row: 'Opens a form right below this row: enter a display name and email, and receive a message with a "Start now" button. This sutta and row are written into the note for you. If you are already signed in, it takes you straight to this row.',
+        end: 'Opens a form right on this page, no page change. Enter a display name and email, and receive a message with a "Start now" button, no approval needed. If you are already signed in, it takes you straight to this sutta.',
         work: 'The volunteers\' work page. If you already have an invitation link or have joined, go straight there to sign in and continue.',
         letter: 'The invitation letter: what DhammaPāṭha is, who can take part and how.',
         name: 'Shown next to your accepted corrections. Use a Dhamma name or nickname, 2 to 40 characters. No email, phone number or link.',
@@ -148,6 +152,7 @@
     const nameIn = field('display_name', t.name, t.nameS, el('input', { type: 'text', maxlength: '40', autocomplete: 'nickname', required: '' }), 'name');
     const mailIn = field('email', t.email, '', el('input', { type: 'email', maxlength: '254', autocomplete: 'email', required: '' }), 'email');
     const noteIn = field('note', t.note, t.noteS, el('textarea', { maxlength: '1000', rows: '3' }), 'note');
+    if (box.getAttribute('data-lh-note')) noteIn.value = box.getAttribute('data-lh-note');   // trang kinh: bài và đoạn người ấy muốn rà
     const ts = el('div', { class: 'lh-ts' }); f.appendChild(ts);
     const row = el('div', { class: 'lh-row' });
     const send = el('button', { type: 'submit', class: 'pri' }, t.send);
