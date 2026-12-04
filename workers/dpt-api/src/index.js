@@ -15,6 +15,7 @@ import {
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
+import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 
 const PREFIX = '/api/dpt';
 
@@ -33,7 +34,10 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const now = Date.now();
+    // Mỗi giờ: gửi thư "Mời vào việc" cho người đã gửi khung Liên hệ mà chưa có tài khoản (chỉ khi mở tự đăng ký).
+    if (event.cron === env.MOI_CRON) return moiVaoViec(env, now);
     await housekeeping(env, now);
+    await moiVaoViec(env, now);
     if (event.cron === env.DIGEST_CRON) await weeklyDigest(env, now);
   },
 };
@@ -49,6 +53,7 @@ async function route(request, env) {
   // Đọc công khai, không cần đăng nhập.
   if (method === 'GET' && path === '/health') return json({ ok: true, phase });
   if (method === 'GET' && path === '/corrections') return corrections(url, env);
+  if (method === 'GET' && path === '/tu-dien/da-nhan') return daNhan(url, env);
   if (method === 'GET' && path === '/me') {
     const me = await currentUser(request, env, now);
     return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
@@ -93,6 +98,11 @@ async function route(request, env) {
   if ((m = path.match(/^\/tasks\/(\d+)\/submit$/))) return submitTask(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/tasks\/(\d+)\/release$/))) return releaseTask(env, me, Number(m[1]), now);
   if (path === '/reviews/next') return nextReview(env, me);
+  // Góp bổ sung từ điển tên riêng (src/tu-dien.js).
+  if (path === '/tu-dien/gop') return gop(env, me, body, now);
+  if (path === '/tu-dien/cua-toi') return cuaToi(env, me, now);
+  if (path === '/tu-dien/cho') return hangCho(env, me, body, now);
+  if ((m = path.match(/^\/tu-dien\/(\d+)\/xet$/))) return xet(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/reviews\/(\d+)$/))) return decideReview(env, me, Number(m[1]), body, now);
 
   if (me.role !== 'quan_tri') return fail(403, 'admin_only');
@@ -138,7 +148,45 @@ export async function lienHe(request, env, body, now) {
     console.log('lien_he_mail_failed', err && err.code);   // thư không tới vẫn còn bản lưu; không ghi email
   }
   if (mailed) await env.DB.prepare('UPDATE lien_he SET mailed = 1 WHERE id = ?').bind(row.id).run();
+  // Mở tự đăng ký (PHASE "D"): gửi ngay thư mời vào việc cho chính người này, không chờ ai duyệt.
+  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) await moiVaoViec(env, now, e.email);
   return json({ ok: true });
+}
+
+// Thư "Mời vào việc" (Sư dặn 04/12/2026: "những người đã gửi đăng ký rồi thì tự động có hiệu lực"; "vào việc ngay
+// sau quy trình kiểm tra thử và vượt qua bài kiểm"). Chỉ khi mở tự đăng ký. Mỗi email MỘT thư: bỏ qua email đã có
+// tài khoản; gửi xong ghi invited_at cho mọi dòng của email ấy. Liên kết tới trang đăng nhập, KHÔNG phải mã mời
+// (mã mời cho vào việc không qua bài thử). Mỗi lần chạy tối đa 50 thư. Không ghi email ra nhật ký.
+export async function moiVaoViec(env, now, onlyEmail) {
+  if (!selfSignupOpen((env.PHASE || 'A').toUpperCase())) return { sent: 0 };
+  const rows = (await env.DB.prepare(
+    `SELECT l.email, MAX(l.display_name) AS display_name, MAX(l.lang) AS lang FROM lien_he l
+      WHERE l.invited_at IS NULL ${onlyEmail ? 'AND l.email = ?' : ''}
+        AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)
+      GROUP BY l.email ORDER BY MIN(l.created_at) LIMIT 50`).bind(...(onlyEmail ? [onlyEmail] : [])).all()).results;
+  let sent = 0;
+  for (const r of rows) {
+    const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/`;
+    const text = [
+      `Kính gửi ${r.display_name},`, '',
+      'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Nay có thể vào việc ngay, không cần chờ:', '',
+      `1. Mở ${link}`,
+      `2. Đăng nhập bằng Google, Yahoo, Facebook hoặc nhận liên kết qua email này. Tên hiển thị bạn đã ghi: ${r.display_name}.`,
+      '3. Làm bài thử ngắn (10 hàng, đúng 8 là đạt), xong là nhận việc.', '',
+      'Có điều cần hỏi, xin trả lời thư này.', '',
+      '---', '',
+      `You can now join the DhammaPāṭha review right away: open ${link}, sign in (Google, Yahoo, Facebook or an email link), take the short test (10 rows, 8 right to pass) and start.`,
+    ].join('\n');
+    try {
+      await sendMail(env, r.email, 'DhammaPāṭha: mời vào việc / you can start now', text, env.CONTACT_TO || 'contact@dhammaware.org');
+    } catch (err) {
+      console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
+      continue;
+    }
+    await env.DB.prepare('UPDATE lien_he SET invited_at = ? WHERE email = ? AND invited_at IS NULL').bind(now, r.email).run();
+    sent++;
+  }
+  return { sent };
 }
 
 // ---------- Nút "Có giúp ích không?" ----------
@@ -171,7 +219,8 @@ async function currentUser(request, env, now) {
   if (!raw || raw.length > 100) return null;
   const idHash = await sha256(raw);
   const row = await env.DB.prepare(
-    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite, v.focus_sutta
+    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite, v.focus_sutta,
+            v.duyet_tu_dien, v.gop_tam_dung
        FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
   if (!row || row.expires_at < now || row.status === 'locked') return null;
   if (now - row.refreshed_at > LIMITS.sessionRefreshMs) {   // gia hạn khi đang dùng, tối đa một lần mỗi ngày
@@ -183,7 +232,7 @@ async function currentUser(request, env, now) {
 
 function publicMe(me, phase) {
   return { id: me.id, name: me.display_name, role: me.role, status: me.status,
-    can_invite: !!me.can_invite && canInvite(me.role, phase) };
+    can_invite: !!me.can_invite && canInvite(me.role, phase), can_dict: canReviewDict(me), gop_paused: !!me.gop_tam_dung };
 }
 
 async function login(request, env, body, now) {
@@ -669,7 +718,7 @@ async function checkAccuracy(env, volunteerId, now) {
 
 async function overview(env, now) {
   const vols = (await env.DB.prepare(
-    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at FROM volunteers ORDER BY id').all()).results;
+    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at, duyet_tu_dien, gop_tam_dung FROM volunteers ORDER BY id').all()).results;
   const decided = (await env.DB.prepare(
     "SELECT volunteer_id, status, reviewed_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
   const byVol = new Map();
@@ -691,6 +740,8 @@ async function overview(env, now) {
     // Khung Liên hệ: chỉ số đếm (thư đã về contact@); lien_he_unmailed > 0 nghĩa là có thư chưa chuyển được.
     lien_he_week: await q('SELECT COUNT(*) AS n FROM lien_he WHERE created_at > ?', week),
     lien_he_unmailed: await q('SELECT COUNT(*) AS n FROM lien_he WHERE mailed = 0'),
+    tu_dien_cho: await q("SELECT COUNT(*) AS n FROM tu_dien_de_xuat WHERE status = 'cho'"),
+    lien_he_invited: await q('SELECT COUNT(DISTINCT email) AS n FROM lien_he WHERE invited_at IS NOT NULL'),
   };
   const flags = (await env.DB.prepare(
     `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
@@ -718,6 +769,9 @@ async function adminVolunteer(env, me, id, body, now) {
     case 'allow_invite': await set('UPDATE volunteers SET can_invite = 1 WHERE id = ?', id); break;
     case 'stop_invite': await set('UPDATE volunteers SET can_invite = 0 WHERE id = ?', id); break;
     case 'lock': await lockVolunteer(env, v, body.reason, now); break;
+    case 'grant_dict': await set("UPDATE volunteers SET duyet_tu_dien = 1 WHERE id = ? AND status = 'active'", id); break;
+    case 'revoke_dict': await set('UPDATE volunteers SET duyet_tu_dien = 0 WHERE id = ?', id); break;
+    case 'unpause_gop': await set('UPDATE volunteers SET gop_tam_dung = 0 WHERE id = ?', id); break;
     default: return fail(400, 'bad_action');
   }
   return json({ ok: true });
