@@ -28,13 +28,14 @@
       "migrations_dir": "migrations"
     }
   ],
-  "triggers": { "crons": ["15 1 * * 1", "20 18 * * *"] },
+  "triggers": { "crons": ["15 1 * * 1", "20 18 * * *", "5 * * * *"] },
   "vars": {
-    "PHASE": "A",
+    "PHASE": "D",
     "SITE_ORIGIN": "https://dhammaware.org",
     "ALLOWED_ORIGINS": "https://dhammaware.org,https://www.dhammaware.org",
     "MAIL_FROM": "noreply@dhammaware.org",
     "DIGEST_CRON": "15 1 * * 1",
+    "MOI_CRON": "5 * * * *",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGYjCSv3a4nunI8U",
     "DEV_MODE": "0",
     "GOOGLE_CLIENT_ID": "77034294929-2i4683v8hkic97hha85cq0uj26ogpbsu.apps.googleusercontent.com",

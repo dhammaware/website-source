@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaPāṭha — mỗi đêm gộp các mục từ điển tên riêng tình nguyện viên góp, ĐÃ DUYỆT, vào data/dpt/ten-rieng.tsv
+# và MỞ MỘT PR (không đẩy thẳng main) để Tổng Biên tập xem rồi gộp (Sư quyết 04/12/2026, 07:18: "mỗi đêm").
+# Đọc đường công khai /api/dpt/tu-dien/da-nhan: không tên người, không email, không cần khoá bí mật.
+# Không có mục mới thì không đổi gì, không dựng gì, không mở PR. PR cũ chưa gộp thì thêm commit vào chính PR ấy.
+name: dpt-tu-dien
+on:
+  schedule:
+    - cron: "50 17 * * *"   # 00:50 giờ Việt Nam, sau dpt-dinh-chinh (00:35)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: dpt-tu-dien
+  cancel-in-progress: false
+jobs:
+  gop:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Tìm PR từ điển còn mở
+        id: pr
+        run: |
+          set -euo pipefail
+          read -r num ref <<<"$(gh api "repos/$REPO/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(.head.ref | startswith("dhammapatha/tu-dien-gop-"))][0] | "\(.number // "") \(.head.ref // "")"')" || true
+          if [ -n "${num:-}" ] && [ -n "${ref:-}" ]; then
+            echo "num=$num" >> "$GITHUB_OUTPUT"; echo "branch=$ref" >> "$GITHUB_OUTPUT"
+          else
+            echo "num=" >> "$GITHUB_OUTPUT"; echo "branch=dhammapatha/tu-dien-gop-$(TZ=Asia/Ho_Chi_Minh date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.num && steps.pr.outputs.branch || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gộp mục đã duyệt vào từ điển
+        id: gop
+        run: |
+          set -euo pipefail
+          python3 tools/dpt/tu_dien_nhap.py "$GITHUB_WORKSPACE" --tom-tat "$RUNNER_TEMP/tom-tat.md"
+          if [ -n "$(git status --porcelain data/dpt)" ]; then echo "doi=1" >> "$GITHUB_OUTPUT"; else echo "doi=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Rà chữ lại các trang theo từ điển mới
+        if: steps.gop.outputs.doi == '1'
+        run: |
+          python3 tools/dpt/test_fix_words.py
+          python3 tools/dpt/fix_words.py "$GITHUB_WORKSPACE"
+          python3 tools/build_dpt_stats.py
+      - name: Commit và mở (hoặc cập nhật) PR
+        if: steps.gop.outputs.doi == '1'
+        run: |
+          set -euo pipefail
+          BR="${{ steps.pr.outputs.branch }}"
+          git config user.name "DhammaWare"
+          git config user.email "dev@dhammaware.org"
+          git checkout -B "$BR"
+          git add data/dpt dpt
+          git commit -m "DhammaPāṭha từ điển tên riêng: mục góp đã duyệt (tự động)" -m "Tài-khoản: tk2"
+          git push origin "HEAD:$BR"
+          if [ -z "${{ steps.pr.outputs.num }}" ]; then
+            body="$(printf '%s\n\n%s\n' "$(cat "$RUNNER_TEMP/tom-tat.md")" "Bản xem thử: Cloudflare dựng nhánh này (website-source-ehk.pages.dev). Gộp PR thì các trang đổi; gỡ được bằng revert.")"
+            num="$(gh api "repos/$REPO/pulls" -f title="DhammaPāṭha: từ điển tên riêng, mục góp đã duyệt ($(TZ=Asia/Ho_Chi_Minh date +%d/%m))" \
+              -f head="$BR" -f base=main -f body="$body" --jq .number)"
+            gh api "repos/$REPO/issues/$num/labels" -f 'labels[]=cho-su-duyet' >/dev/null || true
+          else
+            gh api "repos/$REPO/issues/${{ steps.pr.outputs.num }}/comments" -f body="$(cat "$RUNNER_TEMP/tom-tat.md")" >/dev/null
+          fi
