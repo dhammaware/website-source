@@ -39,6 +39,8 @@ html[data-skin="classic"] .letter-wrap{--paper:#FBF6EA;--fold:#E4D5B2;--fold2:#E
 .cta .t{flex:1;min-width:220px}.cta b{display:block;font-weight:600}
 .cta .btn{display:inline-block;padding:7px 16px;border-radius:6px;font:500 14px var(--ui);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .cta .btn.pri{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink))}
+/* Trình duyệt trong ứng dụng (Zalo, Facebook…) và Safari điện thoại tự phóng chữ khi xoay máy hoặc theo cỡ chữ hệ thống: giữ đúng cỡ đã đặt. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Điện thoại (Sư báo 04/12/2026: chữ thư quá to, như bản máy tính): lề hẹp, chữ thư 16px như chữ đọc trên điện thoại. */
 @media(max-width:720px){.paper::before{width:32px;height:32px}.letter-wrap{padding:16px 8px 32px}.paper{padding:26px 18px 30px}.lh{padding-bottom:12px}.lh img{height:28px}.lh2{margin-bottom:22px}.date{font-size:13px;margin-bottom:20px}.paper h1{font-size:22px;margin-bottom:18px}.letter{font-size:16px;line-height:1.65}.letter p{text-align:left}.letter .lead::first-letter{font-size:3.1em}.letter h2{font-size:17px;margin:1.6em 0 .5em}.quote{margin:1.6em 0;padding:1em 0}.quote .pi{font-size:19px}.quote .vi{font-size:15px}.sign .name{font-size:18px}.cta{margin-top:32px;padding:16px}}
 @media print{.top,.foot,.cta{display:none}.letter-wrap{background:#fff;padding:0}.paper{border:0;padding:0;box-shadow:none;background:#fff}.paper::before{display:none}}
