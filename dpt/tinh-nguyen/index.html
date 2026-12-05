@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261125a"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261202m">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261204y">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261205a">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261204h">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261204b">
 </head>
@@ -195,7 +195,12 @@
 <label><span data-t="proposal">Sửa trên cột 3 (đã điền sẵn), hoặc ghi câu nào thuộc hàng nào</span><textarea name="proposal" rows="4" maxlength="2000" lang="vi" class="tnv-pi"></textarea></label>
 <p class="tnv-small" data-t="scope">Chỉ sửa lỗi chữ (chính tả, lỗi mã, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.</p>
 <div class="tnv-diff" id="t-diff" hidden></div>
-<label><span data-t="note">Lý do, bằng chứng (không bắt buộc)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+</div>
+<div id="note-wrap" hidden>
+<label><span id="note-keep" data-t="why_keep">Vì sao đồng ý với máy? (không bắt buộc)</span><span id="note-change" data-t="note" hidden>Lý do, bằng chứng (không bắt buộc)</span><button type="button" class="tnv-i" data-i="why_keep" aria-label="Hướng dẫn">i</button><textarea name="note" rows="2" maxlength="600"></textarea></label>
+<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mm_h">Bản dịch chưa khớp Pāli? (không bắt buộc)</span><button type="button" class="tnv-i" data-i="mm" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-chips"><label class="tnv-chip"><input type="checkbox" name="mm_thua"><span data-t="mm_thua">Thừa chữ</span></label><label class="tnv-chip"><input type="checkbox" name="mm_thieu"><span data-t="mm_thieu">Thiếu ý</span></label></div>
+<label><span data-t="mm_note">Chữ Pāli nào, chữ Việt nào</span><textarea name="mm_text" rows="2" maxlength="300"></textarea></label></fieldset>
 </div>
 <div id="lech-wrap" hidden>
 <fieldset class="tnv-choice tnv-kieu"><legend><span data-t="kieu_h">Lệch kiểu nào?</span><button type="button" class="tnv-i" data-i="kieu_h" aria-label="Hướng dẫn">i</button></legend>
@@ -281,8 +286,8 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261204y" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261205a" defer></script>
 <script src="/assets/dpt-tu-dien.js?v=20261204b" defer></script>
-<script src="/assets/dpt-lien-he.js?v=20261204t" defer></script>
+<script src="/assets/dpt-lien-he.js?v=20261204z" defer></script>
 </body>
 </html>

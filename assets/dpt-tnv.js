@@ -56,6 +56,7 @@
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Bạn muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
+        why_keep: 'Ghi ngắn vì sao bạn đồng ý hoặc sửa. Người kiểm lượt hai đọc được.', mm: 'Ghi chỗ bản dịch thừa chữ hoặc thiếu ý so với cột Pāli. Chỉ ghi chú, không sửa lời dịch.', 
         lech: 'Chọn khi cột 1 và cột 2 không nói cùng một ý: câu Việt thuộc hàng khác, hoặc một bên thiếu câu. Không sửa chữ cột 3. Bạn chỉ báo kiểu lệch; hàng chuyển sang Quản trị xem, bạn sang hàng sau. Lời dịch không bị đổi.',
         kieu_h: 'Chọn một kiểu gần nhất. Không chắc thì chọn "Khác" và ghi vài chữ.',
         kieu_tren: 'Câu Việt ở hàng này dịch câu Pāli của hàng ngay trên. Ví dụ: "Các Tỷ-kheo ấy hoan hỷ…" dịch "Attamanā te bhikkhū…" ở hàng trên.',
@@ -103,7 +104,7 @@
       tab_ghep: 'Đoạn ghép lỗi', ghep_p: 'Hàng tình nguyện viên báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.',
       ghep_what: 'Bài · hàng', ghep_kind: 'Kiểu lệch', ghep_pair: 'Cột 1 / cột 2 (đầu câu)', ghep_who: 'Số người báo', ghep_note: 'Ghi chú', ghep_act: 'Việc',
       ghep_accept: 'Nhận, ghi để ghép lại', ghep_return: 'Không lệch, trả về', ghep_nhan: 'Đã ghi để ghép lại', ghep_done: 'Đã ghi nhận.',
-      proposal: 'Sửa trên cột 3 (đã điền sẵn), hoặc ghi câu nào thuộc hàng nào', note: 'Lý do, bằng chứng (không bắt buộc)',
+      proposal: 'Sửa trên cột 3 (đã điền sẵn), hoặc ghi câu nào thuộc hàng nào', why_keep: 'Vì sao đồng ý với máy? (không bắt buộc)', mm_h: 'Bản dịch chưa khớp Pāli? (không bắt buộc)', mm_thua: 'Thừa chữ', mm_thieu: 'Thiếu ý', mm_note: 'Chữ Pāli nào, chữ Việt nào', note: 'Lý do, bằng chứng (không bắt buộc)',
       scope: 'Chỉ sửa lỗi chữ (chính tả, lỗi mã, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.',
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
       their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
@@ -203,6 +204,7 @@
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, choose Get in touch to join and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
+        why_keep: 'Briefly say why you agree or edit. The second checker can read it.', mm: 'Note where the translation adds words or misses sense against the Pāli column. A note only; the translation is not edited.', 
         lech: 'Choose this when columns 1 and 2 do not say the same thing: the Vietnamese belongs to another row, or one side is missing. Do not edit column 3. You only report the kind of mismatch; the row goes to an administrator and you move on. The translation is not changed.',
         kieu_h: 'Pick the closest kind. If unsure, choose "Other" and add a few words.',
         kieu_tren: 'The Vietnamese here translates the Pāli of the row just above. For example, "The monks rejoiced…" translates "Attamanā te bhikkhū…" on the row above.',
@@ -250,7 +252,7 @@
       tab_ghep: 'Misaligned joins', ghep_p: 'Rows where volunteers reported a misaligned join. Accept puts the row on the re-alignment list; return sends it back to the work queue.',
       ghep_what: 'Text · row', ghep_kind: 'Kind', ghep_pair: 'Column 1 / column 2 (start)', ghep_who: 'Reporters', ghep_note: 'Note', ghep_act: 'Action',
       ghep_accept: 'Accept, mark for re-alignment', ghep_return: 'Not misaligned, return', ghep_nhan: 'Marked for re-alignment', ghep_done: 'Recorded.',
-      proposal: 'Edit column 3 (filled in for you), or say which sentence belongs to which row', note: 'Reason, evidence (optional)',
+      proposal: 'Edit column 3 (filled in for you), or say which sentence belongs to which row', why_keep: 'Why do you agree with the machine? (optional)', mm_h: 'Translation not matching the Pāli? (optional)', mm_thua: 'Extra words', mm_thieu: 'Missing sense', mm_note: 'Which Pāli words, which Vietnamese words', note: 'Reason, evidence (optional)',
       scope: 'Only fix letter errors (typos, encoding, Pāli names misspelt against column 1) or report a wrong row. Do not change the translation.',
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
       their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
@@ -860,7 +862,7 @@
     setText($('pr-count'), P.count(prIdx + 1, PRACTICE.length)); setText($('pr-task'), P.task[prIdx]);
     const ol = $('pr-steps'); ol.replaceChildren();
     P.steps.forEach((t, i) => { const li = document.createElement('li'); li.className = i < prIdx ? 'done' : i === prIdx ? 'on' : ''; setText(li, (i < prIdx ? '✓ ' : '') + t); ol.append(li); });
-    const f = $('f-task'); f.reset(); f.noValidate = true; show('prop-wrap', false); show('lech-wrap', false); show('t-diff', false); show('pr-fb', false);
+    const f = $('f-task'); f.reset(); f.noValidate = true; show('prop-wrap', false); show('note-wrap', false); show('lech-wrap', false); show('t-diff', false); show('pr-fb', false);
     prPassed = false; setText($('t-send'), P.check); $('t-send').disabled = true; show('skip');
     show('practice'); show('practice-again', false); show('cur', false); $('guide').open = true; show('task');
   }
@@ -953,7 +955,7 @@
       if (!current) return show('task-empty');
       fillPair('t', current); fillCols(current, null); setText($('t-note'), current.note); show('t-why', !!current.note);
       const t0 = current; loadSegs(t0).then((sg) => { if (sg && current === t0) fillCols(t0, sg); });
-      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('lech-wrap', false); show('t-diff', false); $('t-send').disabled = true; show('task');
+      const f = $('f-task'); f.reset(); show('prop-wrap', false); show('note-wrap', false); show('lech-wrap', false); show('t-diff', false); $('t-send').disabled = true; show('task');
     } catch (e) { say(errText(e.message), e.message !== 'daily_cap'); }
   }
   // Chọn "Sửa bản máy": điền sẵn chữ cột 3 để sửa thẳng (cột 1, cột 2 không sửa), hiện chỗ khác nhau (chữ đưa vào bằng textContent)
@@ -966,6 +968,7 @@
     setText($('t-send'), lech ? L().lech_submit : L().submit);
     if (current.practice) { prPassed = false; show('pr-fb', false); setText($('t-send'), L().pr.check); show('skip'); }
     show('prop-wrap', v === 'change');
+    show('note-wrap', !current.practice && (v === 'keep' || v === 'change')); show('note-keep', v === 'keep'); show('note-change', v === 'change');
     if (v === 'change' && !f.proposal.value) f.proposal.value = current.c3 || current.vi || '';
     showDiff();
   }
@@ -1004,7 +1007,10 @@
         await api(`/tasks/${current.id}/ghep-loi`, { kieu: f.kieu.value, ghi_chu: f.ghi_chu.value });
         say(L().lech_done); loadTask(); return;
       }
-      await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.proposal.value, note: f.note.value });
+      // Ghi chú thừa chữ / thiếu ý đi cùng ô ghi chú sẵn có (không đổi máy chủ). Nhãn viết tiếng Việt để người kiểm đọc.
+      const mm = [f.mm_thua.checked && 'Thừa chữ', f.mm_thieu.checked && 'Thiếu ý'].filter(Boolean).join(', '), mt = f.mm_text.value.trim();
+      const note = [f.note.value.trim(), (mm || mt) && `[Chưa khớp Pāli${mm ? ': ' + mm : ''}] ${mt}`.trim()].filter(Boolean).join('\n');
+      await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.proposal.value, note });
       say(L().thanks); loadTask();
     } catch (e) { say(errText(e.message), true); if (e.message === 'not_claimed') loadTask(); }
   });
