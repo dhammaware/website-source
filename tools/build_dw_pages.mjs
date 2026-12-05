@@ -90,7 +90,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261201a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261202a">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261205h">
 <script src="/assets/dw-page.js?v=20261202a" defer></script>
 <script type="application/ld+json">${json}</script>
 </head>
