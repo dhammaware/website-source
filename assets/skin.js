@@ -18,3 +18,76 @@
     document.head.appendChild(s);
   } catch (e) {}
 })();
+/* Hai nút của trang chủ trên mọi trang con (Sư dặn 05/12/2026): cỡ chữ, phông (Aa) và giao diện (bảng màu).
+   Dùng chung khoá dw-zoom, dw-font, dw-skin với trang chủ; trang chủ có nút riêng trong app.js. */
+(function () {
+  if (location.pathname === "/") return;
+  var Z = [1, 1.12, 1.25, 1.4], SK = ["auto", "light", "dark", "mangosteen", "classic"], DARK = { light: "light", dark: "dark", mangosteen: "dark", classic: "light" };
+  var SW = { auto: "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", light: "#F8F4EE", dark: "#1A1A1B", mangosteen: "#4B1E3F", classic: "#E3CF9F" };
+  var T = {
+    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "Măng cụt", "Cổ kính"], read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hs: "Chọn màu nền. Máy này nhớ lựa chọn của bạn.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của bạn." },
+    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "Mangosteen", "Classic"], read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hs: "Choose the colours. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
+  };
+  function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var skin = get("dw-skin", "auto"), zi = Math.min(3, Math.max(0, +get("dw-zoom", "0") || 0)), font = get("dw-font", "serif");
+  if (SK.indexOf(skin) < 0) skin = "auto";
+  var css = document.createElement("style");
+  css.textContent = ".top-in .tools .dwv{margin-left:0}.dwv{display:flex;gap:6px;margin-left:auto;position:relative;flex:none}.top-in>.dwv~*{margin-left:0}" +
+    ".dwv>button{width:40px;height:40px;display:inline-flex;gap:3px;align-items:center;justify-content:center;border:1px solid var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted,inherit);cursor:pointer;padding:0;font:600 17px Georgia,serif}.dwv>button small{font:400 12px system-ui}.dwv svg{width:20px;height:20px}" +
+    ".dwv-m{position:absolute;right:0;top:46px;width:230px;max-width:90vw;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#8886);border-radius:10px;padding:8px;z-index:30;box-shadow:0 8px 24px #0003;font:400 14px/1.4 system-ui}.dwv-m[hidden]{display:none}" +
+    ".dwv-m p{margin:4px 6px 6px;font-weight:600}.dwv-m p.h{font-weight:400;font-size:12px;opacity:.75}.dwv-m button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;font:inherit;padding:7px 8px;border-radius:6px;cursor:pointer;text-align:left}" +
+    ".dwv-m button[aria-pressed=true]{background:var(--soft,#8883);font-weight:600}.dwv-m i{width:16px;height:16px;border-radius:50%;border:1px solid #8888;flex:none}.dwv-s{display:flex;align-items:center;gap:4px}.dwv-s button{justify-content:center;width:56px;border:1px solid var(--line,#8886)}.dwv-s span{flex:1;text-align:center}.dwv-s button:disabled{opacity:.35}";
+  function apply() {
+    var r = document.documentElement;
+    if (skin === "auto") { r.removeAttribute("data-skin"); r.removeAttribute("data-mode"); } else { r.setAttribute("data-skin", skin); r.setAttribute("data-mode", DARK[skin]); }
+    r.style.setProperty("--z", Z[zi]); r.setAttribute("data-font", font);
+  }
+  var zoomCss = "@media (max-width:520px){.top-in{gap:4px!important;padding-left:8px!important;padding-right:8px!important}.top-in .homebtn{width:34px;height:34px;padding:0;justify-content:center;flex:none}.top-in .homebtn .hb-txt{display:none}.top-in a>img.only-light,.top-in a>img.only-dark{height:22px!important;width:auto}.dwv{gap:4px!important}.dwv>button{width:32px!important;height:32px!important}.top-in .tools{gap:4px}.top-in .tool[disabled]{display:none}.top-in .tnv-link{padding:0;font-size:.8rem}}" + "main,footer{zoom:var(--z,1)}html[data-font=sans][data-font] body{--font:Inter,system-ui,sans-serif;font-family:var(--font)}html[data-font=system][data-font] body{--font:system-ui,sans-serif;--ui:system-ui,sans-serif;font-family:var(--font)}";
+  apply();
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function build() {
+    var head = document.querySelector("header.top");
+    if (!head || head.querySelector(".dwv, #skin-btn, #read-btn")) return;
+    var host = head.querySelector(".top-in") || head.firstElementChild || head;
+    css.textContent += zoomCss; document.head.appendChild(css);
+    var cu = head.querySelector('button.tool[disabled][aria-label="Đổi cỡ chữ"]'); if (cu) cu.remove();   // nút Aa "đang phát triển" trên trang kinh
+    var box = el("div", "dwv"), rb = el("button"), sb = el("button"), rm = el("div", "dwv-m"), sm = el("div", "dwv-m");
+    rb.type = sb.type = "button"; rm.hidden = sm.hidden = true;
+    rb.appendChild(document.createTextNode("A")); rb.appendChild(el("small", null, "a"));
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.7"); svg.setAttribute("aria-hidden", "true");
+    [["path", { d: "M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7h2.1A4.3 4.3 0 0 0 21 11c0-4.4-4-8-9-8z" }], ["circle", { cx: 7.5, cy: 11, r: 1 }], ["circle", { cx: 10, cy: 7, r: 1 }], ["circle", { cx: 14.5, cy: 7, r: 1 }]].forEach(function (s) {
+      var n = document.createElementNS(NS, s[0]); for (var k in s[1]) n.setAttribute(k, s[1][k]); svg.appendChild(n);
+    });
+    sb.appendChild(svg);
+    function L() { return T[document.documentElement.lang === "en" ? "en" : "vi"]; }
+    function item(menu, label, on, fn, sw) {
+      var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(on));
+      if (sw) { var i = el("i"); i.style.background = sw; b.appendChild(i); }
+      b.appendChild(document.createTextNode(label)); b.addEventListener("click", function (ev) { ev.stopPropagation(); fn(); apply(); paint(); }); menu.appendChild(b); return b;
+    }
+    function paint() {
+      var C = L();
+      rb.title = C.read; rb.setAttribute("aria-label", C.read); sb.title = C.skin; sb.setAttribute("aria-label", C.skin);
+      sm.textContent = ""; sm.appendChild(el("p", null, C.skin));
+      SK.forEach(function (k, i) { item(sm, C.skins[i], k === skin, function () { skin = k; put("dw-skin", k); }, SW[k]); });
+      sm.appendChild(el("p", "h", C.hs));
+      rm.textContent = ""; rm.appendChild(el("p", null, C.size));
+      var row = el("div", "dwv-s");
+      var less = item(row, "A−", false, function () { zi = Math.max(0, zi - 1); put("dw-zoom", zi); }); row.appendChild(el("span", null, C.sizes[zi]));
+      var more = item(row, "A+", false, function () { zi = Math.min(3, zi + 1); put("dw-zoom", zi); });
+      less.disabled = zi === 0; more.disabled = zi === 3; rm.appendChild(row); rm.appendChild(el("p", null, C.font));
+      Object.keys(C.fonts).forEach(function (k) { item(rm, C.fonts[k], k === font, function () { font = k; put("dw-font", k); }); });
+      rm.appendChild(el("p", "h", C.hr));
+    }
+    function open(m) { [rm, sm].forEach(function (x) { x.hidden = x === m ? !x.hidden : true; }); rb.setAttribute("aria-expanded", String(!rm.hidden)); sb.setAttribute("aria-expanded", String(!sm.hidden)); paint(); }
+    rb.addEventListener("click", function (ev) { ev.stopPropagation(); open(rm); });
+    sb.addEventListener("click", function (ev) { ev.stopPropagation(); open(sm); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) rm.hidden = sm.hidden = true; });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") rm.hidden = sm.hidden = true; });
+    [rb, sb, rm, sm].forEach(function (x) { box.appendChild(x); });
+    var tools = host.querySelector(".tools"); if (tools) tools.appendChild(box); else host.appendChild(box); paint();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
