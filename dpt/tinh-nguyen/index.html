@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261205s"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261205zh">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261205w">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261205x">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261204h">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261204b">
 </head>
@@ -184,6 +184,13 @@
 <div class="c3"><div class="col-h"><span class="num">3</span><span data-t="c3_h">Cột 3 · bản máy</span><span class="col-tag" data-t="tg3">✎ Việc của bạn</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-c3"></p><div class="col-ft" id="t-cnt"></div></div>
 </div>
 <form id="f-task">
+<!-- Khung sửa mở sẵn ngay dưới ba cột (Sư 05/12/2026) -->
+<div id="prop-wrap">
+<div class="tnv-editors" id="editors"></div>
+<p class="tnv-small" data-t="scope">Câu đã khoá. Chỉ đổi được cách viết của từng chữ.</p>
+<div class="tnv-diff" id="t-diff" hidden></div>
+</div>
+
 <fieldset class="tnv-choice"><legend><span class="num">3</span><span data-t="decide">Bản máy ở cột 3 đã đúng chưa?</span><button type="button" class="tnv-i" data-i="decide" aria-label="Hướng dẫn">i</button></legend>
 <div class="tnv-opts">
 <label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Đồng ý bản máy</b><small data-t="keep_s">Cột 3 không còn lỗi chữ, đúng hàng</small></span><kbd>1</kbd></label>
@@ -191,11 +198,6 @@
 <div class="tnv-opt-w"><label class="tnv-opt"><input type="radio" name="decision" value="lech"><span><b data-t="lech">Đoạn ghép lệch</b><small data-t="lech_s">Câu Việt không ứng với câu Pāli của hàng này</small></span><kbd>3</kbd></label><button type="button" class="tnv-i" data-i="lech" aria-label="Hướng dẫn">i</button></div>
 </div>
 </fieldset>
-<div id="prop-wrap" hidden>
-<div class="tnv-editors" id="editors"></div>
-<p class="tnv-small" data-t="scope">Câu đã khoá. Chỉ đổi được cách viết của từng chữ.</p>
-<div class="tnv-diff" id="t-diff" hidden></div>
-</div>
 <div id="note-wrap" hidden>
 <label><span id="note-keep" data-t="why_keep">Vì sao đồng ý với máy? (không bắt buộc)</span><span id="note-change" data-t="note" hidden>Lý do, bằng chứng (không bắt buộc)</span><button type="button" class="tnv-i" data-i="why_keep" aria-label="Hướng dẫn">i</button><textarea name="note" rows="2" maxlength="600"></textarea></label>
 <fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mm_h">Bản dịch chưa khớp Pāli? (không bắt buộc)</span><button type="button" class="tnv-i" data-i="mm" aria-label="Hướng dẫn">i</button></legend>
@@ -286,11 +288,11 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-word.js?v=20261205w" defer></script>
-<script src="/assets/dpt-tnv.js?v=20261205w" defer></script>
+<script src="/assets/dpt-word.js?v=20261205x" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261205x" defer></script>
 <script src="/assets/dpt-dong-y.js?v=20261205d" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261205d" defer></script>
-<script src="/assets/dpt-tu-dien.js?v=20261205w" defer></script>
+<script src="/assets/dpt-tu-dien.js?v=20261205x" defer></script>
 <script src="/assets/dpt-lien-he.js?v=20261204z" defer></script>
 </body>
 </html>
