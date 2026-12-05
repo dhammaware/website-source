@@ -19,6 +19,7 @@
       full: 'Đọc toàn văn Chính sách và Điều khoản', scroll: 'Cuộn đến cuối.', wait: (s) => `Còn ${s} giây.`, ok: 'Đủ rồi. Bạn đánh dấu ô đồng ý được.',
       e_name: 'Bước còn thiếu: gõ tên hiển thị (ít nhất 2 chữ).', e_bad: 'Tên này giống email, số điện thoại hay địa chỉ web. Xin chọn tên khác.', e_email: 'Bước còn thiếu: gõ email đúng dạng, ví dụ ten@thu.com.',
       e_read: 'Xin đọc bản tóm tắt bên dưới ô đồng ý trước: cuộn đến cuối và chờ hết số giây.', e_tick: 'Bước còn thiếu: đánh dấu ô đồng ý.',
+      e_typo: (d) => `Có phải bạn muốn gõ "@${d}"? Sửa lại, hoặc bấm Enter lần nữa nếu địa chỉ đã đúng.`, e_domain: (d) => `Tên miền "${d}" không nhận được thư. Xin xem lại địa chỉ email.`, fix: 'Sửa giúp tôi',
       tip: 'Bấm chữ xanh để mở bản tóm tắt. Đọc xong mới đánh dấu được.',
     },
     en: {
@@ -33,6 +34,7 @@
       full: 'Read the full Policy and Terms', scroll: 'Scroll to the end.', wait: (s) => `${s} seconds left.`, ok: 'Done. You can now tick the box.',
       e_name: 'Missing step: type a display name (at least 2 characters).', e_bad: 'That looks like an email, phone number or web address. Please choose another.', e_email: 'Missing step: type a valid email, e.g. name@mail.com.',
       e_read: 'Please read the summary below the box first: scroll to the end and let the timer finish.', e_tick: 'Missing step: tick the box.',
+      e_typo: (d) => `Did you mean "@${d}"? Correct it, or press Enter again if the address is right.`, e_domain: (d) => `The domain "${d}" cannot receive mail. Please check the address.`, fix: 'Fix it',
       tip: 'Tap the blue words to open the summary. The box can be ticked after reading.',
     },
   };
@@ -85,7 +87,7 @@
   }
   function atEnd() { if (!doc.hidden && sc.clientHeight && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8) end = true; status(); }
   function openDoc() { doc.hidden = false; atEnd(); }
-  function clear() { warn.hidden = true; if (hot) hot.classList.remove('dy-hot'); hot = null; }
+  function clear() { warn.hidden = true; const m = f.querySelector('label + .dy-warn'); if (m) m.hidden = true; if (hot) hot.classList.remove('dy-hot'); hot = null; }
   function say(key, target) {
     clear(); warn.textContent = L()[key]; warn.hidden = false;
     hot = target; target.classList.add('dy-hot'); target.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -101,20 +103,55 @@
   ck.addEventListener('click', (ev) => { if (!read) { ev.preventDefault(); openDoc(); say('e_read', doc); } else clear(); });
   f.addEventListener('input', (ev) => { if (ev.target !== ck) clear(); });
 
+  // Email (Sư dặn 05/12/2026): sai dạng, gõ nhầm tên miền quen, tên miền không nhận thư; báo ngay khi bấm Enter hay rời ô.
+  // Chỉ gửi TÊN MIỀN lên máy chủ. Không biết được hộp thư có thật hay không.
+  const TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com',
+    'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'icloud.con': 'icloud.com' };
+  const FORM = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
+  const mail = f.elements.email, dead = new Set(), kept = new Set();
+  const domainOf = () => mail.value.trim().split('@')[1].toLowerCase();
+  const mwarn = el('p', 'dy-warn'); mwarn.hidden = true; mwarn.setAttribute('role', 'alert'); mail.closest('label').after(mwarn);
+  function sayText(text) { clear(); mwarn.textContent = text; mwarn.hidden = false; hot = mail; mail.classList.add('dy-hot'); mail.setAttribute('aria-invalid', 'true'); return false; }
+  function mailOk() {
+    mail.removeAttribute('aria-invalid');
+    if (!FORM.test(mail.value.trim())) return sayText(L().e_email);
+    const d = domainOf();
+    if (dead.has(d)) return sayText(L().e_domain(d));
+    if (TYPO[d] && !kept.has(d)) {
+      sayText(L().e_typo(TYPO[d]));
+      const b = el('button', 'dy-link', L().fix); b.type = 'button';
+      b.addEventListener('click', () => { mail.value = mail.value.trim().split('@')[0] + '@' + TYPO[d]; clear(); mail.focus(); });
+      mwarn.append(' ', b); kept.add(d); return false;
+    }
+    return true;
+  }
+  async function askDomain() {
+    const d = domainOf(), w = window.dptTnv;
+    if (!w || !w.api) return true;
+    try { const r = await w.api('/email-check', { domain: d }); if (r.nhan_thu === false) { dead.add(d); return mailOk(); } } catch (e) {}
+    return true;
+  }
+  mail.addEventListener('keydown', async (ev) => {
+    if (ev.key !== 'Enter' || ev.isComposing) return;
+    ev.preventDefault();
+    if (mailOk() && await askDomain()) f.requestSubmit();
+  });
+  mail.addEventListener('change', () => { if (mail.value.trim() && FORM.test(mail.value.trim())) { if (mailOk()) askDomain(); } else if (mail.value.trim()) mailOk(); });
+
   // Gọi trước khi tạo tài khoản mới. need = { email: true } khi gửi bằng email.
   function check(need) {
     paint();
     const name = f.elements.display_name.value.trim();
     if (name.length < 2) return say('e_name', f.elements.display_name);
     if (/@|^https?:|www\./i.test(name) || name.replace(/\D/g, '').length >= 7) return say('e_bad', f.elements.display_name);
-    if (need && need.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.elements.email.value.trim())) return say('e_email', f.elements.email);
+    if (need && need.email && !mailOk()) { mail.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
     if (!ck.checked) { if (!read) { openDoc(); return say('e_read', doc); } return say('e_tick', row); }
     clear(); return true;
   }
   // Người đã có tài khoản (để trống tên) chỉ cần email đúng dạng.
   function checkEmail() {
     paint();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.elements.email.value.trim())) return say('e_email', f.elements.email);
+    if (!mailOk()) return false;
     clear(); return true;
   }
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
