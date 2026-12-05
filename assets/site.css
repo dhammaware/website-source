@@ -523,7 +523,7 @@ html[data-mode="light"][data-mode] .pcard small.wod{--wod:#0A7C86}
 .psec{margin-top:20px}.psec h3{font:600 .78rem var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:.85rem var(--font);padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
-.plink{font:.85rem var(--font);margin-top:16px}.plink a{color:var(--brand)}
+.plink{font:.85rem var(--font);margin-top:16px}.plink a{color:var(--brand)}.pguide{text-align:center;margin:0 0 14px}
 .wod{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(42,15,36,.06)}
 .wod-ipa{font:.9rem var(--font);color:var(--muted);display:flex;align-items:center;gap:8px}
 .def{font-size:1.1rem;margin:0 0 14px}

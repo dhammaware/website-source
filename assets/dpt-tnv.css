@@ -346,6 +346,44 @@ html[data-mode="dark"]{
 .tnv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:500 .88rem var(--ui);cursor:pointer;background:var(--bg);color:var(--ink)}
 .tnv-chip input{margin:0}
 .tnv-chip:has(input:checked){border-color:var(--brand);background:var(--soft);font-weight:600}
+
+/* Khung Vào việc: gợi ý chọn tên, ô đồng ý kèm bản tóm tắt (05/12/2026) */
+.dy-rules{background:var(--soft);border-radius:8px;padding:8px 12px;margin:6px 0 10px;font-size:.9rem}
+.dy-rules p{margin:0}.dy-rules ul{margin:4px 0 0;padding-left:18px}
+.dy-agree{display:flex;gap:10px;align-items:flex-start;border:1px solid #8884;border-radius:8px;padding:10px;margin:12px 0 8px}
+.dy-agree input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.dy-link{font:inherit;background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;cursor:pointer;text-align:left}
+.dy-doc{border:2px solid var(--brand);border-radius:10px;margin:0 0 8px}
+.dy-doc[hidden]{display:none}
+.dy-sc{max-height:210px;overflow:auto;padding:4px 12px}.dy-sc ol{padding-left:20px}
+.dy-st{border-top:1px solid #8884;padding:6px 12px;font-size:.85rem}
+.dy-warn{border:1px solid #d4a72c;background:#d4a72c22;border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.dy-hot{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+
+/* Nút hãng gọn, (i) đứng sát bên nút (Sư dặn 05/12/2026) */
+.tnv-oauth{flex-direction:column;align-items:center;gap:6px}
+.tnv-oauth .tnv-orow{width:auto;gap:6px}
+.tnv-oauth .tnv-orow .btn,.tnv-oauth>.btn{flex:none;width:260px;max-width:calc(100vw - 110px);min-height:40px;padding-top:6px;padding-bottom:6px;justify-content:flex-start}
+.tnv-oauth .tnv-orow .tnv-i{margin:0;flex:none}
+
+/* Cột hẹp, canh giữa, ô thấp gọn cho trang vào việc (Sư dặn 05/12/2026: gọn như Cloudflare) */
+#v-join,#v-register,#v-login,#guide-p{max-width:460px;margin-left:auto;margin-right:auto}
+#v-register,#v-login,#v-join{padding:18px 20px}
+#v-register input[type=text],#v-register input[type=email],#v-login input[type=email]{padding:7px 10px;min-height:38px;font-size:.95rem}
+#v-register .tnv-small,#v-register>p{font-size:.85rem}
+#v-register .dy-rules{font-size:.82rem;line-height:1.5}
+#v-register .dy-agree{padding:8px 10px;font-size:.9rem;align-items:center}
+#v-register .dy-agree input{margin:0;width:18px;height:18px}
+#v-register .dy-agree .tnv-i{margin:0 0 0 auto}
+#v-register button[type=submit],#v-login button[type=submit]{min-height:38px}
+#f-register>button[type=submit]{display:inline-block;vertical-align:middle;width:260px;max-width:calc(100% - 60px);margin:8px 6px 0 max(0px,calc(50% - 130px))}
+#f-register>button[type=submit]+.tnv-i{vertical-align:middle;margin:8px 0 0}
+#v-join .tnv-path,#v-join .tnv-path.ba-buoc{grid-template-columns:1fr;gap:0}
+#v-join .tnv-path li{margin:-1px 0 0;border-radius:0;padding:8px 12px}
+#v-join .tnv-path li:first-child{border-radius:8px 8px 0 0;margin-top:0}
+#v-join .tnv-path li:last-child{border-radius:0 0 8px 8px}
+.tnv-demo{width:fit-content;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto;text-align:center;font-size:.8rem;padding:5px 12px}
+#guide-p,.tnv-in>h1.title{text-align:center}
 /* Cột hẹp khi xoay ngang: chữ Pāli ghép dài được xuống dòng, không bị cắt */
 #task .tnv-pair.tnv-3 .tnv-text,#qtask .tnv-pair.tnv-3 .tnv-text{overflow-wrap:anywhere;min-width:0}
 #task .tnv-pair.tnv-3>div,#qtask .tnv-pair.tnv-3>div{min-width:0}
