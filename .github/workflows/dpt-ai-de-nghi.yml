@@ -13,9 +13,10 @@
 #  1. hydrogen: Gemini miễn phí, Trung Bộ (mn), 18 hàng/ngày, cộng dồn ở Artifact dpt-ai-tich-luy. Bỏ qua hàng Haiku đã làm.
 #  2. haiku: Claude Haiku 5.5 (trả phí), TOÀN BỘ các bộ (dn, an, sn, kn rồi mn), 300 hàng/ngày, cộng dồn ở Artifact
 #     dpt-ai-tich-luy-haiku. Bỏ qua hàng Hydrogen đã có đề nghị hợp lệ, nên hai luồng không làm trùng hàng.
-#  3. tham-tra (tên job cũ: opus): Claude Sonnet 5.5 chỉ thẩm tra hàng mà đề nghị tự báo "máy ghép chưa đúng" (agrees_with_machine
-#     = false), cộng một mẫu 10% các hàng còn lại để đo xem hàng bị bỏ qua có lọt lỗi không; lập bảng trình Sư
-#     (Artifact dpt-ai-tham-tra). Muốn Opus: chọn khi bấm tay. Mỗi luồng Claude dừng khi chi phí ước tính tới "max_usd".
+#  3. review (thẩm tra): Claude Sonnet 5.5 chỉ thẩm tra hàng mà đề nghị tự báo "máy ghép chưa đúng" (agrees_with_machine
+#     = false), cộng một mẫu 10% các hàng còn lại để đo xem hàng bị bỏ qua có lọt lỗi không (mỗi lần 10 chỗ cho mẫu,
+#     50 cho hàng nghi); lập bảng token, chi phí (Artifact dpt-ai-cost) và bảng trình Sư
+#     (Artifact dpt-ai-tham-tra). Không dùng Opus (Sư dặn 05/12/2026). Mỗi luồng Claude dừng khi chi phí ước tính tới "max_usd".
 # Gemini gói miễn phí tính cả lượt lỗi vào 20 lượt/ngày, nên khi Gemini quá tải máy không thử lại ngay: hàng ấy để hôm sau,
 # máy nghỉ 120 giây rồi hỏi hàng kế; dừng khi đã dùng đủ 20 lượt.
 # Mô hình mặc định: Gemini 4 Hydrogen (Sư dặn 30/11/2026, 06:09: "Chạy hydrogen"). Có thể chọn Neon khi bấm tay. Neon chỉ có ở gói API trả phí (khoá phải bật thanh toán trên
@@ -35,7 +36,7 @@ on:
       luong:
         description: "Luồng chạy"
         type: choice
-        options: [tat-ca, hydrogen, haiku, opus]
+        options: [tat-ca, hydrogen, haiku, review]
         default: tat-ca
       hydrogen_limit:
         description: "Hydrogen: số hàng tối đa (gói miễn phí: 20 lượt mỗi ngày)"
@@ -49,15 +50,10 @@ on:
       haiku_chon:
         description: "Haiku: bộ hoặc bài (mn để cuối: Hydrogen làm trước, hàng của Hydrogen được bỏ qua)"
         default: "dn,an,sn,kn,mn"
-      opus_limit:
+      review_limit:
         description: "Thẩm tra: số hàng tối đa"
         default: "60"
-      opus_model:
-        description: "Mô hình thẩm tra"
-        type: choice
-        options: [claude-sonnet-5-5, claude-opus-5-5]
-        default: claude-sonnet-5-5
-      opus_chon:
+      review_select:
         description: "Thẩm tra: nghi (hàng nghi sai + mẫu 10%) hoặc tat-ca"
         type: choice
         options: [nghi, tat-ca]
@@ -169,9 +165,10 @@ jobs:
           path: dpt-ai-tich-luy-haiku.json
           retention-days: 90
 
-  opus:
+  review:
+    name: Thẩm tra (Sonnet)
     needs: [hydrogen, haiku]
-    if: always() && (github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')) && (github.event_name != 'workflow_dispatch' || inputs.luong == 'tat-ca' || inputs.luong == 'opus')
+    if: always() && (github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')) && (github.event_name != 'workflow_dispatch' || inputs.luong == 'tat-ca' || inputs.luong == 'review')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -194,15 +191,27 @@ jobs:
       - name: Thẩm tra (Sonnet, chỉ hàng nghi)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          REVIEW_MODEL: ${{ inputs.opus_model || 'claude-sonnet-5-5' }}
-          REVIEW_SELECT: ${{ inputs.opus_chon || 'nghi' }}
+          REVIEW_MODEL: claude-sonnet-5-5
+          REVIEW_SELECT: ${{ inputs.review_select || 'nghi' }}
           REVIEW_SAMPLE: "0.1"
+          REVIEW_SAMPLE_SLOTS: "10"
           REVIEW_EFFORT: medium
           DPT_AI_MAX_USD: ${{ inputs.max_usd || '3' }}
-        run: python3 tools/dpt/ai_review.py hai-luong.json in/dpt-ai-tham-tra.json "${{ inputs.opus_limit || '60' }}"
+        run: python3 tools/dpt/ai_review.py hai-luong.json in/dpt-ai-tham-tra.json "${{ inputs.review_limit || '60' }}"
       - name: Tóm tắt
         if: always()
         run: if [ -f dpt-ai-tham-tra.md ]; then head -c 900000 dpt-ai-tham-tra.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Tính token và chi phí (đã dùng, còn cần)
+        if: always()
+        run: |
+          python3 tools/dpt/ai_cost.py . in "${{ inputs.haiku_limit || '300' }}" "${{ inputs.review_limit || '60' }}"
+          cat dpt-ai-cost.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('dpt-ai-cost.md') != ''
+        with:
+          name: dpt-ai-cost
+          path: dpt-ai-cost.md
+          retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('dpt-ai-tham-tra.json') != ''
         with:
