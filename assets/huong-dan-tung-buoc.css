@@ -8,7 +8,7 @@
 .tb button[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);font-weight:600}
 .tb #tb-i{margin-left:auto;border-radius:50%;width:32px;min-height:32px;padding:0}
 .tb-help{font:400 .86rem/1.5 var(--ui);color:var(--muted)}
-.tb-st{position:relative;overflow:hidden;border-radius:8px}
+.tb-st{margin:0 auto;position:relative;overflow:hidden;border-radius:8px}
 .tb-st img{display:block;width:100%;height:auto}
 .tb-hole{position:absolute;border:3px solid var(--brand);border-radius:10px;box-shadow:0 0 0 9999px rgba(10,14,20,.68);transition:left .45s,top .45s,width .45s,height .45s;box-sizing:content-box;animation:tb-p 1.6s infinite;cursor:pointer}
 @keyframes tb-p{50%{border-color:#54aeff}}
@@ -22,3 +22,5 @@
 .tb-bar button:disabled{opacity:.4}
 .tb-bar button.pri{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--bg))}
 @media (orientation:landscape) and (max-height:500px){.tb-bar p{display:none}.tb-bar b{margin-bottom:6px}}
+body.tb-desk .tb{max-width:1000px}
+body.tb-desk .tb-bar>div{max-width:640px}
