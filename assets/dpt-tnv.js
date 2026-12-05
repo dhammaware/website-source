@@ -10,7 +10,7 @@
   const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
-      guide: 'Hướng dẫn sử dụng, từng bước', back: 'Mục lục', logout: 'Đăng xuất', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
+      guide: 'Hướng dẫn sử dụng, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
       login_h: 'Đăng nhập', login_p: 'Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email (dùng một lần, hết hạn sau 15 phút).',
       or_email: 'hoặc dùng email', with_p: (p) => `Tiếp tục với ${p}`, need_name: 'Xin điền tên hiển thị và đánh dấu ô đồng ý trước.',
       email: 'Email', send_link: 'Gửi link đăng nhập',
@@ -158,7 +158,7 @@
       },
     },
     en: {
-      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
+      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
       login_h: 'Sign in', login_p: 'There is no password. Choose the account used when joining, or receive a sign-in link by email (single use, expires in 15 minutes).',
       or_email: 'or use email', with_p: (p) => `Continue with ${p}`, need_name: 'Please fill in a display name and tick the agreement box first.',
       email: 'Email', send_link: 'Send sign-in link',
@@ -448,6 +448,7 @@
     }
     let info;
     try { info = await api('/me'); } catch (e) { say(errText(e.message), true); return; }
+    try { if (sessionStorage.getItem('dpt-out')) { sessionStorage.removeItem('dpt-out'); if (!info.user) say(L().signed_out); } } catch (e) {}
     me = info.user; phase = info.phase; signupOpen = info.signup_open; siteKey = info.turnstile_site_key || '';
     providers = (info.providers || []).filter((p) => PROVIDER_NAMES[p]);
     // Kèm mã lỗi ngắn để người dùng báo lại khi cần (mã chỉ là tên loại lỗi, không có dữ liệu cá nhân).
@@ -625,8 +626,12 @@
   document.addEventListener('click', (ev) => { if (!$('user-menu').hidden && !(ev.target.closest && ev.target.closest('#user-menu'))) userMenu(false); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') userMenu(false); });
   $('logout').addEventListener('click', async () => {
-    try { await api('/logout', {}); } catch (e) {}
-    me = null; say(''); render();
+    userMenu(false);
+    try { await api('/logout', {}); } catch (e) { say(errText(e.message), true); return; }   // không báo đã thoát khi máy chủ chưa thoát
+    if (DEMO) { me = null; say(L().signed_out); render(); return; }
+    // Tải lại trang để mọi khung của người vừa thoát (việc, kiểm lượt hai, từ điển, quản trị) biến mất hẳn.
+    try { sessionStorage.setItem('dpt-out', '1'); } catch (e) {}
+    location.replace(location.pathname);
   });
   $('lang').addEventListener('click', () => {
     lang = lang === 'vi' ? 'en' : 'vi';

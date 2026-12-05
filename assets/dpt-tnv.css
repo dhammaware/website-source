@@ -405,3 +405,6 @@ html[data-mode="dark"]{
   #task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{margin-left:8px;margin-right:8px}
   .tnv-box,.tnv-box *{min-width:0}
 }
+
+/* Thuộc tính hidden phải thắng mọi display ở trên: thiếu dòng này, nút tên người vẫn hiện sau khi đăng xuất (Sư báo 05/12/2026) */
+.tnv-user[hidden],.tnv [hidden]{display:none!important}
