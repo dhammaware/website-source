@@ -10,7 +10,7 @@
   const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
-      back: 'Mục lục', logout: 'Đăng xuất', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
+      guide: 'Hướng dẫn sử dụng, từng bước', back: 'Mục lục', logout: 'Đăng xuất', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
       login_h: 'Đăng nhập', login_p: 'Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email (dùng một lần, hết hạn sau 15 phút).',
       or_email: 'hoặc dùng email', with_p: (p) => `Tiếp tục với ${p}`, need_name: 'Xin điền tên hiển thị và đánh dấu ô đồng ý trước.',
       email: 'Email', send_link: 'Gửi link đăng nhập',
@@ -158,7 +158,7 @@
       },
     },
     en: {
-      back: 'Contents', logout: 'Sign out', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
+      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
       login_h: 'Sign in', login_p: 'There is no password. Choose the account used when joining, or receive a sign-in link by email (single use, expires in 15 minutes).',
       or_email: 'or use email', with_p: (p) => `Continue with ${p}`, need_name: 'Please fill in a display name and tick the agreement box first.',
       email: 'Email', send_link: 'Send sign-in link',
@@ -351,6 +351,7 @@
       const users = { trial: { name: 'Maggadassana', status: 'trial', role: 'ra_soat' }, tnv: { name: 'Tịnh Minh', status: 'active', role: 'ra_soat' }, quantri: { name: 'Quản trị', status: 'active', role: 'quan_tri' } };
       return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
     }
+    if (path === '/email-check') return ok({ nhan_thu: !/khong-co|\.invalid$/.test(b.domain) });
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
     if (path === '/signup') { if (b.display_name == null) return ok({ need_name: true, name: 'Maggadassana' }); D.who = 'trial'; return ok({}); }
     // Bản xem thử: bài thử giả (10 hàng, đáp án giả), đạt thì thành tình nguyện viên như thật.
@@ -484,7 +485,7 @@
       body.intent = 'login';   // một khung: tên để trống nghĩa là đã có tài khoản
     } else if (intent === 'register') {
       const f = $('f-register');
-      if (!f.display_name.value.trim() || !f.ack.checked) return say(L().need_name, true);
+      if (!window.dptDongY.check()) return;
       body.display_name = f.display_name.value; body.public_name_ack = true;
       if (inviteCode) body.invite = inviteCode;
     }
@@ -591,7 +592,7 @@
   $('f-register').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
     if (f.dataset.mode === 'start') {
-      if (!f.ack.checked) return say(L().need_name, true);
+      if (!window.dptDongY.check()) return;
       try {
         await api('/signup', { token: pendingStart.token, display_name: f.display_name.value, public_name_ack: true });
         pendingStart = null; delete f.dataset.mode; say(L().logged_start);
@@ -600,11 +601,12 @@
       return;
     }
     if (f.dataset.mode === 'one' && !f.display_name.value.trim()) {   // đã có tài khoản: chỉ cần email
+      if (!window.dptDongY.checkEmail()) return;
       try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); f.reset(); }
       catch (e) { say(errText(e.message), true); }
       resetTurnstile(f); return;
     }
-    if (f.dataset.mode === 'one' && !f.ack.checked) return say(L().need_name, true);
+    if (!window.dptDongY.check({ email: true })) return;
     const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
     if (inviteCode) body.invite = inviteCode;
     try { await api('/register', body); sayNear(f, L().reg_sent(body.email.trim())); f.reset(); }

@@ -9,6 +9,7 @@ import {
   randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, sessionCookie,
   clientIp, rateLimit, verifyTurnstile, sendMail, mailHtml, clip,
 } from './lib.js';
+import { checkDomain, domainTakesMail } from './email-mien.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
   canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS, checkGhepLoi, GHEP_LOI_DAY,
@@ -78,6 +79,7 @@ async function route(request, env) {
     case '/signup': return signup(request, env, body, now, phase);
     case '/logout': return logout(request, env);
     case '/invite-check': return inviteCheck(env, body, now);
+    case '/email-check': return emailCheck(request, env, body, now);
     case '/register': return register(request, env, body, now, phase);
     case '/oauth/start': return oauthStart(request, env, body, now, phase);
   }
@@ -183,6 +185,7 @@ export async function moiVaoViec(env, now, onlyEmail) {
       `Bấm liên kết này để làm bài thử: ${link}`,
       `Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được. Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh. Chưa đạt thì làm lại được sau 24 giờ.`,
       'Liên kết dùng một lần, trong 7 ngày.', '',
+      'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/',
       'Có điều cần hỏi, xin trả lời thư này.', '',
       '---', '',
       `The first step is a short test, which you can take right away: open ${link} (single use, 7 days). It has 10 rows; with 8 or more right you can start reviewing the sutta text.`,
@@ -191,7 +194,7 @@ export async function moiVaoViec(env, now, onlyEmail) {
       title: 'Làm bài thử ngắn để cùng rà soát kinh',
       paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn bạn đã muốn cùng rà soát DhammaPāṭha. Bước đầu là bài thử ngắn: 10 hàng, đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh. Bấm nút dưới đây để làm bài thử.'],
       button: { href: link, label: 'Làm bài thử' },
-      after: [`Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.'],
+      after: [`Tên hiển thị bạn đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/'],
       foot: 'The first step is a short test (10 rows, 8 or more right to start reviewing the sutta text). Press the button to take it. Single use, 7 days.',
     });
     try {
@@ -291,7 +294,7 @@ async function sendLoginLink(env, volunteerId, email, now) {
     : 'Open the link to sign in and continue.';
   const text = [
     ...vi, '', link, '',
-    `Liên kết dùng một lần, ${hanVi}. Nếu bạn không yêu cầu, xin bỏ qua thư này.`, '',
+    `Liên kết dùng một lần, ${hanVi}. Nếu bạn không yêu cầu, xin bỏ qua thư này.`, 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/', '',
     '---', '', en, '', link, '',
     `Single use, ${hanEn}. If you did not ask for it, please ignore this email.`,
   ].join('\n');
@@ -299,11 +302,18 @@ async function sendLoginLink(env, volunteerId, email, now) {
     title: start ? 'Làm bài thử để cùng rà soát kinh' : 'Đăng nhập DhammaPāṭha',
     paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')),
     button: { href: link, label: start ? 'Làm bài thử' : 'Đăng nhập' },
-    after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
+    after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/'],
     foot: `${en} Single use, ${hanEn}.`,
   });
   const r = await sendMail(env, email, subject, text, undefined, html);
   return r.dev ? { link, subject } : null;
+}
+
+// ---------- Tên miền email có nhận thư được không ----------
+async function emailCheck(request, env, body, now) {
+  await rateLimit(env, 'mien:ip:' + await hmac(env.RATE_PEPPER || '', clientIp(request)), 60, 3600000, now);
+  const d = checkDomain(body.domain);
+  return json({ ok: true, nhan_thu: d ? await domainTakesMail(d) : false });
 }
 
 // ---------- Thẻ "vào việc" cho email chưa có tài khoản (migration 0009) ----------
@@ -323,11 +333,11 @@ async function sendStartLink(env, email, name, now) {
   const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
   const vi = ['Bấm liên kết dưới đây để chọn tên hiển thị và làm bài thử ngắn.', 'Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh.'];
   const en = 'Open the link to choose a display name and take the short test (10 rows; 8 or more right to start reviewing the sutta text).';
-  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu bạn không yêu cầu, xin bỏ qua thư này.', '', '---', '', en, '', link, '',
+  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu bạn không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/', '', '---', '', en, '', link, '',
     'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
   const html = mailHtml({
     title: 'Làm bài thử để cùng rà soát kinh', paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')), button: { href: link, label: 'Làm bài thử' },
-    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.'],
+    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu bạn không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/'],
     foot: en + ' Single use, valid for 7 days.',
   });
   const r = await sendMail(env, email, 'DhammaPāṭha: làm bài thử / take the short test', text, undefined, html);
