@@ -365,3 +365,22 @@ html[data-mode="dark"]{
 .tnv-oauth .tnv-orow{width:auto;gap:6px}
 .tnv-oauth .tnv-orow .btn,.tnv-oauth>.btn{flex:none;width:260px;max-width:calc(100vw - 110px);min-height:40px;padding-top:6px;padding-bottom:6px;justify-content:flex-start}
 .tnv-oauth .tnv-orow .tnv-i{margin:0;flex:none}
+
+/* Cột hẹp, canh giữa, ô thấp gọn cho trang vào việc (Sư dặn 05/12/2026: gọn như Cloudflare) */
+#v-join,#v-register,#v-login,#guide-p{max-width:460px;margin-left:auto;margin-right:auto}
+#v-register,#v-login,#v-join{padding:18px 20px}
+#v-register input[type=text],#v-register input[type=email],#v-login input[type=email]{padding:7px 10px;min-height:38px;font-size:.95rem}
+#v-register .tnv-small,#v-register>p{font-size:.85rem}
+#v-register .dy-rules{font-size:.82rem;line-height:1.5}
+#v-register .dy-agree{padding:8px 10px;font-size:.9rem;align-items:center}
+#v-register .dy-agree input{margin:0;width:18px;height:18px}
+#v-register .dy-agree .tnv-i{margin:0 0 0 auto}
+#v-register button[type=submit],#v-login button[type=submit]{min-height:38px}
+#f-register>button[type=submit]{display:inline-block;vertical-align:middle;width:260px;max-width:calc(100% - 60px);margin:8px 6px 0 max(0px,calc(50% - 130px))}
+#f-register>button[type=submit]+.tnv-i{vertical-align:middle;margin:8px 0 0}
+#v-join .tnv-path,#v-join .tnv-path.ba-buoc{grid-template-columns:1fr;gap:0}
+#v-join .tnv-path li{margin:-1px 0 0;border-radius:0;padding:8px 12px}
+#v-join .tnv-path li:first-child{border-radius:8px 8px 0 0;margin-top:0}
+#v-join .tnv-path li:last-child{border-radius:0 0 8px 8px}
+.tnv-demo{width:fit-content;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto;text-align:center;font-size:.8rem;padding:5px 12px}
+#guide-p,.tnv-in>h1.title{text-align:center}
