@@ -144,6 +144,11 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Khoá ký, khoá API, mật khẩu không bao giờ nằm trong kho. Bản kê vá DhammaKey (`update/patch-*.json` và `.sig`) do Sư ký.
 - Mỗi commit có dòng `Tài-khoản: tk1`.
 
+## DhammaPāṭha: khoá câu cột 3 (Sư yêu cầu và xác nhận 05/12/2026)
+- Người rà không gõ cả câu. Chỉ chữ máy nghi (`.fq`) mở sẵn; chữ máy bỏ sót thì bấm vào chữ ấy. Chữ đề xuất là MỘT chữ, cách viết khác của chính chữ ấy (khoá so: bỏ dấu, bỏ h, gộp chữ lặp); có "Giữ như cũ". Gợi ý lấy từ cột 1 của chính hàng, đã bỏ đuôi biến cách; không chắc thì không gợi ý; không AI.
+- Câu lệch chỗ: không ô gõ, chỉ bấm số câu Pāli (hàng trước, này, sau; hàng liền kề không có câu Việt thì lấy thêm một hàng) hoặc "thiếu câu". Số câu đúng theo `span.sg[data-id]`, không tự đánh số.
+- Quy tắc dùng chung trang và máy chủ ở `assets/dpt-word.js` (Worker import tệp này); máy chủ kiểm lại mọi giới hạn. Cột mới `ghep_loi.vi_ids`, `pali_ids` (migration 0012).
+
 ## DhammaPāṭha: tài khoản tình nguyện viên (29/11/2026; kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`, đặc tả `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`)
 - Máy chủ là Worker riêng `workers/dpt-api` (D1 `dpt`), chỉ chạy ở `/api/dpt/*` bằng route; dự án website không đổi. Hướng dẫn bật: `workers/dpt-api/README.md`.
 - Trang `/dpt/tinh-nguyen/` (noindex; `_headers` riêng cho Turnstile, đặt SAU khối `/*`). Mọi chữ từ máy chủ đưa vào trang bằng `textContent`.

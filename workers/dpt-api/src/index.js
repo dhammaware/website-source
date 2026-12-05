@@ -12,7 +12,7 @@ import {
 import { checkDomain, domainTakesMail } from './email-mien.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
-  canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS, checkGhepLoi, GHEP_LOI_DAY,
+  canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS, checkMisalign, parsePage, GHEP_LOI_DAY,
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
@@ -762,15 +762,22 @@ async function releaseTask(env, me, id, now) {
 async function submitTask(env, me, id, body, now) {
   const decision = body.decision;
   if (decision !== 'keep' && decision !== 'change') return fail(400, 'bad_decision');
-  const proposal = clip(body.proposal, 2000);
   const note = clip(body.note, 1000);
-  if (decision === 'change' && !proposal) return fail(400, 'proposal_required');
+  let proposal = null;
+  if (decision === 'change') {
+    // Khoá câu cột 3: đề xuất chỉ được khác bản máy của hàng việc ở từng chữ đơn hợp lệ.
+    const base = await env.DB.prepare("SELECT vi FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?").bind(id, me.id).first();
+    if (!base) return fail(409, 'not_claimed');
+    const c = globalThis.dptWord.checkProposal(base.vi, body.proposal);
+    if (!c.ok) return fail(400, c.code);
+    proposal = c.proposal;
+  }
   const t = await env.DB.prepare(
     "UPDATE tasks SET status = 'submitted', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND status = 'claimed' AND claimed_by = ? RETURNING id")
     .bind(now, id, me.id).first();
   if (!t) return fail(409, 'not_claimed');
   await env.DB.prepare('INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(id, me.id, decision, decision === 'change' ? proposal : null, note, now).run();
+    .bind(id, me.id, decision, proposal, note, now).run();
   return json({ ok: true });
 }
 
@@ -778,23 +785,39 @@ async function submitTask(env, me, id, body, now) {
 // Người rà báo "câu Việt không ứng với câu Pāli của hàng này": hàng rời hàng việc của người báo và chờ Quản trị.
 // Không đổi chữ cột 2, cột 3. Không tính vào tỉ lệ đúng/sai.
 async function ghepLoi(env, me, id, body, now) {
-  const c = checkGhepLoi(body);
-  if (!c.ok) return fail(400, c.code);
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE volunteer_id = ? AND created_at >= ?')
     .bind(me.id, vnDayStart(now)).first();
   if ((n?.n || 0) >= GHEP_LOI_DAY) return fail(429, 'ghep_loi_daily_cap');
+  const task = await env.DB.prepare("SELECT sutta, row_no, row_label FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?")
+    .bind(id, me.id).first();
+  if (!task) return fail(409, 'not_claimed');
+  // Số câu phải có thật trong trang kinh: đọc đúng trang tĩnh mà người rà đang thấy.
+  let rows = [], at = task.row_no - 1;
+  if (body && body.kieu === 'so') {
+    try { rows = await pageRows(env, task.sutta); } catch (e) { return fail(503, 'page_unavailable'); }
+    if (!rows[at] || rows[at].label !== task.row_label) return fail(409, 'page_changed');
+  }
+  const c = checkMisalign(body, rows, at);
+  if (!c.ok) return fail(400, c.code);
   const t = await env.DB.prepare(
     "UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND status = 'claimed' AND claimed_by = ? RETURNING id")
     .bind(now, id, me.id).first();
   if (!t) return fail(409, 'not_claimed');
-  await env.DB.prepare('INSERT INTO ghep_loi (task_id, volunteer_id, kieu, ghi_chu, trang_thai, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(id, me.id, c.kieu, c.ghi, 'cho', now).run();
+  await env.DB.prepare('INSERT INTO ghep_loi (task_id, volunteer_id, kieu, vi_ids, pali_ids, trang_thai, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, me.id, c.kieu, c.viIds, c.paliIds, 'cho', now).run();
   return json({ ok: true });
+}
+// PAGE_ORIGIN chỉ đặt khi kiểm thử cục bộ.
+async function pageRows(env, sutta) {
+  if (!/^[a-z0-9.\-]+$/.test(sutta)) throw new Error('bad_sutta');
+  const r = await fetch(`${env.PAGE_ORIGIN || env.SITE_ORIGIN}/dpt/${sutta}/`, { cf: { cacheTtl: 600 } });
+  if (!r.ok) throw new Error('page');
+  return parsePage(await r.text());
 }
 // Quản trị: các hàng đang chờ hoặc đã nhận, gom theo hàng; tên người báo chỉ cho Quản trị xem.
 async function adminGhepLoi(env) {
   const rows = (await env.DB.prepare(
-    `SELECT g.task_id, g.kieu, g.ghi_chu, g.trang_thai, g.created_at, t.sutta, t.row_label, t.pali, t.vi, t.machine_note,
+    `SELECT g.task_id, g.kieu, g.ghi_chu, g.vi_ids, g.pali_ids, g.trang_thai, g.created_at, t.sutta, t.row_label, t.pali, t.vi, t.machine_note,
             v.display_name AS name
        FROM ghep_loi g JOIN tasks t ON t.id = g.task_id JOIN volunteers v ON v.id = g.volunteer_id
       WHERE g.trang_thai IN ('cho','nhan') ORDER BY g.created_at DESC LIMIT 300`).all()).results;
@@ -806,7 +829,7 @@ async function adminGhepLoi(env) {
         trang_thai: r.trang_thai, last_at: r.created_at, reports: [] };
       byTask.set(r.task_id, it);
     }
-    it.reports.push({ kieu: r.kieu, ghi_chu: r.ghi_chu, name: r.name, at: r.created_at });
+    it.reports.push({ kieu: r.kieu, ghi_chu: r.ghi_chu, vi_ids: r.vi_ids, pali_ids: r.pali_ids, name: r.name, at: r.created_at });
   }
   const items = [...byTask.values()];
   return json({ ok: true, cho: items.filter(i => i.trang_thai === 'cho').length, items });

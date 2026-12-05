@@ -91,7 +91,7 @@
  {
   "id": "mot-hang",
   "title": "Rà một hàng",
-  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261205a",
+  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261205w",
   "w": 400,
   "h": 2158.921875,
   "boxes": [
@@ -109,15 +109,15 @@
    ],
    [
     19,
-    1569.0,
+    1537.0,
     362,
-    142.7
+    272.4
    ],
    [
     19,
     2093.9,
     159,
-    52.0
+    52
    ]
   ],
   "steps": [
@@ -131,7 +131,7 @@
    ],
    [
     "Chọn: đồng ý hay sửa",
-    "Cột 3 đúng thì đồng ý; sai thì sửa."
+    "Cột 3 đúng thì đồng ý; còn lỗi thì chọn sửa rồi bấm chữ sai."
    ],
    [
     "Bấm \"Gửi và sang hàng sau\"",
@@ -139,33 +139,33 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261205a",
+   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261205w",
    "w": 1060,
-   "h": 1140.046875,
+   "h": 1171.40625,
    "boxes": [
     [
      708.3,
      92.2,
      332.7,
-     515.7
+     547.0
     ],
     [
      19,
      92.2,
      332.7,
-     515.7
+     547.0
     ],
     [
      19,
-     663.9,
+     663.2,
      1022,
-     65.3
+     174.7
     ],
     [
      19,
-     1091.0,
+     1122.4,
      180.5,
-     36.0
+     36
     ]
    ]
   }
