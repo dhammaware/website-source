@@ -1,0 +1,24 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+.tb{max-width:440px;margin:0 auto;padding:14px 10px 200px}
+.tb h1{font-size:1.4rem;margin:0 0 10px}
+.tb-tabs{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.tb button,.tb-bar button{font:500 .95rem var(--ui);border:1px solid var(--line);background:var(--canvas);color:var(--ink);border-radius:8px;padding:6px 14px;min-height:40px;cursor:pointer}
+.tb button[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);font-weight:600}
+.tb #tb-i{margin-left:auto;border-radius:50%;width:32px;min-height:32px;padding:0}
+.tb-help{font:400 .86rem/1.5 var(--ui);color:var(--muted)}
+.tb-st{position:relative;overflow:hidden;border-radius:8px}
+.tb-st img{display:block;width:100%;height:auto}
+.tb-hole{position:absolute;border:3px solid var(--brand);border-radius:10px;box-shadow:0 0 0 9999px rgba(10,14,20,.68);transition:left .45s,top .45s,width .45s,height .45s;box-sizing:content-box;animation:tb-p 1.6s infinite;cursor:pointer}
+@keyframes tb-p{50%{border-color:#54aeff}}
+.tb-num{position:absolute;left:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 .9rem var(--ui)}
+.tb-bar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.tb-bar>div{max-width:440px;margin:0 auto}
+.tb-bar b{display:block;font:600 1.02rem var(--ui);color:var(--ink)}
+.tb-bar p{margin:2px 0 8px;font:400 .9rem/1.45 var(--ui);color:var(--muted)}
+.tb-nav{display:flex;gap:8px;align-items:center}
+.tb-nav span{flex:1;text-align:center;font:400 .88rem var(--ui);color:var(--muted)}
+.tb-bar button:disabled{opacity:.4}
+.tb-bar button.pri{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--bg))}
+@media (orientation:landscape) and (max-height:500px){.tb-bar p{display:none}.tb-bar b{margin-bottom:6px}}
