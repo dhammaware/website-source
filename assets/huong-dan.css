@@ -1,0 +1,47 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaPāṭha · Hướng dẫn sử dụng (/dpt/huong-dan/). Dùng các biến màu của dpt.css. */
+.hd{max-width:880px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 56px;font-family:var(--ui,Inter,system-ui,sans-serif);color:var(--ink);line-height:1.65;font-size:16px}
+.hd h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:34px;line-height:1.2;margin:8px 0 6px;color:var(--head,var(--ink))}
+.hd .sub{color:var(--muted);margin:0 0 22px}
+.hd h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:25px;margin:44px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--head,var(--ink));scroll-margin-top:16px}
+.hd h3{font-size:18px;margin:28px 0 8px;scroll-margin-top:16px}
+.hd p{margin:0 0 12px}
+.hd a{color:var(--brand)}
+.hd kbd{font:13px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 6px;background:var(--surface)}
+.hd .btnl{display:inline-block;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:var(--surface);white-space:nowrap}
+.hd .btnl.g{background:var(--pri,var(--brand));color:var(--pri-ink,#fff);border-color:var(--pri-bd,var(--brand))}
+/* Mục lục */
+.hd .hd-toc{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px 18px;margin:0 0 8px}
+.hd .hd-toc b{display:block;margin-bottom:6px}
+.hd .hd-toc ol{margin:0;padding-left:22px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;grid-auto-flow:row}
+.hd .hd-toc li{margin:2px 0;padding:0;border:0;display:list-item;width:auto}
+@media (max-width:640px){.hd .hd-toc ol{grid-template-columns:1fr}}
+/* Khung lưu ý */
+.hd .box{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:12px 16px;margin:14px 0;background:var(--soft)}
+.hd .box.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.hd .box.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.hd .box p:last-child,.hd .box ul:last-child{margin-bottom:0}
+.hd .box ul{margin:6px 0 0;padding-left:20px}
+/* Các bước: mỗi bước một việc */
+.hd ol.steps{list-style:none;counter-reset:st;margin:14px 0;padding:0}
+.hd ol.steps>li{counter-increment:st;position:relative;padding:0 0 18px 46px;margin:0}
+.hd ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink,#fff);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hd ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--line)}
+.hd .see{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.hd .see::before{content:"Bạn sẽ thấy: ";font-weight:600;color:var(--ink)}
+/* Ảnh chụp màn hình */
+.hd figure.shot{margin:14px 0 22px}
+.hd figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.hd figure.shot.narrow img{max-width:420px;width:100%}
+.hd figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+/* Bảng */
+.hd .tbl{overflow-x:auto;margin:12px 0 18px}
+.hd table{border-collapse:collapse;width:100%;font-size:15px}
+.hd th,.hd td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.hd th{background:var(--surface);font-weight:600}
+.hd .fx{color:var(--ok);font-weight:600}
+.hd .fq{text-decoration:underline wavy #CF222E;text-underline-offset:3px}
+.hd .back{font-size:14px;margin-top:28px}
+@media print{.hd figure.shot img{max-width:70%}.hd .hd-toc{display:none}}
