@@ -149,6 +149,8 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Câu lệch chỗ: không ô gõ, chỉ bấm số câu Pāli (hàng trước, này, sau; hàng liền kề không có câu Việt thì lấy thêm một hàng) hoặc "thiếu câu". Số câu đúng theo `span.sg[data-id]`, không tự đánh số.
 - Quy tắc dùng chung trang và máy chủ ở `assets/dpt-word.js` (Worker import tệp này); máy chủ kiểm lại mọi giới hạn. Cột mới `ghep_loi.vi_ids`, `pali_ids` (migration 0012).
 
+- Khung việc thật (theo bản mẫu Sư duyệt 05/12/2026): chỉ cột 1 và cột 3; một khung sửa cho chữ đang chọn ngay dưới; mục "Câu lệch chỗ?" luôn hiện, chỉ bấm số; không còn ba ô chọn (quyết định suy ra: đổi chữ = sửa, bấm số = lệch, nút "Đồng ý bản máy"). Bài thử chưa đổi.
+
 ## DhammaPāṭha: tài khoản tình nguyện viên (29/11/2026; kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`, đặc tả `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`)
 - Máy chủ là Worker riêng `workers/dpt-api` (D1 `dpt`), chỉ chạy ở `/api/dpt/*` bằng route; dự án website không đổi. Hướng dẫn bật: `workers/dpt-api/README.md`.
 - Trang `/dpt/tinh-nguyen/` (noindex; `_headers` riêng cho Turnstile, đặt SAU khối `/*`). Mọi chữ từ máy chủ đưa vào trang bằng `textContent`.
