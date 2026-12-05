@@ -357,3 +357,13 @@ html[data-mode="dark"]{
   #task .tnv-pair.tnv-3 .col-tag,#qtask .tnv-pair.tnv-3 .col-tag{font-size:.66rem;padding:0 7px}
   #task .tnv-pair.tnv-3 .col-ft,#qtask .tnv-pair.tnv-3 .col-ft{font-size:.72rem;padding:4px 10px}
 }
+/* Đầu trang không tràn trên điện thoại, để dòng nhắc nổi cuối màn nằm đúng trong màn (05/12/2026) */
+@media (max-width:480px){
+  .top-in{gap:6px}
+  .tnv-userbtn .nm,.tnv-userbtn .cv{display:none}
+}
+/* Điện thoại: bớt lề lồng nhau (Sư dặn 05/12/2026) */
+@media (max-width:1000px){
+  #task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{margin-left:8px;margin-right:8px}
+  .tnv-box,.tnv-box *{min-width:0}
+}

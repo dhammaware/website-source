@@ -334,3 +334,9 @@ footer.foot{font-size:.82rem}
   .cols.three:not(.vi-c3):not(.only-vi)>.col-h+.col-h,
   .cols.three:not(.vi-c3):not(.only-vi)>.para[lang="vi"]{border-left:1px solid var(--line);padding-left:14px}
 }
+/* Điện thoại: trang vừa khít bề ngang, không kéo qua lại (Sư dặn 05/12/2026). Vẫn phóng to bằng hai ngón được. */
+@media (max-width:1000px){
+  html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+  .cols>*{min-width:0;overflow-wrap:anywhere}
+  main{padding-left:max(10px,env(safe-area-inset-left))!important;padding-right:max(10px,env(safe-area-inset-right))!important}
+}
