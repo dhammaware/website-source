@@ -7,7 +7,7 @@
 # từng đề nghị (giấu tên mô hình, đánh số 1, 2), chấm từng đề nghị và nêu cách ghép đúng kèm bằng chứng.
 # Opus chỉ THẨM TRA; kết quả vẫn chờ Sư duyệt, không sửa trang.
 # Chạy: python3 tools/dpt/ai_review.py <tệp cộng dồn đề nghị> [tệp thẩm tra cũ] [số hàng tối đa]
-# Biến môi trường: ANTHROPIC_API_KEY, REVIEW_MODEL (claude-opus-5-5 mặc định, hoặc claude-sonnet-5-5), DPT_AI_MAX_USD (mặc định 3).
+# Biến môi trường: ANTHROPIC_API_KEY, REVIEW_MODEL (mặc định claude-sonnet-5-5), DPT_AI_MAX_USD (mặc định 3).
 # Đầu ra: dpt-ai-tham-tra.json (cộng dồn), dpt-ai-tham-tra.md (bảng trình Sư).
 import re
 import json, os, random, sys, time
@@ -73,7 +73,7 @@ def main():
     src = json.load(open(sys.argv[1], encoding="utf-8"))
     old = json.load(open(sys.argv[2], encoding="utf-8")) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else []
     limit = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-    model = os.environ.get("REVIEW_MODEL") or "claude-opus-5-5"
+    model = os.environ.get("REVIEW_MODEL") or "claude-sonnet-5-5"
     max_usd = float(os.environ.get("DPT_AI_MAX_USD") or 3)
     rows = {}
     for x in src:
