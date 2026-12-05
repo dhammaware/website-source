@@ -408,3 +408,40 @@ html[data-mode="dark"]{
 
 /* Thuộc tính hidden phải thắng mọi display ở trên: thiếu dòng này, nút tên người vẫn hiện sau khi đăng xuất (Sư báo 05/12/2026) */
 .tnv-user[hidden],.tnv [hidden]{display:none!important}
+
+/* Khoá câu cột 3: chữ bấm được, khung sửa từng chữ, số câu theo bản Pāli */
+.tnv-num{font:600 .74rem var(--ui);color:var(--brand);white-space:nowrap;-webkit-user-select:none;user-select:none}
+.tnv-text .tnv-w{cursor:pointer;border-radius:3px}
+.tnv-text .tnv-w:hover,.tnv-text .tnv-w:focus-visible{background:var(--soft);outline:1px solid var(--brand)}
+.tnv-text .tnv-w.open{background:var(--soft);box-shadow:0 0 0 1px var(--brand)}
+.tnv-text .tnv-w.done{background:var(--ok-bg);box-shadow:0 0 0 1px var(--ok);text-decoration:none}
+.tnv-editors{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.tnv-ed{border:1px solid var(--line);border-radius:8px;background:var(--canvas);padding:12px 14px;display:flex;flex-direction:column;gap:10px;font:400 .92rem/1.5 var(--ui)}
+.tnv-ed-h,.tnv-ed-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tnv-ed-h .tnv-i{margin-left:0}
+.tnv-ed-now{color:var(--ok);font-weight:600}
+.tnv-ed .btn{margin:0;min-height:40px}
+.tnv-ed .tnv-sug{font-family:var(--font);font-size:1.05rem}
+.tnv-work .tnv-ed .tnv-ed-own{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;flex:1 1 240px;font-weight:600}
+.tnv-ed .tnv-ed-own>span{margin:0}
+.tnv-ed-own input{flex:1 1 140px;min-width:0;min-height:40px;box-sizing:border-box;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:400 1.05rem var(--font)}
+.tnv-ed-err{margin:0!important;color:#CF222E;font:500 .88rem var(--ui)}
+#mis-numbers{display:flex;flex-direction:column;gap:8px}
+.tnv-num-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tnv-num-row>span{min-width:6.5em}
+.tnv-card .tnv-num-btn,.tnv-num-btn{appearance:none;min-width:48px;min-height:40px;margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:500 .88rem var(--ui);cursor:pointer;text-align:left}
+.tnv-num-btn[aria-pressed=true]{border-color:var(--brand);background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--brand)}
+#mis-peek{margin:8px 0 0;font:400 1rem/1.6 var(--font)}
+#r-proposal del{color:#CF222E;background:#FFEBE9}
+#r-proposal ins{text-decoration:none;color:var(--ok);background:var(--ok-bg)}
+/* chữ đúng để sẵn cạnh chữ máy nghi */
+/* Khung việc theo bản mẫu 05/12/2026: chỉ cột 1 và cột 3 */
+#task .tnv-pair.tnv-3{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#task .tnv-pair.tnv-3 .c2{display:none}
+.tnv-mis{border:1px solid var(--line,#D1D9E0);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tnv-mis-h{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.tnv-more{margin:12px 0}
+.tnv-sum{margin:8px 0 0}
+@media (max-width:720px){#task .tnv-pair.tnv-3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){#f-task .tnv-act #t-send{flex:1 1 100%}}
+.tnv-sum.ask{background:var(--soft,#DDF4FF);border-radius:6px;padding:10px 14px;font-weight:600}

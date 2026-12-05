@@ -16,8 +16,8 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261205s"></script>
-<link rel="stylesheet" href="/assets/dpt.css?v=20261205zh">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261205k">
+<link rel="stylesheet" href="/assets/dpt.css?v=20261206ah">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261206a">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261204h">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261204b">
 </head>
@@ -122,13 +122,12 @@
 <fieldset class="tnv-choice"><legend><span class="num">3</span><span data-t="decide">Bản máy ở cột 3 đã đúng chưa?</span><button type="button" class="tnv-i" data-i="decide" aria-label="Hướng dẫn">i</button></legend>
 <div class="tnv-opts">
 <label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Đồng ý bản máy</b><small data-t="keep_s">Cột 3 không còn lỗi chữ, đúng hàng</small></span><kbd>1</kbd></label>
-<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Sửa bản máy</b><small data-t="change_s">Sửa thẳng trên chữ cột 3 đã điền sẵn</small></span><kbd>2</kbd></label>
+<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Sửa bản máy</b><small data-t="change_s">Chỉ đổi từng chữ trong câu cột 3</small></span><kbd>2</kbd></label>
 </div>
 </fieldset>
 <div id="q-prop-wrap" hidden>
-<label><span data-t="q_proposal">Sửa trên cột 3 (đã điền sẵn)</span><textarea name="proposal" rows="4" maxlength="2000" lang="vi" class="tnv-pi"></textarea></label>
-<p class="tnv-small" data-t="q_scope">Chỉ sửa lỗi chữ (chính tả, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.</p>
-<div class="tnv-diff" id="q-diff" hidden></div>
+<div class="tnv-editors" id="q-editors"></div>
+<p class="tnv-small" data-t="q_scope">Câu đã khoá. Chỉ đổi được cách viết của từng chữ.</p>
 </div>
 <div class="tnv-act"><button type="submit" class="btn" id="q-send" disabled></button><button type="button" class="btn btn-2" id="q-back"></button><button type="button" class="tnv-i" data-i="q_send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="q_keys">Phím 1, 2 để chọn · Ctrl+Enter để sang hàng sau</span></div>
 </form>
@@ -185,38 +184,35 @@
 <div class="c3"><div class="col-h"><span class="num">3</span><span data-t="c3_h">Cột 3 · bản máy</span><span class="col-tag" data-t="tg3">✎ Việc của bạn</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-c3"></p><div class="col-ft" id="t-cnt"></div></div>
 </div>
 <form id="f-task">
-<fieldset class="tnv-choice"><legend><span class="num">3</span><span data-t="decide">Bản máy ở cột 3 đã đúng chưa?</span><button type="button" class="tnv-i" data-i="decide" aria-label="Hướng dẫn">i</button></legend>
-<div class="tnv-opts">
-<label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Đồng ý bản máy</b><small data-t="keep_s">Cột 3 không còn lỗi chữ, đúng hàng</small></span><kbd>1</kbd></label>
-<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Sửa bản máy</b><small data-t="change_s">Sửa thẳng trên chữ cột 3 đã điền sẵn</small></span><kbd>2</kbd></label>
-<div class="tnv-opt-w"><label class="tnv-opt"><input type="radio" name="decision" value="lech"><span><b data-t="lech">Đoạn ghép lệch</b><small data-t="lech_s">Câu Việt không ứng với câu Pāli của hàng này</small></span><kbd>3</kbd></label><button type="button" class="tnv-i" data-i="lech" aria-label="Hướng dẫn">i</button></div>
-</div>
-</fieldset>
-<div id="prop-wrap" hidden>
-<label><span data-t="proposal">Sửa trên cột 3 (đã điền sẵn), hoặc ghi câu nào thuộc hàng nào</span><textarea name="proposal" rows="4" maxlength="2000" lang="vi" class="tnv-pi"></textarea></label>
-<p class="tnv-small" data-t="scope">Chỉ sửa lỗi chữ (chính tả, lỗi mã, tên riêng Pāli viết sai theo cột 1) hoặc báo lệch hàng. Không đổi lời dịch của Hòa thượng.</p>
+<!-- Bố cục theo bản mẫu Sư duyệt 05/12/2026: khung sửa, hàng số Pāli, rồi gửi -->
+<div hidden><input type="radio" name="decision" value="keep"><input type="radio" name="decision" value="change"><input type="radio" name="decision" value="lech"></div>
+<div id="prop-wrap">
+<div class="tnv-editors" id="editors"></div>
 <div class="tnv-diff" id="t-diff" hidden></div>
 </div>
-<div id="note-wrap" hidden>
-<label><span id="note-keep" data-t="why_keep">Vì sao đồng ý với máy? (không bắt buộc)</span><span id="note-change" data-t="note" hidden>Lý do, bằng chứng (không bắt buộc)</span><button type="button" class="tnv-i" data-i="why_keep" aria-label="Hướng dẫn">i</button><textarea name="note" rows="2" maxlength="600"></textarea></label>
+
+<!-- Câu lệch chỗ (khoá câu, 05/12/2026): chỉ bấm chọn, không có ô gõ -->
+<div id="lech-wrap" class="tnv-mis">
+<p class="tnv-mis-h"><b data-t="mis_h">Câu lệch chỗ?</b><button type="button" class="tnv-i" data-i="lech" aria-label="Hướng dẫn">i</button></p>
+<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mis_which">Câu nào bị lệch?</span><button type="button" class="tnv-i" data-i="mis_which" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-chips" id="mis-sentences"></div></fieldset>
+<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mis_ids">Câu ấy thuộc số Pāli:</span><button type="button" class="tnv-i" data-i="mis_ids" aria-label="Hướng dẫn">i</button></legend>
+<div id="mis-numbers"></div><p class="tnv-small" id="mis-peek" lang="pi" hidden></p></fieldset>
+<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mis_or">Hoặc hàng này thiếu câu:</span><button type="button" class="tnv-i" data-i="mis_missing" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-chips">
+<button type="button" class="tnv-num-btn" data-missing="thieu_viet" aria-pressed="false" data-t="kieu_thieu_viet_l">Hàng này thiếu câu Việt</button>
+<button type="button" class="tnv-num-btn" data-missing="thieu_pali" aria-pressed="false" data-t="kieu_thieu_pali_l">Hàng này thiếu câu Pāli</button>
+</div></fieldset>
+</div>
+<details id="note-wrap" class="tnv-more" hidden><summary data-t="more">Ghi chú (không bắt buộc)</summary>
+<label><span id="note-keep" data-t="why_keep" hidden>Vì sao đồng ý với máy? (không bắt buộc)</span><span id="note-change" data-t="note">Lý do, bằng chứng (không bắt buộc)</span><button type="button" class="tnv-i" data-i="why_keep" aria-label="Hướng dẫn">i</button><textarea name="note" rows="2" maxlength="600"></textarea></label>
 <fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mm_h">Bản dịch chưa khớp Pāli? (không bắt buộc)</span><button type="button" class="tnv-i" data-i="mm" aria-label="Hướng dẫn">i</button></legend>
 <div class="tnv-chips"><label class="tnv-chip"><input type="checkbox" name="mm_thua"><span data-t="mm_thua">Thừa chữ</span></label><label class="tnv-chip"><input type="checkbox" name="mm_thieu"><span data-t="mm_thieu">Thiếu ý</span></label></div>
 <label><span data-t="mm_note">Chữ Pāli nào, chữ Việt nào</span><textarea name="mm_text" rows="2" maxlength="300"></textarea></label></fieldset>
-</div>
-<div id="lech-wrap" hidden>
-<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="kieu_h">Lệch kiểu nào?</span><button type="button" class="tnv-i" data-i="kieu_h" aria-label="Hướng dẫn">i</button></legend>
-<div class="tnv-chips">
-<div class="tnv-chip-w"><label class="tnv-chip"><input type="radio" name="kieu" value="tren"><span data-t="kieu_tren_l">Câu Việt thuộc hàng trên</span></label><button type="button" class="tnv-i" data-i="kieu_tren" aria-label="Hướng dẫn">i</button></div>
-<div class="tnv-chip-w"><label class="tnv-chip"><input type="radio" name="kieu" value="duoi"><span data-t="kieu_duoi_l">Câu Việt thuộc hàng dưới</span></label><button type="button" class="tnv-i" data-i="kieu_duoi" aria-label="Hướng dẫn">i</button></div>
-<div class="tnv-chip-w"><label class="tnv-chip"><input type="radio" name="kieu" value="thieu_viet"><span data-t="kieu_thieu_viet_l">Hàng này thiếu câu Việt</span></label><button type="button" class="tnv-i" data-i="kieu_thieu_viet" aria-label="Hướng dẫn">i</button></div>
-<div class="tnv-chip-w"><label class="tnv-chip"><input type="radio" name="kieu" value="thieu_pali"><span data-t="kieu_thieu_pali_l">Hàng này thiếu câu Pāli</span></label><button type="button" class="tnv-i" data-i="kieu_thieu_pali" aria-label="Hướng dẫn">i</button></div>
-<div class="tnv-chip-w"><label class="tnv-chip"><input type="radio" name="kieu" value="cat_sai"><span data-t="kieu_cat_sai_l">Cắt đoạn sai chỗ</span></label><button type="button" class="tnv-i" data-i="kieu_cat_sai" aria-label="Hướng dẫn">i</button></div>
-<div class="tnv-chip-w"><label class="tnv-chip"><input type="radio" name="kieu" value="khac"><span data-t="kieu_khac_l">Khác</span></label><button type="button" class="tnv-i" data-i="kieu_khac" aria-label="Hướng dẫn">i</button></div>
-</div></fieldset>
-<label><span data-t="ghi_chu_lech">Ghi chú (không bắt buộc, trừ khi chọn "Khác"; tối đa 300 chữ)</span><textarea name="ghi_chu" rows="2" maxlength="300"></textarea></label>
-</div>
+</details>
 <div class="tnv-fb" id="pr-fb" role="status" hidden></div>
-<div class="tnv-act"><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><button type="button" class="tnv-i" data-i="skip" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="keys">Phím 1, 2 để chọn · Ctrl+Enter để gửi</span></div>
+<p class="tnv-sum" id="t-sum" role="status"></p>
+<div class="tnv-act"><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="t-agree" data-t="keep">Đồng ý bản máy</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><button type="button" class="tnv-i" data-i="send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="keys">Ctrl+Enter để gửi</span></div>
 </form>
 </div>
 </section>
@@ -287,10 +283,11 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Chính sách & Điều khoản</a></p>
 <p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-tnv.js?v=20261205m" defer></script>
+<script src="/assets/dpt-word.js?v=20261206a" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261206a" defer></script>
 <script src="/assets/dpt-dong-y.js?v=20261205d" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261205d" defer></script>
-<script src="/assets/dpt-tu-dien.js?v=20261204b" defer></script>
+<script src="/assets/dpt-tu-dien.js?v=20261206a" defer></script>
 <script src="/assets/dpt-lien-he.js?v=20261204z" defer></script>
 </body>
 </html>

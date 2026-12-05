@@ -3,6 +3,9 @@
 // DhammaPāṭha — quy tắc thuần (không gọi mạng, không gọi cơ sở dữ liệu), để kiểm thử riêng.
 // Mọi con số lấy từ kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2` (Tổng Biên tập duyệt 29/11/2026).
 
+// Quy tắc khoá câu cột 3 dùng chung với trang (một nguồn duy nhất): đặt globalThis.dptWord.
+import '../../../assets/dpt-word.js';
+
 export const DAY_MS = 86400000;
 export const VN_OFFSET_MS = 7 * 3600000; // ngày tính theo giờ Việt Nam
 
@@ -74,7 +77,7 @@ export function k16(decided, now) {
   return { kept: kept.length, decided: total, accuracy, weeks: weeks.size, spanWeeks, eligible };
 }
 
-// Tự tạm dừng khi 20 việc gần nhất được giữ dưới 60%. `recent` là kết quả mới nhất trước (true = giữ).
+// 20 việc gần nhất được giữ dưới 60% thì mời làm lại bài thử (không tạm dừng; Sư 05/12/2026). `recent` là kết quả mới nhất trước (true = giữ).
 export function shouldPause(recent) {
   if (recent.length < LIMITS.pauseWindow) return false;
   const w = recent.slice(0, LIMITS.pauseWindow);
@@ -101,11 +104,42 @@ export function gradeQuiz(items, answers) {
 // ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
 export const KIEU_LECH = ['tren', 'duoi', 'thieu_viet', 'thieu_pali', 'cat_sai', 'khac'];
 export const GHEP_LOI_DAY = 30; // số lần báo mỗi người mỗi ngày (giờ Việt Nam)
-// Kiểm dữ liệu báo: kiểu phải có trong danh sách; "khác" bắt buộc ghi chú; ghi chú tối đa 300 chữ.
-export function checkGhepLoi(body) {
+// Kiểm dữ liệu báo (khoá câu cột 3, 05/12/2026): không còn ô gõ. Hai kiểu: 'so' (chọn số câu Pāli mà câu Việt thuộc về)
+// và 'thieu_viet' / 'thieu_pali'. `rows` là các hàng của trang kinh (parsePage), `at` là vị trí hàng đang báo.
+export const MAX_PALI_IDS = 12;
+export function checkMisalign(body, rows, at) {
   const kieu = body && body.kieu;
-  if (!KIEU_LECH.includes(kieu)) return { ok: false, code: 'bad_kieu' };
-  const ghi = String(body.ghi_chu == null ? '' : body.ghi_chu).trim().slice(0, 300);
-  if (kieu === 'khac' && !ghi) return { ok: false, code: 'note_required' };
-  return { ok: true, kieu, ghi: ghi || null };
+  if (kieu === 'thieu_viet' || kieu === 'thieu_pali') return { ok: true, kieu, viIds: null, paliIds: null };
+  if (kieu !== 'so') return { ok: false, code: 'bad_kieu' };
+  const row = rows[at];
+  if (!row || !Number.isInteger(body.vi_b) || !row.vi.includes(body.vi_b)) return { ok: false, code: 'bad_sentence' };
+  const own = row.pali.filter((g) => g.b === body.vi_b).flatMap((g) => g.ids);
+  const ids = body.pali_ids;
+  if (!Array.isArray(ids) || !ids.length || ids.length > MAX_PALI_IDS || new Set(ids).size !== ids.length) return { ok: false, code: 'bad_number' };
+  const where = new Map();
+  for (const n of globalThis.dptWord.neighborRows(rows, at)) for (const g of rows[n.at].pali) for (const id of g.ids) where.set(id, n.rel);
+  if (!ids.every((id) => typeof id === 'string' && where.has(id))) return { ok: false, code: 'bad_number' };
+  if (ids.length === own.length && ids.every((id) => own.includes(id))) return { ok: false, code: 'same_number' };
+  const rel = ids.map((id) => where.get(id));
+  const stored = rel.every((r) => r < 0) ? 'tren' : rel.every((r) => r > 0) ? 'duoi' : 'cat_sai';
+  return { ok: true, kieu: stored, viIds: globalThis.dptWord.rangeLabel(own) || null, paliIds: ids.join(',') };
+}
+
+// Đọc các hàng của trang /dpt/<bài>/: số câu Pāli (span.sg[data-id]) theo nhóm data-b, thứ tự hàng như hàng việc.
+export function parsePage(html) {
+  const GROUP = /<span class="s(?: low)?" data-b="(\d+)"[^>]*>/g;
+  const groups = (frag) => {
+    const marks = [...frag.matchAll(GROUP)];
+    return marks.map((m, k) => {
+      const part = frag.slice(m.index, k + 1 < marks.length ? marks[k + 1].index : frag.length);
+      return { b: Number(m[1]), ids: [...part.matchAll(/<span class="sg" data-id="([^"]+)"/g)].map((x) => x[1]) };
+    });
+  };
+  const label = (frag) => (/^<span class="n">([^<]*)<\/span>/.exec(frag) || [])[1];
+  return String(html).split('<p class="para pali" lang="pi">').slice(1).map((chunk) => {
+    const end = chunk.indexOf('</p>'), pali = chunk.slice(0, end);
+    const vi = (/^<\/p>\s*<p class="para" lang="vi">([\s\S]*?)<\/p>/.exec(chunk.slice(end)) || [])[1] || '';
+    const text = vi.replace(/^<span class="n">[^<]*<\/span>/, '').replace(/<[^>]+>/g, '').trim();
+    return { label: (label(pali) || label(vi) || '—').trim(), pali: groups(pali), vi: groups(vi).map((g) => g.b), hasVi: !!text };
+  });
 }

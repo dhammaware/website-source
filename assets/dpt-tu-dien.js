@@ -34,7 +34,7 @@
       merged: 'Đã có người góp đúng như vậy; con ghi bạn là người cùng ý. Xin cảm ơn.',
       before: (n) => `Lần trước đề xuất giống thế chưa được nhận${n ? ': ' + n : ''}.`,
       mine_h: 'Đề xuất từ điển của bạn', mine_left: (l, c) => `Hôm nay còn ${l} / ${c}`,
-      mine_how: 'Đang làm việc, chạm một chữ gạch sóng hoặc chữ máy đã sửa ở cột 3 để góp vào từ điển. Chữ máy không đánh dấu: bôi đen rồi chọn "Góp vào từ điển".',
+      mine_how: 'Đang làm việc, bấm một chữ ở cột 3 để mở khung sửa chữ, rồi chọn "Góp vào từ điển".',
       mine_none: 'Bạn chưa góp mục nào.', mine_paused: 'Nút góp đang tạm khoá. Quản trị sẽ xem lại.',
       s_v: { cho: 'Chờ duyệt', nhan: 'Đã nhận', khong: 'Chưa nhận' },
       cung_y: (n) => `${n} người cùng ý`, reviewer_said: 'Người duyệt: ',
@@ -86,7 +86,7 @@
       merged: 'Someone already suggested exactly this; you are counted as agreeing. Thank you.',
       before: (n) => `A similar suggestion was not accepted before${n ? ': ' + n : ''}.`,
       mine_h: 'Your dictionary suggestions', mine_left: (l, c) => `${l} / ${c} left today`,
-      mine_how: 'While working, tap a wavy-underlined or machine-corrected word in column 3 to suggest a dictionary entry. For other words: select them, then choose "Add to dictionary".',
+      mine_how: 'While working, tap a word in column 3 to open the word editor, then choose "Add to dictionary".',
       mine_none: 'No suggestions yet.', mine_paused: 'Suggestions are paused for now. An administrator will review.',
       s_v: { cho: 'Waiting', nhan: 'Accepted', khong: 'Not accepted' },
       cung_y: (n) => `${n} agreed`, reviewer_said: 'Reviewer: ',
@@ -222,10 +222,8 @@
   function openFromSpan(sp) {
     let viet = sp.textContent, guess = '';
     if (sp.classList.contains('fx')) {
-      // Chữ máy đã sửa: chữ người dịch viết nằm ở cột 2 (.orig) cùng thứ tự.
-      const fxs = Array.from(document.querySelectorAll('#t-c3 .fx:not(.ma)')), idx = fxs.indexOf(sp);
-      const orig = document.querySelectorAll('#t-vi .orig')[idx];
-      if (orig) viet = orig.textContent;
+      // Chữ máy đã sửa: chữ người dịch viết nằm ở data-o (dpt-tnv.js ghi sẵn).
+      if (sp.dataset.o) viet = sp.dataset.o;
       guess = sp.textContent;
     } else {
       const m = /(?:Có thể là|Maybe):\s*([^\s(.,;]+)/.exec(sp.title || '');
@@ -333,8 +331,6 @@
       if (w) { const ip = pop.querySelector('input[name=pali]'); ip.value = w.charAt(0).toUpperCase() + w.slice(1); ip.dispatchEvent(new Event('input')); }
       return;
     }
-    const sp = tg.closest && tg.closest('#t-c3 .fq, #t-c3 .fx:not(.ma)');
-    if (sp && canGop()) { ev.preventDefault(); openFromSpan(sp); return; }
     if (pop && !pop.contains(tg)) closePop();
     if (selBtn) hideSelBtn();
   });
@@ -584,6 +580,12 @@
     if (H().demo && me) me.can_dict = true;
     loadMine(); loadReview();
   }
-  window.dptTuDien = { render };
+  // Bấm chữ ở cột 3 là mở khung sửa chữ (dpt-tnv.js); khung ấy có nút "Góp vào từ điển" gọi vào đây.
+  function openWord(el, word) {
+    if (!canGop()) return;
+    if (el.classList.contains('fq') || el.classList.contains('fx')) return openFromSpan(el);
+    el.classList.add('td-on'); openPop(word, '', el.getBoundingClientRect());
+  }
+  window.dptTuDien = { render, openWord, canAdd: canGop };
   if (H().me()) render();
 })();

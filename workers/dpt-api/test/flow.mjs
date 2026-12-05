@@ -4,6 +4,8 @@
 // Chạy: xem test/run-local.sh. Không dùng với máy chủ thật.
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { readFileSync } from 'node:fs';
+import { parsePage } from '../src/rules.js';
 import { generateKeyPairSync, createSign, createHash, createHmac, randomBytes } from 'node:crypto';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8787';
@@ -222,7 +224,15 @@ async function phaseA() {
 
   const noProp = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change' } });
   assert.equal(noProp.data.error, 'proposal_required');
-  const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: 'Câu 9.3 thuộc hàng sau', note: 'Đối chiếu PTS D.I.50' } });
+  // Khoá câu cột 3: chỉ đổi cách viết của một chữ (ở đây lặp chữ cái cuối của một chữ dài).
+  const word = /[\p{L}\p{M}]{3,}/u.exec(t1.data.task.vi.normalize('NFC'))[0];
+  const fixed = t1.data.task.vi.normalize('NFC').replace(word, word + word.slice(-1));
+  for (const bad of ['Câu 9.3 thuộc hàng sau', t1.data.task.vi + ' thêm', t1.data.task.vi.replace(word, 'Zzz')]) {
+    const r = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: bad } });
+    assert.equal(r.data.error, 'proposal_locked');
+  }
+  ok('máy chủ chặn đề xuất đổi quá một cách viết của chữ');
+  const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: fixed, note: 'Đối chiếu PTS D.I.50' } });
   assert.equal(s1.status, 200); ok('gửi đề xuất sửa');
   const t2 = await call('/tasks/next', { cookie: vol });
   await call(`/tasks/${t2.data.task.id}/submit`, { cookie: vol, body: { decision: 'keep', note: 'Ghép đúng' } });
@@ -231,7 +241,7 @@ async function phaseA() {
   assert.equal(notRev.data.error, 'reviewer_only'); ok('người rà soát không kiểm lượt hai');
 
   const r1 = await call('/reviews/next', { cookie: admin });
-  assert.equal(r1.data.review.proposal, 'Câu 9.3 thuộc hàng sau');
+  assert.equal(r1.data.review.proposal, fixed.replace(/\s+/g, ' ').trim());
   assert.equal(r1.data.review.by, undefined); ok('người kiểm thấy đề xuất, không thấy tên người gửi');
   assert.equal((await call(`/reviews/${r1.data.review.id}`, { cookie: admin, body: { result: 'accept' } })).status, 200);
   const twice = await call(`/reviews/${r1.data.review.id}`, { cookie: admin2, body: { result: 'return' } });
@@ -251,7 +261,7 @@ async function phaseA() {
   const feed = await call('/corrections?after=0', { method: 'GET', origin: null });
   assert.equal(feed.data.items.length, 2);
   const c = feed.data.items[0];
-  assert.equal(c.by_name, 'Tâm An'); assert.equal(c.new_text, 'Câu 9.3 thuộc hàng sau');
+  assert.equal(c.by_name, 'Tâm An'); assert.equal(c.new_text, fixed.replace(/\s+/g, ' ').trim());
   assert.equal(JSON.stringify(feed.data).includes('@'), false, 'nguồn công khai không có email');
   ok('nguồn đính chính công khai: chỉ bản đã giữ, có tên hiển thị, không có email');
   const feed2 = await call(`/corrections?after=${feed.data.last}`, { method: 'GET', origin: null });
@@ -267,7 +277,7 @@ async function phaseA() {
   const capped = await call('/tasks/next', { cookie: vol });
   assert.equal(capped.data.error, 'daily_cap'); ok('trần 20 việc/ngày cho người mới');
 
-  // 20 việc gần nhất được giữ dưới 60% → tự tạm dừng
+  // 20 việc gần nhất được giữ dưới 60% → mời làm lại bài thử
   let returned = 0;
   for (;;) {
     const r = await call('/reviews/next', { cookie: admin });
@@ -277,9 +287,10 @@ async function phaseA() {
     await call(`/reviews/${r.data.review.id}`, { cookie: admin, body: { result: res } });
   }
   const pausedMe = await call('/me', { method: 'GET', cookie: vol });
-  assert.equal(pausedMe.data.user.status, 'paused');
+  assert.equal(pausedMe.data.user.status, 'trial');
+  assert.equal(pausedMe.data.user.retake, true);
   const pausedTask = await call('/tasks/next', { cookie: vol });
-  assert.equal(pausedTask.data.error, 'paused'); ok('tự tạm dừng khi tỷ lệ giữ dưới 60%');
+  assert.equal(pausedTask.data.error, 'quiz_required'); ok('tỷ lệ giữ dưới 60%: mời làm lại bài thử, không tạm dừng');
 
   const ov = await call('/admin/overview', { cookie: admin });
   assert.ok(ov.data.flags.some(f => f.kind === 'tam_dung_ty_le'));
@@ -311,6 +322,20 @@ async function phaseA() {
   assert.ok(me2 && me2.last_sutta === 'dn2' && me2.last_row);
   assert.ok(ovp.data.progress.suttas.some(x => x.sutta === 'dn2'));
   assert.equal(JSON.stringify(ovp.data.progress).includes('@'), false);
+  // Báo ghép lệch: chỉ nhận số câu của hàng trước, hàng này, hàng sau
+  const gl = await call('/tasks/next', { cookie: admin2 });
+  const rows = parsePage(readFileSync(new URL(`../../../dpt/${gl.data.task.sutta}/index.html`, import.meta.url), 'utf8'));
+  const at = gl.data.task.row_no - 1, viB = rows[at].vi[0];
+  const nextId = rows[at + 1].pali.flatMap((g) => g.ids)[0];
+  const report = (body) => call(`/tasks/${gl.data.task.id}/ghep-loi`, { cookie: admin2, body });
+  assert.equal((await report({ kieu: 'khac', ghi_chu: 'chữ tự do' })).data.error, 'bad_kieu');
+  assert.equal((await report({ kieu: 'so', vi_b: viB, pali_ids: ['999.9'] })).data.error, 'bad_number');
+  const good = await report({ kieu: 'so', vi_b: viB, pali_ids: [nextId] });
+  assert.equal(good.status, 200, JSON.stringify(good.data));
+  const list = await call('/admin/ghep-loi', { cookie: admin });
+  assert.equal(list.data.items[0].reports[0].pali_ids, nextId);
+  assert.equal(list.data.items[0].reports[0].kieu, 'duoi');
+  ok('báo ghép lệch bằng số câu Pāli; số không hợp lệ bị chặn');
   await call('/focus', { cookie: admin2, body: { sutta: null } });
   ok('Quản trị thấy ai làm bài nào, tới hàng nào; không có email');
 
