@@ -444,3 +444,4 @@ html[data-mode="dark"]{
 .tnv-sum{margin:8px 0 0}
 @media (max-width:720px){#task .tnv-pair.tnv-3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){#f-task .tnv-act #t-send{flex:1 1 100%}}
+.tnv-sum.ask{background:var(--soft,#DDF4FF);border-radius:6px;padding:10px 14px;font-weight:600}

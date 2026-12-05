@@ -57,7 +57,7 @@
       contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
         why_keep: 'Ghi ngắn vì sao bạn đồng ý hoặc sửa. Người kiểm lượt hai đọc được.', mm: 'Ghi chỗ bản dịch thừa chữ hoặc thiếu ý so với cột Pāli. Chỉ ghi chú, không sửa lời dịch.', 
-        send: 'Nút "Gửi" sáng khi đã đổi chữ hoặc đã bấm số Pāli; chỉ gửi đúng phần ấy. Cột 3 đã đúng thì bấm "Đồng ý bản máy".',
+        send: 'Nút "Gửi" sáng khi đã đổi chữ hoặc đã bấm số Pāli; chỉ gửi đúng phần ấy. Cột 3 đã đúng thì bấm "Đồng ý bản máy". Máy hỏi lại một lần; bấm lần nữa mới gửi.',
         lech: 'Chọn khi cột 1 và cột 2 không nói cùng một ý: câu Việt thuộc số Pāli khác, hoặc một bên thiếu câu. Bạn chỉ bấm chọn số; hàng chuyển sang Quản trị xem, bạn sang hàng sau. Lời dịch không bị đổi.',
         mis_which: 'Bấm câu Việt đang nằm sai chỗ. Số cạnh câu là số câu Pāli mà máy đang ghép với nó.',
       mis_ids: 'Bấm số của câu Pāli mà câu Việt ấy dịch. Chọn được số ở hàng trước, hàng này, hàng sau; chọn được nhiều số. Chỉ bấm chọn, không gõ gì.',
@@ -95,7 +95,7 @@
         cur: 'Chọn một bài thì máy đưa lần lượt từng hàng của bài ấy, từ trên xuống. Máy chủ nhớ bài đang làm: hôm sau hay đổi máy, vào lại vẫn tiếp tục đúng chỗ. Thanh tiến độ tính cả hàng người khác đã làm trong bài.',
         today: 'Số hàng bạn gửi hôm nay. Người mới có mức trần mỗi ngày.', kept: 'Số bản đã được người kiểm giữ lại.', pending: 'Số bản đang chờ người kiểm lượt hai.',
       },
-      why: 'Vì sao máy đưa hàng này:', keys: 'Ctrl+Enter để gửi', mis_h: 'Câu lệch chỗ?', more: 'Ghi chú (không bắt buộc)', changed: 'Đã đổi:', nothing: 'Chưa đổi chữ nào.', diff_h: 'Chỗ bạn sửa so với cột 3:',
+      why: 'Vì sao máy đưa hàng này:', keys: 'Ctrl+Enter để gửi', again: 'Bấm lần nữa để gửi', ask_change: (x) => `${x}. Đã đối chiếu cột 1?`, ask_mis: (r, x) => `${r} → ${x}. Đúng số chưa?`, ask_keep: (d) => d ? `Giữ nguyên cả "${d}"? Đã đối chiếu cột 1?` : 'Không đổi chữ nào. Đã đối chiếu cột 1?', mis_h: 'Câu lệch chỗ?', more: 'Ghi chú (không bắt buộc)', changed: 'Đã đổi:', nothing: 'Chưa đổi chữ nào.', diff_h: 'Chỗ bạn sửa so với cột 3:',
       keep: 'Đồng ý bản máy', change: 'Sửa bản máy',
       lech: 'Đoạn ghép lệch', lech_s: 'Câu Việt không ứng với câu Pāli của hàng này', lech_submit: 'Báo và sang hàng sau', kieu_h: 'Lệch kiểu nào?',
       kieu: { tren: 'Câu Việt thuộc hàng trên', duoi: 'Câu Việt thuộc hàng dưới', thieu_viet: 'Hàng này thiếu câu Việt', thieu_pali: 'Hàng này thiếu câu Pāli', cat_sai: 'Cắt đoạn sai chỗ', khac: 'Khác' },
@@ -237,7 +237,7 @@
         q_why: 'The word the machine doubts in this row (red wavy line in column 3). Check column 1, then decide.',
         q_send: 'Saves this row\'s choice and goes on. The last row is "Submit". The test sends nothing to the sutta store.',
         j4: 'First you do three practice rows with instant feedback (not sent). Then the machine gives you real rows; each one sent gets a second check.',
-        send: '"Send" lights up after you change a word or tap a Pāli number; only that is sent. If column 3 is already right, tap "Agree with the machine".',
+        send: '"Send" lights up after you change a word or tap a Pāli number; only that is sent. If column 3 is already right, tap "Agree with the machine". You are asked once more; the second tap sends.',
         c1: 'The Pāli source (SuttaCentral), only for checking proper names, Pāli words and the meaning of the row. Each sentence has its own number; columns 2 and 3 carry the same numbers. Not edited.',
         c2: 'The translation by Most Ven. Thích Minh Châu, as in the source. This is what is being reviewed. Not edited.',
         c3: 'The machine-checked version of the translation by Most Ven. Thích Minh Châu, locked. Green: words the machine fixed; red wavy line: words the machine doubts, already open below the columns; that box offers the spelling from column 1, tap to replace. If the machine missed one, tap it. The number before a sentence is its Pāli number.',
@@ -247,7 +247,7 @@
         cur: 'Choose a sutta and the machine gives you its rows one by one, from the top. The server remembers it: tomorrow or on another device you continue from the same place. The bar counts rows done by others too.',
         today: 'Rows you sent today. New volunteers have a daily limit.', kept: 'Rows a checker has kept.', pending: 'Rows waiting for a second check.',
       },
-      why: 'Why the machine picked this row:', keys: 'Ctrl+Enter to send', mis_h: 'Misplaced sentence?', more: 'Note (optional)', changed: 'Changed:', nothing: 'Nothing changed yet.', diff_h: 'Your changes against column 3:',
+      why: 'Why the machine picked this row:', keys: 'Ctrl+Enter to send', again: 'Tap again to send', ask_change: (x) => `${x}. Checked against column 1?`, ask_mis: (r, x) => `${r} → ${x}. Is the number right?`, ask_keep: (d) => d ? `Keep "${d}" as it is? Checked against column 1?` : 'No word changed. Checked against column 1?', mis_h: 'Misplaced sentence?', more: 'Note (optional)', changed: 'Changed:', nothing: 'Nothing changed yet.', diff_h: 'Your changes against column 3:',
       keep: 'Agree with the machine', change: 'Edit the machine version',
       lech: 'Misaligned join', lech_s: 'The Vietnamese sentence does not match the Pāli sentence of this row', lech_submit: 'Report and go to the next row', 
       kieu: { tren: 'Vietnamese belongs to the row above', duoi: 'Vietnamese belongs to the row below', thieu_viet: 'This row lacks Vietnamese', thieu_pali: 'This row lacks Pāli', cat_sai: 'Wrong cut point', khac: 'Other' },
@@ -1211,8 +1211,21 @@
   // Quyết định suy ra từ việc đã bấm (bản mẫu 05/12/2026): chọn số Pāli là "lệch", đổi chữ là "sửa".
   const decisionNow = () => misBody() ? 'lech' : ed.model() && ed.model().edits.size ? 'change' : '';
   function setDecision(v) { $('f-task').querySelectorAll('input[name=decision]').forEach((r) => { r.checked = r.value === v; }); }
+  // Hỏi lại một lần trước khi gửi (Sư duyệt 05/12/2026): armed = {v, at} khi đang chờ bấm lần nữa
+  let armed = null;
+  function disarm() { armed = null; setText($('t-agree'), L().keep); $('t-sum').classList.remove('ask'); }
+  function arm(v) {
+    armed = { v, at: Date.now() };
+    const C = L(), m = ed.model(), body = misBody(), box = $('t-sum');
+    const doubt = m.words.filter((w) => w.mark && w.mark.fq != null).map((w) => w.text).join(', ');
+    const text = v === 'keep' ? C.ask_keep(doubt)
+      : v === 'lech' ? C.ask_mis(current.row, body.pali_ids ? body.pali_ids.join(', ') : C['kieu_' + body.kieu + '_l'])
+      : C.ask_change([...m.edits].map(([n, to]) => m.words[n].text + ' → ' + to).join(', '));
+    setText(box, text); box.classList.add('ask'); setText($(v === 'keep' ? 't-agree' : 't-send'), C.again);
+  }
   function sync() {
     if (!current || !ed.model()) return;
+    disarm();
     const v = decisionNow(); setDecision(v);
     if (current.practice) { prPassed = false; show('pr-fb', false); setText($('t-send'), L().pr.check); show('skip'); show('t-agree'); }
     else setText($('t-send'), v === 'lech' ? L().lech_submit : L().submit);
@@ -1237,7 +1250,9 @@
     if (!current) return;
     if (current.practice) { practiceAnswer('keep'); return; }
     if (ed.model().edits.size || mis.ids.length || mis.missing) { ed.model().edits.clear(); mis.ids = []; mis.missing = null; misRender(); ed.setMode(true); }
-    setDecision('keep'); $('t-send').disabled = false; $('f-task').requestSubmit();
+    setDecision('keep');
+    if (!armed || armed.v !== 'keep') { sync(); setDecision('keep'); arm('keep'); return; }
+    $('t-send').disabled = false; $('f-task').requestSubmit();
   });
   document.addEventListener('keydown', (ev) => {
     if ($('v-work').hidden || $('task').hidden) return;
@@ -1247,6 +1262,10 @@
     ev.preventDefault(); const f = ev.target;
     if (!current || $('t-send').disabled) return;
     if (current.practice) { if (prPassed) practiceNext(); else practiceAnswer(f.decision.value); return; }
+    const v = f.decision.value;
+    if (!armed || armed.v !== v) { arm(v); return; }
+    if (Date.now() - armed.at < 600) return;   // bấm đúp không tính là xác nhận
+    armed = null;
     try {
       if (f.decision.value === 'lech') {
         await api(`/tasks/${current.id}/ghep-loi`, misBody());
