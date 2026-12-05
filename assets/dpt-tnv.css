@@ -318,7 +318,7 @@ html[data-mode="dark"]{
 .c3 .tnv-text .fx:not(.ma)::after{content:" \2713";font:700 .7em var(--ui)}
 .tnv-text .note{background:var(--yel-bg);color:var(--yel-tx);border-bottom:2px solid var(--yel-bd);border-radius:2px;padding:0 3px;cursor:help}
 .tnv-why{border-color:var(--yel-bd)!important;background:var(--yel-bg)!important;color:var(--yel-tx)!important}
-@media (max-width:820px){
+@media (max-width:640px){
   #task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{grid-template-columns:1fr}
 }
 
@@ -346,3 +346,6 @@ html[data-mode="dark"]{
 .tnv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:500 .88rem var(--ui);cursor:pointer;background:var(--bg);color:var(--ink)}
 .tnv-chip input{margin:0}
 .tnv-chip:has(input:checked){border-color:var(--brand);background:var(--soft);font-weight:600}
+/* Cột hẹp khi xoay ngang: chữ Pāli ghép dài được xuống dòng, không bị cắt */
+#task .tnv-pair.tnv-3 .tnv-text,#qtask .tnv-pair.tnv-3 .tnv-text{overflow-wrap:anywhere;min-width:0}
+#task .tnv-pair.tnv-3>div,#qtask .tnv-pair.tnv-3>div{min-width:0}

@@ -319,3 +319,13 @@ footer.foot{font-size:.82rem}
 .join-end .je-p{margin:6px 0 12px;color:var(--muted);font:.92rem/1.5 var(--ui)}
 .join-end .je-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .join-end .je-go{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink,#fff));padding:0 18px}
+/* Xoay ngang, máy tính bảng (Sư duyệt 05/12/2026): dưới 1000px mục lục xuống sau, nhường chỗ cho ba cột */
+@media (max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .shell>main{order:1}
+  aside.side{order:2;position:static;height:auto;border-right:0;border-top:1px solid var(--line)}
+}
+@media (min-width:641px) and (max-width:1000px){
+  .cols{column-gap:16px}
+  .cols>.para,.cols>.para:not([lang]){font-size:1rem}
+}
