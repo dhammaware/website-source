@@ -9,6 +9,7 @@ import {
   randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, sessionCookie,
   clientIp, rateLimit, verifyTurnstile, sendMail, mailHtml, clip,
 } from './lib.js';
+import { checkDomain, domainTakesMail } from './email-mien.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
   canInvite, selfSignupOpen, canReview, gradeQuiz, DAY_MS, checkGhepLoi, GHEP_LOI_DAY,
@@ -78,6 +79,7 @@ async function route(request, env) {
     case '/signup': return signup(request, env, body, now, phase);
     case '/logout': return logout(request, env);
     case '/invite-check': return inviteCheck(env, body, now);
+    case '/email-check': return emailCheck(request, env, body, now);
     case '/register': return register(request, env, body, now, phase);
     case '/oauth/start': return oauthStart(request, env, body, now, phase);
   }
@@ -305,6 +307,13 @@ async function sendLoginLink(env, volunteerId, email, now) {
   });
   const r = await sendMail(env, email, subject, text, undefined, html);
   return r.dev ? { link, subject } : null;
+}
+
+// ---------- Tên miền email có nhận thư được không ----------
+async function emailCheck(request, env, body, now) {
+  await rateLimit(env, 'mien:ip:' + await hmac(env.RATE_PEPPER || '', clientIp(request)), 60, 3600000, now);
+  const d = checkDomain(body.domain);
+  return json({ ok: true, nhan_thu: d ? await domainTakesMail(d) : false });
 }
 
 // ---------- Thẻ "vào việc" cho email chưa có tài khoản (migration 0009) ----------

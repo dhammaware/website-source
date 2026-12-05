@@ -351,6 +351,7 @@
       const users = { trial: { name: 'Maggadassana', status: 'trial', role: 'ra_soat' }, tnv: { name: 'Tịnh Minh', status: 'active', role: 'ra_soat' }, quantri: { name: 'Quản trị', status: 'active', role: 'quan_tri' } };
       return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
     }
+    if (path === '/email-check') return ok({ nhan_thu: !/khong-co|\.invalid$/.test(b.domain) });
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
     if (path === '/signup') { if (b.display_name == null) return ok({ need_name: true, name: 'Maggadassana' }); D.who = 'trial'; return ok({}); }
     // Bản xem thử: bài thử giả (10 hàng, đáp án giả), đạt thì thành tình nguyện viên như thật.
@@ -484,7 +485,7 @@
       body.intent = 'login';   // một khung: tên để trống nghĩa là đã có tài khoản
     } else if (intent === 'register') {
       const f = $('f-register');
-      if (!f.display_name.value.trim() || !f.ack.checked) return say(L().need_name, true);
+      if (!window.dptDongY.check()) return;
       body.display_name = f.display_name.value; body.public_name_ack = true;
       if (inviteCode) body.invite = inviteCode;
     }
@@ -591,7 +592,7 @@
   $('f-register').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
     if (f.dataset.mode === 'start') {
-      if (!f.ack.checked) return say(L().need_name, true);
+      if (!window.dptDongY.check()) return;
       try {
         await api('/signup', { token: pendingStart.token, display_name: f.display_name.value, public_name_ack: true });
         pendingStart = null; delete f.dataset.mode; say(L().logged_start);
@@ -600,11 +601,12 @@
       return;
     }
     if (f.dataset.mode === 'one' && !f.display_name.value.trim()) {   // đã có tài khoản: chỉ cần email
+      if (!window.dptDongY.checkEmail()) return;
       try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); f.reset(); }
       catch (e) { say(errText(e.message), true); }
       resetTurnstile(f); return;
     }
-    if (f.dataset.mode === 'one' && !f.ack.checked) return say(L().need_name, true);
+    if (!window.dptDongY.check({ email: true })) return;
     const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
     if (inviteCode) body.invite = inviteCode;
     try { await api('/register', body); sayNear(f, L().reg_sent(body.email.trim())); f.reset(); }
