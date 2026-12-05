@@ -359,3 +359,9 @@ html[data-mode="dark"]{
 .dy-st{border-top:1px solid #8884;padding:6px 12px;font-size:.85rem}
 .dy-warn{border:1px solid #d4a72c;background:#d4a72c22;border-radius:8px;padding:8px 10px;margin:0 0 8px}
 .dy-hot{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+
+/* Nút hãng gọn, (i) đứng sát bên nút (Sư dặn 05/12/2026) */
+.tnv-oauth{flex-direction:column;align-items:center;gap:6px}
+.tnv-oauth .tnv-orow{width:auto;gap:6px}
+.tnv-oauth .tnv-orow .btn,.tnv-oauth>.btn{flex:none;width:260px;max-width:calc(100vw - 110px);min-height:40px;padding-top:6px;padding-bottom:6px;justify-content:flex-start}
+.tnv-oauth .tnv-orow .tnv-i{margin:0;flex:none}
