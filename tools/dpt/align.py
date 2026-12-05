@@ -11,6 +11,7 @@
 #  3. Độ tin cậy: xác suất hậu nghiệm của từng cặp (forward–backward); cặp dưới ngưỡng → "máy nghi ngờ".
 import math, re, unicodedata, json, sys, collections
 from load import pli, vi_units, anchors
+import pali_khoa as KH
 
 # ---------- chuẩn hoá ----------
 def fold(s):
@@ -20,7 +21,10 @@ def fold(s):
 
 PALI_TOK = re.compile(r"[a-zāīūṅñṭḍṇḷṁṃ]+")
 def ptoks(s):
-    return [fold(w)[:5] for w in PALI_TOK.findall(s.lower()) if len(w) > 1]
+    ws = [w for w in PALI_TOK.findall(s.lower()) if len(w) > 1]
+    if KH.mode() == "hop":   # hai khoá cho mỗi chữ: 5 chữ cái đầu (gom họ từ) và từ gốc (phân biệt từ)
+        return [fold(w)[:5] for w in ws] + ["L:" + KH.khoa(w) for w in ws]
+    return [KH.khoa(w) for w in ws]   # khoá từ gốc (pali_khoa.py); DPT_KHOA=5 là cách cũ
 
 VI_TOK = re.compile(r"[^\W\d_]+", re.U)
 def vtoks(s):
@@ -30,7 +34,7 @@ def names_vi(s):
     """Chữ viết hoa không ở đầu câu, hoặc chữ Pāli in nghiêng → khả năng là tên riêng / thuật ngữ Pāli."""
     out = set()
     for m in re.finditer(r"(?<![.?!:\-–—“\"]\s)(?<!^)\b([A-ZĐÀ-Ỹ][\wàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹāīūṅñṭḍṇḷ]{3,})", s):
-        out.add(fold(m.group(1))[:5])
+        out.add(fold(m.group(1))[:5] if KH.mode() == "hop" else KH.khoa(m.group(1).lower()))
     return out
 
 NUM = re.compile(r"\d+")

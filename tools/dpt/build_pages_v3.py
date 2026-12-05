@@ -196,6 +196,7 @@ NOTICE = ('<div class="notice"><strong>Bản đọc thử.</strong> Bản Pāli 
           'Chưa đoạn nào do tình nguyện viên rà soát; cột phải ghi trạng thái từng đoạn. Các đoạn máy nghi ngờ được đánh dấu.</div>')
 
 # ---------- hàng (cùng luật với build_pages_v2.py) ----------
+from luat_ghep import chac_theo_luat, manh_pali_ngan
 TH, CUT = 0.5, 0.6
 def ishead(k):
     k = k.split(':')[1]; return k.startswith('0.') or k.endswith('.0') or '.0.' in k
@@ -235,10 +236,11 @@ def rows_html(beads):
             big = len(r['p']) > 8 or len(r['vi']) > 900
             weak = r['score'] < 1.0 and len(r['pali']) > 25 and not r['merged']
             low = bool(r['pali'] and r['vi']) and (big or weak or (r['post'] < TH and not r['merged']))
+            if low and chac_theo_luat(r): low = False   # luật hình dạng (luat_ghep.py): hạt 1:1 khớp tên riêng, số, dấu câu, độ dài
             cls = 's low' if low else 's'
             tip = ' title="Máy chưa chắc ranh giới câu ở cụm này"' if low else ''
             if low: flags.add('low')
-            if r['p'] and not r['vi'] and not all(ishead(k) for k in r['p']): flags.add('nov')
+            if r['p'] and not r['vi'] and not all(ishead(k) for k in r['p']) and not manh_pali_ngan(r): flags.add('nov')
             if r['vi'] and not r['p'] and not r['vi'].startswith('('): flags.add('nop')
             if r['pali']:
                 inner = " ".join(f'<span class="sg" data-id="{esc(k.split(":")[1])}">{esc(t)}</span>' for k, t in zip(r['p'], r['pali_parts']))
@@ -343,7 +345,9 @@ def refresh_dn_sidebar():
 
 if __name__ == "__main__":
     only = os.environ.get("DPT_ONLY")
-    todo = [u for k, *_ in COLL if k != "dn" for u in ORDER[k] if os.path.exists(os.path.join(ALN, f"{u}.json"))]
+    # DPT_DN=1: dựng lại cả Trường Bộ (Sư cho phép 05/12/2026, vì chưa có tình nguyện viên làm việc; hàng việc ở D1 phải nạp lại)
+    DN_REBUILD = os.environ.get("DPT_DN") == "1"
+    todo = [u for k, *_ in COLL if k != "dn" or DN_REBUILD for u in ORDER[k] if os.path.exists(os.path.join(ALN, f"{u}.json"))]
     if only: todo = [u for u in todo if u in only.split(",") or PATH[u][0] in only.split(",")]
     tot = flag = 0
     for k, u in enumerate(todo, 1):
@@ -351,5 +355,6 @@ if __name__ == "__main__":
         if k % 200 == 0: print(k, "/", len(todo), flush=True)
     for k, *_ in COLL:
         if k != "dn" and ORDER[k]: coll_page(k)
-    main_index(); refresh_dn_sidebar()
+    main_index()
+    if not DN_REBUILD: refresh_dn_sidebar()
     print(f"{len(todo)} trang, {tot} hàng, {flag} hàng cần xem")
