@@ -290,7 +290,7 @@ html[data-mode="dark"]{
 .lg.r{background:var(--red-bg);color:var(--red-tx);border-color:var(--red-bd)}
 .lg.y{background:var(--yel-bg);color:var(--yel-tx);border-color:var(--yel-bd)}
 .lg.g{background:var(--grn-bg);color:var(--grn-tx);border-color:var(--grn-bd)}
-#task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:12px;align-items:stretch;border:0;box-shadow:none;border-radius:0}
+#task .tnv-pair.tnv-3,#qtask .tnv-pair.tnv-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;border:0;box-shadow:none;border-radius:0}
 #task .tnv-pair.tnv-3>div,#qtask .tnv-pair.tnv-3>div{padding:0;border:1px solid var(--line);border-left-width:1px;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;margin:0}
 #task .tnv-pair.tnv-3>div::before,#qtask .tnv-pair.tnv-3>div::before{content:"";display:block;height:4px}
 #task .tnv-pair.tnv-3 .col-h,#qtask .tnv-pair.tnv-3 .col-h{flex-wrap:wrap;gap:6px 8px;padding:10px 14px 6px;margin:0;border:0}
