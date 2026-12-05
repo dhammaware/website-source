@@ -328,6 +328,8 @@ async function phaseA() {
   assert.equal(gone.data.user, null); ok('khoá: phiên bị huỷ ngay');
   const relogin = await call('/login', { body: { email: 'v@vi-du.org', turnstile: 'x' } });
   assert.equal(relogin.data.dev, undefined); ok('khoá: email đã xoá, không đăng nhập lại được');
+  const rejoin = await call('/register', { body: { display_name: 'Tên Khác', email: 'v@vi-du.org', public_name_ack: true, invite: await invite(admin), turnstile: 'x' } });
+  assert.equal(rejoin.status, 200); assert.equal(rejoin.data.dev, undefined); ok('khoá vì làm hỏng: email ấy không đăng ký lại được');
   const feed3 = await call('/corrections?after=0', { method: 'GET', origin: null });
   assert.ok(feed3.data.items.some(i => i.by_name === 'Tâm An')); ok('khoá: tên trong lịch sử công khai giữ nguyên');
   const adminMe = await call('/me', { method: 'GET', cookie: admin });
