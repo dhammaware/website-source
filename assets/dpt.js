@@ -78,6 +78,8 @@
     }, true);
     return b;
   }
+  // Đăng nhập hay đăng xuất ở thẻ khác: hỏi lại máy chủ để nút góp sức đổi theo (không tải lại trang đang đọc).
+  window.addEventListener("storage", function (ev) { if (ev.key === "dpt-auth" && joinWho !== null) { joinWho = null; joinWhoLoad(function () {}); } });
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/huong-dan/"; a.title = "Từng bước: đăng ký, làm bài thử, rà một hàng"; return a; }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
