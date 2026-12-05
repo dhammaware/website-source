@@ -329,3 +329,8 @@ footer.foot{font-size:.82rem}
   .cols{column-gap:16px}
   .cols>.para,.cols>.para:not([lang]){font-size:1rem}
 }
+/* Lằn chỉ giữa ba cột (Sư dặn 05/12/2026) */
+@media (min-width:641px){
+  .cols.three:not(.vi-c3):not(.only-vi)>.col-h+.col-h,
+  .cols.three:not(.vi-c3):not(.only-vi)>.para[lang="vi"]{border-left:1px solid var(--line);padding-left:14px}
+}
