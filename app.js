@@ -451,7 +451,7 @@ vi:{
 
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
   legalShort:"Chính sách bảo mật & Điều khoản",
-  legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành, trong đó có DhammaKey.",
+  legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
   legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 05/12/2026",
   legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4).",
   legalConsent:"Đổi lựa chọn về Google Analytics",
@@ -908,7 +908,7 @@ en:{
 
   legalT:"Privacy Policy & Terms of Use",
   legalShort:"Privacy & Terms",
-  legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare, including DhammaKey.",
+  legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare.",
   legalFrom:"Version 2 · Effective from 1 December 2026 · Last amended 5 December 2026",
   legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4).",
   legalConsent:"Change Google Analytics choice",
