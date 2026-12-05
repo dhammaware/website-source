@@ -324,7 +324,14 @@ async function newStartToken(env, email, name, now, ttl) {
   return token;
 }
 
+// Email bị chặn đăng ký lại (migration 0011): so bằng mã băm HMAC.
+const blockKey = (env, email) => hmac(env.RATE_PEPPER, 'block|' + email);
+async function isBlockedEmail(env, email) {
+  return !!(await env.DB.prepare('SELECT 1 AS x FROM blocked_emails WHERE email_hash = ?').bind(await blockKey(env, email)).first());
+}
+
 async function sendStartLink(env, email, name, now) {
+  if (await isBlockedEmail(env, email)) return null;   // không gửi thư; nơi gọi trả lời như thường để không ai dò được
   if (!name) {   // đã ghi tên ở khung Liên hệ thì điền sẵn
     const l = await env.DB.prepare('SELECT display_name FROM lien_he WHERE email = ? ORDER BY created_at DESC LIMIT 1').bind(email).first();
     name = l ? l.display_name : null;
@@ -359,6 +366,7 @@ async function signup(request, env, body, now, phase) {
     if (!(await use())) return fail(400, 'token_expired');
     return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, old.id, now) });
   }
+  if (await isBlockedEmail(env, t.email)) return fail(403, 'locked');
   if (!selfSignupOpen(phase)) return fail(403, 'invite_required');
   if (body.display_name == null || body.public_name_ack !== true) return json({ ok: true, need_name: true, name: t.display_name || '' });
   const n = checkDisplayName(body.display_name);
@@ -433,6 +441,7 @@ async function register(request, env, body, now, phase) {
     return json({ ok: true, ...(dev ? { dev } : {}) });
   }
 
+  if (await isBlockedEmail(env, e.email)) return json({ ok: true });
   const v = await createVolunteer(env, { name: n.name, email: e.email, invite, ip, now });
   const dev = await sendLoginLink(env, v.id, e.email, now);
   return json({ ok: true, ...(dev ? { dev } : {}) });
@@ -509,6 +518,7 @@ async function oauthCallback(request, env, url, provider, now, phase) {
     }
   }
   // 3. Chưa có tài khoản.
+  if (r.email && await isBlockedEmail(env, r.email)) return backToPage(env, 'locked');
   if (r.intent !== 'register') return backToPage(env, 'chua_co_tai_khoan');
   let invite = null;
   if (r.invite) {
@@ -935,11 +945,17 @@ async function adminVolunteer(env, me, id, body, now) {
 // Khoá (không xoá): huỷ mọi phiên và mã đăng nhập, xoá email; giữ tên hiển thị và lịch sử đã công khai.
 async function lockVolunteer(env, v, reason, now) {
   const r = ['yeu_cau', 'pha_hoai', 'khac'].includes(reason) ? reason : 'khac';
+  // Làm hỏng có chủ ý: giữ mã băm email và cách đăng nhập bằng hãng (vốn đã là mã băm) để không đăng ký lại được.
+  const vandal = r === 'pha_hoai';
+  const had = vandal ? await env.DB.prepare('SELECT email FROM volunteers WHERE id = ?').bind(v.id).first() : null;
+  const block = had && had.email
+    ? [env.DB.prepare('INSERT OR IGNORE INTO blocked_emails (email_hash, created_at) VALUES (?, ?)').bind(await blockKey(env, had.email), now)] : [];
   await env.DB.batch([
+    ...block,
     env.DB.prepare("UPDATE volunteers SET status = 'locked', email = NULL, lock_reason = ?, locked_at = ?, can_invite = 0 WHERE id = ?").bind(r, now, v.id),
     env.DB.prepare('DELETE FROM sessions WHERE volunteer_id = ?').bind(v.id),
     env.DB.prepare('DELETE FROM login_tokens WHERE volunteer_id = ?').bind(v.id),
-    env.DB.prepare('DELETE FROM identities WHERE volunteer_id = ?').bind(v.id),
+    ...(vandal ? [] : [env.DB.prepare('DELETE FROM identities WHERE volunteer_id = ?').bind(v.id)]),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed'").bind(now, v.id),
     env.DB.prepare('UPDATE invites SET expires_at = ? WHERE created_by = ? AND used_by IS NULL').bind(now, v.id),
   ]);

@@ -452,7 +452,7 @@ vi:{
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
   legalShort:"Chính sách bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành, trong đó có DhammaKey.",
-  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4).",
+  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4).",
   legalConsent:"Đổi lựa chọn về Google Analytics",
   legal:[
     ["",[
@@ -484,7 +484,8 @@ vi:{
       ["Phần công khai:", "Tên hiển thị đi kèm mỗi chỗ sửa đã được chấp nhận (bài, dòng, chữ cũ, chữ đề xuất, lý do, ngày), trong lịch sử của đoạn kinh và trong kho mã nguồn công khai. Khi tham gia, người tình nguyện đánh dấu đồng ý với việc này. Tên người kiểm lượt hai không công khai."],
       ["Phần không công khai:", "Email; đề xuất đang chờ hoặc bị hoàn lại; kết quả bài thử; số liệu công việc; người giới thiệu; lý do tạm dừng hay khoá. Trang quản trị cũng không hiển thị email. Bản sao lưu cơ sở dữ liệu, khi có, được mã hoá trước khi rời máy chủ."],
       ["Chống máy và lạm dụng:", "Trang đăng ký, đăng nhập có bước kiểm tra để phân biệt người với máy. Số lần thử được giới hạn; khi có nhiều tài khoản mới từ cùng một mạng trong một ngày, hoặc tỷ lệ việc được giữ quá thấp, tài khoản tạm dừng để xem lại. Dữ liệu dùng cho việc này chỉ là bản băm, tự xoá sau 2 ngày."],
-      ["Rút lui:", "Gửi yêu cầu tới feedback@dhammaware.org. Tài khoản được khoá: mọi phiên đăng nhập bị huỷ, email và cách đăng nhập bằng hãng bị xoá, việc đang giữ được nhả ra. Tên hiển thị trong những chỗ sửa đã được chấp nhận giữ nguyên, vì đã là một phần lịch sử công khai của bản kinh; nên chọn tên hiển thị với điều này trong ý."]]],
+      ["Rút lui:", "Gửi yêu cầu tới feedback@dhammaware.org. Tài khoản được khoá: mọi phiên đăng nhập bị huỷ, email và cách đăng nhập bằng hãng bị xoá, việc đang giữ được nhả ra. Tên hiển thị trong những chỗ sửa đã được chấp nhận giữ nguyên, vì đã là một phần lịch sử công khai của bản kinh; nên chọn tên hiển thị với điều này trong ý."],
+      ["Khoá vì làm hỏng có chủ ý:", "Email cũng bị xoá, nhưng máy chủ giữ một mã băm của email và của cách đăng nhập bằng hãng, chỉ để tài khoản ấy không đăng ký lại. Từ mã băm không đọc ngược ra được email. Ai thấy mình bị khoá nhầm có thể viết tới feedback@dhammaware.org."]]],
     ["5. Miễn phí và phi thương mại",[
       "Các công cụ, ứng dụng và tài nguyên tại www.dhammaware.org được trao tặng miễn phí cho việc học tập, nghiên cứu và hoằng pháp, theo tinh thần dāna.",
       "Không thu phí, không phí ẩn, không yêu cầu thông tin thẻ hay tài khoản thanh toán. Dữ liệu không dùng cho quảng cáo, tiếp thị liên kết (affiliate), và không chia sẻ với bên thứ ba vì lợi ích kinh tế."]],
@@ -907,7 +908,7 @@ en:{
   legalT:"Privacy Policy & Terms of Use",
   legalShort:"Privacy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare, including DhammaKey.",
-  legalFrom:"Version 2 · Effective from 1 December 2026 · Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4).",
+  legalFrom:"Version 2 · Effective from 1 December 2026 · Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4).",
   legalConsent:"Change Google Analytics choice",
   legal:[
     ["",[
@@ -939,7 +940,8 @@ en:{
       ["What is public:", "The display name, shown with each accepted correction (sutta, line, old text, proposed text, reason, date) in the passage's history and in the public source repository. Volunteers tick a box agreeing to this when they join. The names of second-pass reviewers are not public."],
       ["What is not public:", "Email address; pending or returned proposals; test results; work statistics; who invited whom; reasons for a pause or lock. The administration page does not show email addresses either. Database backups, when made, are encrypted before leaving the host."],
       ["Protection against bots and abuse:", "Registration and sign-in include a check that tells people from bots. Attempts are limited; when several new accounts come from the same network on one day, or too few of an account's proposals are kept, the account is paused for review. The data used for this is only hashed and deleted automatically after 2 days."],
-      ["Leaving:", "Send a request to feedback@dhammaware.org. The account is locked: all sessions are ended, the email address and any provider sign-in are deleted, and any claimed work is released. The display name on corrections already accepted stays, as it is part of the public history of the text; it is worth choosing a display name with this in mind."]]],
+      ["Leaving:", "Send a request to feedback@dhammaware.org. The account is locked: all sessions are ended, the email address and any provider sign-in are deleted, and any claimed work is released. The display name on corrections already accepted stays, as it is part of the public history of the text; it is worth choosing a display name with this in mind."],
+      ["Locked for deliberate damage:", "The email address is deleted too, but the server keeps a hash of it and of any provider sign-in, only so that the same account cannot register again. The email address cannot be read back from the hash. Anyone who believes they were locked by mistake may write to feedback@dhammaware.org."]]],
     ["5. Free and non-commercial",[
       "The tools, applications and resources at www.dhammaware.org are given free of charge for study, research and sharing the Dhamma, in the spirit of dāna.",
       "There are no fees, no hidden charges, and card or payment details are never requested. Data is not used for advertising or affiliate marketing and is not shared with third parties for financial gain."]],
