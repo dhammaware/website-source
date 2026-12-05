@@ -1779,6 +1779,8 @@ async function joinState(){
   try{ const r = await fetch("/api/dpt/me", {credentials:"same-origin"}); const d = await r.json(); JOIN_ST = d && d.user ? d.user.status : ""; }catch(e){ JOIN_ST = ""; }
   return JOIN_ST;
 }
+// Đăng nhập hay đăng xuất ở thẻ khác: tải lại trang chủ để nút "Tham gia" / "Vào việc" đúng với tài khoản.
+window.addEventListener("storage", e => { if(e.key === "dpt-auth" && !(e.oldValue === null && e.newValue === "out")) location.reload(); });
 async function showJoin(){
   const w = document.getElementById("pjin"); if(!w) return;
   const st = await joinState(), a = w.querySelector(".pjin-btn"), tip = w.querySelector(".pj-tip"), sp = a.querySelector("span");
