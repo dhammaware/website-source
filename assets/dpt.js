@@ -79,6 +79,7 @@
     return b;
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/huong-dan/"; a.title = "Từng bước: đăng ký, làm bài thử, rà một hàng"; return a; }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
 
   // 1. Ghi chú đầu trang
@@ -162,13 +163,14 @@
     }
     bar.appendChild(seg);
     var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/tinh-nguyen/"; bar.appendChild(join);
+    bar.appendChild(guideLink("homebtn", "Hướng dẫn"));
     // Cuối bài: khung mời tham gia; nút "Góp sức rà soát" trên đầu trang cuộn tới đây và mở khung, không đổi trang.
     var endc = el("section", "join-end"); endc.id = "tham-gia"; endc.setAttribute("data-lien-he-box", "");
     endc.setAttribute("data-lh-note", "Muốn rà " + suttaId().toUpperCase() + ".");
     endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
     endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Rà kinh cần qua bài thử trước: 10 hàng, đúng từ 8 hàng trở lên. Làm ngay trên trình duyệt, không cần mật khẩu."));
     var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Làm bài thử để tham gia", "end"));
-    var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/thu-moi/"; jrow.appendChild(rl); endc.appendChild(jrow);
+    var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/thu-moi/"; jrow.appendChild(rl); jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
     cols.insertAdjacentElement("afterend", endc);
     join.addEventListener("click", function (ev) { ev.preventDefault(); endc.scrollIntoView({ behavior: "smooth", block: "center" }); var g = endc.querySelector(".je-go"); if (g) setTimeout(function () { g.click(); }, 350); });
     if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
@@ -198,6 +200,7 @@
         nik.appendChild(a);
       });
       sub.insertAdjacentElement("afterend", nik);
+      var gp = el("p", "dpt-guide"); gp.appendChild(guideLink("", "Hướng dẫn sử dụng DhammaPāṭha, từng bước")); nik.insertAdjacentElement("beforebegin", gp);
     }).catch(function () {});
   }
 })();
