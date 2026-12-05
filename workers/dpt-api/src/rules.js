@@ -77,7 +77,7 @@ export function k16(decided, now) {
   return { kept: kept.length, decided: total, accuracy, weeks: weeks.size, spanWeeks, eligible };
 }
 
-// Tự tạm dừng khi 20 việc gần nhất được giữ dưới 60%. `recent` là kết quả mới nhất trước (true = giữ).
+// 20 việc gần nhất được giữ dưới 60% thì mời làm lại bài thử (không tạm dừng; Sư 05/12/2026). `recent` là kết quả mới nhất trước (true = giữ).
 export function shouldPause(recent) {
   if (recent.length < LIMITS.pauseWindow) return false;
   const w = recent.slice(0, LIMITS.pauseWindow);

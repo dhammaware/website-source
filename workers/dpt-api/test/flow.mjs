@@ -277,7 +277,7 @@ async function phaseA() {
   const capped = await call('/tasks/next', { cookie: vol });
   assert.equal(capped.data.error, 'daily_cap'); ok('trần 20 việc/ngày cho người mới');
 
-  // 20 việc gần nhất được giữ dưới 60% → tự tạm dừng
+  // 20 việc gần nhất được giữ dưới 60% → mời làm lại bài thử
   let returned = 0;
   for (;;) {
     const r = await call('/reviews/next', { cookie: admin });
@@ -287,9 +287,10 @@ async function phaseA() {
     await call(`/reviews/${r.data.review.id}`, { cookie: admin, body: { result: res } });
   }
   const pausedMe = await call('/me', { method: 'GET', cookie: vol });
-  assert.equal(pausedMe.data.user.status, 'paused');
+  assert.equal(pausedMe.data.user.status, 'trial');
+  assert.equal(pausedMe.data.user.retake, true);
   const pausedTask = await call('/tasks/next', { cookie: vol });
-  assert.equal(pausedTask.data.error, 'paused'); ok('tự tạm dừng khi tỷ lệ giữ dưới 60%');
+  assert.equal(pausedTask.data.error, 'quiz_required'); ok('tỷ lệ giữ dưới 60%: mời làm lại bài thử, không tạm dừng');
 
   const ov = await call('/admin/overview', { cookie: admin });
   assert.ok(ov.data.flags.some(f => f.kind === 'tam_dung_ty_le'));

@@ -139,8 +139,11 @@
       sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút trong thư là vào. Không thấy thư thì xem mục thư rác.`,
       reg_sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút "Làm bài thử": đúng từ 8 trong 10 hàng thì được rà soát kinh. Không thấy thư thì xem mục thư rác.`,
       start_h: 'Chọn tên hiển thị để vào việc', start_btn: 'Vào bài thử', logged_start: 'Đã vào. Bước đầu là bài thử ngắn.',
-      logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.', quiz_pass: (s, n) => `Đạt ${s}/${n}. Bạn bắt đầu làm việc được.`,
-      quiz_fail: (s, n) => `Được ${s}/${n}, chưa đạt. Bạn làm lại được sau 24 giờ.`,
+      retake_msg: 'Không sao đâu ạ, ai mới làm cũng có lúc lạ tay. Mời bạn ghé lại bài thử một chút cho quen, đạt là làm tiếp ngay, thử bao nhiêu lần cũng được. 🌱',
+      retake_fail: (s, n) => `Được ${s}/${n}, cần 8 câu đúng để đạt. Bạn thong thả làm lại ngay bên dưới nhé. 🌱`,
+      logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.', quiz_pass: (s, n) => `Đạt ${s}/${n}. Chúc mừng, bạn bắt đầu làm việc được rồi. 🌱`,
+      retake_pass: (s, n) => `Đạt ${s}/${n}. Mừng bạn trở lại, mời bạn làm tiếp. 🌱`,
+      quiz_fail: (s, n) => `Được ${s}/${n}, cần 8 câu đúng để đạt. Không sao đâu ạ, sau 24 giờ bạn làm lại được (tối đa 3 lần). 🌱`,
       err: {
         token_expired: 'Link đã dùng hoặc đã hết hạn. Xin gửi link mới.', invite_invalid: 'Lời mời đã dùng hoặc đã hết hạn.',
         invite_required: 'Hiện chỉ nhận tình nguyện viên qua lời mời.', name_phone: 'Tên hiển thị trông như số điện thoại. Xin chọn tên khác.',
@@ -291,8 +294,11 @@
       sent: (e) => `A message has been sent to ${e}. Open it and press the button to come in. If it is not there, check spam.`,
       reg_sent: (e) => `A message has been sent to ${e}. Open it and press "Take the test": with 8 of 10 rows right you can review the sutta text. If it is not there, check spam.`,
       start_h: 'Choose a display name to start', start_btn: 'Start the test', logged_start: 'You are in. First, a short test.',
-      logged: 'Signed in.', thanks: 'Sent. Thank you.', quiz_pass: (s, n) => `${s}/${n}. You can start reviewing now.`,
-      quiz_fail: (s, n) => `${s}/${n}, not yet. You can try again after 24 hours.`,
+      retake_msg: 'No worries, every new hand needs a little time. Please visit the short test once more; pass it and carry straight on. Try as often as you like. 🌱',
+      retake_fail: (s, n) => `${s}/${n}; 8 right answers are needed. Take your time and try again just below. 🌱`,
+      logged: 'Signed in.', thanks: 'Sent. Thank you.', quiz_pass: (s, n) => `Passed, ${s}/${n}. Congratulations, you can start reviewing now. 🌱`,
+      retake_pass: (s, n) => `Passed, ${s}/${n}. Welcome back, please carry on. 🌱`,
+      quiz_fail: (s, n) => `${s}/${n}; 8 right answers are needed. No worries, you can try again after 24 hours (3 tries at most). 🌱`,
       err: {
         token_expired: 'This link was used or has expired. Please request a new one.', invite_invalid: 'This invitation was used or has expired.',
         invite_required: 'Volunteers are currently accepted by invitation only.', name_phone: 'The display name looks like a phone number. Please choose another.',
@@ -548,7 +554,7 @@
     setText($('who'), L().who(me));
     setText($('user-nm'), me.name); setText($('user-full'), me.name); setText($('user-role'), (L().roleName || {})[me.role] || '');
     $('user-btn').title = me.name;
-    if (me.status === 'trial') return loadQuiz();
+    if (me.status === 'trial') { if (me.retake) say(L().retake_msg); return loadQuiz(); }
     if (me.status === 'paused') { say(errText('paused'), true); return; }
     show('v-work');
     if (askBai && !window.__baiDone) { window.__baiDone = true; try { await api('/focus', { sutta: askBai }); } catch (e) { say(errText(e.message), true); } }
@@ -723,8 +729,11 @@
     const answers = {}; Q.items.forEach((x) => { if (Q.ans[x.id]) answers[x.id] = Q.ans[x.id]; });
     try {
       const d = await api('/quiz/finish', { answers });
-      say(d.passed ? L().quiz_pass(d.score, d.total) : L().quiz_fail(d.score, d.total), !d.passed);
-      if (d.passed) { const i = await api('/me'); me = i.user; markAuth(me); render(); } else show('v-quiz', false);
+      const again = !!(me && me.retake), C = L();
+      const text = d.passed ? (again ? C.retake_pass : C.quiz_pass)(d.score, d.total) : (again ? C.retake_fail : C.quiz_fail)(d.score, d.total);
+      if (d.passed) { const i = await api('/me'); me = i.user; markAuth(me); await render(); } else if (again) await loadQuiz(); else show('v-quiz', false);
+      say(text, !d.passed && !again);
+      $('msg').scrollIntoView({ block: 'center' });   // người đang ở cuối bài thử phải thấy ngay kết quả
     } catch (e) { say(errText(e.message), true); }
   });
 
@@ -1203,7 +1212,10 @@
       if (current !== t0) return;
       fillCols(t0, page);
       const f = $('f-task'); f.reset(); ed.setMode(true); show('t-agree'); sync(); show('task');
-    } catch (e) { say(errText(e.message), e.message !== 'daily_cap'); }
+    } catch (e) {
+      if (e.message === 'quiz_required') { const i = await api('/me'); me = i.user; markAuth(me); return render(); }
+      say(errText(e.message), e.message !== 'daily_cap');
+    }
   }
   // Chọn "Sửa bản máy": mở sẵn chữ máy nghi ở cột 3; câu còn lại khoá. Danh sách chữ đã đổi hiện bên dưới.
   const ed = makeEditor({ col: () => $('t-c3'), box: () => $('editors'), quiz: false, pick: () => {},

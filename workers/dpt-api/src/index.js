@@ -241,7 +241,7 @@ async function currentUser(request, env, now) {
   if (!raw || raw.length > 100) return null;
   const idHash = await sha256(raw);
   const row = await env.DB.prepare(
-    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.can_invite, v.focus_sutta,
+    `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.status_note, v.can_invite, v.focus_sutta,
             v.duyet_tu_dien, v.gop_tam_dung
        FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
   if (!row || row.expires_at < now || row.status === 'locked') return null;
@@ -254,7 +254,8 @@ async function currentUser(request, env, now) {
 
 function publicMe(me, phase) {
   return { id: me.id, name: me.display_name, role: me.role, status: me.status,
-    can_invite: !!me.can_invite && canInvite(me.role, phase), can_dict: canReviewDict(me), gop_paused: !!me.gop_tam_dung };
+    can_invite: !!me.can_invite && canInvite(me.role, phase), can_dict: canReviewDict(me), gop_paused: !!me.gop_tam_dung,
+    retake: me.status === 'trial' && me.status_note === 'retake' };
 }
 
 async function login(request, env, body, now) {
@@ -601,8 +602,10 @@ async function quizStart(env, me, now) {
     ids = JSON.parse(open.item_ids);
   } else {
     const finished = list.filter(a => a.finished_at);
-    if (finished.length >= LIMITS.quizMaxTries) return fail(403, 'quiz_no_more_tries');
-    if (finished.length && now - finished[0].finished_at < LIMITS.quizRetryMs) return fail(429, 'quiz_wait');
+    // Người được mời thi lại (Sư 05/12/2026) không bị giới hạn số lần, không phải chờ.
+    const retake = me.status_note === 'retake';
+    if (!retake && finished.length >= LIMITS.quizMaxTries) return fail(403, 'quiz_no_more_tries');
+    if (!retake && finished.length && now - finished[0].finished_at < LIMITS.quizRetryMs) return fail(429, 'quiz_wait');
     const pick = await env.DB.prepare('SELECT id FROM quiz_items WHERE active = 1 ORDER BY RANDOM() LIMIT ?').bind(LIMITS.quizSize).all();
     if (pick.results.length < LIMITS.quizSize) return fail(503, 'quiz_not_ready');
     ids = pick.results.map(r => r.id);
@@ -625,7 +628,7 @@ async function quizFinish(env, me, body, now) {
     `SELECT id, answer FROM quiz_items WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
   const { score, passed } = gradeQuiz(items.results, body.answers || {});
   const stmts = [env.DB.prepare('UPDATE quiz_attempts SET score = ?, finished_at = ? WHERE id = ?').bind(score, now, a.id)];
-  if (passed) stmts.push(env.DB.prepare("UPDATE volunteers SET status = 'active', activated_at = ? WHERE id = ? AND status = 'trial'").bind(now, me.id));
+  if (passed) stmts.push(env.DB.prepare("UPDATE volunteers SET status = 'active', status_note = NULL, activated_at = ? WHERE id = ? AND status = 'trial'").bind(now, me.id));
   await env.DB.batch(stmts);
   return json({ ok: true, score, total: ids.length, passed });   // không báo đúng sai từng câu
 }
@@ -891,10 +894,11 @@ async function decideReview(env, me, id, body, now) {
 
 async function checkAccuracy(env, volunteerId, now) {
   const r = await env.DB.prepare(
-    `SELECT status FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned') ORDER BY reviewed_at DESC LIMIT ?`)
-    .bind(volunteerId, LIMITS.pauseWindow).all();
+    `SELECT status FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned')
+       AND created_at >= COALESCE((SELECT activated_at FROM volunteers WHERE id = ?), 0) ORDER BY reviewed_at DESC LIMIT ?`)
+    .bind(volunteerId, volunteerId, LIMITS.pauseWindow).all();
   if (!shouldPause(r.results.map(x => x.status === 'accepted'))) return;
-  const v = await env.DB.prepare("UPDATE volunteers SET status = 'paused', status_note = 'tam_dung_ty_le' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id")
+  const v = await env.DB.prepare("UPDATE volunteers SET status = 'trial', status_note = 'retake' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id")
     .bind(volunteerId).first();
   if (v) {
     await env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'tam_dung_ty_le', ?, ?)")
