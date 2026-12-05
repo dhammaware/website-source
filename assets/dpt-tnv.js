@@ -484,7 +484,7 @@
       body.intent = 'login';   // một khung: tên để trống nghĩa là đã có tài khoản
     } else if (intent === 'register') {
       const f = $('f-register');
-      if (!f.display_name.value.trim() || !f.ack.checked) return say(L().need_name, true);
+      if (!window.dptDongY.check()) return;
       body.display_name = f.display_name.value; body.public_name_ack = true;
       if (inviteCode) body.invite = inviteCode;
     }
@@ -591,7 +591,7 @@
   $('f-register').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
     if (f.dataset.mode === 'start') {
-      if (!f.ack.checked) return say(L().need_name, true);
+      if (!window.dptDongY.check()) return;
       try {
         await api('/signup', { token: pendingStart.token, display_name: f.display_name.value, public_name_ack: true });
         pendingStart = null; delete f.dataset.mode; say(L().logged_start);
@@ -600,11 +600,12 @@
       return;
     }
     if (f.dataset.mode === 'one' && !f.display_name.value.trim()) {   // đã có tài khoản: chỉ cần email
+      if (!window.dptDongY.checkEmail()) return;
       try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); f.reset(); }
       catch (e) { say(errText(e.message), true); }
       resetTurnstile(f); return;
     }
-    if (f.dataset.mode === 'one' && !f.ack.checked) return say(L().need_name, true);
+    if (!window.dptDongY.check({ email: true })) return;
     const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
     if (inviteCode) body.invite = inviteCode;
     try { await api('/register', body); sayNear(f, L().reg_sent(body.email.trim())); f.reset(); }

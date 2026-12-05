@@ -346,3 +346,16 @@ html[data-mode="dark"]{
 .tnv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:500 .88rem var(--ui);cursor:pointer;background:var(--bg);color:var(--ink)}
 .tnv-chip input{margin:0}
 .tnv-chip:has(input:checked){border-color:var(--brand);background:var(--soft);font-weight:600}
+
+/* Khung Vào việc: gợi ý chọn tên, ô đồng ý kèm bản tóm tắt (05/12/2026) */
+.dy-rules{background:var(--soft);border-radius:8px;padding:8px 12px;margin:6px 0 10px;font-size:.9rem}
+.dy-rules p{margin:0}.dy-rules ul{margin:4px 0 0;padding-left:18px}
+.dy-agree{display:flex;gap:10px;align-items:flex-start;border:1px solid #8884;border-radius:8px;padding:10px;margin:12px 0 8px}
+.dy-agree input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.dy-link{font:inherit;background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;cursor:pointer;text-align:left}
+.dy-doc{border:2px solid var(--brand);border-radius:10px;margin:0 0 8px}
+.dy-doc[hidden]{display:none}
+.dy-sc{max-height:210px;overflow:auto;padding:4px 12px}.dy-sc ol{padding-left:20px}
+.dy-st{border-top:1px solid #8884;padding:6px 12px;font-size:.85rem}
+.dy-warn{border:1px solid #d4a72c;background:#d4a72c22;border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.dy-hot{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
