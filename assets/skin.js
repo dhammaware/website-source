@@ -89,5 +89,30 @@
     [rb, sb, rm, sm].forEach(function (x) { box.appendChild(x); });
     var tools = host.querySelector(".tools"); if (tools) tools.appendChild(box); else host.appendChild(box); paint();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  // Nút Tìm kiếm trên mọi trang tĩnh (Sư dặn 06/12/2026: "Bất cứ tab nào cũng cho phép tìm kiếm"). Chỉ thêm nút ở đầu trang
+  // và nạp hộp tìm; KHÔNG sửa nội dung trang. Trang kinh đã có nút "đang phát triển" thì bật nút ấy lên.
+  function searchBtn() {
+    var head = document.querySelector("header.top");
+    if (!head || head.querySelector("[data-dw-search]")) return;
+    var en = document.documentElement.lang === "en", lab = en ? "Search" : "Tìm kiếm";
+    var b = head.querySelector('button.tool[disabled][aria-label^="Tìm kiếm"]');
+    if (b) { b.disabled = false; b.removeAttribute("disabled"); b.title = lab + " ( / )"; b.setAttribute("aria-label", lab); b.style.cursor = "pointer"; }
+    else {
+      b = el("button", "tool dws-tool"); b.type = "button"; b.title = lab + " ( / )"; b.setAttribute("aria-label", lab);
+      var NS = "http://www.w3.org/2000/svg", v = document.createElementNS(NS, "svg");
+      v.setAttribute("viewBox", "0 0 24 24"); v.setAttribute("width", "18"); v.setAttribute("height", "18"); v.setAttribute("fill", "none"); v.setAttribute("stroke", "currentColor"); v.setAttribute("stroke-width", "1.7"); v.setAttribute("stroke-linecap", "round"); v.setAttribute("aria-hidden", "true");
+      var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", "11"); c.setAttribute("cy", "11"); c.setAttribute("r", "6.5"); v.appendChild(c);
+      var d = document.createElementNS(NS, "path"); d.setAttribute("d", "M16 16l4.5 4.5"); v.appendChild(d);
+      b.appendChild(v);
+      var st = document.createElement("style");
+      st.textContent = ".dws-tool{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted,inherit);cursor:pointer;flex:none}.dws-tool:hover{color:var(--ink,inherit)}@media (max-width:520px){.dws-tool{width:32px;height:32px}}";
+      document.head.appendChild(st);
+      var host = head.querySelector(".top-in") || head.querySelector(".wrap") || head.firstElementChild || head, box = head.querySelector(".dwv");
+      if (box && box.parentNode) box.parentNode.insertBefore(b, box); else host.appendChild(b);
+    }
+    b.setAttribute("data-dw-search", "");
+    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261206e"; document.head.appendChild(sc); }
+  }
+  function init() { build(); searchBtn(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

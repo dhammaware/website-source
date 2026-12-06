@@ -127,7 +127,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 ## Tìm kiếm toàn website (Sư giao và duyệt 06/12/2026)
 - Nút "Tìm kiếm" kèm kính lúp ở menu chính và đầu các trang tĩnh Hỏi đáp, Giới thiệu; phím `/` hoặc Ctrl+K mở hộp (`assets/dw-search.js`, `dw-search.css`). Không máy chủ, không AI, không gửi chữ gõ đi đâu; chữ đưa vào trang bằng `textContent`.
 - Chỉ mục là tệp tĩnh trong `search/` do `node tools/build_search.mjs` dựng: `site.json` (trang, mục từ DhammaSadda đã đăng) và `kinh-<bộ>.json` (toàn văn Pāli và Việt, chỉ tải khi tìm). Công cụ chỉ ĐỌC trang kinh, không sửa (Sư: kinh bất khả xâm phạm). Sửa Hỏi đáp, Giới thiệu, Chính sách, nạp thêm kinh hay đăng mục từ mới thì chạy lại công cụ rồi đổi số `?v=` của `dw-search.js` nếu đổi mã.
-- Chưa gắn nút vào trang đọc kinh và trang DhammaSadda (không đụng trang kinh).
+- Nút Tìm kiếm có ở MỌI trang tĩnh (Sư dặn 06/12/2026): `assets/skin.js` bật nút "đang phát triển" trên trang kinh hoặc thêm nút ở đầu trang DhammaSadda và nạp `dw-search.js`; không sửa HTML trang kinh. Chỉ mục tự dựng lại bằng `search-index.yml` (khi nội dung đổi trên main), `sadda-daily.yml`, `dpt-nap-kinh.yml`; chạy tay `node tools/build_search.mjs` vẫn được.
 
 ## Liên kết nội bộ có chủ đích (Sư dặn 24/11/2026; doc "Website DhammaWare" 1.5 mục 6c)
 - Mỗi liên kết nội bộ phải giúp người đọc tìm đúng chỗ hoặc giúp máy hiểu đúng nội dung trang. Không rải liên kết cho đủ.
