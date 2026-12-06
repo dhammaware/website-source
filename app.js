@@ -35,8 +35,21 @@ const MI = {
   palette: SVGI('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7h2.1A4.3 4.3 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/>'),
   download: SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   speak: SVGI('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>'),
-  check: SVGI('<path d="m5 12.5 4.5 4.5L19 7.5"/>')
+  check: SVGI('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  sacWhat: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M9 9l6 6M15 9l-6 6"/>'),
+  sacCheck: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="m8.5 11 1.8 1.8 3.2-3.4"/>'),
+  sacOff: SVGI('<rect x="3" y="7.5" width="18" height="9" rx="4.5"/><circle cx="7.5" cy="12" r="2"/>'),
+  gWin: SVGI('<rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M3.5 9h17M12 9v8M8 20.5h8"/>'),
+  gMac: SVGI('<rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19l-1.6-4H4.1z"/>'),
+  gLinux: SVGI('<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 14.5h4"/>'),
+  gSteps: SVGI('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01"/>'),
+  gHash: SVGI('<path d="M9.5 4 8 20M16 4l-1.5 16M4.5 9h16M3.5 15h16"/>'),
+  gTerm: SVGI('<path d="m5 8 4 4-4 4"/><path d="M12 17h7"/>'),
+  gSign: SVGI('<path d="M5 20h14"/><path d="M6 16.5 15.5 7l2.5 2.5L8.5 19H6z"/><path d="m14 8.5 2.5 2.5"/>'),
+  sacCare: SVGI('<path d="M12 3.5 21 19H3z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/>')
 };
+// Tiêu đề kèm symbol tròn nét mảnh (hướng dẫn cài)
+const sh = (tag, ic, text, id, cls) => `<${tag}${id ? ` id="${id}"` : ""} class="sh${cls ? " " + cls : ""}"><span class="sac-sym">${MI[ic]}</span><span>${esc(text)}</span></${tag}>`;
 const ICON = {
   down:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -256,6 +269,13 @@ vi:{
     "Bấm nút \"Vẫn chạy\" vừa hiện ra.",
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
     "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
+  ],
+  instSacT:"Nếu Windows 11 không cho mở bộ cài và không có nút \"Vẫn chạy\"",
+  instSac:[
+    "Trên một số máy Windows 11, tính năng Smart App Control có thể đang bật. Tính năng này chặn phần mềm chưa có chữ ký số hợp lệ, và theo Microsoft hiện chưa có cách cho phép riêng từng ứng dụng. Khi đó khung cảnh báo không có \"Thông tin thêm\" hay \"Vẫn chạy\". Đây không phải lỗi của tệp tải về.",
+    "Để biết có đúng Smart App Control đã chặn không: mở Bảo mật Windows (Windows Security) > Virus & threat protection > Protection history, xem có mục ghi Smart App Control hoặc Blocked app vào đúng lúc vừa mở bộ cài. Cũng có thể mở Bảo mật Windows > App & browser control > Smart App Control settings để xem tính năng đang ở chế độ On, Evaluation hay Off.",
+    "DhammaKey hiện chưa có chữ ký số, nên theo mô tả của Microsoft sẽ chưa cài được khi Smart App Control còn bật. Nếu quý vị chọn tắt nó để cài, các bước là: mở Bảo mật Windows > App & browser control > Smart App Control settings, chọn Off. Khi tắt, Windows vẫn có thể hiện cảnh báo SmartScreen; lúc ấy chọn \"Thông tin thêm\" rồi \"Vẫn chạy\" như phần trên.",
+    "Xin lưu ý: Smart App Control bảo vệ cả máy chứ không riêng DhammaKey, nên tắt là quý vị tự quyết định và tự chịu trách nhiệm; chỉ tải bộ cài từ dhammaware.org và kiểm tra SHA-256 như hướng dẫn trên. Theo Microsoft, trên các bản Windows 11 gần đây có thể bật lại Smart App Control mà không cần cài lại Windows, còn bản cũ hơn thì không; quý vị nên kiểm tra mục Smart App Control settings của máy mình trước khi tắt. DhammaKey sẽ có chữ ký số khi có điều kiện; đến lúc đó không cần tắt gì nữa. Nếu gặp khó khăn, xin cho biết qua feedback@dhammaware.org."
   ],
   instSafe:"Chỉ làm như trên với tệp tải từ dhammaware.org. Tệp DhammaKey từ nơi khác có thể đã bị sửa đổi.",
   instWinT:"Windows (Intel, AMD và chip ARM)",
@@ -723,6 +743,13 @@ en:{
     "Click the \"Run anyway\" button that appears.",
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
     "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
+  ],
+  instSacT:"If Windows 11 will not open the installer and shows no \"Run anyway\" button",
+  instSac:[
+    "On some Windows 11 computers, Smart App Control may be turned on. It blocks software that has no valid digital signature, and Microsoft states that there is currently no way to allow a single app. In that case the warning box has no \"More info\" or \"Run anyway\". This is not a fault in the downloaded file.",
+    "To check that Smart App Control is the cause: open Windows Security > Virus & threat protection > Protection history, and look for an entry named Smart App Control or Blocked app at the time you opened the installer. You can also open Windows Security > App & browser control > Smart App Control settings to see whether it is On, in Evaluation, or Off.",
+    "DhammaKey is not yet digitally signed, so, as Microsoft describes it, it cannot be installed while Smart App Control is on. If you choose to turn it off in order to install, the steps are: open Windows Security > App & browser control > Smart App Control settings and select Off. With it off, Windows may still show a SmartScreen warning; then choose \"More info\" and \"Run anyway\" as described above.",
+    "Please note that Smart App Control protects the whole computer, not only DhammaKey, so turning it off is your own decision and responsibility; download the installer only from dhammaware.org and check its SHA-256 as described above. According to Microsoft, on recent Windows 11 builds Smart App Control can be turned back on without reinstalling Windows, while older builds cannot; please check the Smart App Control settings on your computer before turning it off. DhammaKey will be digitally signed when circumstances allow, and then nothing needs to be turned off. If you run into difficulty, please let us know at feedback@dhammaware.org."
   ],
   instSafe:"Only do this for files downloaded from dhammaware.org. A DhammaKey file from anywhere else may have been altered.",
   instWinT:"Windows (Intel, AMD and ARM chips)",
@@ -1405,12 +1432,12 @@ function vDownload(){
 // Phần hướng dẫn cài macOS (ẩn khi macPaused)
 function macGuide(){
   return `
-    <h2 id="cai-macos">${esc(t.instMacT)}</h2>
+    ${sh("h2","gMac",t.instMacT,"cai-macos")}
     ${t.instMacIntro.map(p => `<p>${esc(p)}</p>`).join("")}
-    <p class="note">${esc(t.instMacKey)}</p>
-    <h3>${esc(t.instMacStepsT)}</h3>
+    <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instMacKey)}</p></div></div>
+    ${sh("h3","gSteps",t.instMacStepsT)}
     <ol class="steps">${t.instMacSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-    <h3>${esc(t.instMacLineT)}</h3>
+    ${sh("h3","gTerm",t.instMacLineT)}
     <p>${esc(t.instMacLine)}</p><pre class="cmd">curl -fsSL https://dhammaware.org/install-mac.sh | bash</pre>
     <p>${esc(t.instMacCheck)}</p><pre class="cmd">shasum -a 256</pre>
     <p>${esc(t.instMacUpd)}</p>
@@ -1421,25 +1448,27 @@ function vInstall(){
   return prodHead("tai-ve") + `
   <section class="terms" style="padding-top:20px">
     <h1>${esc(t.instT)}</h1>
-    <h2>${esc(t.instWinT)}</h2>
+    ${sh("h2","gWin",t.instWinT)}
     ${t.instIntro.map(p => `<p>${esc(p)}</p>`).join("")}
-    <h3>${esc(t.instStepsT)}</h3>
+    ${sh("h3","gSteps",t.instStepsT)}
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p>${esc(t.instWinArm)}</p>
-    <h3>${esc(t.instCheckT)}</h3>
+    ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
+    <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
+    ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
       <li>${esc(t.instCheck[1])}<pre class="cmd">certutil -hashfile ${esc(file)} SHA256</pre></li>
       <li>${esc(t.instCheck[2])}</li>
     </ol>
     ${S.macPaused ? `<h2 id="cai-macos">macOS</h2><p>${esc(t.pt.recMacWait)}</p>` : macGuide()}
-    ${linuxCard() ? `<h2 id="cai-linux">${esc(t.instLinuxT)}</h2>
+    ${linuxCard() ? `${sh("h2","gLinux",t.instLinuxT,"cai-linux")}
     <p>${esc(t.instLinuxIntro)}</p>
     <ol class="steps">${t.instLinuxSteps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <pre class="cmd">tar -xzf ${esc((DKB()["dhammakey-linux-x64"] || DKB()["dhammakey-linux-arm64"]).file)}\ncd DhammaKey &amp;&amp; bash install.sh</pre>
     <p>${esc(t.instLinuxRm)}</p>` : ""}
-    <p class="note" style="margin-top:18px">${esc(t.instSafe)}</p>
-    <h2>${esc(t.instWhyT)}</h2>
+    <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instSafe)}</p></div></div>
+    ${sh("h2","gSign",t.instWhyT)}
     ${t.instWhy.map(p => `<p>${esc(p)}</p>`).join("")}
     <p style="margin-top:18px"><a href="#tai-ve">← ${esc(t.sub["tai-ve"])}</a></p>
   </section>`;
