@@ -76,7 +76,7 @@ main.tnv{padding:24px 20px 48px}
 .badge{display:inline-flex;align-items:center;font:500 .75rem/1.6 var(--ui);border:1px solid var(--line);border-radius:999px;padding:0 9px;color:var(--muted);white-space:nowrap}
 .badge.warn{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
 .badge:empty{display:none}
-/* Việc của bạn */
+/* Việc cần làm */
 .tnv-work{margin:0 0 22px}
 .tnv-head{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .tnv-head h2{font:600 1.35rem var(--font);color:var(--ink);margin:0}
@@ -261,7 +261,7 @@ main.tnv{padding:24px 20px 48px}
 .tq-dots li.on{border-color:var(--mauve);color:var(--mauve);font-weight:600;background:var(--soft)}
 @media (max-width:640px){.tq-ex-in{grid-template-columns:1fr}}
 
-/* Ba cột có nhận dạng riêng và màu cảnh báo (Sư duyệt mẫu 04/12/2026; mẫu kho docs `de-xuat/mau-ba-cot-mau/`): dùng chung cho "Việc của bạn" (#task), hàng tập và bài thử (#qtask).
+/* Ba cột có nhận dạng riêng và màu cảnh báo (Sư duyệt mẫu 04/12/2026; mẫu kho docs `de-xuat/mau-ba-cot-mau/`): dùng chung cho "Việc cần làm" (#task), hàng tập và bài thử (#qtask).
    Đỏ gạch sóng kèm ⚠ = nghi lỗi; vàng = lưu ý; xanh kèm ✓ = máy đã sửa. Màu luôn kèm ký hiệu và chữ. */
 :root{--c1-bg:#F6F8FA;--c1-bd:#C5CCD4;--c1-tag-bg:#E6EAEF;--c1-tag:#3D444D;--c1-bar:#6E7781;
  --c2-bg:#FBF4E6;--c2-bd:#E4D3AC;--c2-tag-bg:#F3E3C2;--c2-tag:#5C4400;--c2-bar:#A5822E;

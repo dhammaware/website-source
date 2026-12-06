@@ -9,17 +9,17 @@
   const T = {
     vi: {
       agree: 'Tôi đã đọc và đồng ý', terms: 'Điều khoản và Chính sách (tóm tắt)', rules_h: 'Gợi ý chọn tên', rules_n: '(2 đến 40 chữ)',
-      rules: ['Bạn có thể dùng pháp danh, biệt danh hoặc tên thường gọi. Chữ Việt có dấu và chữ Pāli đều được.', 'Mỗi người xin giữ một tên.', 'Xin đừng dùng email, số điện thoại hay địa chỉ web.',
+      rules: ['Quý vị có thể dùng pháp danh, biệt danh hoặc tên thường gọi. Chữ Việt có dấu và chữ Pāli đều được.', 'Mỗi người xin giữ một tên.', 'Xin đừng dùng email, số điện thoại hay địa chỉ web.',
         'Để tránh hiểu lầm, xin đừng lấy tên người khác, tên tổ chức, hay phẩm vị, chức vụ mình không có; cũng xin tránh quảng cáo và lời dễ làm người khác buồn.',
-        'Tên này hiện công khai cạnh chỗ sửa được giữ lại, và vẫn ở đó khi bạn thôi tham gia. Nếu muốn dùng tên thật, xin cân nhắc trước.'],
+        'Tên này hiện công khai cạnh chỗ sửa được giữ lại, và vẫn ở đó khi quý vị thôi tham gia. Nếu muốn dùng tên thật, xin cân nhắc trước.'],
       doc_h: 'Điều cần biết trước khi tham gia',
-      doc: ['DhammaPāṭha miễn phí, không trả công, không xếp hạng, không thưởng.', 'Không dùng mật khẩu. Bạn vào bằng liên kết trong thư hoặc tài khoản Google, Microsoft, Yahoo.',
-        'Tên hiển thị của bạn hiện công khai cùng mỗi chỗ sửa được chấp nhận: bài, dòng, chữ cũ, chữ đề xuất, lý do, ngày.', 'Email không hiện công khai.',
+      doc: ['DhammaPāṭha miễn phí, không trả công, không xếp hạng, không thưởng.', 'Không dùng mật khẩu. Quý vị vào bằng liên kết trong thư hoặc tài khoản Google, Microsoft, Yahoo.',
+        'Tên hiển thị của quý vị hiện công khai cùng mỗi chỗ sửa được chấp nhận: bài, dòng, chữ cũ, chữ đề xuất, lý do, ngày.', 'Email không hiện công khai.',
         'Chỉ sửa lỗi chữ và báo lệch hàng. Không đổi lời dịch.', 'Muốn rút lui, gửi thư tới feedback@dhammaware.org. Email được xoá; tên trên các chỗ đã chấp nhận giữ nguyên.'],
-      full: 'Đọc toàn văn Chính sách và Điều khoản', scroll: 'Cuộn đến cuối.', wait: (s) => `Còn ${s} giây.`, ok: 'Đủ rồi. Bạn đánh dấu ô đồng ý được.',
+      full: 'Đọc toàn văn Chính sách và Điều khoản', scroll: 'Cuộn đến cuối.', wait: (s) => `Còn ${s} giây.`, ok: 'Đủ rồi. Quý vị đánh dấu ô đồng ý được.',
       e_name: 'Bước còn thiếu: gõ tên hiển thị (ít nhất 2 chữ).', e_bad: 'Tên này giống email, số điện thoại hay địa chỉ web. Xin chọn tên khác.', e_email: 'Bước còn thiếu: gõ email đúng dạng, ví dụ ten@thu.com.',
       e_read: 'Xin đọc bản tóm tắt bên dưới ô đồng ý trước: cuộn đến cuối và chờ hết số giây.', e_tick: 'Bước còn thiếu: đánh dấu ô đồng ý.',
-      e_typo: (d) => `Có phải bạn muốn gõ "@${d}"? Sửa lại, hoặc bấm Enter lần nữa nếu địa chỉ đã đúng.`, e_domain: (d) => `Tên miền "${d}" không nhận được thư. Xin xem lại địa chỉ email.`, fix: 'Sửa giúp tôi',
+      e_typo: (d) => `Có phải quý vị muốn gõ "@${d}"? Sửa lại, hoặc bấm Enter lần nữa nếu địa chỉ đã đúng.`, e_domain: (d) => `Tên miền "${d}" không nhận được thư. Xin xem lại địa chỉ email.`, fix: 'Sửa giúp tôi',
       tip: 'Bấm chữ xanh để mở bản tóm tắt. Đọc xong mới đánh dấu được.',
     },
     en: {

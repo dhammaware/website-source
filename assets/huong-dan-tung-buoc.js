@@ -2,7 +2,7 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
 /* Hướng dẫn từng bước làm nổi (Sư duyệt mẫu 05/12/2026): mỗi lúc một chỗ sáng, phần còn lại chìm.
-   Đổi giao diện "Việc của bạn" thì chụp lại hai ảnh và sửa toạ độ boxes (đơn vị theo bề ngang w).
+   Đổi giao diện "Việc cần làm" thì chụp lại hai ảnh và sửa toạ độ boxes (đơn vị theo bề ngang w).
    Hai bản: điện thoại (gốc) và máy tính (dk); tự chọn theo bề ngang màn hình, đổi được. */
 (function () {
   var D = [
@@ -45,7 +45,7 @@
    ],
    [
     "Đánh dấu ô đồng ý",
-    "Bấm đọc bản tóm tắt trước, cuộn đến cuối. Tên của bạn sẽ hiện công khai."
+    "Bấm đọc bản tóm tắt trước, cuộn đến cuối. Tên của quý vị sẽ hiện công khai."
    ],
    [
     "Gõ email",
@@ -91,7 +91,7 @@
  {
   "id": "mot-hang",
   "title": "Rà một hàng",
-  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261206a",
+  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261206c",
   "w": 400,
   "h": 2023.078125,
   "boxes": [
@@ -139,7 +139,7 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261206a",
+   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261206c",
    "w": 1060,
    "h": 1295.328125,
    "boxes": [

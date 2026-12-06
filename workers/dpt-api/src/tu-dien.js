@@ -180,7 +180,7 @@ export async function gop(env, me, body, now) {
   return json({ ok: true, id: row.id, kiem, truoc: before ? (before.review_note || '') : null });
 }
 
-// "Đề xuất của bạn": 50 mục gần nhất và số còn được góp hôm nay.
+// "Đề xuất của quý vị": 50 mục gần nhất và số còn được góp hôm nay.
 export async function cuaToi(env, me, now) {
   const items = (await env.DB.prepare(
     `SELECT d.id, d.viet, d.pali, d.loai, d.viec, d.sutta, d.row_no, d.status, d.trang_thai_nhan, d.pali_nhan,
