@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Dựng lại chỉ mục tìm kiếm (search/) khi nội dung trang đổi trên main (Sư dặn 06/12/2026: "Làm ngay").
+# Chỉ ĐỌC trang kinh, không sửa. Không có thay đổi thì không commit.
+name: search-index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "hoi-dap/**"
+      - "gioi-thieu/**"
+      - "en/**"
+      - "dpt/**"
+      - "sadda/**"
+      - "app.js"
+      - "tools/build_search.mjs"
+permissions:
+  contents: write
+concurrency:
+  group: search-index
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Dựng chỉ mục tìm kiếm
+        run: node tools/build_search.mjs
+      - name: Commit nếu có thay đổi
+        run: |
+          if [ -n "$(git status --porcelain search)" ]; then
+            git config user.name "dhammaware-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A search
+            git commit -m "Tìm kiếm: dựng lại chỉ mục (tự động, không dùng AI)"
+            git pull -q --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "Không có thay đổi."
+          fi
