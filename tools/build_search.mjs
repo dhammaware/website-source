@@ -47,6 +47,16 @@ for (const l of ["vi", "en"]) {
     add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `${l === "en" ? "/?lang=en" : "/"}#bao-mat`);
   });
 }
+// Thành viên ở trang Tải về: Sampajañña (giới thiệu) và hướng dẫn cách dùng DhammaKey
+for (const l of ["vi", "en"]) {
+  const t = T[l], sj = t.pt && t.pt.sj;
+  if (sj) add(l, "page", `Sampajañña · ${sj.sub}`, txt([sj.p1, ...sj.why.map(w => w.join(" ")), sj.whyEnd, ...sj.now.map(r => r[2]), ...sj.dev.map(r => r[2]), sj.p2].join(" ")), `${l === "en" ? "/?lang=en" : "/"}#phan-mem`, "sampajanna");
+  const g = t.g;
+  if (g) {
+    const body = txt([g.lead, ...(g.h || []), g.w1Lead, g.w2Lead].filter(x => typeof x === "string").join(" "));
+    add(l, "guide", g.t, body, `${l === "en" ? "/?lang=en" : "/"}#cach-dung`, "cach dung how to use windows macos linux");
+  }
+}
 // Trang hướng dẫn (làm tay): mỗi tiêu đề h2 có id là một mục
 for (const [f, u, name] of [["dpt/huong-dan/index.html", "/dpt/huong-dan/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/thu-moi/index.html", "/dpt/thu-moi/", "Thư mời cùng làm DhammaPāṭha"]]) {
   const s = rd(f), main = (s.match(/<main[\s\S]*?<\/main>/) || [s])[0];
