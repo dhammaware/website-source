@@ -1,0 +1,107 @@
+// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+//
+// Dựng chỉ mục tìm kiếm cho toàn website (Sư giao 06/12/2026): tệp tĩnh trong /search/, không máy chủ, không AI, không tốn phí.
+//  - search/site.json: Hỏi đáp, Giới thiệu, Chính sách, hướng dẫn, mục từ DhammaSadda đã đăng, các trang chính (Việt và Anh).
+//  - search/kinh-<bộ>.json: toàn văn các trang kinh (Pāli và Việt), mỗi bộ một tệp, chỉ tải khi người dùng tìm.
+// CHỈ ĐỌC các trang kinh, không sửa trang nào (Sư dặn 06/12/2026: kinh bất khả xâm phạm).
+// Chữ giữ nguyên dạng NFC có dấu; phía trình duyệt bỏ dấu từng chữ một nên vị trí khớp không lệch.
+// Dùng: node tools/build_search.mjs [gốc kho]
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(process.argv[2] || ".");
+const OUT = path.join(ROOT, "search");
+fs.mkdirSync(OUT, { recursive: true });
+const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const dec = s => s.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
+const txt = s => dec(s.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().normalize("NFC");
+const write = (f, o) => { const s = JSON.stringify(o); fs.writeFileSync(path.join(OUT, f), s); return s.length; };
+
+// ---------- trang chung ----------
+const site = [];
+const add = (l, kind, title, body, url, extra = "") => { if (title && url) site.push({ l, k: kind, t: title, b: (body || "").slice(0, 1800), u: url, x: extra }); };
+
+// Hỏi đáp và Giới thiệu: đọc từ trang tĩnh đã sinh (cùng một nguồn với trang người đọc thấy)
+for (const [l, f, u] of [["vi", "hoi-dap/index.html", "/hoi-dap/"], ["en", "en/faq/index.html", "/en/faq/"]]) {
+  const s = rd(f);
+  for (const m of s.matchAll(/<details id="([^"]+)"><summary>[\s\S]*?<span class="q">([\s\S]*?)<\/span>[\s\S]*?<div class="ans">([\s\S]*?)<\/div><\/details>/g))
+    add(l, "faq", txt(m[2]), txt(m[3]), `${u}#${m[1]}`);
+}
+for (const [l, f, u] of [["vi", "gioi-thieu/index.html", "/gioi-thieu/"], ["en", "en/about/index.html", "/en/about/"]]) {
+  const s = rd(f);
+  for (const m of s.matchAll(/<section id="([^"]+)"[^>]*>\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
+    add(l, "about", txt(m[2]), txt(m[3]), `${u}#${m[1]}`);
+  const h1 = s.match(/<h1>([\s\S]*?)<\/h1>\s*<p class="lead">([\s\S]*?)<\/p>/); if (h1) add(l, "about", txt(h1[1]), txt(h1[2]), u);
+}
+// Chính sách: từ T của app.js
+const app = rd("app.js");
+const a0 = app.indexOf("\nconst T = {"), b0 = app.indexOf("\n};\n", a0);
+const T = new Function(app.slice(a0, b0 + 3) + "\nreturn T;")();
+for (const l of ["vi", "en"]) {
+  const t = T[l];
+  (t.legal || []).forEach(([h, blocks]) => {
+    if (!h) return;
+    const body = blocks.map(b => Array.isArray(b) ? b.join(" ") : (typeof b === "string" ? b : JSON.stringify(b))).join(" ");
+    add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `${l === "en" ? "/?lang=en" : "/"}#bao-mat`);
+  });
+}
+// Trang hướng dẫn (làm tay): mỗi tiêu đề h2 có id là một mục
+for (const [f, u, name] of [["dpt/huong-dan/index.html", "/dpt/huong-dan/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/thu-moi/index.html", "/dpt/thu-moi/", "Thư mời cùng làm DhammaPāṭha"]]) {
+  const s = rd(f), main = (s.match(/<main[\s\S]*?<\/main>/) || [s])[0];
+  const parts = main.split(/(?=<h2 id=")/);
+  if (f.includes("thu-moi")) add("vi", "guide", name, txt(main), u);
+  else for (const p of parts) { const m = p.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*)/); if (m) add("vi", "guide", `${name}: ${txt(m[2])}`, txt(m[3]), `${u}#${m[1]}`); }
+}
+// Mục từ DhammaSadda đã đăng
+const words = JSON.parse(rd("sadda/words.json"));
+for (const w of words) {
+  let d; try { d = JSON.parse(rd(`data/sadda/${w.id}.json`)); } catch { continue; }
+  for (const l of ["vi", "en"]) {
+    const mean = (d.meanings || []).map(m => m[l] || "").filter(Boolean).join(" ");
+    const ex = (d.examples || []).map(e => (typeof e === "object" ? Object.values(e).filter(v => typeof v === "string").join(" ") : "")).join(" ");
+    add(l, "sadda", d.lemma, `${d.hint_vi ? d.hint_vi + ". " : ""}${mean} ${ex}`, `${l === "en" ? "/en/sadda/" : "/sadda/"}${w.id}/`, `${d.id} ${d.syllables || ""}`);
+  }
+}
+// Trang chính
+const nav = [
+  ["vi", "Trang chủ DhammaWare", "Cổng của hệ sinh thái: DhammaPāṭha, DhammaSadda, DhammaKey.", "/"],
+  ["vi", "Tải về DhammaKey", "Bộ gõ tiếng Việt và Pāli, bản cho Windows, macOS, Linux. Mã băm SHA-256.", "/#phan-mem"],
+  ["vi", "Hướng dẫn cài DhammaKey", "Cài trên Windows, macOS, Linux; cảnh báo hệ điều hành; kiểm SHA-256.", "/#huong-dan-cai"],
+  ["vi", "Góp ý", "Gửi góp ý, báo lỗi cho DhammaWare.", "/#gop-y"],
+  ["vi", "DhammaPāṭha · Mục lục kinh", "Đọc song song Pāli và Việt kinh Nikāya, bản dịch Hòa thượng Thích Minh Châu.", "/dpt/"],
+  ["vi", "DhammaSadda · Từ của ngày", "Mỗi ngày một từ Pāli kèm câu kinh.", "/sadda/"],
+  ["vi", "Việc cần làm · Tình nguyện viên DhammaPāṭha", "Đăng nhập, làm bài thử, rà soát chữ trong kinh.", "/dpt/tinh-nguyen/"],
+  ["en", "DhammaWare home", "The portal of the ecosystem: DhammaPāṭha, DhammaSadda, DhammaKey.", "/?lang=en"],
+  ["en", "Download DhammaKey", "Input method for Vietnamese and Pāli; Windows, macOS and Linux builds; SHA-256.", "/?lang=en#phan-mem"],
+  ["en", "DhammaPāṭha · Sutta contents", "Pāli and Vietnamese side by side for the Nikāya, translation by Venerable Thích Minh Châu.", "/dpt/"],
+  ["en", "DhammaSadda · Word of the day", "One Pāli word each day with a passage from the suttas.", "/en/sadda/"],
+];
+for (const [l, t, b, u] of nav) add(l, "page", t, b, u);
+const siteBytes = write("site.json", site);
+
+// ---------- kinh (chỉ đọc) ----------
+const BO = { dn: "Trường Bộ", mn: "Trung Bộ", sn: "Tương Ưng Bộ", an: "Tăng Chi Bộ", kn: "Tiểu Bộ" };
+const dirs = fs.readdirSync(path.join(ROOT, "dpt"), { withFileTypes: true }).filter(d => d.isDirectory() && /^(dn|mn|sn|an|kn|kp|dhp|ud|iti|snp|thag|thig)[0-9]/.test(d.name)).map(d => d.name);
+const shards = {};
+for (const d of dirs) {
+  const f = path.join(ROOT, "dpt", d, "index.html");
+  if (!fs.existsSync(f)) continue;
+  const s = fs.readFileSync(f, "utf8");
+  const title = (s.match(/<h1 class="title"[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+  const sub = (s.match(/<p class="title-sub">([\s\S]*?)<\/p>/) || [])[1];
+  if (!title) continue;
+  const rows = [];
+  for (const m of s.matchAll(/<p class="para( pali)?" lang="(pi|vi)"><span class="n">([^<]*)<\/span>([\s\S]*?)<\/p>/g)) {
+    const text = txt(m[4]); if (!text) continue;
+    const first = (m[3].match(/[0-9]+(?:\.[0-9]+)?/) || [""])[0];
+    rows.push([first, m[2] === "pi" ? "p" : "v", text]);
+  }
+  const bo = ((d.match(/^(dn|mn|sn|an)/) || [])[1]) || "kn";
+  (shards[bo] ||= []).push({ u: d, t: txt(title), s: txt(sub || ""), r: rows });
+}
+const kinhInfo = {};
+for (const [bo, arr] of Object.entries(shards)) { arr.sort((x, y) => x.u.localeCompare(y.u, "en", { numeric: true })); kinhInfo[bo] = { n: arr.length, bytes: write(`kinh-${bo}.json`, arr), name: BO[bo] }; }
+write("meta.json", { built: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), site: site.length, kinh: kinhInfo });
+console.log("site", site.length, "mục,", siteBytes, "byte;", Object.entries(kinhInfo).map(([k, v]) => `${k}:${v.n} bài ${(v.bytes / 1e6).toFixed(1)}MB`).join(" "));

@@ -1,0 +1,39 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+/* Hộp tìm kiếm toàn website (Sư giao 06/12/2026). Màu theo biến của giao diện 2.0, có dự phòng khi trang chưa có biến. */
+html.dws-lock{overflow:hidden}
+.dws{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:flex-start;padding:8vh 12px 12px}
+.dws[hidden]{display:none}
+.dws-back{position:absolute;inset:0;background:rgba(1,4,9,.55)}
+.dws-card{position:relative;width:min(760px,100%);max-height:84vh;display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--ink,#1F2328);border:1px solid var(--line,#D1D9E0);border-radius:12px;box-shadow:0 16px 48px rgba(1,4,9,.35);overflow:hidden}
+.dws-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line,#D1D9E0)}
+.dws-ic{width:22px;height:22px;flex:none;color:var(--muted,#59636E)}
+.dws-top input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:18px;padding:4px 0}
+.dws-x{border:1px solid var(--line,#D1D9E0);background:transparent;color:var(--muted,#59636E);border-radius:6px;font:600 12px/1 inherit;padding:6px 8px;cursor:pointer}
+.dws-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line,#D1D9E0);font-size:14px}
+.dws-chips{display:flex;gap:6px}
+.dws-chip{border:1px solid var(--line,#D1D9E0);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.dws-chip[aria-pressed=true]{background:var(--brand,#0969DA);border-color:var(--brand,#0969DA);color:var(--brand-ink,#fff)}
+.dws-ex{display:inline-flex;align-items:center;gap:6px;color:var(--muted,#59636E);cursor:pointer}
+.dws-i{width:22px;height:22px;border-radius:50%;border:1px solid var(--muted,#59636E);background:transparent;color:var(--muted,#59636E);font:italic 600 13px/1 Georgia,serif;cursor:pointer;padding:0}
+.dws-help{margin:0;padding:10px 14px;font-size:14px;line-height:1.55;color:var(--muted,#59636E);background:var(--soft2,#F6F8FA);border-bottom:1px solid var(--line,#D1D9E0)}
+.dws-stat,.dws-none,.dws-load{margin:0;padding:10px 14px;font-size:14px;color:var(--muted,#59636E)}
+.dws-stat:empty{display:none}
+.dws-list{overflow:auto;padding:4px 6px 10px}
+.dws-g h3{margin:12px 8px 4px;font:600 12px/1.4 inherit;color:var(--muted,#59636E)}
+.dws-note{margin:0 8px 4px;font-size:13px;color:var(--muted,#59636E)}
+.dws-it{display:block;text-decoration:none;color:inherit;padding:8px 10px;border-radius:8px;margin:2px 0}
+.dws-it:hover,.dws-it.on{background:var(--soft,#DDF4FF)}
+.dws-t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.dws-t b{font-weight:600}
+.dws-k{font-style:normal;font-size:12px;color:var(--muted,#59636E);border:1px solid var(--line,#D1D9E0);border-radius:999px;padding:1px 8px}
+.dws-sn{display:block;font-size:14px;line-height:1.55;color:var(--muted,#59636E)}
+.dws-line{display:block;margin-top:3px}
+.dws-line em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted,#59636E);border:1px solid var(--line,#D1D9E0);border-radius:4px;padding:0 5px;margin-right:6px}
+.dws-more{display:block;font-size:12px;color:var(--muted,#59636E);margin-top:2px}
+.dws mark{background:#FFF1A8;color:#1F2328;border-radius:3px;padding:0 1px}
+html[data-skin=dark] .dws mark,html[data-theme=dark] .dws mark{background:#6B5A00;color:#fff}
+@media (prefers-color-scheme:dark){html[data-skin=auto] .dws mark,html:not([data-skin]) .dws mark{background:#6B5A00;color:#fff}}
+.nav-search{cursor:pointer}
+@media (max-width:640px){.dws{padding-top:0}.dws-card{max-height:100vh;border-radius:0;height:100%}}

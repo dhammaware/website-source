@@ -1,0 +1,209 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   Tìm kiếm toàn website (Sư giao 06/12/2026): hộp tìm nổi, mở bằng nút "Tìm kiếm" hoặc phím / và Ctrl+K.
+   Dữ liệu là tệp tĩnh do tools/build_search.mjs dựng ở /search/ (site.json: các trang; kinh-<bộ>.json: toàn văn kinh,
+   chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
+(function () {
+  "use strict";
+  var V = "20261206e", box, inp, list, stat, help, ready = false;
+  var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
+  function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
+  var S = {
+    vi: { ph: "Tìm trong DhammaWare, kể cả toàn văn kinh…", all: "Tất cả", pages: "Trang web", sutta: "Kinh", exact: "Đúng dấu", close: "Đóng", btn: "Tìm kiếm",
+      tipLabel: "Hướng dẫn tìm kiếm", tip: "Gõ chữ có dấu hay không dấu đều được: \"kammasadhamma\" ra Kammāsadhamma. Gõ một cụm từ để tìm đúng cụm ấy trong từng bài kinh (cả Pāli lẫn Việt). Không ra thì máy tìm các chữ cùng nằm trong một đoạn. Bấm \"Đúng dấu\" để chỉ khớp chữ viết đúng dấu như đã gõ. Phím / hoặc Ctrl+K mở hộp; mũi tên chọn; Enter mở; Esc đóng.",
+      hint: "Gõ ít nhất hai chữ cái.", none: "Không thấy kết quả. Thử gõ ít chữ hơn, hoặc bỏ chữ \"Đúng dấu\".", loadingK: function (n, m) { return "Đang tải kho kinh… " + n + "/" + m; },
+      kinhN: function (n, shown) { return n + " bài kinh có cụm này" + (n > shown ? " (hiện " + shown + " bài đầu)" : ""); }, siteN: function (n) { return n + " trang"; },
+      kinds: { faq: "Hỏi đáp", about: "Giới thiệu", policy: "Chính sách", guide: "Hướng dẫn", sadda: "DhammaSadda", page: "Trang" }, rows: function (n) { return n + " chỗ"; }, pali: "Pāli", viet: "Việt", more: "Còn", andMode: "Không có cụm nguyên văn; hiện các đoạn chứa đủ các chữ." },
+    en: { ph: "Search DhammaWare, including the full text of the suttas…", all: "All", pages: "Pages", sutta: "Suttas", exact: "Exact marks", close: "Close", btn: "Search",
+      tipLabel: "Search help", tip: "Type with or without diacritics: \"kammasadhamma\" finds Kammāsadhamma. Type a phrase to find that exact phrase in each sutta (Pāli and Vietnamese). If there is none, the words are searched together within one passage. Tick \"Exact marks\" to match the diacritics as typed. Press / or Ctrl+K to open, arrows to choose, Enter to open, Esc to close. The suttas are in Pāli and Vietnamese only.",
+      hint: "Type at least two letters.", none: "No result. Try fewer words, or untick \"Exact marks\".", loadingK: function (n, m) { return "Loading the sutta text… " + n + "/" + m; },
+      kinhN: function (n, shown) { return n + " suttas contain this" + (n > shown ? " (first " + shown + " shown)" : ""); }, siteN: function (n) { return n + " pages"; },
+      kinds: { faq: "FAQ", about: "About", policy: "Policy", guide: "Guide", sadda: "DhammaSadda", page: "Page" }, rows: function (n) { return n + (n === 1 ? " place" : " places"); }, pali: "Pāli", viet: "Vietnamese", more: "More", andMode: "No exact phrase; showing passages that contain all the words." }
+  };
+  function t() { return S[lang()]; }
+  // Bỏ dấu từng chữ một: độ dài không đổi để vị trí khớp trên bản gốc không lệch.
+  function fold(s) {
+    var f = s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+    if (f.length === s.length) return f;
+    var o = ""; for (var i = 0; i < s.length; i++) { var c = s[i].normalize("NFD")[0] || s[i]; o += c === "đ" || c === "Đ" ? "d" : c.toLowerCase(); } return o;
+  }
+  // Ý gần nghĩa (không dùng AI): gõ chữ bên trái thì cũng tìm chữ bên phải.
+  var SYN = { gia: ["phi", "tien", "mien"], phi: ["gia", "tien"], tien: ["phi", "quyen", "gop"], mat: ["phi"], cai: ["tai", "install"], tai: ["download", "cai"], download: ["tai"], install: ["cai"], loi: ["sai", "error"], sai: ["loi"], error: ["loi"],
+    rieng: ["bao", "mat", "privacy"], privacy: ["bao", "mat", "rieng"], dang: ["nhap", "tham"], login: ["dang", "nhap"], free: ["mien", "phi"], cost: ["phi", "free"], price: ["phi", "free"], donate: ["quyen", "gop"] };
+  function terms(q) { return q.split(/[^a-z0-9]+/).filter(Boolean); }
+  function getJSON(u) { return fetch(u, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // Vẽ đoạn trích, tô những chỗ khớp (đọc vị trí từ bản bỏ dấu, cắt trên bản gốc).
+  function snippet(orig, f, ks, at) {
+    var a = Math.max(0, at - 70), b = Math.min(orig.length, at + 110), p = el("span", "dws-sn");
+    if (a > 0) p.appendChild(document.createTextNode("… "));
+    var seg = orig.slice(a, b), fs = f.slice(a, b), pos = 0, hits = [];
+    ks.forEach(function (k) { var i = 0; while (k && (i = fs.indexOf(k, i)) >= 0) { hits.push([i, i + k.length]); i += k.length; } });
+    hits.sort(function (x, y) { return x[0] - y[0]; });
+    hits.forEach(function (h) { if (h[0] < pos) return; p.appendChild(document.createTextNode(seg.slice(pos, h[0]))); p.appendChild(el("mark", "", seg.slice(h[0], h[1]))); pos = h[1]; });
+    p.appendChild(document.createTextNode(seg.slice(pos) + (b < orig.length ? " …" : "")));
+    return p;
+  }
+  function item(href, title, sub, kind) {
+    var a = el("a", "dws-it"); a.href = href; a.setAttribute("role", "option");
+    var h = el("span", "dws-t"); h.appendChild(el("b", "", title)); if (kind) h.appendChild(el("i", "dws-k", kind)); a.appendChild(h);
+    if (sub) a.appendChild(sub); return a;
+  }
+  function group(title, note) { var g = el("div", "dws-g"); g.appendChild(el("h3", "", title)); if (note) g.appendChild(el("p", "dws-note", note)); return g; }
+
+  function searchSite(q, ks) {
+    var L = lang(), out = [];
+    var ex = ks.map(function (k) { return [k].concat(SYN[k] || []); });
+    siteData.forEach(function (d) {
+      if (d.l !== L) return;
+      if (!d._f) { d._f = { t: fold(d.t), b: fold(d.b), x: fold(d.x || "") }; }
+      var sc = 0, ok = true;
+      if (d._f.t.indexOf(q) >= 0) sc += 60; else if (d._f.b.indexOf(q) >= 0) sc += 20;
+      ex.forEach(function (alts, i) {
+        var best = 0;
+        alts.forEach(function (k, j) { var w = j ? 0.5 : 1; if (d._f.t.indexOf(k) >= 0) best = Math.max(best, 12 * w); else if (d._f.x.indexOf(k) >= 0) best = Math.max(best, 9 * w); else if (d._f.b.indexOf(k) >= 0) best = Math.max(best, 3 * w); });
+        if (!best) ok = false; sc += best;
+      });
+      if (ok && sc) out.push([sc, d]);
+    });
+    out.sort(function (a, b) { return b[0] - a[0]; }); return out.slice(0, 12).map(function (x) { return x[1]; });
+  }
+  function renderSite(res, q, ks) {
+    if (!res.length) return;
+    var g = group(t().pages + " · " + t().siteN(res.length));
+    res.forEach(function (d) {
+      var bf = fold(d.b), at = -1; for (var i = 0; i < ks.length && at < 0; i++) at = bf.indexOf(ks[i]);
+      var sub = at >= 0 ? snippet(d.b, bf, ks, at) : el("span", "dws-sn", d.b.slice(0, 140) + (d.b.length > 140 ? " …" : ""));
+      g.appendChild(item(d.u, d.t, sub, t().kinds[d.k] || ""));
+    });
+    list.appendChild(g);
+  }
+  function loadShard(bo) {
+    if (kinh[bo]) return Promise.resolve(kinh[bo]);
+    if (loading[bo]) return loading[bo];
+    return (loading[bo] = getJSON("/search/kinh-" + bo + ".json?v=" + V).then(function (arr) {
+      arr.forEach(function (s) { s.f = s.r.map(function (r) { return fold(r[2]); }); s.ft = fold(s.t + " " + s.s + " " + s.u); }); kinh[bo] = arr; return arr;
+    }));
+  }
+  function searchKinh(q, ks, my, strong) {
+    var info = null, done = 0, found = [], mode = "phrase", tn = t();
+    list.appendChild((function () { var p = el("p", "dws-load", tn.loadingK(0, BO.length)); p.id = "dws-load"; return p; })());
+    var chain = Promise.resolve();
+    BO.forEach(function (bo) {
+      chain = chain.then(function () { if (my !== seq) return null; return loadShard(bo).then(function (arr) { done++; var l = document.getElementById("dws-load"); if (l) l.textContent = tn.loadingK(done, BO.length); return arr; }); });
+    });
+    return chain.then(function () {
+      if (my !== seq) return;
+      var l = document.getElementById("dws-load"); if (l) l.remove();
+      function scan(phrase) {
+        var res = [];
+        BO.forEach(function (bo) { (kinh[bo] || []).forEach(function (s) {
+          var hits = [], titleHit = !phrase ? false : s.ft.indexOf(q) >= 0;
+          s.f.forEach(function (f, i) {
+            var at = -1;
+            if (phrase) { at = exact ? s.r[i][2].toLowerCase().indexOf(q0.toLowerCase()) : f.indexOf(q); }
+            else { var all = ks.length > 1 && ks.every(function (k) { return f.indexOf(k) >= 0; }); if (all) at = f.indexOf(ks[0]); }
+            if (at >= 0) hits.push([i, at]);
+          });
+          if (hits.length || titleHit) res.push({ s: s, hits: hits, tt: titleHit });
+        }); });
+        return res;
+      }
+      var q0 = inp.value.trim();
+      found = scan(true);
+      if (!found.length && ks.length > 1 && !strong) { found = scan(false); mode = "and"; }
+      found.sort(function (a, b) { return (b.tt - a.tt) || (b.hits.length - a.hits.length); });
+      if (!found.length) return;
+      var shown = Math.min(found.length, 40), g = group(tn.sutta + " · " + tn.kinhN(found.length, shown), mode === "and" ? tn.andMode : "");
+      found.slice(0, shown).forEach(function (r) {
+        var s = r.s, wrap = el("span", "dws-wrap"), ke = mode === "phrase" ? [q] : ks;
+        r.hits.slice(0, 2).forEach(function (h) {
+          var row = s.r[h[0]], line = el("span", "dws-line"); line.appendChild(el("em", "", row[1] === "p" ? tn.pali : tn.viet)); line.appendChild(snippet(row[2], s.f[h[0]], ke, h[1])); wrap.appendChild(line);
+        });
+        if (r.hits.length > 2) wrap.appendChild(el("span", "dws-more", tn.more + " " + (r.hits.length - 2) + " " + tn.rows(r.hits.length - 2).replace(/^\d+ /, "")));
+        var first = r.hits.length ? s.r[r.hits[0][0]][0] : "";
+        g.appendChild(item("/dpt/" + s.u + "/" + (first ? "#" + first : ""), s.t, wrap, s.s.replace(/^.*?·\s*/, "") ? s.s : ""));
+      });
+      list.appendChild(g);
+    });
+  }
+  var timer = 0;
+  function run() {
+    var raw = inp.value.trim(), q = fold(raw), my = ++seq, tn = t();
+    list.textContent = ""; sel = -1; stat.textContent = "";
+    if (q.length < 2) { stat.textContent = tn.hint; return; }
+    var ks = terms(q); if (!ks.length) ks = [q];
+    var work = [];
+    if (scope !== "sutta") { if (!siteData) { work.push(getJSON("/search/site.json?v=" + V).then(function (d) { siteData = d; })); } }
+    Promise.all(work).then(function () {
+      if (my !== seq) return;
+      var sres = scope !== "sutta" ? searchSite(q, ks) : [];
+      renderSite(sres, q, ks);
+      // Khi đã có trang trùng cả cụm trong tiêu đề thì không gom các đoạn kinh chỉ chứa đủ chữ rời (đỡ nhiễu).
+      var strong = sres.some(function (d) { return d._f.t.indexOf(q) >= 0; });
+      if (scope !== "pages") return searchKinh(q, ks, my, strong);
+    }).then(function () {
+      if (my !== seq) return;
+      if (!list.querySelector(".dws-it")) { var n = el("p", "dws-none", tn.none); list.appendChild(n); }
+      setSel(0);
+    }).catch(function () { if (my === seq) { list.textContent = ""; list.appendChild(el("p", "dws-none", tn.none)); } });
+  }
+  function items() { return list.querySelectorAll(".dws-it"); }
+  function setSel(i) { var it = items(); if (!it.length) return; sel = (i + it.length) % it.length; it.forEach(function (x, k) { x.classList.toggle("on", k === sel); x.setAttribute("aria-selected", k === sel ? "true" : "false"); }); it[sel].scrollIntoView({ block: "nearest" }); }
+  function build() {
+    var tn = t();
+    box = el("div", "dws"); box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", tn.btn);
+    var back = el("div", "dws-back"); back.addEventListener("click", close); box.appendChild(back);
+    var card = el("div", "dws-card"); box.appendChild(card);
+    var top = el("div", "dws-top");
+    var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("class", "dws-ic"); ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+    top.appendChild(ic);
+    inp = el("input"); inp.type = "search"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", tn.btn); top.appendChild(inp);
+    var x = el("button", "dws-x", "Esc"); x.type = "button"; x.title = tn.close; x.addEventListener("click", close); top.appendChild(x); card.appendChild(top);
+    var bar = el("div", "dws-bar");
+    var chips = el("div", "dws-chips"); chips.setAttribute("role", "group");
+    [["all", "all"], ["pages", "pages"], ["sutta", "sutta"]].forEach(function (p) { var b = el("button", "dws-chip", ""); b.type = "button"; b.dataset.sc = p[0]; b.addEventListener("click", function () { scope = p[0]; paint(); run(); inp.focus(); }); chips.appendChild(b); });
+    bar.appendChild(chips);
+    var lab = el("label", "dws-ex"); var cb = el("input"); cb.type = "checkbox"; cb.addEventListener("change", function () { exact = cb.checked; run(); }); lab.appendChild(cb); lab.appendChild(el("span", "dws-extx", "")); bar.appendChild(lab);
+    var ib = el("button", "dws-i", "i"); ib.type = "button"; ib.setAttribute("aria-expanded", "false"); ib.addEventListener("click", function () { help.hidden = !help.hidden; ib.setAttribute("aria-expanded", String(!help.hidden)); }); bar.appendChild(ib);
+    card.appendChild(bar);
+    help = el("p", "dws-help"); help.hidden = true; card.appendChild(help);
+    stat = el("p", "dws-stat"); stat.setAttribute("aria-live", "polite"); card.appendChild(stat);
+    list = el("div", "dws-list"); list.setAttribute("role", "listbox"); card.appendChild(list);
+    document.body.appendChild(box);
+    inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 180); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); setSel(sel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setSel(sel - 1); }
+      else if (e.key === "Enter" && e.target === inp) { var it = items(); if (it[sel]) { e.preventDefault(); it[sel].click(); } }
+      else if (e.key === "Tab") { var f = box.querySelectorAll("input,button"); var a = [].filter.call(f, function (n) { return !n.disabled && n.offsetParent; }); if (!a.length) return; var i = a.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); a[a.length - 1].focus(); } else if (!e.shiftKey && i === a.length - 1) { e.preventDefault(); a[0].focus(); } }
+    });
+    ready = true;
+  }
+  function paint() {
+    var tn = t(); inp.placeholder = tn.ph; help.textContent = tn.tip;
+    box.querySelectorAll(".dws-chip").forEach(function (b) { b.textContent = tn[b.dataset.sc === "pages" ? "pages" : b.dataset.sc]; b.setAttribute("aria-pressed", String(b.dataset.sc === scope)); });
+    box.querySelector(".dws-extx").textContent = tn.exact; box.querySelector(".dws-i").setAttribute("aria-label", tn.tipLabel); box.querySelector(".dws-i").title = tn.tipLabel;
+  }
+  function open(q) {
+    if (!ready) build(); lastFocus = document.activeElement; paint(); box.hidden = false; document.documentElement.classList.add("dws-lock");
+    if (typeof q === "string") inp.value = q; inp.focus(); inp.select(); if (inp.value.trim().length >= 2) run(); else { list.textContent = ""; stat.textContent = t().hint; }
+  }
+  function close() { if (!box) return; box.hidden = true; document.documentElement.classList.remove("dws-lock"); seq++; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function bind() {
+    document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-dw-search]"); if (b) { e.preventDefault(); open(); } });
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target.tagName || "").toLowerCase(), typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
+      if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); open(); }
+      else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); }
+    });
+    var m = location.search.match(/[?&]tim=([^&]+)/); if (m) { try { open(decodeURIComponent(m[1].replace(/\+/g, " "))); } catch (_) {} }
+  }
+  window.dwSearch = { open: open, close: close };
+  if (document.readyState !== "loading") bind(); else document.addEventListener("DOMContentLoaded", bind);
+  // Nạp tệp kiểu dáng một lần
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/dw-search.css?v=" + V; document.head.appendChild(l);
+})();
