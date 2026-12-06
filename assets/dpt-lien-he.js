@@ -16,7 +16,7 @@
       okFail: 'Lời nhắn đã tới, nhưng thư có nút "Làm bài thử" chưa gửi đi được. Máy sẽ tự thử lại trong vòng một giờ; xin kiểm hộp thư và thư rác sau đó.', okH: 'Đã gửi.', okP: 'Một thư có nút "Làm bài thử" vừa được gửi về email ấy; bấm nút để làm bài thử 10 hàng, đúng từ 8 hàng trở lên thì được rà soát kinh. Liên kết dùng được trong 7 ngày. Xin kiểm cả hộp thư rác.',
       demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
       tips: {
-        join: 'Mở trang Việc của bạn: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Xong bài thử 10 hàng là nhận việc.',
+        join: 'Mở trang Việc cần làm: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Xong bài thử 10 hàng là nhận việc.',
         ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; người gửi nhận ngay một thư có nút làm bài thử (7 ngày).',
         open: 'Mở khung ngay trên trang này để ghi tên hiển thị và email. Không mở ứng dụng thư, không cần thiết lập gì. Quản trị sẽ gửi lời mời về email ấy.',
         row: 'Mở khung ngay dưới đoạn này: ghi tên hiển thị và email, nhận một thư có nút "Làm bài thử". Đoạn và bài này được ghi sẵn vào phần "Đôi lời". Rà kinh cần đúng từ 8/10 hàng ở bài thử; người đã đạt thì bấm là vào thẳng đoạn này.',
@@ -77,7 +77,7 @@
   };
 
   // ---- Biểu tượng (i) (Sư dặn 04/12/2026: chỗ nào người dùng can thiệp được đều có (i), rê chuột là hiểu).
-  // Cùng cách với .tnv-i của trang Việc của bạn: rê chuột hiện, chạm hoặc bấm thì ghim, chạm chỗ khác hoặc Esc thì đóng.
+  // Cùng cách với .tnv-i của trang Việc cần làm: rê chuột hiện, chạm hoặc bấm thì ghim, chạm chỗ khác hoặc Esc thì đóng.
   // Lớp riêng (.lh-i) để không lẫn với chữ hướng dẫn của dpt-tnv.js. Chữ đưa vào bằng textContent.
   const infoBtn = (key) => { const b = el('button', { type: 'button', class: 'lh-i', 'data-lh-i': key, 'aria-label': L().info }, 'i'); return b; };
   let tipEl = null, tipFor = null, tipPinned = false;

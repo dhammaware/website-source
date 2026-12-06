@@ -30,7 +30,7 @@
 .hd ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink,#fff);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
 .hd ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--line)}
 .hd .see{display:block;color:var(--muted);font-size:15px;margin-top:2px}
-.hd .see::before{content:"Bạn sẽ thấy: ";font-weight:600;color:var(--ink)}
+.hd .see::before{content:"Quý vị sẽ thấy: ";font-weight:600;color:var(--ink)}
 /* Ảnh chụp màn hình */
 .hd figure.shot{margin:14px 0 22px}
 .hd figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}

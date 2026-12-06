@@ -30,12 +30,12 @@
       dict_locked: 'Dòng này Sư đã quyết: chỉ Quản trị đổi được.',
       st_v: { may: 'máy sửa', duyet: 'đã duyệt', cho: 'chờ duyệt', 'di-ban': 'dị bản', giu: 'giữ nguyên' },
       wait_note: 'Chưa đổi gì trên trang cho tới khi được duyệt.', cancel: 'Huỷ', send: 'Gửi đề xuất',
-      sent: (v, p) => `Đã gửi đề xuất "${v}${p ? ' → ' + p : ''}". Người duyệt sẽ xem. Bạn làm tiếp hàng này nhé.`,
-      merged: 'Đã có người góp đúng như vậy; con ghi bạn là người cùng ý. Xin cảm ơn.',
+      sent: (v, p) => `Đã gửi đề xuất "${v}${p ? ' → ' + p : ''}". Người duyệt sẽ xem. Quý vị làm tiếp hàng này nhé.`,
+      merged: 'Đã có người góp đúng như vậy; con ghi quý vị là người cùng ý. Xin cảm ơn.',
       before: (n) => `Lần trước đề xuất giống thế chưa được nhận${n ? ': ' + n : ''}.`,
-      mine_h: 'Đề xuất từ điển của bạn', mine_left: (l, c) => `Hôm nay còn ${l} / ${c}`,
+      mine_h: 'Đề xuất từ điển của quý vị', mine_left: (l, c) => `Hôm nay còn ${l} / ${c}`,
       mine_how: 'Đang làm việc, bấm một chữ ở cột 3 để mở khung sửa chữ, rồi chọn "Góp vào từ điển".',
-      mine_none: 'Bạn chưa góp mục nào.', mine_paused: 'Nút góp đang tạm khoá. Quản trị sẽ xem lại.',
+      mine_none: 'Quý vị chưa góp mục nào.', mine_paused: 'Nút góp đang tạm khoá. Quản trị sẽ xem lại.',
       s_v: { cho: 'Chờ duyệt', nhan: 'Đã nhận', khong: 'Chưa nhận' },
       cung_y: (n) => `${n} người cùng ý`, reviewer_said: 'Người duyệt: ',
       rv_h: 'Từ điển · kiểm duyệt đề xuất',
@@ -49,7 +49,7 @@
       ctx_h: 'Ngữ cảnh', ctx_pali: 'Pāli', ctx_vi: 'bản HT Minh Châu', ev_h: 'Bằng chứng người góp ghi',
       dec_pali: 'Chữ Pāli sẽ ghi', dec_edit: '(sửa được)', dec_st: 'Đặt trạng thái',
       dec_st_v: { duyet: 'Sửa ở mọi bài (duyet)', 'di-ban': 'Dị bản (di-ban)', giu: 'Giữ nguyên (giu)' },
-      accept: 'Nhận', reject: 'Không nhận', later: 'Để sau', own: 'Bạn không duyệt được đề xuất của chính mình.',
+      accept: 'Nhận', reject: 'Không nhận', later: 'Để sau', own: 'Quý vị không duyệt được đề xuất của chính mình.',
       locked: 'Dòng Sư đã quyết (duyet, di-ban, giu, nguồn su) chỉ Quản trị đổi được.',
       reason: 'Lý do (không bắt buộc)', reasons: ['Không có trong bản Pāli', 'Chữ Việt thông dụng', 'Là dị bản, không phải lỗi', 'Đã có trong từ điển'],
       done_ok: 'Đã nhận. Mục này vào kho ở PR đêm nay.', done_no: 'Đã ghi "không nhận".',
@@ -58,9 +58,9 @@
         viet_not_in_row: 'Chữ này không có trong cột Việt của hàng.', viet_short: 'Chữ quá ngắn.', viet_long: 'Chữ quá dài.',
         viet_chars: 'Chữ có ký tự không dùng được.', pali_required: 'Xin ghi chữ Pāli.', pali_short: 'Chữ Pāli quá ngắn.',
         pali_long: 'Chữ Pāli quá dài.', pali_chars: 'Chữ Pāli chỉ gồm chữ cái Pāli (ā ī ū ṅ ñ ṭ ḍ ṇ ḷ ṃ) và dấu cách.',
-        bad_viec: 'Xin chọn việc máy nên làm.', bad_row: 'Không tìm thấy hàng này.', gop_cap: 'Hôm nay bạn đã góp đủ số đề xuất. Mai góp tiếp được.',
-        gop_paused: 'Nút góp đang tạm khoá. Quản trị sẽ xem lại.', dict_reviewer_only: 'Bạn chưa được giao duyệt từ điển.',
-        not_own: 'Bạn không duyệt được đề xuất của chính mình.', admin_only_row: 'Dòng này chỉ Quản trị đổi được.',
+        bad_viec: 'Xin chọn việc máy nên làm.', bad_row: 'Không tìm thấy hàng này.', gop_cap: 'Hôm nay quý vị đã góp đủ số đề xuất. Mai góp tiếp được.',
+        gop_paused: 'Nút góp đang tạm khoá. Quản trị sẽ xem lại.', dict_reviewer_only: 'Quý vị chưa được giao duyệt từ điển.',
+        not_own: 'Quý vị không duyệt được đề xuất của chính mình.', admin_only_row: 'Dòng này chỉ Quản trị đổi được.',
         already_decided: 'Đề xuất này đã có người xét.',
       },
     },
@@ -125,12 +125,12 @@
     td_pali: 'Cách viết Pāli đúng của tên ấy, theo cột 1. Bấm vào một chữ ở cột 1 để lấy chữ ấy, rồi bỏ đuôi biến cách nếu có (mālukyaputtassa → Mālukyaputta).',
     td_loai: 'Tên người, tên nơi chốn (làng, thành, sông, núi, tinh xá), hoặc khác. Chỉ để sắp xếp từ điển; không chắc thì để Người.',
     td_viec: 'Sửa: máy đổi chữ này thành chữ Pāli ở mọi bài. Dị bản: ấn bản khác viết thế, máy chỉ gạch sóng. Giữ nguyên: không phải lỗi, máy thôi đánh dấu.',
-    td_note: 'Vì sao bạn chắc: chữ ở cột 1, bài khác cũng viết thế, từ điển nào ghi. Người duyệt đọc phần này trước.',
-    td_mach: 'Máy so trước: chữ Pāli có trong cột 1 của hàng này không, và từ điển đang ghi gì cho chữ ấy. Chỉ để bạn và người duyệt tham khảo; máy không tự chặn.',
-    td_send: 'Gửi đề xuất vào hàng chờ. Bạn vẫn làm tiếp hàng đang làm. Mỗi ngày góp được 10 đề xuất (30 khi đã có 30 việc được giữ).',
+    td_note: 'Vì sao quý vị chắc: chữ ở cột 1, bài khác cũng viết thế, từ điển nào ghi. Người duyệt đọc phần này trước.',
+    td_mach: 'Máy so trước: chữ Pāli có trong cột 1 của hàng này không, và từ điển đang ghi gì cho chữ ấy. Chỉ để quý vị và người duyệt tham khảo; máy không tự chặn.',
+    td_send: 'Gửi đề xuất vào hàng chờ. Quý vị vẫn làm tiếp hàng đang làm. Mỗi ngày góp được 10 đề xuất (30 khi đã có 30 việc được giữ).',
     td_sel: 'Chữ máy chưa đánh dấu: bôi đen chữ ấy rồi bấm nút này để góp vào từ điển.',
-    td_mine: 'Các đề xuất bạn đã gửi. Chờ duyệt: chưa ai xem. Đã nhận: vào từ điển ở PR đêm ấy, Sư gộp thì trang kinh đổi. Chưa nhận: xem lời người duyệt bên dưới.',
-    td_left: 'Số đề xuất bạn còn gửi được hôm nay. Tính lại lúc 0 giờ (giờ Việt Nam).',
+    td_mine: 'Các đề xuất quý vị đã gửi. Chờ duyệt: chưa ai xem. Đã nhận: vào từ điển ở PR đêm ấy, Sư gộp thì trang kinh đổi. Chưa nhận: xem lời người duyệt bên dưới.',
+    td_left: 'Số đề xuất quý vị còn gửi được hôm nay. Tính lại lúc 0 giờ (giờ Việt Nam).',
     td_rv: 'Quản trị và người được giao duyệt từ điển xem từng đề xuất ở đây. Không ai duyệt được đề xuất của chính mình.',
     td_filt: 'Chờ duyệt: chưa ai xét. Cần Quản trị: đụng dòng Sư đã quyết. Đã nhận: chờ PR đêm nay. Không nhận: đã từ chối trong 30 ngày qua.',
     td_k: 'Máy so chữ Pāli với cột 1 của hàng, đo độ giống với chữ Việt khi bỏ dấu, và đếm số chỗ sẽ đổi nếu nhận.',
@@ -352,7 +352,7 @@
   document.addEventListener('mouseup', onSelect);
   document.addEventListener('touchend', onSelect);
 
-  // ================= "Đề xuất từ điển của bạn" =================
+  // ================= "Đề xuất từ điển của quý vị" =================
   function section(id, after) {
     let s = $(id);
     if (!s) { s = el('section', 'tnv-card td-card'); s.id = id; s.hidden = true; const a = $(after); a.parentNode.insertBefore(s, a.nextSibling); }

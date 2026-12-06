@@ -25,7 +25,7 @@
   var Z = [1, 1.12, 1.25, 1.4], SK = ["auto", "light", "dark", "mangosteen", "classic"], DARK = { light: "light", dark: "dark", mangosteen: "dark", classic: "light" };
   var SW = { auto: "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", light: "#F8F4EE", dark: "#1A1A1B", mangosteen: "#4B1E3F", classic: "#E3CF9F" };
   var T = {
-    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "Măng cụt", "Cổ kính"], read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hs: "Chọn màu nền. Máy này nhớ lựa chọn của bạn.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của bạn." },
+    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "Măng cụt", "Cổ kính"], read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hs: "Chọn màu nền. Máy này nhớ lựa chọn của quý vị.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của quý vị." },
     en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "Mangosteen", "Classic"], read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hs: "Choose the colours. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
   };
   function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
