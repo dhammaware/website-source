@@ -612,3 +612,11 @@ a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focu
 .dl-mem b{font-size:1.05rem}.dl-mem span:not(.tag){color:var(--muted);font-size:.92rem}
 a.dl-mem:hover,a.dl-mem:focus-visible{border-color:var(--brand)}
 .dl-mem.off{background:transparent;border-style:dashed}
+
+/* Hướng dẫn Smart App Control: mỗi ý một symbol nét mảnh tròn (cùng kiểu symbol Hỏi đáp) */
+.sac-list{display:flex;flex-direction:column;gap:12px;margin:8px 0 10px}
+.sac-row{display:flex;gap:12px;align-items:flex-start}
+.sac-row p{margin:0;flex:1;min-width:0}
+.sac-sym{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--brand);background:var(--soft,var(--surface));border:1.5px solid var(--brand);border:1.5px solid color-mix(in srgb,var(--brand) 55%,transparent)}
+.sac-sym .i{width:18px;height:18px;stroke-width:1.6}
+.sac-row.care .sac-sym{color:var(--pen-txt);border-color:var(--pen-txt);border-color:color-mix(in srgb,var(--pen-txt) 55%,transparent);background:var(--surface);background:color-mix(in srgb,var(--pen-txt) 10%,var(--surface))}

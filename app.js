@@ -35,7 +35,11 @@ const MI = {
   palette: SVGI('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7h2.1A4.3 4.3 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/>'),
   download: SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   speak: SVGI('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>'),
-  check: SVGI('<path d="m5 12.5 4.5 4.5L19 7.5"/>')
+  check: SVGI('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  sacWhat: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M9 9l6 6M15 9l-6 6"/>'),
+  sacCheck: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="m8.5 11 1.8 1.8 3.2-3.4"/>'),
+  sacOff: SVGI('<rect x="3" y="7.5" width="18" height="9" rx="4.5"/><circle cx="7.5" cy="12" r="2"/>'),
+  sacCare: SVGI('<path d="M12 3.5 21 19H3z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/>')
 };
 const ICON = {
   down:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -1441,7 +1445,7 @@ function vInstall(){
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p>${esc(t.instWinArm)}</p>
     <h3 id="smart-app-control">${esc(t.instSacT)}</h3>
-    ${t.instSac.map(p => `<p>${esc(p)}</p>`).join("")}
+    <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
     <h3>${esc(t.instCheckT)}</h3>
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
