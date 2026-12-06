@@ -274,6 +274,7 @@ vi:{
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
     "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
   ],
+  instSacStep:"Xem từng bước có hình",
   instSacT:"Nếu Windows 11 không cho mở bộ cài và không có nút \"Vẫn chạy\"",
   instSac:[
     "Trên một số máy Windows 11, tính năng Smart App Control có thể đang bật. Tính năng này chặn phần mềm chưa có chữ ký số hợp lệ, và theo Microsoft hiện chưa có cách cho phép riêng từng ứng dụng. Khi đó khung cảnh báo không có \"Thông tin thêm\" hay \"Vẫn chạy\". Đây không phải lỗi của tệp tải về.",
@@ -752,6 +753,7 @@ en:{
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
     "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
   ],
+  instSacStep:"See the steps with pictures",
   instSacT:"If Windows 11 will not open the installer and shows no \"Run anyway\" button",
   instSac:[
     "On some Windows 11 computers, Smart App Control may be turned on. It blocks software that has no valid digital signature, and Microsoft states that there is currently no way to allow a single app. In that case the warning box has no \"More info\" or \"Run anyway\". This is not a fault in the downloaded file.",
@@ -1468,6 +1470,7 @@ function vInstall(){
     <p>${esc(t.instWinArm)}</p>
     ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
     <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
+    <p><a href="${lang === "en" ? "/en" : ""}/huong-dan-cai/tung-buoc/">${esc(t.instSacStep)} →</a></p>
     ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>

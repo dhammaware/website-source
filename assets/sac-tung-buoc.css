@@ -1,0 +1,26 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+.sg{max-width:880px;margin:0 auto;padding:14px 12px 200px}
+.sg h1{font-size:1.4rem;margin:0 0 10px}
+.sg-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sg button,.sg-bar button{font:500 .95rem var(--ui);border:1px solid var(--line);background:var(--canvas);color:var(--ink);border-radius:8px;padding:6px 14px;min-height:40px;cursor:pointer}
+.sg button[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);font-weight:600}
+.sg #sg-i{border-radius:50%;width:32px;min-height:32px;padding:0}
+.sg-help{font:400 .9rem/1.5 var(--ui);color:var(--muted)}
+.sg-note{font:italic .85rem/1.5 var(--ui);color:var(--muted);margin:0 0 10px}
+.sg-st{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#cfd8e3}
+.sg-st svg{display:block;width:100%;height:auto}
+.sg-hole,.sg-ring{transition:all .35s ease}
+.sg-warn{display:flex;gap:10px;margin-top:14px;border:1px solid var(--pen-txt,#94600C);border-radius:8px;padding:10px 14px;font:400 .93rem/1.5 var(--ui)}
+.sg-bar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.sg-bar>div{max-width:880px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.sg-no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 1rem var(--ui)}
+.sg-tx{flex:1;min-width:0}
+.sg-tx b{display:block;font:600 1.02rem var(--ui);color:var(--ink)}
+.sg-tx p{margin:2px 0 0;font:400 .9rem/1.45 var(--ui);color:var(--muted)}
+.sg-nav{display:flex;gap:8px;align-items:center}
+.sg-nav span{font:400 .88rem var(--ui);color:var(--muted)}
+.sg-bar button:disabled{opacity:.4}
+.sg-bar button.pri{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--bg))}
+@media (max-width:600px){.sg-bar>div{flex-wrap:wrap}.sg-nav{width:100%;justify-content:flex-end}}
