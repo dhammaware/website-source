@@ -28,6 +28,7 @@ const MI = {
   "lo-trinh": SVGI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>'),
   "huong-dan": SVGI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/>'),
   faq: SVGI('<path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5L7 20.5v-4H6a2 2 0 0 1-2-2z"/><path d="M9.8 8.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 14.4h.01"/>'),
+  privacy: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
   search: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
   login: SVGI('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H4"/>'),
   "gop-y": SVGI('<path d="M20.5 15a2 2 0 0 1-2 2H8l-4.5 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>'),
@@ -50,7 +51,7 @@ const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
-  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp"},
+  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Chính sách"},
   navLogin:"Đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Quý vị đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
@@ -511,13 +512,13 @@ vi:{
       ["Góp ý, báo lỗi, rút khỏi tình nguyện viên, yêu cầu mã nguồn Qt:", "feedback@dhammaware.org"],
       ["Báo lỗ hổng bảo mật:", "security@dhammaware.org"]]]
   ],
-  foot:{tag:"Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", tm:"DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ thuộc về DhammaWare.", dana:"Mọi phần mềm phát hành theo tinh thần dāna: miễn phí, không quảng cáo, không cần tài khoản."}
+  foot:{tag:"Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", dana:"Mọi phần mềm phát hành theo tinh thần dāna: miễn phí, không quảng cáo, không cần tài khoản."}
 },
 
 en:{
   skipT:"Skip to content",
   skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
-  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ"},
+  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Policy"},
   navLogin:"Sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
   pt:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
@@ -968,7 +969,7 @@ en:{
       ["Feedback, error reports, leaving the volunteer programme, requests for Qt source code:", "feedback@dhammaware.org"],
       ["Security vulnerabilities:", "security@dhammaware.org"]]]
   ],
-  foot:{tag:"Small, simple apps for people learning Pāli and its texts.", tm:"DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ belong to DhammaWare.", dana:"All software is released in the spirit of dāna: free, no ads, no account needed."}
+  foot:{tag:"Small, simple apps for people learning Pāli and its texts.", dana:"All software is released in the spirit of dāna: free, no ads, no account needed."}
 }
 };
 const MIN_OS = [["Windows","7 SP1"],["macOS","10.13"],["Linux","Ubuntu 14.04, CentOS 7"],["Android","5.0"],["iOS","15"]];
@@ -1686,7 +1687,7 @@ function loadAnalytics(){
 }
 
 /* ============ ĐIỀU HƯỚNG ============ */
-const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap"};
+const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap", privacy:"bao-mat"};
 // Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Mục #hoi-dap, #gioi-thieu vẫn mở được cho liên kết cũ.
 const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/hoi-dap/", about: lang==="en" ? "/en/about/" : "/gioi-thieu/"})[k];
 const NAV_HREF = k => PAGE_OF(k) || "#" + ROUTE_OF[k];
@@ -1729,7 +1730,7 @@ function render(keepScroll){
     <p class="f-tag">${esc(t.foot.tag)}</p>
     <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
     <div class="f-icons">${fic.map(([h, n, svg]) => `<a href="${esc(h)}" title="${esc(n)}" aria-label="${esc(n)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${svg}</a>`).join("")}</div>
-    <div class="f-fine">${esc(t.foot.tm)}<br>Copyright © 2026 Ujudhammo</div>`;
+    <div class="f-fine">Copyright © 2026 Ujudhammo</div>`;
   sadWod(); dptStats();
   const pt = $("#ptabs");
   if(pt) pt.addEventListener("click", e => { const b = e.target.closest("[data-os]"); if(!b) return; storeOS = b.dataset.os; render(true); });

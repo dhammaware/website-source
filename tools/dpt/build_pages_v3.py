@@ -183,7 +183,7 @@ def topbar(crumbs):
 
 FOOT = f'''<footer class="foot"><div class="wrap">
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">Chính sách & Điều khoản</a></p>
-<p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
+<p>Copyright © 2026 Ujudhammo.</p>
 </footer>
 <script src="/assets/dpt.js?v={VER}" defer></script>
 </body>

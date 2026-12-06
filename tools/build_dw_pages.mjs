@@ -50,10 +50,10 @@ const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
 const L = {
   vi: { home: "Trang chủ", other: "Bản tiếng Anh", otherLang: "en", crumb: "Vị trí hiện tại", locale: "vi_VN",
     policy: "Chính sách & Điều khoản", mail: "Mọi đóng góp, chỉ dẫn xin gửi email về",
-    marks: "DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo." },
+    marks: "Copyright © 2026 Ujudhammo." },
   en: { home: "Home", other: "Bản tiếng Việt", otherLang: "vi", crumb: "Breadcrumb", locale: "en_GB",
     policy: "Privacy & Terms", mail: "Feedback and suggestions are welcome at",
-    marks: "DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ belong to DhammaWare. Copyright © 2026 Ujudhammo." },
+    marks: "Copyright © 2026 Ujudhammo." },
 };
 
 function page({ l, key, title, h1, desc, body, ld }) {
