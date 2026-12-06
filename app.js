@@ -60,10 +60,10 @@ vi:{
     st:{total:"Kho kinh: {n} bài", grp:"{g}: {n} bài", pending:"Đang chờ sửa: {n} bài", done:"Đã sửa xong: {n} bài", sTotal:"bài kinh", sPending:"chờ sửa", sDone:"đã xong"},
     about:[
       ["DhammaWare là gì","DhammaWare là sáng kiến chung, nơi gom các ứng dụng phục vụ việc học tiếng Pāli và kinh điển. Mỗi ứng dụng làm một việc riêng, nhưng cùng theo một cách làm: văn bản, tri thức và dữ liệu được trình bày chính xác, đúng với nguồn, ghi rõ lấy từ đâu để người đọc tự kiểm lại. Chỗ nào còn chưa chắc, hoặc các nguồn ghi khác nhau, thì ghi rõ ra, không chọn thay người đọc."],
-      ["Những việc không làm","Không viết thêm nội dung riêng, không bình giải, không đưa lời khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
+      ["Những việc không làm","Chỉ trình bày nguồn, không thêm nội dung riêng, không bình giải hay khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
       ["Cách làm","Trang web tĩnh, công nghệ đơn giản, ít tốn kém để có thể dùng được lâu dài. Không quảng cáo. Trí tuệ nhân tạo chỉ giúp những việc kỹ thuật; mọi nội dung đều có người kiểm trước khi đăng."],
       ["Các thành viên",""],
-      ["Miễn phí","Mọi thứ được trao tặng theo tinh thần dāna: không thu phí, không kêu gọi đóng góp tiền."]
+      ["Miễn phí","Mọi thứ được trao tặng theo tinh thần dāna, không thu phí."]
     ],
     members:[
       ["DhammaPāṭha","Kinh Nikāya bản Việt qua nhiều lần sao chép còn mang lỗi nhỏ: chữ Pāli viết sai, tên người và địa danh mỗi nơi một kiểu. DhammaPāṭha rà soát những lỗi ấy và trả chữ về đúng, giữ nguyên lời người dịch. Kinh được xếp theo đúng cấu trúc, đọc Pāli và Việt song song. Tìm theo bài, đoạn, từ: đang phát triển."],
@@ -74,7 +74,9 @@ vi:{
     tree:[["Kinh Tạng · Sutta","Nikāya",1],["Trường Bộ · Dīgha Nikāya","34 bài",2],["Trung Bộ · Majjhima Nikāya","152 bài",2],["Tương Ưng · Saṃyutta Nikāya","›",2],["Tăng Chi · Aṅguttara Nikāya","›",2],["Tiểu Bộ · Khuddaka Nikāya","›",2]],
     recentT:"Đọc gần đây", recentNone:"Chưa có bài nào", dptIntro:"Giới thiệu DhammaPāṭha",
     recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
-    dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng", dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
+    dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng",
+    dlAll:"Phần mềm của DhammaWare", dlAllLead:"Mỗi thành viên một thẻ. Thành viên đã có bản tải thì bấm vào thẻ để xuống phần tải; thành viên đang phát triển chưa có bản tải.",
+    dlMembers:[["dhammakey","DhammaKey","Bộ gõ đa ngôn ngữ, đa nền tảng","ok"],["sampajanna","Sampajañña","Ứng dụng theo dõi tình trạng máy tính","dev"]], dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
   sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
@@ -391,17 +393,17 @@ vi:{
     helpT:"Chưa thấy câu trả lời?", helpP:"Câu hỏi gửi về sẽ được trả lời và, nếu nhiều người cùng hỏi, thêm vào trang này."},
   ab:{h:"Về DhammaWare",
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để người đọc có thể tự kiểm lại.",
-    facts:[["Miễn phí","Không thu phí, không kêu gọi tiền"],["Ghi rõ nguồn","Mỗi bài ghi chỗ đã lấy"],["Không quảng cáo","Không bán dữ liệu"],["Song ngữ","Tiếng Việt và tiếng Anh"]],
+    facts:[["Miễn phí","Không thu và không kêu gọi đóng góp"],["Ghi rõ nguồn","Mỗi bài ghi chỗ đã lấy"],["Không quảng cáo","Không bán dữ liệu"],["Song ngữ","Tiếng Việt và tiếng Anh"]],
     appsH:"Các ứng dụng", appsSub:"Mỗi ứng dụng làm một việc riêng, cùng theo một cách làm.", now:"Đang có", dev:"Đang phát triển", open:"Mở",
     dpt:{d:"Rà soát chữ Pāli trong kinh Nikāya bản Việt", now:[st => `Bản đọc thử: ${st.total.toLocaleString("vi")} bài, bản dịch HT Thích Minh Châu`, "Pāli và Việt đặt song song từng đoạn", "Rà soát cùng tình nguyện viên: tự đăng ký, qua bài thử là vào việc"], dev:["Công cụ rà lỗi đầy đủ", "Tìm theo bài, đoạn, từ"]},
     sadda:{d:"Mỗi ngày một từ Pāli", now:["Cách đọc, nghĩa và câu kinh có từ ấy", "Một mục từ mới mỗi ngày"], dev:["Danh sách từ riêng và ôn tập", "Mở đúng đoạn kinh trong DhammaPāṭha"]},
     dk:{d:"Bộ gõ tiếng Việt, Pāli và Sanskrit", dev:["Các nền tảng khác"]}, beta:"Beta", and:" và ",
     prinH:"Cách làm",
     prin:[["Đúng với nguồn","Văn bản, tri thức và dữ liệu được trình bày đúng như nguồn, ghi rõ lấy từ đâu. Chỗ chưa chắc, hoặc các nguồn ghi khác nhau, thì ghi rõ ra, không chọn thay người đọc."],
-      ["Không thêm lời riêng","Không viết thêm nội dung riêng, không bình giải, không đưa lời khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
+      ["Không thêm lời riêng","Chỉ trình bày nguồn, không thêm nội dung riêng, không bình giải hay khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
       ["Giản dị, lâu dài","Trang web tĩnh, công nghệ đơn giản, ít tốn kém để dùng được lâu. Trí tuệ nhân tạo chỉ giúp việc kỹ thuật; mọi nội dung có người kiểm trước khi đăng."]],
     freeH:"Miễn phí và giấy phép",
-    dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna: không thu phí, không kêu gọi đóng góp tiền."],["Phần mềm","Miễn phí cho mọi người; không được bán lại."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
+    dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna, không thu phí."],["Phần mềm","Miễn phí cho mọi người, dùng phi thương mại."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
     nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Bảo mật & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
   dwFaqLead:"Những câu hỏi thường gặp về DhammaWare và các phần của nó. Phần nào chưa có, xin được ghi rõ là đang phát triển.",
   dptRead:"Mục lục Trường Bộ (bản đọc thử)",
@@ -527,10 +529,10 @@ en:{
     st:{total:"Library: {n} suttas", grp:"{g}: {n} suttas", pending:"Awaiting review: {n} suttas", done:"Reviewed: {n} suttas", sTotal:"suttas", sPending:"awaiting", sDone:"reviewed"},
     about:[
       ["What DhammaWare is","DhammaWare is a shared initiative that gathers apps for learning Pāli and its texts. Each app does its own job, but all follow one way of working: texts, knowledge and data presented accurately and faithful to their sources, with the source named so readers can check it. Where something is uncertain, or sources disagree, this is stated rather than decided for the reader."],
-      ["What DhammaWare does not do","No content of its own, no commentary, no advice on practice. Understanding and practice belong to each person."],
+      ["What DhammaWare does not do","Sources only: no content of its own, no commentary or advice on practice. Understanding and practice belong to each person."],
       ["How","Static pages and simple, low-cost technology, built to last. No ads. AI helps only with technical work; people check all content before it is published."],
       ["Members",""],
-      ["Free","Everything is given in the spirit of dāna: no fees, no requests for money."]
+      ["Free","Everything is given in the spirit of dāna, free of charge."]
     ],
     members:[
       ["DhammaPāṭha","Vietnamese editions of the Nikāyas, copied many times, still carry small errors: misspelled Pāli words, and names of people and places written differently from place to place. DhammaPāṭha reviews those errors and restores the correct letters, keeping the translator's words. Texts are arranged in their proper structure, with Pāli and Vietnamese side by side. Search by sutta, passage or word: in development."],
@@ -541,7 +543,9 @@ en:{
     tree:[["Sutta Piṭaka","Nikāya",1],["Dīgha Nikāya","34 suttas",2],["Majjhima Nikāya","152 suttas",2],["Saṃyutta Nikāya","›",2],["Aṅguttara Nikāya","›",2],["Khuddaka Nikāya","›",2]],
     recentT:"Recently read", recentNone:"Nothing yet", dptIntro:"About DhammaPāṭha",
     recT:"The version for your device", recFor:"Download DhammaKey for", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
-    dkDesc:"Multilingual, multi-platform keyboard", dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
+    dkDesc:"Multilingual, multi-platform keyboard",
+    dlAll:"DhammaWare software", dlAllLead:"One card for each member. If a member has a download, select its card to go to the download section; members still in development have none yet.",
+    dlMembers:[["dhammakey","DhammaKey","Multilingual, multi-platform keyboard","ok"],["sampajanna","Sampajañña","An app that watches the state of the computer","dev"]], dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
   sub:{dhammakey:"Overview", "tai-ve":"Download", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
@@ -851,17 +855,17 @@ en:{
     helpT:"Can't find an answer?", helpP:"Questions sent in are answered and, when many people ask the same thing, added to this page."},
   ab:{h:"About DhammaWare",
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so readers can check it for themselves.",
-    facts:[["Free","No fees, no requests for money"],["Sources named","Each text says where it came from"],["No ads","No sale of data"],["Bilingual","Vietnamese and English"]],
+    facts:[["Free","No fees and no requests for donations"],["Sources named","Each text says where it came from"],["No ads","No sale of data"],["Bilingual","Vietnamese and English"]],
     appsH:"Apps", appsSub:"Each app does one job; all follow the same way of working.", now:"Available", dev:"In development", open:"Open",
     dpt:{d:"Checking the Pāli in the Vietnamese Nikāyas", now:[st => `Sample reader: ${st.total.toLocaleString("en")} suttas, translation by Ven. Thích Minh Châu`, "Pāli and Vietnamese side by side, passage by passage", "Review with volunteers: sign up, pass a short test, start"], dev:["The full error-checking tool", "Search by sutta, passage or word"]},
     sadda:{d:"One Pāli word a day", now:["Pronunciation, meaning and a passage that uses the word", "A new entry every day"], dev:["Personal word lists and review", "Links to the passage in DhammaPāṭha"]},
     dk:{d:"An input method for Vietnamese, Pāli and Sanskrit", dev:["Other platforms"]}, beta:"Beta", and:" and ",
     prinH:"How it works",
     prin:[["Faithful to the source","Texts, knowledge and data are presented as the sources give them, with the source named. Where something is uncertain, or sources disagree, this is stated rather than decided for the reader."],
-      ["Nothing added","No content of its own, no commentary, no advice on practice. Understanding and practice belong to each person."],
+      ["Nothing added","Sources only: no content of its own, no commentary or advice on practice. Understanding and practice belong to each person."],
       ["Simple, built to last","Static pages and simple, low-cost technology. AI helps only with technical work; every text is checked by a person before it is published."]],
     freeH:"Free, and licences",
-    dl:[["Spirit","Everything is given in the spirit of dāna: no fees, no requests for money."],["Software","Free for everyone; resale is not allowed."],["Source code","Public, under the PolyForm Noncommercial 1.0.0 licence."],["Content","CC BY-NC-ND 4.0; some DhammaSadda entries carry their source's own licence."]],
+    dl:[["Spirit","Everything is given in the spirit of dāna, free of charge."],["Software","Free for everyone, for non-commercial use."],["Source code","Public, under the PolyForm Noncommercial 1.0.0 licence."],["Content","CC BY-NC-ND 4.0; some DhammaSadda entries carry their source's own licence."]],
     nextH:"Next", next:[["FAQ","Common questions"],["Privacy & Terms","How information is handled"],["Contact","contact@dhammaware.org"]]},
   dwFaqLead:"Common questions about DhammaWare and its parts. Anything not yet available is clearly marked as in development.",
   dptRead:"Contents: Dīgha Nikāya (sample reader, Vietnamese page)",
@@ -1142,7 +1146,12 @@ function vPortal(pane){
     <p class="plink"><a href="#dhammapatha-gioi-thieu">${esc(p.dptIntro)} ›</a></p>
     <p class="plink"><a href="/dpt/">${esc(t.dptRead)} ›</a></p>
     <p class="plink"><a href="/dpt/huong-dan/">${esc(t.dptGuide)} ›</a></p>`;
-  const dl = `<div class="dk-card">
+  // Danh sách thành viên: thêm thành viên mới thì thêm một dòng vào dlMembers (VI và EN)
+  const members = `<div class="dl-members">${p.dlMembers.map(([id, n, d, st]) => {
+    const inner = `<b>${esc(n)}</b><span>${esc(d)}</span>${tag(st)}`;
+    return st === "ok" ? `<a class="dl-mem" href="#phan-mem" data-dl-go="dk-${id}">${inner}</a>` : `<div class="dl-mem off">${inner}</div>`;
+  }).join("")}</div>`;
+  const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${members}<div class="dk-card" id="dk-dhammakey">
       ${lockup("dk-logo")}
       <p class="dk-desc">${esc(p.dkDesc)}</p>
       <div class="dk-more" style="border-top:0;margin-top:0;padding-top:0">${t.introShort.slice(0,2).map(x => `<p>${esc(x)}</p>`).join("")}</div>
@@ -1848,6 +1857,14 @@ async function dptStats(){
   }catch(e){ showJoin(); }
 }
 window.addEventListener("hashchange", () => render());
+// Thẻ thành viên ở trang Tải về: cuộn tới phần tải của thành viên, không đổi đường dẫn
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-dl-go]");
+  if(!a) return;
+  e.preventDefault();
+  const el = document.getElementById(a.getAttribute("data-dl-go"));
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+});
 setLang(lang);
 loadAnalytics();
 loadDownloads();

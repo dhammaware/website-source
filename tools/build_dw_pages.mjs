@@ -90,7 +90,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261201a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261205h">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261206f">
 <script src="/assets/dw-page.js?v=20261202a" defer></script>
 <script src="/assets/dw-search.js?v=20261206e" defer></script>
 <script type="application/ld+json">${json}</script>
@@ -183,6 +183,8 @@ ${secs}
   return page({ l, key: "faq", title: `${t.dwFaqT} · DhammaWare`, h1: t.dwFaqT, desc: t.dwFaqLead, body, ld });
 }
 
+// Symbol nét mảnh cho các mục trang Giới thiệu (Sư dặn 06/12/2026), dùng chung bộ FAQ_ICON
+const sy = n => `<svg class="sy" viewBox="0 0 24 24" aria-hidden="true">${FAQ_ICON[n]}</svg>`;
 function aboutPage(l) {
   const t = T[l], a = t.ab, home = l === "en" ? "/?lang=en" : "/";
   const li = (c, s) => `<li><span class="dot ${c}" aria-hidden="true"></span>${esc(s)}</li>`;
@@ -195,18 +197,18 @@ function aboutPage(l) {
   const body = `<section class="hero"><div class="wrap">
 <h1>${esc(a.h)}</h1>
 <p class="lead">${esc(a.lead)}</p>
-<ul class="facts">${a.facts.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul>
+<ul class="facts">${a.facts.map(([b, s], i) => `<li><b>${sy(["gift", "book", "eyeoff", "globe"][i])}${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul>
 </div></section>
 <div class="wrap ab">
-<section id="ung-dung"><h2>${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
+<section id="ung-dung"><h2>${sy("wheel")}${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
 <div class="apps">
-${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${n}</h3><p>${esc(x.d)}</p></header>
+${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${sy({ "DhammaPāṭha": "book", "DhammaSadda": "calendar", "DhammaKey": "keyboard" }[n])}${n}</h3><p>${esc(x.d)}</p></header>
 <div class="st"><h4>${esc(a.now)}</h4><ul>${now.map(([c, s]) => li(c, s)).join("")}</ul><h4>${esc(a.dev)}</h4><ul>${x.dev.map(s => li("dev", s)).join("")}</ul></div>
 <footer><a class="btn" href="${href}">${esc(a.open)} ${n} →</a></footer></article>`).join("\n")}
 </div></section>
-<section id="cach-lam"><h2>${esc(a.prinH)}</h2><div class="prin">${a.prin.map(([b, p]) => `<div><h3>${esc(b)}</h3><p>${esc(p)}</p></div>`).join("")}</div></section>
-<section id="giay-phep"><h2>${esc(a.freeH)}</h2><dl class="dl">${a.dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
-<section><h2>${esc(a.nextH)}</h2><div class="next">${a.next.map(([b, s], i) => `<a href="${nextHref[i]}"><b>${esc(b)} →</b><span>${esc(s)}</span></a>`).join("")}</div></section>
+<section id="cach-lam"><h2>${sy("steps")}${esc(a.prinH)}</h2><div class="prin">${a.prin.map(([b, p], i) => `<div><h3>${sy(["lens", "scale", "sprout"][i])}${esc(b)}</h3><p>${esc(p)}</p></div>`).join("")}</div></section>
+<section id="giay-phep"><h2>${sy("doc")}${esc(a.freeH)}</h2><dl class="dl">${a.dl.map(([k, v], i) => `<dt>${sy(["gift", "download", "code", "doc"][i])}${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
+<section><h2>${sy("link")}${esc(a.nextH)}</h2><div class="next">${a.next.map(([b, s], i) => `<a href="${nextHref[i]}"><b>${sy(["chat", "shield", "mail"][i])}${esc(b)} →</b><span>${esc(s)}</span></a>`).join("")}</div></section>
 </div>`;
   const ld = [{ "@type": "AboutPage", inLanguage: l, name: `${t.nav.about} · DhammaWare`, url: SITE + PATHS[l].about }];
   return page({ l, key: "about", title: `${t.nav.about} · DhammaWare`, h1: t.nav.about, desc: a.lead, body, ld });
