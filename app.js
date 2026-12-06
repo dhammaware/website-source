@@ -487,8 +487,8 @@ vi:{
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
   legalShort:"Bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
-  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 05/12/2026",
-  legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4).",
+  legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 06/12/2026",
+  legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4). Sửa đổi 06/12/2026: ứng dụng Sampajañña và Hub (mục 3A), có hiệu lực từ khi Sampajañña được phát hành.",
   legalConsent:"Đổi lựa chọn về Google Analytics",
   legal:[
     ["",[
@@ -510,6 +510,12 @@ vi:{
       ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới. Ứng dụng tự kiểm tra bản mới 7 ngày một lần."],
       ["Thống kê:", "Lượt tải bộ cài và lượt kiểm tra bản mới được đếm theo loại máy, hệ điều hành và số phiên bản, để cải thiện hiệu năng về sau. Việc đếm không ghi lại người dùng và không lưu địa chỉ IP."],
       ["Góp ý:", "Góp ý trong ứng dụng được gửi qua Google Forms và chỉ gồm những gì người góp ý tự điền."]]],
+    ["3A. Sampajañña và Hub (ứng dụng xem sức khoẻ máy)",[
+      "Phần này áp dụng từ khi Sampajañña được phát hành; hiện ứng dụng còn đang được xây dựng.",
+      ["Số đo ở lại trên máy:", "Sampajañña xem nhiệt độ, RAM, CPU, pin, ổ đĩa và độ ồn ngay trên máy của người dùng. Các số đo này không được gửi đi đâu và DhammaWare không nhận được chúng."],
+      ["Micro chỉ để đo độ ồn:", "Khi người dùng bấm đo, ứng dụng chỉ lấy một con số mức ồn (đơn vị dB) mỗi phút. Ứng dụng không ghi âm, không lưu tiếng nói hay âm thanh, và không gửi gì ra ngoài. Việc theo dõi lâu (30 phút, 3 giờ hoặc 24 giờ, để tìm giờ yên tĩnh hợp với hành thiền) chỉ chạy khi người dùng tự chọn, hiện rõ trên màn hình và tự tắt khi hết thời gian; con số được giữ trên máy và xoá được bất cứ lúc nào."],
+      ["Hub:", "Hub nối các ứng dụng của DhammaWare trên cùng một máy. Sampajañña ghi một tệp trạng thái nhỏ vào thư mục chung của DhammaWare trên máy (mức tổng quát tốt, cần xem hoặc nóng, và các cảnh báo đang có) để Hub hiện lên cho người dùng. Tệp này ở lại trên máy, không được gửi đi đâu."],
+      ["Kết nối mạng:", "Sampajañña chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm) và tải bộ cài của bản mới; ở bản chưa phát hành, việc kiểm tra này còn tắt. Mỗi lần kiểm tra chỉ kèm nhãn gồm tên ứng dụng, số phiên bản và cách kiểm (tự động hay do người dùng bấm). Ứng dụng không gửi số đo, nội dung gõ hay thông tin cá nhân nào lên mạng. Người dùng tắt được việc tự kiểm tra bản mới trong Cài đặt."]]],
     ["4. Tình nguyện viên DhammaPāṭha",[
       ["Không vô danh:", "Đọc kinh không cần tài khoản. Muốn gửi một chỗ sửa, dù chỉ một chữ, cần có tài khoản tình nguyện viên; chỗ sửa vô danh không được nhận. Lý do: chỗ sửa được chấp nhận sẽ trở thành một phần của bản kinh công khai, nên cần truy nguyên được ai đã sửa và dựa trên điều gì."],
       ["Cách tham gia:", "Tự đăng ký: đăng nhập, chọn tên hiển thị, làm bài thử ngắn rồi nhận việc. Người đã tham gia vẫn mời được người khác."],
@@ -963,8 +969,8 @@ en:{
   legalT:"Privacy Policy & Terms of Use",
   legalShort:"Privacy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare.",
-  legalFrom:"Version 2 · Effective from 1 December 2026 · Last amended 5 December 2026",
-  legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4).",
+  legalFrom:"Version 2 · Effective from 1 December 2026 · Last amended 6 December 2026",
+  legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha volunteer accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4). Amended 6 December 2026: the Sampajañña app and the Hub (section 3A), effective from the release of Sampajañña.",
   legalConsent:"Change Google Analytics choice",
   legal:[
     ["",[
@@ -986,6 +992,12 @@ en:{
       ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version. The app checks for new versions on its own once every 7 days."],
       ["Statistics:", "Installer downloads and update checks are counted by device type, operating system and version, to help improve performance in the future. The counting does not record users and does not store IP addresses."],
       ["Feedback:", "Feedback sent from the app goes through Google Forms and contains only what the sender enters."]]],
+    ["3A. Sampajañña and the Hub (the machine-health app)",[
+      "This section applies from the time Sampajañña is released; the app is still under development.",
+      ["Readings stay on the device:", "Sampajañña looks at temperature, RAM, CPU, battery, disk and noise level on the user's own computer. These readings are not sent anywhere, and DhammaWare does not receive them."],
+      ["The microphone is used only to measure noise:", "When the user chooses to measure, the app takes just one noise-level figure (in dB) per minute. It does not record, does not keep speech or any sound, and sends nothing out. Longer monitoring (30 minutes, 3 hours or 24 hours, to find quiet hours suited to meditation) runs only when the user chooses it, is clearly shown on screen, and stops by itself when the time is up; the figures stay on the device and can be deleted at any time."],
+      ["The Hub:", "The Hub connects the DhammaWare apps on the same computer. Sampajañña writes one small status file to the shared DhammaWare folder on the computer (an overall level of good, needs attention or hot, and the alerts that are active) so that the Hub can show it to the user. This file stays on the device and is not sent anywhere."],
+      ["Network connections:", "Sampajañña connects to the network only to check for a new version (by reading https://dhammaware.org/update/latest.json and its signature file) and to download the installer of a new version; in a version that has not been released, this check is still switched off. Each check carries only a label made of the app name, the version number and how the check began (automatic or started by the user). The app sends no readings, typed content or personal information over the network. The automatic check for new versions can be turned off in Settings."]]],
     ["4. DhammaPāṭha volunteers",[
       ["Not anonymous:", "Reading needs no account. To submit a correction, even of a single letter, a volunteer account is needed; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it needs to be possible to trace who made it and on what basis."],
       ["How to take part:", "Self-registration: sign in, choose a display name, complete a short test, then receive work. Existing volunteers can still invite others."],
