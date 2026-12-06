@@ -94,8 +94,8 @@ vi:{
       whyH:"Vì sao lại là Sampajañña?", whyLead:"", why:[["sam-","trọn vẹn, đúng đắn"],["pa-","làm rõ, cụ thể"],["ñā / jānāti","biết, nhận biết, hiểu"]],
       whyEnd:"Ghép lại, sampajañña không chỉ là “biết”, mà là biết một cách trọn vẹn và rõ ràng, hiểu đúng bản chất của điều đang diễn ra.", p2:"Ứng dụng đang được xây dựng, chưa có bản tải. Dự kiến chạy trên Windows 10 trở lên và macOS 10.13 trở lên.",
       now:[["cpu","b","Cho biết máy đang thế nào: bộ xử lý, bộ nhớ, ổ đĩa và nhiệt độ"],["battery","g","Chăm sóc pin: độ chai, lịch sử sức chứa, hướng dẫn hiệu chuẩn và mẹo giữ pin bền"],["apps","b","Chỉ ra ứng dụng nào đang làm máy nặng và nóng"],["bell","o","Nhắc đúng lúc khi máy nóng, pin chai, ổ gần đầy hay RAM đầy"],["shield","g","Số liệu ở lại trên máy, không cần tài khoản"],["hub","b","Cập nhật qua Hub DhammaWare"]],
-      devH:"Đang phát triển",
-      dev:[["five","p","Tổng quan tình trạng máy theo năm nhóm, gọi tên bằng tiếng Pāli"],["broom","o","Dọn tệp tạm, có liệt kê rõ và cho hoàn tác"],["mic","b","Đo độ ồn của môi trường để chọn giờ hành thiền, chỉ khi quý vị bật"],["lotus","g","Chế độ hành thiền: không âm thanh, máy quá nóng thì tự hạ nhiệt"]]},
+      nowH:"Ứng dụng làm được gì", statH:"Tình trạng", devH:"Đang phát triển",
+      dev:[["five","p","Tổng quan tình trạng máy theo năm nhóm"],["broom","o","Dọn tệp tạm, có liệt kê rõ và cho hoàn tác"],["mic","b","Đo độ ồn của môi trường để chọn giờ hành thiền, chỉ khi quý vị bật"],["lotus","g","Chế độ hành thiền: không âm thanh, máy quá nóng thì tự hạ nhiệt"]]},
     dlMembers:[["dhammakey","DhammaKey","Bộ gõ đa ngôn ngữ, đa nền tảng","ok"],["sampajanna","Sampajañña","Ứng dụng giám sát và chẩn đoán máy tính","dev"]], dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
@@ -578,8 +578,8 @@ en:{
       whyH:"Why Sampajañña?", whyLead:"", why:[["sam-","complete, right"],["pa-","making clear and specific"],["ñā / jānāti","to know, to be aware, to understand"]],
       whyEnd:"Together, sampajañña is not only “knowing” but knowing completely and clearly, rightly understanding the nature of what is happening.", p2:"The app is being built and has no download yet. It is planned for Windows 10 and later and macOS 10.13 and later.",
       now:[["cpu","b","Shows how the computer is doing: processor, memory, disk and temperature"],["battery","g","Looks after the battery: wear, capacity history, calibration guide and tips for a longer life"],["apps","b","Points out which apps are making the computer heavy and hot"],["bell","o","Reminds you in good time about heat, a worn battery, a nearly full disk or full RAM"],["shield","g","Data stays on the computer, no account needed"],["hub","b","Updates through DhammaWare Hub"]],
-      devH:"In development",
-      dev:[["five","p","Overview of the computer’s condition in five groups, named in Pāli"],["broom","o","Clean temporary files, with a clear list and undo"],["mic","b","Measure ambient noise to choose a time to meditate, only when you turn it on"],["lotus","g","Meditation mode: no sounds, and the computer cools itself if it gets too hot"]]},
+      nowH:"What the app does", statH:"Status", devH:"In development",
+      dev:[["five","p","Overview of the computer’s condition in five groups"],["broom","o","Clean temporary files, with a clear list and undo"],["mic","b","Measure ambient noise to choose a time to meditate, only when you turn it on"],["lotus","g","Meditation mode: no sounds, and the computer cools itself if it gets too hot"]]},
     dlMembers:[["dhammakey","DhammaKey","Multilingual, multi-platform keyboard","ok"],["sampajanna","Sampajañña","An app that monitors and diagnoses the computer","dev"]], dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
@@ -1213,9 +1213,9 @@ function vPortal(pane){
       <h3 class="dk-h">${esc(sj.whyH)}</h3>
       <ul class="sj-why">${sj.why.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join("")}</ul>
       <p>${esc(sj.whyEnd)}</p>
-      <ul class="sj-list">${sj.now.map(sjRow).join("")}</ul>
-      <p>${esc(sj.p2)}</p>
+      <h3 class="dk-h">${esc(sj.nowH)}</h3><ul class="sj-list one">${sj.now.map(sjRow).join("")}</ul>
       <h3 class="dk-h">${esc(sj.devH)}</h3><ul class="sj-list one">${sj.dev.map(sjRow).join("")}</ul>
+      <h3 class="dk-h">${esc(sj.statH)}</h3><p>${esc(sj.p2)}</p>
     </div></details>`;
   return `
   <section class="portal">
