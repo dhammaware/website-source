@@ -644,6 +644,18 @@ h3.sh{margin-top:22px}
 .dl-md summary:hover,.dl-md summary:focus-visible{background:var(--soft)}
 .dl-md .dl-body{padding:0 18px 18px;border-top:1px solid var(--line)}
 
+/* Hướng dẫn cài chia theo hệ điều hành: chọn đúng thì bung ra */
+.os-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 18px}
+.os-pane{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 16px}
+.os-pane[open]{border-color:var(--brand);border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.os-pane summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 0;font-weight:600;font-size:1.1rem}
+.os-pane summary::-webkit-details-marker{display:none}
+.os-pane summary::after{content:"+";margin-left:auto;color:var(--mauve);font-weight:400;font-size:1.4rem;line-height:1}
+.os-pane[open] summary::after{content:"–"}
+.os-pane summary .sac-sym{width:36px;height:36px}
+.os-pane summary .sac-sym .i{width:19px;height:19px}
+.os-me{font-weight:400;color:var(--brand);font-size:.85rem}
+.os-body{padding:0 0 14px}
 /* Biểu tượng mục của văn bản pháp lý: nét mảnh, một màu nhạt, giữ vẻ trang nghiêm */
 .terms h2 .lg-i{width:1.1em;height:1.1em;margin:0 8px 0 0;vertical-align:-.15em;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
