@@ -247,6 +247,7 @@ vi:{
   dlTitle:"Tải DhammaKey",
   dlLead:"Miễn phí, không quảng cáo, không cần tài khoản.",
   instT:"Hướng dẫn cài đặt",
+  instPick:"Chọn hệ điều hành của quý vị, phần hướng dẫn tương ứng sẽ mở ra.",
   instLink:"Hướng dẫn cài đặt và kiểm tra tệp",
   vtLink:"Kết quả quét VirusTotal",
   instIntro:[
@@ -726,6 +727,7 @@ en:{
   dlTitle:"Download DhammaKey",
   dlLead:"Free, no ads, no account needed.",
   instT:"Installation guide",
+  instPick:"Choose your operating system and its instructions will open.",
   instLink:"Installation guide and file check",
   vtLink:"VirusTotal scan result",
   instIntro:[
@@ -1447,7 +1449,6 @@ function vDownload(){
 // Phần hướng dẫn cài macOS (ẩn khi macPaused)
 function macGuide(){
   return `
-    ${sh("h2","gMac",t.instMacT,"cai-macos")}
     ${t.instMacIntro.map(p => `<p>${esc(p)}</p>`).join("")}
     <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instMacKey)}</p></div></div>
     ${sh("h3","gSteps",t.instMacStepsT)}
@@ -1458,12 +1459,15 @@ function macGuide(){
     <p>${esc(t.instMacUpd)}</p>
   `;
 }
+// Mỗi hệ điều hành một ngăn, chọn đúng thì bung ra (Sư dặn 06/12/2026); ngăn của máy đang dùng mở sẵn
+function osPane(id, os, ic, title, body, open){
+  return `<details class="os-pane" name="os" id="${id}"${open ? " open" : ""}><summary><span class="sac-sym">${MI[ic]}</span><span class="os-t">${esc(title)}${os === MY_OS ? ` <small class="os-me">· ${esc(t.thisPc)}</small>` : ""}</span></summary><div class="os-body">${body}</div></details>`;
+}
 function vInstall(){
   const file = DK.file || "DhammaKey-Setup-x.y.z.exe";
-  return prodHead("tai-ve") + `
-  <section class="terms" style="padding-top:20px">
-    <h1>${esc(t.instT)}</h1>
-    ${sh("h2","gWin",t.instWinT)}
+  const hasLinux = !!linuxCard();
+  const open = (MY_OS === "macOS" ? "macOS" : MY_OS === "Linux" && hasLinux ? "Linux" : "Windows");
+  const win = `
     ${t.instIntro.map(p => `<p>${esc(p)}</p>`).join("")}
     ${sh("h3","gSteps",t.instStepsT)}
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -1476,13 +1480,22 @@ function vInstall(){
       <li>${esc(t.instCheck[0])}</li>
       <li>${esc(t.instCheck[1])}<pre class="cmd">certutil -hashfile ${esc(file)} SHA256</pre></li>
       <li>${esc(t.instCheck[2])}</li>
-    </ol>
-    ${S.macPaused ? `<h2 id="cai-macos">macOS</h2><p>${esc(t.pt.recMacWait)}</p>` : macGuide()}
-    ${linuxCard() ? `${sh("h2","gLinux",t.instLinuxT,"cai-linux")}
+    </ol>`;
+  const mac = S.macPaused ? `<p>${esc(t.pt.recMacWait)}</p>` : macGuide();
+  const lin = hasLinux ? `
     <p>${esc(t.instLinuxIntro)}</p>
     <ol class="steps">${t.instLinuxSteps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <pre class="cmd">tar -xzf ${esc((DKB()["dhammakey-linux-x64"] || DKB()["dhammakey-linux-arm64"]).file)}\ncd DhammaKey &amp;&amp; bash install.sh</pre>
-    <p>${esc(t.instLinuxRm)}</p>` : ""}
+    <p>${esc(t.instLinuxRm)}</p>` : "";
+  return prodHead("tai-ve") + `
+  <section class="terms" style="padding-top:20px">
+    <h1>${esc(t.instT)}</h1>
+    <p class="note">${esc(t.instPick)}</p>
+    <div class="os-list">
+      ${osPane("cai-windows", "Windows", "gWin", t.instWinT, win, open === "Windows")}
+      ${osPane("cai-macos", "macOS", "gMac", S.macPaused ? "macOS" : t.instMacT, mac, open === "macOS")}
+      ${hasLinux ? osPane("cai-linux", "Linux", "gLinux", t.instLinuxT, lin, open === "Linux") : ""}
+    </div>
     <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instSafe)}</p></div></div>
     ${sh("h2","gSign",t.instWhyT)}
     ${t.instWhy.map(p => `<p>${esc(p)}</p>`).join("")}
