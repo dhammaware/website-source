@@ -526,7 +526,7 @@ vi:{
       ["Nội dung và tài liệu:", "Tài liệu, bài viết và tài nguyên ngôn ngữ trên website được cấp phép theo Creative Commons BY-NC-ND 4.0: được chia sẻ lại cho mục đích học tập và hoằng pháp, ghi rõ nguồn www.dhammaware.org, giữ nguyên nội dung, không dùng vào mục đích thương mại. Nội dung trích dẫn của tác giả khác giữ nguyên giấy phép và quyền của tác giả đó."],
       ["DhammaPāṭha:", "Văn bản Pāli và bản dịch tiếng Việt của Hòa thượng Thích Minh Châu lấy từ SuttaCentral; mỗi bài ghi rõ nguồn kèm liên kết và tên người dịch. DhammaWare không dịch lại và không sửa ý dịch; việc rà soát chỉ sửa chữ Pāli viết sai, lỗi mã chữ và lỗi chính tả."],
       ["DhammaSadda:", "Mỗi mục từ ghi nguồn ngay tại mục từ. Nguồn được dùng: từ điển PTS, Digital Pāḷi Dictionary (DPD), Tam Tạng Pāḷi bản Chaṭṭha Saṅgāyana (VRI, tipitaka.org), SuttaCentral (bản Anh của Bhikkhu Sujato, CC0) và Kaccāyana-vyākaraṇa (ngữ pháp). Mục từ nào dùng nghĩa từ DPD thì phát hành theo CC BY-NC-SA 4.0 như DPD, và ghi rõ tại mục từ ấy."],
-      ["Tên và logo:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ là nhãn hiệu của DhammaWare. Các giấy phép trên không cho phép dùng tên, logo này cho sản phẩm khác, hoặc theo cách khiến người khác hiểu nhầm là sản phẩm chính thức của DhammaWare."]]],
+      ["Tên và logo:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ là thành viên thuộc DhammaWare. Các giấy phép trên không cho phép dùng tên, logo này cho sản phẩm khác, hoặc theo cách khiến người khác hiểu nhầm là sản phẩm chính thức của DhammaWare."]]],
     ["7. Liên kết đến bên thứ ba",[
       "Website có đường dẫn tới các nguồn bên ngoài (ví dụ SuttaCentral, tipitaka.org). Nội dung, chính sách bảo mật và điều khoản của các trang ấy do chính các trang ấy quy định."]],
     ["8. Từ chối trách nhiệm",[
@@ -996,7 +996,7 @@ en:{
       ["Content and materials:", "Documents, articles and language resources on this website are licensed under Creative Commons BY-NC-ND 4.0: they may be shared for study and teaching, crediting www.dhammaware.org, unchanged and not for commercial use. Material quoted from other authors keeps its own licence and rights."],
       ["DhammaPāṭha:", "The Pāli text and the Vietnamese translation by Venerable Thích Minh Châu are taken from SuttaCentral; each sutta names its source with a link and the translator. DhammaWare does not retranslate or change the translator's meaning; checking corrects only misspelt Pāli, encoding faults and typing errors."],
       ["DhammaSadda:", "Each entry credits its sources on the entry itself. Sources used: the PTS dictionary, the Digital Pāḷi Dictionary (DPD), the Pāḷi Tipiṭaka in the Chaṭṭha Saṅgāyana edition (VRI, tipitaka.org), SuttaCentral (Bhikkhu Sujato's English translation, CC0) and the Kaccāyana-vyākaraṇa (grammar). Entries that use meanings from DPD are released under CC BY-NC-SA 4.0, like DPD, as noted on the entry."],
-      ["Names and logos:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ are trademarks of DhammaWare. These licences do not permit using these names or logos for other products, or in any way that suggests an official DhammaWare product."]]],
+      ["Names and logos:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ are members of DhammaWare. These licences do not permit using these names or logos for other products, or in any way that suggests an official DhammaWare product."]]],
     ["7. Links to third parties",[
       "The website links to outside sources (for example SuttaCentral and tipitaka.org). Those sites are responsible for their own content, privacy policies and terms."]],
     ["8. Disclaimer",[
@@ -1698,12 +1698,25 @@ function legalBlock(b){
   // Mỗi mục là một khối thẳng lề trái: tiêu đề đậm + lời; ý phụ (nếu có) là danh sách thụt vào một nấc.
   return `<div class="ti"><p>${lead ? `<b>${esc(lead)}</b> ` : ""}${esc(text)}</p>${sub ? `<ul>${sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
 }
+/* Biểu tượng nét mảnh, một màu nhạt, cho tiêu đề mục của văn bản pháp lý (theo thứ tự mục 1–10, Việt và Anh giống nhau) */
+const LEGAL_ICONS = [
+  '<path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.4-3.6-8.5S9.6 6.1 12 3.500z"/>',
+  '<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"/>',
+  '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.5-3.2 3-5 6-5s5.5 1.8 6 5M16 5.500a3 3 0 0 1 0 6M18 14.200c1.7.6 2.8 2.2 3 4.8"/>',
+  '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-5.5-4-5.5-1.500S9 9 12 9zM12 9c1.5-4 5.5-4 5.5-1.500S15 9 12 9z"/>',
+  '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.500h5"/>',
+  '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.700l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.800h.01"/>',
+  '<path d="M20 12a8 8 0 1 1-2.5-5.800M20 4v4.500h-4.5"/>',
+  '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+];
 function vLegal(){
   return `
   <section class="terms">
     <h1>${esc(t.legalT)}</h1>
     <div class="legal-meta"><p>${esc(t.legalScope)}</p><p>${esc(t.legalFrom)}</p></div>
-    ${t.legal.map(([h, blocks]) => `${h ? `<h2>${esc(h)}</h2>` : ""}${blocks.map(legalBlock).join("")}`).join("")}
+    ${t.legal.map(([h, blocks], i) => `${h ? `<h2>${LEGAL_ICONS[i-1] ? `<svg class="lg-i" viewBox="0 0 24 24" aria-hidden="true">${LEGAL_ICONS[i-1]}</svg>` : ""}${esc(h)}</h2>` : ""}${blocks.map(legalBlock).join("")}`).join("")}
     <p><button type="button" class="btn" data-consent>${esc(t.legalConsent)}</button></p>
     <div class="legal-meta legal-history"><p>${esc(t.legalHistory)}</p></div>
   </section>`;

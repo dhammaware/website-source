@@ -644,3 +644,6 @@ h3.sh{margin-top:22px}
 .dl-md[open] .dl-chev{transform:rotate(180deg)}
 .dl-md summary:hover,.dl-md summary:focus-visible{background:var(--soft)}
 .dl-md .dl-body{padding:0 18px 18px;border-top:1px solid var(--line)}
+
+/* Biểu tượng mục của văn bản pháp lý: nét mảnh, một màu nhạt, giữ vẻ trang nghiêm */
+.terms h2 .lg-i{width:1.1em;height:1.1em;margin:0 8px 0 0;vertical-align:-.15em;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
