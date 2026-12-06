@@ -11,7 +11,7 @@
   const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
-      guide: 'Hướng dẫn sử dụng, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Chính sách & Điều khoản',
+      guide: 'Hướng dẫn sử dụng, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Bảo mật & Điều khoản',
       login_h: 'Đăng nhập', login_p: 'Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email (dùng một lần, hết hạn sau 15 phút).',
       or_email: 'hoặc dùng email', with_p: (p) => `Tiếp tục với ${p}`, need_name: 'Xin điền tên hiển thị và đánh dấu ô đồng ý trước.',
       email: 'Email', send_link: 'Gửi link đăng nhập',

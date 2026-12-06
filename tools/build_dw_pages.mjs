@@ -49,7 +49,7 @@ const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
 
 const L = {
   vi: { home: "Trang chủ", other: "Bản tiếng Anh", otherLang: "en", crumb: "Vị trí hiện tại", locale: "vi_VN",
-    policy: "Chính sách & Điều khoản", mail: "Mọi đóng góp, chỉ dẫn xin gửi email về",
+    policy: "Bảo mật & Điều khoản", mail: "Mọi đóng góp, chỉ dẫn xin gửi email về",
     marks: "Copyright © 2026 Ujudhammo." },
   en: { home: "Home", other: "Bản tiếng Việt", otherLang: "vi", crumb: "Breadcrumb", locale: "en_GB",
     policy: "Privacy & Terms", mail: "Feedback and suggestions are welcome at",
