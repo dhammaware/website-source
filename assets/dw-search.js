@@ -6,7 +6,7 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261206e", box, inp, list, stat, help, ready = false;
+  var V = "20261206f", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
   function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
   var S = {
@@ -32,7 +32,7 @@
   var SYN = { gia: ["phi", "tien", "mien"], phi: ["gia", "tien"], tien: ["phi", "quyen", "gop"], mat: ["phi"], cai: ["tai", "install"], tai: ["download", "cai"], download: ["tai"], install: ["cai"], loi: ["sai", "error"], sai: ["loi"], error: ["loi"],
     rieng: ["bao", "mat", "privacy"], privacy: ["bao", "mat", "rieng"], dang: ["nhap", "tham"], login: ["dang", "nhap"], free: ["mien", "phi"], cost: ["phi", "free"], price: ["phi", "free"], donate: ["quyen", "gop"] };
   function terms(q) { return q.split(/[^a-z0-9]+/).filter(Boolean); }
-  function getJSON(u) { return fetch(u, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // Vẽ đoạn trích, tô những chỗ khớp (đọc vị trí từ bản bỏ dấu, cắt trên bản gốc).
   function snippet(orig, f, ks, at) {
