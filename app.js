@@ -26,6 +26,7 @@ const MI = {
   "tai-ve": SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   "co-gi-moi": SVGI('<path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
   "lo-trinh": SVGI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>'),
+  "cach-dung": SVGI('<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"/>'),
   "huong-dan": SVGI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/>'),
   faq: SVGI('<path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5L7 20.5v-4H6a2 2 0 0 1-2-2z"/><path d="M9.8 8.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 14.4h.01"/>'),
   privacy: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
@@ -96,7 +97,7 @@ vi:{
     dlMembers:[["dhammakey","DhammaKey","Bộ gõ đa ngôn ngữ, đa nền tảng","ok"],["sampajanna","Sampajañña","Ứng dụng theo dõi tình trạng máy tính","dev"]], dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
-  sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
+  sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "cach-dung":"Cách dùng", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
   st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
@@ -248,6 +249,7 @@ vi:{
   dlLead:"Miễn phí, không quảng cáo, không cần tài khoản.",
   instT:"Hướng dẫn cài đặt",
   instLink:"Hướng dẫn cài đặt và kiểm tra tệp",
+  useLink:"Cách dùng, từng phím",
   vtLink:"Kết quả quét VirusTotal",
   instIntro:[
     "Bộ cài DhammaKey chưa có chữ ký số. DhammaKey là phần mềm trao tặng theo tinh thần dāna, nên chưa dùng chứng thư số phải trả phí hằng năm.",
@@ -326,6 +328,7 @@ vi:{
     "Chuyển Việt ↔ Anh: Ctrl+Shift+Cách. Pāli: Ctrl+Shift+P. Bảng điều khiển: chạy dhammakey-settings."
   ],
   instLinuxRm:"Gỡ cài đặt: chạy bash uninstall.sh trong thư mục DhammaKey (cài đặt của quý vị ở ~/.config/dhammakey được giữ lại).",
+  g:{"t": "Hướng dẫn sử dụng DhammaKey", "lead": "Từng bước, từng phím. Chọn hệ điều hành của máy quý vị: mỗi hệ có phím riêng. Trong hướng dẫn, dấu + nghĩa là giữ phím trước rồi bấm phím sau.", "pick": "Hệ điều hành", "plats": {"windows": "Windows", "macos": "macOS", "linux": "Linux"}, "beta": "Beta", "h": ["Cài đặt", "Bắt đầu gõ tiếng Việt", "Gõ Pāli, cách 1: giữ phím {ALTT} rồi bấm chữ", "Gõ Pāli, cách 2: chế độ Velthuis", "Việc nên biết"], "seeInst": "Cảnh báo khi mở bộ cài, kiểm mã SHA-256 và cách gỡ lỗi: xem Hướng dẫn cài đặt", "see": "Xem bảng", "typeT": "Cách bấm", "wordT": "Từ cần gõ", "resT": "Kết quả", "w1Lead": "Cách này hợp khi đang gõ tiếng Việt mà thỉnh thoảng cần một chữ Pāli. Không phải chuyển kiểu gõ. Các từ như buddha, majjhima không bị biến thành chữ Việt.", "w1Steps": ["Kiểm biểu tượng DhammaKey: đang ở kiểu gõ tiếng Việt (chữ Vi).", "Gõ phần đầu của từ như bình thường. Ví dụ muốn gõ nibbāna thì gõ {k:n i b b}.", "Giữ phím {ALT}, bấm {k:a}, rồi thả cả hai. Màn hình ra ā: nibbā.", "Gõ tiếp {k:n a}. Được nibbāna."], "w1Cap": "Thêm {SHIFT} để ra chữ hoa: {ALT}+{SHIFT}+{k:a} ra Ā.", "w1KeysT": "Phím nào ra chữ nào (giữ {ALT} rồi bấm)", "w1Ex": [["nibbāna", "{k:n i b b} · {ALT}+{k:a} · {k:n a}"], ["Saṅgha", "{k:S a} · {ALT}+{k:k} · {k:g h a}"], ["paṭicca", "{k:p a} · {ALT}+{k:t} · {k:i c c a}"], ["Tathāgata", "{k:T a t h} · {ALT}+{k:a} · {k:g a t a}"], ["ñāṇa", "{ALT}+{k:j} · {ALT}+{k:a} · {ALT}+{k:n} · {k:a}"], ["Ānanda", "{ALT}+{SHIFT}+{k:a} · {k:n a n d a}"]], "w1Note": "ṅ ra bằng {ALT}+{k:k}, không phải g.", "w2Lead": "Cách này hợp khi gõ cả đoạn Pāli. Bật chế độ rồi gõ liền, không phải giữ phím nào. Chế độ này theo cách viết Velthuis, kiểu quen dùng để gõ Pāli bằng chữ thường.", "w2Steps": ["Bấm {C}+{SHIFT}+{k:P}. Biểu tượng đổi sang chữ Pā: đang ở chế độ Pāli.", "Gõ theo bảng dưới đây. Nguyên âm dài gõ đôi: aa ra ā, ii ra ī, uu ra ū. Dấu chấm đứng trước chữ cho chữ có chấm dưới: .t ra ṭ, .d ra ḍ, .n ra ṇ, .m ra ṃ.", "Gõ cả đoạn như bình thường.", "Xong thì bấm {C}+{SHIFT}+{k:P} một lần nữa để về kiểu gõ cũ."], "w2KeysT": "Bảng gõ Velthuis", "w2Ex": [["nibbāna", "{k:n i b b a a n a}"], ["Saṅgha", "{k:s a \" n g h a}"], ["paṭicca", "{k:p a . t i c c a}"], ["ñāṇa", "{k:~ n a a . n a}"], ["evaṃ me sutaṃ", "{k:e v a . m} {k:m e} {k:s u t a . m}"], ["ṭhāna", "{k:. t h a a n a}"]], "w2Note": "Muốn viết ṁ thay cho ṃ: mục “Pāli và Sanskrit” của Bảng điều khiển.", "vi": {"telex": "Telex", "vni": "VNI"}, "startT": "Ví dụ gõ “Việt Nam”", "startEx": [["Telex", "{k:V i e e t j} {k:N a m}"], ["VNI", "{k:V i e 6 t 5} {k:N a m}"]], "common": ["Muốn bật hoặc tắt gõ tiếng Việt: {C}+{SHIFT}+{k:Cách}. Bấm lần nữa để trở lại.", "Khi gõ vào ô mật khẩu, DhammaKey tự tắt gõ dấu: phím nào ra chữ nấy."], "tbl": ["Phím", "Ra chữ"], "plat": {"windows": {"alt": "Alt phải", "C": "Ctrl", "setup": ["Vào trang Tải về, bấm nút tải cho Windows.", "Mở tệp cài vừa tải. Nếu hiện khung xanh “Windows đã bảo vệ máy tính của quý vị”, bấm “Thông tin thêm”, rồi bấm “Vẫn chạy”.", "Làm theo các bước trên màn hình: Welcome và License, Install, Finish.", "Cài xong, ở khay hệ thống (góc dưới bên phải) có phím ṃ của DhammaKey, mang chữ Vi."], "start": ["Bấm vào nơi muốn gõ, ví dụ Notepad hoặc Word.", "Nhìn biểu tượng DhammaKey ở khay hệ thống: chữ Vi là đang gõ tiếng Việt, EN là gõ tiếng Anh, Pā là chế độ Pāli.", "Bấm trái vào biểu tượng để bật hoặc tắt. Bấm phải để chọn kiểu gõ Telex, VNI hoặc VIQR.", "Gõ thử theo ví dụ dưới đây."], "more": ["Cũng có thể tắt nhanh bằng {C}+{k:`} (phím nằm trên phím Tab).", "Gỡ cài đặt: mở Cài đặt (Settings) của Windows → Ứng dụng (Apps), chọn DhammaKey → Gỡ cài đặt (Uninstall)."], "w1Extra": "Nếu máy không có phím Alt phải, dùng cách 2."}, "macos": {"alt": "Option ⌥", "C": "Control", "setup": ["Vào trang Tải về, tải tệp .dmg đúng với chip của máy (menu Apple → Giới thiệu về máy Mac này).", "Mở tệp .dmg, bấm đúp vào bộ cài .pkg. Bấm “Tiếp tục”, đồng ý giấy phép, bấm “Cài đặt”.", "Nhập mật khẩu đăng nhập máy khi được hỏi.", "Cài xong, DhammaKey tự thêm vào nguồn nhập. Biểu tượng hiện trên thanh menu, phía trên bên phải. Nếu chưa thấy, đăng xuất rồi đăng nhập lại."], "start": ["Bấm vào nơi muốn gõ, ví dụ Ghi chú (Notes) hoặc Pages.", "Bấm vào biểu tượng DhammaKey trên thanh menu để chọn Telex, VNI, VIQR hoặc Pāli.", "Bật hoặc tắt gõ tiếng Việt bằng {C}+{SHIFT}+{k:Cách} (⌃ ⇧ Cách). Bàn phím Mỹ cũng dùng được {C}+{k:`}.", "Gõ thử theo ví dụ dưới đây."], "more": ["Bàn phím Nhật (JIS) không có Option phải. DhammaKey nhận cả Option trái và Option phải, nên bàn phím nào cũng dùng được cách 1.", "Option + n, i, u là phím đặc biệt của macOS (gõ chữ có dấu). DhammaKey đã tự xử lý nên vẫn ra đúng ṇ ī ū.", "Cửa sổ dòng lệnh (Terminal, iTerm…) và ô mật khẩu tự tắt gõ dấu.", "Gỡ cài đặt: mở lại tệp .dmg, bấm đúp “Go cai dat DhammaKey” và nhập mật khẩu."], "w1Extra": "Dùng Option trái hoặc Option phải đều được."}, "linux": {"alt": "Alt phải (AltGr)", "C": "Ctrl", "setup": ["Vào trang Tải về, tải tệp .tar.gz rồi giải nén. Máy cần có IBus và Qt 5.", "Mở thư mục DhammaKey, bấm đúp cai-dat.sh. Trình cài hỏi mật khẩu quản trị một lần, chỉ để đặt hai tệp nhỏ cho IBus.", "Đăng xuất rồi đăng nhập lại.", "Nếu chưa thấy DhammaKey: Cài đặt → Bàn phím → Nguồn nhập → Thêm → Tiếng Việt → DhammaKey."], "start": ["Chọn DhammaKey làm nguồn nhập đang dùng (như bước cuối ở mục Cài đặt).", "Bấm vào nơi muốn gõ, ví dụ một trình soạn thảo văn bản.", "Bật hoặc tắt gõ tiếng Việt bằng {C}+{SHIFT}+{k:Cách}. {C}+{k:`} cũng được.", "Gõ thử theo ví dụ dưới đây. Mở Bảng điều khiển: chạy dhammakey-settings."], "more": ["IBus không phân biệt Alt trái và Alt phải, nên DhammaKey theo dõi phím Alt phải (AltGr). Nếu bàn phím không có phím này, hoặc phím ấy đã được gán việc khác, hãy dùng cách 2.", "Ô mật khẩu, PIN, địa chỉ web, email, số, điện thoại và cửa sổ dòng lệnh tự tắt gõ dấu theo loại ô mà IBus báo.", "Gỡ cài đặt: chạy bash uninstall.sh trong thư mục DhammaKey (cài đặt ở ~/.config/dhammakey được giữ lại)."], "w1Extra": "Dùng phím Alt bên phải (AltGr)."}}},
   dlFor:"Tải về",
   platSoon:"Đang phát triển",
   stage:"Giai đoạn",
@@ -436,7 +439,7 @@ vi:{
   helpTitle:"Hướng dẫn và hỏi đáp",
   faq:[
     ["Cài đặt DhammaKey thế nào?",["Vào trang <a href=\"#tai-ve\">Tải về</a>, tải tệp cài cho Windows.","Mở tệp vừa tải và làm theo các bước trên màn hình. Nếu Windows hiện cảnh báo, xem <a href=\"#huong-dan-cai\">Hướng dẫn cài đặt</a>.","Cài xong, biểu tượng phím màu măng cụt hiện ở khay hệ thống (góc dưới bên phải). DhammaKey tự bật mỗi khi mở máy; có thể tắt việc này trong Bảng điều khiển."]],
-    ["Chuyển giữa tiếng Việt và Pāli thế nào?",["Không cần chuyển: đang gõ tiếng Việt, giữ <kbd>Alt phải</kbd> và bấm phím để ra chữ Pāli, ví dụ <kbd>Alt phải</kbd>+<kbd>a</kbd> ra ā, <kbd>Alt phải</kbd>+<kbd>k</kbd> ra ṅ. Thêm <kbd>Shift</kbd> để ra chữ hoa.","Muốn gõ cả đoạn Pāli theo kiểu Velthuis (aa → ā, .t → ṭ), bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Bấm lần nữa để trở lại.","Bấm trái biểu tượng ở khay hệ thống để bật/tắt; bấm phải để chọn kiểu gõ. <kbd>Ctrl</kbd>+<kbd>`</kbd> tắt nhanh để gõ tiếng Anh."]],
+    ["Chuyển giữa tiếng Việt và Pāli thế nào?",["Không cần chuyển: đang gõ tiếng Việt, giữ <kbd>Alt phải</kbd> và bấm phím để ra chữ Pāli, ví dụ <kbd>Alt phải</kbd>+<kbd>a</kbd> ra ā, <kbd>Alt phải</kbd>+<kbd>k</kbd> ra ṅ. Thêm <kbd>Shift</kbd> để ra chữ hoa.","Muốn gõ cả đoạn Pāli theo kiểu Velthuis (aa → ā, .t → ṭ), bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Bấm lần nữa để trở lại.","Từng phím, theo từng hệ điều hành: xem <a href=\"#cach-dung\">Cách dùng</a>.","Bấm trái biểu tượng ở khay hệ thống để bật/tắt; bấm phải để chọn kiểu gõ. <kbd>Ctrl</kbd>+<kbd>`</kbd> tắt nhanh để gõ tiếng Anh."]],
     ["Chuyển giữa gõ tiếng Việt và gõ tiếng Anh thế nào?",["Bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Cách</kbd> (trên macOS là <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Cách</kbd>); bấm lại để về tiếng Việt. <kbd>Ctrl</kbd>+<kbd>`</kbd> cũng được.","Biểu tượng ở khay hoặc thanh menu đổi chữ V thành E để báo đang gõ tiếng Anh."]],
     ["Gõ ra chữ sai, dấu bị lặp hai lần?",["Thường là do một bộ gõ tiếng Việt khác cũng đang chạy. Khi gặp trường hợp này, biểu tượng DhammaKey chuyển sang màu đỏ và DhammaKey đề nghị tắt bộ gõ kia.","Hãy đồng ý tắt, hoặc tự thoát bộ gõ kia. Mục “Bộ gõ khác” trong Bảng điều khiển cũng giúp việc này."]],
     ["Gõ “buddha” có bị biến thành chữ có dấu không?",["Không. DhammaKey kiểm tra chính tả: từ không phải tiếng Việt được giữ nguyên các phím đã gõ, nên buddha, majjhima, vipassanā vẫn đúng."]],
@@ -576,7 +579,7 @@ en:{
     dlMembers:[["dhammakey","DhammaKey","Multilingual, multi-platform keyboard","ok"],["sampajanna","Sampajañña","An app that watches the state of the computer","dev"]], dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
-  sub:{dhammakey:"Overview", "tai-ve":"Download", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
+  sub:{dhammakey:"Overview", "tai-ve":"Download", "cach-dung":"How to use", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
   st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", soon:"Coming", current:"Current release", next:"Next"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
@@ -726,6 +729,7 @@ en:{
   dlLead:"Free, no ads, no account needed.",
   instT:"Installation guide",
   instLink:"Installation guide and file check",
+  useLink:"How to use, key by key",
   vtLink:"VirusTotal scan result",
   instIntro:[
     "The DhammaKey installer is not yet digitally signed. DhammaKey is offered freely in the spirit of dāna, so it does not use a code-signing certificate that must be paid for every year.",
@@ -804,6 +808,7 @@ en:{
     "Switch Vietnamese ↔ English: Ctrl+Shift+Space. Pāli: Ctrl+Shift+P. Control panel: run dhammakey-settings."
   ],
   instLinuxRm:"Uninstall: run bash uninstall.sh in the DhammaKey folder (your settings in ~/.config/dhammakey are kept).",
+  g:{"t": "How to use DhammaKey", "lead": "Step by step, key by key. Choose your operating system: each one has its own keys. In this guide, a + means hold the first key and press the next.", "pick": "Operating system", "plats": {"windows": "Windows", "macos": "macOS", "linux": "Linux"}, "beta": "Beta", "h": ["Installing", "Typing Vietnamese", "Typing Pāli, way 1: hold {ALTT} and press a letter", "Typing Pāli, way 2: Velthuis mode", "Good to know"], "seeInst": "Warnings when opening the installer, SHA-256 check and troubleshooting: see the Installation guide", "see": "See table", "typeT": "Keys to press", "wordT": "Word to type", "resT": "Result", "w1Lead": "This suits typing Vietnamese with an occasional Pāli letter. You do not switch typing mode. Words such as buddha and majjhima are not turned into Vietnamese.", "w1Steps": ["Check the DhammaKey icon: it should be in Vietnamese mode (Vi).", "Type the start of the word as usual. For nibbāna, type {k:n i b b}.", "Hold {ALT}, press {k:a}, then release both. ā appears: nibbā.", "Keep typing {k:n a}. You get nibbāna."], "w1Cap": "Add {SHIFT} for a capital: {ALT}+{SHIFT}+{k:a} gives Ā.", "w1KeysT": "Which key gives which letter (hold {ALT}, then press)", "w1Ex": [["nibbāna", "{k:n i b b} · {ALT}+{k:a} · {k:n a}"], ["Saṅgha", "{k:S a} · {ALT}+{k:k} · {k:g h a}"], ["paṭicca", "{k:p a} · {ALT}+{k:t} · {k:i c c a}"], ["Tathāgata", "{k:T a t h} · {ALT}+{k:a} · {k:g a t a}"], ["ñāṇa", "{ALT}+{k:j} · {ALT}+{k:a} · {ALT}+{k:n} · {k:a}"], ["Ānanda", "{ALT}+{SHIFT}+{k:a} · {k:n a n d a}"]], "w1Note": "ṅ is {ALT}+{k:k}, not g.", "w2Lead": "This suits typing whole passages of Pāli. Turn the mode on and type straight through, with no key to hold. It follows the Velthuis convention, a common way to type Pāli with plain letters.", "w2Steps": ["Press {C}+{SHIFT}+{k:P}. The icon changes to Pā: you are in Pāli mode.", "Type by the table below. Long vowels are doubled: aa gives ā, ii gives ī, uu gives ū. A dot before a letter gives a dot below: .t gives ṭ, .d gives ḍ, .n gives ṇ, .m gives ṃ.", "Type the whole passage as usual.", "When done, press {C}+{SHIFT}+{k:P} again to go back to your previous mode."], "w2KeysT": "Velthuis typing table", "w2Ex": [["nibbāna", "{k:n i b b a a n a}"], ["Saṅgha", "{k:s a \" n g h a}"], ["paṭicca", "{k:p a . t i c c a}"], ["ñāṇa", "{k:~ n a a . n a}"], ["evaṃ me sutaṃ", "{k:e v a . m} {k:m e} {k:s u t a . m}"], ["ṭhāna", "{k:. t h a a n a}"]], "w2Note": "To write ṁ instead of ṃ: the “Pāli and Sanskrit” page of the Control Panel.", "vi": {"telex": "Telex", "vni": "VNI"}, "startT": "Example: typing “Việt Nam”", "startEx": [["Telex", "{k:V i e e t j} {k:N a m}"], ["VNI", "{k:V i e 6 t 5} {k:N a m}"]], "common": ["To turn Vietnamese typing on or off: {C}+{SHIFT}+{k:Space}. Press again to return.", "In a password field DhammaKey turns accent typing off: each key gives its own letter."], "tbl": ["Keys", "Letter"], "plat": {"windows": {"alt": "Right Alt", "C": "Ctrl", "setup": ["Go to the Download page and press the button for Windows.", "Open the installer you downloaded. If a blue box says “Windows protected your PC”, press “More info”, then “Run anyway”.", "Follow the steps on screen: Welcome and License, Install, Finish.", "When done, the notification area (bottom right) shows the DhammaKey ṃ key, marked Vi."], "start": ["Click where you want to type, for example Notepad or Word.", "Look at the DhammaKey icon in the notification area: Vi means Vietnamese typing, EN English, Pā Pāli mode.", "Left-click the icon to turn typing on or off. Right-click to choose Telex, VNI or VIQR.", "Try the example below."], "more": ["You can also switch off quickly with {C}+{k:`} (the key above Tab).", "Uninstall: open Windows Settings → Apps, choose DhammaKey → Uninstall."], "w1Extra": "If your keyboard has no right Alt key, use way 2."}, "macos": {"alt": "Option ⌥", "C": "Control", "setup": ["Go to the Download page and get the .dmg file for your Mac’s chip (Apple menu → About This Mac).", "Open the .dmg and double-click the .pkg installer. Press Continue, accept the licence, press Install.", "Enter your Mac login password when asked.", "When done, DhammaKey adds itself to your input sources. Its icon appears in the menu bar at the top right. If you do not see it, log out and back in."], "start": ["Click where you want to type, for example Notes or Pages.", "Click the DhammaKey icon in the menu bar to choose Telex, VNI, VIQR or Pāli.", "Turn Vietnamese typing on or off with {C}+{SHIFT}+{k:Space} (⌃ ⇧ Space). On a US keyboard {C}+{k:`} also works.", "Try the example below."], "more": ["Japanese (JIS) keyboards have no right Option key. DhammaKey accepts both left and right Option, so way 1 works on any keyboard.", "Option + n, i, u are special keys in macOS (they start accented letters). DhammaKey handles this, so you still get ṇ ī ū.", "Command-line windows (Terminal, iTerm…) and password fields turn accent typing off automatically.", "Uninstall: open the .dmg again, double-click “Go cai dat DhammaKey” and enter your password."], "w1Extra": "Either the left or the right Option key works."}, "linux": {"alt": "Right Alt (AltGr)", "C": "Ctrl", "setup": ["Go to the Download page, get the .tar.gz file and unpack it. IBus and Qt 5 are required.", "Open the DhammaKey folder and double-click cai-dat.sh. The installer asks for the administrator password once, only to place two small files for IBus.", "Log out and log back in.", "If you do not see DhammaKey: Settings → Keyboard → Input Sources → Add → Vietnamese → DhammaKey."], "start": ["Choose DhammaKey as your current input source (the last step under Installing).", "Click where you want to type, for example a text editor.", "Turn Vietnamese typing on or off with {C}+{SHIFT}+{k:Space}. {C}+{k:`} also works.", "Try the example below. To open the Control Panel, run dhammakey-settings."], "more": ["IBus cannot tell left Alt from right Alt, so DhammaKey watches the right Alt key (AltGr). If your keyboard has no such key, or it is assigned to something else, use way 2.", "Password, PIN, web address, email, number and phone fields, and terminal windows turn accent typing off, according to the field type IBus reports.", "Uninstall: run bash uninstall.sh in the DhammaKey folder (your settings in ~/.config/dhammakey are kept)."], "w1Extra": "Use the Alt key on the right (AltGr)."}}},
   dlFor:"Download",
   platSoon:"In development",
   stage:"Stage",
@@ -1081,6 +1086,7 @@ function detectOS(){
   return "";
 }
 const MY_OS = detectOS();
+const guidePlat = () => ({Windows:"windows", macOS:"macos", Linux:"linux"})[MY_OS] || "windows";
 // Chip của máy: "arm64" | "x64" | "" (không biết). Chrome/Edge có userAgentData; Safari trên Mac không nói chip nên
 // đoán qua tên card đồ hoạ (Apple GPU = Apple Silicon). Firefox trên Windows luôn báo x64: coi là x64, có ghi "đoán".
 function detectArchSync(){
@@ -1385,7 +1391,7 @@ function macCard(){
     <h2>${ICON.mac} macOS ${(isBeta("dhammakey-mac-x64", x) || isBeta("dhammakey-mac-arm64", a)) ? tag("beta", t.macTest) : tag("ok")}</h2>
     ${parts.map(([b, l], i) => `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(l)}</h3>${buildFacts(b, i === 0 ? t.reqMac : "")}<div class="btns">${buildBtn(b, t.dlFor, ICON.mac, MY_OS === "macOS")}</div>`).join("")}
     <p class="note" style="margin-top:14px">${esc(t.macNote)}</p>
-    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a></p>
+    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-macos">${esc(t.useLink)} →</a></p>
   </div>`;
 }
 function linuxCard(){
@@ -1396,7 +1402,7 @@ function linuxCard(){
     <h2>${ICON.linux || ""} Linux ${(isBeta("dhammakey-linux-x64", x) || isBeta("dhammakey-linux-arm64", a)) ? tag("beta", t.macTest) : tag("ok")}</h2>
     ${parts.map(([b, l], i) => `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(l)}</h3>${buildFacts(b, i === 0 ? t.reqLinux : "")}<div class="btns">${buildBtn(b, t.dlFor, ICON.linux || "", MY_OS === "Linux")}</div>`).join("")}
     <p class="note" style="margin-top:14px">${esc(t.linuxNote)}</p>
-    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a></p>
+    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-linux">${esc(t.useLink)} →</a></p>
   </div>`;
 }
 function winArmBlock(){
@@ -1423,7 +1429,7 @@ function vDownload(){
           ${DL_TOTAL != null ? `<dt>${esc(t.fDl)}</dt><dd>${fmtN(DL_TOTAL)}</dd>` : ""}
         </dl>
         <div class="btns">${storeButton()}${dlButton(true)}</div>
-        <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a>${S.virustotal ? `<a href="${esc(S.virustotal)}" target="_blank" rel="noopener">${esc(t.vtLink)} ↗</a>` : ""}</p>
+        <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-windows">${esc(t.useLink)} →</a>${S.virustotal ? `<a href="${esc(S.virustotal)}" target="_blank" rel="noopener">${esc(t.vtLink)} ↗</a>` : ""}</p>
         ${S.storeUrl ? `<p class="note" style="margin-top:10px">${esc(t.dlDirect)}</p>` : ""}
         ${winArmBlock()}
         <p class="note" style="margin-top:14px">${esc(t.dlNote040)}</p>
@@ -1468,6 +1474,7 @@ function vInstall(){
     <p>${esc(t.instWinArm)}</p>
     ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
     <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
+    <p><a href="#cach-dung-windows">${esc(t.useLink)} →</a></p>
     ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
@@ -1569,6 +1576,52 @@ function vHelp(){
   return prodHead("huong-dan") + `
   <section style="padding-top:20px">
     <div class="faq">${t.faq.map(([q,a],i) => `<details ${i===0?"open":""}><summary>${esc(q)}</summary><div class="ans">${a.length>1 ? `<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>` : `<p>${a[0]}</p>`}</div></details>`).join("")}</div>
+  </section>`;
+}
+
+/* Hướng dẫn dùng DhammaKey, từng phím, tách theo hệ điều hành (Sư giao 06/12/2026). Chữ ở T.vi.g / T.en.g.
+   Cách 1: giữ Alt phải (Option trên macOS, AltGr trên Linux) rồi bấm chữ. Cách 2: chế độ Velthuis, Ctrl+Shift+P. */
+const GD_PLATS = ["windows","macos","linux"];
+const GD_ALT = [["a i u","ā ī ū"],["m","ṃ"],["n k j","ṇ ṅ ñ"],["t d l","ṭ ḍ ḷ"],["s c r h","ṣ ś ṛ ḥ"]];
+const GD_VEL = [["aa ii uu","ā ī ū"],[".m .n \"n ~n","ṃ ṇ ṅ ñ"],[".t .d .l","ṭ ḍ ḷ"],[".s \"s .r .rr .ll .h","ṣ ś ṛ ṝ ḹ ḥ"]];
+function vGuide(plat){
+  const g = t.g, p = g.plat[plat];
+  const kb = x => x.split(" ").map(c => `<kbd>${esc(c)}</kbd>`).join(" ");
+  const alt = `<kbd>${esc(p.alt)}</kbd>`;
+  const f = x => x.replace(/\{ALTT\}/g, esc(p.alt)).replace(/\{ALT\}/g, alt).replace(/\{C\}/g, `<kbd>${esc(p.C)}</kbd>`)
+    .replace(/\{SHIFT\}/g, "<kbd>Shift</kbd>").replace(/\{k:([^}]+)\}/g, (m, k) => kb(k));
+  const ol = a => `<ol class="steps">${a.map(x => `<li>${f(x)}</li>`).join("")}</ol>`;
+  const tbl = (rows, pre) => `<div class="tbl"><table class="keys"><thead><tr><th>${esc(g.tbl[0])}</th><th>${esc(g.tbl[1])}</th></tr></thead><tbody>${rows.map(([k, o]) => `<tr><td>${pre ? alt + " + " : ""}${kb(k)}</td><td class="out">${esc(o)}</td></tr>`).join("")}</tbody></table></div>`;
+  const ex = rows => `<div class="tbl"><table class="keys"><thead><tr><th>${esc(g.wordT)}</th><th>${esc(g.typeT)}</th></tr></thead><tbody>${rows.map(([w, k]) => `<tr><td class="out">${esc(w)}</td><td>${f(k)}</td></tr>`).join("")}</tbody></table></div>`;
+  const beta = plat !== "windows" ? ` ${tag("beta", g.beta)}` : "";
+  const pills = `<nav class="gd-pick" aria-label="${esc(g.pick)}">${GD_PLATS.map(k => `<a href="#cach-dung-${k}" ${k === plat ? 'aria-current="page"' : ""}>${ICON[{windows:"win",macos:"mac",linux:"linux"}[k]]}${esc(g.plats[k])}</a>`).join("")}</nav>`;
+  const H = i => f(g.h[i]).replace(/<\/?kbd>/g, "");
+  return prodHead("cach-dung") + `
+  <section class="terms gd" style="padding-top:20px">
+    <h1>${esc(g.t)}</h1>
+    <p class="note">${esc(g.lead)}</p>
+    ${pills}
+    ${sh("h2","gSteps",`1. ${H(0)}`)}${beta}
+    ${ol(p.setup)}
+    <p><a href="#huong-dan-cai">${esc(g.seeInst)} →</a></p>
+    ${sh("h2","speak",`2. ${H(1)}`)}
+    ${ol(p.start)}
+    <h3>${esc(g.startT)}</h3>${ex(g.startEx)}
+    ${g.common.map(x => `<p>${f(x)}</p>`).join("")}
+    ${sh("h2","check",`3. ${H(2)}`,"pali-1")}
+    <p>${esc(g.w1Lead)} ${esc(p.w1Extra)}</p>
+    ${ol(g.w1Steps)}
+    <p>${f(g.w1Cap)} ${f(g.w1Note)}</p>
+    <h3>${f(g.w1KeysT).replace(/<\/?kbd>/g, "")}</h3>${tbl(GD_ALT, true)}
+    ${ex(g.w1Ex)}
+    ${sh("h2","check",`4. ${H(3)}`,"pali-2")}
+    <p>${esc(g.w2Lead)}</p>
+    ${ol(g.w2Steps)}
+    <h3>${esc(g.w2KeysT)}</h3>${tbl(GD_VEL, false)}
+    ${ex(g.w2Ex)}
+    <p>${esc(g.w2Note)}</p>
+    ${sh("h2","sacCare",`5. ${H(4)}`)}
+    <ul>${p.more.map(x => `<li>${f(x)}</li>`).join("")}</ul>
   </section>`;
 }
 
@@ -1760,9 +1813,9 @@ const VIEWS = {
   "dhammapatha":[() => vPortal("dpt"),"apps"], "dhammasadda":[() => vPortal("sadda"),"apps"], "phan-mem":[() => vPortal("download"),"download"],
   "dhammapatha-gioi-thieu":[vDpt,"apps"], "bao-mat":[vLegal,"privacy"], "dieu-khoan":[vLegal,"privacy"],
   "dhammakey":[vOverview,"download"], "tai-ve":[vDownload,"download"], "co-gi-moi":[vLog,"download"],
-  "lo-trinh":[vRoad,"download"], "huong-dan":[vHelp,"download"], "huong-dan-cai":[vInstall,"download"], "gop-y":[vFeedback,"download"]
+  "lo-trinh":[vRoad,"download"], "huong-dan":[vHelp,"download"], "huong-dan-cai":[vInstall,"download"], "cach-dung":[() => vGuide(guidePlat()),"download"], "cach-dung-windows":[() => vGuide("windows"),"download"], "cach-dung-macos":[() => vGuide("macos"),"download"], "cach-dung-linux":[() => vGuide("linux"),"download"], "gop-y":[vFeedback,"download"]
 };
-const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="hoi-dap" ? `${t.dwFaqT} · DhammaWare` : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
+const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="hoi-dap" ? `${t.dwFaqT} · DhammaWare` : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h.indexOf("cach-dung")===0 ? `DhammaKey · ${t.sub["cach-dung"]}` : h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
 
 function render(keepScroll){
   let h = location.hash.replace("#","");

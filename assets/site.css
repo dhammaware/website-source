@@ -647,3 +647,13 @@ h3.sh{margin-top:22px}
 
 /* Biểu tượng mục của văn bản pháp lý: nét mảnh, một màu nhạt, giữ vẻ trang nghiêm */
 .terms h2 .lg-i{width:1.1em;height:1.1em;margin:0 8px 0 0;vertical-align:-.15em;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Hướng dẫn dùng DhammaKey theo từng hệ điều hành */
+.gd-pick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+.gd-pick a{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--muted);text-decoration:none;font-weight:500}
+.gd-pick a:hover{color:var(--ink);border-color:var(--brand)}
+.gd-pick a[aria-current="page"]{color:var(--ink);border-color:var(--brand);background:var(--soft)}
+.gd h2{margin-top:34px}
+.gd h3{margin:18px 0 8px;font-size:1rem}
+.gd .tbl{margin:8px 0 14px}
+.gd ul{margin:6px 0 0;padding-left:22px}
