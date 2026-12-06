@@ -250,6 +250,7 @@ vi:{
   dlTitle:"Tải DhammaKey",
   dlLead:"Miễn phí, không quảng cáo, không cần tài khoản.",
   instT:"Hướng dẫn cài đặt",
+  instPick:"Chọn hệ điều hành của quý vị, phần hướng dẫn tương ứng sẽ mở ra.",
   instLink:"Hướng dẫn cài đặt và kiểm tra tệp",
   useLink:"Cách dùng, từng phím",
   vtLink:"Kết quả quét VirusTotal",
@@ -278,6 +279,7 @@ vi:{
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
     "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
   ],
+  instSacStep:"Xem từng bước có hình",
   instSacT:"Nếu Windows 11 không cho mở bộ cài và không có nút \"Vẫn chạy\"",
   instSac:[
     "Trên một số máy Windows 11, tính năng Smart App Control có thể đang bật. Tính năng này chặn phần mềm chưa có chữ ký số hợp lệ, và theo Microsoft hiện chưa có cách cho phép riêng từng ứng dụng. Khi đó khung cảnh báo không có \"Thông tin thêm\" hay \"Vẫn chạy\". Đây không phải lỗi của tệp tải về.",
@@ -738,6 +740,7 @@ en:{
   dlTitle:"Download DhammaKey",
   dlLead:"Free, no ads, no account needed.",
   instT:"Installation guide",
+  instPick:"Choose your operating system and its instructions will open.",
   instLink:"Installation guide and file check",
   useLink:"How to use, key by key",
   vtLink:"VirusTotal scan result",
@@ -766,6 +769,7 @@ en:{
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
     "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
   ],
+  instSacStep:"See the steps with pictures",
   instSacT:"If Windows 11 will not open the installer and shows no \"Run anyway\" button",
   instSac:[
     "On some Windows 11 computers, Smart App Control may be turned on. It blocks software that has no valid digital signature, and Microsoft states that there is currently no way to allow a single app. In that case the warning box has no \"More info\" or \"Run anyway\". This is not a fault in the downloaded file.",
@@ -1472,7 +1476,6 @@ function vDownload(){
 // Phần hướng dẫn cài macOS (ẩn khi macPaused)
 function macGuide(){
   return `
-    ${sh("h2","gMac",t.instMacT,"cai-macos")}
     ${t.instMacIntro.map(p => `<p>${esc(p)}</p>`).join("")}
     <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instMacKey)}</p></div></div>
     ${sh("h3","gSteps",t.instMacStepsT)}
@@ -1483,31 +1486,44 @@ function macGuide(){
     <p>${esc(t.instMacUpd)}</p>
   `;
 }
+// Mỗi hệ điều hành một ngăn, chọn đúng thì bung ra (Sư dặn 06/12/2026); ngăn của máy đang dùng mở sẵn
+function osPane(id, os, ic, title, body, open){
+  return `<details class="os-pane" name="os" id="${id}"${open ? " open" : ""}><summary><span class="sac-sym">${MI[ic]}</span><span class="os-t">${esc(title)}${os === MY_OS ? ` <small class="os-me">· ${esc(t.thisPc)}</small>` : ""}</span></summary><div class="os-body">${body}</div></details>`;
+}
 function vInstall(){
   const file = DK.file || "DhammaKey-Setup-x.y.z.exe";
-  return prodHead("tai-ve") + `
-  <section class="terms" style="padding-top:20px">
-    <h1>${esc(t.instT)}</h1>
-    ${sh("h2","gWin",t.instWinT)}
+  const hasLinux = !!linuxCard();
+  const open = (MY_OS === "macOS" ? "macOS" : MY_OS === "Linux" && hasLinux ? "Linux" : "Windows");
+  const win = `
     ${t.instIntro.map(p => `<p>${esc(p)}</p>`).join("")}
     ${sh("h3","gSteps",t.instStepsT)}
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p>${esc(t.instWinArm)}</p>
     ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
     <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
+    <p><a href="${lang === "en" ? "/en" : ""}/huong-dan-cai/tung-buoc/">${esc(t.instSacStep)} →</a></p>
     <p><a href="#cach-dung-windows">${esc(t.useLink)} →</a></p>
     ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
       <li>${esc(t.instCheck[1])}<pre class="cmd">certutil -hashfile ${esc(file)} SHA256</pre></li>
       <li>${esc(t.instCheck[2])}</li>
-    </ol>
-    ${S.macPaused ? `<h2 id="cai-macos">macOS</h2><p>${esc(t.pt.recMacWait)}</p>` : macGuide()}
-    ${linuxCard() ? `${sh("h2","gLinux",t.instLinuxT,"cai-linux")}
+    </ol>`;
+  const mac = S.macPaused ? `<p>${esc(t.pt.recMacWait)}</p>` : macGuide();
+  const lin = hasLinux ? `
     <p>${esc(t.instLinuxIntro)}</p>
     <ol class="steps">${t.instLinuxSteps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <pre class="cmd">tar -xzf ${esc((DKB()["dhammakey-linux-x64"] || DKB()["dhammakey-linux-arm64"]).file)}\ncd DhammaKey &amp;&amp; bash install.sh</pre>
-    <p>${esc(t.instLinuxRm)}</p>` : ""}
+    <p>${esc(t.instLinuxRm)}</p>` : "";
+  return prodHead("tai-ve") + `
+  <section class="terms" style="padding-top:20px">
+    <h1>${esc(t.instT)}</h1>
+    <p class="note">${esc(t.instPick)}</p>
+    <div class="os-list">
+      ${osPane("cai-windows", "Windows", "gWin", t.instWinT, win, open === "Windows")}
+      ${osPane("cai-macos", "macOS", "gMac", S.macPaused ? "macOS" : t.instMacT, mac, open === "macOS")}
+      ${hasLinux ? osPane("cai-linux", "Linux", "gLinux", t.instLinuxT, lin, open === "Linux") : ""}
+    </div>
     <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instSafe)}</p></div></div>
     ${sh("h2","gSign",t.instWhyT)}
     ${t.instWhy.map(p => `<p>${esc(p)}</p>`).join("")}
