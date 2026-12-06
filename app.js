@@ -51,7 +51,7 @@ const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
-  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Chính sách"},
+  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Điều khoản"},
   navLogin:"Đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Quý vị đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
@@ -402,7 +402,7 @@ vi:{
       ["Giản dị, lâu dài","Trang web tĩnh, công nghệ đơn giản, ít tốn kém để dùng được lâu. Trí tuệ nhân tạo chỉ giúp việc kỹ thuật; mọi nội dung có người kiểm trước khi đăng."]],
     freeH:"Miễn phí và giấy phép",
     dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna: không thu phí, không kêu gọi đóng góp tiền."],["Phần mềm","Miễn phí cho mọi người; không được bán lại."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
-    nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Chính sách & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
+    nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Bảo mật & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
   dwFaqLead:"Những câu hỏi thường gặp về DhammaWare và các phần của nó. Phần nào chưa có, xin được ghi rõ là đang phát triển.",
   dptRead:"Mục lục Trường Bộ (bản đọc thử)",
   dptGuide:"Hướng dẫn sử dụng DhammaPāṭha, từng bước",
@@ -452,7 +452,7 @@ vi:{
   scripts:[["ā","La-tinh (Pāli)"],["ध","Devanāgarī"],["ဓ","Miến Điện"],["ธ","Thái"],["ධ","Sinhala"],["法","Hán"],["법","Hàn"],["ダ","Nhật"]],
 
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
-  legalShort:"Chính sách bảo mật & Điều khoản",
+  legalShort:"Bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
   legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 05/12/2026",
   legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4).",
@@ -518,7 +518,7 @@ vi:{
 en:{
   skipT:"Skip to content",
   skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
-  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Policy"},
+  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Terms"},
   navLogin:"Sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
   pt:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
