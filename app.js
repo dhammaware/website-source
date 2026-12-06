@@ -39,8 +39,17 @@ const MI = {
   sacWhat: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M9 9l6 6M15 9l-6 6"/>'),
   sacCheck: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="m8.5 11 1.8 1.8 3.2-3.4"/>'),
   sacOff: SVGI('<rect x="3" y="7.5" width="18" height="9" rx="4.5"/><circle cx="7.5" cy="12" r="2"/>'),
+  gWin: SVGI('<rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M3.5 9h17M12 9v8M8 20.5h8"/>'),
+  gMac: SVGI('<rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19l-1.6-4H4.1z"/>'),
+  gLinux: SVGI('<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 14.5h4"/>'),
+  gSteps: SVGI('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01"/>'),
+  gHash: SVGI('<path d="M9.5 4 8 20M16 4l-1.5 16M4.5 9h16M3.5 15h16"/>'),
+  gTerm: SVGI('<path d="m5 8 4 4-4 4"/><path d="M12 17h7"/>'),
+  gSign: SVGI('<path d="M5 20h14"/><path d="M6 16.5 15.5 7l2.5 2.5L8.5 19H6z"/><path d="m14 8.5 2.5 2.5"/>'),
   sacCare: SVGI('<path d="M12 3.5 21 19H3z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/>')
 };
+// Tiêu đề kèm symbol tròn nét mảnh (hướng dẫn cài)
+const sh = (tag, ic, text, id, cls) => `<${tag}${id ? ` id="${id}"` : ""} class="sh${cls ? " " + cls : ""}"><span class="sac-sym">${MI[ic]}</span><span>${esc(text)}</span></${tag}>`;
 const ICON = {
   down:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -1423,12 +1432,12 @@ function vDownload(){
 // Phần hướng dẫn cài macOS (ẩn khi macPaused)
 function macGuide(){
   return `
-    <h2 id="cai-macos">${esc(t.instMacT)}</h2>
+    ${sh("h2","gMac",t.instMacT,"cai-macos")}
     ${t.instMacIntro.map(p => `<p>${esc(p)}</p>`).join("")}
-    <p class="note">${esc(t.instMacKey)}</p>
-    <h3>${esc(t.instMacStepsT)}</h3>
+    <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instMacKey)}</p></div></div>
+    ${sh("h3","gSteps",t.instMacStepsT)}
     <ol class="steps">${t.instMacSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-    <h3>${esc(t.instMacLineT)}</h3>
+    ${sh("h3","gTerm",t.instMacLineT)}
     <p>${esc(t.instMacLine)}</p><pre class="cmd">curl -fsSL https://dhammaware.org/install-mac.sh | bash</pre>
     <p>${esc(t.instMacCheck)}</p><pre class="cmd">shasum -a 256</pre>
     <p>${esc(t.instMacUpd)}</p>
@@ -1439,27 +1448,27 @@ function vInstall(){
   return prodHead("tai-ve") + `
   <section class="terms" style="padding-top:20px">
     <h1>${esc(t.instT)}</h1>
-    <h2>${esc(t.instWinT)}</h2>
+    ${sh("h2","gWin",t.instWinT)}
     ${t.instIntro.map(p => `<p>${esc(p)}</p>`).join("")}
-    <h3>${esc(t.instStepsT)}</h3>
+    ${sh("h3","gSteps",t.instStepsT)}
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p>${esc(t.instWinArm)}</p>
-    <h3 id="smart-app-control">${esc(t.instSacT)}</h3>
+    ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
     <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
-    <h3>${esc(t.instCheckT)}</h3>
+    ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
       <li>${esc(t.instCheck[1])}<pre class="cmd">certutil -hashfile ${esc(file)} SHA256</pre></li>
       <li>${esc(t.instCheck[2])}</li>
     </ol>
     ${S.macPaused ? `<h2 id="cai-macos">macOS</h2><p>${esc(t.pt.recMacWait)}</p>` : macGuide()}
-    ${linuxCard() ? `<h2 id="cai-linux">${esc(t.instLinuxT)}</h2>
+    ${linuxCard() ? `${sh("h2","gLinux",t.instLinuxT,"cai-linux")}
     <p>${esc(t.instLinuxIntro)}</p>
     <ol class="steps">${t.instLinuxSteps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <pre class="cmd">tar -xzf ${esc((DKB()["dhammakey-linux-x64"] || DKB()["dhammakey-linux-arm64"]).file)}\ncd DhammaKey &amp;&amp; bash install.sh</pre>
     <p>${esc(t.instLinuxRm)}</p>` : ""}
-    <p class="note" style="margin-top:18px">${esc(t.instSafe)}</p>
-    <h2>${esc(t.instWhyT)}</h2>
+    <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instSafe)}</p></div></div>
+    ${sh("h2","gSign",t.instWhyT)}
     ${t.instWhy.map(p => `<p>${esc(p)}</p>`).join("")}
     <p style="margin-top:18px"><a href="#tai-ve">← ${esc(t.sub["tai-ve"])}</a></p>
   </section>`;

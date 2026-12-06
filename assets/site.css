@@ -620,3 +620,9 @@ a.dl-mem:hover,a.dl-mem:focus-visible{border-color:var(--brand)}
 .sac-sym{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--brand);background:var(--soft,var(--surface));border:1.5px solid var(--brand);border:1.5px solid color-mix(in srgb,var(--brand) 55%,transparent)}
 .sac-sym .i{width:18px;height:18px;stroke-width:1.6}
 .sac-row.care .sac-sym{color:var(--pen-txt);border-color:var(--pen-txt);border-color:color-mix(in srgb,var(--pen-txt) 55%,transparent);background:var(--surface);background:color-mix(in srgb,var(--pen-txt) 10%,var(--surface))}
+.sh{display:flex;align-items:center;gap:10px}
+.sh .sac-sym{width:30px;height:30px}
+.sh .sac-sym .i{width:16px;height:16px}
+h2.sh .sac-sym{width:36px;height:36px}
+h2.sh .sac-sym .i{width:19px;height:19px}
+h3.sh{margin-top:22px}
