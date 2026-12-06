@@ -657,3 +657,6 @@ h3.sh{margin-top:22px}
 .gd h3{margin:18px 0 8px;font-size:1rem}
 .gd .tbl{margin:8px 0 14px}
 .gd ul{margin:6px 0 0;padding-left:22px}
+
+.dl-md .dl-logo{display:block;height:44px;width:auto;max-width:100%;align-self:flex-start;object-fit:contain;object-position:left center;margin:0 0 4px}
+@media (max-width:640px){.dl-md .dl-logo{height:38px}}

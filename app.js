@@ -1188,8 +1188,11 @@ function vPortal(pane){
     <p class="plink"><a href="/dpt/">${esc(t.dptRead)} ›</a></p>
     <p class="plink"><a href="/dpt/huong-dan/">${esc(t.dptGuide)} ›</a></p>`;
   // Mỗi thành viên một mục thu gọn, bấm thì mở (Sư dặn 06/12/2026). Thêm thành viên: thêm một dòng vào dlMembers (VI và EN)
+  // Logo từng thành viên ở đầu mục (Sư dặn 06/12/2026: không để mất logo); không có logo thì dùng tên chữ
+  const LOGO = {dhammakey:["assets/dhammakey-logo.svg","assets/dhammakey-logo-dark.svg"], sampajanna:["assets/sampajanna-logo.svg","assets/sampajanna-logo-dark.svg"]};
+  const memLogo = (id, n) => LOGO[id] ? `<img class="only-light dl-logo" src="${LOGO[id][0]}" alt="${esc(n)}"><img class="only-dark dl-logo" src="${LOGO[id][1]}" alt="${esc(n)}">` : `<b>${esc(n)}</b>`;
   const mem = id => { const [, n, d, st] = p.dlMembers.find(m => m[0] === id);
-    return `<details class="dk-card dl-md" id="dk-${id}"><summary><span class="dl-t"><b>${esc(n)}</b><span>${esc(d)}</span></span>${tag(st)}<svg class="dl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dl-body">`; };
+    return `<details class="dk-card dl-md" id="dk-${id}"><summary><span class="dl-t">${memLogo(id, n)}<span>${esc(d)}</span></span>${tag(st)}<svg class="dl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dl-body">`; };
   const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${mem("dhammakey")}
       ${lockup("dk-logo")}
       <div class="dk-more" style="border-top:0;margin-top:0;padding-top:0">${t.introShort.slice(0,2).map(x => `<p>${esc(x)}</p>`).join("")}</div>
