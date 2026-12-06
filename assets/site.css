@@ -632,9 +632,8 @@ h3.sh{margin-top:22px}
 .sj-list{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px}
 .sj-list.one{grid-template-columns:1fr}
 .sj-list li{display:flex;align-items:center;gap:10px;padding:6px 0}
-.sj-i{display:inline-flex;width:32px;height:32px;border-radius:8px;align-items:center;justify-content:center;flex:none;color:#388BFD;background:rgba(56,139,253,.14)}
+.sj-i{display:inline-flex;width:32px;height:32px;border-radius:8px;align-items:center;justify-content:center;flex:none;color:var(--muted,#59636E);background:var(--canvas,#F6F8FA);border:1px solid var(--line,#D1D9E0)}
 .sj-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.sj-i.g{color:#2DA44E;background:rgba(45,164,78,.14)}.sj-i.p{color:#A371F7;background:rgba(163,113,247,.14)}.sj-i.o{color:#E5731A;background:rgba(229,115,26,.14)}
 
 /* Thành viên ở trang Tải về: mục thu gọn, bấm thì mở (06/12/2026) */
 .dl-md{padding:0;margin:0 0 12px}.dl-md summary{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;list-style:none}
@@ -657,3 +656,7 @@ h3.sh{margin-top:22px}
 .gd h3{margin:18px 0 8px;font-size:1rem}
 .gd .tbl{margin:8px 0 14px}
 .gd ul{margin:6px 0 0;padding-left:22px}
+
+.dl-md .dl-logo{display:block;height:44px;width:auto;max-width:100%;align-self:flex-start;object-fit:contain;object-position:left center;margin:0 0 4px}
+@media (max-width:640px){.dl-md .dl-logo{height:38px}}
+.sj-why{margin:4px 0 12px;padding-left:22px;list-style:disc}.sj-why li{margin:2px 0}
