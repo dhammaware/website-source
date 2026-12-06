@@ -74,7 +74,9 @@ vi:{
     tree:[["Kinh Tạng · Sutta","Nikāya",1],["Trường Bộ · Dīgha Nikāya","34 bài",2],["Trung Bộ · Majjhima Nikāya","152 bài",2],["Tương Ưng · Saṃyutta Nikāya","›",2],["Tăng Chi · Aṅguttara Nikāya","›",2],["Tiểu Bộ · Khuddaka Nikāya","›",2]],
     recentT:"Đọc gần đây", recentNone:"Chưa có bài nào", dptIntro:"Giới thiệu DhammaPāṭha",
     recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
-    dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng", dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
+    dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng",
+    dlAll:"Phần mềm của DhammaWare", dlAllLead:"Mỗi thành viên một thẻ. Thành viên đã có bản tải thì bấm vào thẻ để xuống phần tải; thành viên đang phát triển chưa có bản tải.",
+    dlMembers:[["dhammakey","DhammaKey","Bộ gõ đa ngôn ngữ, đa nền tảng","ok"],["sampajanna","Sampajañña","Ứng dụng theo dõi tình trạng máy tính","dev"]], dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
   sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
@@ -541,7 +543,9 @@ en:{
     tree:[["Sutta Piṭaka","Nikāya",1],["Dīgha Nikāya","34 suttas",2],["Majjhima Nikāya","152 suttas",2],["Saṃyutta Nikāya","›",2],["Aṅguttara Nikāya","›",2],["Khuddaka Nikāya","›",2]],
     recentT:"Recently read", recentNone:"Nothing yet", dptIntro:"About DhammaPāṭha",
     recT:"The version for your device", recFor:"Download DhammaKey for", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
-    dkDesc:"Multilingual, multi-platform keyboard", dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
+    dkDesc:"Multilingual, multi-platform keyboard",
+    dlAll:"DhammaWare software", dlAllLead:"One card for each member. If a member has a download, select its card to go to the download section; members still in development have none yet.",
+    dlMembers:[["dhammakey","DhammaKey","Multilingual, multi-platform keyboard","ok"],["sampajanna","Sampajañña","An app that watches the state of the computer","dev"]], dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
   sub:{dhammakey:"Overview", "tai-ve":"Download", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
@@ -1142,7 +1146,12 @@ function vPortal(pane){
     <p class="plink"><a href="#dhammapatha-gioi-thieu">${esc(p.dptIntro)} ›</a></p>
     <p class="plink"><a href="/dpt/">${esc(t.dptRead)} ›</a></p>
     <p class="plink"><a href="/dpt/huong-dan/">${esc(t.dptGuide)} ›</a></p>`;
-  const dl = `<div class="dk-card">
+  // Danh sách thành viên: thêm thành viên mới thì thêm một dòng vào dlMembers (VI và EN)
+  const members = `<div class="dl-members">${p.dlMembers.map(([id, n, d, st]) => {
+    const inner = `<b>${esc(n)}</b><span>${esc(d)}</span>${tag(st)}`;
+    return st === "ok" ? `<a class="dl-mem" href="#phan-mem" data-dl-go="dk-${id}">${inner}</a>` : `<div class="dl-mem off">${inner}</div>`;
+  }).join("")}</div>`;
+  const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${members}<div class="dk-card" id="dk-dhammakey">
       ${lockup("dk-logo")}
       <p class="dk-desc">${esc(p.dkDesc)}</p>
       <div class="dk-more" style="border-top:0;margin-top:0;padding-top:0">${t.introShort.slice(0,2).map(x => `<p>${esc(x)}</p>`).join("")}</div>
@@ -1848,6 +1857,14 @@ async function dptStats(){
   }catch(e){ showJoin(); }
 }
 window.addEventListener("hashchange", () => render());
+// Thẻ thành viên ở trang Tải về: cuộn tới phần tải của thành viên, không đổi đường dẫn
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-dl-go]");
+  if(!a) return;
+  e.preventDefault();
+  const el = document.getElementById(a.getAttribute("data-dl-go"));
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+});
 setLang(lang);
 loadAnalytics();
 loadDownloads();
