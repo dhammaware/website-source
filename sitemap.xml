@@ -91,6 +91,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/patibhaga-nimitta/"/>
   </url>
   <url>
+    <loc>https://dhammaware.org/sadda/piti/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/piti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/piti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/piti/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/piti/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/piti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/piti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/piti/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/samadhi-1/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/samadhi-1/"/>
@@ -220,14 +234,14 @@
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
     <loc>https://dhammaware.org/hoi-dap/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
