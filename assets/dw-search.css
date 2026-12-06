@@ -37,3 +37,6 @@ html[data-skin=dark] .dws mark,html[data-theme=dark] .dws mark{background:#6B5A0
 @media (prefers-color-scheme:dark){html[data-skin=auto] .dws mark,html:not([data-skin]) .dws mark{background:#6B5A00;color:#fff}}
 .nav-search{cursor:pointer}
 @media (max-width:640px){.dws{padding-top:0}.dws-card{max-height:100vh;border-radius:0;height:100%}}
+
+mark.dws-hit{background:rgba(250,204,21,.5);color:inherit;border-radius:3px;padding:0 1px}
+.dws-row{outline:2px solid rgba(250,204,21,.7);outline-offset:3px;border-radius:4px}
