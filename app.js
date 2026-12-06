@@ -28,6 +28,7 @@ const MI = {
   "lo-trinh": SVGI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>'),
   "huong-dan": SVGI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/>'),
   faq: SVGI('<path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5L7 20.5v-4H6a2 2 0 0 1-2-2z"/><path d="M9.8 8.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 14.4h.01"/>'),
+  search: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
   login: SVGI('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H4"/>'),
   "gop-y": SVGI('<path d="M20.5 15a2 2 0 0 1-2 2H8l-4.5 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>'),
   palette: SVGI('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7h2.1A4.3 4.3 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/>'),
@@ -50,7 +51,7 @@ vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
   nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp"},
-  navLogin:"Đăng nhập", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Quý vị đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
+  navLogin:"Đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Quý vị đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
     more:"Đọc thêm", less:"Thu gọn", dev:"Đang phát triển", live:"Đang hoạt động", sample:"Hình minh hoạ · tính năng đang phát triển, chưa dùng được",
@@ -517,7 +518,7 @@ en:{
   skipT:"Skip to content",
   skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
   nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ"},
-  navLogin:"Sign in", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
+  navLogin:"Sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
   pt:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
     more:"Read more", less:"Show less", dev:"In development", live:"Active", sample:"Illustration · feature in development, not yet usable",
@@ -1706,7 +1707,9 @@ function render(keepScroll){
   const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
   $("#nav").innerHTML = Object.entries(t.nav).map(([k,v]) => `<a href="${NAV_HREF(k)}" title="${esc(v)}" aria-label="${esc(v)}" ${k===navKey?'aria-current="page"':''}>${MI[k]}<span class="t">${esc(v)}</span></a>`).join("")
     // Đăng nhập tình nguyện viên DhammaPāṭha (Sư duyệt 30/11/2026, 23:05): trang riêng, không phải mục #.
-    + `<a class="nav-login" href="/dpt/tinh-nguyen/" title="${esc(t.navLogin)}" aria-label="${esc(t.navLogin)}">${MI.login}<span class="t">${esc(t.navLogin)}</span></a>`;
+    + `<a class="nav-login" href="/dpt/tinh-nguyen/" title="${esc(t.navLogin)}" aria-label="${esc(t.navLogin)}">${MI.login}<span class="t">${esc(t.navLogin)}</span></a>`
+    // Tìm kiếm toàn website (Sư giao 06/12/2026): phím / hoặc Ctrl+K cũng mở; assets/dw-search.js
+    + `<a class="nav-search" href="${PAGE_OF("faq")}" data-dw-search title="${esc(t.navSearch)} ( / )" aria-label="${esc(t.navSearch)}">${MI.search}<span class="t">${esc(t.navSearch)}</span></a>`;
   renderSkinMenu(); renderReadMenu();
   const cur = $("#nav a[aria-current]"), nv = $("#nav");
   if(cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, cur.offsetLeft + cur.offsetWidth - nv.clientWidth + 48);

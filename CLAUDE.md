@@ -124,6 +124,11 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - HƯỚNG DẪN SỬ DỤNG (Sư giao 04/12/2026: "dễ hiểu, chi tiết, không thể nhầm lẫn… cầm tay chỉ việc"): trang `/dpt/huong-dan/` (làm tay, có trong sitemap, `assets/huong-dan.css`), mỗi bước một việc kèm "Bạn sẽ thấy", ảnh chụp từ bản xem thử (số liệu giả, ẩn dải "Bản xem thử") ở `assets/screens/huong-dan/*.webp`. Mỗi lần đổi giao diện hay chữ của "Việc của bạn", trang đọc hoặc khung góp từ điển: sửa trang hướng dẫn và chụp lại ảnh liên quan TRONG CÙNG PR (như quy tắc ứng dụng và web không lệch chỉ dẫn).
 - Luật tạng (Sư dặn 30/11/2026, 07:17, 07:25): sau này, khi có điều kiện, làm trong mục "Tra cứu Tam tạng" (mục Tra cứu đang ẩn trên trang chủ), KHÔNG tích hợp vào DhammaPāṭha.
 
+## Tìm kiếm toàn website (Sư giao và duyệt 06/12/2026)
+- Nút "Tìm kiếm" kèm kính lúp ở menu chính và đầu các trang tĩnh Hỏi đáp, Giới thiệu; phím `/` hoặc Ctrl+K mở hộp (`assets/dw-search.js`, `dw-search.css`). Không máy chủ, không AI, không gửi chữ gõ đi đâu; chữ đưa vào trang bằng `textContent`.
+- Chỉ mục là tệp tĩnh trong `search/` do `node tools/build_search.mjs` dựng: `site.json` (trang, mục từ DhammaSadda đã đăng) và `kinh-<bộ>.json` (toàn văn Pāli và Việt, chỉ tải khi tìm). Công cụ chỉ ĐỌC trang kinh, không sửa (Sư: kinh bất khả xâm phạm). Sửa Hỏi đáp, Giới thiệu, Chính sách, nạp thêm kinh hay đăng mục từ mới thì chạy lại công cụ rồi đổi số `?v=` của `dw-search.js` nếu đổi mã.
+- Chưa gắn nút vào trang đọc kinh và trang DhammaSadda (không đụng trang kinh).
+
 ## Liên kết nội bộ có chủ đích (Sư dặn 24/11/2026; doc "Website DhammaWare" 1.5 mục 6c)
 - Mỗi liên kết nội bộ phải giúp người đọc tìm đúng chỗ hoặc giúp máy hiểu đúng nội dung trang. Không rải liên kết cho đủ.
 - Chữ neo là từ khoá thật của trang đích (ví dụ "Trường Bộ", "Brahmajāla Sutta", "vipassanā"). Không dùng "bấm đây", "xem thêm", "tại đây".
