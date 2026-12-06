@@ -257,6 +257,12 @@ vi:{
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
     "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
   ],
+  instSacT:"Nếu Windows 11 không cho mở bộ cài và không có nút \"Vẫn chạy\"",
+  instSac:[
+    "Trên một số máy Windows 11, tính năng Smart App Control có thể đang bật. Tính năng này chặn phần mềm chưa có chữ ký số hợp lệ, và theo Microsoft hiện chưa có cách cho phép riêng từng ứng dụng. Khi đó khung cảnh báo không có \"Thông tin thêm\" hay \"Vẫn chạy\". Đây không phải lỗi của tệp tải về.",
+    "Để biết có đúng Smart App Control đã chặn không: mở Bảo mật Windows (Windows Security) > Virus & threat protection > Protection history, xem có mục ghi Smart App Control hoặc Blocked app vào đúng lúc vừa mở bộ cài. Cũng có thể mở Bảo mật Windows > App & browser control > Smart App Control settings để xem tính năng đang ở chế độ On, Evaluation hay Off.",
+    "DhammaKey hiện chưa có chữ ký số, nên theo mô tả của Microsoft sẽ chưa cài được khi Smart App Control còn bật. DhammaWare không hướng dẫn tắt tính năng bảo vệ của hệ điều hành; quý vị có thể đọc trang Smart App Control của Microsoft rồi tự quyết định, hoặc chờ đến khi DhammaKey có chữ ký số. Nếu máy của quý vị gặp tình trạng này, xin cho biết qua feedback@dhammaware.org."
+  ],
   instSafe:"Chỉ làm như trên với tệp tải từ dhammaware.org. Tệp DhammaKey từ nơi khác có thể đã bị sửa đổi.",
   instWinT:"Windows (Intel, AMD và chip ARM)",
   instWinArm:"Máy Windows chạy chip ARM (ví dụ Surface Pro X, máy Copilot+ PC dùng chip Snapdragon) tải tệp có chữ win-arm64 (bản Beta); các bước cài giống hệt.",
@@ -723,6 +729,12 @@ en:{
     "Click the \"Run anyway\" button that appears.",
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
     "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
+  ],
+  instSacT:"If Windows 11 will not open the installer and shows no \"Run anyway\" button",
+  instSac:[
+    "On some Windows 11 computers, Smart App Control may be turned on. It blocks software that has no valid digital signature, and Microsoft states that there is currently no way to allow a single app. In that case the warning box has no \"More info\" or \"Run anyway\". This is not a fault in the downloaded file.",
+    "To check that Smart App Control is the cause: open Windows Security > Virus & threat protection > Protection history, and look for an entry named Smart App Control or Blocked app at the time you opened the installer. You can also open Windows Security > App & browser control > Smart App Control settings to see whether it is On, in Evaluation, or Off.",
+    "DhammaKey is not yet digitally signed, so, as Microsoft describes it, it cannot be installed while Smart App Control is on. DhammaWare does not give steps for turning off an operating-system protection; you may read Microsoft's Smart App Control page and decide for yourself, or wait until DhammaKey is signed. If your computer is affected, please let us know at feedback@dhammaware.org."
   ],
   instSafe:"Only do this for files downloaded from dhammaware.org. A DhammaKey file from anywhere else may have been altered.",
   instWinT:"Windows (Intel, AMD and ARM chips)",
@@ -1426,6 +1438,8 @@ function vInstall(){
     <h3>${esc(t.instStepsT)}</h3>
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p>${esc(t.instWinArm)}</p>
+    <h3 id="smart-app-control">${esc(t.instSacT)}</h3>
+    ${t.instSac.map(p => `<p>${esc(p)}</p>`).join("")}
     <h3>${esc(t.instCheckT)}</h3>
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
