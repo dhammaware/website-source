@@ -457,14 +457,14 @@ vi:{
   legalConsent:"Đổi lựa chọn về Google Analytics",
   legal:[
     ["",[
-      "Văn bản này nói rõ thông tin nào được xử lý, vì sao, ai thấy, giữ bao lâu; và điều kiện dùng phần mềm, nội dung."]],
+      "Văn bản này cho người đọc biết thông tin nào được xử lý, vì sao, ai thấy được và giữ trong bao lâu; cùng những điều kiện khi dùng phần mềm và nội dung của DhammaWare."]],
     ["1. Nguyên tắc chung",[
-      ["Đọc không cần tài khoản:", "Đọc kinh, học từ, tải phần mềm không cần đăng ký, không cần cho biết tên hay email."],
-      ["Thu thập tối thiểu:", "Chỉ thu những gì một việc cụ thể cần, và việc ấy được ghi rõ ở các mục dưới đây. Không quảng cáo; dữ liệu không được bán, không được chia sẻ vì lợi ích kinh tế."],
-      ["Hai điều tách bạch:", "Người đọc không bị theo dõi khi chưa đồng ý (mục 2). Người góp phần sửa chữ trong kinh thì không vô danh, vì chỗ sửa trở thành một phần của bản kinh công khai (mục 4)."]]],
+      ["Đọc không cần tài khoản:", "Đọc kinh, học từ và tải phần mềm đều không cần đăng ký, cũng không cần cho biết tên hay email."],
+      ["Thu thập tối thiểu:", "Chỉ thu những gì một việc cụ thể cần, và việc ấy được nêu rõ ở các mục dưới đây. Website không có quảng cáo; dữ liệu không được bán và không được chia sẻ vì lợi ích kinh tế."],
+      ["Hai điều tách bạch:", "Người đọc không bị theo dõi khi chưa đồng ý (mục 2). Người góp phần sửa chữ trong kinh thì được ghi tên, vì chỗ sửa trở thành một phần của bản kinh công khai (mục 4)."]]],
     ["2. Đọc website",[
       ["Thống kê không cookie:", "Số lượt xem, trang được xem, trang dẫn tới, quốc gia, loại thiết bị và trình duyệt được đếm bằng công cụ thống kê của nhà cung cấp máy chủ. Công cụ này không dùng cookie và không nhận ra từng người."],
-      ["Google Analytics, chỉ khi đồng ý:", "Lần đầu vào trang, một bảng nhỏ hỏi có cho dùng Google Analytics không. Chỉ khi bấm \"Đồng ý\" thì công cụ này mới chạy; không đồng ý thì không có cookie nào được đặt, và việc đọc vẫn như nhau.", ["Khi đã đồng ý, Google đặt cookie (tối đa 2 năm) và ghi nhận lượt xem cùng một số thao tác trên trang, như cuộn trang, bấm liên kết ra ngoài, tải tệp. Vị trí chỉ ước lượng tới thành phố. Quảng cáo cá nhân hoá được tắt; dữ liệu chi tiết giữ 2 tháng.", "Đổi ý lúc nào cũng được bằng nút ở cuối trang này. Cách Google xử lý dữ liệu: policies.google.com/privacy."]],
+      ["Google Analytics, chỉ khi đồng ý:", "Lần đầu vào trang, một bảng nhỏ hỏi người đọc có đồng ý cho dùng Google Analytics không. Công cụ này chỉ chạy khi người đọc bấm \"Đồng ý\"; nếu không, sẽ không có cookie nào được đặt, và việc đọc vẫn không khác gì.", ["Khi đã đồng ý, Google đặt cookie (tối đa 2 năm) và ghi nhận lượt xem cùng một số thao tác trên trang, như cuộn trang, bấm liên kết ra ngoài, tải tệp. Vị trí chỉ ước lượng tới thành phố. Quảng cáo cá nhân hoá được tắt; dữ liệu chi tiết giữ 2 tháng.", "Đổi ý lúc nào cũng được bằng nút ở cuối trang này. Cách Google xử lý dữ liệu: policies.google.com/privacy."]],
       ["Nút \"Có giúp ích không?\":", "Ở cuối bài kinh và mục từ. Mỗi lần bấm chỉ cộng một con số cho trang đó trong ngày; người bấm không được ghi lại."],
       ["Máy tìm kiếm:", "Công cụ quản trị trang của Google và Bing cho biết những từ khoá đưa người tìm tới trang. Các công cụ này không đặt mã hay cookie nào trên dhammaware.org."],
       ["Lựa chọn lưu trong trình duyệt:", "Ngôn ngữ, giao diện, cỡ chữ, phông chữ, lựa chọn về Google Analytics và những trang đã bấm nút \"Có giúp ích không?\" được lưu ngay trong trình duyệt, không gửi đi đâu. Xoá được bằng cách xoá dữ liệu trang web trong trình duyệt."],
@@ -473,10 +473,10 @@ vi:{
     ["3. Bộ gõ DhammaKey",[
       ["Không ghi lại nội dung gõ:", "DhammaKey xử lý phím gõ ngay trên máy. Ứng dụng không ghi, không lưu và không gửi đi bất cứ nội dung nào được gõ."],
       ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới. Ứng dụng tự kiểm tra bản mới 7 ngày một lần."],
-      ["Thống kê:", "Lượt tải bộ cài và lượt kiểm tra bản mới được đếm theo loại máy, hệ điều hành và số phiên bản, để cải thiện hiệu năng về sau. Không ghi lại người dùng, không lưu địa chỉ IP."],
+      ["Thống kê:", "Lượt tải bộ cài và lượt kiểm tra bản mới được đếm theo loại máy, hệ điều hành và số phiên bản, để cải thiện hiệu năng về sau. Việc đếm không ghi lại người dùng và không lưu địa chỉ IP."],
       ["Góp ý:", "Góp ý trong ứng dụng được gửi qua Google Forms và chỉ gồm những gì người góp ý tự điền."]]],
     ["4. Tình nguyện viên DhammaPāṭha",[
-      ["Không vô danh:", "Đọc kinh không cần tài khoản. Gửi một chỗ sửa, dù chỉ một chữ, thì cần tài khoản tình nguyện viên; sửa đổi vô danh không được nhận. Lý do: chỗ sửa được chấp nhận trở thành một phần của bản kinh công khai, nên phải truy nguyên được ai sửa và dựa trên điều gì."],
+      ["Không vô danh:", "Đọc kinh không cần tài khoản. Muốn gửi một chỗ sửa, dù chỉ một chữ, cần có tài khoản tình nguyện viên; chỗ sửa vô danh không được nhận. Lý do: chỗ sửa được chấp nhận sẽ trở thành một phần của bản kinh công khai, nên cần truy nguyên được ai đã sửa và dựa trên điều gì."],
       ["Cách tham gia:", "Tự đăng ký: đăng nhập, chọn tên hiển thị, làm bài thử ngắn rồi nhận việc. Người đã tham gia vẫn mời được người khác."],
       ["Khung \"Liên hệ\":", "Người đọc ghi tên hiển thị muốn dùng, email và đôi lời (không bắt buộc) ngay trên trang. Những gì ghi ở đây được chuyển thành một thư tới contact@dhammaware.org, chỉ dùng để trả lời và gửi ngay một thư có nút làm bài thử (liên kết dùng một lần, trong 7 ngày), không công khai; bản lưu trên máy chủ tự xoá sau 90 ngày. Khung có cùng bước kiểm tra chống máy và giới hạn số lần như trang đăng nhập."],
       ["Góp vào từ điển tên riêng:", "Tình nguyện viên có thể đề xuất cách viết đúng của một tên riêng, địa danh ngay trên khung việc. Máy chủ lưu chữ đề xuất, bài, hàng và lời bằng chứng (nếu có) cùng tài khoản người góp; người duyệt thấy tên hiển thị người góp, không thấy email. Mục được nhận vào tệp từ điển trong kho mã nguồn công khai, không kèm tên người góp. Mục đang chờ hoặc không được nhận không công khai."],
@@ -485,8 +485,8 @@ vi:{
       ["Phần công khai:", "Tên hiển thị đi kèm mỗi chỗ sửa đã được chấp nhận (bài, dòng, chữ cũ, chữ đề xuất, lý do, ngày), trong lịch sử của đoạn kinh và trong kho mã nguồn công khai. Khi tham gia, người tình nguyện đánh dấu đồng ý với việc này. Tên người kiểm lượt hai không công khai."],
       ["Phần không công khai:", "Email; đề xuất đang chờ hoặc bị hoàn lại; kết quả bài thử; số liệu công việc; người giới thiệu; lý do tạm dừng hay khoá. Trang quản trị cũng không hiển thị email. Bản sao lưu cơ sở dữ liệu, khi có, được mã hoá trước khi rời máy chủ."],
       ["Chống máy và lạm dụng:", "Trang đăng ký, đăng nhập có bước kiểm tra để phân biệt người với máy. Số lần thử được giới hạn; khi có nhiều tài khoản mới từ cùng một mạng trong một ngày, hoặc tỷ lệ việc được giữ quá thấp, tài khoản tạm dừng để xem lại. Dữ liệu dùng cho việc này chỉ là bản băm, tự xoá sau 2 ngày."],
-      ["Rút lui:", "Gửi yêu cầu tới feedback@dhammaware.org. Tài khoản được khoá: mọi phiên đăng nhập bị huỷ, email và cách đăng nhập bằng hãng bị xoá, việc đang giữ được nhả ra. Tên hiển thị trong những chỗ sửa đã được chấp nhận giữ nguyên, vì đã là một phần lịch sử công khai của bản kinh; nên chọn tên hiển thị với điều này trong ý."],
-      ["Khoá vì làm hỏng có chủ ý:", "Email cũng bị xoá, nhưng máy chủ giữ một mã băm của email và của cách đăng nhập bằng hãng, chỉ để tài khoản ấy không đăng ký lại. Từ mã băm không đọc ngược ra được email. Ai thấy mình bị khoá nhầm có thể viết tới feedback@dhammaware.org."]]],
+      ["Rút lui:", "Xin gửi yêu cầu tới feedback@dhammaware.org. Tài khoản sẽ được khoá: mọi phiên đăng nhập bị huỷ, email và cách đăng nhập bằng hãng bị xoá, việc đang giữ được nhả ra. Tên hiển thị trong những chỗ sửa đã được chấp nhận giữ nguyên, vì đã là một phần lịch sử công khai của bản kinh; vì vậy xin cân nhắc điều này khi chọn tên hiển thị."],
+      ["Khoá vì làm hỏng có chủ ý:", "Email cũng bị xoá, nhưng máy chủ giữ một mã băm của email và của cách đăng nhập bằng hãng, chỉ để tài khoản ấy không đăng ký lại. Từ mã băm không đọc ngược ra được email. Nếu thấy mình bị khoá nhầm, xin cứ viết tới feedback@dhammaware.org."]]],
     ["5. Miễn phí và phi thương mại",[
       "Các công cụ, ứng dụng và tài nguyên tại www.dhammaware.org được trao tặng miễn phí cho việc học tập, nghiên cứu và hoằng pháp, theo tinh thần dāna.",
       "Không thu phí, không phí ẩn, không yêu cầu thông tin thẻ hay tài khoản thanh toán. Dữ liệu không dùng cho quảng cáo, tiếp thị liên kết (affiliate), và không chia sẻ với bên thứ ba vì lợi ích kinh tế."]],
@@ -500,11 +500,11 @@ vi:{
       ["DhammaSadda:", "Mỗi mục từ ghi nguồn ngay tại mục từ. Nguồn được dùng: từ điển PTS, Digital Pāḷi Dictionary (DPD), Tam Tạng Pāḷi bản Chaṭṭha Saṅgāyana (VRI, tipitaka.org), SuttaCentral (bản Anh của Bhikkhu Sujato, CC0) và Kaccāyana-vyākaraṇa (ngữ pháp). Mục từ nào dùng nghĩa từ DPD thì phát hành theo CC BY-NC-SA 4.0 như DPD, và ghi rõ tại mục từ ấy."],
       ["Tên và logo:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ là nhãn hiệu của DhammaWare. Các giấy phép trên không cho phép dùng tên, logo này cho sản phẩm khác, hoặc theo cách khiến người khác hiểu nhầm là sản phẩm chính thức của DhammaWare."]]],
     ["7. Liên kết đến bên thứ ba",[
-      "Website có đường dẫn tới các nguồn bên ngoài (ví dụ SuttaCentral, tipitaka.org). Nội dung, chính sách bảo mật và điều khoản của các trang đó thuộc về các trang đó."]],
+      "Website có đường dẫn tới các nguồn bên ngoài (ví dụ SuttaCentral, tipitaka.org). Nội dung, chính sách bảo mật và điều khoản của các trang ấy do chính các trang ấy quy định."]],
     ["8. Từ chối trách nhiệm",[
-      "Phần mềm và tài nguyên được cung cấp theo nguyên trạng (\"AS-IS\"), không kèm bảo đảm nào. Trong phạm vi pháp luật cho phép, tác giả và nhóm phát triển không chịu trách nhiệm pháp lý cho lỗi kỹ thuật hay sự cố phát sinh trong quá trình sử dụng."]],
+      "Xin lưu ý: phần mềm và tài nguyên được cung cấp theo nguyên trạng (\"AS-IS\"), không kèm bảo đảm nào. Trong phạm vi pháp luật cho phép, tác giả và nhóm phát triển không chịu trách nhiệm pháp lý cho lỗi kỹ thuật hay sự cố phát sinh trong quá trình sử dụng."]],
     ["9. Thay đổi văn bản",[
-      "Văn bản này được cập nhật khi cách xử lý thông tin thay đổi, trước khi thay đổi ấy có hiệu lực. Mỗi bản mới được đăng tại trang này kèm số phiên bản và ngày hiệu lực."]],
+      "Khi cách xử lý thông tin thay đổi, văn bản này sẽ được cập nhật trước khi thay đổi ấy có hiệu lực. Mỗi bản mới được đăng tại trang này, kèm số phiên bản và ngày hiệu lực."]],
     ["10. Liên hệ",[
       ["Chung:", "contact@dhammaware.org"],
       ["Góp ý, báo lỗi, rút khỏi tình nguyện viên, yêu cầu mã nguồn Qt:", "feedback@dhammaware.org"],
@@ -914,14 +914,14 @@ en:{
   legalConsent:"Change Google Analytics choice",
   legal:[
     ["",[
-      "This document sets out what information is processed, why, who can see it and for how long, and the conditions for using the software and content."]],
+      "This document explains what information is processed, why, who can see it and for how long, and the conditions for using DhammaWare's software and content."]],
     ["1. General principles",[
-      ["Reading needs no account:", "Reading the suttas, studying words and downloading software require no registration, name or email address."],
-      ["Minimal collection:", "Only what a specific task needs is collected, and each such task is described below. There is no advertising; data is not sold and not shared for financial gain."],
-      ["Two separate matters:", "Readers are not tracked unless they agree (section 2). People who contribute corrections to the suttas are not anonymous, because an accepted correction becomes part of the public text (section 4)."]]],
+      ["Reading needs no account:", "Reading the suttas, studying words and downloading software do not require registration, and no name or email address is asked for."],
+      ["Minimal collection:", "Only what a specific task needs is collected, and each such task is described below. The website carries no advertising; data is never sold or shared for financial gain."],
+      ["Two separate matters:", "Readers are not tracked unless they agree (section 2). People who contribute corrections to the suttas are credited by name, because an accepted correction becomes part of the public text (section 4)."]]],
     ["2. Reading the website",[
       ["Cookieless statistics:", "Page views, pages visited, referring pages, country, device type and browser are counted with the hosting provider's statistics tool. It sets no cookies and does not identify individuals."],
-      ["Google Analytics, only with consent:", "On a first visit, a small panel asks whether Google Analytics may be used. It runs only after \"Allow\" is chosen; without consent no cookie is set, and reading works the same.", ["With consent, Google sets cookies (up to 2 years) and records page views and a few actions on the page, such as scrolling, following links to other sites and downloading files. Location is estimated only to city level. Ad personalisation is off; detailed data is kept for 2 months.", "The choice can be changed at any time with the button at the end of this page. How Google handles data: policies.google.com/privacy."]],
+      ["Google Analytics, only with consent:", "On a first visit, a small panel asks whether Google Analytics may be used. It runs only if \"Allow\" is chosen; otherwise no cookie is set, and reading works just the same.", ["With consent, Google sets cookies (up to 2 years) and records page views and a few actions on the page, such as scrolling, following links to other sites and downloading files. Location is estimated only to city level. Ad personalisation is off; detailed data is kept for 2 months.", "The choice can be changed at any time with the button at the end of this page. How Google handles data: policies.google.com/privacy."]],
       ["The \"Was this page helpful?\" button:", "At the end of each sutta and dictionary entry. A click only adds one to a count for that page and day; the person clicking is not recorded."],
       ["Search engines:", "Google's and Bing's webmaster tools show which search terms bring people to the site. They place no code or cookies on dhammaware.org."],
       ["Choices stored in the browser:", "Language, appearance, text size, font, the Google Analytics choice and the pages where the helpful button was used are saved in the browser itself and are not sent anywhere. They can be removed by clearing this site's data in the browser."],
@@ -930,10 +930,10 @@ en:{
     ["3. The DhammaKey keyboard",[
       ["Typing is never recorded:", "DhammaKey processes keystrokes on the device itself. The app does not record, store or send anything that is typed."],
       ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version. The app checks for new versions on its own once every 7 days."],
-      ["Statistics:", "Installer downloads and update checks are counted by device type, operating system and version, to improve performance in the future. Users are not recorded and IP addresses are not stored."],
+      ["Statistics:", "Installer downloads and update checks are counted by device type, operating system and version, to help improve performance in the future. The counting does not record users and does not store IP addresses."],
       ["Feedback:", "Feedback sent from the app goes through Google Forms and contains only what the sender enters."]]],
     ["4. DhammaPāṭha volunteers",[
-      ["Not anonymous:", "Reading needs no account. Submitting a correction, even of a single letter, requires a volunteer account; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it must be possible to trace who made it and on what basis."],
+      ["Not anonymous:", "Reading needs no account. To submit a correction, even of a single letter, a volunteer account is needed; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it needs to be possible to trace who made it and on what basis."],
       ["How to take part:", "Self-registration: sign in, choose a display name, complete a short test, then receive work. Existing volunteers can still invite others."],
       ["The contact form:", "Readers enter the display name they would like, an email address and, optionally, a few words, right on the page. This is passed on as a message to contact@dhammaware.org, used only to reply and to send, right away, a message with a start button (single-use link, valid for 7 days), and never made public; the copy kept on the server is deleted automatically after 90 days. The form has the same bot check and attempt limits as the sign-in page."],
       ["Suggesting proper-name dictionary entries:", "Volunteers can suggest the correct spelling of a proper name or place name right in the work area. The server stores the suggestion, the sutta, the row and any evidence given, together with the contributor's account; reviewers see the contributor's display name, not the email address. Accepted entries go into the dictionary file in the public source repository without the contributor's name. Pending or rejected suggestions are not public."],
@@ -942,8 +942,8 @@ en:{
       ["What is public:", "The display name, shown with each accepted correction (sutta, line, old text, proposed text, reason, date) in the passage's history and in the public source repository. Volunteers tick a box agreeing to this when they join. The names of second-pass reviewers are not public."],
       ["What is not public:", "Email address; pending or returned proposals; test results; work statistics; who invited whom; reasons for a pause or lock. The administration page does not show email addresses either. Database backups, when made, are encrypted before leaving the host."],
       ["Protection against bots and abuse:", "Registration and sign-in include a check that tells people from bots. Attempts are limited; when several new accounts come from the same network on one day, or too few of an account's proposals are kept, the account is paused for review. The data used for this is only hashed and deleted automatically after 2 days."],
-      ["Leaving:", "Send a request to feedback@dhammaware.org. The account is locked: all sessions are ended, the email address and any provider sign-in are deleted, and any claimed work is released. The display name on corrections already accepted stays, as it is part of the public history of the text; it is worth choosing a display name with this in mind."],
-      ["Locked for deliberate damage:", "The email address is deleted too, but the server keeps a hash of it and of any provider sign-in, only so that the same account cannot register again. The email address cannot be read back from the hash. Anyone who believes they were locked by mistake may write to feedback@dhammaware.org."]]],
+      ["Leaving:", "Please send a request to feedback@dhammaware.org. The account is then locked: all sessions are ended, the email address and any provider sign-in are deleted, and any claimed work is released. The display name on corrections already accepted stays, as it is part of the public history of the text; please keep this in mind when choosing a display name."],
+      ["Locked for deliberate damage:", "The email address is deleted too, but the server keeps a hash of it and of any provider sign-in, only so that the same account cannot register again. The email address cannot be read back from the hash. Anyone who believes they were locked by mistake is welcome to write to feedback@dhammaware.org."]]],
     ["5. Free and non-commercial",[
       "The tools, applications and resources at www.dhammaware.org are given free of charge for study, research and sharing the Dhamma, in the spirit of dāna.",
       "There are no fees, no hidden charges, and card or payment details are never requested. Data is not used for advertising or affiliate marketing and is not shared with third parties for financial gain."]],
@@ -957,11 +957,11 @@ en:{
       ["DhammaSadda:", "Each entry credits its sources on the entry itself. Sources used: the PTS dictionary, the Digital Pāḷi Dictionary (DPD), the Pāḷi Tipiṭaka in the Chaṭṭha Saṅgāyana edition (VRI, tipitaka.org), SuttaCentral (Bhikkhu Sujato's English translation, CC0) and the Kaccāyana-vyākaraṇa (grammar). Entries that use meanings from DPD are released under CC BY-NC-SA 4.0, like DPD, as noted on the entry."],
       ["Names and logos:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ are trademarks of DhammaWare. These licences do not permit using these names or logos for other products, or in any way that suggests an official DhammaWare product."]]],
     ["7. Links to third parties",[
-      "The website links to outside sources (for example SuttaCentral and tipitaka.org). The content, privacy policies and terms of those sites are their own."]],
+      "The website links to outside sources (for example SuttaCentral and tipitaka.org). Those sites are responsible for their own content, privacy policies and terms."]],
     ["8. Disclaimer",[
-      "Software and resources are provided \"AS IS\", without warranty of any kind. To the extent permitted by law, the author and development team accept no legal liability for technical faults or problems arising from their use."]],
+      "Please note that software and resources are provided \"AS IS\", without warranty of any kind. To the extent permitted by law, the author and development team accept no legal liability for technical faults or problems arising from their use."]],
     ["9. Changes",[
-      "This document is updated when the handling of information changes, before the change takes effect. Each new version is published on this page with its version number and effective date."]],
+      "When the handling of information changes, this document is updated before the change takes effect. Each new version is published on this page with its version number and effective date."]],
     ["10. Contact",[
       ["General:", "contact@dhammaware.org"],
       ["Feedback, error reports, leaving the volunteer programme, requests for Qt source code:", "feedback@dhammaware.org"],
