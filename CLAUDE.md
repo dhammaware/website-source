@@ -49,6 +49,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Từ điển và Tra cứu: ẩn (Sư tạm gác 22/11/2026).
 - Lời giới thiệu: lấy ý từ Luật Gốc và HC-01, không chế nội dung; giọng gần gũi, trung dung, ít chữ mang màu tôn giáo (không nói nhiều về "Chánh Pháp", "giáo pháp").
 - Menu đầu trang có mục "Hỏi đáp" (Anh: "FAQ") → `#hoi-dap` (Sư dặn 25/11/2026); chân trang ghi "Hỏi đáp".
+- Hỏi đáp: mỗi câu hỏi có một symbol nét mảnh tròn thay dấu chevron (Sư duyệt mẫu 06/12/2026): rỗng nền nhạt khi đóng, đặc màu nhấn khi mở; chữ "#" liên kết giữ. Symbol gán theo thứ tự câu trong `FAQ_ORDER` của `tools/build_dw_pages.mjs`; thêm câu hỏi mới thì thêm symbol vào `FAQ_ORDER` (chưa gán thì dùng "chat"), rồi chạy lại công cụ.
 - Menu đầu trang: biểu tượng kèm chữ; trên điện thoại (≤640px) chỉ còn biểu tượng, chữ hiện khi rê chuột hoặc chạm.
 - Chân trang (Sư yêu cầu 23/11/2026, theo kiểu chân thư của GitHub; thay quy định cũ "chân trang chỉ dùng chữ"): canh giữa; chữ DhammaWare mờ; một câu ngắn chữ có chân; hàng liên kết chữ cách nhau bằng dấu •; hàng biểu tượng nhỏ nét mảnh, một màu (DhammaWare, DhammaPāṭha, DhammaSadda, DhammaKey, email contact@, GitHub); dòng nhãn hiệu và Copyright xuống dòng riêng.
 - Đọc dễ cho người mắt kém: nút "Aa" chọn cỡ chữ (Nhỏ mặc định, Vừa, Lớn, Rất lớn; phóng `main` và `footer`, không phóng đầu trang) và phông (Có chân Source Serif 4 kiểu báo, mặc định; Không chân Inter; Phông của máy). Lưu ở `dw-zoom`, `dw-font`. Phông Source Serif 4 tự chứa ở `assets/fonts` (SIL OFL).

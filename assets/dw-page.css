@@ -41,13 +41,14 @@
 .dwp .box summary::-webkit-details-marker{display:none}
 .dwp .box summary:hover{background:var(--canvas)}
 .dwp .box summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:0}
-.dwp .chev{flex:none;width:16px;height:16px;margin-top:3px;stroke:var(--muted);fill:none;stroke-width:2;transition:transform .15s}
-.dwp details[open]>summary .chev{transform:rotate(90deg)}
+.dwp .qi{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--brand);border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
+.dwp .qi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dwp details[open]>summary .qi{background:var(--brand);color:var(--brand-ink,#fff);border-color:var(--brand)}
 .dwp .q{flex:1}
-.dwp .anc{flex:none;opacity:0;font:400 14px var(--ui);color:var(--muted);text-decoration:none;padding:0 4px}
+.dwp .anc{flex:none;opacity:.5;font:400 14px var(--ui);color:var(--muted);text-decoration:none;padding:0 4px}
 .dwp summary:hover .anc,.dwp .anc:focus-visible,.dwp details:target .anc{opacity:1}
 .dwp details:target{background:var(--soft)}
-.dwp .ans{padding:0 16px 16px 44px;line-height:1.65}
+.dwp .ans{padding:0 16px 16px 58px;line-height:1.65}
 .dwp .ans p{margin:0;max-width:68ch}
 .dwp .empty{padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font:400 15px var(--ui)}
 .dwp .empty[hidden]{display:none}
@@ -112,7 +113,7 @@
   .dwp .help .btns{margin-left:0}
   .dwpage nav.crumb{display:none}
 }
-@media(prefers-reduced-motion:reduce){.dwp .chev{transition:none}}
+@media(prefers-reduced-motion:reduce){.dwp .qi{transition:none}}
 
 /* Lối vào Hướng dẫn: nút vàng có biểu tượng la bàn, giống nhau ở mọi trang và mọi skin (Sư dặn 05/12/2026) */
 a[href="/dpt/huong-dan/"],a[href="/dpt/huong-dan/tung-buoc/"]{display:inline-flex!important;align-items:center;gap:8px;width:auto;max-width:100%;box-sizing:border-box;background:#f2cc60!important;color:#1f2328!important;border:1px solid #9a6700!important;border-radius:8px!important;padding:6px 12px!important;font-weight:600!important;line-height:1.35;text-decoration:none!important;text-align:left}
