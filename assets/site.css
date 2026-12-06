@@ -626,3 +626,12 @@ a.dl-mem:hover,a.dl-mem:focus-visible{border-color:var(--brand)}
 h2.sh .sac-sym{width:36px;height:36px}
 h2.sh .sac-sym .i{width:19px;height:19px}
 h3.sh{margin-top:22px}
+
+/* Thẻ giới thiệu thành viên đang phát triển: symbol nét mảnh, màu trang trí theo GitHub (06/12/2026) */
+.sj-card{margin-top:16px}.sj-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sj-head h3{margin:0;font-size:1.25rem}
+.sj-list{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px}
+.sj-list.one{grid-template-columns:1fr}
+.sj-list li{display:flex;align-items:center;gap:10px;padding:6px 0}
+.sj-i{display:inline-flex;width:32px;height:32px;border-radius:8px;align-items:center;justify-content:center;flex:none;color:#388BFD;background:rgba(56,139,253,.14)}
+.sj-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sj-i.g{color:#2DA44E;background:rgba(45,164,78,.14)}.sj-i.p{color:#A371F7;background:rgba(163,113,247,.14)}.sj-i.o{color:#E5731A;background:rgba(229,115,26,.14)}
