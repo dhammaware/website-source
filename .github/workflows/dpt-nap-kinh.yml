@@ -49,11 +49,12 @@ jobs:
           python3 tools/dpt/fix_words.py "$GITHUB_WORKSPACE" --ver "$VER" --report "$RUNNER_TEMP/ra-chu.tsv"   # rà chữ (lớp đính chính, không AI)
           python3 tools/build_dpt_stats.py
           node tools/build_dw_pages.mjs   # khối dpt trong sitemap.xml (trang đọc đã mở công khai 01/12/2026)
+          node tools/build_search.mjs     # chỉ mục tìm kiếm toàn văn kinh (chỉ đọc trang kinh)
       - name: Commit lên nhánh đang chạy
         run: |
           git config user.name "DhammaWare"
           git config user.email "dev@dhammaware.org"
-          git add -A dpt sitemap.xml hoi-dap en/faq
+          git add -A dpt sitemap.xml hoi-dap en/faq search
           if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
           git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon || 'all' }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
           # nhánh có thể đã có commit mới trong lúc máy chạy: kéo về rồi mới đẩy (trang /dpt/ do máy sinh, không đụng mã)

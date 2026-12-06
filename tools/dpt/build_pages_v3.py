@@ -171,7 +171,7 @@ def topbar(crumbs):
     for t, h in crumbs:
         c += '<span aria-hidden="true">›</span>' + (f'<a href="{esc(h)}">{esc(t)}</a>' if h else f'<span>{esc(t)}</span>')
     return f'''<header class="top"><div class="top-in">
-<a class="homebtn" href="/" title="Về trang chủ DhammaWare"><img class="hb-wheel" src="/favicon.svg" alt="" width="20" height="20"><span class="hb-txt">Trang chủ</span></a>
+<a class="homebtn ic" href="/" title="Trang chủ" aria-label="Trang chủ"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="/dpt/" aria-label="DhammaPāṭha · Mục lục"><img class="only-light" src="/assets/dhammapatha-wordmark.svg" alt="DhammaPāṭha"><img class="only-dark" src="/assets/dhammapatha-wordmark-dark.svg" alt="DhammaPāṭha"></a>
 <nav class="crumb" aria-label="Vị trí hiện tại">{c}</nav>
 <div class="tools">
@@ -182,8 +182,8 @@ def topbar(crumbs):
 '''
 
 FOOT = f'''<footer class="foot"><div class="wrap">
-<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">Chính sách & Điều khoản</a></p>
-<p>DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. Copyright © 2026 Ujudhammo.</p>
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">Bảo mật & Điều khoản</a></p>
+<p>Copyright © 2026 Ujudhammo.</p>
 </footer>
 <script src="/assets/dpt.js?v={VER}" defer></script>
 </body>

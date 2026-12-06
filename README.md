@@ -19,4 +19,4 @@ Cloudflare Pages, kết nối với kho này: mỗi lần lưu thay đổi vào 
 
 Mã nguồn website theo PolyForm Noncommercial 1.0.0 (tệp `LICENSE`). Nội dung và tài liệu theo CC BY-NC-ND 4.0. Tên và logo là nhãn hiệu của DhammaWare.
 
-DhammaKey™, DhammaPāṭha™ và DhammaWare™ thuộc về DhammaWare. © 2026 Ujudhammo.
+© 2026 Ujudhammo.

@@ -120,3 +120,12 @@ a[href="/dpt/huong-dan/"],a[href="/dpt/huong-dan/tung-buoc/"]{display:inline-fle
 a[href="/dpt/huong-dan/"]::before,a[href="/dpt/huong-dan/tung-buoc/"]::before{content:"";flex:none;width:1.25em;height:1.25em;background:#1f2328;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M15.8%208.2l-2.2%205.4-5.4%202.2%202.2-5.4z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M15.8%208.2l-2.2%205.4-5.4%202.2%202.2-5.4z%27/%3E%3C/svg%3E") center/contain no-repeat}
 a[href="/dpt/huong-dan/"]:hover,a[href="/dpt/huong-dan/tung-buoc/"]:hover{background:#ffd966!important}
 a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focus-visible{outline:3px solid #9a6700;outline-offset:2px}
+
+/* Symbol nét mảnh ở các mục trang Giới thiệu (06/12/2026) */
+.dwp .sy{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:8px;color:var(--brand,#0969DA)}
+.dwp .facts b .sy{display:inline-block}
+.dwp dl.dl dt .sy{margin-right:6px}
+
+/* Nút Trang chủ chỉ còn symbol ngôi nhà (Sư dặn 06/12/2026) */
+.homebtn.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px}
+.homebtn.ic .hi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

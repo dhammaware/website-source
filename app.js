@@ -26,16 +26,31 @@ const MI = {
   "tai-ve": SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   "co-gi-moi": SVGI('<path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
   "lo-trinh": SVGI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>'),
+  "cach-dung": SVGI('<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"/>'),
   "huong-dan": SVGI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/>'),
   faq: SVGI('<path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5L7 20.5v-4H6a2 2 0 0 1-2-2z"/><path d="M9.8 8.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 14.4h.01"/>'),
+  privacy: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
   search: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
   login: SVGI('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H4"/>'),
   "gop-y": SVGI('<path d="M20.5 15a2 2 0 0 1-2 2H8l-4.5 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>'),
   palette: SVGI('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7h2.1A4.3 4.3 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/>'),
   download: SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   speak: SVGI('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>'),
-  check: SVGI('<path d="m5 12.5 4.5 4.5L19 7.5"/>')
+  check: SVGI('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  sacWhat: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M9 9l6 6M15 9l-6 6"/>'),
+  sacCheck: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="m8.5 11 1.8 1.8 3.2-3.4"/>'),
+  sacOff: SVGI('<rect x="3" y="7.5" width="18" height="9" rx="4.5"/><circle cx="7.5" cy="12" r="2"/>'),
+  gWin: SVGI('<rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M3.5 9h17M12 9v8M8 20.5h8"/>'),
+  gMac: SVGI('<rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19l-1.6-4H4.1z"/>'),
+  gLinux: SVGI('<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 14.5h4"/>'),
+  gSteps: SVGI('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01"/>'),
+  gHash: SVGI('<path d="M9.5 4 8 20M16 4l-1.5 16M4.5 9h16M3.5 15h16"/>'),
+  gTerm: SVGI('<path d="m5 8 4 4-4 4"/><path d="M12 17h7"/>'),
+  gSign: SVGI('<path d="M5 20h14"/><path d="M6 16.5 15.5 7l2.5 2.5L8.5 19H6z"/><path d="m14 8.5 2.5 2.5"/>'),
+  sacCare: SVGI('<path d="M12 3.5 21 19H3z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/>')
 };
+// Tiêu đề kèm symbol tròn nét mảnh (hướng dẫn cài)
+const sh = (tag, ic, text, id, cls) => `<${tag}${id ? ` id="${id}"` : ""} class="sh${cls ? " " + cls : ""}"><span class="sac-sym">${MI[ic]}</span><span>${esc(text)}</span></${tag}>`;
 const ICON = {
   down:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow:'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -50,7 +65,7 @@ const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
-  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp"},
+  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Điều khoản"},
   navLogin:"Đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Quý vị đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
@@ -59,10 +74,10 @@ vi:{
     st:{total:"Kho kinh: {n} bài", grp:"{g}: {n} bài", pending:"Đang chờ sửa: {n} bài", done:"Đã sửa xong: {n} bài", sTotal:"bài kinh", sPending:"chờ sửa", sDone:"đã xong"},
     about:[
       ["DhammaWare là gì","DhammaWare là sáng kiến chung, nơi gom các ứng dụng phục vụ việc học tiếng Pāli và kinh điển. Mỗi ứng dụng làm một việc riêng, nhưng cùng theo một cách làm: văn bản, tri thức và dữ liệu được trình bày chính xác, đúng với nguồn, ghi rõ lấy từ đâu để người đọc tự kiểm lại. Chỗ nào còn chưa chắc, hoặc các nguồn ghi khác nhau, thì ghi rõ ra, không chọn thay người đọc."],
-      ["Những việc không làm","Không viết thêm nội dung riêng, không bình giải, không đưa lời khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
+      ["Những việc không làm","Chỉ trình bày nguồn, không thêm nội dung riêng, không bình giải hay khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
       ["Cách làm","Trang web tĩnh, công nghệ đơn giản, ít tốn kém để có thể dùng được lâu dài. Không quảng cáo. Trí tuệ nhân tạo chỉ giúp những việc kỹ thuật; mọi nội dung đều có người kiểm trước khi đăng."],
       ["Các thành viên",""],
-      ["Miễn phí","Mọi thứ được trao tặng theo tinh thần dāna: không thu phí, không kêu gọi đóng góp tiền."]
+      ["Miễn phí","Mọi thứ được trao tặng theo tinh thần dāna, không thu phí."]
     ],
     members:[
       ["DhammaPāṭha","Kinh Nikāya bản Việt qua nhiều lần sao chép còn mang lỗi nhỏ: chữ Pāli viết sai, tên người và địa danh mỗi nơi một kiểu. DhammaPāṭha rà soát những lỗi ấy và trả chữ về đúng, giữ nguyên lời người dịch. Kinh được xếp theo đúng cấu trúc, đọc Pāli và Việt song song. Tìm theo bài, đoạn, từ: đang phát triển."],
@@ -73,10 +88,18 @@ vi:{
     tree:[["Kinh Tạng · Sutta","Nikāya",1],["Trường Bộ · Dīgha Nikāya","34 bài",2],["Trung Bộ · Majjhima Nikāya","152 bài",2],["Tương Ưng · Saṃyutta Nikāya","›",2],["Tăng Chi · Aṅguttara Nikāya","›",2],["Tiểu Bộ · Khuddaka Nikāya","›",2]],
     recentT:"Đọc gần đây", recentNone:"Chưa có bài nào", dptIntro:"Giới thiệu DhammaPāṭha",
     recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
-    dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng", dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
+    dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng",
+    dlAll:"Phần mềm của DhammaWare", dlAllLead:"Mỗi thành viên một mục. Bấm vào tên để mở; thành viên đang phát triển chưa có bản tải.",
+    sj:{sub:"Ứng dụng giám sát và chẩn đoán máy tính", p1:"Sampajañña – “như nó đang là” – là ứng dụng giám sát và chẩn đoán máy tính, lấy cảm hứng từ khái niệm năm uẩn trong Phật học. Ứng dụng không chỉ bày ra những chỉ số rời rạc: nó gom và diễn giải tình trạng của máy thành các nhóm có quan hệ với nhau, để quý vị nhìn thấy bức tranh chung, hiểu được máy đang thế nào và nhận ra khi có điều bất thường.",
+      whyH:"Vì sao lại là Sampajañña?", whyLead:"", why:[["sam-","trọn vẹn, đúng đắn"],["pa-","làm rõ, cụ thể"],["ñā / jānāti","biết, nhận biết, hiểu"]],
+      whyEnd:"Ghép lại, sampajañña không chỉ là “biết”, mà là biết một cách trọn vẹn và rõ ràng, hiểu đúng bản chất của điều đang diễn ra.", p2:"Ứng dụng đang được xây dựng, chưa có bản tải. Dự kiến chạy trên Windows 10 trở lên và macOS 10.13 trở lên.",
+      now:[["cpu","b","Cho biết máy đang thế nào: bộ xử lý, bộ nhớ, ổ đĩa và nhiệt độ"],["battery","g","Chăm sóc pin: độ chai, lịch sử sức chứa, hướng dẫn hiệu chuẩn và mẹo giữ pin bền"],["apps","b","Chỉ ra ứng dụng nào đang làm máy nặng và nóng"],["bell","o","Nhắc đúng lúc khi máy nóng, pin chai, ổ gần đầy hay RAM đầy"],["shield","g","Số liệu ở lại trên máy, không cần tài khoản"]],
+      nowH:"Ứng dụng làm được gì", statH:"Tình trạng", devH:"Đang phát triển",
+      dev:[["five","p","Tổng quan tình trạng máy theo năm nhóm"],["broom","o","Dọn tệp tạm, có liệt kê rõ và cho hoàn tác"],["mic","b","Đo độ ồn của môi trường để chọn giờ hành thiền, chỉ khi quý vị bật"]]},
+    dlMembers:[["dhammakey","DhammaKey","Bộ gõ đa ngôn ngữ, đa nền tảng","ok"],["sampajanna","Sampajañña","Ứng dụng giám sát và chẩn đoán máy tính","dev"]], dkNow:"hiện có cho Windows; macOS (Beta); Linux (Beta)", dkLinks:"Thông tin tải về và mã băm",
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
-  sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
+  sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "cach-dung":"Cách dùng", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
   st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
@@ -228,6 +251,7 @@ vi:{
   dlLead:"Miễn phí, không quảng cáo, không cần tài khoản.",
   instT:"Hướng dẫn cài đặt",
   instLink:"Hướng dẫn cài đặt và kiểm tra tệp",
+  useLink:"Cách dùng, từng phím",
   vtLink:"Kết quả quét VirusTotal",
   instIntro:[
     "Bộ cài DhammaKey chưa có chữ ký số. DhammaKey là phần mềm trao tặng theo tinh thần dāna, nên chưa dùng chứng thư số phải trả phí hằng năm.",
@@ -253,6 +277,13 @@ vi:{
     "Bấm nút \"Vẫn chạy\" vừa hiện ra.",
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
     "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
+  ],
+  instSacT:"Nếu Windows 11 không cho mở bộ cài và không có nút \"Vẫn chạy\"",
+  instSac:[
+    "Trên một số máy Windows 11, tính năng Smart App Control có thể đang bật. Tính năng này chặn phần mềm chưa có chữ ký số hợp lệ, và theo Microsoft hiện chưa có cách cho phép riêng từng ứng dụng. Khi đó khung cảnh báo không có \"Thông tin thêm\" hay \"Vẫn chạy\". Đây không phải lỗi của tệp tải về.",
+    "Để biết có đúng Smart App Control đã chặn không: mở Bảo mật Windows (Windows Security) > Virus & threat protection > Protection history, xem có mục ghi Smart App Control hoặc Blocked app vào đúng lúc vừa mở bộ cài. Cũng có thể mở Bảo mật Windows > App & browser control > Smart App Control settings để xem tính năng đang ở chế độ On, Evaluation hay Off.",
+    "DhammaKey hiện chưa có chữ ký số, nên theo mô tả của Microsoft sẽ chưa cài được khi Smart App Control còn bật. Nếu quý vị chọn tắt nó để cài, các bước là: mở Bảo mật Windows > App & browser control > Smart App Control settings, chọn Off. Khi tắt, Windows vẫn có thể hiện cảnh báo SmartScreen; lúc ấy chọn \"Thông tin thêm\" rồi \"Vẫn chạy\" như phần trên.",
+    "Xin lưu ý: Smart App Control bảo vệ cả máy chứ không riêng DhammaKey, nên tắt là quý vị tự quyết định và tự chịu trách nhiệm; chỉ tải bộ cài từ dhammaware.org và kiểm tra SHA-256 như hướng dẫn trên. Theo Microsoft, trên các bản Windows 11 gần đây có thể bật lại Smart App Control mà không cần cài lại Windows, còn bản cũ hơn thì không; quý vị nên kiểm tra mục Smart App Control settings của máy mình trước khi tắt. DhammaKey sẽ có chữ ký số khi có điều kiện; đến lúc đó không cần tắt gì nữa. Nếu gặp khó khăn, xin cho biết qua feedback@dhammaware.org."
   ],
   instSafe:"Chỉ làm như trên với tệp tải từ dhammaware.org. Tệp DhammaKey từ nơi khác có thể đã bị sửa đổi.",
   instWinT:"Windows (Intel, AMD và chip ARM)",
@@ -299,6 +330,7 @@ vi:{
     "Chuyển Việt ↔ Anh: Ctrl+Shift+Cách. Pāli: Ctrl+Shift+P. Bảng điều khiển: chạy dhammakey-settings."
   ],
   instLinuxRm:"Gỡ cài đặt: chạy bash uninstall.sh trong thư mục DhammaKey (cài đặt của quý vị ở ~/.config/dhammakey được giữ lại).",
+  g:{"t": "Hướng dẫn sử dụng DhammaKey", "lead": "Từng bước, từng phím. Chọn hệ điều hành của máy quý vị: mỗi hệ có phím riêng. Trong hướng dẫn, dấu + nghĩa là giữ phím trước rồi bấm phím sau.", "pick": "Hệ điều hành", "plats": {"windows": "Windows", "macos": "macOS", "linux": "Linux"}, "beta": "Beta", "h": ["Cài đặt", "Bắt đầu gõ tiếng Việt", "Gõ Pāli, cách 1: giữ phím {ALTT} rồi bấm chữ", "Gõ Pāli, cách 2: chế độ Velthuis", "Việc nên biết"], "seeInst": "Cảnh báo khi mở bộ cài, kiểm mã SHA-256 và cách gỡ lỗi: xem Hướng dẫn cài đặt", "see": "Xem bảng", "typeT": "Cách bấm", "wordT": "Từ cần gõ", "resT": "Kết quả", "w1Lead": "Cách này hợp khi đang gõ tiếng Việt mà thỉnh thoảng cần một chữ Pāli. Không phải chuyển kiểu gõ. Các từ như buddha, majjhima không bị biến thành chữ Việt.", "w1Steps": ["Kiểm biểu tượng DhammaKey: đang ở kiểu gõ tiếng Việt (chữ Vi).", "Gõ phần đầu của từ như bình thường. Ví dụ muốn gõ nibbāna thì gõ {k:n i b b}.", "Giữ phím {ALT}, bấm {k:a}, rồi thả cả hai. Màn hình ra ā: nibbā.", "Gõ tiếp {k:n a}. Được nibbāna."], "w1Cap": "Thêm {SHIFT} để ra chữ hoa: {ALT}+{SHIFT}+{k:a} ra Ā.", "w1KeysT": "Phím nào ra chữ nào (giữ {ALT} rồi bấm)", "w1Ex": [["nibbāna", "{k:n i b b} · {ALT}+{k:a} · {k:n a}"], ["Saṅgha", "{k:S a} · {ALT}+{k:k} · {k:g h a}"], ["paṭicca", "{k:p a} · {ALT}+{k:t} · {k:i c c a}"], ["Tathāgata", "{k:T a t h} · {ALT}+{k:a} · {k:g a t a}"], ["ñāṇa", "{ALT}+{k:j} · {ALT}+{k:a} · {ALT}+{k:n} · {k:a}"], ["Ānanda", "{ALT}+{SHIFT}+{k:a} · {k:n a n d a}"]], "w1Note": "ṅ ra bằng {ALT}+{k:k}, không phải g.", "w2Lead": "Cách này hợp khi gõ cả đoạn Pāli. Bật chế độ rồi gõ liền, không phải giữ phím nào. Chế độ này theo cách viết Velthuis, kiểu quen dùng để gõ Pāli bằng chữ thường.", "w2Steps": ["Bấm {C}+{SHIFT}+{k:P}. Biểu tượng đổi sang chữ Pā: đang ở chế độ Pāli.", "Gõ theo bảng dưới đây. Nguyên âm dài gõ đôi: aa ra ā, ii ra ī, uu ra ū. Dấu chấm đứng trước chữ cho chữ có chấm dưới: .t ra ṭ, .d ra ḍ, .n ra ṇ, .m ra ṃ.", "Gõ cả đoạn như bình thường.", "Xong thì bấm {C}+{SHIFT}+{k:P} một lần nữa để về kiểu gõ cũ."], "w2KeysT": "Bảng gõ Velthuis", "w2Ex": [["nibbāna", "{k:n i b b a a n a}"], ["Saṅgha", "{k:s a \" n g h a}"], ["paṭicca", "{k:p a . t i c c a}"], ["ñāṇa", "{k:~ n a a . n a}"], ["evaṃ me sutaṃ", "{k:e v a . m} {k:m e} {k:s u t a . m}"], ["ṭhāna", "{k:. t h a a n a}"]], "w2Note": "Muốn viết ṁ thay cho ṃ: mục “Pāli và Sanskrit” của Bảng điều khiển.", "vi": {"telex": "Telex", "vni": "VNI"}, "startT": "Ví dụ gõ “Việt Nam”", "startEx": [["Telex", "{k:V i e e t j} {k:N a m}"], ["VNI", "{k:V i e 6 t 5} {k:N a m}"]], "common": ["Muốn bật hoặc tắt gõ tiếng Việt: {C}+{SHIFT}+{k:Cách}. Bấm lần nữa để trở lại.", "Khi gõ vào ô mật khẩu, DhammaKey tự tắt gõ dấu: phím nào ra chữ nấy."], "tbl": ["Phím", "Ra chữ"], "plat": {"windows": {"alt": "Alt phải", "C": "Ctrl", "setup": ["Vào trang Tải về, bấm nút tải cho Windows.", "Mở tệp cài vừa tải. Nếu hiện khung xanh “Windows đã bảo vệ máy tính của quý vị”, bấm “Thông tin thêm”, rồi bấm “Vẫn chạy”.", "Làm theo các bước trên màn hình: Welcome và License, Install, Finish.", "Cài xong, ở khay hệ thống (góc dưới bên phải) có phím ṃ của DhammaKey, mang chữ Vi."], "start": ["Bấm vào nơi muốn gõ, ví dụ Notepad hoặc Word.", "Nhìn biểu tượng DhammaKey ở khay hệ thống: chữ Vi là đang gõ tiếng Việt, EN là gõ tiếng Anh, Pā là chế độ Pāli.", "Bấm trái vào biểu tượng để bật hoặc tắt. Bấm phải để chọn kiểu gõ Telex, VNI hoặc VIQR.", "Gõ thử theo ví dụ dưới đây."], "more": ["Cũng có thể tắt nhanh bằng {C}+{k:`} (phím nằm trên phím Tab).", "Gỡ cài đặt: mở Cài đặt (Settings) của Windows → Ứng dụng (Apps), chọn DhammaKey → Gỡ cài đặt (Uninstall)."], "w1Extra": "Nếu máy không có phím Alt phải, dùng cách 2."}, "macos": {"alt": "Option ⌥", "C": "Control", "setup": ["Vào trang Tải về, tải tệp .dmg đúng với chip của máy (menu Apple → Giới thiệu về máy Mac này).", "Mở tệp .dmg, bấm đúp vào bộ cài .pkg. Bấm “Tiếp tục”, đồng ý giấy phép, bấm “Cài đặt”.", "Nhập mật khẩu đăng nhập máy khi được hỏi.", "Cài xong, DhammaKey tự thêm vào nguồn nhập. Biểu tượng hiện trên thanh menu, phía trên bên phải. Nếu chưa thấy, đăng xuất rồi đăng nhập lại."], "start": ["Bấm vào nơi muốn gõ, ví dụ Ghi chú (Notes) hoặc Pages.", "Bấm vào biểu tượng DhammaKey trên thanh menu để chọn Telex, VNI, VIQR hoặc Pāli.", "Bật hoặc tắt gõ tiếng Việt bằng {C}+{SHIFT}+{k:Cách} (⌃ ⇧ Cách). Bàn phím Mỹ cũng dùng được {C}+{k:`}.", "Gõ thử theo ví dụ dưới đây."], "more": ["Bàn phím Nhật (JIS) không có Option phải. DhammaKey nhận cả Option trái và Option phải, nên bàn phím nào cũng dùng được cách 1.", "Option + n, i, u là phím đặc biệt của macOS (gõ chữ có dấu). DhammaKey đã tự xử lý nên vẫn ra đúng ṇ ī ū.", "Cửa sổ dòng lệnh (Terminal, iTerm…) và ô mật khẩu tự tắt gõ dấu.", "Gỡ cài đặt: mở lại tệp .dmg, bấm đúp “Go cai dat DhammaKey” và nhập mật khẩu."], "w1Extra": "Dùng Option trái hoặc Option phải đều được."}, "linux": {"alt": "Alt phải (AltGr)", "C": "Ctrl", "setup": ["Vào trang Tải về, tải tệp .tar.gz rồi giải nén. Máy cần có IBus và Qt 5.", "Mở thư mục DhammaKey, bấm đúp cai-dat.sh. Trình cài hỏi mật khẩu quản trị một lần, chỉ để đặt hai tệp nhỏ cho IBus.", "Đăng xuất rồi đăng nhập lại.", "Nếu chưa thấy DhammaKey: Cài đặt → Bàn phím → Nguồn nhập → Thêm → Tiếng Việt → DhammaKey."], "start": ["Chọn DhammaKey làm nguồn nhập đang dùng (như bước cuối ở mục Cài đặt).", "Bấm vào nơi muốn gõ, ví dụ một trình soạn thảo văn bản.", "Bật hoặc tắt gõ tiếng Việt bằng {C}+{SHIFT}+{k:Cách}. {C}+{k:`} cũng được.", "Gõ thử theo ví dụ dưới đây. Mở Bảng điều khiển: chạy dhammakey-settings."], "more": ["IBus không phân biệt Alt trái và Alt phải, nên DhammaKey theo dõi phím Alt phải (AltGr). Nếu bàn phím không có phím này, hoặc phím ấy đã được gán việc khác, hãy dùng cách 2.", "Ô mật khẩu, PIN, địa chỉ web, email, số, điện thoại và cửa sổ dòng lệnh tự tắt gõ dấu theo loại ô mà IBus báo.", "Gỡ cài đặt: chạy bash uninstall.sh trong thư mục DhammaKey (cài đặt ở ~/.config/dhammakey được giữ lại)."], "w1Extra": "Dùng phím Alt bên phải (AltGr)."}}},
   dlFor:"Tải về",
   platSoon:"Đang phát triển",
   stage:"Giai đoạn",
@@ -390,18 +422,18 @@ vi:{
     helpT:"Chưa thấy câu trả lời?", helpP:"Câu hỏi gửi về sẽ được trả lời và, nếu nhiều người cùng hỏi, thêm vào trang này."},
   ab:{h:"Về DhammaWare",
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để người đọc có thể tự kiểm lại.",
-    facts:[["Miễn phí","Không thu phí, không kêu gọi tiền"],["Ghi rõ nguồn","Mỗi bài ghi chỗ đã lấy"],["Không quảng cáo","Không bán dữ liệu"],["Song ngữ","Tiếng Việt và tiếng Anh"]],
+    facts:[["Miễn phí","Không thu và không kêu gọi đóng góp"],["Ghi rõ nguồn","Mỗi bài ghi chỗ đã lấy"],["Không quảng cáo","Không bán dữ liệu"],["Song ngữ","Tiếng Việt và tiếng Anh"]],
     appsH:"Các ứng dụng", appsSub:"Mỗi ứng dụng làm một việc riêng, cùng theo một cách làm.", now:"Đang có", dev:"Đang phát triển", open:"Mở",
     dpt:{d:"Rà soát chữ Pāli trong kinh Nikāya bản Việt", now:[st => `Bản đọc thử: ${st.total.toLocaleString("vi")} bài, bản dịch HT Thích Minh Châu`, "Pāli và Việt đặt song song từng đoạn", "Rà soát cùng tình nguyện viên: tự đăng ký, qua bài thử là vào việc"], dev:["Công cụ rà lỗi đầy đủ", "Tìm theo bài, đoạn, từ"]},
     sadda:{d:"Mỗi ngày một từ Pāli", now:["Cách đọc, nghĩa và câu kinh có từ ấy", "Một mục từ mới mỗi ngày"], dev:["Danh sách từ riêng và ôn tập", "Mở đúng đoạn kinh trong DhammaPāṭha"]},
     dk:{d:"Bộ gõ tiếng Việt, Pāli và Sanskrit", dev:["Các nền tảng khác"]}, beta:"Beta", and:" và ",
     prinH:"Cách làm",
     prin:[["Đúng với nguồn","Văn bản, tri thức và dữ liệu được trình bày đúng như nguồn, ghi rõ lấy từ đâu. Chỗ chưa chắc, hoặc các nguồn ghi khác nhau, thì ghi rõ ra, không chọn thay người đọc."],
-      ["Không thêm lời riêng","Không viết thêm nội dung riêng, không bình giải, không đưa lời khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
+      ["Không thêm lời riêng","Chỉ trình bày nguồn, không thêm nội dung riêng, không bình giải hay khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
       ["Giản dị, lâu dài","Trang web tĩnh, công nghệ đơn giản, ít tốn kém để dùng được lâu. Trí tuệ nhân tạo chỉ giúp việc kỹ thuật; mọi nội dung có người kiểm trước khi đăng."]],
     freeH:"Miễn phí và giấy phép",
-    dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna: không thu phí, không kêu gọi đóng góp tiền."],["Phần mềm","Miễn phí cho mọi người; không được bán lại."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
-    nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Chính sách & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
+    dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna, không thu phí."],["Phần mềm","Miễn phí cho mọi người, dùng phi thương mại."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
+    nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Bảo mật & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
   dwFaqLead:"Những câu hỏi thường gặp về DhammaWare và các phần của nó. Phần nào chưa có, xin được ghi rõ là đang phát triển.",
   dptRead:"Mục lục Trường Bộ (bản đọc thử)",
   dptGuide:"Hướng dẫn sử dụng DhammaPāṭha, từng bước",
@@ -409,7 +441,7 @@ vi:{
   helpTitle:"Hướng dẫn và hỏi đáp",
   faq:[
     ["Cài đặt DhammaKey thế nào?",["Vào trang <a href=\"#tai-ve\">Tải về</a>, tải tệp cài cho Windows.","Mở tệp vừa tải và làm theo các bước trên màn hình. Nếu Windows hiện cảnh báo, xem <a href=\"#huong-dan-cai\">Hướng dẫn cài đặt</a>.","Cài xong, biểu tượng phím màu măng cụt hiện ở khay hệ thống (góc dưới bên phải). DhammaKey tự bật mỗi khi mở máy; có thể tắt việc này trong Bảng điều khiển."]],
-    ["Chuyển giữa tiếng Việt và Pāli thế nào?",["Không cần chuyển: đang gõ tiếng Việt, giữ <kbd>Alt phải</kbd> và bấm phím để ra chữ Pāli, ví dụ <kbd>Alt phải</kbd>+<kbd>a</kbd> ra ā, <kbd>Alt phải</kbd>+<kbd>k</kbd> ra ṅ. Thêm <kbd>Shift</kbd> để ra chữ hoa.","Muốn gõ cả đoạn Pāli theo kiểu Velthuis (aa → ā, .t → ṭ), bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Bấm lần nữa để trở lại.","Bấm trái biểu tượng ở khay hệ thống để bật/tắt; bấm phải để chọn kiểu gõ. <kbd>Ctrl</kbd>+<kbd>`</kbd> tắt nhanh để gõ tiếng Anh."]],
+    ["Chuyển giữa tiếng Việt và Pāli thế nào?",["Không cần chuyển: đang gõ tiếng Việt, giữ <kbd>Alt phải</kbd> và bấm phím để ra chữ Pāli, ví dụ <kbd>Alt phải</kbd>+<kbd>a</kbd> ra ā, <kbd>Alt phải</kbd>+<kbd>k</kbd> ra ṅ. Thêm <kbd>Shift</kbd> để ra chữ hoa.","Muốn gõ cả đoạn Pāli theo kiểu Velthuis (aa → ā, .t → ṭ), bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Bấm lần nữa để trở lại.","Từng phím, theo từng hệ điều hành: xem <a href=\"#cach-dung\">Cách dùng</a>.","Bấm trái biểu tượng ở khay hệ thống để bật/tắt; bấm phải để chọn kiểu gõ. <kbd>Ctrl</kbd>+<kbd>`</kbd> tắt nhanh để gõ tiếng Anh."]],
     ["Chuyển giữa gõ tiếng Việt và gõ tiếng Anh thế nào?",["Bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Cách</kbd> (trên macOS là <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Cách</kbd>); bấm lại để về tiếng Việt. <kbd>Ctrl</kbd>+<kbd>`</kbd> cũng được.","Biểu tượng ở khay hoặc thanh menu đổi chữ V thành E để báo đang gõ tiếng Anh."]],
     ["Gõ ra chữ sai, dấu bị lặp hai lần?",["Thường là do một bộ gõ tiếng Việt khác cũng đang chạy. Khi gặp trường hợp này, biểu tượng DhammaKey chuyển sang màu đỏ và DhammaKey đề nghị tắt bộ gõ kia.","Hãy đồng ý tắt, hoặc tự thoát bộ gõ kia. Mục “Bộ gõ khác” trong Bảng điều khiển cũng giúp việc này."]],
     ["Gõ “buddha” có bị biến thành chữ có dấu không?",["Không. DhammaKey kiểm tra chính tả: từ không phải tiếng Việt được giữ nguyên các phím đã gõ, nên buddha, majjhima, vipassanā vẫn đúng."]],
@@ -451,7 +483,7 @@ vi:{
   scripts:[["ā","La-tinh (Pāli)"],["ध","Devanāgarī"],["ဓ","Miến Điện"],["ธ","Thái"],["ධ","Sinhala"],["法","Hán"],["법","Hàn"],["ダ","Nhật"]],
 
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
-  legalShort:"Chính sách bảo mật & Điều khoản",
+  legalShort:"Bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
   legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 06/12/2026",
   legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản tình nguyện viên DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4). Sửa đổi 06/12/2026: ứng dụng Sampajañña và Hub (mục 3A), có hiệu lực từ khi Sampajañña được phát hành.",
@@ -480,8 +512,8 @@ vi:{
       "Phần này áp dụng từ khi Sampajañña được phát hành; hiện ứng dụng còn đang được xây dựng.",
       ["Số đo ở lại trên máy:", "Sampajañña xem nhiệt độ, RAM, CPU, pin, ổ đĩa và độ ồn ngay trên máy của người dùng. Các số đo này không được gửi đi đâu và DhammaWare không nhận được chúng."],
       ["Micro chỉ để đo độ ồn:", "Khi người dùng bấm đo, ứng dụng chỉ lấy một con số mức ồn (đơn vị dB) mỗi phút. Ứng dụng không ghi âm, không lưu tiếng nói hay âm thanh, và không gửi gì ra ngoài. Việc theo dõi lâu (30 phút, 3 giờ hoặc 24 giờ, để tìm giờ yên tĩnh hợp với hành thiền) chỉ chạy khi người dùng tự chọn, hiện rõ trên màn hình và tự tắt khi hết thời gian; con số được giữ trên máy và xoá được bất cứ lúc nào."],
-      ["Hub:", "Hub nối các ứng dụng của DhammaWare trên cùng một máy để chúng dùng thông tin chung với nhau. Nếu người dùng để bật mục \"Báo trạng thái cho Hub\", Hub nhận bản tóm tắt sức khoẻ máy, cảnh báo và việc bảo trì, kể cả khi ứng dụng chạy nền. Bản tóm tắt này ở lại trên máy; người dùng tắt được trong Cài đặt."],
-      ["Kết nối mạng:", "Ngoài việc kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm) và tải bộ cài, Hub lấy từ dhammaware.org văn bản chính sách chung để gửi tới các ứng dụng trong máy. Hub không gửi số đo, nội dung gõ hay thông tin cá nhân nào lên mạng. Người dùng tắt được việc tự kiểm tra bản mới trong Cài đặt."]]],
+      ["Hub:", "Hub nối các ứng dụng của DhammaWare trên cùng một máy. Sampajañña ghi một tệp trạng thái nhỏ vào thư mục chung của DhammaWare trên máy (mức tổng quát tốt, cần xem hoặc nóng, và các cảnh báo đang có) để Hub hiện lên cho người dùng. Tệp này ở lại trên máy, không được gửi đi đâu."],
+      ["Kết nối mạng:", "Sampajañña chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm) và tải bộ cài của bản mới; ở bản chưa phát hành, việc kiểm tra này còn tắt. Mỗi lần kiểm tra chỉ kèm nhãn gồm tên ứng dụng, số phiên bản và cách kiểm (tự động hay do người dùng bấm). Ứng dụng không gửi số đo, nội dung gõ hay thông tin cá nhân nào lên mạng. Người dùng tắt được việc tự kiểm tra bản mới trong Cài đặt."]]],
     ["4. Tình nguyện viên DhammaPāṭha",[
       ["Không vô danh:", "Đọc kinh không cần tài khoản. Muốn gửi một chỗ sửa, dù chỉ một chữ, cần có tài khoản tình nguyện viên; chỗ sửa vô danh không được nhận. Lý do: chỗ sửa được chấp nhận sẽ trở thành một phần của bản kinh công khai, nên cần truy nguyên được ai đã sửa và dựa trên điều gì."],
       ["Cách tham gia:", "Tự đăng ký: đăng nhập, chọn tên hiển thị, làm bài thử ngắn rồi nhận việc. Người đã tham gia vẫn mời được người khác."],
@@ -505,7 +537,7 @@ vi:{
       ["Nội dung và tài liệu:", "Tài liệu, bài viết và tài nguyên ngôn ngữ trên website được cấp phép theo Creative Commons BY-NC-ND 4.0: được chia sẻ lại cho mục đích học tập và hoằng pháp, ghi rõ nguồn www.dhammaware.org, giữ nguyên nội dung, không dùng vào mục đích thương mại. Nội dung trích dẫn của tác giả khác giữ nguyên giấy phép và quyền của tác giả đó."],
       ["DhammaPāṭha:", "Văn bản Pāli và bản dịch tiếng Việt của Hòa thượng Thích Minh Châu lấy từ SuttaCentral; mỗi bài ghi rõ nguồn kèm liên kết và tên người dịch. DhammaWare không dịch lại và không sửa ý dịch; việc rà soát chỉ sửa chữ Pāli viết sai, lỗi mã chữ và lỗi chính tả."],
       ["DhammaSadda:", "Mỗi mục từ ghi nguồn ngay tại mục từ. Nguồn được dùng: từ điển PTS, Digital Pāḷi Dictionary (DPD), Tam Tạng Pāḷi bản Chaṭṭha Saṅgāyana (VRI, tipitaka.org), SuttaCentral (bản Anh của Bhikkhu Sujato, CC0) và Kaccāyana-vyākaraṇa (ngữ pháp). Mục từ nào dùng nghĩa từ DPD thì phát hành theo CC BY-NC-SA 4.0 như DPD, và ghi rõ tại mục từ ấy."],
-      ["Tên và logo:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ là nhãn hiệu của DhammaWare. Các giấy phép trên không cho phép dùng tên, logo này cho sản phẩm khác, hoặc theo cách khiến người khác hiểu nhầm là sản phẩm chính thức của DhammaWare."]]],
+      ["Tên và logo:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ là thành viên thuộc DhammaWare. Các giấy phép trên không cho phép dùng tên, logo này cho sản phẩm khác, hoặc theo cách khiến người khác hiểu nhầm là sản phẩm chính thức của DhammaWare."]]],
     ["7. Liên kết đến bên thứ ba",[
       "Website có đường dẫn tới các nguồn bên ngoài (ví dụ SuttaCentral, tipitaka.org). Nội dung, chính sách bảo mật và điều khoản của các trang ấy do chính các trang ấy quy định."]],
     ["8. Từ chối trách nhiệm",[
@@ -517,13 +549,13 @@ vi:{
       ["Góp ý, báo lỗi, rút khỏi tình nguyện viên, yêu cầu mã nguồn Qt:", "feedback@dhammaware.org"],
       ["Báo lỗ hổng bảo mật:", "security@dhammaware.org"]]]
   ],
-  foot:{tag:"Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", tm:"DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ thuộc về DhammaWare.", dana:"Mọi phần mềm phát hành theo tinh thần dāna: miễn phí, không quảng cáo, không cần tài khoản."}
+  foot:{tag:"Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", dana:"Mọi phần mềm phát hành theo tinh thần dāna: miễn phí, không quảng cáo, không cần tài khoản."}
 },
 
 en:{
   skipT:"Skip to content",
   skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
-  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ"},
+  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Terms"},
   navLogin:"Sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
   pt:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
@@ -532,10 +564,10 @@ en:{
     st:{total:"Library: {n} suttas", grp:"{g}: {n} suttas", pending:"Awaiting review: {n} suttas", done:"Reviewed: {n} suttas", sTotal:"suttas", sPending:"awaiting", sDone:"reviewed"},
     about:[
       ["What DhammaWare is","DhammaWare is a shared initiative that gathers apps for learning Pāli and its texts. Each app does its own job, but all follow one way of working: texts, knowledge and data presented accurately and faithful to their sources, with the source named so readers can check it. Where something is uncertain, or sources disagree, this is stated rather than decided for the reader."],
-      ["What DhammaWare does not do","No content of its own, no commentary, no advice on practice. Understanding and practice belong to each person."],
+      ["What DhammaWare does not do","Sources only: no content of its own, no commentary or advice on practice. Understanding and practice belong to each person."],
       ["How","Static pages and simple, low-cost technology, built to last. No ads. AI helps only with technical work; people check all content before it is published."],
       ["Members",""],
-      ["Free","Everything is given in the spirit of dāna: no fees, no requests for money."]
+      ["Free","Everything is given in the spirit of dāna, free of charge."]
     ],
     members:[
       ["DhammaPāṭha","Vietnamese editions of the Nikāyas, copied many times, still carry small errors: misspelled Pāli words, and names of people and places written differently from place to place. DhammaPāṭha reviews those errors and restores the correct letters, keeping the translator's words. Texts are arranged in their proper structure, with Pāli and Vietnamese side by side. Search by sutta, passage or word: in development."],
@@ -546,10 +578,18 @@ en:{
     tree:[["Sutta Piṭaka","Nikāya",1],["Dīgha Nikāya","34 suttas",2],["Majjhima Nikāya","152 suttas",2],["Saṃyutta Nikāya","›",2],["Aṅguttara Nikāya","›",2],["Khuddaka Nikāya","›",2]],
     recentT:"Recently read", recentNone:"Nothing yet", dptIntro:"About DhammaPāṭha",
     recT:"The version for your device", recFor:"Download DhammaKey for", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
-    dkDesc:"Multilingual, multi-platform keyboard", dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
+    dkDesc:"Multilingual, multi-platform keyboard",
+    dlAll:"DhammaWare software", dlAllLead:"One entry for each member. Select a name to open it; members still in development have no download yet.",
+    sj:{sub:"An app that monitors and diagnoses the computer", p1:"Sampajañña – “as it is” – is an app that monitors and diagnoses the computer, inspired by the five aggregates in Buddhist teaching. It does not just show loose figures: it gathers and interprets the machine’s condition as groups that relate to one another, so you can see the whole picture, understand how the computer is doing, and notice when something is off.",
+      whyH:"Why Sampajañña?", whyLead:"", why:[["sam-","complete, right"],["pa-","making clear and specific"],["ñā / jānāti","to know, to be aware, to understand"]],
+      whyEnd:"Together, sampajañña is not only “knowing” but knowing completely and clearly, rightly understanding the nature of what is happening.", p2:"The app is being built and has no download yet. It is planned for Windows 10 and later and macOS 10.13 and later.",
+      now:[["cpu","b","Shows how the computer is doing: processor, memory, disk and temperature"],["battery","g","Looks after the battery: wear, capacity history, calibration guide and tips for a longer life"],["apps","b","Points out which apps are making the computer heavy and hot"],["bell","o","Reminds you in good time about heat, a worn battery, a nearly full disk or full RAM"],["shield","g","Data stays on the computer, no account needed"]],
+      nowH:"What the app does", statH:"Status", devH:"In development",
+      dev:[["five","p","Overview of the computer’s condition in five groups"],["broom","o","Clean temporary files, with a clear list and undo"],["mic","b","Measure ambient noise to choose a time to meditate, only when you turn it on"]]},
+    dlMembers:[["dhammakey","DhammaKey","Multilingual, multi-platform keyboard","ok"],["sampajanna","Sampajañña","An app that monitors and diagnoses the computer","dev"]], dkNow:"available for Windows; macOS (Beta); Linux (Beta)", dkLinks:"Download details and checksum",
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
-  sub:{dhammakey:"Overview", "tai-ve":"Download", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
+  sub:{dhammakey:"Overview", "tai-ve":"Download", "cach-dung":"How to use", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
   st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", soon:"Coming", current:"Current release", next:"Next"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
@@ -699,6 +739,7 @@ en:{
   dlLead:"Free, no ads, no account needed.",
   instT:"Installation guide",
   instLink:"Installation guide and file check",
+  useLink:"How to use, key by key",
   vtLink:"VirusTotal scan result",
   instIntro:[
     "The DhammaKey installer is not yet digitally signed. DhammaKey is offered freely in the spirit of dāna, so it does not use a code-signing certificate that must be paid for every year.",
@@ -724,6 +765,13 @@ en:{
     "Click the \"Run anyway\" button that appears.",
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
     "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
+  ],
+  instSacT:"If Windows 11 will not open the installer and shows no \"Run anyway\" button",
+  instSac:[
+    "On some Windows 11 computers, Smart App Control may be turned on. It blocks software that has no valid digital signature, and Microsoft states that there is currently no way to allow a single app. In that case the warning box has no \"More info\" or \"Run anyway\". This is not a fault in the downloaded file.",
+    "To check that Smart App Control is the cause: open Windows Security > Virus & threat protection > Protection history, and look for an entry named Smart App Control or Blocked app at the time you opened the installer. You can also open Windows Security > App & browser control > Smart App Control settings to see whether it is On, in Evaluation, or Off.",
+    "DhammaKey is not yet digitally signed, so, as Microsoft describes it, it cannot be installed while Smart App Control is on. If you choose to turn it off in order to install, the steps are: open Windows Security > App & browser control > Smart App Control settings and select Off. With it off, Windows may still show a SmartScreen warning; then choose \"More info\" and \"Run anyway\" as described above.",
+    "Please note that Smart App Control protects the whole computer, not only DhammaKey, so turning it off is your own decision and responsibility; download the installer only from dhammaware.org and check its SHA-256 as described above. According to Microsoft, on recent Windows 11 builds Smart App Control can be turned back on without reinstalling Windows, while older builds cannot; please check the Smart App Control settings on your computer before turning it off. DhammaKey will be digitally signed when circumstances allow, and then nothing needs to be turned off. If you run into difficulty, please let us know at feedback@dhammaware.org."
   ],
   instSafe:"Only do this for files downloaded from dhammaware.org. A DhammaKey file from anywhere else may have been altered.",
   instWinT:"Windows (Intel, AMD and ARM chips)",
@@ -770,6 +818,7 @@ en:{
     "Switch Vietnamese ↔ English: Ctrl+Shift+Space. Pāli: Ctrl+Shift+P. Control panel: run dhammakey-settings."
   ],
   instLinuxRm:"Uninstall: run bash uninstall.sh in the DhammaKey folder (your settings in ~/.config/dhammakey are kept).",
+  g:{"t": "How to use DhammaKey", "lead": "Step by step, key by key. Choose your operating system: each one has its own keys. In this guide, a + means hold the first key and press the next.", "pick": "Operating system", "plats": {"windows": "Windows", "macos": "macOS", "linux": "Linux"}, "beta": "Beta", "h": ["Installing", "Typing Vietnamese", "Typing Pāli, way 1: hold {ALTT} and press a letter", "Typing Pāli, way 2: Velthuis mode", "Good to know"], "seeInst": "Warnings when opening the installer, SHA-256 check and troubleshooting: see the Installation guide", "see": "See table", "typeT": "Keys to press", "wordT": "Word to type", "resT": "Result", "w1Lead": "This suits typing Vietnamese with an occasional Pāli letter. You do not switch typing mode. Words such as buddha and majjhima are not turned into Vietnamese.", "w1Steps": ["Check the DhammaKey icon: it should be in Vietnamese mode (Vi).", "Type the start of the word as usual. For nibbāna, type {k:n i b b}.", "Hold {ALT}, press {k:a}, then release both. ā appears: nibbā.", "Keep typing {k:n a}. You get nibbāna."], "w1Cap": "Add {SHIFT} for a capital: {ALT}+{SHIFT}+{k:a} gives Ā.", "w1KeysT": "Which key gives which letter (hold {ALT}, then press)", "w1Ex": [["nibbāna", "{k:n i b b} · {ALT}+{k:a} · {k:n a}"], ["Saṅgha", "{k:S a} · {ALT}+{k:k} · {k:g h a}"], ["paṭicca", "{k:p a} · {ALT}+{k:t} · {k:i c c a}"], ["Tathāgata", "{k:T a t h} · {ALT}+{k:a} · {k:g a t a}"], ["ñāṇa", "{ALT}+{k:j} · {ALT}+{k:a} · {ALT}+{k:n} · {k:a}"], ["Ānanda", "{ALT}+{SHIFT}+{k:a} · {k:n a n d a}"]], "w1Note": "ṅ is {ALT}+{k:k}, not g.", "w2Lead": "This suits typing whole passages of Pāli. Turn the mode on and type straight through, with no key to hold. It follows the Velthuis convention, a common way to type Pāli with plain letters.", "w2Steps": ["Press {C}+{SHIFT}+{k:P}. The icon changes to Pā: you are in Pāli mode.", "Type by the table below. Long vowels are doubled: aa gives ā, ii gives ī, uu gives ū. A dot before a letter gives a dot below: .t gives ṭ, .d gives ḍ, .n gives ṇ, .m gives ṃ.", "Type the whole passage as usual.", "When done, press {C}+{SHIFT}+{k:P} again to go back to your previous mode."], "w2KeysT": "Velthuis typing table", "w2Ex": [["nibbāna", "{k:n i b b a a n a}"], ["Saṅgha", "{k:s a \" n g h a}"], ["paṭicca", "{k:p a . t i c c a}"], ["ñāṇa", "{k:~ n a a . n a}"], ["evaṃ me sutaṃ", "{k:e v a . m} {k:m e} {k:s u t a . m}"], ["ṭhāna", "{k:. t h a a n a}"]], "w2Note": "To write ṁ instead of ṃ: the “Pāli and Sanskrit” page of the Control Panel.", "vi": {"telex": "Telex", "vni": "VNI"}, "startT": "Example: typing “Việt Nam”", "startEx": [["Telex", "{k:V i e e t j} {k:N a m}"], ["VNI", "{k:V i e 6 t 5} {k:N a m}"]], "common": ["To turn Vietnamese typing on or off: {C}+{SHIFT}+{k:Space}. Press again to return.", "In a password field DhammaKey turns accent typing off: each key gives its own letter."], "tbl": ["Keys", "Letter"], "plat": {"windows": {"alt": "Right Alt", "C": "Ctrl", "setup": ["Go to the Download page and press the button for Windows.", "Open the installer you downloaded. If a blue box says “Windows protected your PC”, press “More info”, then “Run anyway”.", "Follow the steps on screen: Welcome and License, Install, Finish.", "When done, the notification area (bottom right) shows the DhammaKey ṃ key, marked Vi."], "start": ["Click where you want to type, for example Notepad or Word.", "Look at the DhammaKey icon in the notification area: Vi means Vietnamese typing, EN English, Pā Pāli mode.", "Left-click the icon to turn typing on or off. Right-click to choose Telex, VNI or VIQR.", "Try the example below."], "more": ["You can also switch off quickly with {C}+{k:`} (the key above Tab).", "Uninstall: open Windows Settings → Apps, choose DhammaKey → Uninstall."], "w1Extra": "If your keyboard has no right Alt key, use way 2."}, "macos": {"alt": "Option ⌥", "C": "Control", "setup": ["Go to the Download page and get the .dmg file for your Mac’s chip (Apple menu → About This Mac).", "Open the .dmg and double-click the .pkg installer. Press Continue, accept the licence, press Install.", "Enter your Mac login password when asked.", "When done, DhammaKey adds itself to your input sources. Its icon appears in the menu bar at the top right. If you do not see it, log out and back in."], "start": ["Click where you want to type, for example Notes or Pages.", "Click the DhammaKey icon in the menu bar to choose Telex, VNI, VIQR or Pāli.", "Turn Vietnamese typing on or off with {C}+{SHIFT}+{k:Space} (⌃ ⇧ Space). On a US keyboard {C}+{k:`} also works.", "Try the example below."], "more": ["Japanese (JIS) keyboards have no right Option key. DhammaKey accepts both left and right Option, so way 1 works on any keyboard.", "Option + n, i, u are special keys in macOS (they start accented letters). DhammaKey handles this, so you still get ṇ ī ū.", "Command-line windows (Terminal, iTerm…) and password fields turn accent typing off automatically.", "Uninstall: open the .dmg again, double-click “Go cai dat DhammaKey” and enter your password."], "w1Extra": "Either the left or the right Option key works."}, "linux": {"alt": "Right Alt (AltGr)", "C": "Ctrl", "setup": ["Go to the Download page, get the .tar.gz file and unpack it. IBus and Qt 5 are required.", "Open the DhammaKey folder and double-click cai-dat.sh. The installer asks for the administrator password once, only to place two small files for IBus.", "Log out and log back in.", "If you do not see DhammaKey: Settings → Keyboard → Input Sources → Add → Vietnamese → DhammaKey."], "start": ["Choose DhammaKey as your current input source (the last step under Installing).", "Click where you want to type, for example a text editor.", "Turn Vietnamese typing on or off with {C}+{SHIFT}+{k:Space}. {C}+{k:`} also works.", "Try the example below. To open the Control Panel, run dhammakey-settings."], "more": ["IBus cannot tell left Alt from right Alt, so DhammaKey watches the right Alt key (AltGr). If your keyboard has no such key, or it is assigned to something else, use way 2.", "Password, PIN, web address, email, number and phone fields, and terminal windows turn accent typing off, according to the field type IBus reports.", "Uninstall: run bash uninstall.sh in the DhammaKey folder (your settings in ~/.config/dhammakey are kept)."], "w1Extra": "Use the Alt key on the right (AltGr)."}}},
   dlFor:"Download",
   platSoon:"In development",
   stage:"Stage",
@@ -856,17 +905,17 @@ en:{
     helpT:"Can't find an answer?", helpP:"Questions sent in are answered and, when many people ask the same thing, added to this page."},
   ab:{h:"About DhammaWare",
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so readers can check it for themselves.",
-    facts:[["Free","No fees, no requests for money"],["Sources named","Each text says where it came from"],["No ads","No sale of data"],["Bilingual","Vietnamese and English"]],
+    facts:[["Free","No fees and no requests for donations"],["Sources named","Each text says where it came from"],["No ads","No sale of data"],["Bilingual","Vietnamese and English"]],
     appsH:"Apps", appsSub:"Each app does one job; all follow the same way of working.", now:"Available", dev:"In development", open:"Open",
     dpt:{d:"Checking the Pāli in the Vietnamese Nikāyas", now:[st => `Sample reader: ${st.total.toLocaleString("en")} suttas, translation by Ven. Thích Minh Châu`, "Pāli and Vietnamese side by side, passage by passage", "Review with volunteers: sign up, pass a short test, start"], dev:["The full error-checking tool", "Search by sutta, passage or word"]},
     sadda:{d:"One Pāli word a day", now:["Pronunciation, meaning and a passage that uses the word", "A new entry every day"], dev:["Personal word lists and review", "Links to the passage in DhammaPāṭha"]},
     dk:{d:"An input method for Vietnamese, Pāli and Sanskrit", dev:["Other platforms"]}, beta:"Beta", and:" and ",
     prinH:"How it works",
     prin:[["Faithful to the source","Texts, knowledge and data are presented as the sources give them, with the source named. Where something is uncertain, or sources disagree, this is stated rather than decided for the reader."],
-      ["Nothing added","No content of its own, no commentary, no advice on practice. Understanding and practice belong to each person."],
+      ["Nothing added","Sources only: no content of its own, no commentary or advice on practice. Understanding and practice belong to each person."],
       ["Simple, built to last","Static pages and simple, low-cost technology. AI helps only with technical work; every text is checked by a person before it is published."]],
     freeH:"Free, and licences",
-    dl:[["Spirit","Everything is given in the spirit of dāna: no fees, no requests for money."],["Software","Free for everyone; resale is not allowed."],["Source code","Public, under the PolyForm Noncommercial 1.0.0 licence."],["Content","CC BY-NC-ND 4.0; some DhammaSadda entries carry their source's own licence."]],
+    dl:[["Spirit","Everything is given in the spirit of dāna, free of charge."],["Software","Free for everyone, for non-commercial use."],["Source code","Public, under the PolyForm Noncommercial 1.0.0 licence."],["Content","CC BY-NC-ND 4.0; some DhammaSadda entries carry their source's own licence."]],
     nextH:"Next", next:[["FAQ","Common questions"],["Privacy & Terms","How information is handled"],["Contact","contact@dhammaware.org"]]},
   dwFaqLead:"Common questions about DhammaWare and its parts. Anything not yet available is clearly marked as in development.",
   dptRead:"Contents: Dīgha Nikāya (sample reader, Vietnamese page)",
@@ -943,8 +992,8 @@ en:{
       "This section applies from the time Sampajañña is released; the app is still under development.",
       ["Readings stay on the device:", "Sampajañña looks at temperature, RAM, CPU, battery, disk and noise level on the user's own computer. These readings are not sent anywhere, and DhammaWare does not receive them."],
       ["The microphone is used only to measure noise:", "When the user chooses to measure, the app takes just one noise-level figure (in dB) per minute. It does not record, does not keep speech or any sound, and sends nothing out. Longer monitoring (30 minutes, 3 hours or 24 hours, to find quiet hours suited to meditation) runs only when the user chooses it, is clearly shown on screen, and stops by itself when the time is up; the figures stay on the device and can be deleted at any time."],
-      ["The Hub:", "The Hub connects the DhammaWare apps on the same computer so that they can share common information. If \"Report status to the Hub\" is left on, the Hub receives a summary of machine health, alerts and maintenance, even while the app runs in the background. This summary stays on the device; the user can turn it off in Settings."],
-      ["Network connections:", "Besides checking for a new version (reading https://dhammaware.org/update/latest.json and its signature file) and downloading the installer, the Hub fetches the common policy text from dhammaware.org to pass on to the apps on the computer. The Hub sends no readings, typed content or personal information over the network. The automatic check for new versions can be turned off in Settings."]]],
+      ["The Hub:", "The Hub connects the DhammaWare apps on the same computer. Sampajañña writes one small status file to the shared DhammaWare folder on the computer (an overall level of good, needs attention or hot, and the alerts that are active) so that the Hub can show it to the user. This file stays on the device and is not sent anywhere."],
+      ["Network connections:", "Sampajañña connects to the network only to check for a new version (by reading https://dhammaware.org/update/latest.json and its signature file) and to download the installer of a new version; in a version that has not been released, this check is still switched off. Each check carries only a label made of the app name, the version number and how the check began (automatic or started by the user). The app sends no readings, typed content or personal information over the network. The automatic check for new versions can be turned off in Settings."]]],
     ["4. DhammaPāṭha volunteers",[
       ["Not anonymous:", "Reading needs no account. To submit a correction, even of a single letter, a volunteer account is needed; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it needs to be possible to trace who made it and on what basis."],
       ["How to take part:", "Self-registration: sign in, choose a display name, complete a short test, then receive work. Existing volunteers can still invite others."],
@@ -968,7 +1017,7 @@ en:{
       ["Content and materials:", "Documents, articles and language resources on this website are licensed under Creative Commons BY-NC-ND 4.0: they may be shared for study and teaching, crediting www.dhammaware.org, unchanged and not for commercial use. Material quoted from other authors keeps its own licence and rights."],
       ["DhammaPāṭha:", "The Pāli text and the Vietnamese translation by Venerable Thích Minh Châu are taken from SuttaCentral; each sutta names its source with a link and the translator. DhammaWare does not retranslate or change the translator's meaning; checking corrects only misspelt Pāli, encoding faults and typing errors."],
       ["DhammaSadda:", "Each entry credits its sources on the entry itself. Sources used: the PTS dictionary, the Digital Pāḷi Dictionary (DPD), the Pāḷi Tipiṭaka in the Chaṭṭha Saṅgāyana edition (VRI, tipitaka.org), SuttaCentral (Bhikkhu Sujato's English translation, CC0) and the Kaccāyana-vyākaraṇa (grammar). Entries that use meanings from DPD are released under CC BY-NC-SA 4.0, like DPD, as noted on the entry."],
-      ["Names and logos:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ are trademarks of DhammaWare. These licences do not permit using these names or logos for other products, or in any way that suggests an official DhammaWare product."]]],
+      ["Names and logos:", "DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ are members of DhammaWare. These licences do not permit using these names or logos for other products, or in any way that suggests an official DhammaWare product."]]],
     ["7. Links to third parties",[
       "The website links to outside sources (for example SuttaCentral and tipitaka.org). Those sites are responsible for their own content, privacy policies and terms."]],
     ["8. Disclaimer",[
@@ -980,7 +1029,7 @@ en:{
       ["Feedback, error reports, leaving the volunteer programme, requests for Qt source code:", "feedback@dhammaware.org"],
       ["Security vulnerabilities:", "security@dhammaware.org"]]]
   ],
-  foot:{tag:"Small, simple apps for people learning Pāli and its texts.", tm:"DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ belong to DhammaWare.", dana:"All software is released in the spirit of dāna: free, no ads, no account needed."}
+  foot:{tag:"Small, simple apps for people learning Pāli and its texts.", dana:"All software is released in the spirit of dāna: free, no ads, no account needed."}
 }
 };
 const MIN_OS = [["Windows","7 SP1"],["macOS","10.13"],["Linux","Ubuntu 14.04, CentOS 7"],["Android","5.0"],["iOS","15"]];
@@ -1053,6 +1102,7 @@ function detectOS(){
   return "";
 }
 const MY_OS = detectOS();
+const guidePlat = () => ({Windows:"windows", macOS:"macos", Linux:"linux"})[MY_OS] || "windows";
 // Chip của máy: "arm64" | "x64" | "" (không biết). Chrome/Edge có userAgentData; Safari trên Mac không nói chip nên
 // đoán qua tên card đồ hoạ (Apple GPU = Apple Silicon). Firefox trên Windows luôn báo x64: coi là x64, có ghi "đoán".
 function detectArchSync(){
@@ -1153,16 +1203,31 @@ function vPortal(pane){
     <p class="plink"><a href="#dhammapatha-gioi-thieu">${esc(p.dptIntro)} ›</a></p>
     <p class="plink"><a href="/dpt/">${esc(t.dptRead)} ›</a></p>
     <p class="plink"><a href="/dpt/huong-dan/">${esc(t.dptGuide)} ›</a></p>`;
-  const dl = `<div class="dk-card">
-      ${lockup("dk-logo")}
-      <p class="dk-desc">${esc(p.dkDesc)}</p>
+  // Mỗi thành viên một mục thu gọn, bấm thì mở (Sư dặn 06/12/2026). Thêm thành viên: thêm một dòng vào dlMembers (VI và EN)
+  // Logo từng thành viên ở đầu mục (Sư dặn 06/12/2026: không để mất logo); không có logo thì dùng tên chữ
+  const LOGO = {dhammakey:["assets/dhammakey-logo.svg","assets/dhammakey-logo-dark.svg"], sampajanna:["assets/sampajanna-logo.svg","assets/sampajanna-logo-dark.svg"]};
+  const memLogo = (id, n) => LOGO[id] ? `<img class="only-light dl-logo" src="${LOGO[id][0]}" alt="${esc(n)}"><img class="only-dark dl-logo" src="${LOGO[id][1]}" alt="${esc(n)}">` : `<b>${esc(n)}</b>`;
+  const mem = id => { const [, n, d, st] = p.dlMembers.find(m => m[0] === id);
+    return `<details class="dk-card dl-md" id="dk-${id}"><summary><span class="dl-t">${memLogo(id, n)}<span>${esc(d)}</span></span>${tag(st)}<svg class="dl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dl-body">`; };
+  const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${mem("dhammakey")}
       <div class="dk-more" style="border-top:0;margin-top:0;padding-top:0">${t.introShort.slice(0,2).map(x => `<p>${esc(x)}</p>`).join("")}</div>
       <h3 class="dk-h">${esc(p.recT)}</h3>
       <div id="dk-rec" class="btns">${recHtml()}</div>
       <h3 class="dk-h">${esc(p.recAll)}</h3>
       ${dkList()}
       <div class="dk-more"><p class="plink"><a href="#tai-ve">${esc(p.dkLinks)}</a> · <a href="#huong-dan-cai">${esc(t.instT)}</a> · <a href="#dhammakey">${esc(t.sub.dhammakey)}</a> · <a href="#co-gi-moi">${esc(t.sub["co-gi-moi"])}</a> · <a href="#lo-trinh">${esc(t.sub["lo-trinh"])}</a></p></div>
-    </div>`;
+    </div></details>`;
+  // Thẻ giới thiệu thành viên đang phát triển (Sư duyệt mẫu 06/12/2026); màu trang trí theo GitHub
+  const SJI = {cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M10 10h4v4h-4z"/>',mem:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h.01M11 12h.01M15 12h.01M6 16v3M10 16v3M14 16v3M18 16v3"/>',disk:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',temp:'<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v7"/>',battery:'<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 12h6"/>',five:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/>',broom:'<path d="M14 4l6 6M12 8l4 4-5 8H4l2-3-1-4zM8 14l3 3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',lotus:'<path d="M12 5c2 2.5 2.5 6 0 10-2.5-4-2-7.5 0-10zM4 9c3 0 6 2 8 6-3.5 1-7-.5-8-6zM20 9c-3 0-6 2-8 6 3.5 1 7-.5 8-6zM6 19h12"/>',apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',chart:'<path d="M4 4v16h16M8 15l3-4 3 2 5-6"/>',palette:'<path d="M12 4a8 8 0 1 0 0 16c1.5 0 2-1 1.5-2-.5-1 0-2 1.5-2H17a3 3 0 0 0 3-3c0-4-3.6-9-8-9zM8 11h.01M11 8h.01M15 9h.01"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.5 7.5l3.3 3M17.5 7.5l-3.3 3M12 15v3"/>'};
+  const sjRow = ([ic, c, txt]) => `<li><span class="sj-i ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${SJI[ic]}</svg></span><span>${esc(txt)}</span></li>`;
+  const sj = p.sj, sjCard = `${mem("sampajanna")}<p>${esc(sj.p1)}</p>
+      <h3 class="dk-h">${esc(sj.whyH)}</h3>
+      <ul class="sj-why">${sj.why.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join("")}</ul>
+      <p>${esc(sj.whyEnd)}</p>
+      <h3 class="dk-h">${esc(sj.nowH)}</h3><ul class="sj-list one">${sj.now.map(sjRow).join("")}</ul>
+      <h3 class="dk-h">${esc(sj.devH)}</h3><ul class="sj-list one">${sj.dev.map(sjRow).join("")}</ul>
+      <h3 class="dk-h">${esc(sj.statH)}</h3><p>${esc(sj.p2)}</p>
+    </div></details>`;
   return `
   <section class="portal">
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></h1>
@@ -1176,7 +1241,7 @@ function vPortal(pane){
     </div>`}
     <div class="pane${pane==="about"?" show":""}"><div class="accs">${about}</div><p class="plink"><a href="${PAGE_OF("faq")}">${esc(t.dwFaqNav)} ›</a></p></div>
     <div class="pane${pane==="dpt"?" show":""}">${dpt}</div>
-    <div class="pane${pane==="download"?" show":""}">${dl}</div>
+    <div class="pane${pane==="download"?" show":""}">${dl}${sjCard}</div>
   </section>`;
 }
 
@@ -1347,7 +1412,7 @@ function macCard(){
     <h2>${ICON.mac} macOS ${(isBeta("dhammakey-mac-x64", x) || isBeta("dhammakey-mac-arm64", a)) ? tag("beta", t.macTest) : tag("ok")}</h2>
     ${parts.map(([b, l], i) => `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(l)}</h3>${buildFacts(b, i === 0 ? t.reqMac : "")}<div class="btns">${buildBtn(b, t.dlFor, ICON.mac, MY_OS === "macOS")}</div>`).join("")}
     <p class="note" style="margin-top:14px">${esc(t.macNote)}</p>
-    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a></p>
+    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-macos">${esc(t.useLink)} →</a></p>
   </div>`;
 }
 function linuxCard(){
@@ -1358,7 +1423,7 @@ function linuxCard(){
     <h2>${ICON.linux || ""} Linux ${(isBeta("dhammakey-linux-x64", x) || isBeta("dhammakey-linux-arm64", a)) ? tag("beta", t.macTest) : tag("ok")}</h2>
     ${parts.map(([b, l], i) => `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(l)}</h3>${buildFacts(b, i === 0 ? t.reqLinux : "")}<div class="btns">${buildBtn(b, t.dlFor, ICON.linux || "", MY_OS === "Linux")}</div>`).join("")}
     <p class="note" style="margin-top:14px">${esc(t.linuxNote)}</p>
-    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a></p>
+    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-linux">${esc(t.useLink)} →</a></p>
   </div>`;
 }
 function winArmBlock(){
@@ -1385,7 +1450,7 @@ function vDownload(){
           ${DL_TOTAL != null ? `<dt>${esc(t.fDl)}</dt><dd>${fmtN(DL_TOTAL)}</dd>` : ""}
         </dl>
         <div class="btns">${storeButton()}${dlButton(true)}</div>
-        <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a>${S.virustotal ? `<a href="${esc(S.virustotal)}" target="_blank" rel="noopener">${esc(t.vtLink)} ↗</a>` : ""}</p>
+        <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-windows">${esc(t.useLink)} →</a>${S.virustotal ? `<a href="${esc(S.virustotal)}" target="_blank" rel="noopener">${esc(t.vtLink)} ↗</a>` : ""}</p>
         ${S.storeUrl ? `<p class="note" style="margin-top:10px">${esc(t.dlDirect)}</p>` : ""}
         ${winArmBlock()}
         <p class="note" style="margin-top:14px">${esc(t.dlNote040)}</p>
@@ -1407,12 +1472,12 @@ function vDownload(){
 // Phần hướng dẫn cài macOS (ẩn khi macPaused)
 function macGuide(){
   return `
-    <h2 id="cai-macos">${esc(t.instMacT)}</h2>
+    ${sh("h2","gMac",t.instMacT,"cai-macos")}
     ${t.instMacIntro.map(p => `<p>${esc(p)}</p>`).join("")}
-    <p class="note">${esc(t.instMacKey)}</p>
-    <h3>${esc(t.instMacStepsT)}</h3>
+    <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instMacKey)}</p></div></div>
+    ${sh("h3","gSteps",t.instMacStepsT)}
     <ol class="steps">${t.instMacSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-    <h3>${esc(t.instMacLineT)}</h3>
+    ${sh("h3","gTerm",t.instMacLineT)}
     <p>${esc(t.instMacLine)}</p><pre class="cmd">curl -fsSL https://dhammaware.org/install-mac.sh | bash</pre>
     <p>${esc(t.instMacCheck)}</p><pre class="cmd">shasum -a 256</pre>
     <p>${esc(t.instMacUpd)}</p>
@@ -1423,25 +1488,28 @@ function vInstall(){
   return prodHead("tai-ve") + `
   <section class="terms" style="padding-top:20px">
     <h1>${esc(t.instT)}</h1>
-    <h2>${esc(t.instWinT)}</h2>
+    ${sh("h2","gWin",t.instWinT)}
     ${t.instIntro.map(p => `<p>${esc(p)}</p>`).join("")}
-    <h3>${esc(t.instStepsT)}</h3>
+    ${sh("h3","gSteps",t.instStepsT)}
     <ol class="steps">${t.instSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     <p>${esc(t.instWinArm)}</p>
-    <h3>${esc(t.instCheckT)}</h3>
+    ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
+    <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
+    <p><a href="#cach-dung-windows">${esc(t.useLink)} →</a></p>
+    ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
       <li>${esc(t.instCheck[1])}<pre class="cmd">certutil -hashfile ${esc(file)} SHA256</pre></li>
       <li>${esc(t.instCheck[2])}</li>
     </ol>
     ${S.macPaused ? `<h2 id="cai-macos">macOS</h2><p>${esc(t.pt.recMacWait)}</p>` : macGuide()}
-    ${linuxCard() ? `<h2 id="cai-linux">${esc(t.instLinuxT)}</h2>
+    ${linuxCard() ? `${sh("h2","gLinux",t.instLinuxT,"cai-linux")}
     <p>${esc(t.instLinuxIntro)}</p>
     <ol class="steps">${t.instLinuxSteps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <pre class="cmd">tar -xzf ${esc((DKB()["dhammakey-linux-x64"] || DKB()["dhammakey-linux-arm64"]).file)}\ncd DhammaKey &amp;&amp; bash install.sh</pre>
     <p>${esc(t.instLinuxRm)}</p>` : ""}
-    <p class="note" style="margin-top:18px">${esc(t.instSafe)}</p>
-    <h2>${esc(t.instWhyT)}</h2>
+    <div class="sac-list"><div class="sac-row care"><span class="sac-sym">${MI.sacCare}</span><p class="note" style="margin:0">${esc(t.instSafe)}</p></div></div>
+    ${sh("h2","gSign",t.instWhyT)}
     ${t.instWhy.map(p => `<p>${esc(p)}</p>`).join("")}
     <p style="margin-top:18px"><a href="#tai-ve">← ${esc(t.sub["tai-ve"])}</a></p>
   </section>`;
@@ -1529,6 +1597,52 @@ function vHelp(){
   return prodHead("huong-dan") + `
   <section style="padding-top:20px">
     <div class="faq">${t.faq.map(([q,a],i) => `<details ${i===0?"open":""}><summary>${esc(q)}</summary><div class="ans">${a.length>1 ? `<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>` : `<p>${a[0]}</p>`}</div></details>`).join("")}</div>
+  </section>`;
+}
+
+/* Hướng dẫn dùng DhammaKey, từng phím, tách theo hệ điều hành (Sư giao 06/12/2026). Chữ ở T.vi.g / T.en.g.
+   Cách 1: giữ Alt phải (Option trên macOS, AltGr trên Linux) rồi bấm chữ. Cách 2: chế độ Velthuis, Ctrl+Shift+P. */
+const GD_PLATS = ["windows","macos","linux"];
+const GD_ALT = [["a i u","ā ī ū"],["m","ṃ"],["n k j","ṇ ṅ ñ"],["t d l","ṭ ḍ ḷ"],["s c r h","ṣ ś ṛ ḥ"]];
+const GD_VEL = [["aa ii uu","ā ī ū"],[".m .n \"n ~n","ṃ ṇ ṅ ñ"],[".t .d .l","ṭ ḍ ḷ"],[".s \"s .r .rr .ll .h","ṣ ś ṛ ṝ ḹ ḥ"]];
+function vGuide(plat){
+  const g = t.g, p = g.plat[plat];
+  const kb = x => x.split(" ").map(c => `<kbd>${esc(c)}</kbd>`).join(" ");
+  const alt = `<kbd>${esc(p.alt)}</kbd>`;
+  const f = x => x.replace(/\{ALTT\}/g, esc(p.alt)).replace(/\{ALT\}/g, alt).replace(/\{C\}/g, `<kbd>${esc(p.C)}</kbd>`)
+    .replace(/\{SHIFT\}/g, "<kbd>Shift</kbd>").replace(/\{k:([^}]+)\}/g, (m, k) => kb(k));
+  const ol = a => `<ol class="steps">${a.map(x => `<li>${f(x)}</li>`).join("")}</ol>`;
+  const tbl = (rows, pre) => `<div class="tbl"><table class="keys"><thead><tr><th>${esc(g.tbl[0])}</th><th>${esc(g.tbl[1])}</th></tr></thead><tbody>${rows.map(([k, o]) => `<tr><td>${pre ? alt + " + " : ""}${kb(k)}</td><td class="out">${esc(o)}</td></tr>`).join("")}</tbody></table></div>`;
+  const ex = rows => `<div class="tbl"><table class="keys"><thead><tr><th>${esc(g.wordT)}</th><th>${esc(g.typeT)}</th></tr></thead><tbody>${rows.map(([w, k]) => `<tr><td class="out">${esc(w)}</td><td>${f(k)}</td></tr>`).join("")}</tbody></table></div>`;
+  const beta = plat !== "windows" ? ` ${tag("beta", g.beta)}` : "";
+  const pills = `<nav class="gd-pick" aria-label="${esc(g.pick)}">${GD_PLATS.map(k => `<a href="#cach-dung-${k}" ${k === plat ? 'aria-current="page"' : ""}>${ICON[{windows:"win",macos:"mac",linux:"linux"}[k]]}${esc(g.plats[k])}</a>`).join("")}</nav>`;
+  const H = i => f(g.h[i]).replace(/<\/?kbd>/g, "");
+  return prodHead("cach-dung") + `
+  <section class="terms gd" style="padding-top:20px">
+    <h1>${esc(g.t)}</h1>
+    <p class="note">${esc(g.lead)}</p>
+    ${pills}
+    ${sh("h2","gSteps",`1. ${H(0)}`)}${beta}
+    ${ol(p.setup)}
+    <p><a href="#huong-dan-cai">${esc(g.seeInst)} →</a></p>
+    ${sh("h2","speak",`2. ${H(1)}`)}
+    ${ol(p.start)}
+    <h3>${esc(g.startT)}</h3>${ex(g.startEx)}
+    ${g.common.map(x => `<p>${f(x)}</p>`).join("")}
+    ${sh("h2","check",`3. ${H(2)}`,"pali-1")}
+    <p>${esc(g.w1Lead)} ${esc(p.w1Extra)}</p>
+    ${ol(g.w1Steps)}
+    <p>${f(g.w1Cap)} ${f(g.w1Note)}</p>
+    <h3>${f(g.w1KeysT).replace(/<\/?kbd>/g, "")}</h3>${tbl(GD_ALT, true)}
+    ${ex(g.w1Ex)}
+    ${sh("h2","check",`4. ${H(3)}`,"pali-2")}
+    <p>${esc(g.w2Lead)}</p>
+    ${ol(g.w2Steps)}
+    <h3>${esc(g.w2KeysT)}</h3>${tbl(GD_VEL, false)}
+    ${ex(g.w2Ex)}
+    <p>${esc(g.w2Note)}</p>
+    ${sh("h2","sacCare",`5. ${H(4)}`)}
+    <ul>${p.more.map(x => `<li>${f(x)}</li>`).join("")}</ul>
   </section>`;
 }
 
@@ -1658,12 +1772,25 @@ function legalBlock(b){
   // Mỗi mục là một khối thẳng lề trái: tiêu đề đậm + lời; ý phụ (nếu có) là danh sách thụt vào một nấc.
   return `<div class="ti"><p>${lead ? `<b>${esc(lead)}</b> ` : ""}${esc(text)}</p>${sub ? `<ul>${sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
 }
+/* Biểu tượng nét mảnh, một màu nhạt, cho tiêu đề mục của văn bản pháp lý (theo thứ tự mục 1–10, Việt và Anh giống nhau) */
+const LEGAL_ICONS = [
+  '<path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.4-3.6-8.5S9.6 6.1 12 3.500z"/>',
+  '<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"/>',
+  '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.5-3.2 3-5 6-5s5.5 1.8 6 5M16 5.500a3 3 0 0 1 0 6M18 14.200c1.7.6 2.8 2.2 3 4.8"/>',
+  '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-5.5-4-5.5-1.500S9 9 12 9zM12 9c1.5-4 5.5-4 5.5-1.500S15 9 12 9z"/>',
+  '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.500h5"/>',
+  '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.700l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.800h.01"/>',
+  '<path d="M20 12a8 8 0 1 1-2.5-5.800M20 4v4.500h-4.5"/>',
+  '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+];
 function vLegal(){
   return `
   <section class="terms">
     <h1>${esc(t.legalT)}</h1>
     <div class="legal-meta"><p>${esc(t.legalScope)}</p><p>${esc(t.legalFrom)}</p></div>
-    ${t.legal.map(([h, blocks]) => `${h ? `<h2>${esc(h)}</h2>` : ""}${blocks.map(legalBlock).join("")}`).join("")}
+    ${t.legal.map(([h, blocks], i) => `${h ? `<h2>${LEGAL_ICONS[i-1] ? `<svg class="lg-i" viewBox="0 0 24 24" aria-hidden="true">${LEGAL_ICONS[i-1]}</svg>` : ""}${esc(h)}</h2>` : ""}${blocks.map(legalBlock).join("")}`).join("")}
     <p><button type="button" class="btn" data-consent>${esc(t.legalConsent)}</button></p>
     <div class="legal-meta legal-history"><p>${esc(t.legalHistory)}</p></div>
   </section>`;
@@ -1698,7 +1825,7 @@ function loadAnalytics(){
 }
 
 /* ============ ĐIỀU HƯỚNG ============ */
-const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap"};
+const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap", privacy:"bao-mat"};
 // Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Mục #hoi-dap, #gioi-thieu vẫn mở được cho liên kết cũ.
 const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/hoi-dap/", about: lang==="en" ? "/en/about/" : "/gioi-thieu/"})[k];
 const NAV_HREF = k => PAGE_OF(k) || "#" + ROUTE_OF[k];
@@ -1707,9 +1834,9 @@ const VIEWS = {
   "dhammapatha":[() => vPortal("dpt"),"apps"], "dhammasadda":[() => vPortal("sadda"),"apps"], "phan-mem":[() => vPortal("download"),"download"],
   "dhammapatha-gioi-thieu":[vDpt,"apps"], "bao-mat":[vLegal,"privacy"], "dieu-khoan":[vLegal,"privacy"],
   "dhammakey":[vOverview,"download"], "tai-ve":[vDownload,"download"], "co-gi-moi":[vLog,"download"],
-  "lo-trinh":[vRoad,"download"], "huong-dan":[vHelp,"download"], "huong-dan-cai":[vInstall,"download"], "gop-y":[vFeedback,"download"]
+  "lo-trinh":[vRoad,"download"], "huong-dan":[vHelp,"download"], "huong-dan-cai":[vInstall,"download"], "cach-dung":[() => vGuide(guidePlat()),"download"], "cach-dung-windows":[() => vGuide("windows"),"download"], "cach-dung-macos":[() => vGuide("macos"),"download"], "cach-dung-linux":[() => vGuide("linux"),"download"], "gop-y":[vFeedback,"download"]
 };
-const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="hoi-dap" ? `${t.dwFaqT} · DhammaWare` : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
+const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="hoi-dap" ? `${t.dwFaqT} · DhammaWare` : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h.indexOf("cach-dung")===0 ? `DhammaKey · ${t.sub["cach-dung"]}` : h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
 
 function render(keepScroll){
   let h = location.hash.replace("#","");
@@ -1741,7 +1868,7 @@ function render(keepScroll){
     <p class="f-tag">${esc(t.foot.tag)}</p>
     <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
     <div class="f-icons">${fic.map(([h, n, svg]) => `<a href="${esc(h)}" title="${esc(n)}" aria-label="${esc(n)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${svg}</a>`).join("")}</div>
-    <div class="f-fine">${esc(t.foot.tm)}<br>Copyright © 2026 Ujudhammo</div>`;
+    <div class="f-fine">Copyright © 2026 Ujudhammo</div>`;
   sadWod(); dptStats();
   const pt = $("#ptabs");
   if(pt) pt.addEventListener("click", e => { const b = e.target.closest("[data-os]"); if(!b) return; storeOS = b.dataset.os; render(true); });

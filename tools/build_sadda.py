@@ -22,7 +22,7 @@ L = {
   "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
-  "tm":"DhammaWare™, DhammaPāṭha™, DhammaSadda™ và DhammaKey™ thuộc về DhammaWare.","copy":"Copyright © 2026 Ujudhammo.","legal":"Chính sách & Điều khoản",
+  "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
  "en": {"lang":"en","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
@@ -30,7 +30,7 @@ L = {
   "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
-  "tm":"DhammaWare™, DhammaPāṭha™, DhammaSadda™ and DhammaKey™ belong to DhammaWare.","copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
+  "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
   "ev":{"under_review":"under review","verified":"checked"},"srcname":{"dpd":"DPD"}},
 }
 
@@ -145,13 +145,13 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261206f">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="homebtn" href="/"><span aria-hidden="true">←</span> {t["back"]}</a>
+<a class="homebtn ic" href="/" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span><a href="{idx(lang)}">{t["home"]}</a><span>›</span>{esc(w)}</nav>
 <a class="lang" href="{url(other, e["id"])}" hreflang="{other}" lang="{other}">{t["other"]}</a>
@@ -177,7 +177,7 @@ def page(e, lang, draft):
 <footer class="foot"><div class="wrap">
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">{t["legal"]}</a></p>
 <p>{t["contact"]}</p>
-<p>{t["tm"]} {t["copy"]}</p>
+<p>{t["copy"]}</p>
 </div></footer>
 </body>
 </html>
@@ -220,12 +220,12 @@ def index_page(entries, lang):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261202e">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261206f">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="homebtn" href="/"><span aria-hidden="true">←</span> {t["back"]}</a>
+<a class="homebtn ic" href="/" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span>{t["home"]}</nav>
 <a class="lang" href="{idx(other)}" hreflang="{other}" lang="{other}">{t["other"]}</a>
@@ -239,7 +239,7 @@ def index_page(entries, lang):
 <footer class="foot"><div class="wrap">
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">{t["legal"]}</a></p>
 <p>{t["contact"]}</p>
-<p>{t["tm"]} {t["copy"]}</p>
+<p>{t["copy"]}</p>
 </div></footer>
 </body>
 </html>
