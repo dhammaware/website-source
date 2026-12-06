@@ -88,7 +88,7 @@ vi:{
     recentT:"Đọc gần đây", recentNone:"Chưa có bài nào", dptIntro:"Giới thiệu DhammaPāṭha",
     recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
     dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng",
-    dlAll:"Phần mềm của DhammaWare", dlAllLead:"Mỗi thành viên một thẻ. Thành viên đã có bản tải thì bấm vào thẻ để xuống phần tải; thành viên đang phát triển chưa có bản tải.",
+    dlAll:"Phần mềm của DhammaWare", dlAllLead:"Mỗi thành viên một mục. Bấm vào tên để mở; thành viên đang phát triển chưa có bản tải.",
     sj:{sub:"Ứng dụng theo dõi tình trạng máy tính", p1:"Sampajañña cho quý vị biết máy tính đang ở trạng thái nào. Số liệu được ghi đúng như máy báo, không suy đoán thêm.", p2:"Ứng dụng đang được xây dựng, chưa có bản tải. Dự kiến chạy trên Windows 10 trở lên và macOS 10.13 trở lên.",
       now:[["cpu","b","Bộ xử lý"],["mem","p","Bộ nhớ"],["disk","g","Ổ đĩa"],["temp","o","Nhiệt độ"],["battery","g","Pin"],["hub","b","Kết nối Hub DhammaWare để cập nhật"]],
       devH:"Đang phát triển",
@@ -568,7 +568,7 @@ en:{
     recentT:"Recently read", recentNone:"Nothing yet", dptIntro:"About DhammaPāṭha",
     recT:"The version for your device", recFor:"Download DhammaKey for", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
     dkDesc:"Multilingual, multi-platform keyboard",
-    dlAll:"DhammaWare software", dlAllLead:"One card for each member. If a member has a download, select its card to go to the download section; members still in development have none yet.",
+    dlAll:"DhammaWare software", dlAllLead:"One entry for each member. Select a name to open it; members still in development have no download yet.",
     sj:{sub:"An app that watches the state of the computer", p1:"Sampajañña shows how the computer is doing. Figures are given as the machine reports them, without guesswork.", p2:"The app is being built and has no download yet. It is planned for Windows 10 and later and macOS 10.13 and later.",
       now:[["cpu","b","Processor"],["mem","p","Memory"],["disk","g","Disk"],["temp","o","Temperature"],["battery","g","Battery"],["hub","b","Connects to the DhammaWare Hub for updates"]],
       devH:"In development",
@@ -1181,31 +1181,26 @@ function vPortal(pane){
     <p class="plink"><a href="#dhammapatha-gioi-thieu">${esc(p.dptIntro)} ›</a></p>
     <p class="plink"><a href="/dpt/">${esc(t.dptRead)} ›</a></p>
     <p class="plink"><a href="/dpt/huong-dan/">${esc(t.dptGuide)} ›</a></p>`;
-  // Danh sách thành viên: thêm thành viên mới thì thêm một dòng vào dlMembers (VI và EN)
-  const members = `<div class="dl-members">${p.dlMembers.map(([id, n, d, st]) => {
-    const inner = `<b>${esc(n)}</b><span>${esc(d)}</span>${tag(st)}`;
-    return `<a class="dl-mem${st === "ok" ? "" : " off"}" href="#phan-mem" data-dl-go="dk-${id}">${inner}</a>`;
-  }).join("")}</div>`;
-  const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${members}<div class="dk-card" id="dk-dhammakey">
+  // Mỗi thành viên một mục thu gọn, bấm thì mở (Sư dặn 06/12/2026). Thêm thành viên: thêm một dòng vào dlMembers (VI và EN)
+  const mem = id => { const [, n, d, st] = p.dlMembers.find(m => m[0] === id);
+    return `<details class="dk-card dl-md" id="dk-${id}"><summary><span class="dl-t"><b>${esc(n)}</b><span>${esc(d)}</span></span>${tag(st)}<svg class="dl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dl-body">`; };
+  const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${mem("dhammakey")}
       ${lockup("dk-logo")}
-      <p class="dk-desc">${esc(p.dkDesc)}</p>
       <div class="dk-more" style="border-top:0;margin-top:0;padding-top:0">${t.introShort.slice(0,2).map(x => `<p>${esc(x)}</p>`).join("")}</div>
       <h3 class="dk-h">${esc(p.recT)}</h3>
       <div id="dk-rec" class="btns">${recHtml()}</div>
       <h3 class="dk-h">${esc(p.recAll)}</h3>
       ${dkList()}
       <div class="dk-more"><p class="plink"><a href="#tai-ve">${esc(p.dkLinks)}</a> · <a href="#huong-dan-cai">${esc(t.instT)}</a> · <a href="#dhammakey">${esc(t.sub.dhammakey)}</a> · <a href="#co-gi-moi">${esc(t.sub["co-gi-moi"])}</a> · <a href="#lo-trinh">${esc(t.sub["lo-trinh"])}</a></p></div>
-    </div>`;
+    </div></details>`;
   // Thẻ giới thiệu thành viên đang phát triển (Sư duyệt mẫu 06/12/2026); màu trang trí theo GitHub
   const SJI = {cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M10 10h4v4h-4z"/>',mem:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h.01M11 12h.01M15 12h.01M6 16v3M10 16v3M14 16v3M18 16v3"/>',disk:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',temp:'<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v7"/>',battery:'<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 12h6"/>',five:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/>',broom:'<path d="M14 4l6 6M12 8l4 4-5 8H4l2-3-1-4zM8 14l3 3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',lotus:'<path d="M12 5c2 2.5 2.5 6 0 10-2.5-4-2-7.5 0-10zM4 9c3 0 6 2 8 6-3.5 1-7-.5-8-6zM20 9c-3 0-6 2-8 6 3.5 1 7-.5 8-6zM6 19h12"/>',hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.5 7.5l3.3 3M17.5 7.5l-3.3 3M12 15v3"/>'};
   const sjRow = ([ic, c, txt]) => `<li><span class="sj-i ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${SJI[ic]}</svg></span><span>${esc(txt)}</span></li>`;
-  const sj = p.sj, sjCard = `<div class="dk-card sj-card" id="dk-sampajanna">
-      <div class="sj-head"><h3>Sampajañña</h3>${tag("dev")}</div>
-      <p class="dk-desc">${esc(sj.sub)}</p><p>${esc(sj.p1)}</p>
+  const sj = p.sj, sjCard = `${mem("sampajanna")}<p>${esc(sj.p1)}</p>
       <ul class="sj-list">${sj.now.map(sjRow).join("")}</ul>
       <p>${esc(sj.p2)}</p>
       <h3 class="dk-h">${esc(sj.devH)}</h3><ul class="sj-list one">${sj.dev.map(sjRow).join("")}</ul>
-    </div>`;
+    </div></details>`;
   return `
   <section class="portal">
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></h1>
@@ -1904,14 +1899,6 @@ async function dptStats(){
   }catch(e){ showJoin(); }
 }
 window.addEventListener("hashchange", () => render());
-// Thẻ thành viên ở trang Tải về: cuộn tới phần tải của thành viên, không đổi đường dẫn
-document.addEventListener("click", e => {
-  const a = e.target.closest && e.target.closest("[data-dl-go]");
-  if(!a) return;
-  e.preventDefault();
-  const el = document.getElementById(a.getAttribute("data-dl-go"));
-  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
-});
 setLang(lang);
 loadAnalytics();
 loadDownloads();
