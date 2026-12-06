@@ -125,3 +125,7 @@ a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focu
 .dwp .sy{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:8px;color:var(--brand,#0969DA)}
 .dwp .facts b .sy{display:inline-block}
 .dwp dl.dl dt .sy{margin-right:6px}
+
+/* Nút Trang chủ chỉ còn symbol ngôi nhà (Sư dặn 06/12/2026) */
+.homebtn.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px}
+.homebtn.ic .hi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
