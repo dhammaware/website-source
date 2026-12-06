@@ -120,17 +120,46 @@ const slugOf = (q, seen) => {
   let s = b, i = 2; while (seen.has(s)) s = `${b}-${i++}`; seen.add(s); return s;
 };
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
-const ICON_CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const FAQ_ICON = {
+'wheel':'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6M6.3 6.3l4.2 4.2M13.5 13.5l4.2 4.2M17.7 6.3l-4.2 4.2M10.5 13.5l-4.2 4.2"/>',
+'gift':'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-5.5-4-5.5-1.5S9 9 12 9zM12 9c1.5-4 5.5-4 5.5-1.5S15 9 12 9z"/>',
+'scale':'<path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+'sprout':'<path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-2.5 6-7 6zM12 15c0-3-2.2-5-6-5 0 3.5 2.2 5 6 5z"/>',
+'shield':'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+'chat':'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+'login':'<path d="M14 4h5v16h-5M3 12h11M10 8l4 4-4 4"/>',
+'book':'<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/>',
+'lens':'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12.5l2.5-5 2.5 5M8.9 11h3.2"/>',
+'gear':'<circle cx="12" cy="12" r="3"/><path d="M10.3 3h3.4l.5 2.4 1.7.7 2.1-1.3 2.4 2.4-1.3 2.1.7 1.7 2.4.5v3.4l-2.4.5-.7 1.7 1.3 2.1-2.4 2.4-2.1-1.3-1.7.7-.5 2.4h-3.4l-.5-2.4-1.7-.7-2.1 1.3-2.4-2.4 1.3-2.1-.7-1.7-2.4-.5v-3.4l2.4-.5.7-1.7-1.3-2.1 2.4-2.4 2.1 1.3 1.7-.7z"/>',
+'lotus':'<path d="M12 5c2 2.5 2.5 6 0 10-2.5-4-2-7.5 0-10zM4 9c3 0 6 2 8 6-3.5 1-7-.5-8-6zM20 9c-3 0-6 2-8 6 3.5 1 7-.5 8-6zM6 19h12"/>',
+'person':'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',
+'people':'<circle cx="9" cy="8.5" r="3"/><path d="M3 19c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4 1.7 4 4.5"/>',
+'code':'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+'link':'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+'calendar':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 14h6"/>',
+'steps':'<path d="M4 20h5v-5h5v-5h6M4 20V4"/>',
+'keyboard':'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
+'eyeoff':'<path d="M3 3l18 18M10.6 6.2A9 9 0 0 1 12 6c5 0 8.5 4.5 9.5 6a14 14 0 0 1-2.9 3.3M6.6 7.8C4.7 9.2 3.4 11 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.8-.4 4-1M9.9 10a3 3 0 0 0 4 4"/>',
+'download':'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
+'doc':'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+'mail':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+'globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+};
+// Symbol theo thứ tự câu hỏi (Sư duyệt mẫu 06/12/2026); câu thêm sau này dùng "chat" cho tới khi gán symbol ở đây.
+const FAQ_ORDER = ["wheel", "gift", "scale", "sprout", "shield", "chat", "login", "book", "lens", "gear", "lotus", "person", "people", "code", "link", "calendar", "steps", "keyboard", "eyeoff", "download", "doc", "mail", "globe"];
+const faqIcon = n => { const p = FAQ_ICON[FAQ_ORDER[n]] || FAQ_ICON.chat;
+  return `<span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24">${p}</svg></span>`; };
 
 function faqPage(l) {
   const t = T[l], u = t.dwUi, seen = new Set();
+  let qn = 0;
   const total = t.dwFaq.reduce((n, [, qs]) => n + qs.length, 0);
   const secId = i => `chu-de-${i + 1}`;
   const side = t.dwFaq.map(([h, qs], i) => `<a href="#${secId(i)}"${i ? "" : ' class="on"'}>${esc(h.split(" (")[0])} <small>${qs.length}</small></a>`).join("");
   const secs = t.dwFaq.map(([h, qs], i) => `<section class="sec" id="${secId(i)}">
 <h2>${esc(h)} <small>${qs.length} ${esc(u.qs)}</small></h2>
 <div class="box">
-${qs.map(([q, ans]) => { const id = slugOf(q, seen); return `<details id="${id}"><summary>${ICON_CHEV}<span class="q">${esc(q)}</span><a class="anc" href="#${id}" title="${esc(u.link)}" aria-label="${esc(u.link)}">#</a></summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`; }).join("\n")}
+${qs.map(([q, ans]) => { const id = slugOf(q, seen); return `<details id="${id}"><summary>${faqIcon(qn++)}<span class="q">${esc(q)}</span><a class="anc" href="#${id}" title="${esc(u.link)}" aria-label="${esc(u.link)}">#</a></summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`; }).join("\n")}
 </div>
 </section>`).join("\n");
   const body = `<section class="hero"><div class="wrap">
