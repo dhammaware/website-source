@@ -324,7 +324,7 @@ def main_index():
             sub = "".join(f'<li><a href="/dpt/{k}/#{esc(c[0])}"><span class="toc-p">{esc(label(c[0]))}</span><span class="toc-v">{sum(1 for _ in leaves(c))} bài</span></a></li>' for c in parts)
             secs.append(f'<h2 class="toc-h" id="{anchor}"><a href="/dpt/{k}/">{esc(vi)} · {esc(pl)}</a> <small>{n} bài</small></h2>'
                         + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
-    body = (head("Mục lục · DhammaPāṭha", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
+    body = (head("DhammaPāṭha · ứng dụng chính, kinh Nikāya Pāli và Việt", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
             '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
             + INVITE_BAR + NOTICE + '\n' + "\n".join(secs) +
             '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
