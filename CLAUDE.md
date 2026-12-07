@@ -127,7 +127,12 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 ## Tìm kiếm toàn website (Sư giao và duyệt 06/12/2026)
 - Nút "Tìm kiếm" kèm kính lúp ở menu chính và đầu các trang tĩnh Hỏi đáp, Giới thiệu; phím `/` hoặc Ctrl+K mở hộp (`assets/dw-search.js`, `dw-search.css`). Không máy chủ, không AI, không gửi chữ gõ đi đâu; chữ đưa vào trang bằng `textContent`.
 - Chỉ mục là tệp tĩnh trong `search/` do `node tools/build_search.mjs` dựng: `site.json` (trang, mục từ DhammaSadda đã đăng) và `kinh-<bộ>.json` (toàn văn Pāli và Việt, chỉ tải khi tìm). Sửa Hỏi đáp, Giới thiệu, Chính sách, nạp thêm kinh hay đăng mục từ mới thì chạy lại công cụ rồi đổi số `?v=` của `dw-search.js` nếu đổi mã.
+- Bấm kết quả kinh thì nhảy đúng đoạn và tô sẵn chữ tìm (Sư dặn 06/12/2026): liên kết kết quả có `?hl=<chữ tìm>#<mã đoạn>`; `dw-search.js` tô `mark.dws-hit` (không phân biệt dấu) ở cả ba cột, cuộn tới chỗ khớp, viền đoạn 4 giây; không sửa trang kinh. Chỉ mục tải bằng `cache: "no-cache"` (không `force-cache`, vì trình duyệt giữ bản cũ). Thêm trang hay mục mới (ví dụ thành viên ở Tải về, trang Cách dùng) thì thêm vào `tools/build_search.mjs` rồi dựng lại `search/`.
 - Nút Tìm kiếm có ở MỌI trang tĩnh (Sư dặn 06/12/2026): `assets/skin.js` bật nút "đang phát triển" trên trang kinh hoặc thêm nút ở đầu trang DhammaSadda và nạp `dw-search.js`. Chỉ mục tự dựng lại bằng `search-index.yml` (khi nội dung đổi trên main), `sadda-daily.yml`, `dpt-nap-kinh.yml`; chạy tay `node tools/build_search.mjs` vẫn được.
+
+## Trang Cách dùng DhammaKey và giới thiệu Sampajañña (Sư duyệt 06/12/2026)
+- Trang "Cách dùng" `#cach-dung` (riêng `#cach-dung-windows|macos|linux`; `vGuide`, `GD_PLATS` trong app.js, bản Việt và Anh): cài, gõ tiếng Việt, gõ Pāli hai cách (giữ Alt phải ở Windows/Linux, Option ở macOS rồi bấm chữ; chế độ Velthuis bật bằng Ctrl+Shift+P). Hướng dẫn DhammaPāṭha không đưa vào đây (Sư huỷ 06/12/2026).
+- Mục Sampajañña ở Tải về dùng đúng nội dung Sư duyệt (`sj` trong `T.vi`/`T.en`): không gọi tên Pāli cho các nhóm, không nêu Hub hay Chế độ hành thiền trong danh sách; biểu tượng danh sách một màu xám trung tính (không tô xanh, tím, cam). Logo hai thành viên chỉ ở đầu thẻ thu gọn (`memLogo`), không lặp trong thân thẻ.
 
 ## Liên kết nội bộ có chủ đích (Sư dặn 24/11/2026; doc "Website DhammaWare" 1.5 mục 6c)
 - Mỗi liên kết nội bộ phải giúp người đọc tìm đúng chỗ hoặc giúp máy hiểu đúng nội dung trang. Không rải liên kết cho đủ.
