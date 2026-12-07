@@ -404,3 +404,16 @@ html[data-ui="en"] .intro [lang="vi"]{display:none}
 html:not([data-ui="en"]) .intro [lang="en"]{display:none}
 html[data-ui="en"] .intro>summary::after{content:"Collapse"}
 html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
+
+/* Nút Tiếng Việt / English của site (cùng kiểu với trang chủ, lấy từ site.css). */
+.langs-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;height:40px;align-items:stretch}
+.langs-switch button{font:inherit;font-size:.94rem;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.4}
+.langs-switch button:hover{color:var(--ink);background:var(--soft)}
+.langs-switch .flag{width:21px;height:15px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.3);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}
+.langs-switch button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+/* Lời dẫn: một ngôn ngữ mỗi lần, theo dw-lang (html[data-ui]). Mỗi bước một hàng. */
+html[data-ui="en"] .intro [lang="vi"]{display:none}
+html:not([data-ui="en"]) .intro [lang="en"]{display:none}
+html[data-ui="en"] .intro>summary::after{content:"Collapse"}
+html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
+.intro-steps{flex-direction:column;flex-wrap:nowrap}

@@ -19,7 +19,6 @@ def _tip(vi, en):
 INTRO = f'''<details class="intro" id="gioi-thieu-trang" open>
 <summary><span lang="vi">Về trang này</span><span lang="en">About this page</span>{_tip("Lời dẫn nằm đầu mỗi trang đọc. Có thể thu gọn; trình duyệt nhớ lựa chọn của người đọc.", "The guide at the top of each reading page. You can collapse it; the browser remembers your choice.")}</summary>
 <div class="intro-body">
-<div class="intro-ui" role="group" aria-label="Ngôn ngữ · language"><button type="button" data-ui-set="vi" aria-pressed="true">Tiếng Việt</button><button type="button" data-ui-set="en" aria-pressed="false">English</button></div>
 <p class="intro-lead" lang="vi">Trang này đặt <b>bản Pāli</b> cạnh <b>bản dịch của Hòa thượng Thích Minh Châu</b> để tìm những chỗ chữ viết chưa đúng. <b>Máy DhammaPāṭha làm phần đầu</b>: đọc, so với bản Pāli của chính bài, và đề nghị chữ sửa. <b>Phần còn lại là việc của con người</b>: xem lại từng đề nghị, xác nhận chỗ đúng, sửa chỗ chưa đúng. Lời dịch của Hòa thượng được giữ nguyên; chỉ rà cách viết chữ, tên riêng và dấu.</p>
 <p class="intro-lead" lang="en">This page sets the <b>Pāli text</b> beside <b>Venerable Thích Minh Châu's Vietnamese translation</b>, to find places where the spelling is not yet right. <b>The DhammaPāṭha machine does the first pass</b>: it reads, compares with the Pāli of this same discourse, and suggests corrections. <b>The rest is human work</b>: reviewing each suggestion, confirming what is right, and fixing what is not. The translation itself is kept as it is; only spelling, proper names and diacritics are checked.</p>
 
@@ -76,7 +75,6 @@ def apply_intro(page):
 INDEX_INTRO = f'''<details class="intro" id="gioi-thieu-muc-luc" open>
 <summary><span lang="vi">Về mục lục này</span><span lang="en">About this index</span>{_tip("Trang Mục lục liệt kê các bài kinh có bản Pāli và bản dịch Việt đã được ghép đoạn. Có thể thu gọn; trình duyệt nhớ lựa chọn của người đọc.", "The index lists the discourses that have a Pāli text and a Vietnamese translation aligned by paragraph. You can collapse it; the browser remembers your choice.")}</summary>
 <div class="intro-body">
-<div class="intro-ui" role="group" aria-label="Ngôn ngữ · language"><button type="button" data-ui-set="vi" aria-pressed="true">Tiếng Việt</button><button type="button" data-ui-set="en" aria-pressed="false">English</button></div>
 <p class="intro-lead" lang="vi">Mục lục này liệt kê các bài kinh đã có <b>bản Pāli</b> và <b>bản dịch của Hòa thượng Thích Minh Châu</b>, đã được ghép đoạn bằng máy. Chọn một bài để đọc hai bản cạnh nhau. Bản ghép bằng máy nên còn sai sót; người đọc có thể giúp rà soát trong trang của từng bài.</p>
 <p class="intro-lead" lang="en">This index lists the discourses that have a <b>Pāli text</b> and <b>Venerable Thích Minh Châu's Vietnamese translation</b>, aligned by paragraph by machine. Choose a discourse to read the two texts side by side. Because the alignment is done by machine, it may contain errors; readers can help review them on each discourse's page.</p>
 
