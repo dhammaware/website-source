@@ -50,7 +50,7 @@ for (const l of ["vi", "en"]) {
 // Thành viên ở trang Tải về: Sampajañña (giới thiệu) và hướng dẫn cách dùng DhammaKey
 for (const l of ["vi", "en"]) {
   const t = T[l], sj = t.pt && t.pt.sj;
-  if (sj) add(l, "page", `Sampajañña · ${sj.sub}`, txt([sj.p1, ...sj.why.map(w => w.join(" ")), sj.whyEnd, ...sj.now.map(r => r[2]), ...sj.dev.map(r => r[2]), sj.p2].join(" ")), `${l === "en" ? "/?lang=en" : "/"}#phan-mem`, "sampajanna");
+  if (sj) add(l, "page", "Sampajañña Monitor & Optimize", txt([sj.sub, sj.p1, ...sj.why.map(w => w.join(" ")), sj.whyEnd, ...sj.now.map(r => r[2]), ...sj.dev.map(r => r[2]), sj.p2].join(" ")), `${l === "en" ? "/?lang=en" : "/"}#phan-mem`, "sampajanna");
   const g = t.g;
   if (g) {
     const body = txt([g.lead, ...(g.h || []), g.w1Lead, g.w2Lead].filter(x => typeof x === "string").join(" "));
