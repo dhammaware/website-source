@@ -6,7 +6,8 @@
 
 Sư dặn 07/12/2026: tình nguyện viên LUÔN nhận hàng có chữ nghi sai chính tả, KHÔNG nhận hàng yêu cầu kiểm tách đoạn.
 Nên mặc định chỉ dựng một loại việc:
-  chinh_ta   (400) hàng có chữ máy nghi (gạch sóng .fq ở cột 3) và không bị máy nghi ghép đoạn
+  chinh_ta   (400) hàng có chữ máy nghi (gạch sóng .fq ở cột 3), không bị máy nghi ghép đoạn
+  chinh_ta   (350) hàng có chữ máy đã sửa (tô xanh .fx, không kể lỗi mã .fx.ma) để người xác nhận (cuốn chiếu, Sư dặn 07/12/2026)
 Các loại ghep_doan, thieu_viet, thieu_pali, ra_soat không còn dựng cho tình nguyện viên (--all-kinds để dựng đủ như trước,
 dành cho việc của Quản trị hay thử). Hàng đã có trong D1 mà đủ điều kiện chinh_ta thì đổi loại (chỉ khi còn ở trạng thái open).
 Trong cùng mức: theo thứ tự bộ kinh Sư đã chốt (Trường, Trung, Tăng Chi, Tương Ưng, Tiểu Bộ), rồi số bài, rồi thứ tự hàng.
@@ -30,6 +31,7 @@ KINDS = {
     "Chưa rà soát": ("ra_soat", 100, "Chưa ai rà soát hàng này."),
 }
 SPELL = ("chinh_ta", 400, "Máy nghi có chữ viết chưa đúng ở hàng này (chữ gạch sóng ở cột 3).")
+SPELL_FIXED = ("chinh_ta", 350, "Máy đã sửa chữ ở hàng này (chữ tô xanh ở cột 3); xin xác nhận máy sửa đúng.")
 ROW = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>\s*<p class="para" lang="vi">(.*?)</p>\s*<p class="para"><span class="ph">([^<]*)</span></p>', re.S)
 
 def plain(fragment):
@@ -71,7 +73,9 @@ def main(argv):
         h = (ROOT / "dpt" / name / "index.html").read_text("utf-8")
         for row_no, m in enumerate(ROW.finditer(h), 1):
             k = kind_of(m.group(3))
-            if k and k[0] == "ra_soat" and 'class="fq"' in m.group(2): k = SPELL
+            vi_html = m.group(2)
+            if k and k[0] == "ra_soat" and 'class="fq"' in vi_html: k = SPELL            # chữ máy nghi: ưu tiên hơn
+            elif k and k[0] == "ra_soat" and re.search(r'class="fx(?! ma)', vi_html): k = SPELL_FIXED   # chữ máy đã sửa: người xác nhận
             elif not all_kinds: k = None   # hàng bị máy nghi ghép đoạn hay không có chữ nghi: không đưa cho tình nguyện viên
             if not k or (kinds and k[0] not in kinds): continue
             kind, prio, note = k
