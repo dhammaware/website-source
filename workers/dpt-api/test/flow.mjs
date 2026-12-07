@@ -215,7 +215,7 @@ async function phaseA() {
   assert.equal(used.data.valid, false); ok('liên kết mời dùng một lần');
 
   const t1 = await call('/tasks/next', { cookie: vol });
-  assert.equal(t1.data.task.kind, 'ghep_doan'); ok('việc máy nghi ngờ lên trước');
+  assert.equal(t1.data.task.kind, 'chinh_ta'); ok('chỉ nhận việc chữ nghi sai chính tả, không nhận việc kiểm tách đoạn');
   const same = await call('/tasks/next', { cookie: vol });
   assert.equal(same.data.task.id, t1.data.task.id); ok('đang giữ việc thì trả lại đúng việc đó');
   const other = await call('/tasks/next', { cookie: admin2 });

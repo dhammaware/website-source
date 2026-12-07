@@ -5,7 +5,9 @@ cd "$(dirname "$0")/.."
 PHASE="${1:-A}"; DIR="$(mktemp -d)"; PORT=$((8700 + RANDOM % 200)); OIDC_PORT=$((PORT + 1000))
 npx wrangler d1 migrations apply dpt --local --persist-to "$DIR" >/dev/null
 npx wrangler d1 execute dpt --local --persist-to "$DIR" --file test/seed.sql >/dev/null
-python3 ../../tools/dpt_tasks.py --only dn1,dn2 > "$DIR/tasks.sql"
+# --all-kinds: có cả hàng ghép đoạn để kiểm tra máy chủ KHÔNG đưa chúng cho tình nguyện viên; hàng "chưa rà soát"
+# đổi thành chinh_ta để có đủ việc chạy thử (thật thì chỉ hàng có chữ nghi).
+python3 ../../tools/dpt_tasks.py --only dn1,dn2 --all-kinds | sed "s/'ra_soat'/'chinh_ta'/" > "$DIR/tasks.sql"
 npx wrangler d1 execute dpt --local --persist-to "$DIR" --file "$DIR/tasks.sql" >/dev/null
 PAGE_PORT=$((PORT + 2000))
 python3 -m http.server $PAGE_PORT --bind 127.0.0.1 --directory "$(cd ../.. && pwd)" >/dev/null 2>&1 & PAGE_PID=$!
