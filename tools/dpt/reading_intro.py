@@ -63,10 +63,42 @@ _PAIR = _re.compile(r'<div class="notice"><strong>Bản đọc thử\.</strong>.
 
 def apply_intro(page):
     """Thay ba ghi chú đầu trang đọc (Bản đọc thử + Chữ ṁ và ṃ) bằng lời dẫn; trang đã có lời dẫn thì giữ nguyên.
-    Chỉ áp cho trang đọc (có h1 lang="pi"); mục lục giữ ghi chú cũ."""
-    if 'class="intro"' in page or 'class="title" lang="pi"' not in page:
+    Chỉ áp cho trang đọc (có khung cột class="cols"); mục lục dùng apply_index_intro."""
+    if 'class="intro"' in page or 'class="cols"' not in page:
         return page
     new, k = _PAIR.subn(lambda _m: INTRO, page, count=1)
     if k != 1:
         raise ValueError("không thấy cặp ghi chú đầu trang")
+    return new
+
+# ---- Lời dẫn trang Mục lục (Sư yêu cầu 07/12/2026, sau khi duyệt lời dẫn trang đọc) ----
+INDEX_INTRO = f'''<details class="intro" id="gioi-thieu-muc-luc" open>
+<summary>Về mục lục này{_tip("Trang Mục lục liệt kê các bài kinh có bản Pāli và bản dịch Việt đã được ghép đoạn. Có thể thu gọn; trình duyệt nhớ lựa chọn của người đọc.", "The index lists the discourses that have a Pāli text and a Vietnamese translation aligned by paragraph. You can collapse it; the browser remembers your choice.")}</summary>
+<div class="intro-body">
+<p class="intro-lead" lang="vi">Mục lục này liệt kê các bài kinh đã có <b>bản Pāli</b> và <b>bản dịch của Hòa thượng Thích Minh Châu</b>, đã được ghép đoạn bằng máy. Chọn một bài để đọc hai bản cạnh nhau. Bản ghép bằng máy nên còn sai sót; người đọc có thể giúp rà soát trong trang của từng bài.</p>
+<p class="intro-lead intro-en" lang="en">This index lists the discourses that have a <b>Pāli text</b> and <b>Venerable Thích Minh Châu's Vietnamese translation</b>, aligned by paragraph by machine. Choose a discourse to read the two texts side by side. Because the alignment is done by machine, it may contain errors; readers can help review them on each discourse's page.</p>
+
+<h2 class="intro-h"><span lang="vi">Cách chọn bài</span><span class="intro-en-inline" lang="en"> · how to choose</span></h2>
+<ol class="intro-steps">
+<li><span lang="vi">Chọn một bộ kinh: Trường Bộ (DN), Trung Bộ (MN), Tương Ưng Bộ (SN), Tăng Chi Bộ (AN) hoặc Tiểu Bộ (KN).</span><span class="intro-en" lang="en">Pick a collection: Dīgha (DN), Majjhima (MN), Saṃyutta (SN), Aṅguttara (AN) or Khuddaka (KN).</span></li>
+<li><span lang="vi">Mở các chương hoặc phẩm trong bộ đó để tìm bài.</span><span class="intro-en" lang="en">Open the chapters or sections of that collection to find a discourse.</span></li>
+<li><span lang="vi">Bấm một bài để đọc song song Pāli và Việt.</span><span class="intro-en" lang="en">Click a discourse to read the Pāli and the Vietnamese side by side.</span></li>
+</ol>
+
+<h2 class="intro-h"><span lang="vi">Bản đọc thử</span>{_tip("Các bài trong mục lục đều là bản đọc thử: máy đã ghép đoạn, nhưng chưa phải bài nào cũng được người rà soát xong. Trang của từng bài ghi rõ trạng thái từng đoạn.", "Every discourse here is a trial reading: the machine has aligned the paragraphs, but not every discourse has been fully reviewed by people. Each discourse page shows the state of each paragraph.")}</span></h2>
+<p class="intro-lead" lang="vi">Các bài đều là bản đọc thử. Trang của từng bài ghi rõ đoạn nào đã rà, đoạn nào còn cần xem.</p>
+<p class="intro-lead intro-en" lang="en">Every discourse is a trial reading. Each discourse page shows which paragraphs have been reviewed and which still need attention.</p>
+</div>
+</details>
+'''
+
+_NOTICE_ONE = _re.compile(r'<div class="notice"><strong>Bản đọc thử\.</strong>.*?</div>', _re.S)
+
+def apply_index_intro(page):
+    """Thay ghi chú Bản đọc thử trên trang Mục lục (không có h1 lang="pi") bằng lời dẫn mục lục."""
+    if 'class="intro"' in page or 'class="title" lang="pi"' in page or '<h1 class="title">' not in page:
+        return page
+    new, k = _NOTICE_ONE.subn(lambda _m: INDEX_INTRO, page, count=1)
+    if k != 1:
+        raise ValueError("không thấy ghi chú Bản đọc thử trên Mục lục")
     return new
