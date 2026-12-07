@@ -228,3 +228,31 @@
     try { localStorage.setItem(KEY, box.open ? "open" : "closed"); } catch (err) {}
   });
 })();
+
+/* Lời dẫn: một ngôn ngữ mỗi lần. Theo ?lang=, rồi dw-lang (dùng chung với cả trang web), rồi ngôn ngữ trình duyệt. */
+(function () {
+  var root = document.documentElement;
+  function setUi(ui) {
+    root.setAttribute("data-ui", ui);
+    document.querySelectorAll("[data-ui-set]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-ui-set") === ui ? "true" : "false");
+    });
+  }
+  var ui = "vi";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = localStorage.getItem("dw-lang");
+    if (q === "en" || q === "vi") ui = q;
+    else if (saved === "en" || saved === "vi") ui = saved;
+    else ui = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
+  } catch (e) {}
+  setUi(ui);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ui-set]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var next = b.getAttribute("data-ui-set");
+    setUi(next);
+    try { localStorage.setItem("dw-lang", next); } catch (err) {}
+  }, true);
+})();

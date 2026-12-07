@@ -395,3 +395,12 @@ a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focu
 .dpt-i .dpt-tip>span{display:block}
 .dpt-i:hover .dpt-tip,.dpt-i:focus .dpt-tip,.dpt-i.on .dpt-tip{display:block}
 @media(max-width:860px){.intro-three,.intro-roles,.intro-legend{grid-template-columns:1fr}}
+
+/* Lời dẫn: mỗi lúc chỉ một ngôn ngữ, theo nút Tiếng Việt / English (cùng khoá dw-lang với cả trang web). */
+.intro-ui{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:12px 0 0}
+.intro-ui button{font:inherit;font-size:.84rem;padding:4px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.intro-ui button[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:600}
+html[data-ui="en"] .intro [lang="vi"]{display:none}
+html:not([data-ui="en"]) .intro [lang="en"]{display:none}
+html[data-ui="en"] .intro>summary::after{content:"Collapse"}
+html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
