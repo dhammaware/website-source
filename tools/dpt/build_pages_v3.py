@@ -16,7 +16,7 @@ from load import index, pli, vi_title, translator, SRC
 from seo_meta import meta as seo_meta   # thẻ cho máy tìm kiếm (Sư mở công khai 01/12/2026)
 
 WEB, ALN, SRCMAN = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8"))
-VER = sys.argv[4] if len(sys.argv) > 4 else "20261130a"
+VER = sys.argv[4] if len(sys.argv) > 4 else "20261207a"
 esc = lambda s: html.escape(str(s), quote=True)
 SCD = os.path.join(SRC, "sc-data", "structure", "tree")
 
@@ -197,6 +197,8 @@ NOTICE = ('<div class="notice"><strong>Bản đọc thử.</strong> Bản Pāli 
 
 # ---------- hàng (cùng luật với build_pages_v2.py) ----------
 from luat_ghep import chac_theo_luat, manh_pali_ngan
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from reading_intro import INTRO, apply_intro  # lời dẫn đầu trang đọc (Sư duyệt 07/12/2026)
 TH, CUT = 0.5, 0.6
 def ishead(k):
     k = k.split(':')[1]; return k.startswith('0.') or k.endswith('.0') or '.0.' in k
@@ -279,7 +281,7 @@ def page(uid):
     if len(path) > 1 and path[1] in VI_NAME: crumbs.append((VI_NAME[path[1]], f"/dpt/{k}/#{path[1]}"))
     crumbs.append((a, None))
     h = (head(f"{a} · {p}{' (' + v + ')' if v else ''} · DhammaPāṭha", f"/dpt/{uid}/") + topbar(crumbs) +
-         '\n<div class="shell">\n' + sidebar(uid, k) + '\n\n<main class="read"><div>\n' + NOTICE + '\n' + NIGG + '\n\n'
+         '\n<div class="shell">\n' + sidebar(uid, k) + '\n\n<main class="read"><div>\n' + INTRO + '\n\n'
          f'<h1 class="title" lang="pi">{esc(p)}</h1>\n<p class="title-sub">{esc(sub)}</p>\n\n<div class="cols">\n'
          f'<div class="col-h">Pāli</div>\n<div class="col-h">Việt · {esc(tr)}</div>\n<div class="col-h ok">Đã rà soát · DhammaPāṭha</div>\n'
          + "\n".join(rows) + '\n</div>\n\n<nav class="pager" aria-label="Bài trước và bài sau">\n' + prev + '\n' + nxt + '\n</nav>\n\n'
@@ -339,8 +341,7 @@ def refresh_dn_sidebar():
         p = open(f, encoding="utf-8").read()
         p, k = re.subn(r'<aside class="side".*?</aside>', lambda _m: sidebar(uid, "dn"), p, count=1, flags=re.S); assert k == 1
         p = re.sub(r'/assets/dpt\.(css|js)\?v=\w+', lambda m: f'/assets/dpt.{m.group(1)}?v={VER}', p)
-        if 'class="note-nigg"' not in p:
-            p, k = re.subn(r'(<div class="notice">.*?</div>)', lambda m: m.group(1) + '\n' + NIGG, p, count=1, flags=re.S); assert k == 1
+        p = apply_intro(p)
         open(f, "w", encoding="utf-8").write(p)
 
 if __name__ == "__main__":
