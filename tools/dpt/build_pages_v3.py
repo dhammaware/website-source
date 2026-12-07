@@ -198,7 +198,7 @@ NOTICE = ('<div class="notice"><strong>Bản đọc thử.</strong> Bản Pāli 
 # ---------- hàng (cùng luật với build_pages_v2.py) ----------
 from luat_ghep import chac_theo_luat, manh_pali_ngan
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reading_intro import INTRO, apply_intro  # lời dẫn đầu trang đọc (Sư duyệt 07/12/2026)
+from reading_intro import INTRO, INDEX_INTRO, apply_intro, apply_index_intro  # lời dẫn đầu trang đọc (Sư duyệt 07/12/2026)
 TH, CUT = 0.5, 0.6
 def ishead(k):
     k = k.split(':')[1]; return k.startswith('0.') or k.endswith('.0') or '.0.' in k
@@ -307,7 +307,7 @@ def coll_page(k):
     body = (head(f"{cvi} · {cpl} · Mục lục · DhammaPāṭha", f"/dpt/{k}/") + topbar([(cvi, None)]) +
             '\n<div class="shell">\n' + sidebar(None, k) + '\n\n<main class="read"><div>\n'
             f'<h1 class="title">{esc(cvi)} · {esc(cpl)}</h1>\n<p class="title-sub">{n} bài có bản Việt · {esc(", ".join(trs))}. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
-            + NOTICE + '\n' + toc_list(TREES[k]) + '\n</div></main>\n</div>\n\n' + FOOT)
+            + INDEX_INTRO + '\n' + toc_list(TREES[k]) + '\n</div></main>\n</div>\n\n' + FOOT)
     os.makedirs(os.path.join(WEB, "dpt", k), exist_ok=True)
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
@@ -328,7 +328,7 @@ def main_index():
                         + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
     body = (head("DhammaPāṭha · ứng dụng chính, kinh Nikāya Pāli và Việt", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
             '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
-            + INVITE_BAR + NOTICE + '\n' + "\n".join(secs) +
+            + INVITE_BAR + INDEX_INTRO + '\n' + "\n".join(secs) +
             '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
             '</div></main>\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)
