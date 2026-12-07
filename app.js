@@ -68,7 +68,7 @@ vi:{
   nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Điều khoản"},
   navLogin:"Đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm bài thử", dptJoinTip:"Bấm để làm bài thử 10 hàng. Đúng từ 8 hàng trở lên thì được rà soát kinh. Không cần mật khẩu.", dptJoinTipGo:"Quý vị đã đạt bài thử: bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, chưa đạt bài thử: bấm để làm bài thử 10 hàng; đúng từ 8 hàng trở lên thì được rà soát kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
-    lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
+    lead:"Là nền tảng tập hợp các ứng dụng nhỏ, miễn phí hỗ trợ học tiếng Pāli, tra cứu từ vựng và đọc kinh điển Phật giáo. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
     more:"Đọc thêm", less:"Thu gọn", dev:"Đang phát triển", live:"Đang hoạt động", sample:"Hình minh hoạ · tính năng đang phát triển, chưa dùng được",
     invite:"Thư mời cùng làm với DhammaPāṭha", inviteBtn:"Đọc thư", dptCap:"Rà soát chữ Pāli và kho kinh", sadCap:"Từ vựng và tri thức Pāli", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodNext:"Sắp tới",
     st:{total:"Kho kinh: {n} bài", grp:"{g}: {n} bài", pending:"Đang chờ sửa: {n} bài", done:"Đã sửa xong: {n} bài", sTotal:"bài kinh", sPending:"chờ sửa", sDone:"đã xong", lock:"Giữ {n} hàng để xem số chờ sửa và đã xong (bạn đã giữ {h} hàng)"},
@@ -559,7 +559,7 @@ en:{
   nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Terms"},
   navLogin:"Sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Take the test", dptJoinTip:"Opens a 10-row test. With 8 or more right you can review the sutta text. No password needed.", dptJoinTipGo:"You passed the test: press to go straight to the review work.", dptJoinTipTest:"You are signed in but have not passed the test: press to take the 10-row test; with 8 or more right you can review the sutta text.", dptJoinInfo:"What this button does",
   pt:{
-    lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
+    lead:"DhammaWare is a collection of small, free apps that help you learn Pāli, look up Pāli vocabulary and read Buddhist scriptures. Every text names its source, so you can check it yourself. Everything is free.",
     more:"Read more", less:"Show less", dev:"In development", live:"Active", sample:"Illustration · feature in development, not yet usable",
     invite:"An invitation to work with DhammaPāṭha (in Vietnamese)", inviteBtn:"Read", dptCap:"Pāli text review and a library of suttas", sadCap:"Pāli vocabulary and knowledge", wodToday:"Today's word is", wodLatest:"Latest word:", wodNext:"Coming up",
     st:{total:"Library: {n} suttas", grp:"{g}: {n} suttas", pending:"Awaiting review: {n} suttas", done:"Reviewed: {n} suttas", sTotal:"suttas", sPending:"awaiting", sDone:"reviewed", lock:"Keep {n} rows to see the awaiting and reviewed counts (you have kept {h} rows)"},
