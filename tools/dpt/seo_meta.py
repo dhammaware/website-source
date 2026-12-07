@@ -20,7 +20,7 @@ def describe(title):
     """Lời mô tả lấy từ chính tiêu đề trang."""
     name = title.removesuffix(" · DhammaPāṭha")
     if name == "Mục lục":
-        return f"Mục lục Kinh tạng: Trường Bộ, Trung Bộ, Tương Ưng, Tăng Chi, Tiểu Bộ; {SRC}. Bản đọc thử."
+        return "DhammaPāṭha, ứng dụng chính của DhammaWare: rà soát lỗi bản kinh Nikāya do Hòa thượng Thích Minh Châu dịch Việt, đặt song song bản Pāli. Bản đọc thử."
     if name.endswith(" · Mục lục"):
         return f"Mục lục {name.removesuffix(' · Mục lục')}: {SRC}. Bản đọc thử."
     code, _, rest = name.partition(" · ")

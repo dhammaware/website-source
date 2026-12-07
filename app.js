@@ -422,7 +422,7 @@ vi:{
     none:"Không có câu hỏi nào khớp. Thử từ khác, hoặc gửi câu hỏi qua email.",
     helpT:"Chưa thấy câu trả lời?", helpP:"Câu hỏi gửi về sẽ được trả lời và, nếu nhiều người cùng hỏi, thêm vào trang này."},
   ab:{h:"Về DhammaWare",
-    lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để người đọc có thể tự kiểm lại.",
+    lead:"DhammaWare là sáng kiến mẹ của các ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để người đọc có thể tự kiểm lại.",
     facts:[["Miễn phí","Không thu và không kêu gọi đóng góp"],["Ghi rõ nguồn","Mỗi bài ghi chỗ đã lấy"],["Không quảng cáo","Không bán dữ liệu"],["Song ngữ","Tiếng Việt và tiếng Anh"]],
     appsH:"Các ứng dụng", appsSub:"Mỗi ứng dụng làm một việc riêng, cùng theo một cách làm.", now:"Đang có", dev:"Đang phát triển", open:"Mở",
     dpt:{d:"Rà soát chữ Pāli trong kinh Nikāya bản Việt", now:[st => `Bản đọc thử: ${st.total.toLocaleString("vi")} bài, bản dịch HT Thích Minh Châu`, "Pāli và Việt đặt song song từng đoạn", "Rà soát cùng tình nguyện viên: tự đăng ký, qua bài thử là vào việc"], dev:["Công cụ rà lỗi đầy đủ", "Tìm theo bài, đoạn, từ"]},
