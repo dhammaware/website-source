@@ -1966,44 +1966,46 @@ async function dptStats(){
     if(!c.isConnected) return;
     const priv = await canSeeRemaining();
     if(!c.isConnected) return;
-    const S = t.pt.st, f = (tpl, o) => tpl.replace(/\{(\w)\}/g, (_, k) => o[k]), nf = x => x.toLocaleString(lang === "en" ? "en" : "vi");
+    const S = t.pt.st, nf = x => x.toLocaleString(lang === "en" ? "en" : "vi");
     const grp = g => lang === "en" ? g.en : g.vi;
-    const lines = [f(S.total, {n: nf(STATS.total)}), ...STATS.groups.map(g => f(S.grp, {g: grp(g), n: nf(g.n)})),
-                   ...(priv ? [f(S.pending, {n: nf(STATS.pending)}), f(S.done, {n: nf(STATS.done)})] : [])];
-    const final = () => {
-      if(!c.isConnected) return;
-      c.className = "dptcap stats"; c.textContent = "";
-      const row = document.createElement("span"); row.className = "st-row";
-      const chip = (num, lab, cls) => { const e = document.createElement("span"); e.className = "st " + cls; const b = document.createElement("b"); b.textContent = num; e.append(b, " " + lab); row.appendChild(e); };
-      chip(nf(STATS.total), S.sTotal, "tot");
-      STATS.groups.forEach(g => chip(nf(g.n), grp(g), "grp"));
-      if(priv){
-        chip(nf(STATS.pending), S.sPending, "pen");
-        chip(nf(STATS.done), S.sDone, "don");
-        const bar = document.createElement("span"); bar.className = "st-bar"; bar.title = `${nf(STATS.done)} / ${nf(STATS.total)}`;
-        const fill = document.createElement("i"); fill.style.width = (STATS.total ? 100 * STATS.done / STATS.total : 0) + "%"; bar.appendChild(fill);
-        c.append(row, bar);
-      } else c.append(row);
+    // Các ô số: tổng, từng bộ, rồi (chỉ quản trị và kiểm duyệt) chờ sửa và đã xong.
+    const items = [[STATS.total, S.sTotal, "tot"], ...STATS.groups.map(g => [g.n, grp(g), "grp"])];
+    if(priv) items.push([STATS.pending, S.sPending, "pen"], [STATS.done, S.sDone, "don"]);
+    const row = document.createElement("span"); row.className = "st-row";
+    const nums = items.map(([, lab, cls]) => {
+      const e = document.createElement("span"); e.className = "st " + cls;
+      const b = document.createElement("b"); b.textContent = "0"; e.append(b, " " + lab); row.appendChild(e); return b;
+    });
+    c.className = "dptcap stats"; c.textContent = ""; c.appendChild(row);
+    let fill = null, bar = null;
+    if(priv){
+      bar = document.createElement("span"); bar.className = "st-bar";
+      fill = document.createElement("i"); fill.style.width = "0%"; bar.appendChild(fill); c.appendChild(bar);
+    }
+    // Hiện đủ mọi số cùng lúc (điền thẳng, không chạy hiệu ứng).
+    const fin = () => {
+      nums.forEach((b, i) => { b.textContent = nf(items[i][0]); });
+      if(bar){ bar.title = `${nf(STATS.done)} / ${nf(STATS.total)}`; fill.style.width = (STATS.total ? 100 * STATS.done / STATS.total : 0) + "%"; }
       showJoin();
     };
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches){ final(); return; }
-    c.className = "dptcap typing"; c.textContent = "";
-    const txt = document.createElement("span"), car = document.createElement("span"); car.className = "caret"; c.append(txt, car);
-    let li = 0, ch = 0, del = false; clearTimeout(typeT);
-    const tick = () => {
-      if(!c.isConnected) return;
-      const s = lines[li];
-      if(!del){
-        ch++; txt.textContent = s.slice(0, ch);
-        if(ch < s.length) return typeT = setTimeout(tick, 45 + Math.random() * 70);
-        if(li === lines.length - 1) return typeT = setTimeout(final, 1300);
-        del = true; return typeT = setTimeout(tick, 1300);
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){ fin(); return; }
+    // Số chạy nhanh lần lượt từng bộ (mỗi bộ vài trăm ms), rồi mọi thứ đứng yên ở số đúng.
+    const countUp = (b, target) => new Promise(res => {
+      const t0 = performance.now(), ms = 320;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / ms);
+        b.textContent = nf(Math.round(target * k));
+        if(k < 1 && c.isConnected) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+    (async () => {
+      for(let i = 0; i < items.length; i++){
+        if(!c.isConnected) return;
+        await countUp(nums[i], items[i][0]);
       }
-      ch = Math.max(0, ch - 2); txt.textContent = s.slice(0, ch);
-      if(ch) return typeT = setTimeout(tick, 22);
-      del = false; li++; typeT = setTimeout(tick, 280);
-    };
-    typeT = setTimeout(tick, 500);
+      if(c.isConnected) fin();
+    })();
   }catch(e){ showJoin(); }
 }
 window.addEventListener("hashchange", () => render());
