@@ -71,7 +71,7 @@ vi:{
     lead:"DhammaWare là nơi quy tụ những ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để quý vị có thể tự kiểm lại. Tất cả đều miễn phí.",
     more:"Đọc thêm", less:"Thu gọn", dev:"Đang phát triển", live:"Đang hoạt động", sample:"Hình minh hoạ · tính năng đang phát triển, chưa dùng được",
     invite:"Thư mời cùng làm với DhammaPāṭha", inviteBtn:"Đọc thư", dptCap:"Rà soát chữ Pāli và kho kinh", sadCap:"Từ vựng và tri thức Pāli", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodNext:"Sắp tới",
-    st:{total:"Kho kinh: {n} bài", grp:"{g}: {n} bài", pending:"Đang chờ sửa: {n} bài", done:"Đã sửa xong: {n} bài", sTotal:"bài kinh", sPending:"chờ sửa", sDone:"đã xong"},
+    st:{total:"Kho kinh: {n} bài", grp:"{g}: {n} bài", pending:"Đang chờ sửa: {n} bài", done:"Đã sửa xong: {n} bài", sTotal:"bài kinh", sPending:"chờ sửa", sDone:"đã xong", lock:"Giữ {n} hàng để xem số chờ sửa và đã xong (bạn đã giữ {h} hàng)"},
     about:[
       ["DhammaWare là gì","DhammaWare là sáng kiến chung, nơi gom các ứng dụng phục vụ việc học tiếng Pāli và kinh điển. Mỗi ứng dụng làm một việc riêng, nhưng cùng theo một cách làm: văn bản, tri thức và dữ liệu được trình bày chính xác, đúng với nguồn, ghi rõ lấy từ đâu để người đọc tự kiểm lại. Chỗ nào còn chưa chắc, hoặc các nguồn ghi khác nhau, thì ghi rõ ra, không chọn thay người đọc."],
       ["Những việc không làm","Chỉ trình bày nguồn, không thêm nội dung riêng, không bình giải hay khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
@@ -562,7 +562,7 @@ en:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so you can check it yourself. Everything is free.",
     more:"Read more", less:"Show less", dev:"In development", live:"Active", sample:"Illustration · feature in development, not yet usable",
     invite:"An invitation to work with DhammaPāṭha (in Vietnamese)", inviteBtn:"Read", dptCap:"Pāli text review and a library of suttas", sadCap:"Pāli vocabulary and knowledge", wodToday:"Today's word is", wodLatest:"Latest word:", wodNext:"Coming up",
-    st:{total:"Library: {n} suttas", grp:"{g}: {n} suttas", pending:"Awaiting review: {n} suttas", done:"Reviewed: {n} suttas", sTotal:"suttas", sPending:"awaiting", sDone:"reviewed"},
+    st:{total:"Library: {n} suttas", grp:"{g}: {n} suttas", pending:"Awaiting review: {n} suttas", done:"Reviewed: {n} suttas", sTotal:"suttas", sPending:"awaiting", sDone:"reviewed", lock:"Keep {n} rows to see the awaiting and reviewed counts (you have kept {h} rows)"},
     about:[
       ["What DhammaWare is","DhammaWare is a shared initiative that gathers apps for learning Pāli and its texts. Each app does its own job, but all follow one way of working: texts, knowledge and data presented accurately and faithful to their sources, with the source named so readers can check it. Where something is uncertain, or sources disagree, this is stated rather than decided for the reader."],
       ["What DhammaWare does not do","Sources only: no content of its own, no commentary or advice on practice. Understanding and practice belong to each person."],
@@ -1934,14 +1934,12 @@ async function sadNext(c){
    Hiện lần lượt từng dòng như đang gõ phím, rồi cuối cùng hiện tất cả cùng lúc. */
 let STATS = null, typeT = 0;
 /* Nút "Tham gia" trong thẻ DhammaPāṭha: hiện sau khi chữ gõ xong (Sư duyệt mẫu 04/12/2026). Người đã đạt bài thử thấy "Vào việc". */
-let JOIN_ST = null, ME_ROLE = "";
+let JOIN_ST = null;
 async function joinState(){
   if(JOIN_ST !== null) return JOIN_ST;
-  try{ const r = await fetch("/api/dpt/me", {credentials:"same-origin"}); const d = await r.json(); JOIN_ST = d && d.user ? d.user.status : ""; ME_ROLE = d && d.user && d.user.status === "active" ? d.user.role : ""; }catch(e){ JOIN_ST = ""; ME_ROLE = ""; }
+  try{ const r = await fetch("/api/dpt/me", {credentials:"same-origin"}); const d = await r.json(); JOIN_ST = d && d.user ? d.user.status : ""; }catch(e){ JOIN_ST = ""; }
   return JOIN_ST;
 }
-/* Số "chờ sửa" và "đã xong" chỉ hiện cho quản trị và kiểm duyệt (Sư dặn 07/12/2026). Người khác, kể cả khách, không thấy. */
-async function canSeeRemaining(){ await joinState(); return ME_ROLE === "quan_tri" || ME_ROLE === "kiem_duyet"; }
 // Đăng nhập hay đăng xuất ở thẻ khác: tải lại trang chủ để nút "Tham gia" / "Vào việc" đúng với tài khoản.
 window.addEventListener("storage", e => { if(e.key === "dpt-auth" && !(e.oldValue === null && e.newValue === "out")) location.reload(); });
 async function showJoin(){
@@ -1964,13 +1962,19 @@ async function dptStats(){
   try{
     if(!STATS){ const r = await fetch("/dpt/stats.json"); if(!r.ok){ showJoin(); return; } STATS = await r.json(); }
     if(!c.isConnected) return;
-    const priv = await canSeeRemaining();
+    // "Chờ sửa", "đã xong" do máy chủ trả sau khi kiểm quyền (kho-kinh): khách hoặc người chưa giữ đủ hàng không nhận được số.
+    let KK = null, locked = null;
+    try{
+      const r = await fetch("/api/dpt/kho-kinh", {credentials:"same-origin"});
+      if(r.ok){ const d = await r.json(); if(d.locked) locked = d; else KK = d; }
+    }catch(e){}
     if(!c.isConnected) return;
+    const priv = !!KK;
     const S = t.pt.st, nf = x => x.toLocaleString(lang === "en" ? "en" : "vi");
     const grp = g => lang === "en" ? g.en : g.vi;
-    // Các ô số: tổng, từng bộ, rồi (chỉ quản trị và kiểm duyệt) chờ sửa và đã xong.
+    // Các ô số: tổng, từng bộ, rồi (chỉ khi được xem) chờ sửa và đã xong.
     const items = [[STATS.total, S.sTotal, "tot"], ...STATS.groups.map(g => [g.n, grp(g), "grp"])];
-    if(priv) items.push([STATS.pending, S.sPending, "pen"], [STATS.done, S.sDone, "don"]);
+    if(priv) items.push([KK.pending, S.sPending, "pen"], [KK.done, S.sDone, "don"]);
     const row = document.createElement("span"); row.className = "st-row";
     const nums = items.map(([, lab, cls]) => {
       const e = document.createElement("span"); e.className = "st " + cls;
@@ -1985,7 +1989,8 @@ async function dptStats(){
     // Hiện đủ mọi số cùng lúc (điền thẳng, không chạy hiệu ứng).
     const fin = () => {
       nums.forEach((b, i) => { b.textContent = nf(items[i][0]); });
-      if(bar){ bar.title = `${nf(STATS.done)} / ${nf(STATS.total)}`; fill.style.width = (STATS.total ? 100 * STATS.done / STATS.total : 0) + "%"; }
+      if(bar){ bar.title = `${nf(KK.done)} / ${nf(STATS.total)}`; fill.style.width = (STATS.total ? 100 * KK.done / STATS.total : 0) + "%"; }
+      if(locked){ const hint = document.createElement("span"); hint.className = "st-lock"; hint.textContent = S.lock.replace("{n}", nf(locked.need)).replace("{h}", nf(locked.have)); c.appendChild(hint); }
       showJoin();
     };
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){ fin(); return; }

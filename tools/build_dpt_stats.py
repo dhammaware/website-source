@@ -33,9 +33,13 @@ def main():
         op = sum(1 for s in st if s.startswith(PENDING)); paras_open += op
         if op: pending += 1
         else: done += 1
-    out = {"total": pending + done, "pending": pending, "done": done, "paras": paras, "paras_open": paras_open,
+    total = pending + done
+    # Công khai: chỉ tổng số và số theo bộ. Số "chờ sửa", "đã xong" chỉ đưa cho Worker (kho-kinh.json), trả sau khi kiểm quyền.
+    out = {"total": total, "paras": paras,
            "groups": [{"key": k, "vi": vi, "en": en, "n": cnt[k]} for k, vi, en in GROUPS if cnt[k]]}
     (ROOT / "dpt" / "stats.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    print(out)
+    kept = {"total": total, "pending": pending, "done": done, "paras_open": paras_open}
+    (ROOT / "workers" / "dpt-api" / "src" / "kho-kinh.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print(out, kept)
 
 main()

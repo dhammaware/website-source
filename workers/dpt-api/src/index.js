@@ -17,6 +17,9 @@ import {
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
+import KHO from './kho-kinh.json' with { type: 'json' };
+// Số hàng được giữ (accepted) để tình nguyện viên được xem số chờ sửa và đã xong (Sư chọn 07/12/2026).
+const KHO_NGUONG = 10;
 
 const PREFIX = '/api/dpt';
 
@@ -55,6 +58,7 @@ async function route(request, env) {
   if (method === 'GET' && path === '/health') return json({ ok: true, phase });
   if (method === 'GET' && path === '/corrections') return corrections(url, env);
   if (method === 'GET' && path === '/tu-dien/da-nhan') return daNhan(url, env);
+  if (method === 'GET' && path === '/kho-kinh') return khoKinh(request, env, now);
   if (method === 'GET' && path === '/me') {
     const me = await currentUser(request, env, now);
     return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
@@ -235,6 +239,20 @@ async function helpfulSummary(env, now, days = 30) {
 }
 
 // ---------- Phiên đăng nhập ----------
+
+// Số "chờ sửa", "đã xong" của kho kinh: chỉ quản trị, kiểm duyệt, hoặc tình nguyện viên đang hoạt động đã giữ đủ KHO_NGUONG hàng.
+// Khách chưa đăng nhập nhận 401; người chưa đủ điều kiện nhận locked kèm số hàng đã giữ.
+async function khoKinh(request, env, now) {
+  const me = await currentUser(request, env, now);
+  if (!me) return fail(401, 'login_required');
+  const active = me.status === 'active';
+  const staff = active && (me.role === 'quan_tri' || me.role === 'kiem_duyet');
+  const row = await env.DB.prepare("SELECT COUNT(DISTINCT task_id) AS n FROM submissions WHERE volunteer_id = ? AND status = 'accepted'")
+    .bind(me.id).first();
+  const have = (row && row.n) || 0;
+  if (!staff && (!active || have < KHO_NGUONG)) return json({ ok: true, locked: true, need: KHO_NGUONG, have });
+  return json({ ok: true, locked: false, total: KHO.total, pending: KHO.pending, done: KHO.done });
+}
 
 async function currentUser(request, env, now) {
   const raw = readCookie(request);

@@ -507,6 +507,7 @@ html[data-mode="light"][data-mode] .pcard small.wod{--wod:#0A7C86}
 .dptcap.stats .st:nth-child(2){animation-delay:.08s}.dptcap.stats .st:nth-child(3){animation-delay:.16s}.dptcap.stats .st:nth-child(4){animation-delay:.24s}.dptcap.stats .st:nth-child(5){animation-delay:.32s}
 .dptcap.stats .st-bar{display:block;height:5px;margin-top:8px;border-radius:99px;background:#E6CFA6;background:color-mix(in srgb,#c4861a 28%,var(--line));overflow:hidden}
 .dptcap.stats .st-bar i{display:block;height:100%;min-width:0;background:#2f9e44;border-radius:99px}
+.dptcap.stats .st-lock{display:block;margin-top:8px;font-size:.9em;color:#59636E}
 @keyframes stpop{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
 .pane{display:none;margin-top:22px;text-align:left}
 .pane.show{display:block;animation:pfade .2s ease}
