@@ -168,7 +168,8 @@ jobs:
   review:
     name: Thẩm tra (Sonnet)
     needs: [hydrogen, haiku]
-    if: always() && (github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-ai]')) && (github.event_name != 'workflow_dispatch' || inputs.luong == 'tat-ca' || inputs.luong == 'review')
+    # Sư dặn 07/12/2026: Sonnet không còn thẩm tra hàng loạt; chỉ chạy khi bấm tay chọn luồng review.
+    if: github.event_name == 'workflow_dispatch' && inputs.luong == 'review'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

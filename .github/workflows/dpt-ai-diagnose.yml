@@ -1,0 +1,28 @@
+name: dpt-ai-diagnose
+# Phân tích nguyên nhân các đoạn lệch lớn bằng AI (chỉ đọc, không sửa trang). Chạy tay.
+on:
+  workflow_dispatch:
+    inputs:
+      rows: {description: "Số hàng", default: "60"}
+      skip: {description: "Bộ tạm ngưng", default: "dn,mn,kn"}
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install anthropic
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DIAG_SKIP: ${{ inputs.skip }}
+          DPT_AI_MAX_USD: "3"
+        run: |
+          python3 tools/dpt/ai_diagnose.py . "${{ inputs.rows }}"
+          cat dpt-ai-diagnose.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dpt-ai-diagnose
+          path: dpt-ai-diagnose.*
