@@ -672,7 +672,7 @@ async function nextTask(env, me, now, skipRaw) {
   // Bài đang làm: lần lượt từng hàng của bài ấy, từ trên xuống. Bài đã hết hàng thì theo thứ tự chung.
   let focus = me.focus_sutta || null;
   for (let tries = 0; tries < 3; tries++) {
-    const where = `(status = 'open' OR (status = 'claimed' AND claim_expires < ?))
+    const where = `kind = 'chinh_ta' AND (status = 'open' OR (status = 'claimed' AND claim_expires < ?))
           AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${ghepSql}${skipSql}`;
     let cands = focus ? await env.DB.prepare(`SELECT id FROM tasks WHERE sutta = ? AND ${where} ORDER BY row_no LIMIT 5`)
       .bind(focus, now, me.id, me.id, ...skip).all() : null;

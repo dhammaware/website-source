@@ -4,11 +4,11 @@
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 """Dựng hàng việc cho tình nguyện viên DhammaPāṭha từ chính các trang đọc /dpt/<bài>/index.html.
 
-Mỗi hàng của trang (Pāli | Việt | trạng thái) thành một việc. Việc máy nghi ngờ lên trước:
-  ghep_doan  (300) "Máy nghi ngờ ghép đoạn: cần xem"
-  thieu_viet (250) "Pāli chưa có câu Việt tương ứng: cần xem"
-  thieu_pali (250) "Câu Việt chưa có đoạn Pāli tương ứng: cần xem"
-  ra_soat    (100) "Chưa rà soát"
+Sư dặn 07/12/2026: tình nguyện viên LUÔN nhận hàng có chữ nghi sai chính tả, KHÔNG nhận hàng yêu cầu kiểm tách đoạn.
+Nên mặc định chỉ dựng một loại việc:
+  chinh_ta   (400) hàng có chữ máy nghi (gạch sóng .fq ở cột 3) và không bị máy nghi ghép đoạn
+Các loại ghep_doan, thieu_viet, thieu_pali, ra_soat không còn dựng cho tình nguyện viên (--all-kinds để dựng đủ như trước,
+dành cho việc của Quản trị hay thử). Hàng đã có trong D1 mà đủ điều kiện chinh_ta thì đổi loại (chỉ khi còn ở trạng thái open).
 Trong cùng mức: theo thứ tự bộ kinh Sư đã chốt (Trường, Trung, Tăng Chi, Tương Ưng, Tiểu Bộ), rồi số bài, rồi thứ tự hàng.
 
 Ghi ra một tệp SQL để nạp vào D1 (chạy lại được: hàng đã có thì giữ nguyên, không ghi đè việc đang làm):
@@ -29,6 +29,7 @@ KINDS = {
     "Câu Việt chưa có đoạn Pāli": ("thieu_pali", 250, "Câu Việt chưa có đoạn Pāli tương ứng."),
     "Chưa rà soát": ("ra_soat", 100, "Chưa ai rà soát hàng này."),
 }
+SPELL = ("chinh_ta", 400, "Máy nghi có chữ viết chưa đúng ở hàng này (chữ gạch sóng ở cột 3).")
 ROW = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>\s*<p class="para" lang="vi">(.*?)</p>\s*<p class="para"><span class="ph">([^<]*)</span></p>', re.S)
 
 def plain(fragment):
@@ -56,6 +57,7 @@ def q(s):
 
 def main(argv):
     only = kinds = None
+    all_kinds = "--all-kinds" in argv
     if "--only" in argv: only = set(argv[argv.index("--only") + 1].split(","))
     if "--kinds" in argv: kinds = set(argv[argv.index("--kinds") + 1].split(","))
     gfile = ROOT / "data" / "dpt" / "hang-viec-bo.txt"
@@ -69,6 +71,8 @@ def main(argv):
         h = (ROOT / "dpt" / name / "index.html").read_text("utf-8")
         for row_no, m in enumerate(ROW.finditer(h), 1):
             k = kind_of(m.group(3))
+            if k and k[0] == "ra_soat" and 'class="fq"' in m.group(2): k = SPELL
+            elif not all_kinds: k = None   # hàng bị máy nghi ghép đoạn hay không có chữ nghi: không đưa cho tình nguyện viên
             if not k or (kinds and k[0] not in kinds): continue
             kind, prio, note = k
             label, pali, lowp = plain(m.group(1))
@@ -80,7 +84,9 @@ def main(argv):
             out.append(
                 "INSERT INTO tasks (sutta, row_no, row_label, kind, priority, pali, vi, machine_note, status, updated_at) VALUES "
                 f"({q(name)}, {row_no}, {q(label)}, {q(kind)}, {prio * 100000 - seq}, {q(pali or '—')}, {q(vi or '—')}, {q(note)}, 'open', 0) "
-                "ON CONFLICT (sutta, row_no) DO NOTHING;")
+                "ON CONFLICT (sutta, row_no) DO "
+                + ("UPDATE SET kind = excluded.kind, priority = excluded.priority, machine_note = excluded.machine_note WHERE tasks.status = 'open';"
+                   if kind == "chinh_ta" else "NOTHING;"))
             n += 1
     sys.stdout.write("\n".join(out) + "\n")
     print(f"-- {n} việc từ {len(pages) if not only else len(only)} bài", file=sys.stderr)
