@@ -33,7 +33,7 @@ function dkStatus(l) {
   for (const [n, f] of plat) { const ks = Object.keys(b).filter(f); if (!ks.length) continue; (ks.some(k => !b[k].beta) ? ok : beta).push(n); }
   return [...(ok.length ? [["ok", ok.join(ab.and)]] : []), ...(beta.length ? [["beta", `${beta.join(ab.and)} (${ab.beta})`]] : [])];
 }
-const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS)).replace("{dptDone}", T[l].dptDone(STATS))
+const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS))
   .replace("{saddaNow}", T[l].saddaNow(WORDS));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const text = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
