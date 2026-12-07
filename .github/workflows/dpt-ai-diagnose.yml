@@ -5,6 +5,7 @@ on:
     inputs:
       rows: {description: "Số hàng", default: "60"}
       skip: {description: "Bộ tạm ngưng", default: "dn,mn,kn"}
+      tool: {description: "diagnose (phân tích nguyên nhân) hoặc window (ghép cửa sổ ba hàng)", default: "diagnose"}
 permissions:
   contents: read
 jobs:
@@ -20,9 +21,14 @@ jobs:
           DIAG_SKIP: ${{ inputs.skip }}
           DPT_AI_MAX_USD: "3"
         run: |
-          python3 tools/dpt/ai_diagnose.py . "${{ inputs.rows }}"
-          cat dpt-ai-diagnose.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.tool }}" = "window" ]; then
+            python3 tools/dpt/ai_window.py . "${{ inputs.rows }}"
+            cat dpt-ai-window.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 tools/dpt/ai_diagnose.py . "${{ inputs.rows }}"
+            cat dpt-ai-diagnose.md >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: dpt-ai-diagnose
-          path: dpt-ai-diagnose.*
+          name: dpt-ai-diagnose-${{ inputs.tool }}
+          path: dpt-ai-*.*
