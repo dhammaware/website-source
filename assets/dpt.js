@@ -228,3 +228,30 @@
     try { localStorage.setItem(KEY, box.open ? "open" : "closed"); } catch (err) {}
   });
 })();
+
+/* Một ngôn ngữ mỗi lần: theo nút Tiếng Việt / English của site (.langs-switch), khoá dw-lang dùng chung. */
+(function () {
+  var root = document.documentElement;
+  function setUi(ui) {
+    root.setAttribute("data-ui", ui);
+    document.querySelectorAll(".langs-switch button[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === ui ? "true" : "false");
+    });
+  }
+  var ui = "vi";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = localStorage.getItem("dw-lang");
+    if (q === "en" || q === "vi") ui = q;
+    else if (saved === "en" || saved === "vi") ui = saved;
+    else ui = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
+  } catch (e) {}
+  setUi(ui);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".langs-switch button[data-lang]");
+    if (!b) return;
+    var next = b.getAttribute("data-lang");
+    setUi(next);
+    try { localStorage.setItem("dw-lang", next); } catch (err) {}
+  });
+})();

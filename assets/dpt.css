@@ -358,7 +358,7 @@ a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focu
 .intro>summary::after{content:"Thu gọn";margin-left:auto;font-weight:400;font-size:.82rem;color:var(--brand)}
 .intro:not([open])>summary::after{content:"Mở lời dẫn"}
 .intro-body{padding:2px 20px 18px;border-top:1px solid var(--line)}
-.intro-lead{font:400 1.05rem/1.7 var(--font);margin:14px 0 6px;max-width:62ch}
+.intro-lead{font:400 1.05rem/1.7 var(--font);margin:14px 0 6px;max-width:none}
 .intro-lead b{font-weight:600}
 .intro-h{font:600 .92rem/1.3 var(--ui);margin:20px 0 8px;color:var(--muted)}
 .intro-sub,.intro-en-inline{font-weight:400}
@@ -395,3 +395,37 @@ a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focu
 .dpt-i .dpt-tip>span{display:block}
 .dpt-i:hover .dpt-tip,.dpt-i:focus .dpt-tip,.dpt-i.on .dpt-tip{display:block}
 @media(max-width:860px){.intro-three,.intro-roles,.intro-legend{grid-template-columns:1fr}}
+
+/* Lời dẫn: mỗi lúc chỉ một ngôn ngữ, theo nút Tiếng Việt / English (cùng khoá dw-lang với cả trang web). */
+.intro-ui{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:12px 0 0}
+.intro-ui button{font:inherit;font-size:.84rem;padding:4px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.intro-ui button[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:600}
+html[data-ui="en"] .intro [lang="vi"]{display:none}
+html:not([data-ui="en"]) .intro [lang="en"]{display:none}
+html[data-ui="en"] .intro>summary::after{content:"Collapse"}
+html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
+
+/* Nút Tiếng Việt / English của site (cùng kiểu với trang chủ, lấy từ site.css). */
+.langs-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;height:40px;align-items:stretch}
+.langs-switch button{font:inherit;font-size:.94rem;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.4}
+.langs-switch button:hover{color:var(--ink);background:var(--soft)}
+.langs-switch .flag{width:21px;height:15px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.3);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}
+.langs-switch button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+/* Lời dẫn: một ngôn ngữ mỗi lần, theo dw-lang (html[data-ui]). Mỗi bước một hàng. */
+html[data-ui="en"] .intro [lang="vi"]{display:none}
+html:not([data-ui="en"]) .intro [lang="en"]{display:none}
+html[data-ui="en"] .intro>summary::after{content:"Collapse"}
+html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
+.intro-steps{flex-direction:column;flex-wrap:nowrap}
+/* Nút ngôn ngữ trên thanh đầu: rút gọn trên máy hẹp, như trang chủ (lấy từ site.css). */
+.langs-switch .short{display:none}
+@media (max-width:480px){
+  .langs-switch .full{display:none}
+  .langs-switch .short{display:inline}
+  .langs-switch button{padding:0 9px;gap:6px;font-size:.88rem;font-weight:600}
+}
+@media (max-width:400px){
+  .langs-switch button{padding:0 7px;gap:5px}
+}
+.intro-steps li{flex-wrap:nowrap;align-items:flex-start}
+.intro-steps li>span{flex:1 1 auto;min-width:0}
