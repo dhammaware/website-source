@@ -179,9 +179,10 @@ vi:{
   /* Tổng quan DhammaKey */
   prodTag:"Bộ gõ đa ngôn ngữ · do DhammaWare™ phát triển",
   long:[
-    "DhammaKey™ là bộ gõ đa ngôn ngữ do DhammaWare™ phát triển và trao tặng miễn phí theo tinh thần dāna. DhammaKey phục vụ việc nhập liệu trong học thuật, nghiên cứu, dịch thuật, giáo dục, Phật học và giao tiếp quốc tế.",
-    "DhammaKey được xây dựng theo triết lý “viết đúng ngôn ngữ theo cách người bản địa vẫn viết”. Mỗi hệ chữ có cách gõ riêng theo truyền thống và quy tắc vốn có của nó, nên người dùng giữ được thói quen quen thuộc của mình.",
-    "Một mục tiêu cốt lõi của DhammaKey là gõ được cả tiếng Việt lẫn tiếng Pāli mà không xung đột, tự nhiên, chính xác và liền mạch, không phải thay đổi cách làm việc."
+    "DhammaKey™ là bộ gõ tiếng Việt, Pāli và Sanskrit, làm cho việc học, nghiên cứu và thực hành. DhammaWare™ phát triển DhammaKey và trao tặng miễn phí theo tinh thần dāna.",
+    "Đang có: gõ tiếng Việt theo Telex, VNI và VIQR; gõ Pāli và Sanskrit bằng Unicode, có bảng Velthuis và phím tắt; chuyển linh hoạt giữa tiếng Việt, tiếng Anh và Pāli; chọn ṃ (VRI) hoặc ṁ (PTS); khôi phục phím gốc khi từ không phải tiếng Việt; cảnh báo khi bộ gõ tiếng Việt khác đang chạy cùng lúc.",
+    "Đang phát triển: ô “Thử gõ ngay” trong cài đặt; hướng dẫn chọn kiểu gõ ở lần chạy đầu; chú thích cho các thuật ngữ như niggahīta, Velthuis, VRI; bảng phím tắt tóm tắt.",
+    "DhammaKey không thay thế các bộ gõ tiếng Việt khác. Mọi tính năng mới chỉ phục vụ việc nhập liệu."
   ],
   philosophy:"Viết đúng ngôn ngữ theo cách người bản địa vẫn viết.",
   hasNow:"Đang có", inDev:"Đang phát triển",
@@ -669,9 +670,10 @@ en:{
 
   prodTag:"Multilingual keyboard · developed by DhammaWare™",
   long:[
-    "DhammaKey™ is a multilingual keyboard developed by DhammaWare™ and offered freely in the spirit of dāna. It serves text input for scholarship, research, translation, education, Buddhist studies and international communication.",
-    "DhammaKey is built on one principle: “write each language the way its own people write it.” Every script keeps its own input methods, following its own traditions and rules, so users keep the habits they already have.",
-    "A core goal of DhammaKey is to type Vietnamese and Pāli together without conflict: naturally, accurately and seamlessly, with no change to the way you work."
+    "DhammaKey™ is an input method for Vietnamese, Pāli and Sanskrit, made for study, research and practice. DhammaWare™ develops DhammaKey and offers it freely in the spirit of dāna.",
+    "Available now: typing Vietnamese with Telex, VNI and VIQR; typing Pāli and Sanskrit in Unicode, with the Velthuis table and shortcuts; switching between Vietnamese, English and Pāli; choosing ṃ (VRI) or ṁ (PTS); restoring the original keys when a word is not Vietnamese; a warning when another Vietnamese input method runs at the same time.",
+    "In development: a “Try typing” box in the settings; a guide to choosing the typing method on first run; short explanations of terms such as niggahīta, Velthuis and VRI; a quick reference of shortcuts.",
+    "DhammaKey does not replace other Vietnamese input methods. Every new feature serves text input only."
   ],
   philosophy:"Write each language the way its own people write it.",
   hasNow:"Available now", inDev:"In development",
