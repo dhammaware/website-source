@@ -16,7 +16,7 @@ API = os.environ.get("DPT_API", "https://dhammaware.org/api/dpt/corrections")
 FIELDS = {"id": int, "sutta": str, "row_no": int, "row_label": str, "kind": str, "decision": str,
           "old_text": (str, type(None)), "new_text": (str, type(None)), "note": (str, type(None)),
           "by_name": str, "accepted_at": int}
-KINDS = {"ghep_doan", "thieu_viet", "thieu_pali", "ra_soat"}
+KINDS = {"ghep_doan", "thieu_viet", "thieu_pali", "ra_soat", "chinh_ta"}
 
 def check(item):
     if set(item) != set(FIELDS): raise ValueError(f"trường lạ: {sorted(set(item) ^ set(FIELDS))}")

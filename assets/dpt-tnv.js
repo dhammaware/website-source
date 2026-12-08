@@ -56,7 +56,7 @@
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận người góp sức qua lời mời. Quý vị muốn tham gia thì bấm Góp sức rà soát, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Góp sức rà soát', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
-        why_keep: 'Ghi ngắn vì sao quý vị đồng ý hoặc sửa. Người kiểm lượt hai đọc được.', mm: 'Ghi chỗ bản dịch thừa chữ hoặc thiếu ý so với cột Pāli. Chỉ ghi chú, không sửa lời dịch.', 
+        dbt: 'Ghi điều quý vị còn nghi, dù đã gửi. Nghi tách đoạn hay nghi nguồn không làm hàng quay lại cho người khác; Quản trị đọc và xử lý riêng. Không chặn việc gửi.', why_keep: 'Ghi ngắn vì sao quý vị đồng ý hoặc sửa. Người kiểm lượt hai đọc được.', mm: 'Ghi chỗ bản dịch thừa chữ hoặc thiếu ý so với cột Pāli. Chỉ ghi chú, không sửa lời dịch.', 
         send: 'Nút "Gửi" sáng khi đã đổi chữ hoặc đã bấm số Pāli; chỉ gửi đúng phần ấy. Cột 3 đã đúng thì bấm "Đồng ý bản máy". Máy hỏi lại một lần; bấm lần nữa mới gửi.',
         lech: 'Chọn khi cột 1 và cột 2 không nói cùng một ý: câu Việt thuộc số Pāli khác, hoặc một bên thiếu câu. Quý vị chỉ bấm chọn số; hàng chuyển sang Quản trị xem, quý vị sang hàng sau. Lời dịch không bị đổi.',
         mis_which: 'Bấm câu Việt đang nằm sai chỗ. Số cạnh câu là số câu Pāli mà máy đang ghép với nó.',
@@ -104,7 +104,7 @@
       tab_ghep: 'Đoạn ghép lỗi', ghep_p: 'Hàng người góp sức báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.',
       ghep_what: 'Bài · hàng', ghep_kind: 'Kiểu lệch', ghep_pair: 'Cột 1 / cột 2 (đầu câu)', ghep_who: 'Số người báo', ghep_note: 'Ghi chú', ghep_act: 'Việc',
       ghep_accept: 'Nhận, ghi để ghép lại', ghep_return: 'Không lệch, trả về', ghep_nhan: 'Đã ghi để ghép lại', ghep_done: 'Đã ghi nhận.',
-      why_keep: 'Vì sao đồng ý với máy? (không bắt buộc)', mm_h: 'Bản dịch chưa khớp Pāli? (không bắt buộc)', mm_thua: 'Thừa chữ', mm_thieu: 'Thiếu ý', mm_note: 'Chữ Pāli nào, chữ Việt nào', note: 'Lý do, bằng chứng (không bắt buộc)',
+      why_keep: 'Vì sao đồng ý với máy? (không bắt buộc)', mm_h: 'Bản dịch chưa khớp Pāli? (không bắt buộc)', mm_thua: 'Thừa chữ', mm_thieu: 'Thiếu ý', mm_note: 'Chữ Pāli nào, chữ Việt nào', dbt_h: 'Còn nghi ngờ? (không bắt buộc)', dbt_word: 'Chữ chưa chắc', dbt_split: 'Nghi tách đoạn', dbt_source: 'Nghi nguồn', dbt_other: 'Khác', dbt_note: 'Ghi vài chữ về điều còn nghi', note: 'Lý do, bằng chứng (không bắt buộc)',
       scope: 'Câu đã khoá: bấm chữ cần đổi ở cột 3. Chỉ đổi được cách viết của chính chữ ấy. Không đổi lời dịch của Hòa thượng.',
       mis_which: 'Câu nào bị lệch?', mis_ids: 'Câu ấy thuộc số Pāli:', mis_or: 'Hoặc hàng này thiếu câu:', mis_none: 'Chưa tải được số câu của bài này. Quý vị có thể bấm "Để người khác xem".',
       rel: { '-1': 'Hàng trước', 0: 'Hàng này', 1: 'Hàng sau' },
@@ -211,7 +211,7 @@
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes contributors by invitation. To join, choose Help with the review and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Help with the review', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
-        why_keep: 'Briefly say why you agree or edit. The second checker can read it.', mm: 'Note where the translation adds words or misses sense against the Pāli column. A note only; the translation is not edited.', 
+        dbt: 'Note what you still doubt, even after sending. Doubts about the paragraph split or the source do not send the row back to others; administrators read them separately. It never blocks sending.', why_keep: 'Briefly say why you agree or edit. The second checker can read it.', mm: 'Note where the translation adds words or misses sense against the Pāli column. A note only; the translation is not edited.', 
         mis_which: 'Tap the Vietnamese sentence that is in the wrong place. The number beside it is the Pāli number the machine pairs it with.',
         mis_ids: 'Tap the number of the Pāli sentence that this Vietnamese translates. Numbers come from the previous row, this row and the next row; you may pick several. Tap only, nothing to type.',
         mis_missing: 'Choose when one side has no partner: column 1 has Pāli with no Vietnamese, or the other way round.',
@@ -259,7 +259,7 @@
       tab_ghep: 'Misaligned joins', ghep_p: 'Rows where contributors reported a misaligned join. Accept puts the row on the re-alignment list; return sends it back to the work queue.',
       ghep_what: 'Text · row', ghep_kind: 'Kind', ghep_pair: 'Column 1 / column 2 (start)', ghep_who: 'Reporters', ghep_note: 'Note', ghep_act: 'Action',
       ghep_accept: 'Accept, mark for re-alignment', ghep_return: 'Not misaligned, return', ghep_nhan: 'Marked for re-alignment', ghep_done: 'Recorded.',
-      why_keep: 'Why do you agree with the machine? (optional)', mm_h: 'Translation not matching the Pāli? (optional)', mm_thua: 'Extra words', mm_thieu: 'Missing sense', mm_note: 'Which Pāli words, which Vietnamese words', note: 'Reason, evidence (optional)',
+      why_keep: 'Why do you agree with the machine? (optional)', mm_h: 'Translation not matching the Pāli? (optional)', mm_thua: 'Extra words', mm_thieu: 'Missing sense', mm_note: 'Which Pāli words, which Vietnamese words', dbt_h: 'Still in doubt? (optional)', dbt_word: 'Unsure of a word', dbt_split: 'Doubt the paragraph split', dbt_source: 'Doubt the source', dbt_other: 'Other', dbt_note: 'A few words on what is in doubt', note: 'Reason, evidence (optional)',
       scope: 'The sentence is locked: tap the word to change in column 3. Only the spelling of that same word can change. Do not change the translation.',
       mis_which: 'Which sentence is misplaced?', mis_ids: 'It belongs to Pāli number:', mis_or: 'Or this row lacks a sentence:', mis_none: 'The numbers of this sutta could not be loaded. You can choose "Leave for someone else".',
       rel: { '-1': 'Previous row', 0: 'This row', 1: 'Next row' },
@@ -1286,7 +1286,8 @@
       // Ghi chú thừa chữ / thiếu ý đi cùng ô ghi chú sẵn có (không đổi máy chủ). Nhãn viết tiếng Việt để người kiểm đọc.
       const mm = [f.mm_thua.checked && 'Thừa chữ', f.mm_thieu.checked && 'Thiếu ý'].filter(Boolean).join(', '), mt = f.mm_text.value.trim();
       const note = [f.note.value.trim(), (mm || mt) && `[Chưa khớp Pāli${mm ? ': ' + mm : ''}] ${mt}`.trim()].filter(Boolean).join('\n');
-      await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.decision.value === 'change' ? proposalOf(ed.model()) : null, note });
+      const why = ['word', 'split', 'source', 'other'].filter(k => f['dbt_' + k] && f['dbt_' + k].checked), dtxt = f.dbt_text ? f.dbt_text.value.trim() : '';
+      await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.decision.value === 'change' ? proposalOf(ed.model()) : null, note, doubt: (why.length || dtxt) ? { why, note: dtxt } : undefined });
       say(L().thanks); loadTask();
     } catch (e) { say(errText(e.message), true); if (e.message === 'not_claimed') loadTask(); }
   });

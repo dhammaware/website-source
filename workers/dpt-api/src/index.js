@@ -116,6 +116,7 @@ async function route(request, env) {
   if (me.role !== 'quan_tri') return fail(403, 'admin_only');
   if (path === '/admin/overview') return json({ ok: true, ...(await overview(env, now)) });
   if (path === '/admin/ghep-loi') return adminGhepLoi(env);
+  if (path === '/admin/doubts') return adminDoubts(env);
   if ((m = path.match(/^\/admin\/ghep-loi\/(\d+)$/))) return adminGhepLoiXet(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/volunteers\/(\d+)$/))) return adminVolunteer(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/flags\/(\d+)\/resolve$/))) {
@@ -696,7 +697,7 @@ async function nextTask(env, me, now, skipRaw) {
       .bind(focus, now, me.id, me.id, ...skip).all() : null;
     if (!cands || !cands.results.length) {
       focus = null;
-      cands = await env.DB.prepare(`SELECT id FROM tasks WHERE ${where} ORDER BY priority DESC, id LIMIT 5`).bind(now, me.id, me.id, ...skip).all();
+      cands = await env.DB.prepare(`SELECT id FROM tasks WHERE ${where} ORDER BY ease DESC, priority DESC, id LIMIT 5`).bind(now, me.id, me.id, ...skip).all();
     }
     if (!cands.results.length) return json({ ok: true, task: null });
     for (const c of cands.results) {
@@ -799,7 +800,31 @@ async function submitTask(env, me, id, body, now) {
   if (!t) return fail(409, 'not_claimed');
   await env.DB.prepare('INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(id, me.id, decision, proposal, note, now).run();
+  await saveDoubts(env, me, id, body.doubt, now);
   return json({ ok: true });
+}
+
+// Nghi ngờ ghi ngay tại hàng (Sư dặn 07/12/2026: "Ghi lại mọi nghi ngờ"). Không chặn việc gửi; lý do ngoài danh sách bị bỏ.
+const DOUBT_WHY = new Set(['word', 'split', 'source', 'other']);
+async function saveDoubts(env, me, taskId, doubt, now) {
+  if (!doubt || typeof doubt !== 'object') return;
+  const list = Array.isArray(doubt.why) ? doubt.why : [doubt.why];
+  const why = [...new Set(list.filter(w => DOUBT_WHY.has(w)))].slice(0, 4);
+  const note = clip(doubt.note, 400);
+  if (!why.length && !note) return;
+  for (const w of (why.length ? why : ['other'])) {
+    await env.DB.prepare('INSERT INTO doubts (task_id, volunteer_id, why, note, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(taskId, me.id, w, note, now).run();
+  }
+}
+// Quản trị: nghi ngờ gần nhất, kèm hàng; nghi ngờ về tách đoạn không đưa lại cho tình nguyện viên.
+async function adminDoubts(env) {
+  const rows = (await env.DB.prepare(
+    `SELECT d.why, d.note, d.created_at, t.sutta, t.row_label, t.kind, v.display_name AS name
+       FROM doubts d JOIN tasks t ON t.id = d.task_id JOIN volunteers v ON v.id = d.volunteer_id
+      ORDER BY d.created_at DESC LIMIT 300`).all()).results;
+  const byWhy = {}; for (const r of rows) byWhy[r.why] = (byWhy[r.why] || 0) + 1;
+  return json({ ok: true, doubts: rows, by_why: byWhy });
 }
 
 // ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------

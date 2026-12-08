@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Kéo đính chính đã chấp nhận
         run: python3 tools/dpt_pull_corrections.py
+      - name: Khoá các hàng đã có đính chính
+        run: python3 tools/dpt/lock_rows.py --update .
       - name: Commit nếu có thay đổi
         run: |
           if [ -n "$(git status --porcelain data/dpt)" ]; then
