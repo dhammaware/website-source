@@ -287,6 +287,16 @@ async function phaseA() {
 
   const st = await call('/stats', { cookie: vol });
   assert.equal(st.data.kept, 1); assert.equal(st.data.cap, 20); assert.equal(st.data.today, 2);
+  // Việc đã làm: chỉ việc của chính người đăng nhập, không email, không tên người kiểm
+  const hi = await call('/history', { cookie: vol, body: { days: 0 } });
+  assert.equal(hi.status, 200); assert.equal(hi.data.summary.sent, 2); assert.equal(hi.data.items.length, 2);
+  assert.equal(hi.data.items.some((x) => x.k === 'sua' && x.new), true);
+  assert.equal(/@|reviewer/.test(JSON.stringify(hi.data)), false);
+  const hi7 = await call('/history', { cookie: vol, body: { days: 7 } });
+  assert.equal(hi7.data.items.length, 2);
+  const hiOther = await call('/history', { cookie: admin2, body: { days: 0 } });
+  assert.equal(hiOther.data.items.every((x) => !hi.data.items.some((y) => y.id === x.id)), true);
+  ok('việc đã làm: chỉ việc của mình, không email, không tên người kiểm');
   for (let i = 0; i < 18; i++) {
     const t = await call('/tasks/next', { cookie: vol });
     assert.equal(t.status, 200);

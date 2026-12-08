@@ -16,6 +16,7 @@ import {
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
+import { myHistory } from './viec.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
 // Số hàng được giữ (accepted) để người góp sức được xem số chờ sửa và đã xong (Sư chọn 07/12/2026).
@@ -97,6 +98,7 @@ async function route(request, env) {
 
   if (path === '/stats') return myStats(env, me, now);
   if (path === '/progress') return myProgress(env, me);
+  if (path === '/history') return myHistory(env, me, body, now);
   if (path === '/focus') return setFocus(env, me, body);
   if (path === '/invites') return createInvite(env, me, now, phase);
   if (path === '/invites/list') return listInvites(env, me, now);
