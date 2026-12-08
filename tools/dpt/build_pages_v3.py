@@ -8,7 +8,7 @@
 #   /dpt/<bài>/        trang đọc song song Pāli | Việt | trạng thái (cùng khuôn với các trang Trường Bộ)
 #   /dpt/<bộ>/         mục lục của một bộ (mn, sn, an, kn)
 #   /dpt/              mục lục chung
-# Trường Bộ (dn1–34) đã có trang và hàng việc của tình nguyện viên: KHÔNG dựng lại phần lời kinh, chỉ thay cột mục lục bên trái.
+# Trường Bộ (dn1–34) đã có trang và hàng việc của người góp sức: KHÔNG dựng lại phần lời kinh, chỉ thay cột mục lục bên trái.
 # Một hàng = một đoạn của chính bản dịch (ngắt theo người dịch). Nguồn ghi tự động theo nơi đã lấy (sources.json).
 # Chạy: DPT_SRC=<dữ liệu> python3 build_pages_v3.py <kho website> <thư mục kết quả ghép> <sources.json> [số ?v=]
 import html, json, os, re, sys, glob
@@ -193,7 +193,7 @@ FOOT = f'''<footer class="foot"><div class="wrap">
 NIGG = ('<p class="note-nigg"><strong>Chữ ṁ và ṃ.</strong> Bản Pāli ở đây (SuttaCentral) viết niggahīta là <b lang="pi">ṁ</b>, '
         'nhiều bản in viết <b lang="pi">ṃ</b>. Hai cách viết là cùng một chữ: <span lang="pi">evaṁ</span> = <span lang="pi">evaṃ</span>.</p>')
 NOTICE = ('<div class="notice"><strong>Bản đọc thử.</strong> Bản Pāli và bản dịch Việt được ghép đoạn bằng máy. '
-          'Chưa đoạn nào do tình nguyện viên rà soát; cột phải ghi trạng thái từng đoạn. Các đoạn máy nghi ngờ được đánh dấu.</div>')
+          'Chưa đoạn nào do người góp sức rà soát; cột phải ghi trạng thái từng đoạn. Các đoạn máy nghi ngờ được đánh dấu.</div>')
 
 # ---------- hàng (cùng luật với build_pages_v2.py) ----------
 from luat_ghep import chac_theo_luat, manh_pali_ngan
@@ -346,7 +346,7 @@ def refresh_dn_sidebar():
 
 if __name__ == "__main__":
     only = os.environ.get("DPT_ONLY")
-    # DPT_DN=1: dựng lại cả Trường Bộ (Sư cho phép 05/12/2026, vì chưa có tình nguyện viên làm việc; hàng việc ở D1 phải nạp lại)
+    # DPT_DN=1: dựng lại cả Trường Bộ (Sư cho phép 05/12/2026, vì chưa có người góp sức làm việc; hàng việc ở D1 phải nạp lại)
     DN_REBUILD = os.environ.get("DPT_DN") == "1"
     todo = [u for k, *_ in COLL if k != "dn" or DN_REBUILD for u in ORDER[k] if os.path.exists(os.path.join(ALN, f"{u}.json"))]
     if only: todo = [u for u in todo if u in only.split(",") or PATH[u][0] in only.split(",")]

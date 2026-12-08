@@ -245,7 +245,7 @@ const dwUrls = ["faq", "about"].flatMap(k => ["vi", "en"].map(l => {
   </url>`;
 }));
 
-// Trang đọc DhammaPāṭha: mọi /dpt/<…>/index.html đã mở cho máy tìm kiếm (không có noindex), trừ trang tình nguyện viên.
+// Trang đọc DhammaPāṭha: mọi /dpt/<…>/index.html đã mở cho máy tìm kiếm (không có noindex), trừ trang người góp sức.
 const dptDir = path.join(ROOT, "dpt");
 const dptUrls = [];
 const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {

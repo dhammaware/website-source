@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   Khung "Liên hệ để tham gia" gửi thẳng trên trang (Sư duyệt mẫu 04/12/2026, 06:43; tệp mẫu thu-moi/mau-gui-thang).
+   Khung "Góp sức rà soát" gửi thẳng trên trang (Sư duyệt mẫu 04/12/2026, 06:43; tệp mẫu thu-moi/mau-gui-thang).
    Dùng biến màu của dpt.css nên theo năm giao diện. */
 [data-lien-he-box]>[hidden]{display:none!important}
 .lh-form{font:15px/1.5 var(--ui);width:100%}

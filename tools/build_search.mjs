@@ -82,7 +82,7 @@ const nav = [
   ["vi", "Góp ý", "Gửi góp ý, báo lỗi cho DhammaWare.", "/#gop-y"],
   ["vi", "DhammaPāṭha · Mục lục kinh", "Đọc song song Pāli và Việt kinh Nikāya, bản dịch Hòa thượng Thích Minh Châu.", "/dpt/"],
   ["vi", "DhammaSadda · Từ của ngày", "Mỗi ngày một từ Pāli kèm câu kinh.", "/sadda/"],
-  ["vi", "Việc cần làm · Tình nguyện viên DhammaPāṭha", "Đăng nhập, làm bài thử, rà soát chữ trong kinh.", "/dpt/tinh-nguyen/"],
+  ["vi", "Việc cần làm · Người góp sức DhammaPāṭha", "Đăng nhập, làm bài thử, rà soát chữ trong kinh.", "/dpt/tinh-nguyen/"],
   ["en", "DhammaWare home", "The portal of the ecosystem: DhammaPāṭha, DhammaSadda, DhammaKey.", "/?lang=en"],
   ["en", "Download DhammaKey", "Input method for Vietnamese and Pāli; Windows, macOS and Linux builds; SHA-256.", "/?lang=en#phan-mem"],
   ["en", "DhammaPāṭha · Sutta contents", "Pāli and Vietnamese side by side for the Nikāya, translation by Venerable Thích Minh Châu.", "/dpt/"],

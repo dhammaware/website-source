@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Ujudhammo
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaPāṭha — máy chủ nhỏ cho tình nguyện viên (Cloudflare Worker + D1), chỉ chạy ở dhammaware.org/api/dpt/*.
+// DhammaPāṭha — máy chủ nhỏ cho người góp sức (Cloudflare Worker + D1), chỉ chạy ở dhammaware.org/api/dpt/*.
 // Đặc tả: `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`, kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`.
 // Nguyên tắc: không mật khẩu; chỉ lưu tên hiển thị + email; không ai duyệt từng người đăng ký; người sửa không tự
 // xác nhận bản sửa của mình; chỉ đính chính đã chấp nhận mới công khai; không ghi dữ liệu cá nhân ra nhật ký.
@@ -18,7 +18,7 @@ import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
-// Số hàng được giữ (accepted) để tình nguyện viên được xem số chờ sửa và đã xong (Sư chọn 07/12/2026).
+// Số hàng được giữ (accepted) để người góp sức được xem số chờ sửa và đã xong (Sư chọn 07/12/2026).
 const KHO_NGUONG = 10;
 
 const PREFIX = '/api/dpt';
@@ -240,7 +240,7 @@ async function helpfulSummary(env, now, days = 30) {
 
 // ---------- Phiên đăng nhập ----------
 
-// Số "chờ sửa", "đã xong" của kho kinh: chỉ quản trị, kiểm duyệt, hoặc tình nguyện viên đang hoạt động đã giữ đủ KHO_NGUONG hàng.
+// Số "chờ sửa", "đã xong" của kho kinh: chỉ quản trị, kiểm duyệt, hoặc người góp sức đang hoạt động đã giữ đủ KHO_NGUONG hàng.
 // Khách chưa đăng nhập nhận 401; người chưa đủ điều kiện nhận locked kèm số hàng đã giữ.
 async function khoKinh(request, env, now) {
   const me = await currentUser(request, env, now);
@@ -1054,7 +1054,7 @@ export function digestText(o) {
   const rate = s.accepted_week + s.returned_week ? Math.round(100 * s.accepted_week / (s.accepted_week + s.returned_week)) + '%' : '—';
   const lines = [
     'DhammaPāṭha — tóm tắt tuần', '',
-    `Tình nguyện viên đang làm: ${s.volunteers_active} (mới trong tuần: ${s.new_this_week})`,
+    `Người góp sức đang làm: ${s.volunteers_active} (mới trong tuần: ${s.new_this_week})`,
     `Việc được giữ trong tuần: ${s.accepted_week}; hoàn lại: ${s.returned_week}; tỷ lệ giữ: ${rate}`,
     `Chờ kiểm lượt hai: ${s.pending_reviews}`,
     `Hàng việc: ${s.tasks_done} xong, ${s.tasks_open} còn lại`, '',

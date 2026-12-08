@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   DhammaPāṭha · trang tình nguyện viên. Dùng biến màu của dpt.css (năm giao diện). */
+   DhammaPāṭha · trang người góp sức. Dùng biến màu của dpt.css (năm giao diện). */
 .tnv-sp{flex:1}
 .tnv-link{white-space:nowrap;font:600 .85rem var(--ui);color:var(--muted);background:none;border:0;cursor:pointer;padding:6px 8px;border-radius:8px}
 .tnv-link:hover{color:var(--ink);background:var(--soft)}
@@ -152,7 +152,7 @@ main.tnv{padding:24px 20px 48px}
 @media (max-width:640px){.tnv-pr-steps{flex-direction:column}}
 /* Điện thoại hẹp: đầu trang không tràn khi đã đăng nhập (nút Mục lục chỉ còn mũi tên; logo giữ nguyên) */
 @media (max-width:420px){.top .homebtn [data-t="back"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.top .tnv-link{padding:6px 4px}}
-/* Ba cột (Sư dặn 02/12/2026): cột 1 Pāli đối chiếu, cột 2 bản dịch gốc, cột 3 bản máy đã rà soát (việc của tình nguyện viên) */
+/* Ba cột (Sư dặn 02/12/2026): cột 1 Pāli đối chiếu, cột 2 bản dịch gốc, cột 3 bản máy đã rà soát (việc của người góp sức) */
 .tnv-in{max-width:1180px}
 .tnv-text .orig{background:rgba(207,34,46,.14);border-bottom:1px dashed #CF222E;padding:0 2px;border-radius:2px;cursor:help}
 .tnv-text .fx{background:var(--ok-bg);border-bottom:2px solid var(--ok);padding:0 2px;border-radius:2px;cursor:help}

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-"""DhammaPāṭha — gộp các mục từ điển tình nguyện viên góp, ĐÃ DUYỆT, vào data/dpt/ten-rieng.tsv (không dùng AI).
+"""DhammaPāṭha — gộp các mục từ điển người góp sức góp, ĐÃ DUYỆT, vào data/dpt/ten-rieng.tsv (không dùng AI).
 
 Đọc đường công khai /api/dpt/tu-dien/da-nhan (không tên người, không email), chỉ lấy mục có số lớn hơn số đã gộp
 lần trước (data/dpt/tu-dien-gop.json), rồi:
@@ -65,7 +65,7 @@ def apply(rows, items):
     return done, skipped
 
 def summary(done, skipped):
-    L = ["Các mục từ điển tên riêng do tình nguyện viên góp, đã được duyệt trên trang Việc của bạn (không ghi tên người góp).", "",
+    L = ["Các mục từ điển tên riêng do người góp sức góp, đã được duyệt trên trang Việc của bạn (không ghi tên người góp).", "",
          "| Số | Chữ Việt | Pāli | Trạng thái | Người duyệt |", "|---|---|---|---|---|"]
     for it, old in done:
         st = f"{old.get('trang_thai')} → {it['trang_thai']}" if old else f"mới · {it['trang_thai']}"

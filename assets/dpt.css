@@ -232,7 +232,7 @@ main.read{padding:24px clamp(16px,3vw,40px) 48px;max-width:1200px}
 .legend span{white-space:nowrap}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);vertical-align:middle;margin-right:4px}
 .dot.w{background:var(--warn)}.dot.k{background:var(--ok)}
-/* Ba cột (Sư dặn 02/12/2026): 1 Pāli gốc để đối chiếu · 2 bản dịch HT Thích Minh Châu đúng như nguồn · 3 bản đã rà soát bằng máy, chờ tình nguyện viên.
+/* Ba cột (Sư dặn 02/12/2026): 1 Pāli gốc để đối chiếu · 2 bản dịch HT Thích Minh Châu đúng như nguồn · 3 bản đã rà soát bằng máy, chờ người góp sức.
    dpt.js chép câu Việt sang cột 3 và trả cột 2 về chữ gốc; không có JavaScript thì cột 3 chỉ có nhãn trạng thái. */
 .cols{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:0}
 .col-h{font:600 .75rem var(--ui);letter-spacing:0;text-transform:none;color:var(--muted);border-bottom-color:var(--line);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -302,7 +302,7 @@ footer.foot{font-size:.82rem}
   .para[lang="vi"] .n{display:none}
   .cols>.para.c3{margin:4px 0 10px;border-left-width:3px;border-radius:0 6px 6px 0;padding-top:8px}
   .cols>.para.c3 .n{display:none}
-  .cols.three>.para.c3::before{content:"Đã rà soát bằng máy · chờ tình nguyện viên";display:block;font:500 .72rem var(--ui);color:var(--muted);margin-bottom:2px}
+  .cols.three>.para.c3::before{content:"Đã rà soát bằng máy · chờ người góp sức";display:block;font:500 .72rem var(--ui);color:var(--muted);margin-bottom:2px}
   .cols.vi-c3{grid-template-columns:minmax(0,1fr)}
   .toc a{grid-template-columns:64px minmax(0,1fr)}
 }
