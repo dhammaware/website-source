@@ -170,6 +170,10 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Bài thử dùng hàng thật, đúng đáp án thì lưu; đáp án có thể thiếu lỗi vi tế (ví dụ dấu ":" cuối câu) nên chỗ khác đáp án ghi là nghi ngờ (Sư 07/12/2026): CHƯA làm mã.
 - Lịch AI hằng ngày `dpt-ai-de-nghi.yml` đã tắt (Sư chọn 07/12/2026, kinh phí hạn chế); Sonnet thẩm tra chỉ chạy tay. Thứ tự bộ của luồng Haiku là dn, mn, an, sn, kn (không phải "mn để cuối").
 
+## DhammaPāṭha: "Việc đã làm" và báo cáo riêng (Sư giao 08/12/2026)
+- Người góp sức xem lại việc của CHÍNH MÌNH: nút "Việc đã làm" ở "Việc của bạn" (`#viec-da-lam`, `assets/dpt-viec.js`): số liệu, từng câu "chữ máy → chữ của tôi" kèm trạng thái, lọc theo ngày/bài/kết quả/việc; "Xem cả bài, tô việc của tôi" dựng ngay trong trang (đọc `/dpt/<bài>/`, không sửa trang kinh); báo cáo riêng để in hoặc lưu PDF và tải CSV (dựng trên máy, không gửi đi).
+- Máy chủ: `POST /api/dpt/history` (`workers/dpt-api/src/viec.js`), chỉ trả việc của người đăng nhập, tối đa 500 việc, KHÔNG email, KHÔNG tên người kiểm; chỉ ghi chú của người kiểm khi việc bị trả lại. Mọi chữ đưa vào trang bằng `textContent`; CSV chặn ô bắt đầu bằng = + - @. Mọi nút có (i) (`hv_*` trong `T.vi.tips`/`T.en.tips`).
+
 ## DhammaPāṭha: tài khoản tình nguyện viên (29/11/2026; kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`, đặc tả `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`)
 - Máy chủ là Worker riêng `workers/dpt-api` (D1 `dpt`), chỉ chạy ở `/api/dpt/*` bằng route; dự án website không đổi. Hướng dẫn bật: `workers/dpt-api/README.md`.
 - Trang `/dpt/tinh-nguyen/` (noindex; `_headers` riêng cho Turnstile, đặt SAU khối `/*`). Mọi chữ từ máy chủ đưa vào trang bằng `textContent`.

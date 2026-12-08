@@ -388,6 +388,21 @@
         suttas: [{ sutta: 'mn10', mine: (D.rows.mn10 || 11) - 1, last_at: now - H, total: DEMO_TOTAL.mn10 },
           { sutta: 'dn1', mine: 14, last_at: now - 72 * H, total: DEMO_TOTAL.dn1 }, { sutta: 'mn1', mine: 3, last_at: now - 216 * H, total: DEMO_TOTAL.mn1 }] });
     });
+    if (path === '/history') {
+      const day = 24 * H, d0 = b.days || 0;
+      const all = [
+        { k: 'sua', id: 's1', sutta: 'mn10', no: 3, row: '1.2–2.1', total: 94, old: 'Một thời Thế Tôn ở xứ Kuru (Câu-lâu), Kammasadhamma (kiềm-ma sắt đàm) là đô thị của xứ Kuru.', new: 'Một thời Thế Tôn ở xứ Kuru (Câu-lâu), Kammāsadhamma (kiềm-ma sắt đàm) là đô thị của xứ Kuru.', st: 'giu', note: null, at: now - 20 * H },
+        { k: 'sua', id: 's2', sutta: 'mn10', no: 9, row: '8.1', total: 94, old: 'khi mang áo Sanghati (Tăng già lê), mang bát', new: 'khi mang áo Saṅghāṭi (Tăng già lê), mang bát', st: 'giu', note: null, at: now - 19 * H },
+        { k: 'dong_y', id: 's3', sutta: 'mn10', no: 12, row: '11.4', total: 94, old: null, new: null, st: 'cho', note: null, at: now - 18 * H },
+        { k: 'lech', id: 'g1', sutta: 'mn10', no: 15, row: '12.2', total: 94, pali: '12.1', st: 'qt', at: now - 17 * H },
+        { k: 'sua', id: 's4', sutta: 'mn10', no: 20, row: '14.1', total: 94, old: 'Anapana là hơi thở vào ra', new: 'Ānāpāna là hơi thở vào ra', st: 'tra', note: 'Chưa khớp bản Pāli, xin xem lại', at: now - 2 * H },
+        { k: 'sua', id: 's5', sutta: 'dn1', no: 7, row: '3.5', total: 212, old: 'con Ðạo', new: 'con Đạo', st: 'giu', note: null, at: now - 72 * H },
+        { k: 'dong_y', id: 's6', sutta: 'dn1', no: 11, row: '5.2', total: 212, old: null, new: null, st: 'giu', note: null, at: now - 70 * H }];
+      const items = all.filter((x) => !d0 || x.at >= now - d0 * day);
+      const c = (f) => items.filter(f).length;
+      return ok({ days: d0, truncated: false, name: 'Tịnh Minh', items, summary: { sent: c((x) => x.k !== 'lech'), kept: c((x) => x.st === 'giu'), pending: c((x) => x.st === 'cho'), returned: c((x) => x.st === 'tra' && x.k !== 'lech'),
+        sua: c((x) => x.k === 'sua'), dong_y: c((x) => x.k === 'dong_y'), lech: c((x) => x.k === 'lech'), suttas: new Set(items.map((x) => x.sutta)).size } });
+    }
     if (path === '/tasks/next') return demoTask(D.focus || 'mn10');
     if (/^\/tasks\/\d+\/(submit|release|ghep-loi)$/.test(path)) {
       const f = D.focus || 'mn10'; D.rows[f] = (D.rows[f] || 11) + 1; if (path.endsWith('submit')) D.sent++; return ok({});
@@ -565,6 +580,7 @@
     if (me.can_invite) { show('v-invite'); loadInvites(); }
     if (me.role === 'quan_tri') { show('v-admin'); loadAdmin(); }
     if (window.dptTuDien) window.dptTuDien.render();
+    if (window.dptViec) window.dptViec.render();
   }
 
   // Bấm thẻ vào việc lần đầu: chỉ còn tên hiển thị (điền sẵn) và ô đồng ý; không email, không hãng, không Turnstile.
@@ -1515,7 +1531,7 @@
   }
 
   // Cho assets/dpt-tu-dien.js (góp và duyệt từ điển) dùng chung máy gọi, người đăng nhập, hàng đang làm, ngôn ngữ.
-  window.dptTnv = { api, demo: DEMO, me: () => me, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin(),
+  window.dptTnv = { api, demo: DEMO, code, title: suttaTitle, me: () => me, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin(),
     info: (key) => infoBtn(key), addTips: (vi, en) => { Object.assign(T.vi.tips, vi); Object.assign(T.en.tips, en); } };
 
   // ---- Biểu tượng (i): rê chuột hoặc chạm thì hiện hướng dẫn (Sư dặn 02/12/2026); chữ đưa vào bằng textContent ----
