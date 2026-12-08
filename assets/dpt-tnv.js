@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   DhammaPāṭha · trang tình nguyện viên. Gọi máy chủ /api/dpt/* cùng tên miền (cookie HttpOnly, không mật khẩu).
+   DhammaPāṭha · trang người góp sức. Gọi máy chủ /api/dpt/* cùng tên miền (cookie HttpOnly, không mật khẩu).
    Quy tắc: mọi chữ từ máy chủ (tên, kinh, đề xuất) đưa vào trang bằng textContent, không bao giờ innerHTML. */
 (() => {
   'use strict';
@@ -11,11 +11,11 @@
   const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
-      guide: 'Hướng dẫn sử dụng, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Tình nguyện viên DhammaPāṭha', policy: 'Bảo mật & Điều khoản',
+      guide: 'Cách tham gia rà soát, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Người góp sức DhammaPāṭha', policy: 'Bảo mật & Điều khoản',
       login_h: 'Đăng nhập', login_p: 'Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email (dùng một lần, hết hạn sau 15 phút).',
       or_email: 'hoặc dùng email', with_p: (p) => `Tiếp tục với ${p}`, need_name: 'Xin điền tên hiển thị và đánh dấu ô đồng ý trước.',
       email: 'Email', send_link: 'Gửi link đăng nhập',
-      no_invite: 'Chưa có lời mời? Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.',
+      no_invite: 'Chưa có lời mời? Hiện DhammaPāṭha nhận người góp sức qua lời mời. Khi mở đăng ký, trang này sẽ có ô đăng ký.',
       reg_h: 'Nhận lời mời', reg_h_self: 'Vào việc',
       one_p: 'Không mật khẩu. Chọn một cách bên dưới, làm bài thử ngắn: đúng từ 8/10 hàng thì được rà soát kinh.', one_btn: 'Gửi thư làm bài thử', name: 'Tên hiển thị',
       name_hint: 'Pháp danh hoặc biệt danh đều được. Không dùng email hay số điện thoại.',
@@ -53,8 +53,8 @@
       ap_sutta: 'Bài', ap_done: 'Đã giữ / tổng số hàng', ap_pending: 'Chờ kiểm', ap_auto: '(máy chọn)',
       j_h: 'Tham gia rà soát DhammaPāṭha', j1_h: 'Nhận lời mời', j1_s: 'Liên kết mời, hoặc liên hệ để tham gia', j2_h: 'Đăng nhập', j2_s: 'Google, Yahoo, Facebook hoặc liên kết qua email; không mật khẩu',
       j3_h: 'Bài thử rà soát', j3_s: '10 hàng như việc thật, đúng 8 là đạt', j4_h: 'Vào việc', j4_s: 'Ba hàng tập, rồi việc thật',
-      contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Quý vị muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
-      contact_btn: 'Liên hệ để tham gia', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
+      contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận người góp sức qua lời mời. Quý vị muốn tham gia thì bấm Góp sức rà soát, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
+      contact_btn: 'Góp sức rà soát', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
         why_keep: 'Ghi ngắn vì sao quý vị đồng ý hoặc sửa. Người kiểm lượt hai đọc được.', mm: 'Ghi chỗ bản dịch thừa chữ hoặc thiếu ý so với cột Pāli. Chỉ ghi chú, không sửa lời dịch.', 
         send: 'Nút "Gửi" sáng khi đã đổi chữ hoặc đã bấm số Pāli; chỉ gửi đúng phần ấy. Cột 3 đã đúng thì bấm "Đồng ý bản máy". Máy hỏi lại một lần; bấm lần nữa mới gửi.',
@@ -66,11 +66,11 @@
       ed_sug: 'Chữ lấy từ bản Pāli của chính hàng này, đã bỏ đuôi biến cách; kèm dạng trong câu làm bằng chứng. Máy không chắc thì không gợi ý. Bấm để dùng.',
       ed_own: 'Nhập một chữ duy nhất, là cách viết khác của chữ đang mở (khác dấu, chữ h, chữ viết đôi, gạch nối). Chữ khác thì không nhận. "Giữ như cũ" trả chữ về bản máy.',
       ed_gop: 'Mở khung góp chữ này vào từ điển tên riêng, địa danh. Không đổi gì ở hàng đang làm.',
-      tab_ghep: 'Tình nguyện viên báo hàng có câu Việt không ứng với câu Pāli. Nhận thì hàng được ghi để ghép lại; "Không lệch" thì hàng về hàng việc.',
-        tab_vol: 'Việc rà soát của tình nguyện viên: số liệu trong tuần, người đủ điều kiện lên kiểm duyệt, điều cần xem, tiến độ theo người và theo bài, danh sách tình nguyện viên.',
+      tab_ghep: 'Người góp sức báo hàng có câu Việt không ứng với câu Pāli. Nhận thì hàng được ghi để ghép lại; "Không lệch" thì hàng về hàng việc.',
+        tab_vol: 'Việc rà soát của người góp sức: số liệu trong tuần, người đủ điều kiện lên kiểm duyệt, điều cần xem, tiến độ theo người và theo bài, danh sách người góp sức.',
         tab_dev: 'Số máy đang dùng DhammaKey theo hệ điều hành, chip, đời máy và phiên bản, cùng lượt tải bộ cài. Chỉ có số đếm, không có tên, địa chỉ IP hay mã máy. Trang nhớ tab đã chọn lần trước.',
         logout: 'Thoát khỏi tài khoản trên máy này. Lần sau muốn vào việc, đăng nhập lại.',
-        j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi quý vị một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Liên hệ để tham gia".',
+        j1: 'Hiện DhammaPāṭha nhận người qua lời mời. Người đã tham gia hoặc Quản trị gửi quý vị một liên kết mời, dùng một lần, hết hạn sau 7 ngày. Chưa quen ai thì bấm "Góp sức rà soát".',
         j2: 'Không có mật khẩu. Đăng nhập bằng tài khoản Google, Yahoo, Facebook, hoặc nhận liên kết qua email (dùng một lần; lần đầu dùng được trong 7 ngày, lần sau 15 phút).',
         f_name: 'Chỉ cần ở lần đầu. Đã có tài khoản thì để trống.',
         f_oauth: 'Vào bằng tài khoản Google, Yahoo hoặc Facebook, không cần email hay mật khẩu. Lần đầu, điền tên hiển thị và đánh dấu ô đồng ý ở trên trước.',
@@ -101,7 +101,7 @@
       kieu: { tren: 'Câu Việt thuộc hàng trên', duoi: 'Câu Việt thuộc hàng dưới', thieu_viet: 'Hàng này thiếu câu Việt', thieu_pali: 'Hàng này thiếu câu Pāli', cat_sai: 'Cắt đoạn sai chỗ', khac: 'Khác' },
       kieu_thieu_viet_l: 'Hàng này thiếu câu Việt', kieu_thieu_pali_l: 'Hàng này thiếu câu Pāli', lech_done: 'Đã báo đoạn ghép lệch. Hàng chuyển sang Quản trị xem; mời quý vị làm hàng sau.',
       lech_no: 'Chưa đúng. Hàng này không lệch chỗ: lỗi nằm ở chữ.',
-      tab_ghep: 'Đoạn ghép lỗi', ghep_p: 'Hàng tình nguyện viên báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.',
+      tab_ghep: 'Đoạn ghép lỗi', ghep_p: 'Hàng người góp sức báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.',
       ghep_what: 'Bài · hàng', ghep_kind: 'Kiểu lệch', ghep_pair: 'Cột 1 / cột 2 (đầu câu)', ghep_who: 'Số người báo', ghep_note: 'Ghi chú', ghep_act: 'Việc',
       ghep_accept: 'Nhận, ghi để ghép lại', ghep_return: 'Không lệch, trả về', ghep_nhan: 'Đã ghi để ghép lại', ghep_done: 'Đã ghi nhận.',
       why_keep: 'Vì sao đồng ý với máy? (không bắt buộc)', mm_h: 'Bản dịch chưa khớp Pāli? (không bắt buộc)', mm_thua: 'Thừa chữ', mm_thieu: 'Thiếu ý', mm_note: 'Chữ Pāli nào, chữ Việt nào', note: 'Lý do, bằng chứng (không bắt buộc)',
@@ -113,8 +113,8 @@
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
       their: 'Người rà soát chọn:', proposal_s: 'Đề xuất:', note_s: 'Lý do:', rev_note: 'Ghi chú của người kiểm (không bắt buộc)',
       accept: 'Giữ', return: 'Hoàn lại', inv_h: 'Mời người cùng làm', inv_p: 'Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người quý vị mời làm được ngay.',
-      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', dict_grant: 'Giao duyệt từ điển', dict_revoke: 'Thôi duyệt từ điển', gop_unpause: 'Mở lại nút góp', adm_h: 'Quản trị', tab_vol: 'Tình nguyện viên', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
-      adm_flags: 'Điều cần xem', adm_vols: 'Tình nguyện viên', role: 'Vai trò', status: 'Trạng thái', kept: 'Giữ', acc: 'Chính xác',
+      inv_btn: 'Tạo liên kết mời', copy: 'Chép', copied: 'Đã chép.', dict_grant: 'Giao duyệt từ điển', dict_revoke: 'Thôi duyệt từ điển', gop_unpause: 'Mở lại nút góp', adm_h: 'Quản trị', tab_vol: 'Người góp sức', adm_elig: 'Đủ điều kiện xét lên kiểm duyệt (K16)',
+      adm_flags: 'Điều cần xem', adm_vols: 'Người góp sức', role: 'Vai trò', status: 'Trạng thái', kept: 'Giữ', acc: 'Chính xác',
       none: '(chưa có)', resolve: 'Đã xem', promote: 'Nâng lên kiểm duyệt', demote: 'Về rà soát', pause: 'Tạm dừng', unpause: 'Cho làm lại',
       lock: 'Khoá', lock_ask: 'Lý do khoá: gõ 1 = người ấy yêu cầu, 2 = làm hỏng có chủ ý, 3 = khác', lock_sure: 'Khoá tài khoản này? Email sẽ bị xoá, tên trong lịch sử giữ nguyên.',
       stop_invite: 'Dừng quyền mời', allow_invite: 'Cho mời lại',
@@ -146,7 +146,7 @@
       quiz_fail: (s, n) => `Được ${s}/${n}, cần 8 câu đúng để đạt. Không sao đâu ạ, sau 24 giờ quý vị làm lại được (tối đa 3 lần). 🌱`,
       err: {
         token_expired: 'Link đã dùng hoặc đã hết hạn. Xin gửi link mới.', invite_invalid: 'Lời mời đã dùng hoặc đã hết hạn.',
-        invite_required: 'Hiện chỉ nhận tình nguyện viên qua lời mời.', name_phone: 'Tên hiển thị trông như số điện thoại. Xin chọn tên khác.',
+        invite_required: 'Hiện chỉ nhận người góp sức qua lời mời.', name_phone: 'Tên hiển thị trông như số điện thoại. Xin chọn tên khác.',
         name_email: 'Tên hiển thị trông như email. Xin chọn tên khác.', name_link: 'Tên hiển thị không dùng địa chỉ trang web.',
         name_short: 'Tên hiển thị cần ít nhất 2 chữ.', name_long: 'Tên hiển thị tối đa 40 chữ.', name_chars: 'Tên hiển thị có ký tự không dùng được.',
         email_invalid: 'Email chưa đúng.', ack_required: 'Xin đánh dấu ô đã đọc về tên hiển thị.', too_many: 'Thử nhiều lần quá. Xin chờ một lúc.',
@@ -165,11 +165,11 @@
       },
     },
     en: {
-      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'DhammaPāṭha volunteers', policy: 'Privacy & Terms',
+      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'DhammaPāṭha reviewers', policy: 'Privacy & Terms',
       login_h: 'Sign in', login_p: 'There is no password. Choose the account used when joining, or receive a sign-in link by email (single use, expires in 15 minutes).',
       or_email: 'or use email', with_p: (p) => `Continue with ${p}`, need_name: 'Please fill in a display name and tick the agreement box first.',
       email: 'Email', send_link: 'Send sign-in link',
-      no_invite: 'No invitation yet? DhammaPāṭha currently takes volunteers by invitation. When sign-up opens, this page will show a form.',
+      no_invite: 'No invitation yet? DhammaPāṭha currently takes contributors by invitation. When sign-up opens, this page will show a form.',
       reg_h: 'Accept invitation', reg_h_self: 'Start',
       one_p: 'No password. Choose one way below and take a short test: with 8 of 10 rows right you can review the sutta text.', one_btn: 'Send the test email', name: 'Display name',
       name_hint: 'A Dhamma name or a nickname is fine. Do not use an email address or a phone number.',
@@ -208,8 +208,8 @@
       ap_sutta: 'Sutta', ap_done: 'Kept / rows', ap_pending: 'Awaiting check', ap_auto: '(machine)',
       j_h: 'Join the DhammaPāṭha review', j1_h: 'Get an invitation', j1_s: 'An invitation link, or get in touch to join', j2_h: 'Sign in', j2_s: 'Google, Yahoo, Facebook or an email link; no password',
       j3_h: 'Review test', j3_s: '10 rows like real work, 8 right to pass', j4_h: 'Start', j4_s: 'Three practice rows, then real work',
-      contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes volunteers by invitation. To join, choose Get in touch to join and give the display name you would like and your email; an admin will send an invitation link to that address.',
-      contact_btn: 'Get in touch to join', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
+      contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes contributors by invitation. To join, choose Help with the review and give the display name you would like and your email; an admin will send an invitation link to that address.',
+      contact_btn: 'Help with the review', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
         why_keep: 'Briefly say why you agree or edit. The second checker can read it.', mm: 'Note where the translation adds words or misses sense against the Pāli column. A note only; the translation is not edited.', 
         mis_which: 'Tap the Vietnamese sentence that is in the wrong place. The number beside it is the Pāli number the machine pairs it with.',
@@ -220,11 +220,11 @@
         ed_own: 'Type a single word that is another spelling of the opened word (diacritics, the letter h, doubled letters, hyphens). Other words are refused. "Keep as it was" restores the machine word.',
         ed_gop: 'Opens the form to add this word to the dictionary of names and places. Nothing changes in the current row.',
         lech: 'Choose this when columns 1 and 2 do not say the same thing: the Vietnamese belongs to another Pāli number, or one side is missing. You only tap numbers; the row goes to an administrator and you move on. The translation is not changed.',
-        tab_ghep: 'Volunteers reported rows whose Vietnamese does not match the Pāli. Accept marks the row for re-alignment; "Not misaligned" returns it to the work queue.',
-        tab_vol: 'Volunteer review work: this week\'s figures, people eligible to become checkers, things to look at, progress by person and by text, and the list of volunteers.',
+        tab_ghep: 'Contributors reported rows whose Vietnamese does not match the Pāli. Accept marks the row for re-alignment; "Not misaligned" returns it to the work queue.',
+        tab_vol: 'Contributor review work: this week\'s figures, people eligible to become checkers, things to look at, progress by person and by text, and the list of contributors.',
         tab_dev: 'Computers using DhammaKey by operating system, chip, system release and version, plus installer downloads. Counts only: no names, IP addresses or machine IDs. The page remembers the tab chosen last time.',
         logout: 'Sign out of your account on this device. To work again, sign in once more.',
-        j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Get in touch to join".',
+        j1: 'DhammaPāṭha currently takes people by invitation. Someone who has joined, or an admin, sends you an invitation link (single use, expires in 7 days). If you know no one, choose "Help with the review".',
         j2: 'There is no password. Sign in with Google, Yahoo or Facebook, or receive a link by email (single use; valid 7 days the first time, 15 minutes after that).',
         f_name: 'Only needed the first time. If you already have an account, leave it empty.',
         f_oauth: 'Sign in with Google, Yahoo or Facebook, no email or password needed. The first time, fill in a display name and tick the box above first.',
@@ -248,7 +248,7 @@
         decide: 'Only letter errors (typos, Pāli names misspelt against column 1) and the right row. Do not change the translation. Encoding errors such as Ð to Đ are already fixed. Key 1: agree; key 2: fix words; key 3: misaligned join.',
         skip: 'Not sure? Leave this row for someone else. It does not count as wrong.',
         cur: 'Choose a sutta and the machine gives you its rows one by one, from the top. The server remembers it: tomorrow or on another device you continue from the same place. The bar counts rows done by others too.',
-        today: 'Rows you sent today. New volunteers have a daily limit.', kept: 'Rows a checker has kept.', pending: 'Rows waiting for a second check.',
+        today: 'Rows you sent today. New contributors have a daily limit.', kept: 'Rows a checker has kept.', pending: 'Rows waiting for a second check.',
       },
       why: 'Why the machine picked this row:', keys: 'Ctrl+Enter to send', again: 'Tap again to send', ask_change: (x) => `${x}. Checked against column 1?`, ask_mis: (r, x) => `${r} → ${x}. Is the number right?`, ask_keep: (d) => d ? `Keep "${d}" as it is? Checked against column 1?` : 'No word changed. Checked against column 1?', mis_h: 'Misplaced sentence?', more: 'Note (optional)', changed: 'Changed:', nothing: 'Nothing changed yet.', diff_h: 'Your changes against column 3:',
       keep: 'Agree with the machine', change: 'Edit the machine version',
@@ -256,7 +256,7 @@
       kieu: { tren: 'Vietnamese belongs to the row above', duoi: 'Vietnamese belongs to the row below', thieu_viet: 'This row lacks Vietnamese', thieu_pali: 'This row lacks Pāli', cat_sai: 'Wrong cut point', khac: 'Other' },
       kieu_thieu_viet_l: 'This row lacks Vietnamese', kieu_thieu_pali_l: 'This row lacks Pāli', lech_done: 'Misaligned join reported. The row goes to an administrator; you can move on to another row.',
       lech_no: 'Not yet. This row is not misplaced: the fault is in a word.',
-      tab_ghep: 'Misaligned joins', ghep_p: 'Rows where volunteers reported a misaligned join. Accept puts the row on the re-alignment list; return sends it back to the work queue.',
+      tab_ghep: 'Misaligned joins', ghep_p: 'Rows where contributors reported a misaligned join. Accept puts the row on the re-alignment list; return sends it back to the work queue.',
       ghep_what: 'Text · row', ghep_kind: 'Kind', ghep_pair: 'Column 1 / column 2 (start)', ghep_who: 'Reporters', ghep_note: 'Note', ghep_act: 'Action',
       ghep_accept: 'Accept, mark for re-alignment', ghep_return: 'Not misaligned, return', ghep_nhan: 'Marked for re-alignment', ghep_done: 'Recorded.',
       why_keep: 'Why do you agree with the machine? (optional)', mm_h: 'Translation not matching the Pāli? (optional)', mm_thua: 'Extra words', mm_thieu: 'Missing sense', mm_note: 'Which Pāli words, which Vietnamese words', note: 'Reason, evidence (optional)',
@@ -268,8 +268,8 @@
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
       their: 'The reviewer chose:', proposal_s: 'Proposal:', note_s: 'Reason:', rev_note: 'Checker\'s note (optional)',
       accept: 'Keep', return: 'Send back', inv_h: 'Invite someone', inv_p: 'Each link works once and expires after 7 days. The person you invite can start right away.',
-      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', dict_grant: 'Allow dictionary review', dict_revoke: 'Stop dictionary review', gop_unpause: 'Re-enable suggestions', adm_h: 'Administration', tab_vol: 'Volunteers', adm_elig: 'Eligible to become checkers (K16)',
-      adm_flags: 'To look at', adm_vols: 'Volunteers', role: 'Role', status: 'Status', kept: 'Kept', acc: 'Accuracy',
+      inv_btn: 'Create invitation link', copy: 'Copy', copied: 'Copied.', dict_grant: 'Allow dictionary review', dict_revoke: 'Stop dictionary review', gop_unpause: 'Re-enable suggestions', adm_h: 'Administration', tab_vol: 'Contributors', adm_elig: 'Eligible to become checkers (K16)',
+      adm_flags: 'To look at', adm_vols: 'Contributors', role: 'Role', status: 'Status', kept: 'Kept', acc: 'Accuracy',
       none: '(none)', resolve: 'Seen', promote: 'Make checker', demote: 'Back to reviewer', pause: 'Pause', unpause: 'Resume',
       lock: 'Lock', lock_ask: 'Reason: type 1 = they asked, 2 = deliberate damage, 3 = other', lock_sure: 'Lock this account? The email is deleted; the name in the history stays.',
       stop_invite: 'Stop invitations', allow_invite: 'Allow invitations',
@@ -301,12 +301,12 @@
       quiz_fail: (s, n) => `${s}/${n}; 8 right answers are needed. No worries, you can try again after 24 hours (3 tries at most). 🌱`,
       err: {
         token_expired: 'This link was used or has expired. Please request a new one.', invite_invalid: 'This invitation was used or has expired.',
-        invite_required: 'Volunteers are currently accepted by invitation only.', name_phone: 'The display name looks like a phone number. Please choose another.',
+        invite_required: 'Contributors are currently accepted by invitation only.', name_phone: 'The display name looks like a phone number. Please choose another.',
         name_email: 'The display name looks like an email address. Please choose another.', name_link: 'The display name cannot be a web address.',
         name_short: 'The display name needs at least 2 characters.', name_long: 'The display name can have at most 40 characters.', name_chars: 'The display name has characters that cannot be used.',
         email_invalid: 'The email is not valid.', ack_required: 'Please tick the box about the display name.', too_many: 'Too many tries. Please wait a while.',
         turnstile_failed: 'The anti-bot check did not pass. Please try again.', turnstile_required: 'Please wait for the anti-bot check to finish.',
-        daily_cap: 'You have done today\'s number of tasks for new volunteers. You can continue tomorrow. Thank you.', paused: 'This account is paused. An admin will look at it.',
+        daily_cap: 'You have done today\'s number of tasks for new contributors. You can continue tomorrow. Thank you.', paused: 'This account is paused. An admin will look at it.',
         bad_kieu: 'Pick a Pāli number, or a missing sentence, before reporting.', bad_sentence: 'Pick the misplaced Vietnamese sentence first.', bad_number: 'That number is not valid. Only numbers of the previous, this and next rows.', same_number: 'The sentence already carries exactly these numbers. Pick other ones.', page_unavailable: 'The sutta page could not be read. Please try again later.', page_changed: 'The sutta page no longer matches this task. Please choose "Leave for someone else".', ghep_loi_daily_cap: 'You have reported 30 rows today. Please report more tomorrow.',
         proposal_required: 'If you choose to edit, change at least one word.', proposal_unchanged: 'No word was changed. Change at least one, or choose "Agree".', proposal_locked: 'The sentence is locked: only the spelling of single words can change. Please reload the page.', not_claimed: 'Your hold on this task has expired. Please take a new one.',
         already_decided: 'Someone has already checked this.', invite_quota: 'You have used all 3 invitations. One comes back when a person you invited has 30 kept tasks.',
@@ -368,7 +368,7 @@
     if (path === '/email-check') return ok({ nhan_thu: !/khong-co|\.invalid$/.test(b.domain) });
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
     if (path === '/signup') { if (b.display_name == null) return ok({ need_name: true, name: 'Maggadassana' }); D.who = 'trial'; return ok({}); }
-    // Bản xem thử: bài thử giả (10 hàng, đáp án giả), đạt thì thành tình nguyện viên như thật.
+    // Bản xem thử: bài thử giả (10 hàng, đáp án giả), đạt thì thành người góp sức như thật.
     if (path === '/quiz/start') return ok({ items: Array.from({ length: 10 }, (_, i) => i % 3 === 1
       ? { id: i + 1, prompt: 'parinibbāyati', pali: 'Anupādiyaṁ na paritassati. Aparitassaṁ paccattaññeva parinibbāyati.', vi: 'Do không chấp thủ, nên không dao động (paritassati), do không dao động, vị ấy tự mình được tịch tịnh (parinibbāyati).' }
       : i % 3 === 2
@@ -743,7 +743,7 @@
     setText($(prefix + '-row'), t.row); setText($(prefix + '-kind'), L().kind[t.kind] || t.kind);
     setText($(prefix + '-pali'), t.pali); setText($(prefix + '-vi'), t.vi);
   }
-  // ---- Ba cột (Sư dặn 02/12/2026): cột 2 bản dịch đúng như nguồn, cột 3 bản máy đã rà soát (việc của tình nguyện viên) ----
+  // ---- Ba cột (Sư dặn 02/12/2026): cột 2 bản dịch đúng như nguồn, cột 3 bản máy đã rà soát (việc của người góp sức) ----
   // Đoạn có chữ máy sửa: { fx: 'chữ máy sửa', o: 'chữ gốc', t: 'bằng chứng', ma: true }; chữ máy nghi: { fq: 'chữ', t: 'bằng chứng' }.
   // Dựng lại bằng createElement/textContent; không chép HTML.
   const norm = (x) => W.clean(x);
@@ -1420,7 +1420,7 @@
     const i = tabs.indexOf(b), n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
     admTab(n.id.slice(4), true); n.focus(); ev.preventDefault();
   });
-  // ---- Đoạn ghép lệch do tình nguyện viên báo (Sư duyệt mẫu 04/12/2026) ----
+  // ---- Đoạn ghép lệch do người góp sức báo (Sư duyệt mẫu 04/12/2026) ----
   async function loadGhep() {
     let d; try { d = await api('/admin/ghep-loi', {}); } catch (e) { return; }
     setText($('cnt-ghep'), d.cho ? String(d.cho) : '');
@@ -1555,7 +1555,7 @@
     const vi = lang === 'vi', bar = document.createElement('div'); bar.className = 'tnv-demo'; bar.setAttribute('role', 'note');
     const b = document.createElement('b'); setText(b, vi ? 'Bản xem thử' : 'Preview'); bar.append(b);
     bar.append(vi ? ': số liệu giả, không gửi gì lên máy chủ. Xem với vai: ' : ': sample data, nothing is sent. View as: ');
-    [['khach', vi ? 'Khách' : 'Guest'], ['tnv', vi ? 'Tình nguyện viên' : 'Volunteer'], ['quantri', vi ? 'Quản trị' : 'Admin']].forEach(([k, t], i) => {
+    [['khach', vi ? 'Khách' : 'Guest'], ['tnv', vi ? 'Người góp sức' : 'Contributor'], ['quantri', vi ? 'Quản trị' : 'Admin']].forEach(([k, t], i) => {
       if (i) bar.append(' · ');
       const a = document.createElement('a'); a.href = '?xem=' + k; setText(a, t);
       if (demoState.who === k) a.setAttribute('aria-current', 'true');

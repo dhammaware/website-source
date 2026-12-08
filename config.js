@@ -19,7 +19,7 @@ window.SITE = {
   analytics: { cloudflareToken: "" },
 
   // Nút "Tham gia" dưới khung DhammaPāṭha (Sư duyệt 30/11/2026, 23:05). Bật (true) khi Sư công bố lời mời
-  // tình nguyện viên và máy chủ dpt-api đã mở cửa tự đăng ký (PHASE = "D").
+  // người góp sức và máy chủ dpt-api đã mở cửa tự đăng ký (PHASE = "D").
   dptJoinOpen: true,
   // Dải "Thư mời cùng làm với DhammaPāṭha" dưới tên DhammaWare ở trang chủ (Sư đồng ý 02/12/2026): chỉ bật trong thời gian kêu gọi; tắt thì đặt false.
   dptInvite: true,

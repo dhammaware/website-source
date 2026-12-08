@@ -573,7 +573,7 @@
     }
     return ok({});
   }
-  // Ở bản xem thử, vai "Tình nguyện viên" cũng được giao duyệt để xem cả hai màn.
+  // Ở bản xem thử, vai "Người góp sức" cũng được giao duyệt để xem cả hai màn.
   function render() {
     closePop(); hideSelBtn();
     const me = H().me();

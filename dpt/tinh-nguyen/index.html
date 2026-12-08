@@ -2,7 +2,7 @@
 <!--
  SPDX-FileCopyrightText: 2026 Ujudhammo
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- DhammaPāṭha · Tình nguyện viên: đăng nhập bằng link email, nhận việc máy dựng sẵn, kiểm lượt hai, mời người, quản trị.
+ DhammaPāṭha · Người rà soát: đăng nhập bằng link email, nhận việc máy dựng sẵn, kiểm lượt hai, mời người, quản trị.
  Không có nội dung cần máy tìm kiếm đọc (noindex). Mọi dữ liệu từ máy chủ đưa vào trang bằng textContent.
 -->
 <html lang="vi">
@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Tình nguyện viên · DhammaPāṭha</title>
+<title>Người rà soát · DhammaPāṭha</title>
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
@@ -34,7 +34,7 @@
 </div></header>
 
 <main class="tnv"><div class="tnv-in">
-<h1 class="title" data-t="title">Tình nguyện viên DhammaPāṭha</h1>
+<h1 class="title" data-t="title">Người rà soát DhammaPāṭha</h1>
 <p class="tnv-who" id="who" hidden></p>
 <p class="tnv-small" id="guide-p"><a id="guide-link" href="/dpt/huong-dan/" title="Từng bước: đăng ký, làm bài thử, rà một hàng" data-t="guide">Hướng dẫn sử dụng, từng bước</a></p>
 <div class="notice" id="msg" role="status" aria-live="polite" hidden></div>
@@ -50,8 +50,8 @@
 </ol>
 <div id="join-contact" data-lien-he-box hidden>
 <h3 data-t="contact_h">Chưa có lời mời</h3>
-<p class="tnv-small" data-t="contact_p">Hiện DhammaPāṭha nhận tình nguyện viên qua lời mời. Quý vị muốn tham gia thì bấm Liên hệ để tham gia, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.</p>
-<p class="tnv-contact"><a class="btn" id="contact-btn" data-lien-he data-lh-tip="open" href="mailto:contact@dhammaware.org" data-t="contact_btn">Liên hệ để tham gia</a> <a class="tnv-letter" href="/dpt/thu-moi/" data-t="letter" data-lh-tip="letter">Đọc thư mời</a></p>
+<p class="tnv-small" data-t="contact_p">Hiện DhammaPāṭha nhận người góp sức qua lời mời. Quý vị muốn tham gia thì bấm Góp sức rà soát, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.</p>
+<p class="tnv-contact"><a class="btn" id="contact-btn" data-lien-he data-lh-tip="open" href="mailto:contact@dhammaware.org" data-t="contact_btn">Góp sức rà soát</a> <a class="tnv-letter" href="/dpt/thu-moi/" data-t="letter" data-lh-tip="letter">Đọc thư mời</a></p>
 </div>
 </section>
 
@@ -249,8 +249,8 @@
 <!-- Quản trị -->
 <section id="v-admin" class="tnv-card" hidden>
 <h2 id="quan-tri" data-t="adm_h">Quản trị</h2>
-<!-- Hai tab trong Quản trị (Sư duyệt mẫu 04/12/2026): việc tình nguyện viên và số liệu máy tách riêng -->
-<div class="tnv-tabs" role="tablist"><span class="tw"><button type="button" role="tab" id="tab-vol" aria-controls="pane-vol" aria-selected="true"><span data-t="tab_vol">Tình nguyện viên</span> <span class="cnt" id="cnt-vol"></span></button><button type="button" class="tnv-i" data-i="tab_vol" aria-label="Hướng dẫn">i</button></span><span class="tw"><button type="button" role="tab" id="tab-ghep" aria-controls="pane-ghep" aria-selected="false" tabindex="-1"><span data-t="tab_ghep">Đoạn ghép lỗi</span> <span class="cnt" id="cnt-ghep"></span></button><button type="button" class="tnv-i" data-i="tab_ghep" aria-label="Hướng dẫn">i</button></span><span class="tw"><button type="button" role="tab" id="tab-dev" aria-controls="pane-dev" aria-selected="false"><span data-t="dev_h">Máy dùng DhammaKey</span> <span class="cnt" id="cnt-dev"></span></button><button type="button" class="tnv-i" data-i="tab_dev" aria-label="Hướng dẫn">i</button></span></div>
+<!-- Hai tab trong Quản trị (Sư duyệt mẫu 04/12/2026): việc người góp sức và số liệu máy tách riêng -->
+<div class="tnv-tabs" role="tablist"><span class="tw"><button type="button" role="tab" id="tab-vol" aria-controls="pane-vol" aria-selected="true"><span data-t="tab_vol">Người góp sức</span> <span class="cnt" id="cnt-vol"></span></button><button type="button" class="tnv-i" data-i="tab_vol" aria-label="Hướng dẫn">i</button></span><span class="tw"><button type="button" role="tab" id="tab-ghep" aria-controls="pane-ghep" aria-selected="false" tabindex="-1"><span data-t="tab_ghep">Đoạn ghép lỗi</span> <span class="cnt" id="cnt-ghep"></span></button><button type="button" class="tnv-i" data-i="tab_ghep" aria-label="Hướng dẫn">i</button></span><span class="tw"><button type="button" role="tab" id="tab-dev" aria-controls="pane-dev" aria-selected="false"><span data-t="dev_h">Máy dùng DhammaKey</span> <span class="cnt" id="cnt-dev"></span></button><button type="button" class="tnv-i" data-i="tab_dev" aria-label="Hướng dẫn">i</button></span></div>
 <div id="pane-vol" role="tabpanel" aria-labelledby="tab-vol">
 <ul id="adm-stats" class="tnv-list"></ul>
 <h3 data-t="adm_elig">Đủ điều kiện xét lên kiểm duyệt (K16)</h3>
@@ -261,11 +261,11 @@
 <div class="tnv-table"><table><thead><tr><th data-t="name">Tên hiển thị</th><th data-t="ap_focus">Bài đang làm</th><th data-t="ap_last">Gửi tới hàng</th><th data-t="ap_at">Lần cuối</th><th data-t="ap_sent">Đã gửi / được giữ</th></tr></thead><tbody id="adm-prog-p"></tbody></table></div>
 <h3 data-t="adm_prog_s">Tiến độ theo bài</h3>
 <div class="tnv-table"><table><thead><tr><th data-t="ap_sutta">Bài</th><th data-t="ap_done">Đã giữ / tổng số hàng</th><th data-t="ap_pending">Chờ kiểm</th></tr></thead><tbody id="adm-prog-s"></tbody></table></div>
-<h3 data-t="adm_vols">Tình nguyện viên</h3>
+<h3 data-t="adm_vols">Người góp sức</h3>
 <div class="tnv-table"><table><thead><tr><th data-t="name">Tên hiển thị</th><th data-t="role">Vai trò</th><th data-t="status">Trạng thái</th><th data-t="kept">Giữ</th><th data-t="acc">Chính xác</th><th></th></tr></thead><tbody id="adm-vols"></tbody></table></div>
 </div>
 <div id="pane-ghep" role="tabpanel" aria-labelledby="tab-ghep" hidden>
-<p class="tnv-small" data-t="ghep_p">Hàng tình nguyện viên báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.</p>
+<p class="tnv-small" data-t="ghep_p">Hàng người góp sức báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.</p>
 <div class="tnv-table"><table><thead><tr><th data-t="ghep_what">Bài · hàng</th><th data-t="ghep_kind">Kiểu lệch</th><th data-t="ghep_pair">Cột 1 / cột 2 (đầu câu)</th><th data-t="ghep_who">Số người báo</th><th data-t="ghep_note">Ghi chú</th><th data-t="ghep_act">Việc</th></tr></thead><tbody id="adm-ghep"></tbody></table></div>
 </div>
 <div id="pane-dev" role="tabpanel" aria-labelledby="tab-dev" hidden>

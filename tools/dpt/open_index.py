@@ -4,7 +4,7 @@
 """Mở các trang đọc /dpt/ cho máy tìm kiếm (Sư duyệt 01/12/2026: "Mở link công khai").
 
 Thay dòng noindex bằng thẻ của seo_meta.py trên các trang đã có (kể cả Trường Bộ, vốn không dựng lại).
-Trang tình nguyện viên /dpt/tinh-nguyen/ giữ noindex. Chạy lại không đổi gì (đã có thẻ thì bỏ qua).
+Trang người góp sức /dpt/tinh-nguyen/ giữ noindex. Chạy lại không đổi gì (đã có thẻ thì bỏ qua).
 Dùng: python3 tools/dpt/open_index.py [gốc kho]
 """
 import pathlib, re, sys

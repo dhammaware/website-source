@@ -46,7 +46,7 @@
 (function () {
   var main = document.querySelector("main.read > div");
   if (!main) return;
-  // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Liên hệ để tham gia" ngay tại chỗ, không rời
+  // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Góp sức rà soát" ngay tại chỗ, không rời
   // trang. Chỉ tải dpt-lien-he.js/.css khi bấm, nên trang kinh không nặng thêm. Đã đăng nhập thì đưa thẳng vào Việc của bạn.
   var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261204z";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
@@ -99,12 +99,12 @@
   }
 
   // 2. Trang đọc ba cột (Sư dặn 02/12/2026): cột 1 Pāli gốc để đối chiếu; cột 2 bản dịch HT Thích Minh Châu
-  //    đúng như nguồn (chữ gốc lấy lại từ data-o); cột 3 bản đã rà soát bằng máy, chờ tình nguyện viên xử lý.
+  //    đúng như nguồn (chữ gốc lấy lại từ data-o); cột 3 bản đã rà soát bằng máy, chờ người góp sức xử lý.
   //    Mọi chữ đưa vào bằng textContent hoặc chép nút có sẵn trong trang; không dùng innerHTML.
   var cols = main.querySelector(".cols");
   if (cols) {
     var heads = cols.querySelectorAll(":scope > .col-h");
-    [["1", "Pāli", "bản gốc, để đối chiếu"], ["2", "Việt · bản dịch HT Thích Minh Châu", "đúng như nguồn"], ["3", "Đã rà soát bằng máy", "chờ tình nguyện viên"]].forEach(function (h, i) {
+    [["1", "Pāli", "bản gốc, để đối chiếu"], ["2", "Việt · bản dịch HT Thích Minh Châu", "đúng như nguồn"], ["3", "Đã rà soát bằng máy", "chờ người góp sức"]].forEach(function (h, i) {
       if (!heads[i]) return;
       heads[i].textContent = ""; heads[i].appendChild(el("span", "num", h[0])); heads[i].appendChild(document.createTextNode(h[1] + " "));
       heads[i].appendChild(el("small", null, "· " + h[2]));
@@ -132,8 +132,8 @@
       var ok = /^Đã/.test(t), flag = !ok && t && t !== "Chưa rà soát";
       if (!ok && !flag && chip) {
         if (nfq) { flag = true; chip.textContent = "Máy nghi " + nfq + " chữ, chưa sửa: cần xem"; }
-        else if (nfx) chip.textContent = "Máy đã sửa " + nfx + " chỗ: chờ tình nguyện viên";
-        else chip.textContent = "Chờ tình nguyện viên";
+        else if (nfx) chip.textContent = "Máy đã sửa " + nfx + " chỗ: chờ người góp sức";
+        else chip.textContent = "Chờ người góp sức";
       }
       if (flag) {   // đoạn cần xem: mời rà ngay tại chỗ
         var jr = el("div", "join-row"); jr.setAttribute("data-lien-he-box", "");
