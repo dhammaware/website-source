@@ -107,6 +107,7 @@ async function route(request, env) {
   if ((m = path.match(/^\/tasks\/(\d+)\/submit$/))) return submitTask(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/tasks\/(\d+)\/release$/))) return releaseTask(env, me, Number(m[1]), now);
   if ((m = path.match(/^\/tasks\/(\d+)\/ghep-loi$/))) return ghepLoi(env, me, Number(m[1]), body, now);
+  if (path === '/gop-y') return algoFeedback(env, me, body, now);
   if (path === '/reviews/next') return nextReview(env, me);
   // Góp bổ sung từ điển tên riêng (src/tu-dien.js).
   if (path === '/tu-dien/gop') return gop(env, me, body, now);
@@ -119,6 +120,7 @@ async function route(request, env) {
   if (path === '/admin/overview') return json({ ok: true, ...(await overview(env, now)) });
   if (path === '/admin/ghep-loi') return adminGhepLoi(env);
   if (path === '/admin/doubts') return adminDoubts(env);
+  if (path === '/admin/algo-feedback') return adminAlgoFeedback(env);
   if ((m = path.match(/^\/admin\/ghep-loi\/(\d+)$/))) return adminGhepLoiXet(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/volunteers\/(\d+)$/))) return adminVolunteer(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/flags\/(\d+)\/resolve$/))) {
@@ -840,6 +842,46 @@ async function adminDoubts(env) {
   return json({ ok: true, doubts: rows, by_why: byWhy });
 }
 
+
+// ---------- Góp ý cho máy (Sư duyệt mẫu 08/12/2026) ----------
+// Người góp sức ghi vài dòng về chỗ máy rà chữ chưa đúng; lưu kèm hàng và chữ đang xem (khi người góp để kèm) để cải tiến thuật toán.
+// Không email, không IP, không mã người dùng. Giới hạn 20 lần mỗi ngày đếm bằng bản băm tạm ở rate_events (tự xoá sau 2 ngày).
+const FEEDBACK_KIND = new Set(['nghi_nham', 'bo_sot', 'goi_y_sai', 'kho_dung', 'khac']);
+const FEEDBACK_DAY = 20;
+const word60 = (x) => (typeof x === 'string' ? x.normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 60) : '');
+async function algoFeedback(env, me, body, now) {
+  const kind = body && body.kind;
+  if (!FEEDBACK_KIND.has(kind)) return fail(400, 'bad_kind');
+  const note = clip(body.note, 600).trim();
+  if (note.length < 3) return fail(400, 'note_required');
+  await rateLimit(env, 'gopy:' + await hmac(env.RATE_PEPPER, me.id + '|' + vnDayKey(now)), FEEDBACK_DAY, DAY_MS, now);
+  let sutta = null, row = null, ctx = null;
+  if (body.attach && Number.isInteger(body.task_id)) {
+    // Hàng phải là hàng người này đang giữ: không nhận mã hàng bất kỳ, và sutta/hàng lấy từ máy chủ, không từ trang.
+    const t = await env.DB.prepare("SELECT sutta, row_label FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?").bind(body.task_id, me.id).first();
+    if (t) {
+      sutta = t.sutta; row = t.row_label;
+      const c = body.ctx && typeof body.ctx === 'object' ? body.ctx : {};
+      const list = (a) => (Array.isArray(a) ? a : []).slice(0, 10);
+      ctx = JSON.stringify({
+        word: word60(c.word),
+        marked: list(c.marked).map(word60).filter(Boolean),
+        edits: list(c.edits).map((e) => ({ from: word60(e && e.from), to: word60(e && e.to) })).filter((e) => e.from || e.to),
+      });
+    }
+  }
+  await env.DB.prepare('INSERT INTO algo_feedback (kind, note, sutta, row_label, ctx, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(kind, note, sutta, row, ctx, now).run();
+  return json({ ok: true });
+}
+// Quản trị: góp ý gần nhất, không có tên người.
+async function adminAlgoFeedback(env) {
+  const rows = (await env.DB.prepare('SELECT id, kind, note, sutta, row_label, ctx, created_at FROM algo_feedback ORDER BY created_at DESC LIMIT 500').all()).results;
+  const byKind = {};
+  for (const r of rows) { byKind[r.kind] = (byKind[r.kind] || 0) + 1; try { r.ctx = r.ctx ? JSON.parse(r.ctx) : null; } catch (e) { r.ctx = null; } }
+  return json({ ok: true, items: rows, by_kind: byKind });
+}
+
 // ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
 // Người rà báo "câu Việt không ứng với câu Pāli của hàng này": hàng rời hàng việc của người báo và chờ Quản trị.
 // Không đổi chữ cột 2, cột 3. Không tính vào tỉ lệ đúng/sai.
@@ -1083,6 +1125,7 @@ async function housekeeping(env, now) {
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM oauth_states WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM lien_he WHERE created_at < ?').bind(now - 90 * DAY_MS),
+    env.DB.prepare('DELETE FROM algo_feedback WHERE created_at < ?').bind(now - 365 * DAY_MS),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE status = 'claimed' AND claim_expires < ?").bind(now, now),
   ]);
 }

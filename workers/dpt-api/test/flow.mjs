@@ -267,6 +267,22 @@ async function phaseA() {
   assert.equal(dl.data.doubts[0].note, 'Ranh giới đoạn trông lạ');
   ok('ghi nghi ngờ ngay tại hàng: lý do ngoài danh sách bị bỏ, không chặn việc gửi, Quản trị đọc được');
 
+  // Góp ý cho máy (Sư duyệt mẫu 08/12/2026): lưu kèm hàng đang giữ, không tên người, chỉ Quản trị đọc.
+  const gt = await call('/tasks/next', { cookie: vol });
+  const gfOk = await call('/gop-y', { cookie: vol, body: { task_id: gt.data.task.id, kind: 'nghi_nham', note: 'Chữ thường dùng, máy không nên gạch.', attach: true, ctx: { word: 'Sanghati', marked: ['Sanghati'], edits: [{ from: 'Sanghati', to: 'Saṅghāṭi' }] } } });
+  assert.equal(gfOk.status, 200);
+  assert.equal((await call('/gop-y', { cookie: vol, body: { kind: 'bo_sot', note: 'Máy bỏ sót một chữ ở cột 3.', attach: true, task_id: 999999 } })).status, 200);   // hàng không phải của mình: vẫn nhận lời, không kèm hàng
+  assert.equal((await call('/gop-y', { cookie: vol, body: { kind: 'bậy', note: 'abc def' } })).data.error, 'bad_kind');
+  assert.equal((await call('/gop-y', { cookie: vol, body: { kind: 'khac', note: 'ab' } })).data.error, 'note_required');
+  assert.equal((await call('/admin/algo-feedback', { cookie: vol })).data.error, 'admin_only');
+  const gyl = await call('/admin/algo-feedback', { cookie: admin });
+  assert.equal(gyl.status, 200); assert.equal(gyl.data.items.length, 2);
+  const gf1 = gyl.data.items.find((x) => x.kind === 'nghi_nham'), gf2 = gyl.data.items.find((x) => x.kind === 'bo_sot');
+  assert.ok(gf1.sutta && gf1.row_label && gf1.ctx.word === 'Sanghati'); assert.equal(gf2.sutta, null); assert.equal(gf2.ctx, null);
+  assert.ok(!JSON.stringify(gyl.data).match(/volunteer|email|display_name|name"/i));
+  await call(`/tasks/${gt.data.task.id}/release`, { cookie: vol });
+  ok('góp ý cho máy: kèm hàng đang giữ, không tên người, chỉ Quản trị đọc');
+
   const notRev = await call('/reviews/next', { cookie: vol });
   assert.equal(notRev.data.error, 'reviewer_only'); ok('người rà soát không kiểm lượt hai');
 
