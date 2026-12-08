@@ -18,15 +18,19 @@
   const isVariant = (a, b) => key(a) !== '' && key(a) === key(b);
   const isOneWord = (s) => { const p = split(s); return p.length === 3 && p[0] === '' && p[2] === ''; };
 
-  // Đề xuất chỉ được khác bản máy ở từng chữ đơn, mỗi chữ là cách viết khác của chính nó; dấu câu giữ nguyên.
-  function checkProposal(base, proposal) {
+  // Đề xuất chỉ được khác bản máy ở từng chữ đơn; dấu câu giữ nguyên.
+  // Có `pali` (câu Pāli của hàng): chữ gốc phải là chữ nước ngoài, chữ mới phải có trong Pāli của hàng, gần chữ gốc, giữ hoa/thường (wordChange).
+  // Không có `pali`: chỉ kiểm cấu trúc và "cách viết khác của chính chữ ấy" (dùng để hiện bản đề xuất khi kiểm lượt hai).
+  function checkProposal(base, proposal, pali) {
     if (typeof proposal !== 'string' || !clean(proposal)) return { ok: false, code: 'proposal_required' };
     if (proposal.length > MAX_PROPOSAL) return { ok: false, code: 'proposal_locked' };
     const a = split(base), b = split(proposal), changes = [];
     if (a.length !== b.length) return { ok: false, code: 'proposal_locked' };
     for (let i = 0; i < a.length; i++) {
       if (a[i] === b[i]) continue;
-      if (i % 2 === 0 || !isVariant(a[i], b[i])) return { ok: false, code: 'proposal_locked' };
+      if (i % 2 === 0) return { ok: false, code: 'proposal_locked' };
+      if (pali == null) { if (!isVariant(a[i], b[i])) return { ok: false, code: 'proposal_locked' }; }
+      else { const bad = wordChange(a[i], b[i], pali); if (bad) return { ok: false, code: bad, word: a[i] }; }
       changes.push({ i: (i - 1) / 2, from: a[i], to: b[i] });
     }
     if (!changes.length) return { ok: false, code: 'proposal_unchanged' };
@@ -52,19 +56,28 @@
   // Đuôi biến cách (đã bỏ dấu) và nguyên âm cuối của gốc chữ: như INFL trong fix_words.py.
   const INFL = [['assa', 'a'], ['ehi', 'a'], ['ebhi', 'a'], ['esu', 'a'], ['ena', 'a'], ['ato', 'a'], ['aya', 'a'], ['asmim', 'a'], ['amhi', 'a'], ['asma', 'a'],
     ['anam', 'a'], ['am', 'a'], ['o', 'a'], ['e', 'a'], ['a', 'a'], ['ayam', 'A'], ['aya', 'A'], ['ayo', 'A'], ['ayo', 'i'], ['asu', 'A'], ['iyam', 'I'], ['iya', 'I'],
-    ['inam', 'I'], ['iyo', 'I'], ['im', 'i'], ['i', 'i'], ['ino', 'i'], ['ina', 'i'], ['ism', 'i'], ['u', 'u'], ['um', 'u'], ['una', 'u'], ['uno', 'u'], ['unam', 'u']];
+    ['inam', 'I'], ['iyo', 'I'], ['iya', 'i'], ['iyam', 'i'], ['iyo', 'i'], ['inam', 'i'], ['im', 'i'], ['i', 'i'], ['ino', 'i'], ['ina', 'i'], ['ism', 'i'], ['u', 'u'], ['um', 'u'], ['una', 'u'], ['uno', 'u'], ['unam', 'u'],
+    // PHỤ (thêm 08/12/2026; chỉ dùng khi các đuôi chính ở trên không cho gốc nào từ dạng ấy; biến cách làm cột 1 khác chữ ở cột 3): -i, -ī, -ā, -u, -ū đủ cách; đuôi -aṃ của giống cái; -ant.
+    ['issa', 'i'], ['ussa', 'u'], ['ihi', 'i'], ['ibhi', 'i'], ['isu', 'i'], ['ini', 'i'],
+    ['uhi', 'u'], ['usu', 'u'], ['unam', 'u'], ['am', 'A'], ['anam', 'A'], ['ahi', 'A'], ['abhi', 'A'], ['ayam', 'A'], ['aya', 'A'], ['ayo', 'A'],
+    ['anto', 'A'], ['antam', 'A'], ['antassa', 'A'], ['antanam', 'A'], ['antena', 'A']];
+  const PRIMARY = INFL.findIndex((x) => x[0] === 'issa');   // từ đây là đuôi phụ
   const END = { a: 'a', A: 'ā', i: 'i', I: 'ī', u: 'u' };
-  function stemsOf(form) {
+  function stemsOf(form, sec) {
     const sk = bare(form), out = [];
-    for (let [e, cls] of INFL) {
-      if (!sk.endsWith(e) || sk.length - e.length < 3) continue;
+    INFL.forEach(([e, cls0], idx) => {
+      let cls = cls0;
+      if ((idx >= PRIMARY) !== !!sec) return;
+      if (!sk.endsWith(e) || sk.length - e.length < 3) return;
       if (e === 'i' && form.endsWith('ī')) cls = 'I';
       if (e === 'a' && form.endsWith('ā')) out.push(form.slice(0, -1) + 'ā');
-      if (cls === 'a' && sk.slice(0, sk.length - e.length).endsWith('ay')) continue;
+      if (cls === 'a' && sk.slice(0, sk.length - e.length).endsWith('ay')) return;
       out.push(form.slice(0, form.length - e.length) + END[cls]);
-    }
+    });
     return out;
   }
+  // Gốc chữ của một dạng: đuôi chính trước; chỉ khi không ra gốc nào thì mới xét đuôi phụ.
+  const stemsAll = (form, wide) => { const a = stemsOf(form, false); return wide ? a.concat(stemsOf(form, true)) : a.length ? a : stemsOf(form, true); };
   const marks = (w) => (w.toLowerCase().match(/[āīūṁṃṅñṇṭḍḷàìù]/g) || []).length;
   const same = (a, b) => a.toLowerCase().replace(/ṃ/g, 'ṁ') === b.toLowerCase().replace(/ṃ/g, 'ṁ');
   // → { word: gốc chữ, evidence: [dạng trong câu] } hoặc null khi không chắc.
@@ -96,6 +109,98 @@
     return { word: out, evidence: [...ev].slice(0, 3) };
   }
 
+  // ---- Chữ ứng viên theo chính câu Pāli của hàng (Sư duyệt mẫu 08/12/2026: chọn bừa) ----
+  // Mọi so sánh không phân biệt ṃ/ṁ. Hoa/thường của chữ gốc được giữ: Pāli viết thường, tên riêng trong bản dịch viết hoa.
+  const nn = (w) => String(w == null ? '' : w).normalize('NFC').replace(/ṃ/g, 'ṁ').replace(/Ṃ/g, 'Ṁ');
+  const letters = (w) => bare(w).replace(/[^a-z]/g, '');                // bỏ dấu, gạch nối
+  function lev(a, b) {
+    const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  // Kiểu hoa/thường của một đoạn chữ: A = toàn hoa, C = hoa chữ đầu, l = thường.
+  const segCase = (s) => (s.length > 1 && s === s.toUpperCase() && s !== s.toLowerCase()) ? 'A' : /^\p{Lu}/u.test(s) ? 'C' : 'l';
+  // Đưa chữ Pāli (thường) về đúng kiểu hoa/thường của chữ gốc trong bản dịch.
+  function applyCase(base, cand) {
+    const bs = String(base).split('-'), cs = String(cand).split('-');
+    const one = (b, c) => { const k = segCase(b); return k === 'A' ? c.toUpperCase() : k === 'C' ? c.charAt(0).toUpperCase() + c.slice(1) : c; };
+    return bs.length === cs.length ? cs.map((c, i) => one(bs[i], c)).join('-') : one(bs[0], cs.join(''));
+  }
+  // Mọi chữ gốc có thể có từ câu Pāli: chính dạng trong câu, gốc sau khi bỏ đuôi biến cách, từng phần chữ ghép. → Map(chữ thường → Set(dạng trong câu))
+  function poolOf(pali, wide) {
+    const pool = new Map(), forms = [...new Set(words(pali).map((f) => nn(f.toLowerCase())))];
+    const add = (c, f) => { if (!pool.has(c)) pool.set(c, new Set()); pool.get(c).add(f); };
+    const bases = [];
+    for (const f of forms) {
+      bases.push(f);
+      // "iti" dính vào chữ trước: kammāsadhammanti → kammāsadhammaṁ; bhagavāti → bhagavā.
+      if (f.length >= 6 && /nti$/.test(f)) bases.push(f.slice(0, -3) + 'ṁ');
+      else if (f.length >= 6 && /[āīū]ti$/.test(f)) bases.push(f.slice(0, -2));
+    }
+    for (const f of new Set(bases)) {
+      add(f, f); stemsAll(f, wide).forEach((x) => add(nn(x), f));
+      const parts = f.split('-');
+      if (parts.length > 1) { add(parts.join(''), f); for (const q of parts) { add(q, f); stemsAll(q, wide).forEach((x) => add(nn(x), f)); } }
+      for (let n = 4; n <= f.length - 3; n++) {                            // phần đầu của chữ ghép (saṅghāṭi-patta…)
+        const q = f.slice(0, n);
+        if (/[aāiīuū]$/.test(q) && f[n] !== 'h' && !/^[aāiīuūeo]/.test(f.slice(n))) add(q, f);
+      }
+    }
+    pool.forms = new Set(forms);
+    return pool;
+  }
+  const maxDist = (bw) => bw.length <= 5 ? 1 : 2;
+  // Chữ đúng máy đề nghị cho một chữ trong bản dịch: [{ word (đã đúng hoa/thường), evidence }] gần nhất trước, tối đa 4.
+  // Rỗng khi không phải chữ nước ngoài, chữ đã đúng một dạng Pāli của hàng, hoặc không có chữ nào đủ gần. Không đoán thay người rà.
+  function candidates(word, pali, marked) {
+    const w = clean(word), bw = letters(w);
+    if (bw.length < 4 || !(marked || isForeign(w))) return [];
+    const pool = poolOf(pali), lw = nn(w.toLowerCase());
+    if (pool.has(lw)) return [];                                            // đã viết đúng một dạng trong câu
+    const out = [];
+    for (const [c, ev] of pool) {
+      if (marks(c) < marks(w)) continue;                                    // không bỏ bớt dấu đang có
+      if (Math.abs(letters(c).length - bw.length) > 1) continue;           // không cắt cụt hay kéo dài quá một chữ
+      const d = lev(bw, letters(c));
+      if (d <= maxDist(bw) || key(c) === key(w)) out.push({ word: applyCase(w, c), evidence: [...ev].slice(0, 3), d, n: ev.size });
+    }
+    // Dạng đã chia đuôi (kimbilo) bị bỏ khi đã có gốc (kimbila) từ cùng dạng ấy: bản dịch viết tên ở gốc.
+    const lower = (x) => nn(x.word.toLowerCase());
+    for (let i = out.length - 1; i >= 0; i--) {
+      const c = lower(out[i]);
+      if (pool.forms.has(c) && out.some((o, j) => j !== i && !pool.forms.has(lower(o)) && pool.get(lower(o)).has(c))) out.splice(i, 1);
+    }
+    out.sort((x, y) => x.d - y.d || y.n - x.n || (x.word < y.word ? -1 : 1));
+    return out.slice(0, 4).map(({ word: x, evidence }) => ({ word: x, evidence }));
+  }
+  // Kiểm một chữ đổi: trả null nếu được, ngược lại mã lỗi.
+  //   word_locked: chữ gốc là chữ Việt thường; word_case: sai hoa/thường; word_no_evidence: chữ mới không có trong Pāli của hàng hay quá xa chữ gốc.
+  function wordChange(baseWord, to, pali) {
+    const b = clean(baseWord), t = nn(clean(to));
+    if (!isForeign(b) || letters(b).length < 4) return 'word_locked';
+    if (!isOneWord(t)) return 'word_no_evidence';
+    const lt = t.toLowerCase(), pool = poolOf(pali, true);
+    if (!pool.has(lt)) return 'word_no_evidence';
+    if (lev(letters(b), letters(lt)) > 3 && key(b) !== key(lt)) return 'word_no_evidence';
+    if (nn(applyCase(b, lt)) !== t) return 'word_case';
+    return null;
+  }
+  // Chữ người rà gõ: đưa về hoa/thường của chữ gốc rồi kiểm. → { word, code } (code rỗng là được)
+  function checkTyped(baseWord, typed, pali) {
+    const t = nn(clean(typed));
+    if (!isOneWord(t)) return { word: t, code: 'word_one' };
+    const w = applyCase(baseWord, t.toLowerCase()), code = wordChange(baseWord, w, pali);
+    return { word: w, code: code === 'word_case' ? null : code };
+  }
+  // Chữ nước ngoài chưa được máy nghi mà cột 1 khác (máy bắt sót) hoặc máy sửa chưa trọn: có đề nghị thì true.
+  // Dạng trong câu Pāli mà chữ `to` lấy từ đó (cho người kiểm lượt hai).
+  function evidenceFor(to, pali) { const ev = poolOf(pali, true).get(nn(to).toLowerCase()); return ev ? [...ev].slice(0, 3) : []; }
+  const looksOff = (word, pali, marked) => candidates(word, pali, marked).length > 0;
+
   // ---- Số câu theo bản Pāli ----
   const rangeLabel = (ids) => !ids.length ? '' : ids.length === 1 ? ids[0] : ids[0] + '–' + ids[ids.length - 1];
   // Hàng trước, hàng này, hàng sau. Hàng liền kề không có câu Việt (tiêu đề, kệ tóm tắt) thì lấy thêm một hàng nữa.
@@ -107,5 +212,5 @@
     return out;
   }
 
-  root.dptWord = { MAX_PROPOSAL, clean, split, words, key, isVariant, isOneWord, checkProposal, isForeign, suggest, rangeLabel, neighborRows };
+  root.dptWord = { MAX_PROPOSAL, clean, split, words, key, isVariant, isOneWord, checkProposal, isForeign, suggest, candidates, wordChange, checkTyped, applyCase, looksOff, evidenceFor, rangeLabel, neighborRows };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

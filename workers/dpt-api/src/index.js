@@ -800,9 +800,10 @@ async function submitTask(env, me, id, body, now) {
   let proposal = null;
   if (decision === 'change') {
     // Khoá câu cột 3: đề xuất chỉ được khác bản máy của hàng việc ở từng chữ đơn hợp lệ.
-    const base = await env.DB.prepare("SELECT vi FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?").bind(id, me.id).first();
+    const base = await env.DB.prepare("SELECT vi, pali FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?").bind(id, me.id).first();
     if (!base) return fail(409, 'not_claimed');
-    const c = globalThis.dptWord.checkProposal(base.vi, body.proposal);
+    // Mỗi chữ đổi phải là chữ nước ngoài, có trong Pāli của hàng, gần chữ gốc và giữ hoa/thường (Sư duyệt mẫu 08/12/2026).
+    const c = globalThis.dptWord.checkProposal(base.vi, body.proposal, base.pali || '');
     if (!c.ok) return fail(400, c.code);
     proposal = c.proposal;
   }

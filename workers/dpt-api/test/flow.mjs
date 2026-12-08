@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử cả luồng trên máy cục bộ (wrangler dev --local, DEV_MODE=1: không gửi thư thật, không Turnstile thật).
 // Chạy: xem test/run-local.sh. Không dùng với máy chủ thật.
+import '../../../assets/dpt-word.js';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -234,16 +235,27 @@ async function phaseA() {
   assert.notEqual(other.data.task.id, t1.data.task.id); ok('hai người không nhận trùng một việc');
   await call(`/tasks/${other.data.task.id}/release`, { cookie: admin2 });
 
+  const W = globalThis.dptWord;
   const noProp = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change' } });
   assert.equal(noProp.data.error, 'proposal_required');
-  // Khoá câu cột 3: chỉ đổi cách viết của một chữ (ở đây lặp chữ cái cuối của một chữ dài).
-  const word = /[\p{L}\p{M}]{3,}/u.exec(t1.data.task.vi.normalize('NFC'))[0];
-  const fixed = t1.data.task.vi.normalize('NFC').replace(word, word + word.slice(-1));
-  for (const bad of ['Câu 9.3 thuộc hàng sau', t1.data.task.vi + ' thêm', t1.data.task.vi.replace(word, 'Zzz')]) {
-    const r = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: bad } });
-    assert.equal(r.data.error, 'proposal_locked');
+  // Khoá câu cột 3 (08/12/2026): chỉ đổi chữ nước ngoài, chữ mới có trong Pāli của hàng, gần chữ gốc, giữ hoa/thường.
+  // Chữ nước ngoài trong câu có gợi ý từ cột 1: tìm trong các hàng đầu; hàng không có thì nhả và lấy hàng khác.
+  const usable = (t) => (t.vi.normalize('NFC').match(/[\p{L}\p{M}]+/gu) || []).find((x) => W.isForeign(x) && W.candidates(x, t.pali, true).length);
+  const skipIds = [];
+  for (let i = 0; i < 80 && !usable(t1.data.task); i++) {
+    await call(`/tasks/${t1.data.task.id}/release`, { cookie: vol }); skipIds.push(t1.data.task.id);
+    t1.data = (await call('/tasks/next', { cookie: vol, body: { skip: skipIds } })).data;
   }
-  ok('máy chủ chặn đề xuất đổi quá một cách viết của chữ');
+  const word = usable(t1.data.task);
+  assert.ok(word, 'hàng thử cần có một chữ nước ngoài kiểm được');
+  const to = W.candidates(word, t1.data.task.pali, true)[0].word, viN = t1.data.task.vi.normalize('NFC');
+  const vnWord = (viN.match(/[\p{L}\p{M}]+/gu) || []).find((x) => !W.isForeign(x));
+  const submitBad = async (proposal, want) => { const r = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal } }); assert.equal(r.data.error, want, proposal); };
+  await submitBad('Câu 9.3 thuộc hàng sau', 'proposal_locked');
+  await submitBad(viN + ' thêm', 'proposal_locked');
+  if (vnWord) await submitBad(viN.replace(vnWord, vnWord + vnWord.slice(-1)), 'word_locked');   // chữ Việt thường khoá
+  ok('máy chủ chặn đổi chữ Việt thường và đề xuất ngoài khuôn');
+  const fixed = viN.replace(word, to);
   const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: fixed, note: 'Đối chiếu PTS D.I.50' } });
   assert.equal(s1.status, 200); ok('gửi đề xuất sửa');
   const t2 = await call('/tasks/next', { cookie: vol });

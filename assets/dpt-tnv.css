@@ -495,3 +495,13 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .hv-page .foot{margin-top:22px;color:#59636E;font-size:.78rem;border-top:1px solid #D1D9E0;padding-top:8px}
 @media (max-width:640px){.hv-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-row{grid-template-columns:54px 1fr}.hv-row .act{grid-column:2}.hv-page{padding:20px 16px}}
 @media print{.top,.hv-bar,.hv-vbar,#msg,.notice,footer{display:none!important}.hv-page{border:0;padding:0;max-width:none}body{background:#fff}}
+
+/* Bấm chữ cột 3 (Sư duyệt mẫu 08/12/2026): chữ đúng máy gợi ý từ cột 1, gõ chữ khác, chữ Việt thường khoá, chữ máy bỏ sót */
+.tnv-text .miss{text-decoration:underline dotted var(--yel-bd,#9A6700);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
+.tnv-ed .tnv-cand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:6px 14px;height:auto;font:600 1.1rem var(--font)}
+.tnv-ed .tnv-cand .tnv-small{font:400 .75rem var(--ui);color:var(--muted)}
+.tnv-ed .tnv-cand[aria-pressed=true]{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 1px var(--brand)}
+.tnv-ed .tnv-use{background:var(--pri,var(--brand));color:var(--pri-ink,#fff);border-color:var(--pri-bd,var(--brand))}
+.tnv-ed .tnv-use:disabled{opacity:.45;cursor:not-allowed}
+.tnv-ed-err.ok{color:var(--ok,#1A7F37)}
+.tnv-ed-lock{background:var(--red-bg,#FFEBE9);border:1px solid var(--red-bd,#FF818266);border-radius:6px;padding:6px 10px}
