@@ -139,8 +139,20 @@ async function oidcTests(admin) {
   assert.equal(noAck.error, 'ack_required'); ok('hãng: phải đồng ý tên công khai trước khi sang trang của hãng');
 
   const unknown = await oidcFlow({ intent: 'login' }, { sub: 's-unknown' });
-  assert.equal(unknown.status, 303); assert.ok(unknown.location.endsWith('#loi=chua_co_tai_khoan')); assert.equal(unknown.cookie, null);
-  ok('hãng: tài khoản chưa đăng ký thì không vào được');
+  assert.equal(unknown.status, 303); assert.equal(unknown.cookie, null);
+  if (process.env.PHASE === 'D') {
+    // Mở tự đăng ký: không báo lỗi, trả thẻ #s= để hỏi tên rồi vào tiếp (giữ danh tính hãng)
+    const m = unknown.location.match(/#s=(.+)$/); assert.ok(m, unknown.location);
+    const need = await call('/signup', { body: { token: m[1] } });
+    assert.equal(need.data.need_name, true);
+    const done = await call('/signup', { body: { token: m[1], display_name: 'Người Hãng', public_name_ack: true } });
+    assert.equal(done.status, 200); assert.ok(done.cookie);
+    const again = await oidcFlow({ intent: 'login' }, { sub: 's-unknown' });
+    assert.ok(again.cookie); ok('hãng: lần đầu chưa điền tên thì hỏi tên rồi vào, lần sau vào thẳng');
+  } else {
+    assert.ok(unknown.location.endsWith('#loi=chua_co_tai_khoan'));
+    ok('hãng: tài khoản chưa đăng ký thì không vào được');
+  }
 
   const code = await invite(admin);
   const reg = await oidcFlow({ intent: 'register', display_name: 'Bạn Hãng', public_name_ack: true, invite: code }, { sub: 's1', reuse: true });

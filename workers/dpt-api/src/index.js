@@ -376,17 +376,17 @@ async function sendStartLink(env, email, name, now) {
 async function signup(request, env, body, now, phase) {
   if (typeof body.token !== 'string' || body.token.length < 20 || body.token.length > 100) return fail(400, 'bad_token');
   const h = await sha256(body.token);
-  const t = await env.DB.prepare('SELECT email, display_name FROM signup_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?')
+  const t = await env.DB.prepare('SELECT email, display_name, id_hash, provider FROM signup_tokens WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?')
     .bind(h, now).first();
   if (!t) return fail(400, 'token_expired');
   const use = () => env.DB.prepare('UPDATE signup_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL RETURNING email').bind(now, h).first();
-  const old = await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(t.email).first();
+  const old = t.email ? await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(t.email).first() : null;
   if (old) {
     if (old.status === 'locked') return fail(403, 'locked');
     if (!(await use())) return fail(400, 'token_expired');
     return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, old.id, now) });
   }
-  if (await isBlockedEmail(env, t.email)) return fail(403, 'locked');
+  if (t.email && await isBlockedEmail(env, t.email)) return fail(403, 'locked');
   if (!selfSignupOpen(phase)) return fail(403, 'invite_required');
   if (body.display_name == null || body.public_name_ack !== true) return json({ ok: true, need_name: true, name: t.display_name || '' });
   const n = checkDisplayName(body.display_name);
@@ -394,7 +394,10 @@ async function signup(request, env, body, now, phase) {
   const ip = clientIp(request);
   await rateLimit(env, 'reg:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.registerPerHourIp, 3600000, now);
   if (!(await use())) return fail(400, 'token_expired');
-  const v = await createVolunteer(env, { name: n.name, email: t.email, invite: null, ip, now });
+  const extra = t.id_hash ? [(vid) => env.DB.prepare(
+    'INSERT OR IGNORE INTO identities (id_hash, provider, volunteer_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(t.id_hash, t.provider, vid, now, now)] : [];
+  const v = await createVolunteer(env, { name: n.name, email: t.id_hash ? null : t.email, invite: null, ip, now, extra });
   return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, v.id, now) });
 }
 
@@ -539,7 +542,14 @@ async function oauthCallback(request, env, url, provider, now, phase) {
   }
   // 3. Chưa có tài khoản.
   if (r.email && await isBlockedEmail(env, r.email)) return backToPage(env, 'locked');
-  if (r.intent !== 'register') return backToPage(env, 'chua_co_tai_khoan');
+  if (r.intent !== 'register') {
+    // Chưa có tài khoản và chưa điền tên: giữ danh tính đã xác minh trong một thẻ vào việc, trang hỏi tên rồi vào tiếp.
+    if (!selfSignupOpen(phase)) return backToPage(env, 'chua_co_tai_khoan');
+    const tok = randomToken();
+    await env.DB.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at, id_hash, provider) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(await sha256(tok), r.email || '', null, now, now + LIMITS.signupTokenTtlMs, r.idHash, provider).run();
+    return Response.redirect(`${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${tok}`, 303);
+  }
   let invite = null;
   if (r.invite) {
     invite = await env.DB.prepare(
