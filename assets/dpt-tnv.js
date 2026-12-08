@@ -139,6 +139,7 @@
       sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút trong thư là vào. Không thấy thư thì xem mục thư rác.`,
       reg_sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút "Làm bài thử": đúng từ 8 trong 10 hàng thì được rà soát kinh. Không thấy thư thì xem mục thư rác.`,
       start_h: 'Chọn tên hiển thị để vào việc', start_btn: 'Vào bài thử', logged_start: 'Đã vào. Bước đầu là bài thử ngắn.',
+      need_name_msg: 'Đã xác nhận tài khoản. Còn thiếu hai việc: điền tên hiển thị và đánh dấu ô đồng ý, rồi bấm “Vào bài thử”.', need_quiz_msg: 'Còn một bước: làm bài thử (10 hàng, đúng từ 8 hàng trở lên) để được vào rà soát kinh.',
       retake_msg: 'Không sao đâu ạ, ai mới làm cũng có lúc lạ tay. Mời quý vị ghé lại bài thử một chút cho quen, đạt là làm tiếp ngay, thử bao nhiêu lần cũng được. 🌱',
       retake_fail: (s, n) => `Được ${s}/${n}, cần 8 câu đúng để đạt. Quý vị thong thả làm lại ngay bên dưới nhé. 🌱`,
       logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.', quiz_pass: (s, n) => `Đạt ${s}/${n}. Chúc mừng, quý vị bắt đầu làm việc được rồi. 🌱`,
@@ -159,7 +160,7 @@
         quiz_wait: 'Quý vị làm lại bài thử được sau 24 giờ.', quiz_no_more_tries: 'Quý vị đã làm bài thử đủ 3 lần.', quiz_not_ready: 'Bài thử chưa sẵn sàng.',
         login_required: 'Xin đăng nhập lại.', mail_not_configured: 'Máy chủ chưa sẵn sàng gửi thư.', turnstile_not_configured: 'Máy chủ chưa sẵn sàng.',
         unknown_sutta: 'Không có bài này trong hàng việc. Xin xem lại mã bài (ví dụ mn10).', network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
-        chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin điền tên hiển thị, đánh dấu ô đồng ý rồi bấm lại.', huy: 'Đã huỷ đăng nhập.',
+        chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin điền tên hiển thị, đánh dấu ô đồng ý rồi bấm lại nút đăng nhập.', huy: 'Đã huỷ đăng nhập.',
         state_expired: 'Phiên đăng nhập đã hết hạn. Xin bấm lại.', locked: 'Tài khoản này đã khoá.', provider_unavailable: 'Cách đăng nhập này chưa sẵn sàng.',
         token_exchange_failed: 'Không xác nhận được với hãng. Xin thử lại.', bad_nonce: 'Không xác nhận được với hãng. Xin thử lại.', bad_signature: 'Không xác nhận được với hãng. Xin thử lại.',
       },
@@ -294,6 +295,7 @@
       sent: (e) => `A message has been sent to ${e}. Open it and press the button to come in. If it is not there, check spam.`,
       reg_sent: (e) => `A message has been sent to ${e}. Open it and press "Take the test": with 8 of 10 rows right you can review the sutta text. If it is not there, check spam.`,
       start_h: 'Choose a display name to start', start_btn: 'Start the test', logged_start: 'You are in. First, a short test.',
+      need_name_msg: 'Account confirmed. Two things are missing: enter a display name and tick the agreement box, then press “Start the test”.', need_quiz_msg: 'One step left: take the short test (10 rows, 8 or more right) to start reviewing.',
       retake_msg: 'No worries, every new hand needs a little time. Please visit the short test once more; pass it and carry straight on. Try as often as you like. 🌱',
       retake_fail: (s, n) => `${s}/${n}; 8 right answers are needed. Take your time and try again just below. 🌱`,
       logged: 'Signed in.', thanks: 'Sent. Thank you.', quiz_pass: (s, n) => `Passed, ${s}/${n}. Congratulations, you can start reviewing now. 🌱`,
@@ -527,7 +529,7 @@
     ['v-join', 'v-login', 'v-register', 'v-quiz', 'v-work', 'v-review', 'v-invite', 'v-admin'].forEach((id) => show(id, false));
     show('user', !!me); show('who', !!me); if (!me) userMenu(false);
     if (!me) {
-      if (pendingStart) return showStartName();
+      if (pendingStart) { say(L().need_name_msg); return showStartName(); }
       if (inviteCode) return showRegister(true);
       show('v-join'); show('join-contact', !signupOpen);
       // Mở tự đăng ký (Sư duyệt "vào việc ngay" 04/12/2026): bỏ bước "Nhận lời mời", còn ba bước, đánh số lại.
@@ -554,7 +556,7 @@
     setText($('who'), L().who(me));
     setText($('user-nm'), me.name); setText($('user-full'), me.name); setText($('user-role'), (L().roleName || {})[me.role] || '');
     $('user-btn').title = me.name;
-    if (me.status === 'trial') { if (me.retake) say(L().retake_msg); return loadQuiz(); }
+    if (me.status === 'trial') { say(me.retake ? L().retake_msg : L().need_quiz_msg); return loadQuiz(); }
     if (me.status === 'paused') { say(errText('paused'), true); return; }
     show('v-work');
     if (askBai && !window.__baiDone) { window.__baiDone = true; try { await api('/focus', { sutta: askBai }); } catch (e) { say(errText(e.message), true); } }

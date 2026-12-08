@@ -11,6 +11,7 @@ export const VN_OFFSET_MS = 7 * 3600000; // ngày tính theo giờ Việt Nam
 
 export const LIMITS = {
   loginTokenTtlMs: 15 * 60000,      // link đăng nhập: 15 phút, dùng một lần
+  signupTokenTtlMs: 30 * 60000,     // giữ danh tính hãng đã xác minh trong lúc điền tên: 30 phút
   moiTokenTtlMs: 7 * 24 * 3600000,  // nút "Làm bài thử" trong thư Mời vào việc: 7 ngày, dùng một lần
   sessionTtlMs: 30 * DAY_MS,        // phiên đăng nhập 30 ngày, gia hạn khi đang dùng
   sessionRefreshMs: DAY_MS,         // gia hạn tối đa một lần mỗi ngày
