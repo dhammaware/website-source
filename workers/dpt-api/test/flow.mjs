@@ -235,7 +235,13 @@ async function phaseA() {
   const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: fixed, note: 'Đối chiếu PTS D.I.50' } });
   assert.equal(s1.status, 200); ok('gửi đề xuất sửa');
   const t2 = await call('/tasks/next', { cookie: vol });
-  await call(`/tasks/${t2.data.task.id}/submit`, { cookie: vol, body: { decision: 'keep', note: 'Ghép đúng' } });
+  const s2 = await call(`/tasks/${t2.data.task.id}/submit`, { cookie: vol, body: { decision: 'keep', note: 'Ghép đúng',
+    doubt: { why: ['split', 'bogus'], note: 'Ranh giới đoạn trông lạ' } } });
+  assert.equal(s2.status, 200);
+  const dl = await call('/admin/doubts', { cookie: admin });
+  assert.equal(dl.status, 200); assert.equal(dl.data.doubts.length, 1); assert.equal(dl.data.doubts[0].why, 'split');
+  assert.equal(dl.data.doubts[0].note, 'Ranh giới đoạn trông lạ');
+  ok('ghi nghi ngờ ngay tại hàng: lý do ngoài danh sách bị bỏ, không chặn việc gửi, Quản trị đọc được');
 
   const notRev = await call('/reviews/next', { cookie: vol });
   assert.equal(notRev.data.error, 'reviewer_only'); ok('người rà soát không kiểm lượt hai');

@@ -42,6 +42,14 @@ def plain(fragment):
     text = html.unescape(re.sub(r"\s+", " ", text)).strip()
     return (label.group(1).strip() if label else "—"), text, low
 
+def ease_of(vi_html, pali, vi):
+    """Độ dễ của hàng chính tả (Sư duyệt 08/12/2026, cuốn chiếu): càng cao càng dễ, phát trước.
+    Ít chữ nghi, hàng ngắn, chữ nghi có chứng cứ (chữ máy đã sửa) thì dễ; nhiều chữ nghi, hàng dài thì khó."""
+    fq = len(re.findall(r'class="fq"', vi_html)); fx = len(re.findall(r'class="fx(?! ma)', vi_html))
+    n = len(vi.split()) + len(pali.split())
+    score = 1000 - 120 * max(0, fq - 1) - 40 * max(0, fx - 1) - min(n, 400) - (200 if fq and not fx else 0)
+    return max(score, 0)
+
 def kind_of(status):
     for prefix, k in KINDS.items():
         if status.startswith(prefix): return k
@@ -85,11 +93,12 @@ def main(argv):
             if lowp or lowv: note += f" Có {max(lowp, lowv)} cụm máy chưa chắc ranh giới câu (gạch chấm trên trang)."
             seq += 1
             # updated_at = 0: đánh dấu hàng do máy nạp; priority cộng thêm phần thứ tự để giữ đúng thứ tự bộ kinh.
+            ease = ease_of(m.group(2), pali or "", vi or "") if kind == "chinh_ta" else 0
             out.append(
-                "INSERT INTO tasks (sutta, row_no, row_label, kind, priority, pali, vi, machine_note, status, updated_at) VALUES "
-                f"({q(name)}, {row_no}, {q(label)}, {q(kind)}, {prio * 100000 - seq}, {q(pali or '—')}, {q(vi or '—')}, {q(note)}, 'open', 0) "
+                "INSERT INTO tasks (sutta, row_no, row_label, kind, priority, ease, pali, vi, machine_note, status, updated_at) VALUES "
+                f"({q(name)}, {row_no}, {q(label)}, {q(kind)}, {prio * 100000 - seq}, {ease}, {q(pali or '—')}, {q(vi or '—')}, {q(note)}, 'open', 0) "
                 "ON CONFLICT (sutta, row_no) DO "
-                + ("UPDATE SET kind = excluded.kind, priority = excluded.priority, machine_note = excluded.machine_note WHERE tasks.status = 'open';"
+                + ("UPDATE SET kind = excluded.kind, priority = excluded.priority, ease = excluded.ease, machine_note = excluded.machine_note WHERE tasks.status = 'open';"
                    if kind == "chinh_ta" else "NOTHING;"))
             n += 1
     sys.stdout.write("\n".join(out) + "\n")

@@ -162,6 +162,14 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 
 - Khung việc thật (theo bản mẫu Sư duyệt 05/12/2026): chỉ cột 1 và cột 3; một khung sửa cho chữ đang chọn ngay dưới; mục "Câu lệch chỗ?" luôn hiện, chỉ bấm số; không còn ba ô chọn (quyết định suy ra: đổi chữ = sửa, bấm số = lệch, nút "Đồng ý bản máy"). Gửi việc thật thì hỏi lại một lần (Sư duyệt 05/12/2026). Sư KHÔNG chọn hàng thử cài ngầm và hai người trùng đáp án: người bấm bừa có thể do chưa biết dùng, không loại họ; giữ đơn giản. 20 việc gần nhất giữ dưới 60% thì KHÔNG tạm dừng: mời làm lại bài thử (`status` trial, `status_note` retake), không giới hạn số lần, kèm câu khích lệ; đạt thì tính tỷ lệ lại từ đầu (Sư 05/12/2026). Bài thử chưa đổi.
 
+## DhammaPāṭha: hàng việc cuốn chiếu (Sư duyệt 07–08/12/2026)
+- Tình nguyện viên chỉ nhận loại `chinh_ta` (hàng "Chưa rà soát" có chữ máy nghi `.fq` hoặc chữ máy đã sửa `.fx`, không kể lỗi mã `.fx.ma`; 4.939 hàng); KHÔNG nhận việc kiểm tách đoạn (ghep_doan, thieu_viet, thieu_pali). `tools/dpt_tasks.py` dựng; Worker `nextTask` chỉ phát loại này. Mở rộng "sai chính tả" ra chữ máy đã sửa gọi là cuốn chiếu.
+- Cuốn chiếu: không bắt làm trọn một bài. Cột `tasks.ease` (migration 0013, `ease_of` trong `dpt_tasks.py`: ít chữ nghi, hàng ngắn, chữ có chứng cứ thì dễ) quyết thứ tự phát, dễ trước; làm xong hàng dễ thì chữ chung đã sửa giúp hàng khó dễ dần. Bài đang làm (`focus_sutta`) vẫn là lựa chọn riêng của người rà.
+- Khoá hàng đã xong: `tools/dpt/lock_rows.py` ghi `data/dpt/khoa-hang.json` (mã băm chữ Pāli và chữ Việt gốc của hàng có đính chính được chấp nhận; `dpt-dinh-chinh.yml` chạy `--update`); `dpt-nap-kinh.yml` chạy `--check` trước khi commit: dựng lại mà hàng khoá đổi chữ gốc hay ranh giới thì dừng, không commit. Chữ máy sửa (`data-o`) không tính. Khoá không bao giờ gỡ. Kiểm thử: `python3 tools/dpt/test_lock_rows.py`.
+- Ghi nghi ngờ ngay tại hàng: khung "Còn nghi ngờ?" (chữ chưa chắc, nghi tách đoạn, nghi nguồn, khác; có (i)) gửi kèm đề xuất, không chặn việc gửi; bảng `doubts` (không email, không IP), Quản trị đọc ở `/admin/doubts`. Nghi tách đoạn không đưa lại cho tình nguyện viên.
+- Bài thử dùng hàng thật, đúng đáp án thì lưu; đáp án có thể thiếu lỗi vi tế (ví dụ dấu ":" cuối câu) nên chỗ khác đáp án ghi là nghi ngờ (Sư 07/12/2026): CHƯA làm mã.
+- Lịch AI hằng ngày `dpt-ai-de-nghi.yml` đã tắt (Sư chọn 07/12/2026, kinh phí hạn chế); Sonnet thẩm tra chỉ chạy tay. Thứ tự bộ của luồng Haiku là dn, mn, an, sn, kn (không phải "mn để cuối").
+
 ## DhammaPāṭha: tài khoản tình nguyện viên (29/11/2026; kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`, đặc tả `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`)
 - Máy chủ là Worker riêng `workers/dpt-api` (D1 `dpt`), chỉ chạy ở `/api/dpt/*` bằng route; dự án website không đổi. Hướng dẫn bật: `workers/dpt-api/README.md`.
 - Trang `/dpt/tinh-nguyen/` (noindex; `_headers` riêng cho Turnstile, đặt SAU khối `/*`). Mọi chữ từ máy chủ đưa vào trang bằng `textContent`.
