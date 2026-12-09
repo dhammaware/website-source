@@ -179,9 +179,10 @@ vi:{
   /* Tổng quan DhammaKey */
   prodTag:"Bộ gõ đa ngôn ngữ · do DhammaWare™ phát triển",
   long:[
-    "DhammaKey™ là bộ gõ đa ngôn ngữ do DhammaWare™ phát triển và trao tặng miễn phí theo tinh thần dāna. DhammaKey phục vụ việc nhập liệu trong học thuật, nghiên cứu, dịch thuật, giáo dục, Phật học và giao tiếp quốc tế.",
-    "DhammaKey được xây dựng theo triết lý “viết đúng ngôn ngữ theo cách người bản địa vẫn viết”. Mỗi hệ chữ có cách gõ riêng theo truyền thống và quy tắc vốn có của nó, nên người dùng giữ được thói quen quen thuộc của mình.",
-    "Một mục tiêu cốt lõi của DhammaKey là gõ được cả tiếng Việt lẫn tiếng Pāli mà không xung đột, tự nhiên, chính xác và liền mạch, không phải thay đổi cách làm việc."
+    "DhammaKey™ là bộ gõ tiếng Việt, Pāli và Sanskrit, làm cho việc học, nghiên cứu và thực hành. DhammaWare™ phát triển DhammaKey và trao tặng miễn phí theo tinh thần dāna.",
+    "Đang có: gõ tiếng Việt theo Telex, VNI và VIQR; gõ Pāli và Sanskrit bằng Unicode, có bảng Velthuis và phím tắt; chuyển linh hoạt giữa tiếng Việt, tiếng Anh và Pāli; chọn ṃ (VRI) hoặc ṁ (PTS); khôi phục phím gốc khi từ không phải tiếng Việt; cảnh báo khi bộ gõ tiếng Việt khác đang chạy cùng lúc.",
+    "Đang phát triển: ô “Thử gõ ngay” trong cài đặt; hướng dẫn chọn kiểu gõ ở lần chạy đầu; chú thích cho các thuật ngữ như niggahīta, Velthuis, VRI; bảng phím tắt tóm tắt.",
+    "DhammaKey không thay thế các bộ gõ tiếng Việt khác. Mọi tính năng mới chỉ phục vụ việc nhập liệu."
   ],
   philosophy:"Viết đúng ngôn ngữ theo cách người bản địa vẫn viết.",
   hasNow:"Đang có", inDev:"Đang phát triển",
@@ -487,7 +488,7 @@ vi:{
   legalShort:"Bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
   legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 08/12/2026",
-  legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản người góp sức DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4). Sửa đổi 06/12/2026: ứng dụng Sampajañña và Hub (mục 3A), có hiệu lực từ khi Sampajañña được phát hành. Sửa đổi 08/12/2026: góp ý cho máy trên khung việc DhammaPāṭha (mục 4).",
+  legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản người góp sức DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4). Sửa đổi 06/12/2026: ứng dụng Sampajañña và Hub (mục 3A), có hiệu lực từ khi Sampajañña được phát hành. Sửa đổi 08/12/2026: cách dùng micro (mục 3A): mặc định tắt, bật trong Cài đặt, đo khoảng 10 giây hoặc nghe trực tiếp (tự tắt khi rời tab, thu nhỏ cửa sổ hoặc hết thời gian). Sửa đổi 08/12/2026: góp ý cho máy trên khung việc DhammaPāṭha (mục 4).",
   legalConsent:"Đổi lựa chọn về Google Analytics",
   legal:[
     ["",[
@@ -512,7 +513,7 @@ vi:{
     ["3A. Sampajañña và Hub (ứng dụng xem sức khoẻ máy)",[
       "Phần này áp dụng từ khi Sampajañña được phát hành; hiện ứng dụng còn đang được xây dựng.",
       ["Số đo ở lại trên máy:", "Sampajañña xem nhiệt độ, RAM, CPU, pin, ổ đĩa và độ ồn ngay trên máy của người dùng. Các số đo này không được gửi đi đâu và DhammaWare không nhận được chúng."],
-      ["Micro chỉ để đo độ ồn:", "Khi người dùng bấm đo, ứng dụng chỉ lấy một con số mức ồn (đơn vị dB) mỗi phút. Ứng dụng không ghi âm, không lưu tiếng nói hay âm thanh, và không gửi gì ra ngoài. Việc theo dõi lâu (30 phút, 3 giờ hoặc 24 giờ, để tìm giờ yên tĩnh hợp với hành thiền) chỉ chạy khi người dùng tự chọn, hiện rõ trên màn hình và tự tắt khi hết thời gian; con số được giữ trên máy và xoá được bất cứ lúc nào."],
+      ["Micro chỉ để đo độ ồn:", "Việc đo độ ồn bằng micro mặc định tắt; người dùng tự bật trong Cài đặt của ứng dụng và hệ điều hành sẽ hỏi quyền. Sau đó micro chỉ mở khi người dùng bấm. \"Đo ngay\" mở micro khoảng 10 giây rồi tắt. \"Nghe trực tiếp\" mở micro liên tục để hiện mức ồn theo thời gian thực, có chấm báo \"Micro đang mở\" trên màn hình, và tự tắt khi người dùng rời tab Độ ồn, thu nhỏ hoặc ẩn cửa sổ, hoặc hết thời gian đã chọn (1, 5 hoặc 15 phút, mặc định 5). Ứng dụng không ghi âm, không lưu tiếng nói hay âm thanh, và không gửi gì ra ngoài. Khi nghe trực tiếp, chỉ 30 giây mức dB gần nhất được giữ trong bộ nhớ và mất khi tắt. Con số của mỗi lần Đo ngay được giữ trên máy để vẽ biểu đồ và xoá được trong Cài đặt; tắt công tắc hoặc gỡ quyền micro trong hệ điều hành thì ứng dụng không còn nghe được gì."],
       ["Hub:", "Hub nối các ứng dụng của DhammaWare trên cùng một máy. Sampajañña ghi một tệp trạng thái nhỏ vào thư mục chung của DhammaWare trên máy (mức tổng quát tốt, cần xem hoặc nóng, và các cảnh báo đang có) để Hub hiện lên cho người dùng. Tệp này ở lại trên máy, không được gửi đi đâu."],
       ["Kết nối mạng:", "Sampajañña chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm) và tải bộ cài của bản mới; ở bản chưa phát hành, việc kiểm tra này còn tắt. Mỗi lần kiểm tra chỉ kèm nhãn gồm tên ứng dụng, số phiên bản và cách kiểm (tự động hay do người dùng bấm). Ứng dụng không gửi số đo, nội dung gõ hay thông tin cá nhân nào lên mạng. Người dùng tắt được việc tự kiểm tra bản mới trong Cài đặt."]]],
     ["4. Người góp sức DhammaPāṭha",[
@@ -670,9 +671,10 @@ en:{
 
   prodTag:"Multilingual keyboard · developed by DhammaWare™",
   long:[
-    "DhammaKey™ is a multilingual keyboard developed by DhammaWare™ and offered freely in the spirit of dāna. It serves text input for scholarship, research, translation, education, Buddhist studies and international communication.",
-    "DhammaKey is built on one principle: “write each language the way its own people write it.” Every script keeps its own input methods, following its own traditions and rules, so users keep the habits they already have.",
-    "A core goal of DhammaKey is to type Vietnamese and Pāli together without conflict: naturally, accurately and seamlessly, with no change to the way you work."
+    "DhammaKey™ is an input method for Vietnamese, Pāli and Sanskrit, made for study, research and practice. DhammaWare™ develops DhammaKey and offers it freely in the spirit of dāna.",
+    "Available now: typing Vietnamese with Telex, VNI and VIQR; typing Pāli and Sanskrit in Unicode, with the Velthuis table and shortcuts; switching between Vietnamese, English and Pāli; choosing ṃ (VRI) or ṁ (PTS); restoring the original keys when a word is not Vietnamese; a warning when another Vietnamese input method runs at the same time.",
+    "In development: a “Try typing” box in the settings; a guide to choosing the typing method on first run; short explanations of terms such as niggahīta, Velthuis and VRI; a quick reference of shortcuts.",
+    "DhammaKey does not replace other Vietnamese input methods. Every new feature serves text input only."
   ],
   philosophy:"Write each language the way its own people write it.",
   hasNow:"Available now", inDev:"In development",
@@ -969,7 +971,7 @@ en:{
   legalShort:"Privacy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare.",
   legalFrom:"Version 2 · Effective from 1 December 2026 · Last amended 8 December 2026",
-  legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha contributor accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4). Amended 6 December 2026: the Sampajañña app and the Hub (section 3A), effective from the release of Sampajañña. Amended 8 December 2026: feedback for the machine on the DhammaPāṭha work panel (section 4).",
+  legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha contributor accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4). Amended 6 December 2026: the Sampajañña app and the Hub (section 3A), effective from the release of Sampajañña. Amended 8 December 2026: how the microphone is used (section 3A): off by default, turned on in Settings, about 10 seconds per measurement or live listening (turns off on leaving the tab, minimising the window or when time runs out). Amended 8 December 2026: feedback for the machine on the DhammaPāṭha work panel (section 4).",
   legalConsent:"Change Google Analytics choice",
   legal:[
     ["",[
@@ -994,7 +996,7 @@ en:{
     ["3A. Sampajañña and the Hub (the machine-health app)",[
       "This section applies from the time Sampajañña is released; the app is still under development.",
       ["Readings stay on the device:", "Sampajañña looks at temperature, RAM, CPU, battery, disk and noise level on the user's own computer. These readings are not sent anywhere, and DhammaWare does not receive them."],
-      ["The microphone is used only to measure noise:", "When the user chooses to measure, the app takes just one noise-level figure (in dB) per minute. It does not record, does not keep speech or any sound, and sends nothing out. Longer monitoring (30 minutes, 3 hours or 24 hours, to find quiet hours suited to meditation) runs only when the user chooses it, is clearly shown on screen, and stops by itself when the time is up; the figures stay on the device and can be deleted at any time."],
+      ["The microphone is used only to measure noise:", "Measuring noise with the microphone is off by default; the user turns it on in the app's Settings and the operating system asks for permission. After that the microphone opens only when the user presses a button. \"Measure now\" opens it for about 10 seconds, then turns it off. \"Listen live\" keeps it open to show the noise level in real time, with an on-screen \"Microphone is on\" indicator, and turns it off when the user leaves the Noise tab, minimises or hides the window, or when the chosen time runs out (1, 5 or 15 minutes, default 5). The app does not record, does not keep speech or any sound, and sends nothing out. While listening live, only the last 30 seconds of dB levels are kept in memory and vanish when it stops. The figure from each Measure now is kept on the device to draw the chart and can be deleted in Settings; turning the switch off or revoking microphone permission in the operating system leaves the app unable to hear anything."],
       ["The Hub:", "The Hub connects the DhammaWare apps on the same computer. Sampajañña writes one small status file to the shared DhammaWare folder on the computer (an overall level of good, needs attention or hot, and the alerts that are active) so that the Hub can show it to the user. This file stays on the device and is not sent anywhere."],
       ["Network connections:", "Sampajañña connects to the network only to check for a new version (by reading https://dhammaware.org/update/latest.json and its signature file) and to download the installer of a new version; in a version that has not been released, this check is still switched off. Each check carries only a label made of the app name, the version number and how the check began (automatic or started by the user). The app sends no readings, typed content or personal information over the network. The automatic check for new versions can be turned off in Settings."]]],
     ["4. DhammaPāṭha contributors",[
