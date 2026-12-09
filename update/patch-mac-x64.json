@@ -1,15 +1,15 @@
 {
  "app": "dhammakey",
- "build": 43,
+ "build": 52,
  "core": [
   {
    "path": "libDhammaKeyCore.dylib",
-   "sha256": "6a0a951aeba27dd2495854a67ba82e016cacfb0615cb8bc4caa952fe647db0d4",
-   "size": 68472
+   "sha256": "6fa5a7608b86a5e8adaec645e335c2a8829b2da4ac03d5d47f0afe233633975a",
+   "size": 78976
   }
  ],
  "files": [],
- "issued": "2026-11-28T23:23:01Z",
+ "issued": "2026-12-09T02:01:02Z",
  "min_shell": 1,
  "notes": "",
  "notes_en": "",
