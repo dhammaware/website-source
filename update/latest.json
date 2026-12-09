@@ -46,5 +46,19 @@
       "version": "0.4.1.13",
       "manifest": "https://dhammaware.org/update/patch-win-x64.json"
     }
+  },
+  "sampajanna-mac-x64": {
+    "version": "0.1.0",
+    "url": "https://dhammaware.org/download/sampajanna/0.1.0/Sampajanna-0.1.0-macos-intel.pkg",
+    "sha256": "38fba6b90165e64d7da743dd02f4972019e0a820805aacb75cd095c938a2b1bd",
+    "notes": "Bản Beta đầu tiên.",
+    "notes_en": "First Beta release."
+  },
+  "sampajanna-win-x64": {
+    "version": "0.1.0",
+    "url": "https://dhammaware.org/download/sampajanna/0.1.0/Sampajanna-0.1.0-windows-x64.msi",
+    "sha256": "1a04d1591455e4e6d411ff9bb044ab96b2a568937b7ee5a9f1e35c528806033a",
+    "notes": "Bản Beta đầu tiên.",
+    "notes_en": "First Beta release."
   }
 }
