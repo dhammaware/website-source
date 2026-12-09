@@ -444,7 +444,7 @@ nav.main{margin-right:auto}
 .nk .tot{font-weight:600;border-top:1px solid var(--line)}
 .hlinks{margin:10px 0 8px;gap:8px 18px;font:.9rem var(--font)}.hlinks a{color:var(--brand)}
 /* Liên kết Hướng dẫn ở trang chủ là chữ giản dị, không nền vàng (Sư dặn 09/12/2026) */
-.hlinks a[href="/dpt/huong-dan/"]{display:inline!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font:inherit!important;color:var(--brand)!important;text-decoration:none!important}
+.hlinks a[href="/dpt/huong-dan/"]{display:inline!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font:inherit!important;color:var(--brand)!important;text-decoration:underline!important}
 .hlinks a[href="/dpt/huong-dan/"]::before{display:none!important}
 .hlinks a[href="/dpt/huong-dan/"]:hover{text-decoration:underline!important;background:none!important}
 .plink{font:.9rem var(--font);margin:10px 0 0}.plink a{color:var(--brand)}

@@ -29,7 +29,11 @@ a{color:var(--mauve)} a:hover{color:var(--brand)}
 :focus-visible{outline:2px solid var(--mauve);outline-offset:2px;border-radius:6px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 header.top{border-bottom:1px solid var(--line);padding:14px 0}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body:not(.dwpage) header.top .wrap{max-width:1000px}
+header.top nav.crumb{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .lang{white-space:nowrap}
+@media(min-width:760px){header.top .wrap{flex-wrap:nowrap}}
 header.top img{height:32px;width:auto;display:block}
 @media(max-width:640px){header.top img{height:28px}}
 nav.crumb{font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--muted)}

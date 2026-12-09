@@ -89,8 +89,8 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261209a"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261206f">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261209a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261209a">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261209b">
 <script src="/assets/dw-page.js?v=20261202a" defer></script>
 <script src="/assets/dw-search.js?v=20261206e" defer></script>
 <script type="application/ld+json">${json}</script>
@@ -141,6 +141,7 @@ const FAQ_ICON = {
 'calendar':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 14h6"/>',
 'steps':'<path d="M4 20h5v-5h5v-5h6M4 20V4"/>',
 'keyboard':'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
+'gauge':'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M4 17h2M18 17h2"/>',
 'eyeoff':'<path d="M3 3l18 18M10.6 6.2A9 9 0 0 1 12 6c5 0 8.5 4.5 9.5 6a14 14 0 0 1-2.9 3.3M6.6 7.8C4.7 9.2 3.4 11 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.8-.4 4-1M9.9 10a3 3 0 0 0 4 4"/>',
 'download':'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
 'doc':'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
@@ -192,6 +193,7 @@ function aboutPage(l) {
     ["DhammaPāṭha", a.dpt, "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x])],
     ["DhammaSadda", a.sadda, l === "en" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
     ["DhammaKey", a.dk, `${home}#phan-mem`, dkStatus(l)],
+    ["Sampajañña", a.sj, l === "en" ? "/en/sampajanna/" : "/sampajanna/", a.sj.now.map(x => ["ok", x])],
   ];
   // Lộ trình: gom các mục "Đang phát triển" từ chính dữ liệu của từng ứng dụng, không gõ riêng
   const road = [["DhammaPāṭha", a.dpt.dev], ["DhammaSadda", a.sadda.dev], ["DhammaKey", a.dk.dev], ["Sampajañña", t.pt.sj.dev.map(x => x[2])]];
@@ -204,7 +206,7 @@ function aboutPage(l) {
 <div class="wrap ab">
 <section id="ung-dung"><h2>${sy("wheel")}${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
 <div class="apps">
-${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${sy({ "DhammaPāṭha": "book", "DhammaSadda": "calendar", "DhammaKey": "keyboard" }[n])}${n}</h3><p>${esc(x.d)}</p></header>
+${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${sy({ "DhammaPāṭha": "book", "DhammaSadda": "calendar", "DhammaKey": "keyboard", "Sampajañña": "gauge" }[n])}${n}</h3><p>${esc(x.d)}</p></header>
 <div class="st"><h4>${esc(a.now)}</h4><ul>${now.map(([c, s]) => li(c, s)).join("")}</ul><h4>${esc(a.dev)}</h4><ul>${x.dev.map(s => li("dev", s)).join("")}</ul></div>
 <footer><a class="btn" href="${href}">${esc(a.open)} ${n} →</a></footer></article>`).join("\n")}
 </div></section>

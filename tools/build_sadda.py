@@ -145,7 +145,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261206f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261209a">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -160,7 +160,7 @@ def page(e, lang, draft):
 {banner}
 <h1 lang="pi">{esc(w)}</h1>
 <p class="ipa"><b>{esc(e["ipa"])}</b> · {t["syl"]}: {esc(e["syllables"])}</p>
-<p class="hint">{(t["read"]+": "+esc(e["hint_vi"])+"<br>") if lang=="vi" else ""}<small>{t["hintnote"]}</small></p>
+<p class="hint">{(t["read"]+": "+esc(e["hint_vi"])+"<br>") if lang=="vi" and (e.get("hint_vi") or "").strip() else ""}<small>{t["hintnote"]}</small></p>
 <span class="pos">{esc(e["pos"][lang])}</span>
 <h2>{t["mean"]}</h2>
 <ol class="mean">{mean}</ol>
@@ -220,7 +220,7 @@ def index_page(entries, lang):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261206f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261209a">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
