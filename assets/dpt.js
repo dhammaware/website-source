@@ -255,3 +255,9 @@
     try { localStorage.setItem("dw-lang", next); } catch (err) {}
   });
 })();
+
+/* Liên kết hai chiều DhammaPāṭha ↔ DhammaSadda (Sư cho phép 09/12/2026): nạp nhẹ, chỉ trên trang kinh. */
+(function () {
+  if (!document.querySelector(".para.pali")) return;
+  var sc = document.createElement("script"); sc.src = "/assets/dpt-sadda.js?v=20261209b"; sc.defer = true; document.head.appendChild(sc);
+})();
