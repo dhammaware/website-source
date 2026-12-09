@@ -25,9 +25,12 @@
 # Mỗi hàng là một lượt hỏi; giới hạn số hàng mỗi lần để kiểm soát chi phí. Hàng đã hỏi ở lần trước (tệp dpt-ai-de-nghi.json
 # của lần trước, đặt vào data/dpt/ai-da-hoi.json nếu muốn) được bỏ qua.
 name: DhammaPāṭha — AI đề nghị ghép câu (chờ duyệt)
+# TẠM NGƯNG LỊCH (Sư dặn 09/12/2026): lịch hằng ngày của Haiku và Gemini (Hydrogen) thẩm tra đoạn ghép hàng tạm dừng vì
+# ranh giới hàng sắp được dựng lại để xử lý đoạn lược lặp ("…", "pe", "như trên"); chạy tiếp lúc này sẽ đề nghị trên ranh giới
+# cũ. Bật lại: bỏ dấu # ở hai dòng schedule và cron bên dưới. Chạy tay (workflow_dispatch) vẫn dùng được.
 on:
-  schedule:
-    - cron: "5 8 * * *"
+  # schedule:
+  #   - cron: "5 8 * * *"
   push:
     branches: ["dhammapatha/**"]
     paths: [".github/workflows/dpt-ai-de-nghi.yml"]
