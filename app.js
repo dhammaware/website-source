@@ -87,7 +87,7 @@ vi:{
     search:"Tìm bài, đoạn hoặc từ (vd: dn22, Kinh Đại Niệm Xứ, sati)",
     tree:[["Kinh Tạng · Sutta","Nikāya",1],["Trường Bộ · Dīgha Nikāya","34 bài",2],["Trung Bộ · Majjhima Nikāya","152 bài",2],["Tương Ưng · Saṃyutta Nikāya","›",2],["Tăng Chi · Aṅguttara Nikāya","›",2],["Tiểu Bộ · Khuddaka Nikāya","›",2]],
     recentT:"Đọc gần đây", recentNone:"Chưa có bài nào", dptIntro:"Giới thiệu DhammaPāṭha",
-    recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
+    recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recForSj:"Tải Sampajañña cho", recMissing:"chưa có bản cho loại máy này.", recSjList:"Sampajañña hiện có cho Windows (Intel, AMD) và macOS (chip Intel).", recWinChip:"Không chắc máy Windows dùng chip nào? Mở Cài đặt → Hệ thống → Giới thiệu, xem dòng Loại hệ thống: x64 là Intel hoặc AMD, ARM là chip ARM.", recOther:"Nếu không đúng máy của quý vị:", recUnknownMac:"Không nhận ra máy Mac dùng chip nào. Chọn bản ở danh sách dưới đây (menu Apple → Giới thiệu về máy Mac: dòng Chip ghi Apple M1, M2… là Apple Silicon; dòng Bộ xử lý ghi Intel là Intel).", recNone:"Chưa có bản DhammaKey cho thiết bị này.", recNoLinuxArm:"Chưa có bản Linux cho chip ARM.", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recAll:"Tất cả các bản", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
     dkDesc:"Bộ gõ đa ngôn ngữ, đa nền tảng",
     dlAll:"Phần mềm của DhammaWare", dlAllLead:"Mỗi thành viên một mục. Bấm vào tên để mở; thành viên đang phát triển chưa có bản tải.",
     sj:{sub:"Sampajañña giám sát và tối ưu hệ thống", p1:"Sampajañña Monitor & Optimize – “như nó đang là” – là ứng dụng giám sát và tối ưu hệ thống, lấy cảm hứng từ khái niệm năm uẩn trong Phật học. Ứng dụng không chỉ bày ra những chỉ số rời rạc: nó gom và diễn giải tình trạng của máy thành các nhóm có quan hệ với nhau, để quý vị nhìn thấy bức tranh chung, hiểu được máy đang thế nào và nhận ra khi có điều bất thường.",
@@ -583,7 +583,7 @@ en:{
     search:"Search a sutta, passage or word (e.g. dn22, Mahāsatipaṭṭhāna, sati)",
     tree:[["Sutta Piṭaka","Nikāya",1],["Dīgha Nikāya","34 suttas",2],["Majjhima Nikāya","152 suttas",2],["Saṃyutta Nikāya","›",2],["Aṅguttara Nikāya","›",2],["Khuddaka Nikāya","›",2]],
     recentT:"Recently read", recentNone:"Nothing yet", dptIntro:"About DhammaPāṭha",
-    recT:"The version for your device", recFor:"Download DhammaKey for", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
+    recT:"The version for your device", recFor:"Download DhammaKey for", recForSj:"Download Sampajañña for", recMissing:"there is no version for this kind of device yet.", recSjList:"Sampajañña is currently available for Windows (Intel, AMD) and macOS (Intel chip).", recWinChip:"Not sure which chip your Windows PC has? Open Settings → System → About and read System type: x64 means Intel or AMD, ARM means an ARM chip.", recOther:"If this is not your device:", recUnknownMac:"Could not tell which chip this Mac has. Pick a version from the list below (Apple menu → About This Mac: a Chip line saying Apple M1, M2… means Apple Silicon; a Processor line saying Intel means Intel).", recNone:"There is no DhammaKey version for this device yet.", recNoLinuxArm:"There is no Linux version for ARM chips yet.", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recAll:"All versions", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
     dkDesc:"Multilingual, multi-platform keyboard",
     dlAll:"DhammaWare software", dlAllLead:"One entry for each member. Select a name to open it; members still in development have no download yet.",
     sj:{sub:"Sampajañña monitors and optimizes the system", p1:"Sampajañña Monitor & Optimize – “as it is” – is an app that monitors and optimizes the system, inspired by the five aggregates in Buddhist teaching. It does not just show loose figures: it gathers and interprets the machine’s condition as groups that relate to one another, so you can see the whole picture, understand how the computer is doing, and notice when something is off.",
@@ -1138,7 +1138,7 @@ if(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){
   navigator.userAgentData.getHighEntropyValues(["architecture","platform"]).then(v => {
     const a = String(v.architecture || "").toLowerCase();
     if(a === "arm") MY_ARCH = ["arm64", true]; else if(a === "x86") MY_ARCH = [MY_OS === "macOS" ? "x64" : "x64", true];
-    const el = document.getElementById("dk-rec"); if(el) el.innerHTML = recHtml();
+    document.querySelectorAll(".rec-box").forEach(el => { el.innerHTML = recHtml(el.dataset.prod); });
   }).catch(() => {});
 }
 
@@ -1163,12 +1163,16 @@ function lockup(cls){ return `<img class="only-light ${cls}" src="logo.svg" alt=
 const DK_ROWS = [["dhammakey","win",()=>ICON.win],["dhammakey-win-arm64","winarm",()=>ICON.win],
   ["dhammakey-mac-x64","macx",()=>ICON.mac],["dhammakey-mac-arm64","macarm",()=>ICON.mac],
   ["dhammakey-linux-x64","linx",()=>ICON.linux],["dhammakey-linux-arm64","linarm",()=>ICON.linux]];
+const OS_KEY = {Windows:"win", macOS:"mac", Linux:"linux"};
+// Khoá bản theo ứng dụng ("dk" | "sj"), hệ (win|mac|linux) và chip (x64|arm64); DhammaKey Windows x64 giữ khoá cũ "dhammakey"
+const archKey = (prod, os, c) => prod === "dk" ? (os === "win" && c === "x64" ? "dhammakey" : `dhammakey-${os}-${c}`) : `sampajanna-${os}-${c}`;
+const ROW_OF = {win:["win",()=>ICON.win], mac:["mac",()=>ICON.mac], linux:["lin",()=>ICON.linux]};
+const subId = (os, c) => os === "win" ? (c === "arm64" ? "winarm" : "win") : ROW_OF[os][0] + (c === "arm64" ? "arm" : "x");
 function recKey(){
+  const os = OS_KEY[MY_OS]; if(!os) return "";
   const a = MY_ARCH[0];
-  if(MY_OS === "Windows") return a === "arm64" ? "dhammakey-win-arm64" : "dhammakey";
-  if(MY_OS === "macOS") return a === "arm64" ? "dhammakey-mac-arm64" : a === "x64" ? "dhammakey-mac-x64" : "?";
-  if(MY_OS === "Linux") return a === "arm64" ? "dhammakey-linux-arm64" : "dhammakey-linux-x64";
-  return "";
+  if(os === "mac" && !a) return "?";
+  return archKey("dk", os, a === "arm64" ? "arm64" : "x64");
 }
 function dkBuild(k){
   const b = DKB()[k];
@@ -1176,16 +1180,30 @@ function dkBuild(k){
   if(k === "dhammakey" && DK.file) return {version: DK.version, file: DK.file, url: dkUrl()};
   return null;
 }
-function recHtml(){
-  const p = t.pt, k = recKey();
-  if(!k) return `<p class="note">${esc(p.recNone)}</p>`;
-  if(S.macPaused && MY_OS === "macOS") return `<p class="note">${esc(p.recMacWait)}</p>`;
-  if(k === "?") return `<p class="note">${esc(p.recUnknownMac)}</p>`;
-  const b = dkBuild(k), row = DK_ROWS.find(r => r[0] === k);
-  if(!b){ return `<p class="note">${esc(k === "dhammakey-linux-arm64" ? p.recNoLinuxArm : p.recNone)}</p>`; }
-  const label = p.platSub[row[1]];
-  const url = b.url || buildUrl(b);
-  return `<a class="btn primary big" href="${esc(url)}" target="_blank" rel="noopener">${row[2]()} ${esc(p.recFor)} ${esc(label)} <small>${esc(b.version)}</small></a>${MY_ARCH[1] === false && MY_OS !== "Linux" ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
+const getBuild = (prod, k) => prod === "sj" ? ((S.sampajannaBuilds || {})[k] || null) : dkBuild(k);
+// Bản đề xuất cho máy này. Chip biết chắc (Chrome/Edge báo qua userAgentData) thì một nút chính; chưa chắc (Safari, Firefox,
+// máy Mac) thì thêm nút cho chip còn lại và cách tự kiểm; không hứa bản chưa đăng.
+function recHtml(prod){
+  prod = prod || "dk";
+  const p = t.pt, os = OS_KEY[MY_OS];
+  const none = `<p class="note">${esc(prod === "sj" ? p.recSjList : p.recNone)}</p>`;
+  if(!os) return none;
+  if(prod === "dk" && S.macPaused && os === "mac") return `<p class="note">${esc(p.recMacWait)}</p>`;
+  const a = MY_ARCH[0], sure = os === "linux" || MY_ARCH[1] === true;
+  const first = a === "arm64" ? ["arm64", "x64"] : a === "x64" ? ["x64", "arm64"] : ["arm64", "x64"];
+  const chips = os === "mac" && !a ? first : sure ? [first[0]] : first;
+  const out = [];
+  chips.forEach((c, i) => {
+    const k = archKey(prod, os, c), b = getBuild(prod, k), label = p.platSub[subId(os, c)];
+    if(!b){ if(i === 0 || os === "mac") out.push(`<p class="note">${esc(label)}: ${esc(p.recMissing)}</p>`); return; }
+    const primary = i === 0 && !(os === "mac" && !a);
+    out.push(`<a class="btn ${primary ? "primary big" : "ghost"}" href="${esc(b.url || buildUrl(b))}" target="_blank" rel="noopener">${ROW_OF[os][1]()} ${esc(prod === "sj" ? p.recForSj : p.recFor)} ${esc(label)} <small>${esc(b.version)}</small></a>`);
+  });
+  if(!out.some(x => x.startsWith("<a "))) return out.length ? out.join(" ") + (prod === "sj" ? `<p class="note">${esc(p.recSjList)}</p>` : "") : none;
+  let note = "";
+  if(!sure && os === "mac") note = p.recUnknownMac;
+  else if(!sure && os === "win") note = p.recWinChip;
+  return out.join(" ") + (!sure ? ` <span class="note">${esc(p.recGuess)}</span>` : "") + (note ? `<p class="note">${esc(note)}</p>` : "");
 }
 function dkList(){
   const p = t.pt;
@@ -1224,7 +1242,7 @@ function vPortal(pane){
   const dl = `<h2 class="dl-all">${esc(p.dlAll)}</h2><p class="dl-lead">${esc(p.dlAllLead)}</p>${mem("dhammakey")}
       <div class="dk-more" style="border-top:0;margin-top:0;padding-top:0">${t.introShort.slice(0,2).map(x => `<p>${esc(x)}</p>`).join("")}</div>
       <h3 class="dk-h">${esc(p.recT)}</h3>
-      <div id="dk-rec" class="btns">${recHtml()}</div>
+      <div id="dk-rec" class="btns rec-box" data-prod="dk">${recHtml("dk")}</div>
       <h3 class="dk-h">${esc(p.recAll)}</h3>
       ${dkList()}
       <div class="dk-more"><p class="plink"><a href="#tai-ve">${esc(p.dkLinks)}</a> · <a href="#huong-dan-cai">${esc(t.instT)}</a> · <a href="#dhammakey">${esc(t.sub.dhammakey)}</a> · <a href="#co-gi-moi">${esc(t.sub["co-gi-moi"])}</a> · <a href="#lo-trinh">${esc(t.sub["lo-trinh"])}</a></p></div>
@@ -1235,7 +1253,7 @@ function vPortal(pane){
   const SJB = S.sampajannaBuilds || {};
   const sjDownload = sj => { const w = SJB["sampajanna-win-x64"], m = SJB["sampajanna-mac-x64"]; if(!w && !m) return "";
     const one = (b, label, icon, req, note) => `<div class="dl-card"><h2>${icon} ${esc(req[0])} ${tag("beta", "Beta")}</h2>${buildFacts(b, req[1])}<div class="btns">${buildBtn(b, label, icon, false)}</div>${note ? `<p class="note" style="margin-top:14px">${esc(note)}</p>` : ""}</div>`;
-    return `<h3 class="dk-h" id="sj-tai-ve">${esc(sj.dlH)}</h3><p class="note">${esc(sj.dlNote)}</p><div class="dl-main">
+    return `<h3 class="dk-h" id="sj-tai-ve">${esc(sj.dlH)}</h3><p class="note">${esc(sj.dlNote)}</p><div class="btns rec-box" data-prod="sj" style="margin:12px 0 18px">${recHtml("sj")}</div><div class="dl-main">
       ${w ? one(w, sj.dlWin, ICON.win, ["Windows", sj.ig.winT], sj.dlWinNote) : ""}${m ? one(m, sj.dlMac, ICON.mac, ["macOS", sj.ig.macT], "") : ""}</div>
       <p class="plink"><a href="#huong-dan-cai">${esc(sj.instLink)} →</a></p>`; };
   const sj = p.sj, sjCard = `${mem("sampajanna")}<p>${esc(sj.p1)}</p>
@@ -1454,6 +1472,8 @@ function vDownload(){
   return prodHead("tai-ve") + `
   <section style="padding-top:20px">
     <p class="lead" style="margin-bottom:18px">${esc(t.dlLead)}</p>
+    <h3 class="dk-h">${esc(t.pt.recT)}</h3>
+    <div class="btns rec-box" data-prod="dk" style="margin-bottom:22px">${recHtml("dk")}</div>
     <div class="dl-main">
       <div class="dl-card">
         <h2>${ICON.win} Windows ${tag("ok")}</h2>
