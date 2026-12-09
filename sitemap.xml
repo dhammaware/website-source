@@ -276,17 +276,31 @@
   </url>
   <url>
     <loc>https://dhammaware.org/gioi-thieu/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/gioi-thieu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/gioi-thieu/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/about/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/gioi-thieu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/gioi-thieu/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sampajanna/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sampajanna/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
   </url>
   <!-- dw:end -->
   <!-- dpt:begin (tools/build_dw_pages.mjs tự sinh từ các trang /dpt/, đừng sửa tay) -->
