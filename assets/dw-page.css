@@ -136,3 +136,4 @@ a[href="/dpt/huong-dan/"]:focus-visible,a[href="/dpt/huong-dan/tung-buoc/"]:focu
 .dwp .ab h3{font:600 17px/1.4 var(--ui);margin:22px 0 4px}.dwp .ab h3 small{font:600 12px var(--ui);color:var(--muted);margin-left:6px}
 .dwp .dl .sha{font:12.5px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;word-break:break-all}
 .dwp pre.cmd{border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;max-width:880px}
+.dwp .app h3 .alogo{height:30px;width:auto;vertical-align:middle}

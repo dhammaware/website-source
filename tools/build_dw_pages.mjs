@@ -90,7 +90,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261209a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261209a">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261209b">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261209c">
 <script src="/assets/dw-page.js?v=20261202a" defer></script>
 <script src="/assets/dw-search.js?v=20261206e" defer></script>
 <script type="application/ld+json">${json}</script>
@@ -98,7 +98,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <body class="dwpage">
 <header class="top"><div class="wrap">
 <a class="homebtn ic" href="${PATHS[l].home}" aria-label="${esc(t.home)}" title="${esc(t.home)}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
-<a href="${PATHS[l].home}" aria-label="DhammaWare"><img class="only-light" src="/assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></a>
+${key === "sampajanna" ? `<a href="${PATHS[l].sampajanna}" aria-label="Sampajañña"><img class="only-light" src="/assets/sampajanna-wordmark.svg" alt="Sampajañña"><img class="only-dark" src="/assets/sampajanna-wordmark-dark.svg" alt="Sampajañña"></a>` : `<a href="${PATHS[l].home}" aria-label="DhammaWare"><img class="only-light" src="/assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></a>`}
 <nav class="crumb" aria-label="${t.crumb}"><a href="${PATHS[l].home}">DhammaWare</a><span>›</span>${esc(h1)}</nav>
 <a class="lang dws-btn" href="${PATHS[l].faq}" data-dw-search aria-label="${l === "en" ? "Search" : "Tìm kiếm"}" title="${l === "en" ? "Search ( / )" : "Tìm kiếm ( / )"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> ${l === "en" ? "Search" : "Tìm kiếm"}</a>
 <a class="lang" href="${other}" hreflang="${t.otherLang}" lang="${t.otherLang}">${esc(t.other)}</a>
@@ -185,6 +185,9 @@ ${secs}
 }
 
 // Symbol nét mảnh cho các mục trang Giới thiệu (Sư dặn 06/12/2026), dùng chung bộ FAQ_ICON
+// Logo thật của từng ứng dụng (bản chữ không khẩu hiệu; có bản sáng và tối), tên làm chữ thay thế
+const APP_LOGO = { "DhammaPāṭha": ["dhammapatha-wordmark-static", "dhammapatha-wordmark-dark-static"], "DhammaSadda": ["dhammasadda-wordmark-static", "dhammasadda-wordmark-dark-static"], "DhammaKey": ["dhammakey-wordmark", "dhammakey-wordmark-dark"], "Sampajañña": ["sampajanna-wordmark", "sampajanna-wordmark-dark"] };
+const appLogo = n => `<img class="alogo only-light" src="/assets/${APP_LOGO[n][0]}.svg" alt="${n}"><img class="alogo only-dark" src="/assets/${APP_LOGO[n][1]}.svg" alt="" aria-hidden="true">`;
 const sy = n => `<svg class="sy" viewBox="0 0 24 24" aria-hidden="true">${FAQ_ICON[n]}</svg>`;
 function aboutPage(l) {
   const t = T[l], a = t.ab, home = l === "en" ? "/?lang=en" : "/";
@@ -206,7 +209,7 @@ function aboutPage(l) {
 <div class="wrap ab">
 <section id="ung-dung"><h2>${sy("wheel")}${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
 <div class="apps">
-${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${sy({ "DhammaPāṭha": "book", "DhammaSadda": "calendar", "DhammaKey": "keyboard", "Sampajañña": "gauge" }[n])}${n}</h3><p>${esc(x.d)}</p></header>
+${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${appLogo(n)}</h3><p>${esc(x.d)}</p></header>
 <div class="st"><h4>${esc(a.now)}</h4><ul>${now.map(([c, s]) => li(c, s)).join("")}</ul><h4>${esc(a.dev)}</h4><ul>${x.dev.map(s => li("dev", s)).join("")}</ul></div>
 <footer><a class="btn" href="${href}">${esc(a.open)} ${n} →</a></footer></article>`).join("\n")}
 </div></section>

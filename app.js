@@ -1201,6 +1201,9 @@ function swSha(rows, id){
   const p = t.pt;
   return `<details class="sw-sha" id="${id}"><summary>${esc(p.shaT)}</summary><dl>${rows.map(([, label, b]) => `<dt>${esc(label)}</dt><dd class="sha">${esc(b.sha256)}</dd>`).join("")}</dl></details>`;
 }
+// Logo thật cỡ nhỏ của từng ứng dụng (bản chữ không khẩu hiệu, có bản sáng và tối); tên ứng dụng làm chữ thay thế
+const APPLOGO = {dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
+const appLogo = k => `<img class="alogo only-light" src="assets/${APPLOGO[k][1]}.svg" alt="${APPLOGO[k][0]}"><img class="alogo only-dark" src="assets/${APPLOGO[k][2]}.svg" alt="" aria-hidden="true">`;
 function vPortal(){
   const p = t.pt;
   const dkRows = DK_ROWS.map(([k, id, ic]) => { const b = dkBuild(k); return b ? [ic(), p.platSub[id], b, isBeta(k, b)] : null; }).filter(Boolean);
@@ -1218,7 +1221,7 @@ function vPortal(){
     <div class="hrow hsearch"><a class="btn ghost" href="${PAGE_OF("faq")}" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></a>${infoBtn(p.searchTip)}</div>
 
     <section class="hsec" id="s-dpt">
-      <h2>DhammaPāṭha</h2>
+      <h2>${appLogo("dpt")}</h2>
       <p>${esc(p.dptD)}</p>
       <ul class="nk">${nk}<li class="tot"><span>${esc(p.total)}</span><span class="n" id="nk-total"></span></li></ul>
       <div class="hrow hlinks"><a href="/dpt/">${esc(p.readDpt)} ›</a>${vnOnly ? `<a href="/dpt/huong-dan/">${esc(p.dptGuideL)}</a>${SITE.dptInvite ? `<a href="/dpt/thu-moi/">${esc(p.dptInviteL)}</a>` : ""}` : ""}</div>
@@ -1226,7 +1229,7 @@ function vPortal(){
     </section>
 
     <section class="hsec" id="s-sadda">
-      <h2>DhammaSadda</h2>
+      <h2>${appLogo("sadda")}</h2>
       <p>${esc(p.saddaD)}</p>
       <a class="wod" id="wod" href="${sadHref}" hidden></a>
       <p class="plink"><a href="${sadHref}">${esc(p.saddaAll)} ›</a></p>
@@ -1236,14 +1239,14 @@ function vPortal(){
       <h2>${esc(p.softH)}</h2>
       <p>${esc(p.softLead)}</p>
       <article class="sw" id="dk-dhammakey">
-        <h3>DhammaKey</h3>
+        <h3>${appLogo("dk")}</h3>
         <p>${esc(p.dkD)}</p>
         <div id="dk-rec">${recWrap(recHtml())}</div>
         ${swRows(dkRows)}${swSha(dkRows, "sha-dhammakey")}
         <p class="plink"><a href="#dhammakey">${esc(p.dkPage)}</a> · <a href="#huong-dan-cai">${esc(t.instT)}</a> · <a href="#cach-dung">${esc(p.useL)}</a></p>
       </article>
       ${sjRows.length ? `<article class="sw" id="dk-sampajanna">
-        <h3>Sampajañña</h3>
+        <h3>${appLogo("sj")}</h3>
         <p>${esc(p.sjD)}</p>
         <div id="sj-rec">${recWrap(sjRecHtml())}</div>
         ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}

@@ -582,3 +582,6 @@ h3.sh{margin-top:22px}
 .gd .tbl{margin:8px 0 14px}
 .gd ul{margin:6px 0 0;padding-left:22px}
 
+/* Logo thật của ứng dụng cạnh tên ở trang chủ: nhỏ gọn, thẳng hàng tiêu đề, không khung */
+.hsec h2 .alogo,.sw h3 .alogo{height:26px;width:auto;vertical-align:middle}
+.sw h3 .alogo{height:24px}
