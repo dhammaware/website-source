@@ -146,6 +146,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Chữ neo là từ khoá thật của trang đích (ví dụ "Trường Bộ", "Brahmajāla Sutta", "vipassanā"). Không dùng "bấm đây", "xem thêm", "tại đây".
 - Thuật ngữ Pāli trong bài kinh liên kết tới mục từ DhammaSadda (`/sadda/<id>/`, `/en/sadda/<id>/`) chỉ khi mục đó đã duyệt và đã tới ngày đăng. Mỗi thuật ngữ liên kết một lần trong một trang, ở chỗ đầu tiên người đọc cần nó.
 - Liên kết tới `/dpt/...`, `/sadda/...` chỉ đặt khi trang đích đã tồn tại trong kho (xem mục trên).
+- Liên kết hai chiều DhammaPāṭha ↔ DhammaSadda (Sư cho phép 09/12/2026): (1) trang từ → câu kinh: `tools/build_sadda.py` đặt "Đọc câu này trong bài kinh" tới `/dpt/<bài>/#<mã câu>` chỉ khi bài và câu có thật trong kho (khớp chữ Pāli, hoặc chữ Việt của HT Minh Châu khi bản Việt của mục từ là của Hòa thượng; không đoán). (2) bài kinh → trang từ: `assets/dpt-sadda.js` (nạp từ `dpt.js`, đổi `?v=` khi đổi) đọc `/sadda/forms.json` (do `build_sadda.py` sinh mỗi ngày): ở cột Pāli, chữ có mục từ đã đăng; ở cột Việt, chữ Việt lấy từ "Từ liên quan" của các mục đã đăng (ví dụ "tứ" ↔ vicāra), CHỈ khi câu Pāli cùng cặp có chữ ấy; mỗi mục một lần trong mỗi cột; không đổi chữ của kinh. `#<mã câu>` cuộn tới và làm nổi câu.
 - Đường dẫn nội dung dùng đường dẫn công khai (`/dpt/<bài>/`, `/sadda/<id>/`), không dùng `#hash`.
 - Tầng điều hướng (breadcrumb, cây thư mục, nút "Trang chủ") trỏ đúng tầng, không lặp lại vô nghĩa.
 - Đổi đích của một liên kết đã công bố: đặt 301 trong `_redirects`, không để liên kết chết.

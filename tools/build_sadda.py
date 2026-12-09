@@ -353,7 +353,16 @@ def main():
         (ROOT/"sadda"/"words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/words.json")
         # Bảng chữ -> mục từ cho trang kinh DhammaPāṭha (assets/dpt-sadda.js): chỉ mục đã đăng, dạng chữ nào thuộc hai mục thì bỏ (như build_links)
         short = lambda t: t if len(t) <= 110 else t[:107].rstrip() + "…"
-        forms = {"forms": dict(sorted(LINKS.items())),
+        # Chữ Việt -> mục từ (chiều ngược: từ cột Việt của bài kinh sang trang từ). Lấy từ mục "Từ liên quan" của chính các mục đã đăng
+        # (ví dụ trong mục jhāna: pali "vicāra", vi "tứ"), không tự nghĩ thêm. Chữ Việt trùng cho hai mục thì bỏ; chỉ nhận cụm ngắn, không dấu phẩy/chấm phẩy/ngoặc.
+        vt = {}
+        for e in ents:
+            for r in e.get("related", []):
+                tid = LINKS.get(r["pali"].strip().lower()); term = r["vi"].strip().lower()
+                if not tid or tid == e["id"] or not (2 <= len(term) <= 30) or len(term.split()) > 3 or re.search(r"[;,()]", term): continue
+                vt.setdefault(term, set()).add(tid)
+        vi_terms = {t: next(iter(ids)) for t, ids in sorted(vt.items()) if len(ids) == 1}
+        forms = {"forms": dict(sorted(LINKS.items())), "vi": vi_terms,
                  "words": {e["id"]: {"l": e["lemma"], "vi": short(e["meanings"][0]["vi"]), "en": short(e["meanings"][0]["en"])} for e in ents}}
         (ROOT/"sadda"/"forms.json").write_text(json.dumps(forms, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/forms.json")
         nxt = sorted(upcoming, key=lambda w:(w["date"],w["lemma"]))[:7]
