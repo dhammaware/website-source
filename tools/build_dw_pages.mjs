@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 //
-// Trang tĩnh có đường dẫn thật cho Hỏi đáp và Giới thiệu (Sư duyệt 01/12/2026: "Mở link công khai"),
+// Trang tĩnh có đường dẫn thật cho Hỏi đáp, Giới thiệu và Sampajañña (Sư duyệt 01/12/2026: "Mở link công khai"; trang Sampajañña 09/12/2026),
 // và hai khối tự sinh trong sitemap.xml: "dw" (hai trang này) và "dpt" (các trang đọc /dpt/).
 //
 // Chữ lấy thẳng từ T.vi / T.en của app.js (một nguồn, không gõ lại): sửa Hỏi đáp hay Giới thiệu thì sửa app.js
@@ -40,8 +40,8 @@ const text = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 
 // Trang tĩnh, liên kết "#…" trong câu trả lời trỏ về trang chủ; liên kết tới trang tĩnh đổi sang đường dẫn thật.
 const PATHS = {
-  vi: { faq: "/hoi-dap/", about: "/gioi-thieu/", home: "/" },
-  en: { faq: "/en/faq/", about: "/en/about/", home: "/?lang=en" },
+  vi: { faq: "/hoi-dap/", about: "/gioi-thieu/", sampajanna: "/sampajanna/", home: "/" },
+  en: { faq: "/en/faq/", about: "/en/about/", sampajanna: "/en/sampajanna/", home: "/?lang=en" },
 };
 const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
   h === "hoi-dap" ? `href="${PATHS[l].faq}"` : h === "gioi-thieu" ? `href="${PATHS[l].about}"`
@@ -88,9 +88,9 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261201a"></script>
+<script src="/assets/skin.js?v=20261209a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261206f">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261206g">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261209a">
 <script src="/assets/dw-page.js?v=20261202a" defer></script>
 <script src="/assets/dw-search.js?v=20261206e" defer></script>
 <script type="application/ld+json">${json}</script>
@@ -193,6 +193,8 @@ function aboutPage(l) {
     ["DhammaSadda", a.sadda, l === "en" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
     ["DhammaKey", a.dk, `${home}#phan-mem`, dkStatus(l)],
   ];
+  // Lộ trình: gom các mục "Đang phát triển" từ chính dữ liệu của từng ứng dụng, không gõ riêng
+  const road = [["DhammaPāṭha", a.dpt.dev], ["DhammaSadda", a.sadda.dev], ["DhammaKey", a.dk.dev], ["Sampajañña", t.pt.sj.dev.map(x => x[2])]];
   const nextHref = [PATHS[l].faq, `${home}#bao-mat`, "mailto:contact@dhammaware.org"];
   const body = `<section class="hero"><div class="wrap">
 <h1>${esc(a.h)}</h1>
@@ -208,10 +210,46 @@ ${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${sy({ "Dham
 </div></section>
 <section id="cach-lam"><h2>${sy("steps")}${esc(a.prinH)}</h2><div class="prin">${a.prin.map(([b, p], i) => `<div><h3>${sy(["lens", "scale", "sprout"][i])}${esc(b)}</h3><p>${esc(p)}</p></div>`).join("")}</div></section>
 <section id="giay-phep"><h2>${sy("doc")}${esc(a.freeH)}</h2><dl class="dl">${a.dl.map(([k, v], i) => `<dt>${sy(["gift", "download", "code", "doc"][i])}${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
+<section id="lo-trinh"><h2>${sy("steps")}${esc(a.roadH)}</h2><p class="sub">${esc(a.roadSub)}</p><dl class="dl">${road.map(([n, items]) => `<dt>${esc(n)}</dt><dd>${items.map(esc).join("; ")}</dd>`).join("")}</dl></section>
 <section><h2>${sy("link")}${esc(a.nextH)}</h2><div class="next">${a.next.map(([b, s], i) => `<a href="${nextHref[i]}"><b>${sy(["chat", "shield", "mail"][i])}${esc(b)} →</b><span>${esc(s)}</span></a>`).join("")}</div></section>
 </div>`;
   const ld = [{ "@type": "AboutPage", inLanguage: l, name: `${t.nav.about} · DhammaWare`, url: SITE + PATHS[l].about }];
   return page({ l, key: "about", title: `${t.nav.about} · DhammaWare`, h1: t.nav.about, desc: a.lead, body, ld });
+}
+
+
+// Trang riêng của Sampajañña (Sư duyệt 09/12/2026): giới thiệu, tình trạng, bản tải kèm SHA-256, cách cài. Chữ lấy từ T.<lang>.pt.sj;
+// bản tải lấy từ sampajannaBuilds của config.js (do tools/release/publish_installers.py của kho sampajanna-source ghi), không gõ tay.
+function sampajannaPage(l) {
+  const t = T[l], p = t.pt, sj = p.sj, ig = sj.ig, B = SITECFG.sampajannaBuilds || {};
+  const sub = { "sampajanna-win-x64": "win", "sampajanna-win-arm64": "winarm", "sampajanna-mac-x64": "macx", "sampajanna-mac-arm64": "macarm" };
+  const builds = Object.keys(sub).filter(k => B[k]).map(k => [k, B[k], p.platSub[sub[k]]]);
+  const url = b => `${SITECFG.downloadBase || "/download/"}sampajanna/${b.version}/${b.file}`;
+  const ol = a => `<ol class="pl">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+  const ul = a => `<ul class="pl">${a.map(x => `<li>${esc(x[2])}</li>`).join("")}</ul>`;
+  const dl = builds.map(([, b, label]) => `<h3>${esc(label)} <small>${esc(p.betaL)}</small></h3>
+<dl class="dl"><dt>${esc(t.fVersion)}</dt><dd>${esc(b.version)}</dd><dt>${esc(t.fDate)}</dt><dd>${esc(b.released || "")}</dd><dt>${esc(t.fFile)}</dt><dd>${esc(b.file)}</dd><dt>${esc(t.fSize)}</dt><dd>${esc(b.size || "")}</dd><dt>${esc(t.fSha)}</dt><dd class="sha">${esc(b.sha256)}</dd></dl>
+<p><a class="btn" href="${esc(url(b))}">${esc(p.dlL)}</a></p>`).join("\n");
+  const body = `<section class="hero"><div class="wrap">
+<h1>Sampajañña</h1>
+<p class="lead">${esc(sj.sub)}</p>
+</div></section>
+<div class="wrap ab">
+<section id="gioi-thieu"><p>${esc(sj.p1)}</p></section>
+<section id="vi-sao"><h2>${esc(sj.whyH)}</h2><dl class="dl">${sj.why.map(([x, y]) => `<dt lang="pi">${esc(x)}</dt><dd>${esc(y)}</dd>`).join("")}</dl><p>${esc(sj.whyEnd)}</p></section>
+<section id="lam-duoc"><h2>${esc(sj.nowH)}</h2>${ul(sj.now)}<h2>${esc(sj.devH)}</h2>${ul(sj.dev)}</section>
+<section id="tinh-trang"><h2>${esc(sj.statH)}</h2><p>${esc(sj.p2)}</p></section>
+<section id="tai-ve"><h2>${esc(sj.dlH)}</h2><p>${esc(sj.dlNote)}</p>
+${dl}
+<p class="sub">${esc(sj.dlWinNote)}</p></section>
+<section id="cai-dat"><h2>${esc(ig.h)}</h2><p>${esc(ig.intro)}</p>
+<h3>${esc(ig.winT)}</h3>${ol(ig.win)}<p>${esc(ig.hash)}</p><pre class="cmd">${esc(ig.hashWin)}</pre>
+<h3>${esc(ig.macT)}</h3>${ol(ig.mac)}<p>${esc(ig.hash)}</p><pre class="cmd">${esc(ig.hashMac)}</pre></section>
+</div>`;
+  const ld = [{ "@type": "SoftwareApplication", name: "Sampajañña", inLanguage: l, applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS", url: SITE + PATHS[l].sampajanna, description: sj.sub,
+    ...(builds[0] ? { softwareVersion: builds[0][1].version } : {}), offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
+  return page({ l, key: "sampajanna", title: "Sampajañña · DhammaWare", h1: "Sampajañña", desc: sj.sub, body, ld });
 }
 
 function write(rel, s) {
@@ -226,6 +264,7 @@ const changed = {};
 for (const l of ["vi", "en"]) {
   changed[PATHS[l].faq] = write(PATHS[l].faq, faqPage(l));
   changed[PATHS[l].about] = write(PATHS[l].about, aboutPage(l));
+  changed[PATHS[l].sampajanna] = write(PATHS[l].sampajanna, sampajannaPage(l));
 }
 
 // ---------- sitemap.xml: khối dw và dpt (giữ lastmod cũ nếu trang không đổi) ----------
@@ -234,7 +273,7 @@ let sm = fs.readFileSync(smFile, "utf8");
 const oldLast = Object.fromEntries([...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const lm = (u, isNew) => (isNew || !oldLast[u]) ? TODAY : oldLast[u];
 
-const dwUrls = ["faq", "about"].flatMap(k => ["vi", "en"].map(l => {
+const dwUrls = ["faq", "about", "sampajanna"].flatMap(k => ["vi", "en"].map(l => {
   const u = SITE + PATHS[l][k];
   return `  <url>
     <loc>${u}</loc>

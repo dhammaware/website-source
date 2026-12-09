@@ -1,6 +1,6 @@
 # Website DhammaWare
 
-Mã nguồn website **https://dhammaware.org**, nơi lưu trữ và cung cấp ứng dụng, từ điển, công cụ tra cứu phục vụ việc học và nghiên cứu Phật Pháp. Sản phẩm đầu tiên: DhammaKey™.
+Mã nguồn website **https://dhammaware.org**, nơi lưu trữ và cung cấp ứng dụng, từ điển, công cụ tra cứu phục vụ việc học và nghiên cứu Phật Pháp. Sản phẩm đầu tiên: DhammaKey.
 
 - Website tĩnh, không cần bước build: `index.html`, `app.js` (nội dung song ngữ Việt–Anh và điều hướng), `config.js` (cấu hình dễ sửa).
 - Logo và biểu tượng: thư mục `assets/` (bộ nhận diện DhammaWare 1.3).
