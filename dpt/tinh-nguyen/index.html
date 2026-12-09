@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261206c"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261207f">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261208a">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261208c">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261204h">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261206c">
 </head>
@@ -213,6 +213,19 @@
 <label><span data-t="dbt_note">Ghi vài chữ về điều còn nghi</span><textarea name="dbt_text" rows="2" maxlength="400"></textarea></label></fieldset>
 </details>
 <div class="tnv-fb" id="pr-fb" role="status" hidden></div>
+<section class="tnv-gy" id="gy" aria-labelledby="gy-h" hidden>
+<div class="tnv-gy-head"><span class="tnv-sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 3.5V16H5.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></span><b id="gy-h" data-t="gy_h">Góp ý cho máy</b><button type="button" class="tnv-i" data-i="gy" aria-label="Hướng dẫn">i</button><span class="tnv-small" data-t="gy_opt">Không bắt buộc · không chặn việc gửi</span><span class="tnv-gy-sp"></span><button type="button" class="btn btn-2 btn-s" id="gy-toggle" aria-expanded="false" aria-controls="gy-body" data-t="gy_open">Mở ▾</button></div>
+<div id="gy-body" hidden>
+<p class="tnv-gy-intro" data-t="gy_intro"></p>
+<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="gy_kind">Máy chưa đúng ở chỗ nào?</span><button type="button" class="tnv-i" data-i="gy_kind" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-chips"><label class="tnv-chip"><input type="radio" name="gy_kind" value="nghi_nham"><span data-t="gy_k_nghi_nham"></span></label><label class="tnv-chip"><input type="radio" name="gy_kind" value="bo_sot"><span data-t="gy_k_bo_sot"></span></label><label class="tnv-chip"><input type="radio" name="gy_kind" value="goi_y_sai"><span data-t="gy_k_goi_y_sai"></span></label><label class="tnv-chip"><input type="radio" name="gy_kind" value="kho_dung"><span data-t="gy_k_kho_dung"></span></label><label class="tnv-chip"><input type="radio" name="gy_kind" value="khac"><span data-t="gy_k_khac"></span></label></div></fieldset>
+<textarea id="gy-note" rows="3" maxlength="600" aria-label="Góp ý"></textarea>
+<p class="tnv-gy-att" id="gy-att"></p>
+<label class="tnv-gy-attach"><input type="checkbox" id="gy-attach" checked><span data-t="gy_attach">Kèm hàng và chữ đang xem (nên giữ, để Quản trị hiểu đúng chỗ)</span></label><button type="button" class="tnv-i" data-i="gy_attach" aria-label="Hướng dẫn">i</button>
+<div class="tnv-gy-act"><button type="button" class="btn" id="gy-send" disabled data-t="gy_send">Gửi góp ý</button><span class="tnv-small" data-t="gy_priv"></span></div>
+<p class="tnv-gy-done" id="gy-done" role="status" hidden></p>
+</div>
+</section>
 <p class="tnv-sum" id="t-sum" role="status"></p>
 <div class="tnv-act"><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="t-agree" data-t="keep">Đồng ý bản máy</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><button type="button" class="tnv-i" data-i="send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="keys">Ctrl+Enter để gửi</span></div>
 </form>
@@ -269,6 +282,10 @@
 <div id="pane-ghep" role="tabpanel" aria-labelledby="tab-ghep" hidden>
 <p class="tnv-small" data-t="ghep_p">Hàng người góp sức báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.</p>
 <div class="tnv-table"><table><thead><tr><th data-t="ghep_what">Bài · hàng</th><th data-t="ghep_kind">Kiểu lệch</th><th data-t="ghep_pair">Cột 1 / cột 2 (đầu câu)</th><th data-t="ghep_who">Số người báo</th><th data-t="ghep_note">Ghi chú</th><th data-t="ghep_act">Việc</th></tr></thead><tbody id="adm-ghep"></tbody></table></div>
+<h3 data-t="gy_adm_h">Góp ý cho máy</h3>
+<p class="tnv-small" data-t="gy_adm_p">Góp ý của người góp sức về cách máy rà chữ, để cải tiến thuật toán. Không có tên người, không email. Tự xoá sau 365 ngày.</p>
+<div class="tnv-gy-tools"><label><span data-t="gy_filter">Lọc theo loại</span> <select id="adm-gy-kind"></select></label><button type="button" class="btn btn-2 btn-s" id="adm-gy-csv" data-t="gy_csv">Tải CSV</button></div>
+<div class="tnv-table"><table><thead><tr><th data-t="gy_col_kind">Loại</th><th data-t="gy_col_where">Hàng · chữ</th><th data-t="gy_col_note">Góp ý</th><th data-t="gy_col_at">Ngày</th></tr></thead><tbody id="adm-gy"></tbody></table></div>
 </div>
 <div id="pane-dev" role="tabpanel" aria-labelledby="tab-dev" hidden>
 <div id="adm-dev" class="tnv-dev">
@@ -285,8 +302,8 @@
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat" data-t="policy">Bảo mật & Điều khoản</a></p>
 <p>Copyright © 2026 Ujudhammo.</p>
 </div></footer>
-<script src="/assets/dpt-word.js?v=20261206a" defer></script>
-<script src="/assets/dpt-tnv.js?v=20261208d" defer></script>
+<script src="/assets/dpt-word.js?v=20261208b" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261208i" defer></script>
 <script src="/assets/dpt-dong-y.js?v=20261206c" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261205d" defer></script>
 <script src="/assets/dpt-tu-dien.js?v=20261206c" defer></script>

@@ -495,3 +495,27 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .hv-page .foot{margin-top:22px;color:#59636E;font-size:.78rem;border-top:1px solid #D1D9E0;padding-top:8px}
 @media (max-width:640px){.hv-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-row{grid-template-columns:54px 1fr}.hv-row .act{grid-column:2}.hv-page{padding:20px 16px}}
 @media print{.top,.hv-bar,.hv-vbar,#msg,.notice,footer{display:none!important}.hv-page{border:0;padding:0;max-width:none}body{background:#fff}}
+
+/* Bấm chữ cột 3 (Sư duyệt mẫu 08/12/2026): chữ đúng máy gợi ý từ cột 1, gõ chữ khác, chữ Việt thường khoá, chữ máy bỏ sót */
+.tnv-text .miss{text-decoration:underline dotted var(--yel-bd,#9A6700);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
+.tnv-ed .tnv-cand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:6px 14px;height:auto;font:600 1.1rem var(--font)}
+.tnv-ed .tnv-cand .tnv-small{font:400 .75rem var(--ui);color:var(--muted)}
+.tnv-ed .tnv-cand[aria-pressed=true]{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 1px var(--brand)}
+.tnv-ed .tnv-use{background:var(--pri,var(--brand));color:var(--pri-ink,#fff);border-color:var(--pri-bd,var(--brand))}
+.tnv-ed .tnv-use:disabled{opacity:.45;cursor:not-allowed}
+.tnv-ed-err.ok{color:var(--ok,#1A7F37)}
+.tnv-ed-lock{background:var(--red-bg,#FFEBE9);border:1px solid var(--red-bd,#FF818266);border-radius:6px;padding:6px 10px}
+
+/* Góp ý cho máy (Sư duyệt mẫu 08/12/2026) */
+.tnv-gy{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 14px;margin:12px 0}
+.tnv-gy-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tnv-gy-head b{font:600 .95rem var(--ui)}
+.tnv-gy-sp{flex:1}
+.tnv-sym{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--brand);flex:none}
+.tnv-gy-intro{margin:10px 0 6px;font:400 .92rem/1.6 var(--font);color:var(--ink)}
+.tnv-gy textarea{width:100%;box-sizing:border-box;margin:8px 0;font:400 .95rem/1.5 var(--ui);border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);color:var(--ink);resize:vertical}
+.tnv-gy-att{margin:6px 0;padding:6px 10px;border:1px dashed var(--line);border-radius:6px;background:var(--canvas);color:var(--muted);font:400 .8rem/1.5 var(--ui)}
+.tnv-gy-attach{display:inline-flex;align-items:center;gap:6px;font:400 .9rem var(--ui)}
+.tnv-gy-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.tnv-gy-done{margin:8px 0 0;color:var(--ok,#1A7F37);font-weight:600}
+.tnv-gy-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
