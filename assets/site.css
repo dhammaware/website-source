@@ -427,7 +427,7 @@ nav.main{margin-right:auto}
 .portal{max-width:680px;margin:0 auto;padding:44px 0 8px}
 .portal h1.dw-lock{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 18px;line-height:0}
 .dw-lock .dw-big{width:72px;height:72px;margin:0;flex:none;display:block}.dw-lock .dw-wm{height:32px;width:auto;flex:none}
-.plead{color:var(--muted);margin:0 auto 6px;max-width:560px;font-size:1.05rem;text-align:center}
+.plead{color:var(--muted);margin:0 auto 6px;max-width:560px;font-size:1.05rem;text-align:center;text-wrap:balance}
 .hstat{min-height:1.5em;margin:0 0 16px;text-align:center;font:.9rem var(--font);color:var(--muted);font-variant-numeric:tabular-nums}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .hsearch{justify-content:center;margin:0 0 6px}
