@@ -19,7 +19,7 @@ L = {
  "vi": {"lang":"vi","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
   "mean":"Nghĩa",
   "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng",
-  "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
+  "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
@@ -27,7 +27,7 @@ L = {
  "en": {"lang":"en","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
   "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published words",
-  "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
+  "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
@@ -36,6 +36,41 @@ L = {
 
 def idx(lang): return "/sadda/" if lang=="vi" else "/en/sadda/"
 def url(lang, eid): return f"/sadda/{eid}/" if lang=="vi" else f"/en/sadda/{eid}/"
+
+
+# ---- Liên kết sang DhammaPāṭha (Sư cho phép 09/12/2026) ----
+_WORD = re.compile(r"[^\W\d_]+")
+def pwords(s):
+    """Tách chữ Pāli, chuẩn hoá ṁ thành ṃ để khớp bản Mahāsaṅgīti (DhammaPāṭha) với bản VRI (mục từ)."""
+    return _WORD.findall(re.sub(r"<[^>]+>", " ", s).lower().replace("ṁ", "ṃ"))
+_DPT_CACHE = {}
+def dpt_slug(code):
+    """Mã SuttaCentral (DN 2, MN 99, SN 46.37, AN 4.61) -> thư mục dpt/ đang có trong kho (kể cả bài gộp dạng an1.11-20)."""
+    m = re.fullmatch(r"(DN|MN|SN|AN)\s?(\d+)(?:\.(\d+))?", code.strip())
+    if not m: return None
+    nk, a, b = m.group(1).lower(), m.group(2), m.group(3)
+    slug = nk + a + ("." + b if b else "")
+    if (ROOT/"dpt"/slug/"index.html").exists(): return slug
+    if b:
+        for d in (ROOT/"dpt").glob(f"{nk}{a}.*-*"):
+            r = re.fullmatch(rf"{nk}{a}\.(\d+)-(\d+)", d.name)
+            if r and int(r.group(1)) <= int(b) <= int(r.group(2)) and (d/"index.html").exists(): return d.name
+    return None
+def dpt_sentences(slug):
+    if slug not in _DPT_CACHE:
+        h = (ROOT/"dpt"/slug/"index.html").read_text("utf-8")
+        _DPT_CACHE[slug] = [(i, pwords(t)) for i, t in re.findall(r'<span class="sg" data-id="([^"]+)">(.*?)</span>', h, flags=re.S)]
+    return _DPT_CACHE[slug]
+def dpt_anchor(x):
+    """Từ một câu kinh của mục từ (tầng canon) trả về '/dpt/<bài>/#<mã câu>' nếu bài và câu có thật trong kho, không thì None. Không đoán."""
+    if x.get("tier") != "canon": return None
+    m = re.search(r"\b(DN|MN|SN|AN)\s?\d+(?:\.\d+)?", x.get("ref_vi", ""))
+    slug = dpt_slug(m.group(0)) if m else None
+    if not slug: return None
+    key = pwords(x["pali"])[:6]
+    if len(key) < 4: return None
+    hits = [i for i, ws in dpt_sentences(slug) if any(ws[k:k+len(key)] == key for k in range(len(ws)-len(key)+1))]
+    return f"/dpt/{slug}/#{hits[0]}" if len(hits) >= 1 else None
 
 LINKS = {}
 def build_links(ents, lang_unused=None):
@@ -80,6 +115,9 @@ def page(e, lang, draft):
         if lang=="vi": return t["tip_mc"] if x.get("vi_src")=="mc" else t["tip_ai"]
         return t["en_sujato"] if x["en_src"]=="sujato" else t["en_ai"]
     used_links = set()
+    def dptref(x, t):
+        a = dpt_anchor(x)
+        return f' · <a class="xl dptl" href="{a}">{esc(t["dptlink"])}</a>' if a else ""
     def exblock():
         if not e["examples"]: return ""
         out = f'<h2>{t["ex"]}</h2>'
@@ -89,7 +127,7 @@ def page(e, lang, draft):
             out += f'<h3>{t[lab]}</h3>'
             for x in xs:
                 gn = e["grammar"]["ex_notes"][e["examples"].index(x)][lang]
-                out += f'<blockquote lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{esc(gn)}</p>'
+                out += f'<blockquote lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{esc(gn)}</p>'
         if t["exnote"]: out += f'<p class="exnote">{t["exnote"]}</p>'
         return out
     def relw(r):
@@ -281,6 +319,11 @@ def main():
             d = ROOT / idx(lang).strip("/"); (d/"index.html").write_text(index_page(ents, lang), "utf-8"); made.append(str(d/"index.html"))
         words = sorted(({"id":e["id"],"lemma":e["lemma"],"ipa":e.get("ipa",""),"date":e.get("publish_date") or e["approved_date"]} for e in ents), key=lambda w:(w["date"],w["id"]))
         (ROOT/"sadda"/"words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/words.json")
+        # Bảng chữ -> mục từ cho trang kinh DhammaPāṭha (assets/dpt-sadda.js): chỉ mục đã đăng, dạng chữ nào thuộc hai mục thì bỏ (như build_links)
+        short = lambda t: t if len(t) <= 110 else t[:107].rstrip() + "…"
+        forms = {"forms": dict(sorted(LINKS.items())),
+                 "words": {e["id"]: {"l": e["lemma"], "vi": short(e["meanings"][0]["vi"]), "en": short(e["meanings"][0]["en"])} for e in ents}}
+        (ROOT/"sadda"/"forms.json").write_text(json.dumps(forms, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/forms.json")
         nxt = sorted(upcoming, key=lambda w:(w["date"],w["lemma"]))[:7]
         (ROOT/"sadda"/"next.json").write_text(json.dumps(nxt, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/next.json")
         sm = ROOT/"sitemap.xml"; x = sm.read_text("utf-8")
