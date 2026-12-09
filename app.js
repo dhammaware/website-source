@@ -421,14 +421,14 @@ vi:{
     lead:"DhammaWare là sáng kiến mẹ của các ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển. Mọi nội dung đều ghi rõ nguồn, để người đọc có thể tự kiểm lại.",
     facts:[["Miễn phí","Không thu và không kêu gọi đóng góp"],["Ghi rõ nguồn","Mỗi bài ghi chỗ đã lấy"],["Không quảng cáo","Không bán dữ liệu"],["Song ngữ","Tiếng Việt và tiếng Anh"]],
     appsH:"Các ứng dụng", appsSub:"Mỗi ứng dụng làm một việc riêng, cùng theo một cách làm.", now:"Đang có", dev:"Đang phát triển", open:"Mở",
-    dpt:{d:"Rà soát chữ Pāli trong kinh Nikāya bản Việt", now:[st => `Bản đọc thử: ${st.total.toLocaleString("vi")} bài, bản dịch HT Thích Minh Châu`, "Pāli và Việt đặt song song từng đoạn", "Rà soát cùng người góp sức: tự đăng ký, qua bài thử là vào việc"], dev:["Công cụ rà lỗi đầy đủ", "Tìm theo bài, đoạn, từ"]},
+    dpt:{d:"Rà soát chữ Pāli trong kinh Nikāya bản Việt", now:[st => `Bản đọc thử: ${st.total.toLocaleString("vi")} bài, bản dịch HT Thích Minh Châu`, "Pāli và Việt đặt song song từng đoạn", "Rà soát cùng người góp sức: tự đăng ký, qua bài thử là vào việc"], dev:["Công cụ rà lỗi đầy đủ"]},
     sadda:{d:"Mỗi ngày một từ Pāli", now:["Cách đọc, nghĩa và câu kinh có từ ấy", "Một mục từ mới mỗi ngày"], dev:["Danh sách từ riêng và ôn tập", "Mở đúng đoạn kinh trong DhammaPāṭha"]},
     dk:{d:"Bộ gõ tiếng Việt, Pāli và Sanskrit", dev:["Các nền tảng khác"]}, beta:"Beta", and:" và ",
     prinH:"Cách làm",
     prin:[["Đúng với nguồn","Văn bản, tri thức và dữ liệu được trình bày đúng như nguồn, ghi rõ lấy từ đâu. Chỗ chưa chắc, hoặc các nguồn ghi khác nhau, thì ghi rõ ra, không chọn thay người đọc."],
       ["Không thêm lời riêng","Chỉ trình bày nguồn, không thêm nội dung riêng, không bình giải hay khuyên tu tập. Việc hiểu và thực hành là của mỗi người."],
       ["Giản dị, lâu dài","Trang web tĩnh, công nghệ đơn giản, ít tốn kém để dùng được lâu. Trí tuệ nhân tạo chỉ giúp việc kỹ thuật; mọi nội dung có người kiểm trước khi đăng."]],
-    roadH:"Lộ trình", roadSub:"Những việc đang xây dựng. Chưa có ngày hẹn; việc nào xong sẽ chuyển sang mục “Đang có” của ứng dụng ấy.",
+    roadH:"Lộ trình", roadSub:"Những việc đang xây dựng. Chưa có ngày hẹn; việc nào xong sẽ được đưa vào ứng dụng ấy.",
     freeH:"Miễn phí và giấy phép",
     dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna, không thu phí."],["Phần mềm","Miễn phí cho mọi người, dùng phi thương mại."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
     nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Bảo mật & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
@@ -901,14 +901,14 @@ en:{
     lead:"DhammaWare brings together small, simple apps for people learning Pāli and its texts. Every text names its source, so readers can check it for themselves.",
     facts:[["Free","No fees and no requests for donations"],["Sources named","Each text says where it came from"],["No ads","No sale of data"],["Bilingual","Vietnamese and English"]],
     appsH:"Apps", appsSub:"Each app does one job; all follow the same way of working.", now:"Available", dev:"In development", open:"Open",
-    dpt:{d:"Checking the Pāli in the Vietnamese Nikāyas", now:[st => `Sample reader: ${st.total.toLocaleString("en")} suttas, translation by Ven. Thích Minh Châu`, "Pāli and Vietnamese side by side, passage by passage", "Review with contributors: sign up, pass a short test, start"], dev:["The full error-checking tool", "Search by sutta, passage or word"]},
+    dpt:{d:"Checking the Pāli in the Vietnamese Nikāyas", now:[st => `Sample reader: ${st.total.toLocaleString("en")} suttas, translation by Ven. Thích Minh Châu`, "Pāli and Vietnamese side by side, passage by passage", "Review with contributors: sign up, pass a short test, start"], dev:["The full error-checking tool"]},
     sadda:{d:"One Pāli word a day", now:["Pronunciation, meaning and a passage that uses the word", "A new entry every day"], dev:["Personal word lists and review", "Links to the passage in DhammaPāṭha"]},
     dk:{d:"An input method for Vietnamese, Pāli and Sanskrit", dev:["Other platforms"]}, beta:"Beta", and:" and ",
     prinH:"How it works",
     prin:[["Faithful to the source","Texts, knowledge and data are presented as the sources give them, with the source named. Where something is uncertain, or sources disagree, this is stated rather than decided for the reader."],
       ["Nothing added","Sources only: no content of its own, no commentary or advice on practice. Understanding and practice belong to each person."],
       ["Simple, built to last","Static pages and simple, low-cost technology. AI helps only with technical work; every text is checked by a person before it is published."]],
-    roadH:"Roadmap", roadSub:"What is being built. There are no dates; when something is done it moves to that app's “Available” list.",
+    roadH:"Roadmap", roadSub:"What is being built. There are no dates; when something is done it is added to that app.",
     freeH:"Free, and licences",
     dl:[["Spirit","Everything is given in the spirit of dāna, free of charge."],["Software","Free for everyone, for non-commercial use."],["Source code","Public, under the PolyForm Noncommercial 1.0.0 licence."],["Content","CC BY-NC-ND 4.0; some DhammaSadda entries carry their source's own licence."]],
     nextH:"Next", next:[["FAQ","Common questions"],["Privacy & Terms","How information is handled"],["Contact","contact@dhammaware.org"]]},
@@ -1180,7 +1180,7 @@ function sjRecHtml(){
   if(!b) return "";
   const sub = {"sampajanna-win-x64":"win", "sampajanna-win-arm64":"winarm", "sampajanna-mac-x64":"macx", "sampajanna-mac-arm64":"macarm"}[k];
   const ic = MY_OS === "Windows" ? ICON.win : ICON.mac;
-  return `<a class="btn primary big" href="${esc(buildUrl(b))}" target="_blank" rel="noopener">${ic} ${esc(sj.recFor)} ${esc(p.platSub[sub])} <small>${esc(b.version)}</small></a> ${b.beta ? `<span class="stt beta">${esc(p.betaL)}</span>` : ""}${MY_ARCH[1] === false ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
+  return `<a class="btn primary big" href="${esc(buildUrl(b))}" target="_blank" rel="noopener">${ic} ${esc(sj.recFor)} ${esc(p.platSub[sub])} <small>${esc(b.version)}${b.beta ? ` · ${esc(p.betaL)}` : ""}</small></a>${MY_ARCH[1] === false ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
 }
 /* ============ CÁC TRANG ============ */
 /* ============ TRANG CHỦ DHAMMAWARE (làm sạch 09/12/2026, Sư duyệt) ============
