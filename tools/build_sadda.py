@@ -57,20 +57,52 @@ def dpt_slug(code):
             if r and int(r.group(1)) <= int(b) <= int(r.group(2)) and (d/"index.html").exists(): return d.name
     return None
 def dpt_sentences(slug):
+    """[(mã câu, chữ Pāli, số data-b, chữ Việt cùng cặp)] của một bài, đọc từ trang đã dựng.
+    Duyệt theo vị trí: mỗi câu thuộc cặp (data-b) đứng ngay trước nó; chữ Việt của cặp gom từ các span.sn sau cùng data-b."""
     if slug not in _DPT_CACHE:
         h = (ROOT/"dpt"/slug/"index.html").read_text("utf-8")
-        _DPT_CACHE[slug] = [(i, pwords(t)) for i, t in re.findall(r'<span class="sg" data-id="([^"]+)">(.*?)</span>', h, flags=re.S)]
+        marks = [(m.start(), m.group(1)) for m in re.finditer(r'<span class="s[^"]*" data-b="(\d+)">', h)]
+        def bof(pos):
+            cur = None
+            for st, bb in marks:
+                if st > pos: break
+                cur = bb
+            return cur
+        vi = {}
+        for m in re.finditer(r'<span class="sn">(.*?)</span>(?=\s*(?:</span>|<span class="s))', h, flags=re.S):
+            vi[bof(m.start())] = vi.get(bof(m.start()), "") + " " + m.group(1)
+        out = []
+        for m in re.finditer(r'<span class="sg" data-id="([^"]+)">(.*?)</span>', h, flags=re.S):
+            bb = bof(m.start()); out.append((m.group(1), pwords(m.group(2)), bb, pwords(vi.get(bb, ""))))
+        _DPT_CACHE[slug] = out
     return _DPT_CACHE[slug]
+def _find(seq, key):
+    return any(seq[k:k+len(key)] == key for k in range(len(seq)-len(key)+1))
 def dpt_anchor(x):
-    """Từ một câu kinh của mục từ (tầng canon) trả về '/dpt/<bài>/#<mã câu>' nếu bài và câu có thật trong kho, không thì None. Không đoán."""
+    """Từ một câu kinh của mục từ (tầng canon) trả về '/dpt/<bài>/#<mã câu>' nếu bài và câu có thật trong kho, không thì None. Không đoán.
+    Cách 1 (chữ Pāli): bản SuttaCentral hay tách câu ở dấu '…', nên chia câu mẫu theo '…' rồi đòi các đoạn khớp liên tiếp từng câu.
+    Cách 2 (nghĩa Việt, khi cách 1 không ra và bản dịch Việt của mục từ là của HT Minh Châu): khớp 6 chữ Việt đầu với cột Việt của bài."""
     if x.get("tier") != "canon": return None
     m = re.search(r"\b(DN|MN|SN|AN)\s?\d+(?:\.\d+)?", x.get("ref_vi", ""))
     slug = dpt_slug(m.group(0)) if m else None
     if not slug: return None
-    key = pwords(x["pali"])[:6]
-    if len(key) < 4: return None
-    hits = [i for i, ws in dpt_sentences(slug) if any(ws[k:k+len(key)] == key for k in range(len(ws)-len(key)+1))]
-    return f"/dpt/{slug}/#{hits[0]}" if len(hits) >= 1 else None
+    sents = dpt_sentences(slug)
+    chunks = [c for c in (pwords(c) for c in x["pali"].split("…")) if c]
+    if chunks:
+        # thử khoá 6, rồi 5, rồi 4 chữ đầu (câu của bản SuttaCentral có thể ngắn hơn câu mẫu); chỉ nhận khi chỉ có MỘT chỗ khớp
+        for n in (6, 5, 4, 2):
+            k0 = chunks[0][:n]
+            if len(k0) < n or (n == 2 and len(chunks) < 2): continue
+            hits = [j for j, (i, ws, _b, _v) in enumerate(sents) if _find(ws, k0) and (len(chunks) < 2 or all(
+                    j+m < len(sents) and sents[j+m][1][:min(8, len(c))] == c[:min(8, len(c))] for m, c in enumerate(chunks[1:], 1)))]
+            if len(hits) == 1: return f"/dpt/{slug}/#{sents[hits[0]][0]}"
+            if hits and n >= 5: return f"/dpt/{slug}/#{sents[hits[0]][0]}"
+    if x.get("vi_src") == "mc":
+        kv = pwords(x.get("vi", ""))[:6]
+        if len(kv) >= 5:
+            for i, _ws, _b, vw in sents:
+                if _find(vw, kv): return f"/dpt/{slug}/#{i}"
+    return None
 
 LINKS = {}
 def build_links(ents, lang_unused=None):
