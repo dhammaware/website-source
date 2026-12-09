@@ -60,6 +60,27 @@ window.SITE = {
   // 01/12/2026: đã đăng bản macOS ký số 0.4.1.45, đặt false. Không xoá dữ liệu bản macOS bên dưới, không đụng update/latest.json.
   macPaused: false,
 
+  // sampajanna-builds:begin (do tools/release/publish_installers.py của kho sampajanna-source ghi, đừng sửa tay)
+  sampajannaBuilds: {
+    "sampajanna-mac-x64": {
+      "version": "0.1.0",
+      "released": "2026-12-09",
+      "file": "Sampajanna-0.1.0-macos-intel.pkg",
+      "size": "11,7 MB",
+      "sha256": "38fba6b90165e64d7da743dd02f4972019e0a820805aacb75cd095c938a2b1bd",
+      "beta": true
+    },
+    "sampajanna-win-x64": {
+      "version": "0.1.0",
+      "released": "2026-12-09",
+      "file": "Sampajanna-0.1.0-windows-x64.msi",
+      "size": "15,4 MB",
+      "sha256": "1a04d1591455e4e6d411ff9bb044ab96b2a568937b7ee5a9f1e35c528806033a",
+      "beta": true
+    }
+  },
+  // sampajanna-builds:end
+
   // Mọi bản DhammaKey đã đăng, theo nền tảng và chip; khoá giống update/latest.json.
   // Do tools/release/publish_website.py (kho dhammakey) ghi cùng lúc với latest.json, đừng sửa tay.
   dhammakeyBuilds: {
