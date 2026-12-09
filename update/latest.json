@@ -35,11 +35,11 @@
   },
   "patch": {
     "mac-arm64": {
-      "version": "0.4.1.43",
+      "version": "0.4.1.52",
       "manifest": "https://dhammaware.org/update/patch-mac-arm64.json"
     },
     "mac-x64": {
-      "version": "0.4.1.43",
+      "version": "0.4.1.52",
       "manifest": "https://dhammaware.org/update/patch-mac-x64.json"
     },
     "win-x64": {
