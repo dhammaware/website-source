@@ -58,10 +58,10 @@ for (const l of ["vi", "en"]) {
   }
 }
 // Trang hướng dẫn (làm tay): mỗi tiêu đề h2 có id là một mục
-for (const [f, u, name] of [["dpt/huong-dan/index.html", "/dpt/huong-dan/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/thu-moi/index.html", "/dpt/thu-moi/", "Thư mời cùng làm DhammaPāṭha"]]) {
+for (const [f, u, name] of [["dpt/huong-dan/index.html", "/dpt/huong-dan/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/thu-moi/index.html", "/dpt/thu-moi/", "Thư mời cùng làm DhammaPāṭha"], ["dpt/khoi-nguyen/index.html", "/dpt/khoi-nguyen/", "Khởi nguyên của DhammaPāṭha"]]) {
   const s = rd(f), main = (s.match(/<main[\s\S]*?<\/main>/) || [s])[0];
   const parts = main.split(/(?=<h2 id=")/);
-  if (f.includes("thu-moi")) add("vi", "guide", name, txt(main), u);
+  if (f.includes("thu-moi") || f.includes("khoi-nguyen")) add("vi", "guide", name, txt(main), u);
   else for (const p of parts) { const m = p.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*)/); if (m) add("vi", "guide", `${name}: ${txt(m[2])}`, txt(m[3]), `${u}#${m[1]}`); }
 }
 // Mục từ DhammaSadda đã đăng
