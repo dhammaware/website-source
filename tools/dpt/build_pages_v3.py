@@ -312,7 +312,7 @@ def coll_page(k):
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
 # Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
-INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/thu-moi/">Đọc thư mời ›</a></p>\n'
+INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/thu-moi/">Đọc thư mời ›</a><a href="/dpt/khoi-nguyen/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
 
 def main_index():
     secs = []
