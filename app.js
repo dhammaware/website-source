@@ -273,7 +273,7 @@ vi:{
     "Nếu hiện khung xanh \"Windows protected your PC\" (Windows đã bảo vệ máy tính), bấm dòng chữ \"More info\" (Thông tin thêm).",
     "Bấm nút \"Run anyway\" (Vẫn chạy) vừa hiện ra.",
     "Trên Windows 7 không có khung xanh này mà hiện hộp \"Cảnh báo bảo mật\": bấm \"Chạy\". Để ứng dụng tự tải được bản mới, máy Windows 7 cần có bản cập nhật KB3140245 của Microsoft (cho phép kết nối TLS 1.2).",
-    "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Trang cuối có ô \"Run the DhammaWare Hub with Windows\" đánh sẵn. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN) và bánh xe Pháp của Hub DhammaWare."
+    "Làm theo các bước trên màn hình (bộ cài ghi chữ tiếng Anh): Welcome và License, Install, Finish. Cài xong, ở khay hệ thống góc dưới bên phải có phím ṃ của DhammaKey (mang chữ Vi, Pā hoặc EN)."
   ],
   instSacStep:"Xem từng bước có hình",
   instSacT:"Nếu Windows 11 không cho mở bộ cài và không có nút \"Run anyway\"",
@@ -342,10 +342,9 @@ vi:{
   log:[
     {v:"cur", items:[
       "Phím tắt Control + Shift + Cách chuyển qua lại giữa gõ tiếng Việt và gõ tiếng Anh, dùng giống nhau trên Windows, macOS và Linux (Control + ` vẫn dùng được). Tên phím tắt ghi ở phần “Kiểu gõ tiếng Việt” và trang “Phím tắt”. Menu khay bỏ mục “Tắt – gõ tiếng Anh”.",
-      "Windows: Hub DhammaWare, biểu tượng bánh xe Pháp ở khay hệ thống, là cửa vào DhammaKey, DhammaPāṭha, DhammaSadda và kiểm tra cập nhật. Ẩn được bằng mục “Ẩn biểu tượng Hub”.",
-      "Windows: bộ cài từng bước (Chào và Giấy phép, Đang cài, Xong); trang cuối có ô chạy Hub DhammaWare cùng Windows. Gỡ DhammaKey thì bỏ luôn Hub và dòng tự chạy của nó.",
+      "Windows: bộ cài từng bước (Chào và Giấy phép, Đang cài, Xong).",
       "Windows: công cụ chuyển mã văn bản (mục “Chuyển mã văn bản…” ở menu khay): chọn bảng mã nguồn và đích trong 10 bảng mã (Unicode, TCVN3, VNI, VPS, VISCII, VIQR, CP 1258, NCR…), bấm Chuyển rồi chép kết quả. Chữ Pāli giữ nguyên.",
-      "Windows: biểu tượng khay là phím ṃ mang chữ của bộ gõ đang dùng: Vi (tiếng Việt), Pā (Pāli), EN (gõ tiếng Anh), Vi nền đỏ khi có bộ gõ khác xung đột. Bánh xe Pháp cam để dành cho Hub DhammaWare.",
+      "Windows: biểu tượng khay là phím ṃ mang chữ của bộ gõ đang dùng: Vi (tiếng Việt), Pā (Pāli), EN (gõ tiếng Anh), Vi nền đỏ khi có bộ gõ khác xung đột.",
       "Windows: chữ trong Bảng điều khiển to hơn (12pt), cửa sổ rộng hơn cho vừa. Thông báo “Kiểm tra cập nhật” có dòng “Bấm để cập nhật” khi có bản mới.",
       "Popup báo đổi kiểu gõ và thông báo “Kiểm tra cập nhật” cùng một vị trí, một kiểu: kính mờ tím, bo bốn góc.",
       "Hộp “Về DhammaKey”: logo nhỏ lại; dòng nhãn hiệu thêm DhammaSadda; dòng Copyright canh giữa, nằm riêng bên dưới.",
@@ -485,7 +484,7 @@ vi:{
   legalShort:"Bảo mật & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
   legalFrom:"Phiên bản 2 · Hiệu lực từ ngày 01/12/2026 · Sửa đổi gần nhất 09/12/2026",
-  legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản người góp sức DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4). Sửa đổi 06/12/2026: ứng dụng Sampajañña và Hub (mục 3A), có hiệu lực từ khi Sampajañña được phát hành. Sửa đổi 08/12/2026: cách dùng micro (mục 3A): mặc định tắt, bật trong Cài đặt, đo khoảng 10 giây hoặc nghe trực tiếp (tự tắt khi rời tab, thu nhỏ cửa sổ hoặc hết thời gian). Sửa đổi 08/12/2026: góp ý cho máy trên khung việc DhammaPāṭha (mục 4). Sửa đổi 09/12/2026: Sampajañña có bản Beta 0.1.0, mục 3A áp dụng từ bản này. Sửa đổi 09/12/2026: bỏ Google Analytics và bảng xin phép cookie (mục 2); website không còn đặt cookie nào; bỏ ký hiệu nhãn hiệu ở mục \"Tên và logo\".",
+  legalHistory:"Lịch sử văn bản: Thay bản 1 (16/11/2026). Điểm mới: tài khoản người góp sức DhammaPāṭha, Google Analytics có hỏi ý, nút \"Có giúp ích không?\", nguồn DhammaSadda, địa chỉ liên hệ. Sửa đổi 03/12/2026: thống kê loại máy, hệ điều hành và lượt tải DhammaKey (mục 3). Sửa đổi 04/12/2026: góp vào từ điển tên riêng (mục 4). Sửa đổi 05/12/2026: giữ mã băm khi khoá vì làm hỏng có chủ ý (mục 4). Sửa đổi 06/12/2026: ứng dụng Sampajañña và Hub (mục 3A), có hiệu lực từ khi Sampajañña được phát hành. Sửa đổi 08/12/2026: cách dùng micro (mục 3A): mặc định tắt, bật trong Cài đặt, đo khoảng 10 giây hoặc nghe trực tiếp (tự tắt khi rời tab, thu nhỏ cửa sổ hoặc hết thời gian). Sửa đổi 08/12/2026: góp ý cho máy trên khung việc DhammaPāṭha (mục 4). Sửa đổi 09/12/2026: Sampajañña có bản Beta 0.1.0, mục 3A áp dụng từ bản này. Sửa đổi 09/12/2026: bỏ Google Analytics và bảng xin phép cookie (mục 2); website không còn đặt cookie nào; bỏ ký hiệu nhãn hiệu ở mục \"Tên và logo\". Sửa đổi 10/12/2026: bỏ Hub; Sampajañña không còn ghi tệp trạng thái cho Hub (mục 3A).",
   legal:[
     ["",[
       "Văn bản này cho người đọc biết thông tin nào được xử lý, vì sao, ai thấy được và giữ trong bao lâu; cùng những điều kiện khi dùng phần mềm và nội dung của DhammaWare."]],
@@ -505,11 +504,10 @@ vi:{
       ["Kết nối mạng:", "Ứng dụng chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm khi có) và tải bộ cài của bản mới. Ứng dụng tự kiểm tra bản mới 7 ngày một lần."],
       ["Thống kê:", "Lượt tải bộ cài và lượt kiểm tra bản mới được đếm theo loại máy, hệ điều hành và số phiên bản, để cải thiện hiệu năng về sau. Việc đếm không ghi lại người dùng và không lưu địa chỉ IP."],
       ["Góp ý:", "Góp ý trong ứng dụng được gửi qua Google Forms và chỉ gồm những gì người góp ý tự điền."]]],
-    ["3A. Sampajañña và Hub (ứng dụng xem sức khoẻ máy)",[
+    ["3A. Sampajañña (ứng dụng xem sức khoẻ máy)",[
       "Phần này áp dụng cho Sampajañña từ bản Beta 0.1.0 (phát hành 09/12/2026).",
       ["Số đo ở lại trên máy:", "Sampajañña xem nhiệt độ, RAM, CPU, pin, ổ đĩa và độ ồn ngay trên máy của người dùng. Các số đo này không được gửi đi đâu và DhammaWare không nhận được chúng."],
       ["Micro chỉ để đo độ ồn:", "Việc đo độ ồn bằng micro mặc định tắt; người dùng tự bật trong Cài đặt của ứng dụng và hệ điều hành sẽ hỏi quyền. Sau đó micro chỉ mở khi người dùng bấm. \"Đo ngay\" mở micro khoảng 10 giây rồi tắt. \"Nghe trực tiếp\" mở micro liên tục để hiện mức ồn theo thời gian thực, có chấm báo \"Micro đang mở\" trên màn hình, và tự tắt khi người dùng rời tab Độ ồn, thu nhỏ hoặc ẩn cửa sổ, hoặc hết thời gian đã chọn (1, 5 hoặc 15 phút, mặc định 5). Ứng dụng không ghi âm, không lưu tiếng nói hay âm thanh, và không gửi gì ra ngoài. Khi nghe trực tiếp, chỉ 30 giây mức dB gần nhất được giữ trong bộ nhớ và mất khi tắt. Con số của mỗi lần Đo ngay được giữ trên máy để vẽ biểu đồ và xoá được trong Cài đặt; tắt công tắc hoặc gỡ quyền micro trong hệ điều hành thì ứng dụng không còn nghe được gì."],
-      ["Hub:", "Hub nối các ứng dụng của DhammaWare trên cùng một máy. Sampajañña ghi một tệp trạng thái nhỏ vào thư mục chung của DhammaWare trên máy (mức tổng quát tốt, cần xem hoặc nóng, và các cảnh báo đang có) để Hub hiện lên cho người dùng. Tệp này ở lại trên máy, không được gửi đi đâu."],
       ["Kết nối mạng:", "Sampajañña chỉ kết nối mạng để kiểm tra bản mới (đọc tệp https://dhammaware.org/update/latest.json và tệp chữ ký đi kèm) và tải bộ cài của bản mới; ở bản Beta 0.1.0, việc kiểm tra này còn tắt và sẽ chỉ bật ở bản sau. Mỗi lần kiểm tra chỉ kèm nhãn gồm tên ứng dụng, số phiên bản và cách kiểm (tự động hay do người dùng bấm). Ứng dụng không gửi số đo, nội dung gõ hay thông tin cá nhân nào lên mạng. Người dùng tắt được việc tự kiểm tra bản mới trong Cài đặt."]]],
     ["4. Người góp sức DhammaPāṭha",[
       ["Không vô danh:", "Đọc kinh không cần tài khoản. Muốn gửi một chỗ sửa, dù chỉ một chữ, cần có tài khoản người góp sức; chỗ sửa vô danh không được nhận. Lý do: chỗ sửa được chấp nhận sẽ trở thành một phần của bản kinh công khai, nên cần truy nguyên được ai đã sửa và dựa trên điều gì."],
@@ -759,7 +757,7 @@ en:{
     "If a blue \"Windows protected your PC\" box appears, click \"More info\".",
     "Click the \"Run anyway\" button that appears.",
     "Windows 7 shows an \"Open File – Security Warning\" box instead: click \"Run\". For the app to download new versions on Windows 7, the computer needs Microsoft update KB3140245 (which enables TLS 1.2 connections).",
-    "Follow the steps on screen: Welcome and License, Install, Finish. The last page has the box \"Run the DhammaWare Hub with Windows\", ticked by default. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN) and the Dhamma wheel of the DhammaWare Hub."
+    "Follow the steps on screen: Welcome and License, Install, Finish. When done, the system tray (bottom right) shows DhammaKey's ṃ key (carrying Vi, Pā or EN)."
   ],
   instSacStep:"See the steps with pictures",
   instSacT:"If Windows 11 will not open the installer and shows no \"Run anyway\" button",
@@ -827,10 +825,9 @@ en:{
   log:[
     {v:"cur", items:[
       "The shortcut Control + Shift + Space switches between Vietnamese and English typing, the same on Windows, macOS and Linux (Control + ` still works). The shortcut is named in the “Vietnamese typing” section and on the Shortcuts page. The tray menu no longer has “Off – type English”.",
-      "Windows: the DhammaWare Hub, a Dhamma wheel icon in the system tray, opens DhammaKey, DhammaPāṭha, DhammaSadda and checks for updates. It can be hidden with “Hide the Hub icon”.",
-      "Windows: a step-by-step installer (Welcome and License, Installing, Finish); the last page has a box to run the DhammaWare Hub with Windows. Uninstalling DhammaKey also removes the Hub and its startup entry.",
+      "Windows: a step-by-step installer (Welcome and License, Installing, Finish).",
       "Windows: a text conversion tool (“Convert text…” in the tray menu): pick the source and target among 10 encodings (Unicode, TCVN3, VNI, VPS, VISCII, VIQR, CP 1258, NCR…), click Convert, then copy the result. Pāli letters are kept.",
-      "Windows: the tray icon is the ṃ key carrying the active mode: Vi (Vietnamese), Pā (Pāli), EN (English typing), Vi on red when another keyboard conflicts. The orange Dhamma wheel is kept for the DhammaWare Hub.",
+      "Windows: the tray icon is the ṃ key carrying the active mode: Vi (Vietnamese), Pā (Pāli), EN (English typing), Vi on red when another keyboard conflicts.",
       "Windows: larger text in the control panel (12pt), with a wider window to fit. The “Check for updates” notice shows “Click to update” when a new version is available.",
       "The typing-mode popup and the “Check for updates” notice share one position and one style: frosted purple glass with four rounded corners.",
       "“About DhammaKey” box: smaller logo; the trademark line now includes DhammaSadda; the Copyright line is centred on its own line below.",
@@ -963,7 +960,7 @@ en:{
   legalShort:"Privacy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software published by DhammaWare.",
   legalFrom:"Version 2 · Effective from 1 December 2026 · Last amended 9 December 2026",
-  legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha contributor accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4). Amended 6 December 2026: the Sampajañña app and the Hub (section 3A), effective from the release of Sampajañña. Amended 8 December 2026: how the microphone is used (section 3A): off by default, turned on in Settings, about 10 seconds per measurement or live listening (turns off on leaving the tab, minimising the window or when time runs out). Amended 8 December 2026: feedback for the machine on the DhammaPāṭha work panel (section 4). Amended 9 December 2026: Sampajañña has a Beta version 0.1.0, and section 3A applies from it. Amended 9 December 2026: Google Analytics and the cookie consent panel removed (section 2); the website sets no cookies; the trademark sign removed in \"Names and logos\".",
+  legalHistory:"Document history: Replaces version 1 (16 November 2026). New: DhammaPāṭha contributor accounts, Google Analytics with consent, the \"Was this page helpful?\" button, DhammaSadda sources, contact addresses. Amended 3 December 2026: DhammaKey statistics on device type, operating system and downloads (section 3). Amended 4 December 2026: suggesting proper-name dictionary entries (section 4). Amended 5 December 2026: a hash is kept when an account is locked for deliberate damage (section 4). Amended 6 December 2026: the Sampajañña app and the Hub (section 3A), effective from the release of Sampajañña. Amended 8 December 2026: how the microphone is used (section 3A): off by default, turned on in Settings, about 10 seconds per measurement or live listening (turns off on leaving the tab, minimising the window or when time runs out). Amended 8 December 2026: feedback for the machine on the DhammaPāṭha work panel (section 4). Amended 9 December 2026: Sampajañña has a Beta version 0.1.0, and section 3A applies from it. Amended 9 December 2026: Google Analytics and the cookie consent panel removed (section 2); the website sets no cookies; the trademark sign removed in \"Names and logos\". Amended 10 December 2026: the Hub removed; Sampajañña no longer writes a status file for it (section 3A).",
   legal:[
     ["",[
       "This document explains what information is processed, why, who can see it and for how long, and the conditions for using DhammaWare's software and content."]],
@@ -983,11 +980,10 @@ en:{
       ["Network use:", "The app connects to the network only to check for new versions (by reading https://dhammaware.org/update/latest.json and its signature file when present) and to download the installer of a new version. The app checks for new versions on its own once every 7 days."],
       ["Statistics:", "Installer downloads and update checks are counted by device type, operating system and version, to help improve performance in the future. The counting does not record users and does not store IP addresses."],
       ["Feedback:", "Feedback sent from the app goes through Google Forms and contains only what the sender enters."]]],
-    ["3A. Sampajañña and the Hub (the machine-health app)",[
+    ["3A. Sampajañña (the machine-health app)",[
       "This section applies to Sampajañña from the Beta version 0.1.0 (released 9 December 2026).",
       ["Readings stay on the device:", "Sampajañña looks at temperature, RAM, CPU, battery, disk and noise level on the user's own computer. These readings are not sent anywhere, and DhammaWare does not receive them."],
       ["The microphone is used only to measure noise:", "Measuring noise with the microphone is off by default; the user turns it on in the app's Settings and the operating system asks for permission. After that the microphone opens only when the user presses a button. \"Measure now\" opens it for about 10 seconds, then turns it off. \"Listen live\" keeps it open to show the noise level in real time, with an on-screen \"Microphone is on\" indicator, and turns it off when the user leaves the Noise tab, minimises or hides the window, or when the chosen time runs out (1, 5 or 15 minutes, default 5). The app does not record, does not keep speech or any sound, and sends nothing out. While listening live, only the last 30 seconds of dB levels are kept in memory and vanish when it stops. The figure from each Measure now is kept on the device to draw the chart and can be deleted in Settings; turning the switch off or revoking microphone permission in the operating system leaves the app unable to hear anything."],
-      ["The Hub:", "The Hub connects the DhammaWare apps on the same computer. Sampajañña writes one small status file to the shared DhammaWare folder on the computer (an overall level of good, needs attention or hot, and the alerts that are active) so that the Hub can show it to the user. This file stays on the device and is not sent anywhere."],
       ["Network connections:", "Sampajañña connects to the network only to check for a new version (by reading https://dhammaware.org/update/latest.json and its signature file) and to download the installer of a new version; in the Beta version 0.1.0 this check is still switched off and will only be switched on in a later version. Each check carries only a label made of the app name, the version number and how the check began (automatic or started by the user). The app sends no readings, typed content or personal information over the network. The automatic check for new versions can be turned off in Settings."]]],
     ["4. DhammaPāṭha contributors",[
       ["Not anonymous:", "Reading needs no account. To submit a correction, even of a single letter, a contributor account is needed; anonymous changes are not accepted. The reason: an accepted correction becomes part of the public text, so it needs to be possible to trace who made it and on what basis."],

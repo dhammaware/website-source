@@ -141,6 +141,9 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Trang "Cách dùng" `#cach-dung` (riêng `#cach-dung-windows|macos|linux`; `vGuide`, `GD_PLATS` trong app.js, bản Việt và Anh): cài, gõ tiếng Việt, gõ Pāli hai cách (giữ Alt phải ở Windows/Linux, Option ở macOS rồi bấm chữ; chế độ Velthuis bật bằng Ctrl+Shift+P). Hướng dẫn DhammaPāṭha không đưa vào đây (Sư huỷ 06/12/2026).
 - Mục Sampajañña ở Tải về dùng đúng nội dung Sư duyệt (`sj` trong `T.vi`/`T.en`): không gọi tên Pāli cho các nhóm, không nêu Hub hay Chế độ hành thiền trong danh sách; biểu tượng danh sách một màu xám trung tính (không tô xanh, tím, cam). Logo hai thành viên chỉ ở đầu thẻ thu gọn (`memLogo`), không lặp trong thân thẻ.
 
+## Hub đã loại (Sư chốt 10/12/2026)
+- Hub DhammaWare bị loại khỏi dự án vì chưa biết nó làm được gì. Không nhắc Hub ở trang web (Tải về, Cách dùng, Chính sách mục 3A); không đặt lại khi chưa có Sư dặn.
+
 ## Liên kết nội bộ có chủ đích (Sư dặn 24/11/2026; doc "Website DhammaWare" 1.5 mục 6c)
 - Mỗi liên kết nội bộ phải giúp người đọc tìm đúng chỗ hoặc giúp máy hiểu đúng nội dung trang. Không rải liên kết cho đủ.
 - Chữ neo là từ khoá thật của trang đích (ví dụ "Trường Bộ", "Brahmajāla Sutta", "vipassanā"). Không dùng "bấm đây", "xem thêm", "tại đây".
