@@ -39,8 +39,9 @@ if (-not (Get-ChildItem (Join-Path $Worker "migrations") -Filter "0016_*.sql" -E
 if (-not (Test-Path (Join-Path $Root "dpt\contribute\index.html"))) {
   Fail "chưa có trang dpt\contribute\ trong kho này; kho chưa ở trạng thái sau đổi tên."
 }
-$old = Get-ChildItem (Join-Path $Worker "src") -Recurse -File | Select-String -Pattern '(FROM|JOIN|INTO|UPDATE) +volunteers' -Quiet
-if ($old) { Fail "mã Worker còn dùng bảng 'volunteers'; đưa lên cùng migration 0016 sẽ làm hỏng. Dừng." }
+# Dùng git grep (chắc chắn có trong máy đã clone kho); in ra dòng khớp để dễ tìm lỗi.
+$old = (& git -C $Root grep -n -i -E "(from|join|into|update)[[:space:]]+volunteers" -- "workers/dpt-api/src" 2>$null | Out-String).Trim()
+if ($old) { Write-Host $old; Fail "mã Worker còn dùng bảng 'volunteers' (các dòng ở trên); đưa lên cùng migration 0016 sẽ làm hỏng. Dừng." }
 $br = (git -C $Root rev-parse --abbrev-ref HEAD); $sha = (git -C $Root rev-parse --short HEAD)
 Say "Kho: nhánh $br, commit $sha."
 
