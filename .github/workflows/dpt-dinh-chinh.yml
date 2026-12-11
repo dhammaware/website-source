@@ -3,7 +3,7 @@
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 # Mỗi ngày kéo các đính chính DhammaPāṭha ĐÃ CHẤP NHẬN (người rà soát + người kiểm lượt hai) về data/dpt/dinh-chinh/.
 # Kéo từ đường công khai /api/dpt/corrections: không có email, không cần khoá bí mật nào (kế hoạch đăng ký 1.2, mục 9.3).
-# Tác giả commit luôn là DhammaWare <dev@dhammaware.org>, không bao giờ là email người góp sức.
+# Tác giả commit luôn là DhammaWare <dev@dhammaware.org>, không bao giờ là email tình nguyện viên.
 name: dpt-dinh-chinh
 on:
   schedule:

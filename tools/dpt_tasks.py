@@ -2,13 +2,13 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-"""Dựng hàng việc cho người góp sức DhammaPāṭha từ chính các trang đọc /dpt/<bài>/index.html.
+"""Dựng hàng việc cho tình nguyện viên DhammaPāṭha từ chính các trang đọc /dpt/<bài>/index.html.
 
-Sư dặn 07/12/2026: người góp sức LUÔN nhận hàng có chữ nghi sai chính tả, KHÔNG nhận hàng yêu cầu kiểm tách đoạn.
+Sư dặn 07/12/2026: tình nguyện viên LUÔN nhận hàng có chữ nghi sai chính tả, KHÔNG nhận hàng yêu cầu kiểm tách đoạn.
 Nên mặc định chỉ dựng một loại việc:
   chinh_ta   (400) hàng có chữ máy nghi (gạch sóng .fq ở cột 3), không bị máy nghi ghép đoạn
   chinh_ta   (350) hàng có chữ máy đã sửa (tô xanh .fx, không kể lỗi mã .fx.ma) để người xác nhận (cuốn chiếu, Sư dặn 07/12/2026)
-Các loại ghep_doan, thieu_viet, thieu_pali, ra_soat không còn dựng cho người góp sức (--all-kinds để dựng đủ như trước,
+Các loại ghep_doan, thieu_viet, thieu_pali, ra_soat không còn dựng cho tình nguyện viên (--all-kinds để dựng đủ như trước,
 dành cho việc của Quản trị hay thử). Hàng đã có trong D1 mà đủ điều kiện chinh_ta thì đổi loại (chỉ khi còn ở trạng thái open).
 Trong cùng mức: theo thứ tự bộ kinh Sư đã chốt (Trường, Trung, Tăng Chi, Tương Ưng, Tiểu Bộ), rồi số bài, rồi thứ tự hàng.
 
@@ -84,7 +84,7 @@ def main(argv):
             vi_html = m.group(2)
             if k and k[0] == "ra_soat" and 'class="fq"' in vi_html: k = SPELL            # chữ máy nghi: ưu tiên hơn
             elif k and k[0] == "ra_soat" and re.search(r'class="fx(?! ma)', vi_html): k = SPELL_FIXED   # chữ máy đã sửa: người xác nhận
-            elif not all_kinds: k = None   # hàng bị máy nghi ghép đoạn hay không có chữ nghi: không đưa cho người góp sức
+            elif not all_kinds: k = None   # hàng bị máy nghi ghép đoạn hay không có chữ nghi: không đưa cho tình nguyện viên
             if not k or (kinds and k[0] not in kinds): continue
             kind, prio, note = k
             label, pali, lowp = plain(m.group(1))

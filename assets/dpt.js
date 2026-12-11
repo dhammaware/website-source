@@ -65,13 +65,13 @@
       .then(function () { joinBtns.forEach(joinSet); cb(); });
   }
   function joinBtn(cls, txtActive, txtQuiz, tip) {
-    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = "/dpt/contribute/#dang-ky"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
+    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = "/dpt/tinh-nguyen/#dang-ky"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
     b.addEventListener("click", function (ev) {
       if (b.dataset.go) { delete b.dataset.go; return; }   // bấm lại sau khi đã kiểm: để khung mở như thường
       ev.preventDefault(); ev.stopImmediatePropagation();
       var finish = function () {
-        if (joinWho) { location.href = "/dpt/contribute/?bai=" + encodeURIComponent(suttaId()); return; }
-        if (joinSt === "trial") { location.href = "/dpt/contribute/"; return; }   // đã đăng nhập, chưa đạt: tới bài thử
+        if (joinWho) { location.href = "/dpt/tinh-nguyen/?bai=" + encodeURIComponent(suttaId()); return; }
+        if (joinSt === "trial") { location.href = "/dpt/tinh-nguyen/"; return; }   // đã đăng nhập, chưa đạt: tới bài thử
         joinLoad(function () { b.dataset.go = "1"; b.click(); });
       };
       joinWhoLoad(finish);
@@ -164,7 +164,7 @@
       var bs = seg.querySelectorAll("button"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-m") === m));
     }
     bar.appendChild(seg);
-    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/contribute/"; bar.appendChild(join);
+    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/tinh-nguyen/"; bar.appendChild(join);
     bar.appendChild(guideLink("homebtn", "Hướng dẫn"));
     // Cuối bài: khung mời tham gia; nút "Góp sức rà soát" trên đầu trang cuộn tới đây và mở khung, không đổi trang.
     var endc = el("section", "join-end"); endc.id = "tham-gia"; endc.setAttribute("data-lien-he-box", "");

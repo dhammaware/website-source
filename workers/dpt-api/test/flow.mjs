@@ -157,7 +157,7 @@ async function oidcTests(admin) {
 
   const code = await invite(admin);
   const reg = await oidcFlow({ intent: 'register', display_name: 'Bạn Hãng', public_name_ack: true, invite: code }, { sub: 's1', reuse: true });
-  assert.equal(reg.status, 303); assert.ok(reg.cookie); assert.ok(reg.location.endsWith('/dpt/contribute/'));
+  assert.equal(reg.status, 303); assert.ok(reg.cookie); assert.ok(reg.location.endsWith('/dpt/tinh-nguyen/'));
   const meR = await call('/me', { method: 'GET', cookie: reg.cookie });
   assert.equal(meR.data.user.name, 'Bạn Hãng'); assert.equal(meR.data.user.status, 'active');
   ok('hãng + lời mời: tạo tài khoản, vào ngay, dùng hết lời mời');
@@ -190,7 +190,7 @@ async function oidcTests(admin) {
   ok('Facebook (Graph API): chỉ xin public_profile, có appsecret_proof; đăng ký qua lời mời, lần sau vào lại đúng tài khoản');
 
   const vid = meR.data.user.id;
-  await call(`/admin/contributors/${vid}`, { cookie: admin, body: { action: 'lock', reason: 'yeu_cau' } });
+  await call(`/admin/volunteers/${vid}`, { cookie: admin, body: { action: 'lock', reason: 'yeu_cau' } });
   const afterLock = await oidcFlow({ intent: 'login' }, { sub: 's1' });
   assert.equal(afterLock.cookie, null); assert.ok(afterLock.location.endsWith('#loi=chua_co_tai_khoan'));
   ok('hãng: khoá tài khoản thì xoá luôn cách đăng nhập bằng hãng');
@@ -279,7 +279,7 @@ async function phaseA() {
   assert.equal(gyl.status, 200); assert.equal(gyl.data.items.length, 2);
   const gf1 = gyl.data.items.find((x) => x.kind === 'nghi_nham'), gf2 = gyl.data.items.find((x) => x.kind === 'bo_sot');
   assert.ok(gf1.sutta && gf1.row_label && gf1.ctx.word === 'Sanghati'); assert.equal(gf2.sutta, null); assert.equal(gf2.ctx, null);
-  assert.ok(!JSON.stringify(gyl.data).match(/contributor|email|display_name|name"/i));
+  assert.ok(!JSON.stringify(gyl.data).match(/volunteer|email|display_name|name"/i));
   await call(`/tasks/${gt.data.task.id}/release`, { cookie: vol });
   ok('góp ý cho máy: kèm hàng đang giữ, không tên người, chỉ Quản trị đọc');
 
@@ -398,13 +398,13 @@ async function phaseA() {
   // Trách nhiệm dây chuyền: người kiểm duyệt mời, người được mời bị khoá vì phá hoại
   const rvCode = await invite(admin);
   const reviewer = await join(rvCode, 'Người Kiểm', 'k@vi-du.org');
-  const rvId = ov.data.contributors.length + 1;
-  await call(`/admin/contributors/${rvId}`, { cookie: admin, body: { action: 'promote' } });
+  const rvId = ov.data.volunteers.length + 1;
+  await call(`/admin/volunteers/${rvId}`, { cookie: admin, body: { action: 'promote' } });
   const rvInvite = await call('/invites', { cookie: reviewer });
   assert.equal(rvInvite.data.error, 'invite_not_allowed'); ok('giai đoạn A: người kiểm duyệt chưa được mời');
 
-  const volId = ov.data.contributors.find(v => v.display_name === 'Tâm An').id;
-  await call(`/admin/contributors/${volId}`, { cookie: admin, body: { action: 'lock', reason: 'pha_hoai' } });
+  const volId = ov.data.volunteers.find(v => v.display_name === 'Tâm An').id;
+  await call(`/admin/volunteers/${volId}`, { cookie: admin, body: { action: 'lock', reason: 'pha_hoai' } });
   const gone = await call('/me', { method: 'GET', cookie: vol });
   assert.equal(gone.data.user, null); ok('khoá: phiên bị huỷ ngay');
   const relogin = await call('/login', { body: { email: 'v@vi-du.org', turnstile: 'x' } });
@@ -449,7 +449,7 @@ async function phaseA() {
   assert.equal((await call('/tu-dien/gop', { cookie: reviewer, body: { viet: 'Suppiya', pali: 'Suppiya', viec: 'xoa', sutta: 'dn1', row_no: 3 } })).data.error, 'bad_viec');
   ok('góp từ điển: chặn chữ không có trong hàng, chữ cái lạ, việc lạ');
   assert.equal((await call('/tu-dien/cho', { cookie: reviewer })).data.error, 'dict_reviewer_only'); ok('chưa được giao thì không duyệt từ điển');
-  await call(`/admin/contributors/${rvId}`, { cookie: admin, body: { action: 'grant_dict' } });
+  await call(`/admin/volunteers/${rvId}`, { cookie: admin, body: { action: 'grant_dict' } });
   assert.equal((await call('/me', { method: 'GET', cookie: reviewer })).data.user.can_dict, true);
   const q1 = await call('/tu-dien/cho', { cookie: reviewer });
   const it1 = q1.data.items.find(i => i.id === g1.data.id);

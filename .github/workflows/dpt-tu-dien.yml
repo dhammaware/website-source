@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Ujudhammo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaPāṭha — mỗi đêm gộp các mục từ điển tên riêng người góp sức góp, ĐÃ DUYỆT, vào data/dpt/ten-rieng.tsv
+# DhammaPāṭha — mỗi đêm gộp các mục từ điển tên riêng tình nguyện viên góp, ĐÃ DUYỆT, vào data/dpt/ten-rieng.tsv
 # và MỞ MỘT PR (không đẩy thẳng main) để Tổng Biên tập xem rồi gộp (Sư quyết 04/12/2026, 07:18: "mỗi đêm").
 # Đọc đường công khai /api/dpt/tu-dien/da-nhan: không tên người, không email, không cần khoá bí mật.
 # Không có mục mới thì không đổi gì, không dựng gì, không mở PR. PR cũ chưa gộp thì thêm commit vào chính PR ấy.
