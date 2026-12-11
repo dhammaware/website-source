@@ -35,7 +35,7 @@
   var PAGE_RE = /^\/(?:dpt|sadda|en\/sadda)\/[a-z0-9][a-z0-9.\-]{0,40}\/$/;
   function helpfulBox() {
     var path = location.pathname;
-    if (!PAGE_RE.test(path) || /^\/dpt\/contribute\/$/.test(path)) return;
+    if (!PAGE_RE.test(path) || /^\/dpt\/tinh-nguyen\/$/.test(path)) return;
     var host = d.querySelector("main article") || d.querySelector("main.read > div") || d.querySelector("main");
     if (!host) return;
     addCss();

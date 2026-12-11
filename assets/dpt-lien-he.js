@@ -2,7 +2,7 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
    Khung "Góp sức rà soát" gửi thẳng trên trang (Sư duyệt mẫu 04/12/2026, 06:43), dùng ở /dpt/thu-moi/ và
-   /dpt/contribute/. Nút là liên kết mailto (còn dùng được khi tắt JavaScript); bấm thì mở khung ngay trong hộp
+   /dpt/tinh-nguyen/. Nút là liên kết mailto (còn dùng được khi tắt JavaScript); bấm thì mở khung ngay trong hộp
    chứa nó (phần tử có [data-lien-he-box]), không bật ứng dụng thư. Máy chủ: POST /api/dpt/lien-he.
    Bản xem thử (*.pages.dev hoặc ?thu) không có máy chủ: giả gửi thành công, không gọi đi đâu. */
 (() => {

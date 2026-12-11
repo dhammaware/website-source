@@ -1,6 +1,6 @@
 -- SPDX-FileCopyrightText: 2026 Ujudhammo
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
--- Người góp sức góp bổ sung từ điển tên riêng (data/dpt/ten-rieng.tsv), có kiểm duyệt
+-- Tình nguyện viên góp bổ sung từ điển tên riêng (data/dpt/ten-rieng.tsv), có kiểm duyệt
 -- (Tổng Biên tập duyệt mẫu 04/12/2026, 07:58; đề xuất ở kho docs de-xuat/dhammapatha-gop-tu-dien.md).
 -- Góp → hàng chờ → Quản trị hoặc người được giao quyền duyệt → mỗi đêm workflow dpt-tu-dien.yml mở PR → Sư gộp.
 -- Không lưu email, IP. Đường công khai /api/dpt/tu-dien/da-nhan chỉ trả mục đã nhận, không tên người.

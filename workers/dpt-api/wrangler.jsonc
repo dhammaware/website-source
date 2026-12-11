@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Ujudhammo
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaPāṭha — Worker tài khoản người góp sức. Chạy ở /api/dpt/* của dhammaware.org (và đếm ở /update/latest.json, /download/dhammakey/*) (route ưu tiên hơn
+// DhammaPāṭha — Worker tài khoản tình nguyện viên. Chạy ở /api/dpt/* của dhammaware.org (và đếm ở /update/latest.json, /download/dhammakey/*) (route ưu tiên hơn
 // Custom Domain của dự án website, nên trang web không bị đụng tới). Khoá bí mật KHÔNG để ở đây:
 //   npx wrangler secret put TURNSTILE_SECRET | BREVO_API_KEY | RATE_PEPPER
 {

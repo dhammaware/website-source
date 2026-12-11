@@ -297,7 +297,7 @@ const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) 
   if (e.isDirectory()) walk(f);
   else if (e.name === "index.html") {
     const rel = "/" + path.relative(ROOT, d).split(path.sep).join("/") + "/";
-    if (rel.startsWith("/dpt/contribute/") || fs.readFileSync(f, "utf8").includes("noindex")) continue;
+    if (rel.startsWith("/dpt/tinh-nguyen/") || fs.readFileSync(f, "utf8").includes("noindex")) continue;
     dptUrls.push(rel);
   } } };
 if (fs.existsSync(dptDir)) walk(dptDir);

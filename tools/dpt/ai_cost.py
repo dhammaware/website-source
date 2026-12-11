@@ -86,7 +86,7 @@ def report(flagged, haiku, hydrogen, reviews, per_day, review_per_day, sample=0.
             f"- Tỷ lệ hàng nghi: {rate:.0%}. Phải thẩm tra khoảng {nghi:,} hàng nghi và {mau:,} hàng mẫu.",
             f"- Trung bình mỗi hàng: Haiku {h_row:.4f} USD, Sonnet {s_row:.4f} USD.",
             f"- Nhịp tính: Haiku {per_day} hàng/ngày; Sonnet {review_per_day} hàng/ngày ({per_nghi} nghi, {slots} mẫu).",
-            "- Chưa tính Hydrogen làm đỡ một phần (miễn phí), và việc người góp sức, Sư duyệt."]
+            "- Chưa tính Hydrogen làm đỡ một phần (miễn phí), và việc tình nguyện viên, Sư duyệt."]
     return "\n".join(out) + "\n"
 
 def main():

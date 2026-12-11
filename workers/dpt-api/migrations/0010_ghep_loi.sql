@@ -1,5 +1,5 @@
 -- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026; đề xuất docs de-xuat/dhammapatha-bao-ghep-loi.md).
--- Người góp sức báo hàng có câu Việt không ứng với câu Pāli của hàng ấy; hàng rời hàng việc của người báo.
+-- Tình nguyện viên báo hàng có câu Việt không ứng với câu Pāli của hàng ấy; hàng rời hàng việc của người báo.
 -- Trạng thái: cho (chờ Quản trị), nhan (ghi để ghép lại), tra (Quản trị trả về hàng việc).
 -- Không email, không IP. Không tính vào tỉ lệ đúng/sai của người báo.
 CREATE TABLE ghep_loi (
