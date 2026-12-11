@@ -122,7 +122,7 @@ async function route(request, env) {
   if (path === '/admin/doubts') return adminDoubts(env);
   if (path === '/admin/algo-feedback') return adminAlgoFeedback(env);
   if ((m = path.match(/^\/admin\/ghep-loi\/(\d+)$/))) return adminGhepLoiXet(env, me, Number(m[1]), body, now);
-  if ((m = path.match(/^\/admin\/volunteers\/(\d+)$/))) return adminVolunteer(env, me, Number(m[1]), body, now);
+  if ((m = path.match(/^\/admin\/contributors\/(\d+)$/))) return adminContributor(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/admin\/flags\/(\d+)\/resolve$/))) {
     await env.DB.prepare('UPDATE flags SET resolved_at = ? WHERE id = ? AND resolved_at IS NULL').bind(now, Number(m[1])).run();
     return json({ ok: true });
@@ -181,13 +181,13 @@ export async function moiVaoViec(env, now, onlyEmail) {
   const rows = (await env.DB.prepare(
     `SELECT l.email, MAX(l.display_name) AS display_name, MAX(l.lang) AS lang FROM lien_he l
       WHERE ${onlyEmail ? 'l.email = ?' : `l.invited_at IS NULL
-        AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)`}
+        AND NOT EXISTS (SELECT 1 FROM contributors v WHERE v.email = l.email)`}
       GROUP BY l.email ORDER BY MIN(l.created_at) LIMIT 50`).bind(...(onlyEmail ? [onlyEmail] : [])).all()).results;
   let sent = 0, failed = 0;
   for (const r of rows) {
     // Nút trong thư mở thẳng bước chọn tên rồi vào bài thử, không phải đăng nhập lại (7 ngày, dùng một lần).
     const token = await newStartToken(env, r.email, r.display_name, now, LIMITS.moiTokenTtlMs);
-    const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
+    const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
     const text = [
       `Kính gửi ${r.display_name},`, '',
       'Cảm ơn quý vị đã muốn cùng rà soát DhammaPāṭha. Bước đầu là bài thử ngắn, làm ngay được, không cần chờ ai:', '',
@@ -252,7 +252,7 @@ async function khoKinh(request, env, now) {
   if (!me) return fail(401, 'login_required');
   const active = me.status === 'active';
   const staff = active && (me.role === 'quan_tri' || me.role === 'kiem_duyet');
-  const row = await env.DB.prepare("SELECT COUNT(DISTINCT task_id) AS n FROM submissions WHERE volunteer_id = ? AND status = 'accepted'")
+  const row = await env.DB.prepare("SELECT COUNT(DISTINCT task_id) AS n FROM submissions WHERE contributor_id = ? AND status = 'accepted'")
     .bind(me.id).first();
   const have = (row && row.n) || 0;
   if (!staff && (!active || have < KHO_NGUONG)) return json({ ok: true, locked: true, need: KHO_NGUONG, have });
@@ -266,7 +266,7 @@ async function currentUser(request, env, now) {
   const row = await env.DB.prepare(
     `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.status_note, v.can_invite, v.focus_sutta,
             v.duyet_tu_dien, v.gop_tam_dung
-       FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
+       FROM sessions s JOIN contributors v ON v.id = s.contributor_id WHERE s.id_hash = ?`).bind(idHash).first();
   if (!row || row.expires_at < now || row.status === 'locked') return null;
   if (now - row.refreshed_at > LIMITS.sessionRefreshMs) {   // gia hạn khi đang dùng, tối đa một lần mỗi ngày
     await env.DB.prepare('UPDATE sessions SET expires_at = ?, refreshed_at = ? WHERE id_hash = ?')
@@ -288,7 +288,7 @@ async function login(request, env, body, now) {
   if (!e.ok) return fail(400, e.code);
   await rateLimit(env, 'login:ip:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip), LIMITS.loginMailsPerHourIp, 3600000, now);
   await rateLimit(env, 'login:em:' + await hmac(env.RATE_PEPPER, e.email), LIMITS.loginMailsPerHourEmail, 3600000, now);
-  const v = await env.DB.prepare("SELECT id, status FROM volunteers WHERE email = ?").bind(e.email).first();
+  const v = await env.DB.prepare("SELECT id, status FROM contributors WHERE email = ?").bind(e.email).first();
   let dev = null;
   if (v && v.status !== 'locked') dev = await sendLoginLink(env, v.id, e.email, now);
   // Mở tự đăng ký: email chưa có tài khoản cũng nhận thư "Bấm để vào việc" (bấm thì chọn tên rồi vào bài thử).
@@ -299,14 +299,14 @@ async function login(request, env, body, now) {
 
 // Thư đăng nhập (Sư dặn 04/12/2026: bấm là vào ngay, không cảm giác chờ). Người chưa qua bài thử (trial) nhận thư
 // "Làm bài thử" (đạt 8/10 mới được rà kinh); người đang làm nhận thư đăng nhập. Cả hai có nút lớn.
-async function sendLoginLink(env, volunteerId, email, now) {
-  const v = await env.DB.prepare('SELECT status FROM volunteers WHERE id = ?').bind(volunteerId).first();
+async function sendLoginLink(env, contributorId, email, now) {
+  const v = await env.DB.prepare('SELECT status FROM contributors WHERE id = ?').bind(contributorId).first();
   const start = !v || v.status === 'trial';
   // Người chưa qua bài thử: liên kết vào việc dùng được 7 ngày. Người đang làm: liên kết đăng nhập 15 phút.
   const token = randomToken();
-  await env.DB.prepare('INSERT INTO login_tokens (token_hash, volunteer_id, expires_at) VALUES (?, ?, ?)')
-    .bind(await sha256(token), volunteerId, now + (start ? LIMITS.moiTokenTtlMs : LIMITS.loginTokenTtlMs)).run();
-  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
+  await env.DB.prepare('INSERT INTO login_tokens (token_hash, contributor_id, expires_at) VALUES (?, ?, ?)')
+    .bind(await sha256(token), contributorId, now + (start ? LIMITS.moiTokenTtlMs : LIMITS.loginTokenTtlMs)).run();
+  const link = `${env.SITE_ORIGIN}/dpt/contribute/#t=${token}`;
   const hanVi = start ? 'dùng được trong 7 ngày' : 'hết hạn sau 15 phút';
   const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
   const subject = start ? 'DhammaPāṭha: làm bài thử / take the short test' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
@@ -361,7 +361,7 @@ async function sendStartLink(env, email, name, now) {
     name = l ? l.display_name : null;
   }
   const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
-  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
+  const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
   const vi = ['Bấm liên kết dưới đây để chọn tên hiển thị và làm bài thử ngắn.', 'Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh.'];
   const en = 'Open the link to choose a display name and take the short test (10 rows; 8 or more right to start reviewing the sutta text).';
   const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/', '', '---', '', en, '', link, '',
@@ -384,7 +384,7 @@ async function signup(request, env, body, now, phase) {
     .bind(h, now).first();
   if (!t) return fail(400, 'token_expired');
   const use = () => env.DB.prepare('UPDATE signup_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL RETURNING email').bind(now, h).first();
-  const old = t.email ? await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(t.email).first() : null;
+  const old = t.email ? await env.DB.prepare('SELECT id, status FROM contributors WHERE email = ?').bind(t.email).first() : null;
   if (old) {
     if (old.status === 'locked') return fail(403, 'locked');
     if (!(await use())) return fail(400, 'token_expired');
@@ -399,9 +399,9 @@ async function signup(request, env, body, now, phase) {
   await rateLimit(env, 'reg:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.registerPerHourIp, 3600000, now);
   if (!(await use())) return fail(400, 'token_expired');
   const extra = t.id_hash ? [(vid) => env.DB.prepare(
-    'INSERT OR IGNORE INTO identities (id_hash, provider, volunteer_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
+    'INSERT OR IGNORE INTO identities (id_hash, provider, contributor_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
     .bind(t.id_hash, t.provider, vid, now, now)] : [];
-  const v = await createVolunteer(env, { name: n.name, email: t.id_hash ? null : t.email, invite: null, ip, now, extra });
+  const v = await createContributor(env, { name: n.name, email: t.id_hash ? null : t.email, invite: null, ip, now, extra });
   return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, v.id, now) });
 }
 
@@ -409,13 +409,13 @@ async function auth(env, body, now) {
   if (typeof body.token !== 'string' || body.token.length < 20 || body.token.length > 100) return fail(400, 'bad_token');
   const h = await sha256(body.token);
   const res = await env.DB.prepare(
-    'UPDATE login_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ? RETURNING volunteer_id')
+    'UPDATE login_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ? RETURNING contributor_id')
     .bind(now, h, now).first();
   if (!res) return fail(400, 'token_expired');
-  const v = await env.DB.prepare('SELECT id, status FROM volunteers WHERE id = ?').bind(res.volunteer_id).first();
+  const v = await env.DB.prepare('SELECT id, status FROM contributors WHERE id = ?').bind(res.contributor_id).first();
   if (!v || v.status === 'locked') return fail(403, 'locked');
   const sid = randomToken();
-  await env.DB.prepare('INSERT INTO sessions (id_hash, volunteer_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
+  await env.DB.prepare('INSERT INTO sessions (id_hash, contributor_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
     .bind(await sha256(sid), v.id, now, now + LIMITS.sessionTtlMs, now).run();
   return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie(sid, Math.floor(LIMITS.sessionTtlMs / 1000)) });
 }
@@ -432,7 +432,7 @@ async function findInvite(env, code, now) {
   if (typeof code !== 'string' || code.length < 20 || code.length > 100) return null;
   return env.DB.prepare(
     `SELECT i.code_hash, i.created_by, v.display_name AS by_name, v.status AS by_status, v.can_invite
-       FROM invites i JOIN volunteers v ON v.id = i.created_by
+       FROM invites i JOIN contributors v ON v.id = i.created_by
       WHERE i.code_hash = ? AND i.used_by IS NULL AND i.expires_at > ?`).bind(await sha256(code), now).first();
 }
 
@@ -460,7 +460,7 @@ async function register(request, env, body, now, phase) {
     return fail(403, 'invite_required');
   }
 
-  const existing = await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(e.email).first();
+  const existing = await env.DB.prepare('SELECT id, status FROM contributors WHERE email = ?').bind(e.email).first();
   if (existing) {
     // Đã có tài khoản: không dùng lời mời, chỉ gửi lại link đăng nhập (trả lời giống trường hợp mới).
     let dev = null;
@@ -469,7 +469,7 @@ async function register(request, env, body, now, phase) {
   }
 
   if (await isBlockedEmail(env, e.email)) return json({ ok: true });
-  const v = await createVolunteer(env, { name: n.name, email: e.email, invite, ip, now });
+  const v = await createContributor(env, { name: n.name, email: e.email, invite, ip, now });
   const dev = await sendLoginLink(env, v.id, e.email, now);
   return json({ ok: true, ...(dev ? { dev } : {}) });
 }
@@ -500,16 +500,16 @@ async function oauthStart(request, env, body, now, phase) {
 }
 
 function backToPage(env, err, cookie) {
-  const headers = { Location: `${env.SITE_ORIGIN}/dpt/tinh-nguyen/${err ? '#loi=' + encodeURIComponent(err) : ''}`,
+  const headers = { Location: `${env.SITE_ORIGIN}/dpt/contribute/${err ? '#loi=' + encodeURIComponent(err) : ''}`,
     'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
   if (cookie) headers['Set-Cookie'] = cookie;
   return new Response(null, { status: 303, headers });
 }
 
-async function startSession(env, volunteerId, now) {
+async function startSession(env, contributorId, now) {
   const sid = randomToken();
-  await env.DB.prepare('INSERT INTO sessions (id_hash, volunteer_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(await sha256(sid), volunteerId, now, now + LIMITS.sessionTtlMs, now).run();
+  await env.DB.prepare('INSERT INTO sessions (id_hash, contributor_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(await sha256(sid), contributorId, now, now + LIMITS.sessionTtlMs, now).run();
   return sessionCookie(sid, Math.floor(LIMITS.sessionTtlMs / 1000));
 }
 
@@ -524,12 +524,12 @@ async function oauthCallback(request, env, url, provider, now, phase) {
     throw e;
   }
   const linkIdentity = (vid) => env.DB.prepare(
-    'INSERT OR IGNORE INTO identities (id_hash, provider, volunteer_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
+    'INSERT OR IGNORE INTO identities (id_hash, provider, contributor_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
     .bind(r.idHash, provider, vid, now, now);
 
   // 1. Đã có cách đăng nhập này: vào luôn.
   const known = await env.DB.prepare(
-    'SELECT v.id, v.status FROM identities i JOIN volunteers v ON v.id = i.volunteer_id WHERE i.id_hash = ?').bind(r.idHash).first();
+    'SELECT v.id, v.status FROM identities i JOIN contributors v ON v.id = i.contributor_id WHERE i.id_hash = ?').bind(r.idHash).first();
   if (known) {
     if (known.status === 'locked') return backToPage(env, 'locked');
     await env.DB.prepare('UPDATE identities SET last_used_at = ? WHERE id_hash = ?').bind(now, r.idHash).run();
@@ -537,7 +537,7 @@ async function oauthCallback(request, env, url, provider, now, phase) {
   }
   // 2. Tài khoản cũ đăng ký bằng email trùng với email đã xác minh của hãng: nối vào, rồi vào.
   if (r.email) {
-    const old = await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(r.email).first();
+    const old = await env.DB.prepare('SELECT id, status FROM contributors WHERE email = ?').bind(r.email).first();
     if (old) {
       if (old.status === 'locked') return backToPage(env, 'locked');
       await linkIdentity(old.id).run();
@@ -552,12 +552,12 @@ async function oauthCallback(request, env, url, provider, now, phase) {
     const tok = randomToken();
     await env.DB.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at, id_hash, provider) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(await sha256(tok), r.email || '', null, now, now + LIMITS.signupTokenTtlMs, r.idHash, provider).run();
-    return Response.redirect(`${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${tok}`, 303);
+    return Response.redirect(`${env.SITE_ORIGIN}/dpt/contribute/#s=${tok}`, 303);
   }
   let invite = null;
   if (r.invite) {
     invite = await env.DB.prepare(
-      `SELECT i.code_hash, i.created_by, v.status AS by_status FROM invites i JOIN volunteers v ON v.id = i.created_by
+      `SELECT i.code_hash, i.created_by, v.status AS by_status FROM invites i JOIN contributors v ON v.id = i.created_by
         WHERE i.code_hash = ? AND i.used_by IS NULL AND i.expires_at > ?`).bind(r.invite, now).first();
     if (!invite || invite.by_status !== 'active') return backToPage(env, 'invite_invalid');
   } else if (!selfSignupOpen(phase)) {
@@ -565,12 +565,12 @@ async function oauthCallback(request, env, url, provider, now, phase) {
   }
   const ip = clientIp(request);
   await rateLimit(env, 'reg:ip:' + await hmac(env.RATE_PEPPER, ip), LIMITS.registerPerHourIp, 3600000, now);
-  const v = await createVolunteer(env, { name: r.display_name, email: null, invite, ip, now, extra: [linkIdentity] });
+  const v = await createContributor(env, { name: r.display_name, email: null, invite, ip, now, extra: [linkIdentity] });
   return backToPage(env, null, await startSession(env, v.id, now));
 }
 
 // Tạo tài khoản mới (dùng chung cho đăng ký bằng email và bằng tài khoản Google, Microsoft, Yahoo).
-async function createVolunteer(env, { name, email, invite, ip, now, extra = [] }) {
+async function createContributor(env, { name, email, invite, ip, now, extra = [] }) {
   // Nhiều tài khoản mới cùng một IP trong một ngày: tài khoản thứ ba trở đi tạm dừng, báo Quản trị.
   const dayKey = 'regday:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip);
   const sameIp = await env.DB.prepare('SELECT COUNT(*) AS n FROM rate_events WHERE key = ?').bind(dayKey).first();
@@ -578,7 +578,7 @@ async function createVolunteer(env, { name, email, invite, ip, now, extra = [] }
   const status = tooMany ? 'paused' : (invite ? 'active' : 'trial');
 
   const v = await env.DB.prepare(
-    `INSERT INTO volunteers (display_name, email, role, status, invited_by, status_note, created_at, activated_at)
+    `INSERT INTO contributors (display_name, email, role, status, invited_by, status_note, created_at, activated_at)
      VALUES (?, ?, 'ra_soat', ?, ?, ?, ?, ?) RETURNING id`)
     .bind(name, email, status, invite ? invite.created_by : null, tooMany ? 'nhieu_tai_khoan_cung_ip' : null,
       now, status === 'active' ? now : null).first();
@@ -588,7 +588,7 @@ async function createVolunteer(env, { name, email, invite, ip, now, extra = [] }
       .bind(v.id, now, invite.code_hash));
   }
   if (tooMany) {
-    stmts.push(env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'nhieu_tai_khoan_cung_ip', ?, ?)")
+    stmts.push(env.DB.prepare("INSERT INTO flags (contributor_id, kind, detail, created_at) VALUES (?, 'nhieu_tai_khoan_cung_ip', ?, ?)")
       .bind(v.id, `Tài khoản mới thứ ${(sameIp?.n || 0) + 1} từ cùng một địa chỉ trong ngày ${vnDayKey(now)}`, now));
   }
   stmts.push(...extra.map(f => f(v.id)));
@@ -604,20 +604,20 @@ async function createInvite(env, me, now, phase) {
       `SELECT COUNT(*) AS n FROM invites i
         WHERE i.created_by = ? AND (
           (i.used_by IS NULL AND i.expires_at > ?) OR
-          (i.used_by IS NOT NULL AND (SELECT COUNT(*) FROM submissions s WHERE s.volunteer_id = i.used_by AND s.status = 'accepted') < ?))`)
+          (i.used_by IS NOT NULL AND (SELECT COUNT(*) FROM submissions s WHERE s.contributor_id = i.used_by AND s.status = 'accepted') < ?))`)
       .bind(me.id, now, LIMITS.inviteReleaseKept).first();
     if ((used?.n || 0) >= LIMITS.inviteQuotaReviewer) return fail(403, 'invite_quota');
   }
   const code = randomToken();
   await env.DB.prepare('INSERT INTO invites (code_hash, created_by, created_at, expires_at) VALUES (?, ?, ?, ?)')
     .bind(await sha256(code), me.id, now, now + LIMITS.inviteTtlMs).run();
-  return json({ ok: true, link: `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#moi=${code}`, expires_at: now + LIMITS.inviteTtlMs });
+  return json({ ok: true, link: `${env.SITE_ORIGIN}/dpt/contribute/#moi=${code}`, expires_at: now + LIMITS.inviteTtlMs });
 }
 
 async function listInvites(env, me, now) {
   const r = await env.DB.prepare(
     `SELECT i.created_at, i.expires_at, i.used_at, v.display_name AS used_by_name
-       FROM invites i LEFT JOIN volunteers v ON v.id = i.used_by WHERE i.created_by = ? ORDER BY i.created_at DESC LIMIT 50`)
+       FROM invites i LEFT JOIN contributors v ON v.id = i.used_by WHERE i.created_by = ? ORDER BY i.created_at DESC LIMIT 50`)
     .bind(me.id).all();
   return json({ ok: true, invites: r.results.map(x => ({ ...x, expired: !x.used_at && x.expires_at < now })) });
 }
@@ -627,7 +627,7 @@ async function listInvites(env, me, now) {
 async function quizStart(env, me, now) {
   if (me.status !== 'trial') return fail(400, 'quiz_not_needed');
   const tries = await env.DB.prepare(
-    'SELECT id, item_ids, started_at, finished_at FROM quiz_attempts WHERE volunteer_id = ? ORDER BY started_at DESC').bind(me.id).all();
+    'SELECT id, item_ids, started_at, finished_at FROM quiz_attempts WHERE contributor_id = ? ORDER BY started_at DESC').bind(me.id).all();
   const list = tries.results;
   const open = list.find(a => !a.finished_at && now - a.started_at < 3600000);
   let ids;
@@ -642,7 +642,7 @@ async function quizStart(env, me, now) {
     const pick = await env.DB.prepare('SELECT id FROM quiz_items WHERE active = 1 ORDER BY RANDOM() LIMIT ?').bind(LIMITS.quizSize).all();
     if (pick.results.length < LIMITS.quizSize) return fail(503, 'quiz_not_ready');
     ids = pick.results.map(r => r.id);
-    await env.DB.prepare('INSERT INTO quiz_attempts (volunteer_id, item_ids, started_at) VALUES (?, ?, ?)')
+    await env.DB.prepare('INSERT INTO quiz_attempts (contributor_id, item_ids, started_at) VALUES (?, ?, ?)')
       .bind(me.id, JSON.stringify(ids), now).run();
   }
   const items = await env.DB.prepare(
@@ -653,7 +653,7 @@ async function quizStart(env, me, now) {
 async function quizFinish(env, me, body, now) {
   if (me.status !== 'trial') return fail(400, 'quiz_not_needed');
   const a = await env.DB.prepare(
-    'SELECT id, item_ids FROM quiz_attempts WHERE volunteer_id = ? AND finished_at IS NULL ORDER BY started_at DESC LIMIT 1')
+    'SELECT id, item_ids FROM quiz_attempts WHERE contributor_id = ? AND finished_at IS NULL ORDER BY started_at DESC LIMIT 1')
     .bind(me.id).first();
   if (!a) return fail(400, 'quiz_not_started');
   const ids = JSON.parse(a.item_ids);
@@ -661,7 +661,7 @@ async function quizFinish(env, me, body, now) {
     `SELECT id, answer FROM quiz_items WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
   const { score, passed } = gradeQuiz(items.results, body.answers || {});
   const stmts = [env.DB.prepare('UPDATE quiz_attempts SET score = ?, finished_at = ? WHERE id = ?').bind(score, now, a.id)];
-  if (passed) stmts.push(env.DB.prepare("UPDATE volunteers SET status = 'active', status_note = NULL, activated_at = ? WHERE id = ? AND status = 'trial'").bind(now, me.id));
+  if (passed) stmts.push(env.DB.prepare("UPDATE contributors SET status = 'active', status_note = NULL, activated_at = ? WHERE id = ? AND status = 'trial'").bind(now, me.id));
   await env.DB.batch(stmts);
   return json({ ok: true, score, total: ids.length, passed });   // không báo đúng sai từng câu
 }
@@ -669,11 +669,11 @@ async function quizFinish(env, me, body, now) {
 // ---------- Hàng việc ----------
 
 async function keptCount(env, id) {
-  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status = 'accepted'").bind(id).first();
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE contributor_id = ? AND status = 'accepted'").bind(id).first();
   return r?.n || 0;
 }
 async function todayCount(env, id, now) {
-  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND created_at >= ?')
+  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM submissions WHERE contributor_id = ? AND created_at >= ?')
     .bind(id, vnDayStart(now)).first();
   return r?.n || 0;
 }
@@ -682,7 +682,7 @@ async function myStats(env, me, now) {
   const kept = await keptCount(env, me.id);
   const today = await todayCount(env, me.id, now);
   const cap = dailyCap(kept);
-  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status = 'pending'").bind(me.id).first();
+  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE contributor_id = ? AND status = 'pending'").bind(me.id).first();
   return json({ ok: true, kept, today, cap: cap === Infinity ? null : cap, pending: pending?.n || 0 });
 }
 
@@ -696,7 +696,7 @@ async function nextTask(env, me, now, skipRaw) {
   const skip = Array.isArray(skipRaw) ? skipRaw.filter(Number.isInteger).slice(0, 50) : [];
   const skipSql = skip.length ? ` AND id NOT IN (${skip.map(() => '?').join(',')})` : '';
   // Hàng đã báo ghép lệch (đang chờ hoặc đã nhận) không hiện cho ai; hàng người này báo thì không hiện lại cho người ấy.
-  const ghepSql = " AND id NOT IN (SELECT task_id FROM ghep_loi WHERE volunteer_id = ? OR trang_thai IN ('cho','nhan'))";
+  const ghepSql = " AND id NOT IN (SELECT task_id FROM ghep_loi WHERE contributor_id = ? OR trang_thai IN ('cho','nhan'))";
   const held = await env.DB.prepare("SELECT * FROM tasks WHERE status = 'claimed' AND claimed_by = ? AND claim_expires > ? LIMIT 1")
     .bind(me.id, now).first();
   if (held) return json({ ok: true, task: taskView(held) });
@@ -706,7 +706,7 @@ async function nextTask(env, me, now, skipRaw) {
   let focus = me.focus_sutta || null;
   for (let tries = 0; tries < 3; tries++) {
     const where = `kind = 'chinh_ta' AND (status = 'open' OR (status = 'claimed' AND claim_expires < ?))
-          AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?)${ghepSql}${skipSql}`;
+          AND id NOT IN (SELECT task_id FROM submissions WHERE contributor_id = ?)${ghepSql}${skipSql}`;
     let cands = focus ? await env.DB.prepare(`SELECT id FROM tasks WHERE sutta = ? AND ${where} ORDER BY row_no LIMIT 5`)
       .bind(focus, now, me.id, me.id, ...skip).all() : null;
     if (!cands || !cands.results.length) {
@@ -733,7 +733,7 @@ async function suttaProgress(env, sutta, meId) {
             SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) AS done,
             SUM(CASE WHEN status = 'submitted' THEN 1 ELSE 0 END) AS pending,
             MIN(CASE WHEN status != 'done' AND status != 'submitted'
-                      AND id NOT IN (SELECT task_id FROM submissions WHERE volunteer_id = ?) THEN row_no END) AS next_no
+                      AND id NOT IN (SELECT task_id FROM submissions WHERE contributor_id = ?) THEN row_no END) AS next_no
        FROM tasks WHERE sutta = ?`).bind(meId, sutta).first();
   if (!r || !r.total) return null;
   const next = r.next_no ? await env.DB.prepare('SELECT row_label FROM tasks WHERE sutta = ? AND row_no = ?').bind(sutta, r.next_no).first() : null;
@@ -745,7 +745,7 @@ async function myProgress(env, me) {
     `SELECT t.sutta AS sutta, COUNT(*) AS mine, MAX(s.created_at) AS last_at,
             (SELECT COUNT(*) FROM tasks t2 WHERE t2.sutta = t.sutta) AS total
        FROM submissions s JOIN tasks t ON t.id = s.task_id
-      WHERE s.volunteer_id = ? GROUP BY t.sutta ORDER BY last_at DESC LIMIT 30`).bind(me.id).all()).results;
+      WHERE s.contributor_id = ? GROUP BY t.sutta ORDER BY last_at DESC LIMIT 30`).bind(me.id).all()).results;
   const focus = me.focus_sutta ? await suttaProgress(env, me.focus_sutta, me.id) : null;
   if (focus) focus.mine = (mine.find(m => m.sutta === focus.sutta) || {}).mine || 0;
   return json({ ok: true, focus, suttas: mine });
@@ -758,7 +758,7 @@ async function setFocus(env, me, body) {
     if (!has) return fail(404, 'unknown_sutta');
   }
   if (sutta !== (me.focus_sutta || null)) {
-    await env.DB.prepare('UPDATE volunteers SET focus_sutta = ? WHERE id = ?').bind(sutta, me.id).run();
+    await env.DB.prepare('UPDATE contributors SET focus_sutta = ? WHERE id = ?').bind(sutta, me.id).run();
     // Đang giữ một hàng của bài khác thì nhả ra, để hàng kế tiếp là của bài vừa chọn.
     if (sutta) await env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL WHERE claimed_by = ? AND status = 'claimed' AND sutta != ?")
       .bind(me.id, sutta).run();
@@ -769,11 +769,11 @@ async function adminProgress(env) {
   // Quản trị: mỗi người đang làm bài nào, gửi tới hàng nào, lúc nào (chỉ tên hiển thị, không email).
   const people = (await env.DB.prepare(
     `SELECT v.id, v.display_name, v.focus_sutta,
-            (SELECT COUNT(*) FROM submissions s WHERE s.volunteer_id = v.id) AS sent,
-            (SELECT COUNT(*) FROM submissions s WHERE s.volunteer_id = v.id AND s.status = 'accepted') AS kept,
-            (SELECT s.task_id FROM submissions s WHERE s.volunteer_id = v.id ORDER BY s.created_at DESC LIMIT 1) AS last_task,
-            (SELECT MAX(s.created_at) FROM submissions s WHERE s.volunteer_id = v.id) AS last_at
-       FROM volunteers v WHERE v.status != 'locked' ORDER BY v.id`).all()).results;
+            (SELECT COUNT(*) FROM submissions s WHERE s.contributor_id = v.id) AS sent,
+            (SELECT COUNT(*) FROM submissions s WHERE s.contributor_id = v.id AND s.status = 'accepted') AS kept,
+            (SELECT s.task_id FROM submissions s WHERE s.contributor_id = v.id ORDER BY s.created_at DESC LIMIT 1) AS last_task,
+            (SELECT MAX(s.created_at) FROM submissions s WHERE s.contributor_id = v.id) AS last_at
+       FROM contributors v WHERE v.status != 'locked' ORDER BY v.id`).all()).results;
   for (const p of people) {
     const t = p.last_task ? await env.DB.prepare('SELECT sutta, row_label FROM tasks WHERE id = ?').bind(p.last_task).first() : null;
     p.last_sutta = t ? t.sutta : null; p.last_row = t ? t.row_label : null;
@@ -784,7 +784,7 @@ async function adminProgress(env) {
     `SELECT sutta, COUNT(*) AS total, SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) AS done,
             SUM(CASE WHEN status = 'submitted' THEN 1 ELSE 0 END) AS pending
        FROM tasks WHERE sutta IN (SELECT DISTINCT t.sutta FROM submissions s JOIN tasks t ON t.id = s.task_id)
-         OR sutta IN (SELECT focus_sutta FROM volunteers WHERE focus_sutta IS NOT NULL)
+         OR sutta IN (SELECT focus_sutta FROM contributors WHERE focus_sutta IS NOT NULL)
       GROUP BY sutta ORDER BY sutta LIMIT 200`).all()).results;
   return { people, suttas };
 }
@@ -813,7 +813,7 @@ async function submitTask(env, me, id, body, now) {
     "UPDATE tasks SET status = 'submitted', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND status = 'claimed' AND claimed_by = ? RETURNING id")
     .bind(now, id, me.id).first();
   if (!t) return fail(409, 'not_claimed');
-  await env.DB.prepare('INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+  await env.DB.prepare('INSERT INTO submissions (task_id, contributor_id, decision, proposal, note, created_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(id, me.id, decision, proposal, note, now).run();
   await saveDoubts(env, me, id, body.doubt, now);
   return json({ ok: true });
@@ -828,7 +828,7 @@ async function saveDoubts(env, me, taskId, doubt, now) {
   const note = clip(doubt.note, 400);
   if (!why.length && !note) return;
   for (const w of (why.length ? why : ['other'])) {
-    await env.DB.prepare('INSERT INTO doubts (task_id, volunteer_id, why, note, created_at) VALUES (?, ?, ?, ?, ?)')
+    await env.DB.prepare('INSERT INTO doubts (task_id, contributor_id, why, note, created_at) VALUES (?, ?, ?, ?, ?)')
       .bind(taskId, me.id, w, note, now).run();
   }
 }
@@ -836,7 +836,7 @@ async function saveDoubts(env, me, taskId, doubt, now) {
 async function adminDoubts(env) {
   const rows = (await env.DB.prepare(
     `SELECT d.why, d.note, d.created_at, t.sutta, t.row_label, t.kind, v.display_name AS name
-       FROM doubts d JOIN tasks t ON t.id = d.task_id JOIN volunteers v ON v.id = d.volunteer_id
+       FROM doubts d JOIN tasks t ON t.id = d.task_id JOIN contributors v ON v.id = d.contributor_id
       ORDER BY d.created_at DESC LIMIT 300`).all()).results;
   const byWhy = {}; for (const r of rows) byWhy[r.why] = (byWhy[r.why] || 0) + 1;
   return json({ ok: true, doubts: rows, by_why: byWhy });
@@ -886,7 +886,7 @@ async function adminAlgoFeedback(env) {
 // Người rà báo "câu Việt không ứng với câu Pāli của hàng này": hàng rời hàng việc của người báo và chờ Quản trị.
 // Không đổi chữ cột 2, cột 3. Không tính vào tỉ lệ đúng/sai.
 async function ghepLoi(env, me, id, body, now) {
-  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE volunteer_id = ? AND created_at >= ?')
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE contributor_id = ? AND created_at >= ?')
     .bind(me.id, vnDayStart(now)).first();
   if ((n?.n || 0) >= GHEP_LOI_DAY) return fail(429, 'ghep_loi_daily_cap');
   const task = await env.DB.prepare("SELECT sutta, row_no, row_label FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?")
@@ -904,7 +904,7 @@ async function ghepLoi(env, me, id, body, now) {
     "UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE id = ? AND status = 'claimed' AND claimed_by = ? RETURNING id")
     .bind(now, id, me.id).first();
   if (!t) return fail(409, 'not_claimed');
-  await env.DB.prepare('INSERT INTO ghep_loi (task_id, volunteer_id, kieu, vi_ids, pali_ids, trang_thai, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+  await env.DB.prepare('INSERT INTO ghep_loi (task_id, contributor_id, kieu, vi_ids, pali_ids, trang_thai, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(id, me.id, c.kieu, c.viIds, c.paliIds, 'cho', now).run();
   return json({ ok: true });
 }
@@ -920,7 +920,7 @@ async function adminGhepLoi(env) {
   const rows = (await env.DB.prepare(
     `SELECT g.task_id, g.kieu, g.ghi_chu, g.vi_ids, g.pali_ids, g.trang_thai, g.created_at, t.sutta, t.row_label, t.pali, t.vi, t.machine_note,
             v.display_name AS name
-       FROM ghep_loi g JOIN tasks t ON t.id = g.task_id JOIN volunteers v ON v.id = g.volunteer_id
+       FROM ghep_loi g JOIN tasks t ON t.id = g.task_id JOIN contributors v ON v.id = g.contributor_id
       WHERE g.trang_thai IN ('cho','nhan') ORDER BY g.created_at DESC LIMIT 300`).all()).results;
   const byTask = new Map();
   for (const r of rows) {
@@ -954,7 +954,7 @@ async function nextReview(env, me) {
   const s = await env.DB.prepare(
     `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note
        FROM submissions s JOIN tasks t ON t.id = s.task_id
-      WHERE s.status = 'pending' AND s.volunteer_id != ? ORDER BY s.created_at LIMIT 1`).bind(me.id).first();
+      WHERE s.status = 'pending' AND s.contributor_id != ? ORDER BY s.created_at LIMIT 1`).bind(me.id).first();
   if (!s) return json({ ok: true, review: null });
   return json({ ok: true, review: {
     id: s.id, decision: s.decision, proposal: s.proposal, note: s.note,
@@ -968,12 +968,12 @@ async function decideReview(env, me, id, body, now) {
   const note = clip(body.note, 1000);
   const s = await env.DB.prepare(
     `UPDATE submissions SET status = ?, reviewer_id = ?, review_note = ?, reviewed_at = ?
-      WHERE id = ? AND status = 'pending' AND volunteer_id != ? RETURNING *`)
+      WHERE id = ? AND status = 'pending' AND contributor_id != ? RETURNING *`)
     .bind(result === 'accept' ? 'accepted' : 'returned', me.id, note, now, id, me.id).first();
   if (!s) return fail(409, 'already_decided');
   const t = await env.DB.prepare('SELECT * FROM tasks WHERE id = ?').bind(s.task_id).first();
   if (result === 'accept') {
-    const by = await env.DB.prepare('SELECT display_name FROM volunteers WHERE id = ?').bind(s.volunteer_id).first();
+    const by = await env.DB.prepare('SELECT display_name FROM contributors WHERE id = ?').bind(s.contributor_id).first();
     await env.DB.batch([
       env.DB.prepare("UPDATE tasks SET status = 'done', updated_at = ? WHERE id = ?").bind(now, t.id),
       env.DB.prepare(
@@ -986,21 +986,21 @@ async function decideReview(env, me, id, body, now) {
     // "Hoàn lại": đưa việc về hàng chờ, lịch sử giữ nguyên, không xoá.
     await env.DB.prepare("UPDATE tasks SET status = 'open', updated_at = ? WHERE id = ? AND status = 'submitted'").bind(now, t.id).run();
   }
-  await checkAccuracy(env, s.volunteer_id, now);
+  await checkAccuracy(env, s.contributor_id, now);
   return json({ ok: true });
 }
 
-async function checkAccuracy(env, volunteerId, now) {
+async function checkAccuracy(env, contributorId, now) {
   const r = await env.DB.prepare(
-    `SELECT status FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned')
-       AND created_at >= COALESCE((SELECT activated_at FROM volunteers WHERE id = ?), 0) ORDER BY reviewed_at DESC LIMIT ?`)
-    .bind(volunteerId, volunteerId, LIMITS.pauseWindow).all();
+    `SELECT status FROM submissions WHERE contributor_id = ? AND status IN ('accepted','returned')
+       AND created_at >= COALESCE((SELECT activated_at FROM contributors WHERE id = ?), 0) ORDER BY reviewed_at DESC LIMIT ?`)
+    .bind(contributorId, contributorId, LIMITS.pauseWindow).all();
   if (!shouldPause(r.results.map(x => x.status === 'accepted'))) return;
-  const v = await env.DB.prepare("UPDATE volunteers SET status = 'trial', status_note = 'retake' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id")
-    .bind(volunteerId).first();
+  const v = await env.DB.prepare("UPDATE contributors SET status = 'trial', status_note = 'retake' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id")
+    .bind(contributorId).first();
   if (v) {
-    await env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'tam_dung_ty_le', ?, ?)")
-      .bind(volunteerId, `Dưới ${LIMITS.pauseBelow * 100}% trong ${LIMITS.pauseWindow} việc gần nhất`, now).run();
+    await env.DB.prepare("INSERT INTO flags (contributor_id, kind, detail, created_at) VALUES (?, 'tam_dung_ty_le', ?, ?)")
+      .bind(contributorId, `Dưới ${LIMITS.pauseBelow * 100}% trong ${LIMITS.pauseWindow} việc gần nhất`, now).run();
   }
 }
 
@@ -1008,20 +1008,20 @@ async function checkAccuracy(env, volunteerId, now) {
 
 async function overview(env, now) {
   const vols = (await env.DB.prepare(
-    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at, duyet_tu_dien, gop_tam_dung FROM volunteers ORDER BY id').all()).results;
+    'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at, duyet_tu_dien, gop_tam_dung FROM contributors ORDER BY id').all()).results;
   const decided = (await env.DB.prepare(
-    "SELECT volunteer_id, status, reviewed_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
+    "SELECT contributor_id, status, reviewed_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
   const byVol = new Map();
   for (const d of decided) {
-    if (!byVol.has(d.volunteer_id)) byVol.set(d.volunteer_id, []);
-    byVol.get(d.volunteer_id).push({ accepted: d.status === 'accepted', at: d.reviewed_at });
+    if (!byVol.has(d.contributor_id)) byVol.set(d.contributor_id, []);
+    byVol.get(d.contributor_id).push({ accepted: d.status === 'accepted', at: d.reviewed_at });
   }
-  const volunteers = vols.map(v => ({ ...v, k16: k16(byVol.get(v.id) || [], now) }));
+  const contributors = vols.map(v => ({ ...v, k16: k16(byVol.get(v.id) || [], now) }));
   const week = now - 7 * DAY_MS;
   const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).first())?.n || 0;
   const stats = {
-    volunteers_active: volunteers.filter(v => v.status === 'active').length,
-    new_this_week: volunteers.filter(v => v.created_at > week).length,
+    contributors_active: contributors.filter(v => v.status === 'active').length,
+    new_this_week: contributors.filter(v => v.created_at > week).length,
     accepted_week: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'accepted' AND reviewed_at > ?", week),
     returned_week: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'returned' AND reviewed_at > ?", week),
     pending_reviews: await q("SELECT COUNT(*) AS n FROM submissions WHERE status = 'pending'"),
@@ -1034,53 +1034,53 @@ async function overview(env, now) {
     lien_he_invited: await q('SELECT COUNT(DISTINCT email) AS n FROM lien_he WHERE invited_at IS NOT NULL'),
   };
   const flags = (await env.DB.prepare(
-    `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
+    `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN contributors v ON v.id = f.contributor_id
       WHERE f.resolved_at IS NULL ORDER BY f.created_at DESC LIMIT 100`).all()).results;
   const helpful = await helpfulSummary(env, now, 7);
   return {
     stats, flags, helpful, progress: await adminProgress(env), devices: await deviceSummary(env, now),
-    eligible: volunteers.filter(v => v.role === 'ra_soat' && v.status === 'active' && v.k16.eligible).map(v => ({ id: v.id, name: v.display_name, k16: v.k16 })),
-    volunteers,   // không có email: Quản trị không cần liên hệ riêng
+    eligible: contributors.filter(v => v.role === 'ra_soat' && v.status === 'active' && v.k16.eligible).map(v => ({ id: v.id, name: v.display_name, k16: v.k16 })),
+    contributors,   // không có email: Quản trị không cần liên hệ riêng
   };
 }
 
-async function adminVolunteer(env, me, id, body, now) {
+async function adminContributor(env, me, id, body, now) {
   const action = body.action;
-  const v = await env.DB.prepare('SELECT id, role, status, invited_by FROM volunteers WHERE id = ?').bind(id).first();
+  const v = await env.DB.prepare('SELECT id, role, status, invited_by FROM contributors WHERE id = ?').bind(id).first();
   if (!v) return fail(404, 'not_found');
   if (v.id === me.id && action !== 'allow_invite') return fail(400, 'not_self');
   const set = (sql, ...b) => env.DB.prepare(sql).bind(...b).run();
   switch (action) {
-    case 'promote': await set("UPDATE volunteers SET role = 'kiem_duyet' WHERE id = ? AND role = 'ra_soat'", id); break;
-    case 'demote': await set("UPDATE volunteers SET role = 'ra_soat' WHERE id = ? AND role = 'kiem_duyet'", id); break;
-    case 'make_admin': await set("UPDATE volunteers SET role = 'quan_tri' WHERE id = ? AND status = 'active'", id); break;
-    case 'pause': await set("UPDATE volunteers SET status = 'paused', status_note = ? WHERE id = ? AND status IN ('active','trial')", clip(body.reason, 200), id); break;
-    case 'unpause': await set("UPDATE volunteers SET status = 'active', status_note = NULL, activated_at = COALESCE(activated_at, ?) WHERE id = ? AND status = 'paused'", now, id); break;
-    case 'allow_invite': await set('UPDATE volunteers SET can_invite = 1 WHERE id = ?', id); break;
-    case 'stop_invite': await set('UPDATE volunteers SET can_invite = 0 WHERE id = ?', id); break;
-    case 'lock': await lockVolunteer(env, v, body.reason, now); break;
-    case 'grant_dict': await set("UPDATE volunteers SET duyet_tu_dien = 1 WHERE id = ? AND status = 'active'", id); break;
-    case 'revoke_dict': await set('UPDATE volunteers SET duyet_tu_dien = 0 WHERE id = ?', id); break;
-    case 'unpause_gop': await set('UPDATE volunteers SET gop_tam_dung = 0 WHERE id = ?', id); break;
+    case 'promote': await set("UPDATE contributors SET role = 'kiem_duyet' WHERE id = ? AND role = 'ra_soat'", id); break;
+    case 'demote': await set("UPDATE contributors SET role = 'ra_soat' WHERE id = ? AND role = 'kiem_duyet'", id); break;
+    case 'make_admin': await set("UPDATE contributors SET role = 'quan_tri' WHERE id = ? AND status = 'active'", id); break;
+    case 'pause': await set("UPDATE contributors SET status = 'paused', status_note = ? WHERE id = ? AND status IN ('active','trial')", clip(body.reason, 200), id); break;
+    case 'unpause': await set("UPDATE contributors SET status = 'active', status_note = NULL, activated_at = COALESCE(activated_at, ?) WHERE id = ? AND status = 'paused'", now, id); break;
+    case 'allow_invite': await set('UPDATE contributors SET can_invite = 1 WHERE id = ?', id); break;
+    case 'stop_invite': await set('UPDATE contributors SET can_invite = 0 WHERE id = ?', id); break;
+    case 'lock': await lockContributor(env, v, body.reason, now); break;
+    case 'grant_dict': await set("UPDATE contributors SET duyet_tu_dien = 1 WHERE id = ? AND status = 'active'", id); break;
+    case 'revoke_dict': await set('UPDATE contributors SET duyet_tu_dien = 0 WHERE id = ?', id); break;
+    case 'unpause_gop': await set('UPDATE contributors SET gop_tam_dung = 0 WHERE id = ?', id); break;
     default: return fail(400, 'bad_action');
   }
   return json({ ok: true });
 }
 
 // Khoá (không xoá): huỷ mọi phiên và mã đăng nhập, xoá email; giữ tên hiển thị và lịch sử đã công khai.
-async function lockVolunteer(env, v, reason, now) {
+async function lockContributor(env, v, reason, now) {
   const r = ['yeu_cau', 'pha_hoai', 'khac'].includes(reason) ? reason : 'khac';
   // Làm hỏng có chủ ý: giữ mã băm email và cách đăng nhập bằng hãng (vốn đã là mã băm) để không đăng ký lại được.
   const vandal = r === 'pha_hoai';
-  const had = vandal ? await env.DB.prepare('SELECT email FROM volunteers WHERE id = ?').bind(v.id).first() : null;
+  const had = vandal ? await env.DB.prepare('SELECT email FROM contributors WHERE id = ?').bind(v.id).first() : null;
   const block = had && had.email
     ? [env.DB.prepare('INSERT OR IGNORE INTO blocked_emails (email_hash, created_at) VALUES (?, ?)').bind(await blockKey(env, had.email), now)] : [];
   await env.DB.batch([
     ...block,
-    env.DB.prepare("UPDATE volunteers SET status = 'locked', email = NULL, lock_reason = ?, locked_at = ?, can_invite = 0 WHERE id = ?").bind(r, now, v.id),
-    env.DB.prepare('DELETE FROM sessions WHERE volunteer_id = ?').bind(v.id),
-    env.DB.prepare('DELETE FROM login_tokens WHERE volunteer_id = ?').bind(v.id),
-    ...(vandal ? [] : [env.DB.prepare('DELETE FROM identities WHERE volunteer_id = ?').bind(v.id)]),
+    env.DB.prepare("UPDATE contributors SET status = 'locked', email = NULL, lock_reason = ?, locked_at = ?, can_invite = 0 WHERE id = ?").bind(r, now, v.id),
+    env.DB.prepare('DELETE FROM sessions WHERE contributor_id = ?').bind(v.id),
+    env.DB.prepare('DELETE FROM login_tokens WHERE contributor_id = ?').bind(v.id),
+    ...(vandal ? [] : [env.DB.prepare('DELETE FROM identities WHERE contributor_id = ?').bind(v.id)]),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed'").bind(now, v.id),
     env.DB.prepare('UPDATE invites SET expires_at = ? WHERE created_by = ? AND used_by IS NULL').bind(now, v.id),
   ]);
@@ -1090,13 +1090,13 @@ async function lockVolunteer(env, v, reason, now) {
     const inviter = v.invited_by;
     await env.DB.batch([
       // Quản trị không bị dừng quyền mời (Quản trị tự xem lại); chỉ áp cho người kiểm duyệt.
-      env.DB.prepare("UPDATE volunteers SET can_invite = 0 WHERE id = ? AND role != 'quan_tri'").bind(inviter),
-      env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'dung_quyen_moi', 'Người được mời bị khoá vì làm hỏng có chủ ý', ?)").bind(inviter, now),
+      env.DB.prepare("UPDATE contributors SET can_invite = 0 WHERE id = ? AND role != 'quan_tri'").bind(inviter),
+      env.DB.prepare("INSERT INTO flags (contributor_id, kind, detail, created_at) VALUES (?, 'dung_quyen_moi', 'Người được mời bị khoá vì làm hỏng có chủ ý', ?)").bind(inviter, now),
     ]);
-    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM volunteers WHERE invited_by = ? AND status = 'locked' AND lock_reason = 'pha_hoai'").bind(inviter).first();
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM contributors WHERE invited_by = ? AND status = 'locked' AND lock_reason = 'pha_hoai'").bind(inviter).first();
     if ((n?.n || 0) >= LIMITS.lockedInviteesPause) {
-      const p = await env.DB.prepare("UPDATE volunteers SET status = 'paused', status_note = 'nguoi_moi_bi_khoa' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id").bind(inviter).first();
-      if (p) await env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'nguoi_moi_bi_khoa', ?, ?)")
+      const p = await env.DB.prepare("UPDATE contributors SET status = 'paused', status_note = 'nguoi_moi_bi_khoa' WHERE id = ? AND status = 'active' AND role != 'quan_tri' RETURNING id").bind(inviter).first();
+      if (p) await env.DB.prepare("INSERT INTO flags (contributor_id, kind, detail, created_at) VALUES (?, 'nguoi_moi_bi_khoa', ?, ?)")
         .bind(inviter, `${n.n} người được mời bị khoá vì làm hỏng có chủ ý`, now).run();
     }
   }
@@ -1135,7 +1135,7 @@ export function digestText(o) {
   const rate = s.accepted_week + s.returned_week ? Math.round(100 * s.accepted_week / (s.accepted_week + s.returned_week)) + '%' : '—';
   const lines = [
     'DhammaPāṭha — tóm tắt tuần', '',
-    `Người góp sức đang làm: ${s.volunteers_active} (mới trong tuần: ${s.new_this_week})`,
+    `Người góp sức đang làm: ${s.contributors_active} (mới trong tuần: ${s.new_this_week})`,
     `Việc được giữ trong tuần: ${s.accepted_week}; hoàn lại: ${s.returned_week}; tỷ lệ giữ: ${rate}`,
     `Chờ kiểm lượt hai: ${s.pending_reviews}`,
     `Hàng việc: ${s.tasks_done} xong, ${s.tasks_open} còn lại`, '',
@@ -1145,14 +1145,14 @@ export function digestText(o) {
     ...(o.flags.length ? o.flags.map(f => `- ${f.display_name || '?'}: ${f.detail || f.kind}`) : ['- (không có)']),
     '', 'Nút "Có giúp ích không?" trong tuần (có / không):',
     ...((o.helpful || []).length ? o.helpful.slice(0, 10).map(h => `- ${h.page}: ${h.yes} / ${h.no}`) : ['- (chưa có lượt bấm)']),
-    '', 'Xem và quyết ở: https://dhammaware.org/dpt/tinh-nguyen/#quan-tri',
+    '', 'Xem và quyết ở: https://dhammaware.org/dpt/contribute/#quan-tri',
   ];
   return lines.join('\n');
 }
 
 async function weeklyDigest(env, now) {
   const o = await overview(env, now);
-  const admins = (await env.DB.prepare("SELECT email FROM volunteers WHERE role = 'quan_tri' AND status = 'active' AND email IS NOT NULL").all()).results;
+  const admins = (await env.DB.prepare("SELECT email FROM contributors WHERE role = 'quan_tri' AND status = 'active' AND email IS NOT NULL").all()).results;
   const text = digestText(o);
   for (const a of admins) {
     try { await sendMail(env, a.email, 'DhammaPāṭha: tóm tắt tuần', text); } catch (e) { console.log('digest_mail_failed'); }

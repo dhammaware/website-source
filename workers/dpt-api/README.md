@@ -4,13 +4,13 @@
 
 Một Cloudflare Worker nhỏ cùng cơ sở dữ liệu D1. Worker chỉ chạy ở `dhammaware.org/api/dpt/*`. Trên cùng một tên miền, route của Worker được ưu tiên hơn Custom Domain của dự án website, nên trang web không bị đụng tới. Mọi dịch vụ dùng đều nằm trong gói miễn phí: Workers, D1, Turnstile, Brevo.
 
-- Trang dùng: `/dpt/tinh-nguyen/` (`dpt/tinh-nguyen/index.html`, `assets/dpt-tnv.js`, `assets/dpt-tnv.css`).
+- Trang dùng: `/dpt/contribute/` (`dpt/contribute/index.html`, `assets/dpt-tnv.js`, `assets/dpt-tnv.css`).
 - Hàng việc dựng từ chính các trang `/dpt/<bài>/` bằng `tools/dpt_tasks.py`.
 - Đính chính đã chấp nhận được kéo về `data/dpt/dinh-chinh/` qua `.github/workflows/dpt-dinh-chinh.yml`. Việc này không cần khoá bí mật nào.
 - Tài liệu: `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3` và `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2` (Project DhammaWare).
 
 ## Dữ liệu
-Bảng `volunteers` chỉ giữ tên hiển thị và email. Không có mật khẩu. Mã đăng nhập và phiên đăng nhập chỉ lưu bản băm. Khoá đếm số lần thử là bản băm HMAC và tự xoá sau 2 ngày.
+Bảng `contributors` chỉ giữ tên hiển thị và email. Không có mật khẩu. Mã đăng nhập và phiên đăng nhập chỉ lưu bản băm. Khoá đếm số lần thử là bản băm HMAC và tự xoá sau 2 ngày.
 
 Khi khoá một tài khoản, email bị xoá; tên trong lịch sử công khai vẫn giữ.
 
@@ -32,10 +32,10 @@ Khi khoá một tài khoản, email bị xoá; tên trong lịch sử công khai
    - `RATE_PEPPER`: một chuỗi ngẫu nhiên dài, tự đặt, không cần nhớ.
 5. **Quản trị đầu tiên:** D1 → `dpt` → Console, dán một dòng:
    ```sql
-   INSERT INTO volunteers (display_name, email, role, status, created_at, activated_at) VALUES ('Quản trị 1', 'EMAIL-CỦA-SƯ', 'quan_tri', 'active', unixepoch()*1000, unixepoch()*1000);
+   INSERT INTO contributors (display_name, email, role, status, created_at, activated_at) VALUES ('Quản trị 1', 'EMAIL-CỦA-SƯ', 'quan_tri', 'active', unixepoch()*1000, unixepoch()*1000);
    ```
    Tên hiển thị của Quản trị nên là tên chung (ví dụ "Quản trị 1"). Nếu Quản trị gửi bản sửa thì tên này hiện công khai cùng bản sửa, mà người sáng lập thì không công khai. Quản trị thứ hai làm như trên, hoặc nhận lời mời rồi được nâng lên.
-6. Mở `https://dhammaware.org/dpt/tinh-nguyen/` và đăng nhập bằng email ở bước 5.
+6. Mở `https://dhammaware.org/dpt/contribute/` và đăng nhập bằng email ở bước 5.
 
 ## Đăng nhập bằng Google, Microsoft, Yahoo, Facebook (Sư chọn 30/11/2026; Facebook thêm 01/12/2026)
 
