@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Đăng nhập bằng tài khoản Google, Microsoft, Yahoo (Sư chọn 30/11/2026, 23:01). Xem src/oidc.js.
 
--- Một người góp sức có thể có nhiều cách đăng nhập. Chỉ lưu bản băm HMAC của (hãng, mã định danh do hãng cấp);
+-- Một tình nguyện viên có thể có nhiều cách đăng nhập. Chỉ lưu bản băm HMAC của (hãng, mã định danh do hãng cấp);
 -- không lưu email, tên hay ảnh từ hãng. Khoá tài khoản thì xoá các dòng này.
 CREATE TABLE identities (
   id_hash       TEXT PRIMARY KEY,

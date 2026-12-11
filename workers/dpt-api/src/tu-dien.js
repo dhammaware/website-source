@@ -126,10 +126,10 @@ export async function loadDict(env, now) {
 // ---------- Máy chủ ----------
 
 async function keptCount(env, id) {
-  return (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE contributor_id = ? AND status = 'accepted'").bind(id).first())?.n || 0;
+  return (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status = 'accepted'").bind(id).first())?.n || 0;
 }
 async function todayGop(env, id, now) {
-  return (await env.DB.prepare('SELECT COUNT(*) AS n FROM tu_dien_de_xuat WHERE contributor_id = ? AND created_at >= ?')
+  return (await env.DB.prepare('SELECT COUNT(*) AS n FROM tu_dien_de_xuat WHERE volunteer_id = ? AND created_at >= ?')
     .bind(id, vnDayStart(now)).first())?.n || 0;
 }
 
@@ -153,11 +153,11 @@ export async function gop(env, me, body, now) {
 
   // Trùng một đề xuất đang chờ (cùng chữ, cùng Pāli, cùng việc) thì chỉ cộng "người cùng ý".
   const same = await env.DB.prepare(
-    "SELECT id, contributor_id FROM tu_dien_de_xuat WHERE status = 'cho' AND viet_key = ? AND viec = ? AND IFNULL(pali, '') = ? LIMIT 1")
+    "SELECT id, volunteer_id FROM tu_dien_de_xuat WHERE status = 'cho' AND viet_key = ? AND viec = ? AND IFNULL(pali, '') = ? LIMIT 1")
     .bind(key, viec, pali || '').first();
   if (same) {
-    if (same.contributor_id !== me.id) {
-      await env.DB.prepare('INSERT OR IGNORE INTO tu_dien_cung_y (de_xuat_id, contributor_id, created_at) VALUES (?, ?, ?)').bind(same.id, me.id, now).run();
+    if (same.volunteer_id !== me.id) {
+      await env.DB.prepare('INSERT OR IGNORE INTO tu_dien_cung_y (de_xuat_id, volunteer_id, created_at) VALUES (?, ?, ?)').bind(same.id, me.id, now).run();
     }
     return json({ ok: true, id: same.id, merged: true });
   }
@@ -174,7 +174,7 @@ export async function gop(env, me, body, now) {
     "SELECT review_note FROM tu_dien_de_xuat WHERE status = 'khong' AND viet_key = ? AND viec = ? AND IFNULL(pali, '') = ? ORDER BY reviewed_at DESC LIMIT 1")
     .bind(key, viec, pali || '').first();
   const row = await env.DB.prepare(
-    `INSERT INTO tu_dien_de_xuat (viet, viet_key, pali, loai, viec, sutta, row_no, note, kiem, contributor_id, created_at)
+    `INSERT INTO tu_dien_de_xuat (viet, viet_key, pali, loai, viec, sutta, row_no, note, kiem, volunteer_id, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`)
     .bind(v.viet, key, pali, loai, viec, sutta, rowNo, note, JSON.stringify(kiem), me.id, now).first();
   return json({ ok: true, id: row.id, kiem, truoc: before ? (before.review_note || '') : null });
@@ -187,7 +187,7 @@ export async function cuaToi(env, me, now) {
             d.review_note, d.created_at, d.reviewed_at,
             (SELECT COUNT(*) FROM tu_dien_cung_y c WHERE c.de_xuat_id = d.id) AS cung_y,
             (SELECT t.row_label FROM tasks t WHERE t.sutta = d.sutta AND t.row_no = d.row_no) AS row_label
-       FROM tu_dien_de_xuat d WHERE d.contributor_id = ? ORDER BY d.created_at DESC LIMIT 50`).bind(me.id).all()).results;
+       FROM tu_dien_de_xuat d WHERE d.volunteer_id = ? ORDER BY d.created_at DESC LIMIT 50`).bind(me.id).all()).results;
   const cap = dailyGopCap(await keptCount(env, me.id));
   return json({ ok: true, items, cap, left: Math.max(0, cap - await todayGop(env, me.id, now)), paused: !!me.gop_tam_dung });
 }
@@ -200,14 +200,14 @@ export async function hangCho(env, me, body, now) {
     : loc === 'qt' ? "d.status = 'cho' AND d.kiem LIKE '%\"can_qt\":true%' AND ? >= 0" : "d.status = 'cho' AND ? >= 0";
   const items = (await env.DB.prepare(
     `SELECT d.id, d.viet, d.pali, d.loai, d.viec, d.sutta, d.row_no, d.note, d.kiem, d.status, d.trang_thai_nhan, d.pali_nhan,
-            d.review_note, d.created_at, d.reviewed_at, d.contributor_id, v.display_name AS by_name,
+            d.review_note, d.created_at, d.reviewed_at, d.volunteer_id, v.display_name AS by_name,
             (SELECT COUNT(*) FROM tu_dien_cung_y c WHERE c.de_xuat_id = d.id) AS cung_y,
-            (SELECT GROUP_CONCAT(v2.display_name, ', ') FROM tu_dien_cung_y c JOIN contributors v2 ON v2.id = c.contributor_id WHERE c.de_xuat_id = d.id) AS cung_y_names,
+            (SELECT GROUP_CONCAT(v2.display_name, ', ') FROM tu_dien_cung_y c JOIN volunteers v2 ON v2.id = c.volunteer_id WHERE c.de_xuat_id = d.id) AS cung_y_names,
             t.pali AS row_pali, t.vi AS row_vi, t.row_label
-       FROM tu_dien_de_xuat d JOIN contributors v ON v.id = d.contributor_id
+       FROM tu_dien_de_xuat d JOIN volunteers v ON v.id = d.volunteer_id
        LEFT JOIN tasks t ON t.sutta = d.sutta AND t.row_no = d.row_no
       WHERE ${where} ORDER BY cung_y DESC, d.created_at LIMIT 100`).bind(now - 30 * DAY_MS).all()).results;
-  for (const it of items) { it.kiem = it.kiem ? JSON.parse(it.kiem) : null; it.mine = it.contributor_id === me.id; delete it.contributor_id; }
+  for (const it of items) { it.kiem = it.kiem ? JSON.parse(it.kiem) : null; it.mine = it.volunteer_id === me.id; delete it.volunteer_id; }
   const count = async (sql) => (await env.DB.prepare(sql).first())?.n || 0;
   const counts = {
     cho: await count("SELECT COUNT(*) AS n FROM tu_dien_de_xuat WHERE status = 'cho'"),
@@ -221,7 +221,7 @@ export async function xet(env, me, id, body, now) {
   if (!canReviewDict(me)) return fail(403, 'dict_reviewer_only');
   const d = await env.DB.prepare("SELECT * FROM tu_dien_de_xuat WHERE id = ? AND status = 'cho'").bind(id).first();
   if (!d) return fail(409, 'already_decided');
-  if (d.contributor_id === me.id) return fail(403, 'not_own');
+  if (d.volunteer_id === me.id) return fail(403, 'not_own');
   const isAdmin = me.role === 'quan_tri';
   const note = clip(body.note, 300);
   if (body.result === 'khong') {
@@ -241,18 +241,18 @@ export async function xet(env, me, id, body, now) {
               review_note = ?, reviewed_at = ? WHERE id = ? AND status = 'cho'`)
       .bind(tt, pali, loai, me.id, isAdmin ? 1 : 0, note, now, id).run();
   } else return fail(400, 'bad_result');
-  await checkGop(env, d.contributor_id, now);
+  await checkGop(env, d.volunteer_id, now);
   return json({ ok: true });
 }
 
-async function checkGop(env, contributorId, now) {
+async function checkGop(env, volunteerId, now) {
   const r = (await env.DB.prepare(
-    "SELECT status FROM tu_dien_de_xuat WHERE contributor_id = ? AND status IN ('nhan','khong') ORDER BY reviewed_at DESC LIMIT ?")
-    .bind(contributorId, TD_LIMITS.pauseWindow).all()).results;
+    "SELECT status FROM tu_dien_de_xuat WHERE volunteer_id = ? AND status IN ('nhan','khong') ORDER BY reviewed_at DESC LIMIT ?")
+    .bind(volunteerId, TD_LIMITS.pauseWindow).all()).results;
   if (!shouldPauseGop(r.map(x => x.status === 'nhan'))) return;
-  const v = await env.DB.prepare("UPDATE contributors SET gop_tam_dung = 1 WHERE id = ? AND gop_tam_dung = 0 AND role != 'quan_tri' RETURNING id").bind(contributorId).first();
-  if (v) await env.DB.prepare("INSERT INTO flags (contributor_id, kind, detail, created_at) VALUES (?, 'gop_tam_dung', ?, ?)")
-    .bind(contributorId, `Góp từ điển: dưới ${TD_LIMITS.pauseBelow * 100}% được nhận trong ${TD_LIMITS.pauseWindow} đề xuất gần nhất`, now).run();
+  const v = await env.DB.prepare("UPDATE volunteers SET gop_tam_dung = 1 WHERE id = ? AND gop_tam_dung = 0 AND role != 'quan_tri' RETURNING id").bind(volunteerId).first();
+  if (v) await env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'gop_tam_dung', ?, ?)")
+    .bind(volunteerId, `Góp từ điển: dưới ${TD_LIMITS.pauseBelow * 100}% được nhận trong ${TD_LIMITS.pauseWindow} đề xuất gần nhất`, now).run();
 }
 
 // Đường công khai cho workflow dpt-tu-dien.yml: chỉ mục đã nhận, không tên người.

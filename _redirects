@@ -8,7 +8,3 @@
 # DhammaPāṭha: Trường Bộ không có trang mục lục riêng, nằm ngay trên /dpt/ (bộ dựng trang cũ sinh liên kết /dpt/dn/)
 /dpt/dn   /dpt/#truong-bo  301
 /dpt/dn/  /dpt/#truong-bo  301
-
-# Đổi tên đường dẫn sang tiếng Anh (Sư dặn 11/12/2026): trang người góp sức. Chuỗi truy vấn và #phần giữ nguyên (liên kết trong thư cũ vẫn dùng được).
-/dpt/tinh-nguyen   /dpt/contribute/  301
-/dpt/tinh-nguyen/  /dpt/contribute/  301
