@@ -832,7 +832,7 @@ async function saveDoubts(env, me, taskId, doubt, now) {
       .bind(taskId, me.id, w, note, now).run();
   }
 }
-// Quản trị: nghi ngờ gần nhất, kèm hàng; nghi ngờ về tách đoạn không đưa lại cho tình nguyện viên.
+// Quản trị: nghi ngờ gần nhất, kèm hàng; nghi ngờ về tách đoạn không đưa lại cho người góp sức.
 async function adminDoubts(env) {
   const rows = (await env.DB.prepare(
     `SELECT d.why, d.note, d.created_at, t.sutta, t.row_label, t.kind, v.display_name AS name

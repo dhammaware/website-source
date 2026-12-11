@@ -1,6 +1,6 @@
 <!-- SPDX-FileCopyrightText: 2026 Ujudhammo
      SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
-# dpt-api — tài khoản tình nguyện viên DhammaPāṭha
+# dpt-api — tài khoản người góp sức DhammaPāṭha
 
 Một Cloudflare Worker nhỏ cùng cơ sở dữ liệu D1. Worker chỉ chạy ở `dhammaware.org/api/dpt/*`. Trên cùng một tên miền, route của Worker được ưu tiên hơn Custom Domain của dự án website, nên trang web không bị đụng tới. Mọi dịch vụ dùng đều nằm trong gói miễn phí: Workers, D1, Turnstile, Brevo.
 
