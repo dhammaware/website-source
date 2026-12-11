@@ -21,12 +21,12 @@ export async function myHistory(env, me, body, now) {
             t.sutta, t.row_no, t.row_label, t.vi AS old,
             (SELECT COUNT(*) FROM tasks t2 WHERE t2.sutta = t.sutta) AS total
        FROM submissions s JOIN tasks t ON t.id = s.task_id
-      WHERE s.volunteer_id = ? AND s.created_at >= ? ORDER BY s.created_at DESC LIMIT ?`).bind(me.id, since, HIST_MAX).all()).results;
+      WHERE s.contributor_id = ? AND s.created_at >= ? ORDER BY s.created_at DESC LIMIT ?`).bind(me.id, since, HIST_MAX).all()).results;
   const lech = (await env.DB.prepare(
     `SELECT g.id, g.kieu, g.pali_ids, g.trang_thai, g.created_at, t.sutta, t.row_no, t.row_label,
             (SELECT COUNT(*) FROM tasks t2 WHERE t2.sutta = t.sutta) AS total
        FROM ghep_loi g JOIN tasks t ON t.id = g.task_id
-      WHERE g.volunteer_id = ? AND g.created_at >= ? ORDER BY g.created_at DESC LIMIT ?`).bind(me.id, since, HIST_MAX).all()).results;
+      WHERE g.contributor_id = ? AND g.created_at >= ? ORDER BY g.created_at DESC LIMIT ?`).bind(me.id, since, HIST_MAX).all()).results;
   const items = [];
   for (const s of subs) {
     const changed = s.decision === 'change';
@@ -45,8 +45,8 @@ export async function myHistory(env, me, body, now) {
   const c = await env.DB.prepare(
     `SELECT COUNT(*) AS sent, SUM(s.status = 'accepted') AS kept, SUM(s.status = 'pending') AS pending, SUM(s.status = 'returned') AS returned,
             SUM(s.decision = 'change') AS sua, SUM(s.decision = 'keep') AS dong_y, COUNT(DISTINCT t.sutta) AS suttas
-       FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.volunteer_id = ? AND s.created_at >= ?`).bind(me.id, since).first();
-  const l = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE volunteer_id = ? AND created_at >= ?').bind(me.id, since).first();
+       FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.contributor_id = ? AND s.created_at >= ?`).bind(me.id, since).first();
+  const l = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE contributor_id = ? AND created_at >= ?').bind(me.id, since).first();
   return json({ ok: true, days, truncated, name: me.display_name,
     summary: { sent: c?.sent || 0, kept: c?.kept || 0, pending: c?.pending || 0, returned: c?.returned || 0,
       sua: c?.sua || 0, dong_y: c?.dong_y || 0, lech: l?.n || 0, suttas: c?.suttas || 0 },

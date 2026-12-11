@@ -557,7 +557,7 @@ en:{
     lead:"Small, free apps for people studying Pāli and the Buddhist texts. Every text names its source.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux · no ads",
     searchBtn:"Search suttas and entries", searchTip:"Opens the search box. It searches on your own device and sends what you type nowhere. Shortcut: / or Ctrl+K.",
-    dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
+    dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Contributors proofread the Pāli words and proper names in the Vietnamese text.",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
@@ -1221,7 +1221,7 @@ function vPortal(){
       <p>${esc(p.dptD)}</p>
       <ul class="nk">${nk}<li class="tot"><span>${esc(p.total)}</span><span class="n" id="nk-total"></span></li></ul>
       <div class="hrow hlinks"><a href="/dpt/">${esc(p.readDpt)} ›</a>${vnOnly ? `<a href="/dpt/huong-dan/">${esc(p.dptGuideL)}</a>${SITE.dptInvite ? `<a href="/dpt/thu-moi/">${esc(p.dptInviteL)}</a>` : ""}` : ""}</div>
-      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/tinh-nguyen/#dang-ky" data-s="new"><span>${esc(t.dptJoin)}</span></a>${infoBtn(t.dptJoinTip)}</div>` : ""}
+      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/contribute/#dang-ky" data-s="new"><span>${esc(t.dptJoin)}</span></a>${infoBtn(t.dptJoinTip)}</div>` : ""}
     </section>
 
     <section class="hsec" id="s-sadda">
@@ -1907,7 +1907,7 @@ function render(keepScroll){
   $("#foot").innerHTML = `
     <div class="f-mark" aria-hidden="true"></div>
     <p class="f-tag">${esc(t.foot.tag)}</p>
-    <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download], ["/dpt/tinh-nguyen/", t.contribLogin]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
+    <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download], ["/dpt/contribute/", t.contribLogin]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
     <div class="f-icons">${fic.map(([h, n, svg]) => `<a href="${esc(h)}" title="${esc(n)}" aria-label="${esc(n)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${svg}</a>`).join("")}</div>
     <div class="f-fine">Copyright © 2026 Ujudhammo</div>`;
   sadWod(); dptStats();
@@ -1950,8 +1950,8 @@ window.addEventListener("storage", e => { if(e.key === "dpt-auth" && !(e.oldValu
 async function showJoin(){
   const w = document.getElementById("pjin"); if(!w) return;
   const st = await joinState(), a = w.querySelector(".pjin-btn"), tip = w.querySelector(".pj-tip"), sp = a.querySelector("span");
-  if(st === "active"){ a.href = "/dpt/tinh-nguyen/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
-  else if(st === "trial"){ a.href = "/dpt/tinh-nguyen/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
+  if(st === "active"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
+  else if(st === "trial"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
 }
 (function joinTip(){
   document.addEventListener("click", e => {

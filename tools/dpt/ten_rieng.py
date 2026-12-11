@@ -24,14 +24,14 @@ import fix_words as F
 
 COLS = ["viet", "pali", "loai", "trang_thai", "so_lan", "bai", "nguon", "ghi_chu"]
 KEEP = ("duyet", "di-ban", "giu", "theo-bai")
-KEEP_SRC = ("su", "gop")   # su: Sư sửa tay; gop: tình nguyện viên góp, đã duyệt (tools/dpt/tu_dien_nhap.py)
+KEEP_SRC = ("su", "gop")   # su: Sư sửa tay; gop: người góp sức góp, đã duyệt (tools/dpt/tu_dien_nhap.py)
 NOI = ("vana", "vane", "nagara", "gāma", "gama", "pabbata", "kūṭa", "kuta", "pura", "nadī", "nadi", "ārāma",
        "arama", "pokkharaṇī", "guhā", "dīpa", "nigama", "kaṭṭha", "tittha", "sālā", "vatī", "vatthī", "vatthi",
        "rājagaha", "kosala", "magadha", "kāsi", "vajjī", "malla", "aṅga", "kuru", "avanti", "ceti", "gandhāra")
 HEAD = ("# Từ điển tên riêng, địa danh cho bộ rà chữ DhammaPāṭha (tools/dpt/fix_words.py). Máy dựng bằng tools/dpt/ten_rieng.py.\n"
         "# trang_thai: duyet = Sư duyệt, sửa ở mọi bài | may = máy có bằng chứng chắc, sửa ở mọi bài | "
         "theo-bai = sửa theo gốc chữ Pāli của chính từng bài | cho = gợi ý, chỉ đánh dấu | di-ban = dị bản của ấn bản khác, chỉ đánh dấu | giu = không đụng\n"
-        "# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su | gop (tình nguyện viên góp, đã duyệt).\n")
+        "# loai: nguoi | noi | khac (máy chỉ đoán noi theo đuôi chữ; Sư sửa được). nguon: may | su | gop (người góp sức góp, đã duyệt).\n")
 
 def guess_loai(p):
     p = p.lower()

@@ -4,7 +4,7 @@
 """Mở các trang đọc /dpt/ cho máy tìm kiếm (Sư duyệt 01/12/2026: "Mở link công khai").
 
 Thay dòng noindex bằng thẻ của seo_meta.py trên các trang đã có (kể cả Trường Bộ, vốn không dựng lại).
-Trang người góp sức /dpt/tinh-nguyen/ giữ noindex. Chạy lại không đổi gì (đã có thẻ thì bỏ qua).
+Trang người góp sức /dpt/contribute/ giữ noindex. Chạy lại không đổi gì (đã có thẻ thì bỏ qua).
 Dùng: python3 tools/dpt/open_index.py [gốc kho]
 """
 import pathlib, re, sys
@@ -18,7 +18,7 @@ def main(root):
     n = 0
     for f in sorted(pathlib.Path(root, "dpt").glob("**/index.html")):
         rel = f.relative_to(root).as_posix()
-        if rel.startswith("dpt/tinh-nguyen/") or NOIDX not in (s := f.read_text("utf-8")):
+        if rel.startswith("dpt/contribute/") or NOIDX not in (s := f.read_text("utf-8")):
             continue
         title = re.search(r"<title>([^<]*)</title>", s).group(1)
         canon = re.search(r'<link rel="canonical" href="https://dhammaware\.org([^"]+)">\n', s)
