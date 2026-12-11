@@ -150,7 +150,7 @@
         b5: 'Lượt tải bộ cài · 30 ngày', h5: 'Đếm khi tải tệp từ dhammaware.org/download/dhammakey/.',
         cu: 'Bản cũ (chưa gửi loại máy)', none: 'Chưa có số liệu.',
         why: { tuan: 'Kiểm tra hằng tuần', ngay: 'Kiểm tra khi mở máy', tay: 'Người dùng bấm kiểm tra', '': 'Kiểm tra (bản cũ)' }, tai: 'Tải bộ cài' },
-      st: { volunteers_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại', tu_dien_cho: 'Đề xuất từ điển chờ duyệt' },
+      st: { contributors_active: 'Đang làm', new_this_week: 'Mới trong tuần', accepted_week: 'Giữ trong tuần', returned_week: 'Hoàn lại trong tuần', pending_reviews: 'Chờ kiểm lượt hai', tasks_done: 'Việc xong', tasks_open: 'Việc còn lại', tu_dien_cho: 'Đề xuất từ điển chờ duyệt' },
       who: (u) => `${u.name} · ${({ ra_soat: 'người rà soát', kiem_duyet: 'người kiểm duyệt', quan_tri: 'quản trị' })[u.role]}`,
       roleName: { ra_soat: 'Người rà soát', kiem_duyet: 'Người kiểm duyệt', quan_tri: 'Quản trị' },
       sent: (e) => `Đã gửi thư tới ${e}. Mở thư, bấm nút trong thư là vào. Không thấy thư thì xem mục thư rác.`,
@@ -323,7 +323,7 @@
         b5: 'Installer downloads · 30 days', h5: 'Counted when a file is downloaded from dhammaware.org/download/dhammakey/.',
         cu: 'Old version (no device type)', none: 'No figures yet.',
         why: { tuan: 'Weekly check', ngay: 'Check at start-up', tay: 'User pressed check', '': 'Check (old version)' }, tai: 'Installer download' },
-      st: { volunteers_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left', tu_dien_cho: 'Dictionary suggestions waiting' },
+      st: { contributors_active: 'Active', new_this_week: 'New this week', accepted_week: 'Kept this week', returned_week: 'Sent back this week', pending_reviews: 'Awaiting second check', tasks_done: 'Tasks done', tasks_open: 'Tasks left', tu_dien_cho: 'Dictionary suggestions waiting' },
       who: (u) => `${u.name} · ${({ ra_soat: 'reviewer', kiem_duyet: 'checker', quan_tri: 'admin' })[u.role]}`,
       roleName: { ra_soat: 'Reviewer', kiem_duyet: 'Checker', quan_tri: 'Admin' },
       sent: (e) => `A message has been sent to ${e}. Open it and press the button to come in. If it is not there, check spam.`,
@@ -445,7 +445,7 @@
     }
     if (path === '/reviews/next') return ok({ review: null });
     if (path === '/admin/overview') return ok({
-      stats: { volunteers_active: 2, new_this_week: 1, accepted_week: 29, returned_week: 1, pending_reviews: 6, tasks_done: 45, tasks_open: 261 }, eligible: [], flags: [], volunteers: [],
+      stats: { contributors_active: 2, new_this_week: 1, accepted_week: 29, returned_week: 1, pending_reviews: 6, tasks_done: 45, tasks_open: 261 }, eligible: [], flags: [], contributors: [],
       progress: { people: [{ id: 1, name: 'Tịnh Minh', focus: D.focus, sent: 22, kept: 20, last_at: now - H, last_sutta: 'mn10', last_row: '7.3' },
         { id: 2, name: 'Diệu Hạnh', focus: null, sent: 9, kept: 9, last_at: now - 48 * H, last_sutta: 'dn1', last_row: '1.12' }],
       suttas: [{ sutta: 'mn10', total: DEMO_TOTAL.mn10, done: 31, pending: 6 }, { sutta: 'dn1', total: DEMO_TOTAL.dn1, done: 14, pending: 0 }] },
@@ -1516,7 +1516,7 @@
     b.addEventListener('click', fn); return b;
   }
   async function act(id, action, reason) {
-    try { await api(`/admin/volunteers/${id}`, { action, reason }); loadAdmin(); } catch (e) { say(errText(e.message), true); }
+    try { await api(`/admin/contributors/${id}`, { action, reason }); loadAdmin(); } catch (e) { say(errText(e.message), true); }
   }
   // ---- Máy dùng DhammaKey (Sư duyệt mẫu 04/12/2026): đọc mục devices của /admin/overview; chữ đưa vào bằng textContent ----
   const OSN = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
@@ -1644,7 +1644,7 @@
     const st = $('adm-stats'); st.replaceChildren();
     for (const [k, label] of Object.entries(L().st)) { const li = document.createElement('li'); setText(li, `${label}: ${d.stats[k]}`); st.append(li); }
     renderDevices(d.devices);
-    setText($('cnt-vol'), d.stats && d.stats.volunteers_active != null ? String(d.stats.volunteers_active) : '');
+    setText($('cnt-vol'), d.stats && d.stats.contributors_active != null ? String(d.stats.contributors_active) : '');
     setText($('cnt-dev'), d.devices ? String((d.devices.may_7_ngay || []).reduce((x, r) => x + (r.n || 0), 0)) : '');
     $('tab-dev').parentNode.hidden = !d.devices;
     let saved = 'vol'; try { saved = localStorage.getItem('dpt-adm-tab') || 'vol'; } catch (e) { /* không đọc được thì về tab đầu */ }
@@ -1675,7 +1675,7 @@
     const ps = $('adm-prog-s'); ps.replaceChildren();
     for (const x of P.suttas) { const tr = document.createElement('tr'); cell(tr, code(x.sutta)); cell(tr, `${x.done} / ${x.total}`); cell(tr, x.pending); ps.append(tr); }
     const tb = $('adm-vols'); tb.replaceChildren();
-    for (const v of d.volunteers) {
+    for (const v of d.contributors) {
       const tr = document.createElement('tr');
       const cells = [v.display_name, L().roles[v.role], L().states[v.status] + (v.can_invite ? '' : ' · ✕✉'), v.k16.kept, v.k16.decided ? Math.round(v.k16.accuracy * 100) + '%' : '—'];
       for (const c of cells) { const td = document.createElement('td'); setText(td, c); tr.append(td); }

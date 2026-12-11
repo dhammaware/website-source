@@ -1,3 +1,3 @@
 dn,mn,an,sn,kn
-# Các bộ được nạp vào hàng việc của tình nguyện viên (D1). Thứ tự Sư chốt: dn, mn, an, sn, kn.
+# Các bộ được nạp vào hàng việc của người góp sức (D1). Thứ tự Sư chốt: dn, mn, an, sn, kn.
 # 07/12/2026: chỉ còn hàng chính tả (khoảng 700 hàng), nên mở đủ các bộ không lo hạn mức ghi của D1.
