@@ -42,6 +42,12 @@ if (-not (Test-Path (Join-Path $Root "dpt\contribute\index.html"))) {
 # Dùng git grep (chắc chắn có trong máy đã clone kho); in ra dòng khớp để dễ tìm lỗi.
 $old = (& git -C $Root grep -n -i -E "(from|join|into|update)[[:space:]]+volunteers" -- "workers/dpt-api/src" 2>$null | Out-String).Trim()
 if ($old) { Write-Host $old; Fail "mã Worker còn dùng bảng 'volunteers' (các dòng ở trên); đưa lên cùng migration 0016 sẽ làm hỏng. Dừng." }
+# Công cụ cần có: Node.js (npx, npm) và sh (Git for Windows, để deploy.sh chạy được).
+foreach ($c in @("npx", "npm", "sh")) {
+  if (-not (Get-Command $c -ErrorAction SilentlyContinue)) {
+    Fail "không tìm thấy '$c'. Cài Node.js LTS (https://nodejs.org) và Git for Windows, rồi MỞ LẠI cửa sổ PowerShell."
+  }
+}
 $br = (git -C $Root rev-parse --abbrev-ref HEAD); $sha = (git -C $Root rev-parse --short HEAD)
 Say "Kho: nhánh $br, commit $sha."
 
@@ -60,7 +66,9 @@ if (-not $DryRun -and -not (Test-Path "node_modules")) {
 # ---- 1. Đăng nhập wrangler ----
 if ($DryRun) { Run "npx" @("wrangler", "whoami") }
 else {
+  $LASTEXITCODE = 0
   $out = (& npx wrangler whoami 2>&1 | Out-String)
+  if (-not $?) { Fail "wrangler whoami không chạy được: $out" }
   if ($LASTEXITCODE -ne 0) { Fail "wrangler whoami lỗi: $out" }
   if ($out -match "(?i)not authenticated") { Fail "chưa đăng nhập wrangler. Chạy 'npx wrangler login' (hoặc đặt CLOUDFLARE_API_TOKEN) rồi thử lại." }
 }
