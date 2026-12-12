@@ -48,7 +48,7 @@
   if (!main) return;
   // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Góp sức rà soát" ngay tại chỗ, không rời
   // trang. Chỉ tải dpt-lien-he.js/.css khi bấm, nên trang kinh không nặng thêm. Đã đăng nhập thì đưa thẳng vào Việc của bạn.
-  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261204z";
+  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261212b";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
@@ -65,13 +65,13 @@
       .then(function () { joinBtns.forEach(joinSet); cb(); });
   }
   function joinBtn(cls, txtActive, txtQuiz, tip) {
-    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = "/dpt/tinh-nguyen/#dang-ky"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
+    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = "/dpt/contribute/#signup"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
     b.addEventListener("click", function (ev) {
       if (b.dataset.go) { delete b.dataset.go; return; }   // bấm lại sau khi đã kiểm: để khung mở như thường
       ev.preventDefault(); ev.stopImmediatePropagation();
       var finish = function () {
-        if (joinWho) { location.href = "/dpt/tinh-nguyen/?bai=" + encodeURIComponent(suttaId()); return; }
-        if (joinSt === "trial") { location.href = "/dpt/tinh-nguyen/"; return; }   // đã đăng nhập, chưa đạt: tới bài thử
+        if (joinWho) { location.href = "/dpt/contribute/?bai=" + encodeURIComponent(suttaId()); return; }
+        if (joinSt === "trial") { location.href = "/dpt/contribute/"; return; }   // đã đăng nhập, chưa đạt: tới bài thử
         joinLoad(function () { b.dataset.go = "1"; b.click(); });
       };
       joinWhoLoad(finish);
@@ -81,7 +81,7 @@
   // Đăng nhập hay đăng xuất ở thẻ khác: hỏi lại máy chủ để nút góp sức đổi theo (không tải lại trang đang đọc).
   window.addEventListener("storage", function (ev) { if (ev.key === "dpt-auth" && joinWho !== null) { joinWho = null; joinWhoLoad(function () {}); } });
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/huong-dan/"; a.title = "Từng bước: đăng ký, làm bài thử, rà một hàng"; return a; }
+  function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/guide/"; a.title = "Từng bước: đăng ký, làm bài thử, rà một hàng"; return a; }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
 
   // 1. Ghi chú đầu trang
@@ -164,7 +164,7 @@
       var bs = seg.querySelectorAll("button"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-m") === m));
     }
     bar.appendChild(seg);
-    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/tinh-nguyen/"; bar.appendChild(join);
+    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/contribute/"; bar.appendChild(join);
     bar.appendChild(guideLink("homebtn", "Hướng dẫn"));
     // Cuối bài: khung mời tham gia; nút "Góp sức rà soát" trên đầu trang cuộn tới đây và mở khung, không đổi trang.
     var endc = el("section", "join-end"); endc.id = "tham-gia"; endc.setAttribute("data-lien-he-box", "");
@@ -172,7 +172,7 @@
     endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
     endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Rà kinh cần qua bài thử trước: 10 hàng, đúng từ 8 hàng trở lên. Làm ngay trên trình duyệt, không cần mật khẩu."));
     var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Làm bài thử để tham gia", "end"));
-    /* thư mời tạm ẩn 11/12/2026; bật lại: var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/thu-moi/"; jrow.appendChild(rl); */ jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
+    /* thư mời tạm ẩn 11/12/2026; bật lại: var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/invitation/"; jrow.appendChild(rl); */ jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
     cols.insertAdjacentElement("afterend", endc);
     join.addEventListener("click", function (ev) { ev.preventDefault(); endc.scrollIntoView({ behavior: "smooth", block: "center" }); var g = endc.querySelector(".je-go"); if (g) setTimeout(function () { g.click(); }, 350); });
     if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
@@ -196,7 +196,7 @@
       var nik = el("nav", "nik"); nik.setAttribute("aria-label", "Năm bộ Nikāya");
       (d.groups || []).forEach(function (g) {
         var a = el("a", g.key === (m[1] || "dn") ? "on" : "");
-        a.href = g.key === "dn" ? "/dpt/#truong-bo" : "/dpt/" + encodeURIComponent(g.key) + "/";  // Trường Bộ nằm ngay trên /dpt/
+        a.href = g.key === "dn" ? "/dpt/#dn" : "/dpt/" + encodeURIComponent(g.key) + "/";  // Trường Bộ nằm ngay trên /dpt/
         a.appendChild(el("b", null, g.vi)); a.appendChild(el("i", null, g.en));
         a.appendChild(el("span", null, Number(g.n).toLocaleString("vi-VN") + " bài"));
         nik.appendChild(a);
@@ -227,6 +227,16 @@
   box.addEventListener("toggle", function () {
     try { localStorage.setItem(KEY, box.open ? "open" : "closed"); } catch (err) {}
   });
+})();
+
+/* Mục lục /dpt/: mã mục cũ #truong-bo (trong các trang kinh, dấu trang đã lưu) đổi sang #dn (Sư duyệt 12/12/2026). */
+(function () {
+  function renameHash() {
+    var el = location.hash === "#truong-bo" && document.getElementById("dn");
+    if (el) { history.replaceState(null, "", location.pathname + location.search + "#dn"); el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", renameHash);
+  renameHash();
 })();
 
 /* Một ngôn ngữ mỗi lần: theo nút Tiếng Việt / English của site (.langs-switch), khoá dw-lang dùng chung. */

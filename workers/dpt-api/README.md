@@ -4,7 +4,7 @@
 
 Một Cloudflare Worker nhỏ cùng cơ sở dữ liệu D1. Worker chỉ chạy ở `dhammaware.org/api/dpt/*`. Trên cùng một tên miền, route của Worker được ưu tiên hơn Custom Domain của dự án website, nên trang web không bị đụng tới. Mọi dịch vụ dùng đều nằm trong gói miễn phí: Workers, D1, Turnstile, Brevo.
 
-- Trang dùng: `/dpt/tinh-nguyen/` (`dpt/tinh-nguyen/index.html`, `assets/dpt-tnv.js`, `assets/dpt-tnv.css`).
+- Trang dùng: `/dpt/contribute/` (`dpt/contribute/index.html`, `assets/dpt-tnv.js`, `assets/dpt-tnv.css`).
 - Hàng việc dựng từ chính các trang `/dpt/<bài>/` bằng `tools/dpt_tasks.py`.
 - Đính chính đã chấp nhận được kéo về `data/dpt/dinh-chinh/` qua `.github/workflows/dpt-dinh-chinh.yml`. Việc này không cần khoá bí mật nào.
 - Tài liệu: `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3` và `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2` (Project DhammaWare).
@@ -35,7 +35,7 @@ Khi khoá một tài khoản, email bị xoá; tên trong lịch sử công khai
    INSERT INTO volunteers (display_name, email, role, status, created_at, activated_at) VALUES ('Quản trị 1', 'EMAIL-CỦA-SƯ', 'quan_tri', 'active', unixepoch()*1000, unixepoch()*1000);
    ```
    Tên hiển thị của Quản trị nên là tên chung (ví dụ "Quản trị 1"). Nếu Quản trị gửi bản sửa thì tên này hiện công khai cùng bản sửa, mà người sáng lập thì không công khai. Quản trị thứ hai làm như trên, hoặc nhận lời mời rồi được nâng lên.
-6. Mở `https://dhammaware.org/dpt/tinh-nguyen/` và đăng nhập bằng email ở bước 5.
+6. Mở `https://dhammaware.org/dpt/contribute/` và đăng nhập bằng email ở bước 5.
 
 ## Đăng nhập bằng Google, Microsoft, Yahoo, Facebook (Sư chọn 30/11/2026; Facebook thêm 01/12/2026)
 
@@ -64,7 +64,7 @@ Lưu ý (rút từ lần đặt khoá 01/12/2026): ô Type phải chọn **Secre
 4. **Facebook** — developers.facebook.com → My Apps → Create app → mục đích "Authenticate and request data from users with Facebook
    Login" → tên "DhammaWare". Use cases → Facebook Login → Settings: "Valid OAuth Redirect URIs" gõ địa chỉ ở trên; bật "Use Strict Mode".
    Chỉ giữ quyền `public_profile` (không thêm email). App settings → Basic: Privacy Policy URL `https://dhammaware.org/privacy`,
-   User data deletion → Data deletion instructions URL `https://dhammaware.org/#bao-mat` (mục 4 "Rút lui"), App domains `dhammaware.org`,
+   User data deletion → Data deletion instructions URL `https://dhammaware.org/#privacy` (mục 4 "Rút lui"), App domains `dhammaware.org`,
    biểu tượng ứng dụng. Chuyển App Mode sang **Live**. Được `FACEBOOK_CLIENT_ID` (App ID) và `FACEBOOK_CLIENT_SECRET` (App Secret).
    Facebook không có ID token trên web: máy chủ đổi code lấy access token, hỏi Graph API `me?fields=id` kèm `appsecret_proof`,
    rồi bỏ token. Không có email nên tài khoản Facebook không tự nối với tài khoản email cũ.

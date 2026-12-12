@@ -74,7 +74,7 @@
     said.textContent = C.agree; open.textContent = C.terms;
     const h = el('p'); h.append(el('b', null, C.doc_h));
     const ol = el('ol'); C.doc.forEach((t) => ol.append(el('li', null, t)));
-    const a = el('a', null, C.full); a.href = '/#bao-mat'; a.target = '_blank'; a.rel = 'noopener';
+    const a = el('a', null, C.full); a.href = '/#privacy'; a.target = '_blank'; a.rel = 'noopener';
     const p = el('p'); p.append(a);
     sc.replaceChildren(h, ol, p);
     warn.hidden = true; status(); tip();

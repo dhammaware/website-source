@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   DhammaPāṭha · Hướng dẫn sử dụng (/dpt/huong-dan/). Dùng các biến màu của dpt.css. */
+   DhammaPāṭha · Hướng dẫn sử dụng (/dpt/guide/). Dùng các biến màu của dpt.css. */
 .hd{max-width:880px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 56px;font-family:var(--ui,Inter,system-ui,sans-serif);color:var(--ink);line-height:1.65;font-size:16px}
 .hd h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:34px;line-height:1.2;margin:8px 0 6px;color:var(--head,var(--ink))}
 .hd .sub{color:var(--muted);margin:0 0 22px}

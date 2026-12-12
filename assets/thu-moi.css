@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   Trang "Thư mời cùng làm với DhammaPāṭha" (/dpt/thu-moi/): trình bày kiểu thư Tây (Sư duyệt mẫu 02/12/2026).
+   Trang "Thư mời cùng làm với DhammaPāṭha" (/dpt/invitation/): trình bày kiểu thư Tây (Sư duyệt mẫu 02/12/2026).
    Dùng biến màu của dpt.css nên theo năm giao diện. */
 .letter-wrap{background:var(--canvas);padding:40px 16px 64px}
 /* Tờ giấy xếp một góc (Sư dặn 02/12/2026, 13:10) */
@@ -48,9 +48,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Dòng nguồn nhỏ dưới câu trích */
 .quote .src{font:13px var(--ui);color:var(--muted);margin-top:.6em}
 /* Liên kết hướng dẫn trong khung cuối thư: chữ thường như liên kết "Liên hệ", nhường sự chú ý cho nút "Tham gia ngay" */
-.cta .lh-ask a[href="/dpt/huong-dan/"]{display:inline!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font:inherit!important;color:var(--brand)!important;text-decoration:underline!important;box-shadow:none!important}
-.cta .lh-ask a[href="/dpt/huong-dan/"]::before{display:none!important}
-.cta .lh-ask a[href="/dpt/huong-dan/"]:hover{background:none!important}
+.cta .lh-ask a[href="/dpt/guide/"]{display:inline!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font:inherit!important;color:var(--brand)!important;text-decoration:underline!important;box-shadow:none!important}
+.cta .lh-ask a[href="/dpt/guide/"]::before{display:none!important}
+.cta .lh-ask a[href="/dpt/guide/"]:hover{background:none!important}
 
 /* Ký hiệu trích từ văn bản gốc (... pe ..., (như trên)): khác nhẹ với mạch văn, dịu mắt ở cả nền sáng và tối (Sư dặn 10/12/2026) */
 .letter code.ref{font:.88em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--canvas);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.05em .35em;white-space:normal;hyphens:none}

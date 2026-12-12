@@ -16,13 +16,13 @@ from load import index, pli, vi_title, translator, SRC
 from seo_meta import meta as seo_meta   # thẻ cho máy tìm kiếm (Sư mở công khai 01/12/2026)
 
 WEB, ALN, SRCMAN = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8"))
-VER = sys.argv[4] if len(sys.argv) > 4 else "20261207a"
+VER = sys.argv[4] if len(sys.argv) > 4 else "20261212b"
 esc = lambda s: html.escape(str(s), quote=True)
 SCD = os.path.join(SRC, "sc-data", "structure", "tree")
 
 # ---------- tên ----------
 COLL = [  # (khoá, tạng, tên Việt, tên Pāli, viết tắt, neo cũ ở Mục lục)
-    ("dn", "sutta", "Trường Bộ", "Dīgha Nikāya", "DN", "truong-bo"),
+    ("dn", "sutta", "Trường Bộ", "Dīgha Nikāya", "DN", "dn"),
     ("mn", "sutta", "Trung Bộ", "Majjhima Nikāya", "MN", "trung-bo"),
     ("sn", "sutta", "Tương Ưng Bộ", "Saṃyutta Nikāya", "SN", "tuong-ung-bo"),
     ("an", "sutta", "Tăng Chi Bộ", "Aṅguttara Nikāya", "AN", "tang-chi-bo"),
@@ -160,7 +160,7 @@ def head(title, canon):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261125a"></script>
+<script src="/assets/skin.js?v=20261212b"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v={VER}">
 </head>
 <body>
@@ -182,7 +182,7 @@ def topbar(crumbs):
 '''
 
 FOOT = f'''<footer class="foot"><div class="wrap">
-<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">Bảo mật & Điều khoản</a></p>
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#privacy">Bảo mật & Điều khoản</a></p>
 <p>Copyright © 2026 Ujudhammo.</p>
 </footer>
 <script src="/assets/dpt.js?v={VER}" defer></script>
@@ -277,7 +277,7 @@ def page(uid):
     nxt = f'<a href="/dpt/{order[i+1]}/">{esc(INFO[order[i+1]][0])} — {esc(INFO[order[i+1]][1])} →</a>' if i + 1 < len(order) else '<span>Bài sau</span>'
     tr = SRCMAN[uid]["translator_vi"]
     sub = " · ".join(x for x in (v, f"{cvi} ({a})") if x)
-    crumbs = [(cvi, f"/dpt/{k}/" if k != "dn" else "/dpt/#truong-bo")]
+    crumbs = [(cvi, f"/dpt/{k}/" if k != "dn" else "/dpt/#dn")]
     if len(path) > 1 and path[1] in VI_NAME: crumbs.append((VI_NAME[path[1]], f"/dpt/{k}/#{path[1]}"))
     crumbs.append((a, None))
     h = (head(f"{a} · {p}{' (' + v + ')' if v else ''} · DhammaPāṭha", f"/dpt/{uid}/") + topbar(crumbs) +
@@ -311,8 +311,8 @@ def coll_page(k):
     os.makedirs(os.path.join(WEB, "dpt", k), exist_ok=True)
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
-# Thư mời đang tạm ẩn (11/12/2026): muốn bật lại, thêm <a href="/dpt/thu-moi/">Đọc thư mời ›</a> vào dải này. Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
-INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/khoi-nguyen/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
+# Thư mời đang tạm ẩn (11/12/2026): muốn bật lại, thêm <a href="/dpt/invitation/">Đọc thư mời ›</a> vào dải này. Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
+INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/origins/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
 
 def main_index():
     secs = []

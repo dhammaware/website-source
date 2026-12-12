@@ -24,12 +24,12 @@ const site = [];
 const add = (l, kind, title, body, url, extra = "") => { if (title && url) site.push({ l, k: kind, t: title, b: (body || "").slice(0, 1800), u: url, x: extra }); };
 
 // Hỏi đáp và Giới thiệu: đọc từ trang tĩnh đã sinh (cùng một nguồn với trang người đọc thấy)
-for (const [l, f, u] of [["vi", "hoi-dap/index.html", "/hoi-dap/"], ["en", "en/faq/index.html", "/en/faq/"]]) {
+for (const [l, f, u] of [["vi", "faq/index.html", "/faq/"], ["en", "en/faq/index.html", "/en/faq/"]]) {
   const s = rd(f);
   for (const m of s.matchAll(/<details id="([^"]+)"><summary>[\s\S]*?<span class="q">([\s\S]*?)<\/span>[\s\S]*?<div class="ans">([\s\S]*?)<\/div><\/details>/g))
     add(l, "faq", txt(m[2]), txt(m[3]), `${u}#${m[1]}`);
 }
-for (const [l, f, u] of [["vi", "gioi-thieu/index.html", "/gioi-thieu/"], ["en", "en/about/index.html", "/en/about/"]]) {
+for (const [l, f, u] of [["vi", "about/index.html", "/about/"], ["en", "en/about/index.html", "/en/about/"]]) {
   const s = rd(f);
   for (const m of s.matchAll(/<section id="([^"]+)"[^>]*>\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g))
     add(l, "about", txt(m[2]), txt(m[3]), `${u}#${m[1]}`);
@@ -44,7 +44,7 @@ for (const l of ["vi", "en"]) {
   (t.legal || []).forEach(([h, blocks]) => {
     if (!h) return;
     const body = blocks.map(b => Array.isArray(b) ? b.join(" ") : (typeof b === "string" ? b : JSON.stringify(b))).join(" ");
-    add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `${l === "en" ? "/?lang=en" : "/"}#bao-mat`);
+    add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `${l === "en" ? "/?lang=en" : "/"}#privacy`);
   });
 }
 // Thành viên ở trang Tải về: Sampajañña (giới thiệu) và hướng dẫn cách dùng DhammaKey
@@ -54,15 +54,15 @@ for (const l of ["vi", "en"]) {
   const g = t.g;
   if (g) {
     const body = txt([g.lead, ...(g.h || []), g.w1Lead, g.w2Lead].filter(x => typeof x === "string").join(" "));
-    add(l, "guide", g.t, body, `${l === "en" ? "/?lang=en" : "/"}#cach-dung`, "cach dung how to use windows macos linux");
+    add(l, "guide", g.t, body, `${l === "en" ? "/?lang=en" : "/"}#usage`, "cach dung how to use windows macos linux");
   }
 }
 // Trang hướng dẫn (làm tay): mỗi tiêu đề h2 có id là một mục
-for (const [f, u, name] of [["dpt/huong-dan/index.html", "/dpt/huong-dan/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/thu-moi/index.html", "/dpt/thu-moi/", "Thư mời cùng làm DhammaPāṭha"], ["dpt/khoi-nguyen/index.html", "/dpt/khoi-nguyen/", "Khởi nguyên của DhammaPāṭha"]]) {
+for (const [f, u, name] of [["dpt/guide/index.html", "/dpt/guide/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/invitation/index.html", "/dpt/invitation/", "Thư mời cùng làm DhammaPāṭha"], ["dpt/origins/index.html", "/dpt/origins/", "Khởi nguyên của DhammaPāṭha"]]) {
   const s = rd(f); if (s.includes("noindex")) continue; // trang tạm ẩn (Thư mời) không đưa vào tìm kiếm
   const main = (s.match(/<main[\s\S]*?<\/main>/) || [s])[0];
   const parts = main.split(/(?=<h2 id=")/);
-  if (f.includes("thu-moi") || f.includes("khoi-nguyen")) add("vi", "guide", name, txt(main), u);
+  if (f.includes("/invitation/") || f.includes("/origins/")) add("vi", "guide", name, txt(main), u);
   else for (const p of parts) { const m = p.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*)/); if (m) add("vi", "guide", `${name}: ${txt(m[2])}`, txt(m[3]), `${u}#${m[1]}`); }
 }
 // Mục từ DhammaSadda đã đăng
@@ -78,14 +78,14 @@ for (const w of words) {
 // Trang chính
 const nav = [
   ["vi", "Trang chủ DhammaWare", "Cổng của hệ sinh thái: DhammaPāṭha, DhammaSadda, DhammaKey.", "/"],
-  ["vi", "Tải về DhammaKey", "Bộ gõ tiếng Việt và Pāli, bản cho Windows, macOS, Linux. Mã băm SHA-256.", "/#phan-mem"],
-  ["vi", "Hướng dẫn cài DhammaKey", "Cài trên Windows, macOS, Linux; cảnh báo hệ điều hành; kiểm SHA-256.", "/#huong-dan-cai"],
-  ["vi", "Góp ý", "Gửi góp ý, báo lỗi cho DhammaWare.", "/#gop-y"],
+  ["vi", "Tải về DhammaKey", "Bộ gõ tiếng Việt và Pāli, bản cho Windows, macOS, Linux. Mã băm SHA-256.", "/#software"],
+  ["vi", "Hướng dẫn cài DhammaKey", "Cài trên Windows, macOS, Linux; cảnh báo hệ điều hành; kiểm SHA-256.", "/#install-guide"],
+  ["vi", "Góp ý", "Gửi góp ý, báo lỗi cho DhammaWare.", "/#feedback"],
   ["vi", "DhammaPāṭha · Mục lục kinh", "Đọc song song Pāli và Việt kinh Nikāya, bản dịch Hòa thượng Thích Minh Châu.", "/dpt/"],
   ["vi", "DhammaSadda · Từ của ngày", "Mỗi ngày một từ Pāli kèm câu kinh.", "/sadda/"],
-  ["vi", "Việc cần làm · Người góp sức DhammaPāṭha", "Đăng nhập, làm bài thử, rà soát chữ trong kinh.", "/dpt/tinh-nguyen/"],
+  ["vi", "Việc cần làm · Người góp sức DhammaPāṭha", "Đăng nhập, làm bài thử, rà soát chữ trong kinh.", "/dpt/contribute/"],
   ["en", "DhammaWare home", "The portal of the ecosystem: DhammaPāṭha, DhammaSadda, DhammaKey.", "/?lang=en"],
-  ["en", "Download DhammaKey", "Input method for Vietnamese and Pāli; Windows, macOS and Linux builds; SHA-256.", "/?lang=en#phan-mem"],
+  ["en", "Download DhammaKey", "Input method for Vietnamese and Pāli; Windows, macOS and Linux builds; SHA-256.", "/?lang=en#software"],
   ["en", "DhammaPāṭha · Sutta contents", "Pāli and Vietnamese side by side for the Nikāya, translation by Venerable Thích Minh Châu.", "/dpt/"],
   ["en", "DhammaSadda · Word of the day", "One Pāli word each day with a passage from the suttas.", "/en/sadda/"],
 ];

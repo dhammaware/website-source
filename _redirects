@@ -1,10 +1,30 @@
 # Địa chỉ cố định cho Microsoft Store và người dùng
-/privacy  /#bao-mat  301
-/terms    /#bao-mat  301
+/privacy  /#privacy  301
+/terms    /#privacy  301
 
 # Ghi chú nội bộ cho Claude: không phục vụ công khai
 /CLAUDE.md  /  301
 
 # DhammaPāṭha: Trường Bộ không có trang mục lục riêng, nằm ngay trên /dpt/ (bộ dựng trang cũ sinh liên kết /dpt/dn/)
-/dpt/dn   /dpt/#truong-bo  301
-/dpt/dn/  /dpt/#truong-bo  301
+/dpt/dn   /dpt/#dn  301
+/dpt/dn/  /dpt/#dn  301
+
+# Địa chỉ đổi sang tiếng Anh (Sư duyệt 12/12/2026): địa chỉ cũ chuyển tiếp mãi, đừng xoá. ?… và #… được giữ.
+/gioi-thieu                        /about/  301
+/gioi-thieu/                       /about/  301
+/hoi-dap                           /faq/  301
+/hoi-dap/                          /faq/  301
+/huong-dan-cai/tung-buoc           /install-guide/steps/  301
+/huong-dan-cai/tung-buoc/          /install-guide/steps/  301
+/en/huong-dan-cai/tung-buoc        /en/install-guide/steps/  301
+/en/huong-dan-cai/tung-buoc/       /en/install-guide/steps/  301
+/dpt/huong-dan                     /dpt/guide/  301
+/dpt/huong-dan/                    /dpt/guide/  301
+/dpt/huong-dan/tung-buoc           /dpt/guide/steps/  301
+/dpt/huong-dan/tung-buoc/          /dpt/guide/steps/  301
+/dpt/thu-moi                       /dpt/invitation/  301
+/dpt/thu-moi/                      /dpt/invitation/  301
+/dpt/khoi-nguyen                   /dpt/origins/  301
+/dpt/khoi-nguyen/                  /dpt/origins/  301
+/dpt/tinh-nguyen                   /dpt/contribute/  301
+/dpt/tinh-nguyen/                  /dpt/contribute/  301

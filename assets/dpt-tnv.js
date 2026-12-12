@@ -490,13 +490,22 @@
     tsTokens.delete(form);
   }
 
+  // Tên mục cũ trong địa chỉ (thư đã gửi, dấu trang đã lưu) đổi sang tên mới (Sư duyệt 12/12/2026). Chạy trước dpt-viec.js.
+  const OLD_HASH = { '#dang-ky': '#signup', '#quan-tri': '#admin', '#viec-da-lam': '#history' };
+  function renameHash() {
+    const to = OLD_HASH[location.hash];
+    if (to) history.replaceState(null, '', location.pathname + location.search + to);
+  }
+  renameHash();
+  window.addEventListener('hashchange', renameHash);
+
   // ---- Đọc #t= (link đăng nhập) và #moi= (lời mời) rồi xoá khỏi thanh địa chỉ ----
   const hash = new URLSearchParams(location.hash.slice(1));
   const loginToken = hash.get('t');
   const startToken = hash.get('s');   // thẻ vào việc (thư Mời vào việc, hoặc email chưa có tài khoản): 7 ngày
   const inviteCode = hash.get('moi');
   const backErr = hash.get('loi');   // hãng gửi về khi đăng nhập không thành
-  if (loginToken || startToken || inviteCode || backErr) history.replaceState(null, '', location.pathname + (location.hash.includes('quan-tri') ? '#quan-tri' : ''));
+  if (loginToken || startToken || inviteCode || backErr) history.replaceState(null, '', location.pathname + (hash.has('admin') || hash.has('quan-tri') ? '#admin' : ''));
 
   let pendingStart = null;   // { token, name } khi thẻ vào việc còn chờ chọn tên
   let me = null, phase = 'A', signupOpen = false, current = null, currentReview = null, providers = [];
@@ -599,8 +608,8 @@
       show('v-login'); mountTurnstile($('f-login'));
       if (signupOpen) {
         await showRegister(false);
-        // Nút "Tham gia" ở trang chủ dẫn tới #dang-ky: cuộn tới ô đăng ký.
-        if (location.hash === '#dang-ky') $('v-register').scrollIntoView({ block: 'start' });
+        // Nút "Tham gia" ở trang chủ dẫn tới #signup: cuộn tới ô đăng ký.
+        if (location.hash === '#signup') $('v-register').scrollIntoView({ block: 'start' });
       }
       return;
     }

@@ -245,7 +245,7 @@ def page(e, lang, draft):
 </div>
 </article></div></main>
 <footer class="foot"><div class="wrap">
-<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">{t["legal"]}</a></p>
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="{'/?lang=en' if lang == 'en' else '/'}#privacy">{t["legal"]}</a></p>
 <p>{t["contact"]}</p>
 <p>{t["copy"]}</p>
 </div></footer>
@@ -307,7 +307,7 @@ def index_page(entries, lang):
 <ul class="wordlist">{items}</ul>
 </article></div></main>
 <footer class="foot"><div class="wrap">
-<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#bao-mat">{t["legal"]}</a></p>
+<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="{'/?lang=en' if lang == 'en' else '/'}#privacy">{t["legal"]}</a></p>
 <p>{t["contact"]}</p>
 <p>{t["copy"]}</p>
 </div></footer>

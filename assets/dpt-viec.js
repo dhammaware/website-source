@@ -119,7 +119,7 @@
   }
   function setOn(on) { document.body.classList.toggle('hv-on', on); $('v-hist').hidden = !on; if (on) window.scrollTo(0, 0); }
   function open() { mode = 'list'; setOn(true); load(); }
-  function close() { setOn(false); if (location.hash === '#viec-da-lam') history.replaceState(null, '', location.pathname); window.scrollTo(0, 0); }
+  function close() { setOn(false); if (location.hash === '#history') history.replaceState(null, '', location.pathname); window.scrollTo(0, 0); }
 
   async function load() {
     const root = $('v-hist').firstChild; root.replaceChildren(mk('p', 'tnv-small', '…'));
@@ -285,7 +285,7 @@
     const prev = mk('button', 'btn btn-2 btn-s', C.prev), next = mk('button', 'btn btn-2 btn-s', C.next); prev.type = next.type = 'button';
     nav.append(prev, next, info('hv_nav')); bar.append(nav);
     const lab = mk('label', 'only'), cb = document.createElement('input'); cb.type = 'checkbox'; lab.append(cb, ' ' + C.only, info('hv_only')); bar.append(lab);
-    const toList = mk('a', 'hv-back', C.to_list); toList.href = '#viec-da-lam'; toList.addEventListener('click', (e) => { e.preventDefault(); mode = 'list'; draw(); });
+    const toList = mk('a', 'hv-back', C.to_list); toList.href = '#history'; toList.addEventListener('click', (e) => { e.preventDefault(); mode = 'list'; draw(); });
     const pg = mk('a', 'hv-back', C.open_page); pg.href = '/dpt/' + encodeURIComponent(sutta) + '/';
     bar.append(toList, pg);
     const cols = mk('div', 'cols hv-cols');
@@ -321,7 +321,7 @@
   function render() {
     mount(); setText($('hv-open'), L().btn);
     if (document.body.classList.contains('hv-on') && data) draw();
-    if (location.hash === '#viec-da-lam' && !document.body.classList.contains('hv-on')) open();
+    if (location.hash === '#history' && !document.body.classList.contains('hv-on')) open();
   }
   window.dptViec = { render };
   // Trang có thể đã vẽ xong trước khi tệp này nạp xong (defer): vẽ nút ngay nếu đã đăng nhập và đang ở khung việc.

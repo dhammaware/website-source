@@ -187,14 +187,14 @@ export async function moiVaoViec(env, now, onlyEmail) {
   for (const r of rows) {
     // Nút trong thư mở thẳng bước chọn tên rồi vào bài thử, không phải đăng nhập lại (7 ngày, dùng một lần).
     const token = await newStartToken(env, r.email, r.display_name, now, LIMITS.moiTokenTtlMs);
-    const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
+    const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
     const text = [
       `Kính gửi ${r.display_name},`, '',
       'Cảm ơn quý vị đã muốn cùng rà soát DhammaPāṭha. Bước đầu là bài thử ngắn, làm ngay được, không cần chờ ai:', '',
       `Bấm liên kết này để làm bài thử: ${link}`,
       `Tên hiển thị quý vị đã ghi (${r.display_name}) được điền sẵn, đổi được. Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh. Chưa đạt thì làm lại được sau 24 giờ.`,
       'Liên kết dùng một lần, trong 7 ngày.', '',
-      'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/',
+      'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/',
       'Có điều cần hỏi, xin trả lời thư này.', '',
       '---', '',
       `The first step is a short test, which you can take right away: open ${link} (single use, 7 days). It has 10 rows; with 8 or more right you can start reviewing the sutta text.`,
@@ -203,7 +203,7 @@ export async function moiVaoViec(env, now, onlyEmail) {
       title: 'Làm bài thử ngắn để cùng rà soát kinh',
       paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn quý vị đã muốn cùng rà soát DhammaPāṭha. Bước đầu là bài thử ngắn: 10 hàng, đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh. Bấm nút dưới đây để làm bài thử.'],
       button: { href: link, label: 'Làm bài thử' },
-      after: [`Tên hiển thị quý vị đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/'],
+      after: [`Tên hiển thị quý vị đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
       foot: 'The first step is a short test (10 rows, 8 or more right to start reviewing the sutta text). Press the button to take it. Single use, 7 days.',
     });
     try {
@@ -306,7 +306,7 @@ async function sendLoginLink(env, volunteerId, email, now) {
   const token = randomToken();
   await env.DB.prepare('INSERT INTO login_tokens (token_hash, volunteer_id, expires_at) VALUES (?, ?, ?)')
     .bind(await sha256(token), volunteerId, now + (start ? LIMITS.moiTokenTtlMs : LIMITS.loginTokenTtlMs)).run();
-  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#t=${token}`;
+  const link = `${env.SITE_ORIGIN}/dpt/contribute/#t=${token}`;
   const hanVi = start ? 'dùng được trong 7 ngày' : 'hết hạn sau 15 phút';
   const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
   const subject = start ? 'DhammaPāṭha: làm bài thử / take the short test' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
@@ -318,7 +318,7 @@ async function sendLoginLink(env, volunteerId, email, now) {
     : 'Open the link to sign in and continue.';
   const text = [
     ...vi, '', link, '',
-    `Liên kết dùng một lần, ${hanVi}. Nếu quý vị không yêu cầu, xin bỏ qua thư này.`, 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/', '',
+    `Liên kết dùng một lần, ${hanVi}. Nếu quý vị không yêu cầu, xin bỏ qua thư này.`, 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '',
     '---', '', en, '', link, '',
     `Single use, ${hanEn}. If you did not ask for it, please ignore this email.`,
   ].join('\n');
@@ -326,7 +326,7 @@ async function sendLoginLink(env, volunteerId, email, now) {
     title: start ? 'Làm bài thử để cùng rà soát kinh' : 'Đăng nhập DhammaPāṭha',
     paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')),
     button: { href: link, label: start ? 'Làm bài thử' : 'Đăng nhập' },
-    after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/'],
+    after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
     foot: `${en} Single use, ${hanEn}.`,
   });
   const r = await sendMail(env, email, subject, text, undefined, html);
@@ -361,14 +361,14 @@ async function sendStartLink(env, email, name, now) {
     name = l ? l.display_name : null;
   }
   const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
-  const link = `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${token}`;
+  const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
   const vi = ['Bấm liên kết dưới đây để chọn tên hiển thị và làm bài thử ngắn.', 'Bài thử gồm 10 hàng; đúng từ 8 hàng trở lên thì được nhận việc rà soát kinh.'];
   const en = 'Open the link to choose a display name and take the short test (10 rows; 8 or more right to start reviewing the sutta text).';
-  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/', '', '---', '', en, '', link, '',
+  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '', '---', '', en, '', link, '',
     'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
   const html = mailHtml({
     title: 'Làm bài thử để cùng rà soát kinh', paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')), button: { href: link, label: 'Làm bài thử' },
-    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/huong-dan/'],
+    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
     foot: en + ' Single use, valid for 7 days.',
   });
   const r = await sendMail(env, email, 'DhammaPāṭha: làm bài thử / take the short test', text, undefined, html);
@@ -500,7 +500,7 @@ async function oauthStart(request, env, body, now, phase) {
 }
 
 function backToPage(env, err, cookie) {
-  const headers = { Location: `${env.SITE_ORIGIN}/dpt/tinh-nguyen/${err ? '#loi=' + encodeURIComponent(err) : ''}`,
+  const headers = { Location: `${env.SITE_ORIGIN}/dpt/contribute/${err ? '#loi=' + encodeURIComponent(err) : ''}`,
     'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
   if (cookie) headers['Set-Cookie'] = cookie;
   return new Response(null, { status: 303, headers });
@@ -552,7 +552,7 @@ async function oauthCallback(request, env, url, provider, now, phase) {
     const tok = randomToken();
     await env.DB.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at, id_hash, provider) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(await sha256(tok), r.email || '', null, now, now + LIMITS.signupTokenTtlMs, r.idHash, provider).run();
-    return Response.redirect(`${env.SITE_ORIGIN}/dpt/tinh-nguyen/#s=${tok}`, 303);
+    return Response.redirect(`${env.SITE_ORIGIN}/dpt/contribute/#s=${tok}`, 303);
   }
   let invite = null;
   if (r.invite) {
@@ -611,7 +611,7 @@ async function createInvite(env, me, now, phase) {
   const code = randomToken();
   await env.DB.prepare('INSERT INTO invites (code_hash, created_by, created_at, expires_at) VALUES (?, ?, ?, ?)')
     .bind(await sha256(code), me.id, now, now + LIMITS.inviteTtlMs).run();
-  return json({ ok: true, link: `${env.SITE_ORIGIN}/dpt/tinh-nguyen/#moi=${code}`, expires_at: now + LIMITS.inviteTtlMs });
+  return json({ ok: true, link: `${env.SITE_ORIGIN}/dpt/contribute/#moi=${code}`, expires_at: now + LIMITS.inviteTtlMs });
 }
 
 async function listInvites(env, me, now) {
@@ -1145,7 +1145,7 @@ export function digestText(o) {
     ...(o.flags.length ? o.flags.map(f => `- ${f.display_name || '?'}: ${f.detail || f.kind}`) : ['- (không có)']),
     '', 'Nút "Có giúp ích không?" trong tuần (có / không):',
     ...((o.helpful || []).length ? o.helpful.slice(0, 10).map(h => `- ${h.page}: ${h.yes} / ${h.no}`) : ['- (chưa có lượt bấm)']),
-    '', 'Xem và quyết ở: https://dhammaware.org/dpt/tinh-nguyen/#quan-tri',
+    '', 'Xem và quyết ở: https://dhammaware.org/dpt/contribute/#admin',
   ];
   return lines.join('\n');
 }

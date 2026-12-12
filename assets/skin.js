@@ -14,7 +14,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-stats.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-stats.js?v=20261209a";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-stats.js?v=20261212b";
     document.head.appendChild(s);
   } catch (e) {}
 })();

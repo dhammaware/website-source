@@ -40,11 +40,11 @@ const text = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 
 // Trang tĩnh, liên kết "#…" trong câu trả lời trỏ về trang chủ; liên kết tới trang tĩnh đổi sang đường dẫn thật.
 const PATHS = {
-  vi: { faq: "/hoi-dap/", about: "/gioi-thieu/", sampajanna: "/sampajanna/", home: "/" },
+  vi: { faq: "/faq/", about: "/about/", sampajanna: "/sampajanna/", home: "/" },
   en: { faq: "/en/faq/", about: "/en/about/", sampajanna: "/en/sampajanna/", home: "/?lang=en" },
 };
 const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
-  h === "hoi-dap" ? `href="${PATHS[l].faq}"` : h === "gioi-thieu" ? `href="${PATHS[l].about}"`
+  h === "faq" ? `href="${PATHS[l].faq}"` : h === "about" ? `href="${PATHS[l].about}"`
     : `href="${l === "en" ? "/?lang=en" : "/"}#${h}"`);
 
 const L = {
@@ -88,10 +88,10 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261209a"></script>
+<script src="/assets/skin.js?v=20261212b"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261209a">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261209c">
-<script src="/assets/dw-page.js?v=20261202a" defer></script>
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261212b">
+<script src="/assets/dw-page.js?v=20261212b" defer></script>
 <script src="/assets/dw-search.js?v=20261206e" defer></script>
 <script type="application/ld+json">${json}</script>
 </head>
@@ -107,7 +107,7 @@ ${key === "sampajanna" ? `<a href="${PATHS[l].sampajanna}" aria-label="Sampajañ
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-<p><a href="${PATHS[l].home}">DhammaWare</a><span class="sep">•</span><a href="${PATHS[l].about}">${esc(T[l].nav.about)}</a><span class="sep">•</span><a href="${PATHS[l].faq}">${esc(T[l].nav.faq)}</a><span class="sep">•</span><a href="${l === "en" ? "/?lang=en" : "/"}#bao-mat">${esc(t.policy)}</a></p>
+<p><a href="${PATHS[l].home}">DhammaWare</a><span class="sep">•</span><a href="${PATHS[l].about}">${esc(T[l].nav.about)}</a><span class="sep">•</span><a href="${PATHS[l].faq}">${esc(T[l].nav.faq)}</a><span class="sep">•</span><a href="${l === "en" ? "/?lang=en" : "/"}#privacy">${esc(t.policy)}</a></p>
 <p>${esc(t.mail)} <a href="mailto:feedback@dhammaware.org">feedback@dhammaware.org</a>.</p>
 <p>${esc(t.marks)}</p>
 </div></footer>
@@ -195,19 +195,19 @@ function aboutPage(l) {
   const apps = [
     ["DhammaPāṭha", a.dpt, "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x])],
     ["DhammaSadda", a.sadda, l === "en" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
-    ["DhammaKey", a.dk, `${home}#phan-mem`, dkStatus(l)],
+    ["DhammaKey", a.dk, `${home}#software`, dkStatus(l)],
     ["Sampajañña", a.sj, l === "en" ? "/en/sampajanna/" : "/sampajanna/", a.sj.now.map(x => ["ok", x])],
   ];
   // Lộ trình: gom các mục "Đang phát triển" từ chính dữ liệu của từng ứng dụng, không gõ riêng
   const road = [["DhammaPāṭha", a.dpt.dev], ["DhammaSadda", a.sadda.dev], ["DhammaKey", a.dk.dev], ["Sampajañña", t.pt.sj.dev.map(x => x[2])]];
-  const nextHref = [PATHS[l].faq, `${home}#bao-mat`, "mailto:contact@dhammaware.org"];
+  const nextHref = [PATHS[l].faq, `${home}#privacy`, "mailto:contact@dhammaware.org"];
   const body = `<section class="hero"><div class="wrap">
 <h1>${esc(a.h)}</h1>
 <p class="lead">${esc(a.lead)}</p>
 <ul class="facts">${a.facts.map(([b, s], i) => `<li><b>${sy(["gift", "book", "eyeoff", "globe"][i])}${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul>
 </div></section>
 <div class="wrap ab">
-<section id="ung-dung"><h2>${sy("wheel")}${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
+<section id="apps"><h2>${sy("wheel")}${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>
 <div class="apps">
 ${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${appLogo(n)}</h3><p>${esc(x.d)}</p></header>
 <div class="st"><h4>${esc(a.now)}</h4><ul>${now.map(([c, s]) => li(c, s)).join("")}</ul><h4>${esc(a.dev)}</h4><ul>${x.dev.map(s => li("dev", s)).join("")}</ul></div>
@@ -215,7 +215,7 @@ ${apps.map(([n, x, href, now]) => `<article class="app"><header><h3>${appLogo(n)
 </div></section>
 <section id="cach-lam"><h2>${sy("steps")}${esc(a.prinH)}</h2><div class="prin">${a.prin.map(([b, p], i) => `<div><h3>${sy(["lens", "scale", "sprout"][i])}${esc(b)}</h3><p>${esc(p)}</p></div>`).join("")}</div></section>
 <section id="giay-phep"><h2>${sy("doc")}${esc(a.freeH)}</h2><dl class="dl">${a.dl.map(([k, v], i) => `<dt>${sy(["gift", "download", "code", "doc"][i])}${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
-<section id="lo-trinh"><h2>${sy("steps")}${esc(a.roadH)}</h2><p class="sub">${esc(a.roadSub)}</p><dl class="dl">${road.map(([n, items]) => `<dt>${esc(n)}</dt><dd>${items.map(esc).join("; ")}</dd>`).join("")}</dl></section>
+<section id="roadmap"><h2>${sy("steps")}${esc(a.roadH)}</h2><p class="sub">${esc(a.roadSub)}</p><dl class="dl">${road.map(([n, items]) => `<dt>${esc(n)}</dt><dd>${items.map(esc).join("; ")}</dd>`).join("")}</dl></section>
 <section><h2>${sy("link")}${esc(a.nextH)}</h2><div class="next">${a.next.map(([b, s], i) => `<a href="${nextHref[i]}"><b>${sy(["chat", "shield", "mail"][i])}${esc(b)} →</b><span>${esc(s)}</span></a>`).join("")}</div></section>
 </div>`;
   const ld = [{ "@type": "AboutPage", inLanguage: l, name: `${t.nav.about} · DhammaWare`, url: SITE + PATHS[l].about }];
@@ -244,7 +244,7 @@ function sampajannaPage(l) {
 <section id="vi-sao"><h2>${esc(sj.whyH)}</h2><dl class="dl">${sj.why.map(([x, y]) => `<dt lang="pi">${esc(x)}</dt><dd>${esc(y)}</dd>`).join("")}</dl><p>${esc(sj.whyEnd)}</p></section>
 <section id="lam-duoc"><h2>${esc(sj.nowH)}</h2>${ul(sj.now)}<h2>${esc(sj.devH)}</h2>${ul(sj.dev)}</section>
 <section id="tinh-trang"><h2>${esc(sj.statH)}</h2><p>${esc(sj.p2)}</p></section>
-<section id="tai-ve"><h2>${esc(sj.dlH)}</h2><p>${esc(sj.dlNote)}</p>
+<section id="download"><h2>${esc(sj.dlH)}</h2><p>${esc(sj.dlNote)}</p>
 ${dl}
 <p class="sub">${esc(sj.dlWinNote)}</p></section>
 <section id="cai-dat"><h2>${esc(ig.h)}</h2><p>${esc(ig.intro)}</p>
@@ -297,7 +297,7 @@ const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) 
   if (e.isDirectory()) walk(f);
   else if (e.name === "index.html") {
     const rel = "/" + path.relative(ROOT, d).split(path.sep).join("/") + "/";
-    if (rel.startsWith("/dpt/tinh-nguyen/") || fs.readFileSync(f, "utf8").includes("noindex")) continue;
+    if (rel.startsWith("/dpt/contribute/") || fs.readFileSync(f, "utf8").includes("noindex")) continue;
     dptUrls.push(rel);
   } } };
 if (fs.existsSync(dptDir)) walk(dptDir);
