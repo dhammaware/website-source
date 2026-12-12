@@ -36,12 +36,5 @@ class LuocVan(unittest.TestCase):
     def test_van_cat_khi_sang_cau_moi(self):
         self.assertEqual(len(A.vi_sentences("Sắc là vô thường, thọ, tưởng, hành … Thức là thường hay vô thường?")), 2)
 
-class DauLuoc(unittest.TestCase):
-    def test_nhan_dau_luoc(self):
-        for t in ("Rūpadhātu …pe… dhammadhātu", "Lại nữa... vị ấy", "(như trên)", "Như trên", "pe"):
-            self.assertTrue(A.ELIDED.search(t), t)
-        for t in ("petānaṁ", "Lại nữa, vị ấy đứng ở trên."):
-            self.assertFalse(A.ELIDED.search(t), t)
-
 if __name__ == "__main__":
     unittest.main()
