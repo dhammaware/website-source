@@ -1613,24 +1613,6 @@ function vRoad(){
   </section>`;
 }
 
-// Điền {dptNow}, {dptDone} (dpt/stats.json) và {saddaNow} (sadda/words.json); lần đầu chưa có số liệu thì tải rồi vẽ lại trang.
-function fillDpt(a){
-  if(!/\{(dptNow|dptDone|saddaNow)\}/.test(a)) return a;
-  const get = (u, k) => fetch(u).then(r => r.ok ? r.json() : null).then(j => { if(j){ if(k === "s") STATS = j; else WORDS = j; if(location.hash === "#hoi-dap") render(); } }).catch(() => {});
-  if(!STATS && /\{dpt/.test(a)){ get("/dpt/stats.json", "s"); }
-  if(!WORDS && /\{saddaNow\}/.test(a)){ get("/sadda/words.json", "w"); }
-  return a.replace("{dptNow}", STATS ? esc(t.dptNow(STATS)) : "…").replace("{dptDone}", STATS ? esc(t.dptDone(STATS)) : "…")
-          .replace("{saddaNow}", WORDS ? esc(t.saddaNow(WORDS)) : "…");
-}
-function vDwFaq(){
-  return `
-  <section class="terms">
-    <h1>${esc(t.dwFaqT)}</h1>
-    <p class="note">${esc(t.dwFaqLead)}</p>
-    ${t.dwFaq.map(([h, qs]) => `<h2>${esc(h)}</h2><div class="faq">${qs.map(([q, a], i) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${fillDpt(a)}</p></div></details>`).join("")}</div>`).join("")}
-  </section>`;
-}
-
 function vHelp(){
   return prodHead("huong-dan") + `
   <section style="padding-top:20px">
@@ -1863,7 +1845,7 @@ function loadAnalytics(){
 
 /* ============ ĐIỀU HƯỚNG ============ */
 const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap", privacy:"bao-mat"};
-// Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Mục #hoi-dap, #gioi-thieu vẫn mở được cho liên kết cũ.
+// Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Liên kết cũ #hoi-dap, #gioi-thieu được chuyển sang các trang ấy.
 const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/hoi-dap/", about: lang==="en" ? "/en/about/" : "/gioi-thieu/"})[k];
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Bảo mật & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "dpt", "sadda", "download", "about"];
@@ -1872,18 +1854,20 @@ const NAV_LABEL = k => k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaS
 // Liên kết #hash cũ vẫn mở trang chủ và cuộn tới đúng mục
 const SCROLL_TO = {dhammapatha:"s-dpt", "phan-mem":"s-soft"};
 const VIEWS = {
-  "": [vPortal,"home"], "ung-dung":[vPortal,"home"], "hoi-dap":[vDwFaq,"faq"],
+  "": [vPortal,"home"], "ung-dung":[vPortal,"home"],
   "dhammapatha":[vPortal,"home"], "phan-mem":[vPortal,"download"],
   "dhammapatha-gioi-thieu":[vDpt,"apps"], "bao-mat":[vLegal,"privacy"], "dieu-khoan":[vLegal,"privacy"],
   "dhammakey":[vOverview,"download"], "tai-ve":[vDownload,"download"], "co-gi-moi":[vLog,"download"],
   "lo-trinh":[vRoad,"download"], "huong-dan":[vHelp,"download"], "huong-dan-cai":[vInstall,"download"], "cach-dung":[() => vGuide(guidePlat()),"download"], "cach-dung-windows":[() => vGuide("windows"),"download"], "cach-dung-macos":[() => vGuide("macos"),"download"], "cach-dung-linux":[() => vGuide("linux"),"download"], "gop-y":[vFeedback,"download"]
 };
-const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="hoi-dap" ? `${t.dwFaqT} · DhammaWare` : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h.indexOf("cach-dung")===0 ? `DhammaKey · ${t.sub["cach-dung"]}` : h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
+const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h.indexOf("cach-dung")===0 ? `DhammaKey · ${t.sub["cach-dung"]}` : h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
 
 function render(keepScroll){
   let h = location.hash.replace("#","");
   if(h === "dhammasadda"){ location.replace(lang === "en" ? "/en/sadda/" : "/sadda/"); return; }
   if(h === "gioi-thieu"){ location.replace(PAGE_OF("about")); return; }
+  // Hỏi đáp chỉ còn là trang tĩnh (tools/build_dw_pages.mjs); liên kết cũ #hoi-dap chuyển sang trang ấy.
+  if(h === "hoi-dap"){ location.replace(PAGE_OF("faq")); return; }
   if(!(h in VIEWS)) h = "";
   const [fn, navKey] = VIEWS[h];
   const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
