@@ -4,6 +4,7 @@
 # Mỗi ngày kéo các đính chính DhammaPāṭha ĐÃ CHẤP NHẬN (người rà soát + người kiểm lượt hai) về data/dpt/dinh-chinh/.
 # Kéo từ đường công khai /api/dpt/corrections: không có email, không cần khoá bí mật nào (kế hoạch đăng ký 1.2, mục 9.3).
 # Tác giả commit luôn là DhammaWare <dev@dhammaware.org>, không bao giờ là email tình nguyện viên.
+# Không lấy được từ máy chủ thì lần chạy THẤT BẠI (GitHub báo); không có đính chính mới thì vẫn thành công.
 name: dpt-dinh-chinh
 on:
   schedule:
