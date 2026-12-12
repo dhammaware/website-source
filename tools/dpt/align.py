@@ -12,7 +12,6 @@
 import math, re, unicodedata, json, sys, collections
 from load import pli, vi_units, anchors
 import pali_khoa as KH
-from fix_words import is_foreign   # chữ không phải âm tiết tiếng Việt
 
 # ---------- chuẩn hoá ----------
 def fold(s):
@@ -48,22 +47,9 @@ NUM = re.compile(r"\d+")
 SPLIT = re.compile(r'(?<=[.?!;:…])\s+(?=[-–—“"‘(]?\s*[' + UP + '])')
 # ranh giới câu; số thứ tự kiểu "(1)" của người dịch (thường gặp ở bản dịch Tỳ khưu Indacanda) đi theo câu đứng trước
 BOUND = re.compile(r'[.?!;:…][”’"]?(?:\s*\(\d+\))?(?=\s+[-–—“"‘(]?\s*[' + UP + '])')
-# Dấu lược ở giữa cụm lược văn không phải hết câu: "… (Như trên) …", "… …", hay "…" đứng ngay trước một tên riêng Pāli
-# ("Makkhali Gosāla … Ajita"). Còn "Thọ… Tưởng…" rồi sang câu tiếng Việt mới thì vẫn cắt.
-CUT_ELL = re.compile(r'(?:…|\.\.\.)[”’"]?$')
-NEXT_NOTE = re.compile(r'\s*(?:\([Nn]hư trên|…|\.\.\.)')
-NEXT_WORD = re.compile(r'[\s\-–—“"‘(]*([^\W\d_]+)')
-
-def inside_elision(text, end):
-    """True nếu chỗ cắt ở vị trí end nằm giữa một cụm lược văn."""
-    if not CUT_ELL.search(text[max(0, end - 5):end]): return False
-    if NEXT_NOTE.match(text, end): return True
-    m = NEXT_WORD.match(text, end)
-    return bool(m) and len(m.group(1)) >= 3 and is_foreign(m.group(1))
-
 def vi_sentences(text):
     text = re.sub(r'\s+([—–-])(?=[' + UP + '])', r' \1 ', text)
-    cuts = [0] + [m.end() for m in BOUND.finditer(text) if not inside_elision(text, m.end())] + [len(text)]
+    cuts = [0] + [m.end() for m in BOUND.finditer(text)] + [len(text)]
     parts = [text[a:b].strip() for a, b in zip(cuts, cuts[1:]) if text[a:b].strip()]
     # gộp mảnh quá ngắn (ví dụ "Ông ấy nói:") vào câu sau để không ngắt giữa ý
     out = []
