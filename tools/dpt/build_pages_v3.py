@@ -160,7 +160,7 @@ def head(title, canon):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261212b"></script>
+<script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v={VER}">
 </head>
 <body>
