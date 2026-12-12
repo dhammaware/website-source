@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "DhammaWare"
           git config user.email "dev@dhammaware.org"
-          git add -A dpt sitemap.xml hoi-dap en/faq search
+          git add -A dpt sitemap.xml faq about en/faq en/about search
           if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
           git commit -q -m "DhammaPāṭha: nạp kinh và ghép đoạn bằng máy (${{ inputs.chon || 'all' }})" -m "Nguồn: SuttaCentral bilara-data và sc-data (xem sources.json trong Artifacts). Không dùng AI." -m "Tài-khoản: tk1"
           # nhánh có thể đã có commit mới trong lúc máy chạy: kéo về rồi mới đẩy (trang /dpt/ do máy sinh, không đụng mã)

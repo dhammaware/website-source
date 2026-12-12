@@ -40,7 +40,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "dhammaware-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A sadda en sitemap.xml hoi-dap gioi-thieu search
+            git add -A sadda en sitemap.xml faq about search
             git commit -m "DhammaSadda: dựng trang mục từ đã duyệt (tự động, không dùng AI)"
             git push origin HEAD:main
             echo "DA_DAY=1" >> "$GITHUB_ENV"
