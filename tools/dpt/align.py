@@ -147,6 +147,12 @@ def build_from_pairs(pv, LR):
 def build_models(ns):
     return build_from_pairs(*training_pairs(ns))
 
+# ---------- lược văn ----------
+# Một cột lược ("…", "pe", "như trên") thì hai bên dài ngắn khác nhau là chuyện thường: giảm phạt độ dài,
+# để đoạn lược không đẩy câu sang các đoạn lành lặn bên cạnh.
+ELIDED = re.compile(r'…|\.\.\.|\bpe\b|[Nn]hư trên')
+ELIDED_LEN = 0.4     # phần phạt độ dài còn giữ ở cặp có dấu lược
+
 # ---------- điểm một cặp ----------
 BEADS = [(1, 1), (1, 0), (0, 1), (2, 1), (1, 2), (3, 1), (2, 2), (4, 1), (1, 3), (5, 1), (3, 2), (6, 1), (2, 3)]
 PRIOR = {(1, 1): 0, (1, 0): -4.5, (0, 1): -5.5, (2, 1): -.6, (1, 2): -1.2, (3, 1): -1.2, (2, 2): -2.2,
@@ -275,7 +281,7 @@ def bead_score(M, P, VS, pi, vj):
     # độ dài (Gale–Church trên log tỉ lệ)
     lp, lv = max(len(ptx), 1), max(len(vtx), 1)
     z = (math.log(lv / lp) - M['mu']) / M['sd']
-    s -= 0.5 * z * z
+    s -= 0.5 * z * z * (ELIDED_LEN if ELIDED.search(ptx) or ELIDED.search(vtx) else 1.0)
     # từ vựng
     cx = _CTX.get((id(P), id(VS)))
     g = cx.assoc(pi[0], pi[-1] + 1, vj[0], vj[-1] + 1) if cx else None
