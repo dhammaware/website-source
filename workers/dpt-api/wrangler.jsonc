@@ -16,7 +16,9 @@
     { "pattern": "dhammaware.org/update/latest.json", "zone_name": "dhammaware.org" },
     { "pattern": "www.dhammaware.org/update/latest.json", "zone_name": "dhammaware.org" },
     { "pattern": "dhammaware.org/download/dhammakey/*", "zone_name": "dhammaware.org" },
-    { "pattern": "www.dhammaware.org/download/dhammakey/*", "zone_name": "dhammaware.org" }
+    { "pattern": "www.dhammaware.org/download/dhammakey/*", "zone_name": "dhammaware.org" },
+    // Đo tốc độ cho ứng dụng Sampajañña (src/speed.js). Tắt cho tới khi SPEED_ENABLED = "1".
+    { "pattern": "dhammaware.org/api/speed/*", "zone_name": "dhammaware.org" }
   ],
   "d1_databases": [
     {
@@ -38,10 +40,12 @@
     "MOI_CRON": "5 * * * *",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGYjCSv3a4nunI8U",
     "DEV_MODE": "0",
+    "SPEED_ENABLED": "0",
     "GOOGLE_CLIENT_ID": "77034294929-2i4683v8hkic97hha85cq0uj26ogpbsu.apps.googleusercontent.com",
     "MICROSOFT_CLIENT_ID": "",
     "YAHOO_CLIENT_ID": "dj0yJmk9T2tPdXVNTDBqczlOJmQ9WVdrOWVISnJOV3hCV2xNbWNHbzlNQT09JnM9Y29uc3VtZXJzZWNyZXQmc3Y9MCZ4PWZl",
     "FACEBOOK_CLIENT_ID": "1529487865894465"
   },
-  "observability": { "enabled": true }
+  // Không giữ nhật ký từng lượt gọi (có địa chỉ, header gồm cả IP); console.log trong mã vẫn giữ.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

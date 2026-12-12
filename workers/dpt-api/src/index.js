@@ -16,6 +16,7 @@ import {
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
+import { speed, SPEED_PREFIX } from './speed.js';
 import { myHistory } from './viec.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
@@ -26,6 +27,10 @@ const PREFIX = '/api/dpt';
 
 export default {
   async fetch(request, env, ctx) {
+    // Điểm đo tốc độ của ứng dụng (src/speed.js): tách hẳn, không đụng D1, không ghi nhật ký.
+    if (new URL(request.url).pathname.startsWith(SPEED_PREFIX)) {
+      try { return await speed(request, env); } catch { return new Response(null, { status: 500 }); }
+    }
     // Đếm máy dùng DhammaKey (latest.json, tải bộ cài): đếm xong trả tệp tĩnh như cũ (src/dem-may.js).
     const passed = countAndPass(request, env, ctx);
     if (passed) return passed;
