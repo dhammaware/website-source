@@ -6,7 +6,7 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261206g", box, inp, list, stat, help, ready = false;
+  var V = "20261212s", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
   function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
   var S = {
@@ -172,6 +172,7 @@
     help = el("p", "dws-help"); help.hidden = true; card.appendChild(help);
     stat = el("p", "dws-stat"); stat.setAttribute("aria-live", "polite"); card.appendChild(stat);
     list = el("div", "dws-list"); list.setAttribute("role", "listbox"); card.appendChild(list);
+    list.addEventListener("click", pick);
     document.body.appendChild(box);
     inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 180); });
     box.addEventListener("keydown", function (e) {
@@ -183,6 +184,24 @@
     });
     ready = true;
   }
+  // Bấm một kết quả thì đóng hộp: đích ở ngay trang đang mở thì trình duyệt không tải lại, hộp sẽ che mất chỗ cần xem.
+  // Ctrl/Cmd/Shift + bấm (mở thẻ hay cửa sổ mới) thì giữ hộp; bấm chuột giữa không sinh sự kiện click.
+  function pick(e) {
+    var a = e.target.closest && e.target.closest("a.dws-it");
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var here = a.hash && a.pathname === location.pathname && a.search === location.search && a.host === location.host, again = here && a.hash === location.hash;
+    close(true);
+    if (!here) return;
+    setTimeout(function () {
+      // Đúng địa chỉ đang đứng thì không có sự kiện hashchange: tự báo để trang vẽ lại, mở mục và cuộn tới.
+      if (again) window.dispatchEvent(new HashChangeEvent("hashchange"));
+      var id = decodeURIComponent(a.hash.slice(1)), d = document.getElementById(id);
+      if (d) { if (again) d.scrollIntoView(); return; }
+      // Trang kinh: mã trong địa chỉ là data-id của câu, không phải id, nên trình duyệt không tự cuộn.
+      var seg = [].filter.call(document.querySelectorAll('.para [data-id="' + CSS.escape(id) + '"]'), function (n) { return n.getClientRects().length; })[0];
+      if (seg) seg.scrollIntoView({ block: "center" });
+    }, 0);
+  }
   function paint() {
     var tn = t(); inp.placeholder = tn.ph; help.textContent = tn.tip;
     box.querySelectorAll(".dws-chip").forEach(function (b) { b.textContent = tn[b.dataset.sc === "pages" ? "pages" : b.dataset.sc]; b.setAttribute("aria-pressed", String(b.dataset.sc === scope)); });
@@ -192,7 +211,12 @@
     if (!ready) build(); lastFocus = document.activeElement; paint(); box.hidden = false; document.documentElement.classList.add("dws-lock");
     if (typeof q === "string") inp.value = q; inp.focus(); inp.select(); if (inp.value.trim().length >= 2) run(); else { list.textContent = ""; stat.textContent = t().hint; }
   }
-  function close() { if (!box) return; box.hidden = true; document.documentElement.classList.remove("dws-lock"); seq++; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  // toTarget: đang đi tới kết quả, không trả tiêu điểm về nút cũ (kẻo trang cuộn ngược lại).
+  function close(toTarget) {
+    if (!box) return; box.hidden = true; document.documentElement.classList.remove("dws-lock"); seq++;
+    if (toTarget === true) { if (box.contains(document.activeElement)) document.activeElement.blur(); }
+    else if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
   function bind() {
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-dw-search]"); if (b) { e.preventDefault(); open(); } });
     document.addEventListener("keydown", function (e) {
