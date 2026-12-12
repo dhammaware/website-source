@@ -555,7 +555,8 @@ def mark(tok, res):
            "gan": "chữ Pāli gần giống trong kho", "ghep": "chữ ghép trong bản Pāli của chính bài này",
            "tudien": "từ điển tên riêng, địa danh", "diban": "từ điển tên riêng (dị bản: người dịch theo ấn bản khác)",
            "go": "bản Pāli, sau khi sửa lỗi gõ", "theobai": "gốc chữ Pāli trong bản Pāli của chính bài này",
-           "theobai?": "bản Pāli của chính bài này (có hơn một gốc chữ gần giống)"}.get(scope, "")
+           "theobai?": "bản Pāli của chính bài này (có hơn một gốc chữ gần giống)",
+           "thucthe": "bảng tên riêng, địa danh chuẩn"}.get(scope, "")
     if kind == "sua":
         tip = f"Chữ gốc: {tok} · Sửa theo {src}: {', '.join(ev)}"
         return f'<span class="fx" data-o="{esc(tok)}" title="{esc(tip)}">{esc(new)}</span>'

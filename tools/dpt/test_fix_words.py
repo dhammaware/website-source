@@ -111,6 +111,15 @@ class TuDien(unittest.TestCase):
         _, log = run("evaṁ", "Uddaka")
         self.assertIn("Uddaka", flagged(log))
 
+class NguonThucThe(unittest.TestCase):
+    def setUp(self): F.TD.clear(); F.COMMON.clear()
+    def tearDown(self): F.TD.clear()
+
+    def test_chu_thich_co_ten_nguon(self):       # trước đây ra "theo : an1.188-197"
+        F.TD[F.td_key("Kondanno")] = {"viet": "Kondanno", "pali": "Koṇḍañño", "trang_thai": "may", "nguon": "thuc-the", "bai": "an1.188-197"}
+        out, _ = run("evaṁ me sutaṁ", "Tôn giả Kondanno")
+        self.assertIn("theo bảng tên riêng, địa danh chuẩn: an1.188-197", out)
+
 class KhongLotImLang(unittest.TestCase):
     def setUp(self): F.TD.clear(); F.COMMON.clear()
 
