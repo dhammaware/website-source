@@ -50,6 +50,11 @@ class ChuGhep(unittest.TestCase):
         _, log = run("khemavatī nāma rājadhānī", "Khemā và các kinh thành")
         self.assertNotIn("và", {t for t, _ in fixed(log)})
 
+    def test_gach_dai(self):                     # DN 12: Kasi—Kosala ứng với một chữ ghép
+        out, log = run("rājā pasenadi kāsikosalaṁ ajjhāvasati", "trị vì hai xứ Kasi—Kosala")
+        self.assertIn(("Kasi", "Kāsi"), fixed(log))
+        self.assertIn("</span>—", out)
+
 class TachGachNoi(unittest.TestCase):
     def setUp(self): F.TD.clear(); F.COMMON.clear()
 

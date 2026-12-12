@@ -516,7 +516,7 @@ def chain_at(s, toks, i, lex):
         if i + n > len(toks): continue
         seps = [s[toks[k].end():toks[k + 1].start()] for k in range(i, i + n - 1)]
         if all(x == "-" for x in seps): tries.append((n, "-"))
-    if i + 1 < len(toks) and s[toks[i].end():toks[i + 1].start()] == " ": tries.append((2, " "))
+    if i + 1 < len(toks) and s[toks[i].end():toks[i + 1].start()] in (" ", "—"): tries.append((2, " "))   # cả "Kasi—Kosala"
     for n, sep in tries:
         ws = [t.group(0) for t in toks[i:i + n]]
         syll = sep == "-" and any(len(w) <= 3 for w in ws)          # tách theo âm tiết: Nan-da-na
