@@ -92,7 +92,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="stylesheet" href="/assets/sadda.css?v=20261209a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261212b">
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
-<script src="/assets/dw-search.js?v=20261206g" defer></script>
+<script src="/assets/dw-search.js?v=20261212s" defer></script>
 <script type="application/ld+json">${json}</script>
 </head>
 <body class="dwpage">
