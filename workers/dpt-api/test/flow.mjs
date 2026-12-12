@@ -157,7 +157,7 @@ async function oidcTests(admin) {
 
   const code = await invite(admin);
   const reg = await oidcFlow({ intent: 'register', display_name: 'Bạn Hãng', public_name_ack: true, invite: code }, { sub: 's1', reuse: true });
-  assert.equal(reg.status, 303); assert.ok(reg.cookie); assert.ok(reg.location.endsWith('/dpt/tinh-nguyen/'));
+  assert.equal(reg.status, 303); assert.ok(reg.cookie); assert.ok(reg.location.endsWith('/dpt/contribute/'));
   const meR = await call('/me', { method: 'GET', cookie: reg.cookie });
   assert.equal(meR.data.user.name, 'Bạn Hãng'); assert.equal(meR.data.user.status, 'active');
   ok('hãng + lời mời: tạo tài khoản, vào ngay, dùng hết lời mời');

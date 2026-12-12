@@ -303,43 +303,43 @@
   <!-- sadda:end -->
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
-    <loc>https://dhammaware.org/hoi-dap/</loc>
+    <loc>https://dhammaware.org/faq/</loc>
     <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
     <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/hoi-dap/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/hoi-dap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
   </url>
   <url>
-    <loc>https://dhammaware.org/gioi-thieu/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/gioi-thieu/"/>
+    <loc>https://dhammaware.org/about/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/gioi-thieu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/about/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/about/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/gioi-thieu/"/>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/gioi-thieu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/about/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/sampajanna/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/sampajanna/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
@@ -6071,12 +6071,8 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://dhammaware.org/dpt/huong-dan/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://dhammaware.org/dpt/khoi-nguyen/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://dhammaware.org/dpt/guide/</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://dhammaware.org/dpt/kn/</loc>
@@ -6729,6 +6725,10 @@
   <url>
     <loc>https://dhammaware.org/dpt/mn152/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/dpt/origins/</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://dhammaware.org/dpt/sn/</loc>

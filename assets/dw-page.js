@@ -5,7 +5,15 @@
 (function () {
   "use strict";
   function ready(f) { if (document.readyState !== "loading") f(); else document.addEventListener("DOMContentLoaded", f); }
+  // Mã mục cũ trên trang Giới thiệu, Sampajañña đổi sang mã mới (Sư duyệt 12/12/2026), rồi cuộn tới đúng mục.
+  var OLD_HASH = { "#ung-dung": "apps", "#lo-trinh": "roadmap", "#tai-ve": "download" };
+  function renameHash() {
+    var id = OLD_HASH[location.hash], el = id && document.getElementById(id);
+    if (el) { history.replaceState(null, "", location.pathname + location.search + "#" + id); el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", renameHash);
   ready(function () {
+    renameHash();
     var box = document.querySelector(".dwp .search"), q = document.getElementById("dwq");
     var secs = [].slice.call(document.querySelectorAll(".dwp .sec"));
     var side = [].slice.call(document.querySelectorAll(".dwp .side a"));

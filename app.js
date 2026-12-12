@@ -24,15 +24,14 @@ const MI = {
   lookup: SVGI('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
   about: SVGI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/>'),
   dhammakey: SVGI('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>'),
-  "tai-ve": SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
-  "co-gi-moi": SVGI('<path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
-  "lo-trinh": SVGI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>'),
-  "cach-dung": SVGI('<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"/>'),
-  "huong-dan": SVGI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/>'),
+  "whats-new": SVGI('<path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
+  "roadmap": SVGI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>'),
+  "usage": SVGI('<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"/>'),
+  "help": SVGI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/>'),
   faq: SVGI('<path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5L7 20.5v-4H6a2 2 0 0 1-2-2z"/><path d="M9.8 8.4a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 14.4h.01"/>'),
   privacy: SVGI('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
   search: SVGI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
-  "gop-y": SVGI('<path d="M20.5 15a2 2 0 0 1-2 2H8l-4.5 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>'),
+  "feedback": SVGI('<path d="M20.5 15a2 2 0 0 1-2 2H8l-4.5 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>'),
   palette: SVGI('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7h2.1A4.3 4.3 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/><circle cx="17" cy="11" r="1"/>'),
   download: SVGI('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   speak: SVGI('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>'),
@@ -94,7 +93,7 @@ vi:{
     
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
-  sub:{dhammakey:"Tổng quan", "tai-ve":"Tải về", "cach-dung":"Cách dùng", "co-gi-moi":"Có gì mới", "lo-trinh":"Lộ trình", "huong-dan":"Hướng dẫn", "gop-y":"Góp ý"},
+  sub:{dhammakey:"Tổng quan", "download":"Tải về", "usage":"Cách dùng", "whats-new":"Có gì mới", "roadmap":"Lộ trình", "help":"Hướng dẫn", "feedback":"Góp ý"},
   st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
@@ -412,7 +411,7 @@ vi:{
   saddaNow: w => `${w.length} mục từ (${w.map(x => x.lemma).join(", ")})`,
   dwFaqT:"Hỏi đáp",
   dwFaqNav:"Hỏi đáp về DhammaWare",
-  // Trang tĩnh /hoi-dap/, /gioi-thieu/ (tools/build_dw_pages.mjs; Sư duyệt mẫu 02/12/2026, 12:39). Số bài và trạng thái DhammaKey điền từ dữ liệu.
+  // Trang tĩnh /faq/, /about/ (tools/build_dw_pages.mjs; Sư duyệt mẫu 02/12/2026, 12:39). Số bài và trạng thái DhammaKey điền từ dữ liệu.
   dwUi:{find:"Tìm trong Hỏi đáp", count:(q, s) => `${q} câu hỏi · ${s} chủ đề`, topics:"Chủ đề", qs:"câu hỏi", link:"Liên kết tới câu này",
     none:"Không có câu hỏi nào khớp. Thử từ khác, hoặc gửi câu hỏi qua email.",
     helpT:"Chưa thấy câu trả lời?", helpP:"Câu hỏi gửi về sẽ được trả lời và, nếu nhiều người cùng hỏi, thêm vào trang này."},
@@ -435,11 +434,11 @@ vi:{
   dwFaqLead:"Những câu hỏi thường gặp về DhammaWare và các phần của nó. Phần nào chưa có, xin được ghi rõ là đang phát triển.",
   dptRead:"Mục lục Trường Bộ (bản đọc thử)",
   dptGuide:"Hướng dẫn sử dụng DhammaPāṭha, từng bước",
-  dwFaq:[["Về DhammaWare", [["DhammaWare là gì?", "Một hệ sinh thái phi lợi nhuận, gồm các công cụ hỗ trợ việc học và giữ gìn kinh điển Phật giáo Theravāda: DhammaPāṭha (rà soát chữ, đọc kinh), DhammaSadda (học từ vựng Pāli), DhammaKey (bộ gõ). dhammaware.org là cổng thông tin chung, không phải một sản phẩm riêng."], ["Dùng có mất phí không?", "Không mất phí. Mọi phần mềm và nội dung đều miễn phí, phi thương mại, và DhammaWare không kêu gọi quyên góp."], ["DhammaWare có phải một tổ chức hợp pháp không?", "Hiện DhammaWare chưa có tư cách pháp nhân. Đây là một dự án phi lợi nhuận, vận hành giản dị, không gọi vốn và không theo mô hình công ty."], ["Vì sao các dự án này ra đời?", "Vì kinh Nikāya bản tiếng Việt, qua nhiều lần sao chép và nhiều ấn bản, đã mang theo một số lỗi nhỏ (chữ Pāli viết sai, tên riêng viết chưa thống nhất). Và vì người học Pāli cần một nơi học từ vựng có nguồn rõ ràng, gắn với câu kinh thật."], ["Dữ liệu của tôi có an toàn không? DhammaWare có theo dõi tôi không?", "Khi quý vị chỉ đọc, không ai theo dõi quý vị. Thống kê lượt xem không dùng cookie và không nhận ra từng người. Không quảng cáo, không bán dữ liệu. Chi tiết xin xem trang <a href=\"#bao-mat\">Chính sách bảo mật & Điều khoản sử dụng</a>."], ["Tôi muốn góp ý hay báo lỗi thì làm sao?", "Quý vị có thể gửi qua trang <a href=\"#gop-y\">Góp ý</a>, hoặc viết thư tới feedback@dhammaware.org."]]], ["DhammaPāṭha (rà soát chữ, đọc kinh)", [["Dùng DhammaPāṭha và tham gia rà soát thế nào?", "Mời quý vị xem <a href='/dpt/huong-dan/'>Hướng dẫn sử dụng DhammaPāṭha</a>: có từng bước, từ đăng ký, làm bài thử đến rà một hàng."], ["DhammaPāṭha đã chạy chưa? Tôi xem được kinh nào?", "Đang có: bản đọc thử {dptNow}, vào từ thẻ DhammaPāṭha ở trang chủ hoặc trang <a href=\"/dpt/\">Mục lục</a>. Bản Pāli và bản Việt được ghép đoạn bằng máy. Đang phát triển: công cụ rà lỗi đầy đủ và phần việc của người góp sức."], ["DhammaPāṭha là gì, và nó giúp được gì?", "Một cỗ máy rà soát chữ: đọc bản dịch Việt ngữ của kinh Nikāya (Hòa thượng Thích Minh Châu), đối chiếu với bản Pāli gốc, tìm ra chữ Pāli viết sai, lỗi mã hoá, lỗi chính tả, rồi trả chữ về đúng, luôn kèm bằng chứng. Người đọc có một bản kinh đáng tin cậy, không phải tự dò xem chữ nào là của kinh, chữ nào là lỗi \"tam sao thất bổn\"; người học Pāli đọc song song Pāli – Việt trên cùng một trang; người dạy dẫn một đoạn kinh bằng đường dẫn cố định. (Đây là mục tiêu, hiện vẫn đang được phát triển.)"], ["Cỗ máy rà lỗi hoạt động thế nào? Vì sao đáng tin?", "Đây là thiết kế, vẫn đang phát triển. Có ba mức, và không mức nào tự đoán nghĩa: tự động (chữ vô nghĩa trong tiếng Việt được sửa về dạng đúng duy nhất gần nhất, ví dụ lỗi mã hoá, dấu sai); có bằng chứng (chữ vẫn có nghĩa nhưng lệch với các đoạn tương tự trong cùng bài, chỉ sửa khi đủ bằng chứng, và bằng chứng hiện kèm khi rê chuột vào chỗ đã sửa); chỉ đánh dấu (không đủ chắc thì không tự đổi chữ, chỉ đánh dấu cho người xem). Công cụ không bao giờ đổi lời dịch hay cách dùng từ của người dịch, ví dụ \"Tỷ-kheo\", \"Sa-môn\" được giữ nguyên."], ["Tôi có thể làm công đức bằng cách rà soát không? Đăng ký thế nào?", "Quý vị tự đăng ký được ở trang Việc cần làm: đăng nhập, làm bài thử ngắn (10 hàng); đúng từ 8 hàng trở lên thì được rà soát kinh, không phải chờ ai duyệt. Khi tham gia chỉ cần tên hiển thị (pháp danh hoặc biệt danh) và tài khoản Google, Yahoo, Facebook hoặc một địa chỉ email; không cần số điện thoại, không mật khẩu. Tên hiển thị hiện công khai cùng những chỗ sửa đã được chấp nhận. Để tác động tới nội dung, kể cả chỉ báo một lỗi nhỏ, cần có tên hiển thị; DhammaWare không có cách làm vô danh."], ["Vì sao không cho vô danh, trong khi DhammaWare nói không theo dõi người dùng?", "Hai điều này không mâu thuẫn với nhau. \"Không theo dõi\" là lời hứa với người ĐỌC: không ai bị lần theo khi chỉ đọc kinh. Còn người GÓP PHẦN sửa chữ: việc sửa của họ trở thành một phần của bản kinh công khai, nên tên hiển thị được gắn với lịch sử sửa đổi ấy, để ai cũng có thể xem chữ này do ai sửa, dựa trên bằng chứng gì. Email không hiển thị công khai, quản trị cũng không xem được, và chỉ dùng để gửi liên kết đăng nhập. Khi quý vị xin rút lui, email sẽ được xoá; tên hiển thị trong những chỗ sửa đã được chấp nhận vẫn giữ nguyên."], ["Người rà soát và người kiểm duyệt khác nhau thế nào?", "Ai tham gia cũng bắt đầu là người rà soát: chọn việc, xem bằng chứng, đề xuất sửa. Khi đã làm một khối lượng công việc nhất định, với độ chính xác và sự gắn bó phù hợp, quản trị có thể xét lên người kiểm duyệt: thêm việc xem lại lượt hai cho bài người khác đã sửa. Đây không phải bảng xếp hạng hay phần thưởng công khai, chỉ là thêm phần việc phù hợp với kinh nghiệm."], ["Tôi có phải trả tiền hay cần biết lập trình để tham gia không?", "Không cần. Việc rà soát sẽ làm ngay trên trang; công cụ chạy trước và chỉ đưa ra những chỗ cần một người quyết định."], ["DhammaPāṭha lấy bản Pāli và bản Việt từ đâu?", "Cả hai được máy lấy tự động từ kho dữ liệu của SuttaCentral. Pāli: bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Việt: bản dịch Hòa thượng Thích Minh Châu. Mỗi bài kinh ghi nguồn và liên kết tới đúng chỗ đã lấy. DhammaPāṭha không dịch lại và không đổi cách dùng từ của người dịch."]]], ["DhammaSadda (học từ vựng Pāli)", [["DhammaSadda là gì?", "Mỗi ngày giới thiệu một từ Pāli: cách đọc gợi ý, loại từ, nghĩa (từ điển PTS, đối chiếu các từ điển Pāli–Việt quen dùng), kèm câu kinh có từ ấy. Đã đăng {saddaNow}; các mục khác đang được soạn và duyệt, mỗi ngày đăng một mục. Sẽ dẫn sang bài kinh trong DhammaPāṭha khi các bài được đăng. Danh sách từ riêng và ôn tập đang phát triển."], ["Tôi có cần biết Pāli trước mới học được không?", "Không cần. DhammaSadda dành cho người mới bắt đầu học Pāli, mỗi ngày học một ít."]]], ["DhammaKey (bộ gõ)", [["DhammaKey là gì?", "Bộ gõ tiếng Việt và Pāli/Sanskrit. Gõ được chữ Pāli có dấu (ā, ṭ, ṃ…) song song với gõ tiếng Việt kiểu Telex, VNI hoặc VIQR. Hiện có bản cho Windows (Intel, AMD và chip ARM) và bản thử nghiệm (Beta) cho macOS (Intel và Apple Silicon) và Linux. Các nền tảng khác đang phát triển."], ["DhammaKey có ghi lại những gì tôi gõ không?", "Không. DhammaKey không ghi, không lưu và không gửi đi bất cứ phím gõ nào; chỉ kết nối mạng để kiểm tra bản cập nhật mới."], ["Tải DhammaKey ở đâu, có an toàn không?", "Quý vị tải ở mục <a href=\"#tai-ve\">Tải về</a> trên dhammaware.org. Mỗi bản phát hành có mã băm SHA-256 công bố công khai để quý vị tự đối chiếu; xem thêm trang <a href=\"#huong-dan-cai\">Hướng dẫn cài</a>."]]], ["Câu hỏi chung khác", [["Tôi có thể dùng lại nội dung, mã nguồn của DhammaWare không?", "Phần mềm: miễn phí cho mọi người, phi thương mại; mã nguồn khi công bố theo giấy phép PolyForm Noncommercial 1.0.0. Nội dung (bài viết, mục từ…): CC BY-NC-ND 4.0; một số mục từ DhammaSadda dùng thêm nguồn CC BY-NC-SA 4.0, ghi rõ tại chỗ. Chi tiết ở trang <a href=\"#bao-mat\">Chính sách bảo mật & Điều khoản sử dụng</a>, mục 6."], ["Tôi muốn liên hệ thì gửi đi đâu?", "Quý vị có thể viết tới contact@dhammaware.org (chung), feedback@dhammaware.org (góp ý, báo lỗi) hoặc security@dhammaware.org (lỗ hổng bảo mật)."], ["Có bản tiếng Anh không?", "Có. Website và các tài liệu công khai đều có bản song ngữ Việt – Anh. Trang đọc kinh hiện chỉ có bản tiếng Việt."]]]],
+  dwFaq:[["Về DhammaWare", [["DhammaWare là gì?", "Một hệ sinh thái phi lợi nhuận, gồm các công cụ hỗ trợ việc học và giữ gìn kinh điển Phật giáo Theravāda: DhammaPāṭha (rà soát chữ, đọc kinh), DhammaSadda (học từ vựng Pāli), DhammaKey (bộ gõ). dhammaware.org là cổng thông tin chung, không phải một sản phẩm riêng."], ["Dùng có mất phí không?", "Không mất phí. Mọi phần mềm và nội dung đều miễn phí, phi thương mại, và DhammaWare không kêu gọi quyên góp."], ["DhammaWare có phải một tổ chức hợp pháp không?", "Hiện DhammaWare chưa có tư cách pháp nhân. Đây là một dự án phi lợi nhuận, vận hành giản dị, không gọi vốn và không theo mô hình công ty."], ["Vì sao các dự án này ra đời?", "Vì kinh Nikāya bản tiếng Việt, qua nhiều lần sao chép và nhiều ấn bản, đã mang theo một số lỗi nhỏ (chữ Pāli viết sai, tên riêng viết chưa thống nhất). Và vì người học Pāli cần một nơi học từ vựng có nguồn rõ ràng, gắn với câu kinh thật."], ["Dữ liệu của tôi có an toàn không? DhammaWare có theo dõi tôi không?", "Khi quý vị chỉ đọc, không ai theo dõi quý vị. Thống kê lượt xem không dùng cookie và không nhận ra từng người. Không quảng cáo, không bán dữ liệu. Chi tiết xin xem trang <a href=\"#privacy\">Chính sách bảo mật & Điều khoản sử dụng</a>."], ["Tôi muốn góp ý hay báo lỗi thì làm sao?", "Quý vị có thể gửi qua trang <a href=\"#feedback\">Góp ý</a>, hoặc viết thư tới feedback@dhammaware.org."]]], ["DhammaPāṭha (rà soát chữ, đọc kinh)", [["Dùng DhammaPāṭha và tham gia rà soát thế nào?", "Mời quý vị xem <a href='/dpt/guide/'>Hướng dẫn sử dụng DhammaPāṭha</a>: có từng bước, từ đăng ký, làm bài thử đến rà một hàng."], ["DhammaPāṭha đã chạy chưa? Tôi xem được kinh nào?", "Đang có: bản đọc thử {dptNow}, vào từ thẻ DhammaPāṭha ở trang chủ hoặc trang <a href=\"/dpt/\">Mục lục</a>. Bản Pāli và bản Việt được ghép đoạn bằng máy. Đang phát triển: công cụ rà lỗi đầy đủ và phần việc của người góp sức."], ["DhammaPāṭha là gì, và nó giúp được gì?", "Một cỗ máy rà soát chữ: đọc bản dịch Việt ngữ của kinh Nikāya (Hòa thượng Thích Minh Châu), đối chiếu với bản Pāli gốc, tìm ra chữ Pāli viết sai, lỗi mã hoá, lỗi chính tả, rồi trả chữ về đúng, luôn kèm bằng chứng. Người đọc có một bản kinh đáng tin cậy, không phải tự dò xem chữ nào là của kinh, chữ nào là lỗi \"tam sao thất bổn\"; người học Pāli đọc song song Pāli – Việt trên cùng một trang; người dạy dẫn một đoạn kinh bằng đường dẫn cố định. (Đây là mục tiêu, hiện vẫn đang được phát triển.)"], ["Cỗ máy rà lỗi hoạt động thế nào? Vì sao đáng tin?", "Đây là thiết kế, vẫn đang phát triển. Có ba mức, và không mức nào tự đoán nghĩa: tự động (chữ vô nghĩa trong tiếng Việt được sửa về dạng đúng duy nhất gần nhất, ví dụ lỗi mã hoá, dấu sai); có bằng chứng (chữ vẫn có nghĩa nhưng lệch với các đoạn tương tự trong cùng bài, chỉ sửa khi đủ bằng chứng, và bằng chứng hiện kèm khi rê chuột vào chỗ đã sửa); chỉ đánh dấu (không đủ chắc thì không tự đổi chữ, chỉ đánh dấu cho người xem). Công cụ không bao giờ đổi lời dịch hay cách dùng từ của người dịch, ví dụ \"Tỷ-kheo\", \"Sa-môn\" được giữ nguyên."], ["Tôi có thể làm công đức bằng cách rà soát không? Đăng ký thế nào?", "Quý vị tự đăng ký được ở trang Việc cần làm: đăng nhập, làm bài thử ngắn (10 hàng); đúng từ 8 hàng trở lên thì được rà soát kinh, không phải chờ ai duyệt. Khi tham gia chỉ cần tên hiển thị (pháp danh hoặc biệt danh) và tài khoản Google, Yahoo, Facebook hoặc một địa chỉ email; không cần số điện thoại, không mật khẩu. Tên hiển thị hiện công khai cùng những chỗ sửa đã được chấp nhận. Để tác động tới nội dung, kể cả chỉ báo một lỗi nhỏ, cần có tên hiển thị; DhammaWare không có cách làm vô danh."], ["Vì sao không cho vô danh, trong khi DhammaWare nói không theo dõi người dùng?", "Hai điều này không mâu thuẫn với nhau. \"Không theo dõi\" là lời hứa với người ĐỌC: không ai bị lần theo khi chỉ đọc kinh. Còn người GÓP PHẦN sửa chữ: việc sửa của họ trở thành một phần của bản kinh công khai, nên tên hiển thị được gắn với lịch sử sửa đổi ấy, để ai cũng có thể xem chữ này do ai sửa, dựa trên bằng chứng gì. Email không hiển thị công khai, quản trị cũng không xem được, và chỉ dùng để gửi liên kết đăng nhập. Khi quý vị xin rút lui, email sẽ được xoá; tên hiển thị trong những chỗ sửa đã được chấp nhận vẫn giữ nguyên."], ["Người rà soát và người kiểm duyệt khác nhau thế nào?", "Ai tham gia cũng bắt đầu là người rà soát: chọn việc, xem bằng chứng, đề xuất sửa. Khi đã làm một khối lượng công việc nhất định, với độ chính xác và sự gắn bó phù hợp, quản trị có thể xét lên người kiểm duyệt: thêm việc xem lại lượt hai cho bài người khác đã sửa. Đây không phải bảng xếp hạng hay phần thưởng công khai, chỉ là thêm phần việc phù hợp với kinh nghiệm."], ["Tôi có phải trả tiền hay cần biết lập trình để tham gia không?", "Không cần. Việc rà soát sẽ làm ngay trên trang; công cụ chạy trước và chỉ đưa ra những chỗ cần một người quyết định."], ["DhammaPāṭha lấy bản Pāli và bản Việt từ đâu?", "Cả hai được máy lấy tự động từ kho dữ liệu của SuttaCentral. Pāli: bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Việt: bản dịch Hòa thượng Thích Minh Châu. Mỗi bài kinh ghi nguồn và liên kết tới đúng chỗ đã lấy. DhammaPāṭha không dịch lại và không đổi cách dùng từ của người dịch."]]], ["DhammaSadda (học từ vựng Pāli)", [["DhammaSadda là gì?", "Mỗi ngày giới thiệu một từ Pāli: cách đọc gợi ý, loại từ, nghĩa (từ điển PTS, đối chiếu các từ điển Pāli–Việt quen dùng), kèm câu kinh có từ ấy. Đã đăng {saddaNow}; các mục khác đang được soạn và duyệt, mỗi ngày đăng một mục. Sẽ dẫn sang bài kinh trong DhammaPāṭha khi các bài được đăng. Danh sách từ riêng và ôn tập đang phát triển."], ["Tôi có cần biết Pāli trước mới học được không?", "Không cần. DhammaSadda dành cho người mới bắt đầu học Pāli, mỗi ngày học một ít."]]], ["DhammaKey (bộ gõ)", [["DhammaKey là gì?", "Bộ gõ tiếng Việt và Pāli/Sanskrit. Gõ được chữ Pāli có dấu (ā, ṭ, ṃ…) song song với gõ tiếng Việt kiểu Telex, VNI hoặc VIQR. Hiện có bản cho Windows (Intel, AMD và chip ARM) và bản thử nghiệm (Beta) cho macOS (Intel và Apple Silicon) và Linux. Các nền tảng khác đang phát triển."], ["DhammaKey có ghi lại những gì tôi gõ không?", "Không. DhammaKey không ghi, không lưu và không gửi đi bất cứ phím gõ nào; chỉ kết nối mạng để kiểm tra bản cập nhật mới."], ["Tải DhammaKey ở đâu, có an toàn không?", "Quý vị tải ở mục <a href=\"#download\">Tải về</a> trên dhammaware.org. Mỗi bản phát hành có mã băm SHA-256 công bố công khai để quý vị tự đối chiếu; xem thêm trang <a href=\"#install-guide\">Hướng dẫn cài</a>."]]], ["Câu hỏi chung khác", [["Tôi có thể dùng lại nội dung, mã nguồn của DhammaWare không?", "Phần mềm: miễn phí cho mọi người, phi thương mại; mã nguồn khi công bố theo giấy phép PolyForm Noncommercial 1.0.0. Nội dung (bài viết, mục từ…): CC BY-NC-ND 4.0; một số mục từ DhammaSadda dùng thêm nguồn CC BY-NC-SA 4.0, ghi rõ tại chỗ. Chi tiết ở trang <a href=\"#privacy\">Chính sách bảo mật & Điều khoản sử dụng</a>, mục 6."], ["Tôi muốn liên hệ thì gửi đi đâu?", "Quý vị có thể viết tới contact@dhammaware.org (chung), feedback@dhammaware.org (góp ý, báo lỗi) hoặc security@dhammaware.org (lỗ hổng bảo mật)."], ["Có bản tiếng Anh không?", "Có. Website và các tài liệu công khai đều có bản song ngữ Việt – Anh. Trang đọc kinh hiện chỉ có bản tiếng Việt."]]]],
   helpTitle:"Hướng dẫn và hỏi đáp",
   faq:[
-    ["Cài đặt DhammaKey thế nào?",["Vào trang <a href=\"#tai-ve\">Tải về</a>, tải tệp cài cho Windows.","Mở tệp vừa tải và làm theo các bước trên màn hình. Nếu Windows hiện cảnh báo, xem <a href=\"#huong-dan-cai\">Hướng dẫn cài đặt</a>.","Cài xong, biểu tượng phím màu măng cụt hiện ở khay hệ thống (góc dưới bên phải). DhammaKey tự bật mỗi khi mở máy; có thể tắt việc này trong Bảng điều khiển."]],
-    ["Chuyển giữa tiếng Việt và Pāli thế nào?",["Không cần chuyển: đang gõ tiếng Việt, giữ <kbd>Alt phải</kbd> và bấm phím để ra chữ Pāli, ví dụ <kbd>Alt phải</kbd>+<kbd>a</kbd> ra ā, <kbd>Alt phải</kbd>+<kbd>k</kbd> ra ṅ. Thêm <kbd>Shift</kbd> để ra chữ hoa.","Muốn gõ cả đoạn Pāli theo kiểu Velthuis (aa → ā, .t → ṭ), bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Bấm lần nữa để trở lại.","Từng phím, theo từng hệ điều hành: xem <a href=\"#cach-dung\">Cách dùng</a>.","Bấm trái biểu tượng ở khay hệ thống để bật/tắt; bấm phải để chọn kiểu gõ. <kbd>Ctrl</kbd>+<kbd>`</kbd> tắt nhanh để gõ tiếng Anh."]],
+    ["Cài đặt DhammaKey thế nào?",["Vào trang <a href=\"#download\">Tải về</a>, tải tệp cài cho Windows.","Mở tệp vừa tải và làm theo các bước trên màn hình. Nếu Windows hiện cảnh báo, xem <a href=\"#install-guide\">Hướng dẫn cài đặt</a>.","Cài xong, biểu tượng phím màu măng cụt hiện ở khay hệ thống (góc dưới bên phải). DhammaKey tự bật mỗi khi mở máy; có thể tắt việc này trong Bảng điều khiển."]],
+    ["Chuyển giữa tiếng Việt và Pāli thế nào?",["Không cần chuyển: đang gõ tiếng Việt, giữ <kbd>Alt phải</kbd> và bấm phím để ra chữ Pāli, ví dụ <kbd>Alt phải</kbd>+<kbd>a</kbd> ra ā, <kbd>Alt phải</kbd>+<kbd>k</kbd> ra ṅ. Thêm <kbd>Shift</kbd> để ra chữ hoa.","Muốn gõ cả đoạn Pāli theo kiểu Velthuis (aa → ā, .t → ṭ), bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Bấm lần nữa để trở lại.","Từng phím, theo từng hệ điều hành: xem <a href=\"#usage\">Cách dùng</a>.","Bấm trái biểu tượng ở khay hệ thống để bật/tắt; bấm phải để chọn kiểu gõ. <kbd>Ctrl</kbd>+<kbd>`</kbd> tắt nhanh để gõ tiếng Anh."]],
     ["Chuyển giữa gõ tiếng Việt và gõ tiếng Anh thế nào?",["Bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Cách</kbd> (trên macOS là <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Cách</kbd>); bấm lại để về tiếng Việt. <kbd>Ctrl</kbd>+<kbd>`</kbd> cũng được.","Biểu tượng ở khay hoặc thanh menu đổi chữ V thành E để báo đang gõ tiếng Anh."]],
     ["Gõ ra chữ sai, dấu bị lặp hai lần?",["Thường là do một bộ gõ tiếng Việt khác cũng đang chạy. Khi gặp trường hợp này, biểu tượng DhammaKey chuyển sang màu đỏ và DhammaKey đề nghị tắt bộ gõ kia.","Hãy đồng ý tắt, hoặc tự thoát bộ gõ kia. Mục “Bộ gõ khác” trong Bảng điều khiển cũng giúp việc này."]],
     ["Gõ “buddha” có bị biến thành chữ có dấu không?",["Không. DhammaKey kiểm tra chính tả: từ không phải tiếng Việt được giữ nguyên các phím đã gõ, nên buddha, majjhima, vipassanā vẫn đúng."]],
@@ -580,7 +579,7 @@ en:{
     
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
-  sub:{dhammakey:"Overview", "tai-ve":"Download", "cach-dung":"How to use", "co-gi-moi":"What's new", "lo-trinh":"Roadmap", "huong-dan":"Help", "gop-y":"Feedback"},
+  sub:{dhammakey:"Overview", "download":"Download", "usage":"How to use", "whats-new":"What's new", "roadmap":"Roadmap", "help":"Help", "feedback":"Feedback"},
   st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", soon:"Coming", current:"Current release", next:"Next"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
@@ -914,10 +913,10 @@ en:{
   dwFaqLead:"Common questions about DhammaWare and its parts. Anything not yet available is clearly marked as in development.",
   dptRead:"Contents: Dīgha Nikāya (sample reader, Vietnamese page)",
   dptGuide:"DhammaPāṭha step-by-step guide (in Vietnamese)",
-  dwFaq:[["About DhammaWare", [["What is DhammaWare?", "A non-profit ecosystem of tools for learning and preserving the Theravāda Buddhist canon: DhammaPāṭha (checking the text and reading the suttas), DhammaSadda (learning Pāli vocabulary), and DhammaKey (an input method). dhammaware.org is the shared portal, not a product of its own."], ["Is it free?", "Yes, it is free. All software and content is free and non-commercial, and DhammaWare does not ask for donations."], ["Is DhammaWare a legal organisation?", "DhammaWare does not yet have legal entity status. It is a non-profit project, run simply, with no fundraising and no company structure."], ["Why were these projects started?", "Because the Nikāya in Vietnamese, copied and reprinted many times, has picked up some small errors (Pāli words misspelt, proper names written inconsistently). And because Pāli learners need a place to study vocabulary with clear sources, tied to real passages of the suttas."], ["Is my data safe? Does DhammaWare track me?", "If you only read, and have not agreed, nobody tracks you. Page-view statistics set no cookies and do not identify individuals. No advertising, no sale of data. Details are on the <a href=\"#bao-mat\">Privacy Policy & Terms of Use</a> page, if you would like to read them."], ["How do I send feedback or report an error?", "You can use the <a href=\"#gop-y\">Feedback</a> page, or write to feedback@dhammaware.org."]]], ["DhammaPāṭha (checking the text, reading the suttas)", [["How do I use DhammaPāṭha and join the review?", "Please see the <a href='/dpt/huong-dan/'>DhammaPāṭha guide</a> (in Vietnamese): it goes step by step, from signing up and the trial to reviewing a row."], ["Is DhammaPāṭha running yet? Which suttas can I read?", "Available now: a sample reader with {dptNow}, opened from the DhammaPāṭha card on the home page or from the <a href=\"/dpt/\">Contents</a> page. The Pāli and the Vietnamese were aligned by machine. In development: the full error-checking tool and the contributor work."], ["What is DhammaPāṭha, and what is it for?", "A text-checking tool. It reads the Vietnamese translation of the Nikāya (by Venerable Thích Minh Châu), compares it with the Pāli original, and finds misspelt Pāli, encoding faults and typing errors. It then restores the correct form and always shows the evidence. Readers get a text they can rely on without having to work out which words belong to the sutta and which are copying errors. Learners can read Pāli and Vietnamese side by side on one page, and teachers can point to a passage by a fixed address. (This is the aim, and it is still being developed.)"], ["How does the error-checking work, and why can it be trusted?", "This is the design, still in development. There are three levels, and none of them guesses the meaning: automatic (a Vietnamese word that makes no sense is corrected to the single nearest correct form, for example an encoding fault or a wrong diacritic); with evidence (a word still makes sense but differs from parallel passages in the same sutta; it is changed only when the evidence is sufficient, and the evidence appears on hover over the change); flagged only (when there is not enough certainty, the word is not changed, only marked for the reader). The tool never changes the translator's wording or choice of terms, for example \"Tỷ-kheo\" and \"Sa-môn\" stay as they are."], ["Can I make merit by checking texts? How do I register?", "You can sign up yourself on the work page: sign in, take a short test (10 rows, 8 right to pass) and start right away, with no wait for approval. Joining needs only a display name (a Dhamma name or nickname) and a Google, Yahoo or Facebook account or an email address; no phone number and no password. The display name is shown publicly with accepted corrections. To affect the content, even to report a small error, a display name is needed; there is no anonymous way."], ["Why no anonymity, when DhammaWare says it does not track users?", "These two points do not conflict with each other. \"No tracking\" is a promise to READERS: nobody is followed while reading the suttas. A person who CONTRIBUTES to a correction is different: their change becomes part of the public text, so their display name is tied to that revision history, and anyone can trace who changed a word and on what evidence. The email address is never shown publicly, not even to administrators, and is used only to send sign-in links. If you leave, your email address is deleted; the display name on accepted corrections stays."], ["How do a reviewer and a moderator differ?", "Everyone who joins starts as a reviewer: choosing work, looking at the evidence, proposing changes. After a certain amount of work, with enough accuracy and commitment, administrators may invite a person to become a moderator, who re-checks the second pass of other people's corrections. This is not a public ranking or a reward, only a matching of the work to experience."], ["Do I have to pay or know programming to take part?", "No. Reviewing will be done directly on the page. The tool runs first and only brings forward the places where a person needs to decide."], ["Where do the Pāli and the Vietnamese come from?", "Both are taken automatically from the SuttaCentral data repositories. Pāli: the Mahāsaṅgīti edition (based on the Chaṭṭha Saṅgāyana). Vietnamese: the translation by Venerable Thích Minh Châu. Each sutta page names its source and links to the exact place it was taken from. DhammaPāṭha does not retranslate and does not change the translator's choice of terms."]]], ["DhammaSadda (learning Pāli vocabulary)", [["What is DhammaSadda?", "Each day it introduces one Pāli word: how to pronounce it (a suggested reading), the part of speech, the meaning (from the PTS dictionary, checked against the Pāli–Vietnamese dictionaries in common use), together with a passage from the suttas that uses it. Published so far: {saddaNow}; further entries are being drafted and approved, one published each day. It will link to suttas in DhammaPāṭha as those are published. A personal word list and review are in development."], ["Do I need to know Pāli first?", "No need. DhammaSadda is for people beginning to learn Pāli, studying a little each day."]]], ["DhammaKey (input method)", [["What is DhammaKey?", "An input method for Vietnamese and for Pāli/Sanskrit. It types Pāli with diacritics (ā, ṭ, ṃ…) alongside Vietnamese typed in Telex, VNI or VIQR. Available now for Windows (Intel, AMD and ARM chips), with test versions (Beta) for macOS (Intel and Apple Silicon) and Linux. Other platforms are in development."], ["Does DhammaKey record what I type?", "No. DhammaKey does not record or store what you type, and does not send it anywhere. It connects to the internet only to check for updates."], ["Where do I download DhammaKey, and is it safe?", "You can download it from the <a href=\"#tai-ve\">Download</a> page on dhammaware.org. Every release has a published SHA-256 hash so you can check the file yourself. See also the <a href=\"#huong-dan-cai\">Installation guide</a>."]]], ["Other questions", [["May I reuse DhammaWare's content and source code?", "Software: free for everyone, non-commercial. Source code, when published, is under the PolyForm Noncommercial 1.0.0 licence. Content (articles, dictionary entries and so on): CC BY-NC-ND 4.0; some DhammaSadda entries also use CC BY-NC-SA 4.0 sources, noted on each entry. See section 6 of the <a href=\"#bao-mat\">Privacy Policy & Terms of Use</a>."], ["How can DhammaWare be contacted?", "You can write to contact@dhammaware.org (general), feedback@dhammaware.org (feedback and error reports) or security@dhammaware.org (security vulnerabilities)."], ["Is there an English version?", "Yes. The website and public documents are bilingual, Vietnamese and English. The reader for the suttas is currently in Vietnamese only."]]]],
+  dwFaq:[["About DhammaWare", [["What is DhammaWare?", "A non-profit ecosystem of tools for learning and preserving the Theravāda Buddhist canon: DhammaPāṭha (checking the text and reading the suttas), DhammaSadda (learning Pāli vocabulary), and DhammaKey (an input method). dhammaware.org is the shared portal, not a product of its own."], ["Is it free?", "Yes, it is free. All software and content is free and non-commercial, and DhammaWare does not ask for donations."], ["Is DhammaWare a legal organisation?", "DhammaWare does not yet have legal entity status. It is a non-profit project, run simply, with no fundraising and no company structure."], ["Why were these projects started?", "Because the Nikāya in Vietnamese, copied and reprinted many times, has picked up some small errors (Pāli words misspelt, proper names written inconsistently). And because Pāli learners need a place to study vocabulary with clear sources, tied to real passages of the suttas."], ["Is my data safe? Does DhammaWare track me?", "If you only read, and have not agreed, nobody tracks you. Page-view statistics set no cookies and do not identify individuals. No advertising, no sale of data. Details are on the <a href=\"#privacy\">Privacy Policy & Terms of Use</a> page, if you would like to read them."], ["How do I send feedback or report an error?", "You can use the <a href=\"#feedback\">Feedback</a> page, or write to feedback@dhammaware.org."]]], ["DhammaPāṭha (checking the text, reading the suttas)", [["How do I use DhammaPāṭha and join the review?", "Please see the <a href='/dpt/guide/'>DhammaPāṭha guide</a> (in Vietnamese): it goes step by step, from signing up and the trial to reviewing a row."], ["Is DhammaPāṭha running yet? Which suttas can I read?", "Available now: a sample reader with {dptNow}, opened from the DhammaPāṭha card on the home page or from the <a href=\"/dpt/\">Contents</a> page. The Pāli and the Vietnamese were aligned by machine. In development: the full error-checking tool and the contributor work."], ["What is DhammaPāṭha, and what is it for?", "A text-checking tool. It reads the Vietnamese translation of the Nikāya (by Venerable Thích Minh Châu), compares it with the Pāli original, and finds misspelt Pāli, encoding faults and typing errors. It then restores the correct form and always shows the evidence. Readers get a text they can rely on without having to work out which words belong to the sutta and which are copying errors. Learners can read Pāli and Vietnamese side by side on one page, and teachers can point to a passage by a fixed address. (This is the aim, and it is still being developed.)"], ["How does the error-checking work, and why can it be trusted?", "This is the design, still in development. There are three levels, and none of them guesses the meaning: automatic (a Vietnamese word that makes no sense is corrected to the single nearest correct form, for example an encoding fault or a wrong diacritic); with evidence (a word still makes sense but differs from parallel passages in the same sutta; it is changed only when the evidence is sufficient, and the evidence appears on hover over the change); flagged only (when there is not enough certainty, the word is not changed, only marked for the reader). The tool never changes the translator's wording or choice of terms, for example \"Tỷ-kheo\" and \"Sa-môn\" stay as they are."], ["Can I make merit by checking texts? How do I register?", "You can sign up yourself on the work page: sign in, take a short test (10 rows, 8 right to pass) and start right away, with no wait for approval. Joining needs only a display name (a Dhamma name or nickname) and a Google, Yahoo or Facebook account or an email address; no phone number and no password. The display name is shown publicly with accepted corrections. To affect the content, even to report a small error, a display name is needed; there is no anonymous way."], ["Why no anonymity, when DhammaWare says it does not track users?", "These two points do not conflict with each other. \"No tracking\" is a promise to READERS: nobody is followed while reading the suttas. A person who CONTRIBUTES to a correction is different: their change becomes part of the public text, so their display name is tied to that revision history, and anyone can trace who changed a word and on what evidence. The email address is never shown publicly, not even to administrators, and is used only to send sign-in links. If you leave, your email address is deleted; the display name on accepted corrections stays."], ["How do a reviewer and a moderator differ?", "Everyone who joins starts as a reviewer: choosing work, looking at the evidence, proposing changes. After a certain amount of work, with enough accuracy and commitment, administrators may invite a person to become a moderator, who re-checks the second pass of other people's corrections. This is not a public ranking or a reward, only a matching of the work to experience."], ["Do I have to pay or know programming to take part?", "No. Reviewing will be done directly on the page. The tool runs first and only brings forward the places where a person needs to decide."], ["Where do the Pāli and the Vietnamese come from?", "Both are taken automatically from the SuttaCentral data repositories. Pāli: the Mahāsaṅgīti edition (based on the Chaṭṭha Saṅgāyana). Vietnamese: the translation by Venerable Thích Minh Châu. Each sutta page names its source and links to the exact place it was taken from. DhammaPāṭha does not retranslate and does not change the translator's choice of terms."]]], ["DhammaSadda (learning Pāli vocabulary)", [["What is DhammaSadda?", "Each day it introduces one Pāli word: how to pronounce it (a suggested reading), the part of speech, the meaning (from the PTS dictionary, checked against the Pāli–Vietnamese dictionaries in common use), together with a passage from the suttas that uses it. Published so far: {saddaNow}; further entries are being drafted and approved, one published each day. It will link to suttas in DhammaPāṭha as those are published. A personal word list and review are in development."], ["Do I need to know Pāli first?", "No need. DhammaSadda is for people beginning to learn Pāli, studying a little each day."]]], ["DhammaKey (input method)", [["What is DhammaKey?", "An input method for Vietnamese and for Pāli/Sanskrit. It types Pāli with diacritics (ā, ṭ, ṃ…) alongside Vietnamese typed in Telex, VNI or VIQR. Available now for Windows (Intel, AMD and ARM chips), with test versions (Beta) for macOS (Intel and Apple Silicon) and Linux. Other platforms are in development."], ["Does DhammaKey record what I type?", "No. DhammaKey does not record or store what you type, and does not send it anywhere. It connects to the internet only to check for updates."], ["Where do I download DhammaKey, and is it safe?", "You can download it from the <a href=\"#download\">Download</a> page on dhammaware.org. Every release has a published SHA-256 hash so you can check the file yourself. See also the <a href=\"#install-guide\">Installation guide</a>."]]], ["Other questions", [["May I reuse DhammaWare's content and source code?", "Software: free for everyone, non-commercial. Source code, when published, is under the PolyForm Noncommercial 1.0.0 licence. Content (articles, dictionary entries and so on): CC BY-NC-ND 4.0; some DhammaSadda entries also use CC BY-NC-SA 4.0 sources, noted on each entry. See section 6 of the <a href=\"#privacy\">Privacy Policy & Terms of Use</a>."], ["How can DhammaWare be contacted?", "You can write to contact@dhammaware.org (general), feedback@dhammaware.org (feedback and error reports) or security@dhammaware.org (security vulnerabilities)."], ["Is there an English version?", "Yes. The website and public documents are bilingual, Vietnamese and English. The reader for the suttas is currently in Vietnamese only."]]]],
   helpTitle:"Help and FAQ",
   faq:[
-    ["How do I install DhammaKey?",["Go to <a href=\"#tai-ve\">Download</a> and get the Windows installer.","Open the downloaded file and follow the steps on screen. If Windows shows a warning, see the <a href=\"#huong-dan-cai\">installation guide</a>.","Once installed, a mangosteen-coloured key appears in the system tray (bottom right). DhammaKey starts with Windows; you can turn this off in the control panel."]],
+    ["How do I install DhammaKey?",["Go to <a href=\"#download\">Download</a> and get the Windows installer.","Open the downloaded file and follow the steps on screen. If Windows shows a warning, see the <a href=\"#install-guide\">installation guide</a>.","Once installed, a mangosteen-coloured key appears in the system tray (bottom right). DhammaKey starts with Windows; you can turn this off in the control panel."]],
     ["How do I switch between Vietnamese and Pāli?",["No switching needed: while typing Vietnamese, hold <kbd>Right Alt</kbd> and press a key for a Pāli letter, e.g. <kbd>Right Alt</kbd>+<kbd>a</kbd> gives ā, <kbd>Right Alt</kbd>+<kbd>k</kbd> gives ṅ. Add <kbd>Shift</kbd> for capitals.","For whole passages in Velthuis style (aa → ā, .t → ṭ), press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. Press again to go back.","Left-click the tray icon to turn DhammaKey on or off; right-click to choose an input method. <kbd>Ctrl</kbd>+<kbd>`</kbd> turns it off quickly for English."]],
     ["How do I switch between Vietnamese and English typing?",["Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> (on macOS <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd>); press again to return to Vietnamese. <kbd>Ctrl</kbd>+<kbd>`</kbd> also works.","The icon in the tray or menu bar changes from V to E while you type English."]],
     ["Letters come out wrong, or tone marks appear twice?",["Usually another Vietnamese keyboard is running at the same time. When this happens, the DhammaKey icon turns red and DhammaKey offers to turn the other keyboard off.","Accept, or quit the other keyboard yourself. The “Other keyboards” section of the control panel helps with this too."]],
@@ -1184,8 +1183,8 @@ function sjRecHtml(){
 /* ============ TRANG CHỦ DHAMMAWARE (làm sạch 09/12/2026, Sư duyệt) ============
    Một cột, chữ là chính: mỗi sản phẩm xuất hiện đúng một chỗ.
    Thứ tự: tên và lời giới thiệu, ô tìm kiếm, DhammaPāṭha, DhammaSadda, phần mềm cho máy tính, nguyên tắc, dòng "đang xây dựng".
-   Liên kết cũ #dhammapatha, #phan-mem, #ung-dung vẫn mở trang chủ (cuộn tới đúng mục, xem SCROLL_TO); #gioi-thieu chuyển sang trang Giới thiệu. */
-const NK_LINK = {dn:"/dpt/#truong-bo", mn:"/dpt/mn/", sn:"/dpt/sn/", an:"/dpt/an/", kn:"/dpt/kn/"};
+   Liên kết #dhammapatha, #software, #apps mở trang chủ (cuộn tới đúng mục, xem SCROLL_TO); #about chuyển sang trang Giới thiệu. */
+const NK_LINK = {dn:"/dpt/#dn", mn:"/dpt/mn/", sn:"/dpt/sn/", an:"/dpt/an/", kn:"/dpt/kn/"};
 // Nút (i) dùng chung: rê chuột hiện, chạm hoặc bấm thì ghim (xem joinTip); lời giải nằm cùng hàng để không tràn khỏi màn hình
 const infoBtn = text => `<button type="button" class="pj-i" aria-label="${esc(t.dptJoinInfo)}" aria-expanded="false">i</button><span class="pj-tip" role="tooltip">${esc(text)}</span>`;
 function swRows(rows){
@@ -1220,8 +1219,8 @@ function vPortal(){
       <h2>${appLogo("dpt")}</h2>
       <p>${esc(p.dptD)}</p>
       <ul class="nk">${nk}<li class="tot"><span>${esc(p.total)}</span><span class="n" id="nk-total"></span></li></ul>
-      <div class="hrow hlinks"><a href="/dpt/">${esc(p.readDpt)} ›</a>${vnOnly ? `<a href="/dpt/huong-dan/">${esc(p.dptGuideL)}</a>${SITE.dptInvite ? `<a href="/dpt/thu-moi/">${esc(p.dptInviteL)}</a>` : ""}` : ""}</div>
-      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/tinh-nguyen/#dang-ky" data-s="new"><span>${esc(t.dptJoin)}</span></a>${infoBtn(t.dptJoinTip)}</div>` : ""}
+      <div class="hrow hlinks"><a href="/dpt/">${esc(p.readDpt)} ›</a>${vnOnly ? `<a href="/dpt/guide/">${esc(p.dptGuideL)}</a>${SITE.dptInvite ? `<a href="/dpt/invitation/">${esc(p.dptInviteL)}</a>` : ""}` : ""}</div>
+      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/contribute/#signup" data-s="new"><span>${esc(t.dptJoin)}</span></a>${infoBtn(t.dptJoinTip)}</div>` : ""}
     </section>
 
     <section class="hsec" id="s-sadda">
@@ -1239,14 +1238,14 @@ function vPortal(){
         <p>${esc(p.dkD)}</p>
         <div id="dk-rec">${recWrap(recHtml())}</div>
         ${swRows(dkRows)}${swSha(dkRows, "sha-dhammakey")}
-        <p class="plink"><a href="#dhammakey">${esc(p.dkPage)}</a> · <a href="#huong-dan-cai">${esc(t.instT)}</a> · <a href="#cach-dung">${esc(p.useL)}</a></p>
+        <p class="plink"><a href="#dhammakey">${esc(p.dkPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a> · <a href="#usage">${esc(p.useL)}</a></p>
       </article>
       ${sjRows.length ? `<article class="sw" id="dk-sampajanna">
         <h3>${appLogo("sj")}</h3>
         <p>${esc(p.sjD)}</p>
         <div id="sj-rec">${recWrap(sjRecHtml())}</div>
         ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}
-        <p class="plink"><a href="${lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#huong-dan-cai">${esc(t.instT)}</a></p>
+        <p class="plink"><a href="${lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
       </article>` : ""}
     </section>
 
@@ -1256,7 +1255,7 @@ function vPortal(){
       <p class="plink"><a href="${PAGE_OF("about")}">${esc(p.princMore)} ›</a></p>
     </section>
 
-    <p class="hdev">${esc(p.devLine)} <a href="${PAGE_OF("about")}#lo-trinh">${esc(p.devMore)} ›</a></p>
+    <p class="hdev">${esc(p.devLine)} <a href="${PAGE_OF("about")}#roadmap">${esc(p.devMore)} ›</a></p>
   </section>`;
 }
 
@@ -1428,7 +1427,7 @@ function macCard(){
     <h2>${ICON.mac} macOS ${(isBeta("dhammakey-mac-x64", x) || isBeta("dhammakey-mac-arm64", a)) ? tag("beta", t.macTest) : tag("ok")}</h2>
     ${parts.map(([b, l], i) => `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(l)}</h3>${buildFacts(b, i === 0 ? t.reqMac : "")}<div class="btns">${buildBtn(b, t.dlFor, ICON.mac, MY_OS === "macOS")}</div>`).join("")}
     <p class="note" style="margin-top:14px">${esc(t.macNote)}</p>
-    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-macos">${esc(t.useLink)} →</a></p>
+    <p class="dl-links"><a href="#install-guide">${esc(t.instLink)} →</a><a href="#usage-macos">${esc(t.useLink)} →</a></p>
   </div>`;
 }
 function linuxCard(){
@@ -1439,7 +1438,7 @@ function linuxCard(){
     <h2>${ICON.linux || ""} Linux ${(isBeta("dhammakey-linux-x64", x) || isBeta("dhammakey-linux-arm64", a)) ? tag("beta", t.macTest) : tag("ok")}</h2>
     ${parts.map(([b, l], i) => `<h3 style="font-size:1rem;margin:14px 0 4px">${esc(l)}</h3>${buildFacts(b, i === 0 ? t.reqLinux : "")}<div class="btns">${buildBtn(b, t.dlFor, ICON.linux || "", MY_OS === "Linux")}</div>`).join("")}
     <p class="note" style="margin-top:14px">${esc(t.linuxNote)}</p>
-    <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-linux">${esc(t.useLink)} →</a></p>
+    <p class="dl-links"><a href="#install-guide">${esc(t.instLink)} →</a><a href="#usage-linux">${esc(t.useLink)} →</a></p>
   </div>`;
 }
 function winArmBlock(){
@@ -1449,7 +1448,7 @@ function winArmBlock(){
 }
 
 function vDownload(){
-  return prodHead("tai-ve") + `
+  return prodHead("download") + `
   <section style="padding-top:20px">
     <p class="lead" style="margin-bottom:18px">${esc(t.dlLead)}</p>
     <div class="dl-main">
@@ -1466,7 +1465,7 @@ function vDownload(){
           ${DL_TOTAL != null ? `<dt>${esc(t.fDl)}</dt><dd>${fmtN(DL_TOTAL)}</dd>` : ""}
         </dl>
         <div class="btns">${storeButton()}${dlButton(true)}</div>
-        <p class="dl-links"><a href="#huong-dan-cai">${esc(t.instLink)} →</a><a href="#cach-dung-windows">${esc(t.useLink)} →</a>${S.virustotal ? `<a href="${esc(S.virustotal)}" target="_blank" rel="noopener">${esc(t.vtLink)} ↗</a>` : ""}</p>
+        <p class="dl-links"><a href="#install-guide">${esc(t.instLink)} →</a><a href="#usage-windows">${esc(t.useLink)} →</a>${S.virustotal ? `<a href="${esc(S.virustotal)}" target="_blank" rel="noopener">${esc(t.vtLink)} ↗</a>` : ""}</p>
         ${S.storeUrl ? `<p class="note" style="margin-top:10px">${esc(t.dlDirect)}</p>` : ""}
         ${winArmBlock()}
         <p class="note" style="margin-top:14px">${esc(t.dlNote040)}</p>
@@ -1522,8 +1521,8 @@ function vInstall(){
     <p>${esc(t.instWinArm)}</p>
     ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
     <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
-    <p><a href="${lang === "en" ? "/en" : ""}/huong-dan-cai/tung-buoc/">${esc(t.instSacStep)} →</a></p>
-    <p><a href="#cach-dung-windows">${esc(t.useLink)} →</a></p>
+    <p><a href="${lang === "en" ? "/en" : ""}/install-guide/steps/">${esc(t.instSacStep)} →</a></p>
+    <p><a href="#usage-windows">${esc(t.useLink)} →</a></p>
     ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
       <li>${esc(t.instCheck[0])}</li>
@@ -1536,7 +1535,7 @@ function vInstall(){
     <ol class="steps">${t.instLinuxSteps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <pre class="cmd">tar -xzf ${esc((DKB()["dhammakey-linux-x64"] || DKB()["dhammakey-linux-arm64"]).file)}\ncd DhammaKey &amp;&amp; bash install.sh</pre>
     <p>${esc(t.instLinuxRm)}</p>` : "";
-  return prodHead("tai-ve") + `
+  return prodHead("download") + `
   <section class="terms" style="padding-top:20px">
     <h1>${esc(t.instT)}</h1>
     <p class="note">${esc(t.instPick)}</p>
@@ -1549,12 +1548,12 @@ function vInstall(){
     ${sjInstall()}
     ${sh("h2","gSign",t.instWhyT)}
     ${t.instWhy.map(p => `<p>${esc(p)}</p>`).join("")}
-    <p style="margin-top:18px"><a href="#tai-ve">← ${esc(t.sub["tai-ve"])}</a></p>
+    <p style="margin-top:18px"><a href="#download">← ${esc(t.sub["download"])}</a></p>
   </section>`;
 }
 
 function vLog(){
-  return prodHead("co-gi-moi") + `
+  return prodHead("whats-new") + `
   <section style="padding-top:20px">
     <p class="lead" style="margin-bottom:18px">${esc(t.logLead)}</p>
     <div class="log">${t.log.map(e => {
@@ -1596,7 +1595,7 @@ function vRoad(){
     const st = rq.map(reqState), have = st.filter(Boolean).length;
     return Object.assign({}, r, {st, s: st.every(x => x === "done") ? "done" : have ? "doing" : "soon"});
   });
-  return prodHead("lo-trinh") + `
+  return prodHead("roadmap") + `
   <section style="padding-top:20px">
     <p class="lead" style="margin-bottom:24px">${esc(t.roadLead)}</p>
     <ol class="road">${road.map(r => `
@@ -1614,7 +1613,7 @@ function vRoad(){
 }
 
 function vHelp(){
-  return prodHead("huong-dan") + `
+  return prodHead("help") + `
   <section style="padding-top:20px">
     <div class="faq">${t.faq.map(([q,a],i) => `<details ${i===0?"open":""}><summary>${esc(q)}</summary><div class="ans">${a.length>1 ? `<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>` : `<p>${a[0]}</p>`}</div></details>`).join("")}</div>
   </section>`;
@@ -1635,16 +1634,16 @@ function vGuide(plat){
   const tbl = (rows, pre) => `<div class="tbl"><table class="keys"><thead><tr><th>${esc(g.tbl[0])}</th><th>${esc(g.tbl[1])}</th></tr></thead><tbody>${rows.map(([k, o]) => `<tr><td>${pre ? alt + " + " : ""}${kb(k)}</td><td class="out">${esc(o)}</td></tr>`).join("")}</tbody></table></div>`;
   const ex = rows => `<div class="tbl"><table class="keys"><thead><tr><th>${esc(g.wordT)}</th><th>${esc(g.typeT)}</th></tr></thead><tbody>${rows.map(([w, k]) => `<tr><td class="out">${esc(w)}</td><td>${f(k)}</td></tr>`).join("")}</tbody></table></div>`;
   const beta = plat !== "windows" ? ` ${tag("beta", g.beta)}` : "";
-  const pills = `<nav class="gd-pick" aria-label="${esc(g.pick)}">${GD_PLATS.map(k => `<a href="#cach-dung-${k}" ${k === plat ? 'aria-current="page"' : ""}>${ICON[{windows:"win",macos:"mac",linux:"linux"}[k]]}${esc(g.plats[k])}</a>`).join("")}</nav>`;
+  const pills = `<nav class="gd-pick" aria-label="${esc(g.pick)}">${GD_PLATS.map(k => `<a href="#usage-${k}" ${k === plat ? 'aria-current="page"' : ""}>${ICON[{windows:"win",macos:"mac",linux:"linux"}[k]]}${esc(g.plats[k])}</a>`).join("")}</nav>`;
   const H = i => f(g.h[i]).replace(/<\/?kbd>/g, "");
-  return prodHead("cach-dung") + `
+  return prodHead("usage") + `
   <section class="terms gd" style="padding-top:20px">
     <h1>${esc(g.t)}</h1>
     <p class="note">${esc(g.lead)}</p>
     ${pills}
     ${sh("h2","gSteps",`1. ${H(0)}`)}${beta}
     ${ol(p.setup)}
-    <p><a href="#huong-dan-cai">${esc(g.seeInst)} →</a></p>
+    <p><a href="#install-guide">${esc(g.seeInst)} →</a></p>
     ${sh("h2","speak",`2. ${H(1)}`)}
     ${ol(p.start)}
     <h3>${esc(g.startT)}</h3>${ex(g.startEx)}
@@ -1670,7 +1669,7 @@ function vFeedback(){
   const btn = S.feedbackUrl
     ? `<a class="btn primary" href="${esc(S.feedbackUrl)}" target="_blank" rel="noopener">${esc(t.fbBtn)} ${ICON.out}</a>`
     : `<span class="btn primary" aria-disabled="true">${esc(t.fbBtn)} <small>· ${esc(t.fbSoon)}</small></span>`;
-  return prodHead("gop-y") + `
+  return prodHead("feedback") + `
   <section style="padding-top:20px">
     <div class="dl-card" style="max-width:640px">
       <p style="margin-bottom:18px">${esc(t.fbText)}</p>
@@ -1719,7 +1718,7 @@ function vDpt(){
   <section style="padding-top:0">
     <div class="grid g2">
       <div class="card"><h3>${esc(d.srcT)}</h3><p>${esc(d.src)} <a href="https://suttacentral.net" target="_blank" rel="noopener">${esc(d.srcLink)}</a></p></div>
-      <div class="card"><p>${esc(d.contact)}</p><div style="margin-top:10px"><a class="btn ghost" href="#gop-y">${esc(t.sub["gop-y"])}</a></div></div>
+      <div class="card"><p>${esc(d.contact)}</p><div style="margin-top:10px"><a class="btn ghost" href="#feedback">${esc(t.sub["feedback"])}</a></div></div>
     </div>
   </section>`;
 }
@@ -1744,8 +1743,8 @@ function vStore(){
         <p>${esc(t.dkShort)}</p>
         <div class="tags">${DL_TOTAL != null ? `<span class="tag plan">${esc(t.dlCount(fmtN(DL_TOTAL)))}</span>` : ""}${tag("ok", "Windows")}${PLATS.filter(p=>p[1]).map(([p,g]) => state(p) ? tag("beta", `${p} · ${t.macTest}`) : tag("dev", `${p} · ${t.stage} ${g}`)).join("")}</div>
       </div>
-      <div class="act btns">${(storeOS === "macOS" || storeOS === "Linux") ? `<a class="btn primary" href="#tai-ve">${esc(t.dlFor)} ${esc(storeOS)}</a>` : dlButton(false)}<a class="btn ghost" href="#dhammakey">${esc(t.detail)}</a></div>
-    </div>` : `<div class="empty">${esc(t.noApp)} <a href="#lo-trinh">${esc(t.sub["lo-trinh"])} →</a></div>`}
+      <div class="act btns">${(storeOS === "macOS" || storeOS === "Linux") ? `<a class="btn primary" href="#download">${esc(t.dlFor)} ${esc(storeOS)}</a>` : dlButton(false)}<a class="btn ghost" href="#dhammakey">${esc(t.detail)}</a></div>
+    </div>` : `<div class="empty">${esc(t.noApp)} <a href="#roadmap">${esc(t.sub["roadmap"])} →</a></div>`}
     <div class="app-row" style="margin-top:14px">
       <div>
         <span><img class="only-light app-logo" src="assets/dhammapatha-logo-static.svg" alt="DhammaPāṭha"><img class="only-dark app-logo" src="assets/dhammapatha-logo-dark-static.svg" alt="DhammaPāṭha"></span>
@@ -1827,7 +1826,7 @@ function loadDownloads(){
     .then(list => {
       const sum = list.reduce((s, rel) => s + (rel.assets || []).reduce((x, as) => x + (as.download_count || 0), 0), 0);
       const hasAssets = list.some(rel => (rel.assets || []).length);
-      if(hasAssets){ DL_TOTAL = sum; const h = location.hash.replace("#",""); if(h === "tai-ve" || h === "ung-dung") render(true); }
+      if(hasAssets){ DL_TOTAL = sum; const h = location.hash.replace("#",""); if(h === "download" || h === "apps") render(true); }
     })
     .catch(() => {});
 }
@@ -1844,30 +1843,36 @@ function loadAnalytics(){
 }
 
 /* ============ ĐIỀU HƯỚNG ============ */
-const ROUTE_OF = {home:"", apps:"ung-dung", download:"phan-mem", about:"gioi-thieu", faq:"hoi-dap", privacy:"bao-mat"};
-// Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Liên kết cũ #hoi-dap, #gioi-thieu được chuyển sang các trang ấy.
-const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/hoi-dap/", about: lang==="en" ? "/en/about/" : "/gioi-thieu/"})[k];
+const ROUTE_OF = {home:"", apps:"apps", download:"software", about:"about", faq:"faq", privacy:"privacy"};
+// Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Địa chỉ #faq, #about (và tên cũ, xem OLD_HASH) được chuyển sang các trang ấy.
+const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/faq/", about: lang==="en" ? "/en/about/" : "/about/"})[k];
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Bảo mật & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "dpt", "sadda", "download", "about"];
 const NAV_HREF = k => k === "dpt" ? "/dpt/" : k === "sadda" ? (lang === "en" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
 const NAV_LABEL = k => k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
-// Liên kết #hash cũ vẫn mở trang chủ và cuộn tới đúng mục
-const SCROLL_TO = {dhammapatha:"s-dpt", "phan-mem":"s-soft"};
+// Tên mục cũ (tiếng Việt) → tên mới (Sư duyệt 12/12/2026). Liên kết đã gửi, đã lưu vẫn tới đúng chỗ: đừng xoá.
+const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps", "bao-mat":"privacy", "dieu-khoan":"terms", "gop-y":"feedback",
+  "co-gi-moi":"whats-new", "lo-trinh":"roadmap", "huong-dan":"help", "huong-dan-cai":"install-guide", "cach-dung":"usage", "cach-dung-windows":"usage-windows",
+  "cach-dung-macos":"usage-macos", "cach-dung-linux":"usage-linux", "dhammapatha-gioi-thieu":"dhammapatha-about", "hoi-dap":"faq", "gioi-thieu":"about"};
+// Liên kết #hash vẫn mở trang chủ và cuộn tới đúng mục
+const SCROLL_TO = {dhammapatha:"s-dpt", "software":"s-soft"};
 const VIEWS = {
-  "": [vPortal,"home"], "ung-dung":[vPortal,"home"],
-  "dhammapatha":[vPortal,"home"], "phan-mem":[vPortal,"download"],
-  "dhammapatha-gioi-thieu":[vDpt,"apps"], "bao-mat":[vLegal,"privacy"], "dieu-khoan":[vLegal,"privacy"],
-  "dhammakey":[vOverview,"download"], "tai-ve":[vDownload,"download"], "co-gi-moi":[vLog,"download"],
-  "lo-trinh":[vRoad,"download"], "huong-dan":[vHelp,"download"], "huong-dan-cai":[vInstall,"download"], "cach-dung":[() => vGuide(guidePlat()),"download"], "cach-dung-windows":[() => vGuide("windows"),"download"], "cach-dung-macos":[() => vGuide("macos"),"download"], "cach-dung-linux":[() => vGuide("linux"),"download"], "gop-y":[vFeedback,"download"]
+  "": [vPortal,"home"], "apps":[vPortal,"home"],
+  "dhammapatha":[vPortal,"home"], "software":[vPortal,"download"],
+  "dhammapatha-about":[vDpt,"apps"], "privacy":[vLegal,"privacy"], "terms":[vLegal,"privacy"],
+  "dhammakey":[vOverview,"download"], "download":[vDownload,"download"], "whats-new":[vLog,"download"],
+  "roadmap":[vRoad,"download"], "help":[vHelp,"download"], "install-guide":[vInstall,"download"], "usage":[() => vGuide(guidePlat()),"download"], "usage-windows":[() => vGuide("windows"),"download"], "usage-macos":[() => vGuide("macos"),"download"], "usage-linux":[() => vGuide("linux"),"download"], "feedback":[vFeedback,"download"]
 };
-const TITLES = h => (h==="" || h==="ung-dung") ? t.homeTitle : h==="gioi-thieu" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="phan-mem" ? `${t.nav.download} · DhammaWare` : h==="huong-dan-cai" ? `DhammaKey · ${t.instT}` : (h==="bao-mat"||h==="dieu-khoan") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-gioi-thieu") ? "DhammaPāṭha · DhammaWare" : (h.indexOf("cach-dung")===0 ? `DhammaKey · ${t.sub["cach-dung"]}` : h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
+const TITLES = h => (h==="" || h==="apps") ? t.homeTitle : h==="about" ? `${t.nav.about} · DhammaWare` : h==="dhammasadda" ? "DhammaSadda · DhammaWare" : h==="software" ? `${t.nav.download} · DhammaWare` : h==="install-guide" ? `DhammaKey · ${t.instT}` : (h==="privacy"||h==="terms") ? `${t.legalShort} · DhammaWare` : (h==="dhammapatha"||h==="dhammapatha-about") ? "DhammaPāṭha · DhammaWare" : (h.indexOf("usage")===0 ? `DhammaKey · ${t.sub["usage"]}` : h in t.sub ? `DhammaKey · ${t.sub[h]}` : `${t.nav[VIEWS[h][1]]} · DhammaWare`);
 
 function render(keepScroll){
   let h = location.hash.replace("#","");
+  // Đổi tên cũ sang tên mới ngay trên thanh địa chỉ, giữ ?lang=…
+  if(Object.prototype.hasOwnProperty.call(OLD_HASH, h)){ h = OLD_HASH[h]; history.replaceState(null, "", location.pathname + location.search + "#" + h); }
   if(h === "dhammasadda"){ location.replace(lang === "en" ? "/en/sadda/" : "/sadda/"); return; }
-  if(h === "gioi-thieu"){ location.replace(PAGE_OF("about")); return; }
-  // Hỏi đáp chỉ còn là trang tĩnh (tools/build_dw_pages.mjs); liên kết cũ #hoi-dap chuyển sang trang ấy.
-  if(h === "hoi-dap"){ location.replace(PAGE_OF("faq")); return; }
+  if(h === "about"){ location.replace(PAGE_OF("about")); return; }
+  // Hỏi đáp chỉ còn là trang tĩnh (tools/build_dw_pages.mjs); #faq (và #hoi-dap cũ) chuyển sang trang ấy.
+  if(h === "faq"){ location.replace(PAGE_OF("faq")); return; }
   if(!(h in VIEWS)) h = "";
   const [fn, navKey] = VIEWS[h];
   const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
@@ -1881,17 +1886,17 @@ function render(keepScroll){
   document.title = TITLES(h);
   const FI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const fic = [
-    ["#gioi-thieu", "DhammaWare", FI('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 3.5v6.7M12 13.8v6.7M3.5 12h6.7M13.8 12h6.7M6 6l4.7 4.7M13.3 13.3 18 18M18 6l-4.7 4.7M10.7 13.3 6 18"/>')],
+    ["#about", "DhammaWare", FI('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 3.5v6.7M12 13.8v6.7M3.5 12h6.7M13.8 12h6.7M6 6l4.7 4.7M13.3 13.3 18 18M18 6l-4.7 4.7M10.7 13.3 6 18"/>')],
     ["#dhammapatha", "DhammaPāṭha", FI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>')],
     ["#dhammasadda", "DhammaSadda", FI('<circle cx="9.5" cy="15" r="4.5"/><path d="M14 8v11.5"/><path d="M14 8c1.5-3.5 5.5-3.8 6.5-.8"/><circle cx="20.6" cy="9" r="1.3" fill="currentColor"/>')],
-    ["#phan-mem", "DhammaKey", FI('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.5 15v-3.6a1.6 1.6 0 0 1 3.2 0V15M11.7 11.4a1.6 1.6 0 0 1 3.2 0V15"/><circle cx="11.7" cy="17.6" r=".5" fill="currentColor"/>')],
+    ["#software", "DhammaKey", FI('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.5 15v-3.6a1.6 1.6 0 0 1 3.2 0V15M11.7 11.4a1.6 1.6 0 0 1 3.2 0V15"/><circle cx="11.7" cy="17.6" r=".5" fill="currentColor"/>')],
     ["mailto:contact@dhammaware.org", "contact@dhammaware.org", FI('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>')],
     [S.github || "#", "GitHub", FI('<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>')]
   ];
   $("#foot").innerHTML = `
     <div class="f-mark" aria-hidden="true"></div>
     <p class="f-tag">${esc(t.foot.tag)}</p>
-    <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#gop-y", t.sub["gop-y"]], ["#bao-mat", t.legalShort], ["#phan-mem", t.nav.download], ["/dpt/tinh-nguyen/", t.contribLogin]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
+    <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#feedback", t.sub["feedback"]], ["#privacy", t.legalShort], ["#software", t.nav.download], ["/dpt/contribute/", t.contribLogin]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
     <div class="f-icons">${fic.map(([h, n, svg]) => `<a href="${esc(h)}" title="${esc(n)}" aria-label="${esc(n)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${svg}</a>`).join("")}</div>
     <div class="f-fine">Copyright © 2026 Ujudhammo</div>`;
   sadWod(); dptStats();
@@ -1934,8 +1939,8 @@ window.addEventListener("storage", e => { if(e.key === "dpt-auth" && !(e.oldValu
 async function showJoin(){
   const w = document.getElementById("pjin"); if(!w) return;
   const st = await joinState(), a = w.querySelector(".pjin-btn"), tip = w.querySelector(".pj-tip"), sp = a.querySelector("span");
-  if(st === "active"){ a.href = "/dpt/tinh-nguyen/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
-  else if(st === "trial"){ a.href = "/dpt/tinh-nguyen/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
+  if(st === "active"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
+  else if(st === "trial"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
 }
 (function joinTip(){
   document.addEventListener("click", e => {
