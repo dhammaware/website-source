@@ -1902,9 +1902,21 @@ function render(keepScroll){
   sadWod(); dptStats();
   const pt = $("#ptabs");
   if(pt) pt.addEventListener("click", e => { const b = e.target.closest("[data-os]"); if(!b) return; storeOS = b.dataset.os; render(true); });
-  const sc = SCROLL_TO[h] && document.getElementById(SCROLL_TO[h]);
-  if(sc && !keepScroll) sc.scrollIntoView(); else if(!keepScroll) window.scrollTo(0,0);
+  if(!keepScroll) scrollToRoute(h);
 }
+function scrollToRoute(h){
+  const sc = SCROLL_TO[h] && document.getElementById(SCROLL_TO[h]);
+  if(sc) sc.scrollIntoView(); else window.scrollTo(0,0);
+}
+// Bấm lại liên kết của chính mục đang mở thì #hash không đổi, hashchange không chạy: tự cuộn tới mục.
+// Ctrl, Cmd, Shift, Alt, nút giữa và target="_blank" để trình duyệt xử lý như cũ.
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href*="#"]');
+  if(!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (a.target && a.target !== "_self")) return;
+  if(a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search || a.hash !== location.hash) return;
+  e.preventDefault();
+  scrollToRoute(a.hash.slice(1));
+});
 /* "Từ của ngày hôm nay" ở mục DhammaSadda: đọc /sadda/words.json (do tools/build_sadda.py sinh từ các mục đã duyệt,
    mỗi mục có ngày đăng). Chọn mục có ngày đăng đúng hôm nay; chưa có thì lấy mục mới nhất đã tới ngày. Không cần AI.
    Chữ đưa vào trang bằng textContent. Không còn dòng "Sắp tới" (Sư dặn 09/12/2026). */
