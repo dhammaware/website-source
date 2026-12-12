@@ -1905,6 +1905,8 @@ function render(keepScroll){
   if(!keepScroll) scrollToRoute(h);
 }
 function scrollToRoute(h){
+  // Đầu trang dính: chừa đúng chiều cao của nó (đổi theo bề ngang máy) để không che tiêu đề mục.
+  document.documentElement.style.scrollPaddingTop = $("header").offsetHeight + "px";
   const sc = SCROLL_TO[h] && document.getElementById(SCROLL_TO[h]);
   if(sc) sc.scrollIntoView(); else window.scrollTo(0,0);
 }
