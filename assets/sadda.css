@@ -108,3 +108,18 @@ footer.foot{background:var(--canvas)}
 /* Nút Trang chủ chỉ còn symbol ngôi nhà (Sư dặn 06/12/2026) */
 .homebtn.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px}
 .homebtn.ic .hi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Đầu trang DhammaSadda trên màn hẹp (12/12/2026): hàng trên logo và các nút (Tìm kiếm cạnh Aa), hàng dưới đường dẫn và liên kết đổi tiếng.
+   Trang .dwpage (Hỏi đáp, Giới thiệu) không đổi. */
+@media(max-width:759px){
+body:not(.dwpage) header.top .wrap{justify-content:flex-start;gap:4px 6px}
+body:not(.dwpage) header.top .wrap::after{content:"";order:1;flex-basis:100%}
+body:not(.dwpage) header.top [data-dw-search]{margin-left:auto}
+body:not(.dwpage) header.top .dwv{margin-left:0}
+body:not(.dwpage) header.top nav.crumb{order:2;display:flex;flex-wrap:wrap;white-space:normal;overflow:visible}
+body:not(.dwpage) header.top .lang{order:2;padding:6px 0}
+}
+@media(max-width:359px){
+body:not(.dwpage) header.top .wrap{padding:0 12px}
+body:not(.dwpage) header.top img{height:22px}
+}
