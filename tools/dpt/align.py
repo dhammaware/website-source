@@ -19,6 +19,10 @@ def fold(s):
     s = unicodedata.normalize('NFD', s)
     return ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()
 
+# Chữ HOA thật sự (kể cả có dấu). Không viết dải [À-Ỹ]: dải ấy gồm cả chữ thường có dấu (đ, ư, ờ…), làm "đường, được"
+# bị tính là tên riêng và làm máy cắt câu trước chúng.
+UP = "".join(c for c in map(chr, range(0x41, 0x1F00)) if c.isupper())
+
 PALI_TOK = re.compile(r"[a-zāīūṅñṭḍṇḷṁṃ]+")
 def ptoks(s):
     ws = [w for w in PALI_TOK.findall(s.lower()) if len(w) > 1]
@@ -33,18 +37,18 @@ def vtoks(s):
 def names_vi(s):
     """Chữ viết hoa không ở đầu câu, hoặc chữ Pāli in nghiêng → khả năng là tên riêng / thuật ngữ Pāli."""
     out = set()
-    for m in re.finditer(r"(?<![.?!:\-–—“\"]\s)(?<!^)\b([A-ZĐÀ-Ỹ][\wàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹāīūṅñṭḍṇḷ]{3,})", s):
+    for m in re.finditer(r"(?<![.?!:\-–—“\"]\s)(?<!^)\b([" + UP + r"][\wàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹāīūṅñṭḍṇḷ]{3,})", s):
         out.add(fold(m.group(1))[:5] if KH.mode() == "hop" else KH.khoa(m.group(1).lower()))
     return out
 
 NUM = re.compile(r"\d+")
 
 # ---------- tách câu Việt ----------
-SPLIT = re.compile(r'(?<=[.?!;:…])\s+(?=[-–—“"‘(]?\s*[A-ZĐÀ-ỸÂĂÊÔƠƯ])')
+SPLIT = re.compile(r'(?<=[.?!;:…])\s+(?=[-–—“"‘(]?\s*[' + UP + '])')
 # ranh giới câu; số thứ tự kiểu "(1)" của người dịch (thường gặp ở bản dịch Tỳ khưu Indacanda) đi theo câu đứng trước
-BOUND = re.compile(r'[.?!;:…][”’"]?(?:\s*\(\d+\))?(?=\s+[-–—“"‘(]?\s*[A-ZĐÀ-ỸÂĂÊÔƠƯ])')
+BOUND = re.compile(r'[.?!;:…][”’"]?(?:\s*\(\d+\))?(?=\s+[-–—“"‘(]?\s*[' + UP + '])')
 def vi_sentences(text):
-    text = re.sub(r'\s+([—–-])(?=[A-ZĐÀ-Ỹ])', r' \1 ', text)
+    text = re.sub(r'\s+([—–-])(?=[' + UP + '])', r' \1 ', text)
     cuts = [0] + [m.end() for m in BOUND.finditer(text)] + [len(text)]
     parts = [text[a:b].strip() for a, b in zip(cuts, cuts[1:]) if text[a:b].strip()]
     # gộp mảnh quá ngắn (ví dụ "Ông ấy nói:") vào câu sau để không ngắt giữa ý

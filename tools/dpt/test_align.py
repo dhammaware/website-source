@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Kiểm thử phần tách câu và nhận tên riêng của align.py (cần numpy không; không cần dữ liệu nguồn).
+# Chạy: python3 tools/dpt/test_align.py
+import os, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import align as A
+
+class ChuHoa(unittest.TestCase):
+    def test_khong_cat_truoc_chu_thuong_co_dau(self):   # MN 25
+        t = "Như vậy gọi là vị Tỷ-kheo … (như trên) … đường đi lối về."
+        self.assertEqual(A.vi_sentences(t), [t])
+        for w in ("đoạn", "được", "ở", "ấy"):
+            t = f"Vị ấy sống như thế mãi … {w} an trú."
+            self.assertEqual(A.vi_sentences(t), [t])
+
+    def test_van_cat_truoc_chu_hoa_co_dau(self):
+        self.assertEqual(len(A.vi_sentences("Vị ấy an trú như thế. Đây gọi là chánh niệm.")), 2)
+
+    def test_chu_thuong_co_dau_khong_phai_ten_rieng(self):
+        self.assertEqual(A.names_vi("Ta đi theo đường, từng đoạn một, đều được cả"), set())
+
+    def test_ten_rieng_van_nhan(self):
+        self.assertTrue(A.names_vi("Tôi nghe Sāriputta nói"))
+
+if __name__ == "__main__":
+    unittest.main()
