@@ -1,0 +1,17 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   Kiểu riêng của mẫu nhãn "Có lược văn". Khi được duyệt: chuyển .abbr-* vào assets/dpt.css. */
+html[data-ui="en"] :is(.title,.title-sub,.case) span[lang="vi"]{display:none}
+html:not([data-ui="en"]) :is(.title,.title-sub,.case) span[lang="en"]{display:none}
+/* Bố cục một khối (trang thật có cột mục lục bên trái) */
+main.read{max-width:1100px;margin:0 auto;padding:22px 18px}
+.case{grid-column:1/-1;margin:22px 0 0;padding:6px 0;border-bottom:1px solid var(--line);font:600 .85rem var(--ui);color:var(--muted)}
+.case a{font-weight:400;margin-left:6px}
+
+/* Nhãn xám "Có lược văn": nền xám đặc, khác nhãn chờ (viền) và nhãn hổ phách (cần xem) */
+.cols>.para.c3{position:relative}
+.abbr-tag{display:inline-block;margin:8px 0 0 6px;white-space:nowrap}
+.abbr-label{display:inline-block;font:500 .75rem var(--ui);color:var(--muted);background:var(--line2);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
+.abbr-tag .dpt-i{position:static;width:18px;height:18px;font:italic 600 11px/1 Georgia,serif}
+/* Khung lời giải canh theo mép ô cột 3, không tràn khỏi màn hình điện thoại */
+.abbr-tag .dpt-tip{left:12px;right:12px;top:auto;align-self:start;width:auto;max-width:280px;margin-top:26px;font-style:normal;transform:none;white-space:normal}
