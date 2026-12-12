@@ -34,6 +34,8 @@ L = {
   "ev":{"under_review":"under review","verified":"checked"},"srcname":{"dpd":"DPD"}},
 }
 
+# Trang chủ theo ngôn ngữ: trang Anh phải tới ?lang=en, nếu không máy để tiếng Việt sẽ mở bản Việt
+def home(lang): return "/?lang=en" if lang == "en" else "/"
 def idx(lang): return "/sadda/" if lang=="vi" else "/en/sadda/"
 def url(lang, eid): return f"/sadda/{eid}/" if lang=="vi" else f"/en/sadda/{eid}/"
 
@@ -182,7 +184,7 @@ def page(e, lang, draft):
        "inDefinedTermSet":{"@type":"DefinedTermSet","name":"DhammaSadda","url":SITE+idx(lang)},"url":canon,
        "citation":cites},
       {"@type":"BreadcrumbList","itemListElement":[
-        {"@type":"ListItem","position":1,"name":"DhammaWare","item":SITE+"/"},
+        {"@type":"ListItem","position":1,"name":"DhammaWare","item":SITE+home(lang)},
         {"@type":"ListItem","position":2,"name":t["home"],"item":SITE+idx(lang)},
         {"@type":"ListItem","position":3,"name":w,"item":canon}]}]}
     hl = (f'<link rel="alternate" hreflang="vi" href="{SITE}{url("vi",e["id"])}">\n'
@@ -221,9 +223,9 @@ def page(e, lang, draft):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="homebtn ic" href="/" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+<a class="homebtn ic" href="{home(lang)}" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span><a href="{idx(lang)}">{t["home"]}</a><span>›</span>{esc(w)}</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="{home(lang)}">DhammaWare</a><span>›</span><a href="{idx(lang)}">{t["home"]}</a><span>›</span>{esc(w)}</nav>
 <a class="lang" href="{url(other, e["id"])}" hreflang="{other}" lang="{other}">{t["other"]}</a>
 </div></header>
 <main><div class="wrap"><article>
@@ -245,7 +247,7 @@ def page(e, lang, draft):
 </div>
 </article></div></main>
 <footer class="foot"><div class="wrap">
-<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="{'/?lang=en' if lang == 'en' else '/'}#privacy">{t["legal"]}</a></p>
+<p><a href="{home(lang)}">DhammaWare</a><span class="sep">•</span><a href="{home(lang)}#privacy">{t["legal"]}</a></p>
 <p>{t["contact"]}</p>
 <p>{t["copy"]}</p>
 </div></footer>
@@ -260,7 +262,7 @@ def index_page(entries, lang):
     jsonld = {"@context":"https://schema.org","@graph":[
       {"@type":"CollectionPage","name":t["idx_title"],"url":canon,"inLanguage":lang,"description":t["idx_desc"]},
       {"@type":"BreadcrumbList","itemListElement":[
-        {"@type":"ListItem","position":1,"name":"DhammaWare","item":SITE+"/"},
+        {"@type":"ListItem","position":1,"name":"DhammaWare","item":SITE+home(lang)},
         {"@type":"ListItem","position":2,"name":t["home"],"item":canon}]}]}
     return f'''<!DOCTYPE html>
 <!--
@@ -295,9 +297,9 @@ def index_page(entries, lang):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="homebtn ic" href="/" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+<a class="homebtn ic" href="{home(lang)}" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">DhammaWare</a><span>›</span>{t["home"]}</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="{home(lang)}">DhammaWare</a><span>›</span>{t["home"]}</nav>
 <a class="lang" href="{idx(other)}" hreflang="{other}" lang="{other}">{t["other"]}</a>
 </div></header>
 <main><div class="wrap"><article>
@@ -307,7 +309,7 @@ def index_page(entries, lang):
 <ul class="wordlist">{items}</ul>
 </article></div></main>
 <footer class="foot"><div class="wrap">
-<p><a href="/">DhammaWare</a><span class="sep">•</span><a href="{'/?lang=en' if lang == 'en' else '/'}#privacy">{t["legal"]}</a></p>
+<p><a href="{home(lang)}">DhammaWare</a><span class="sep">•</span><a href="{home(lang)}#privacy">{t["legal"]}</a></p>
 <p>{t["contact"]}</p>
 <p>{t["copy"]}</p>
 </div></footer>
