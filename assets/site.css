@@ -74,8 +74,9 @@ header{background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transpare
 .brand-link img{height:var(--bh);width:auto;display:block}
 .brand-link .wheel{width:var(--bh)}
 nav.main{display:flex;gap:4px;flex-wrap:wrap}
-nav.main a{text-decoration:none;color:var(--muted);height:40px;padding:0 14px;border-radius:10px;font-weight:500;font-size:1rem;line-height:1;display:inline-flex;align-items:center;gap:8px}
-nav.main a:hover{color:var(--ink);background:var(--soft)}
+nav.main a,nav.main button{text-decoration:none;color:var(--muted);height:40px;padding:0 14px;border-radius:10px;font-weight:500;font-size:1rem;line-height:1;display:inline-flex;align-items:center;gap:8px}
+nav.main button{border:0;background:transparent;font-family:inherit;cursor:pointer}
+nav.main a:hover,nav.main button:hover{color:var(--ink);background:var(--soft)}
 nav.main a[aria-current="page"]{color:var(--ink);background:var(--soft)}
 .langs-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;height:40px;align-items:stretch}
 .langs-switch button{font:inherit;font-size:.94rem;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.4}
@@ -285,7 +286,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
   .skin-pick{order:3}
   nav.main{order:4;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
   nav.main::-webkit-scrollbar{display:none}
-  nav.main a{white-space:nowrap;flex:none}
+  nav.main a,nav.main button{white-space:nowrap;flex:none}
   .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .subnav a{white-space:nowrap;flex:none}
 }
@@ -480,16 +481,16 @@ nav.main{margin-right:auto}
   .portal{padding-top:30px}.dw-lock .dw-big{width:64px;height:64px}.dw-lock .dw-wm{height:28px}
   .sw-list li{grid-template-columns:minmax(0,1fr) auto auto}.sw-p{grid-column:1/-1}
   nav.main{order:4!important;flex-basis:100%!important;justify-content:center;margin:0!important;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
-  nav.main a{position:relative;padding:0 9px}
-  nav.main a .t{position:absolute;top:42px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
-  nav.main a:last-child .t{left:auto;right:0;transform:none}
-  nav.main a:hover .t,nav.main a:focus-visible .t,nav.main a:active .t{opacity:1}
+  nav.main a,nav.main button{position:relative;padding:0 9px}
+  nav.main a .t,nav.main button .t{position:absolute;top:42px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+  nav.main a:last-child .t,nav.main button:last-child .t{left:auto;right:0;transform:none}
+  nav.main a:hover .t,nav.main a:focus-visible .t,nav.main a:active .t,nav.main button:hover .t,nav.main button:focus-visible .t,nav.main button:active .t{opacity:1}
   header .bar{flex-wrap:wrap;gap:5px;padding:8px 8px 4px 8px}
   header .langs-switch{height:36px}
   header .langs-switch button{padding:0 6px;gap:4px;font-size:.8rem}
   header .langs-switch .flag{width:17px;height:12px}
   header .icon-btn{width:36px;height:36px;border-radius:10px}
-  nav.main a{padding:0 8px;height:36px}
+  nav.main a,nav.main button{padding:0 8px;height:36px}
 }
 
 
@@ -521,8 +522,8 @@ main:focus{outline:none}
    Nền trắng, chữ #1F2328 / #59636E, viền xám rõ, nền phụ #F6F8FA; Măng cụt chỉ là màu nhấn (nút chính, mục đang chọn,
    viền mảnh mép trên đầu trang). Tối: nền đen xám trung tính. Logo, bánh xe Pháp, biểu tượng nét mảnh giữ nguyên. */
 header{background:var(--bg);backdrop-filter:none;box-shadow:inset 0 3px 0 var(--topline,var(--brand))}
-nav.main a{border-radius:6px;color:var(--ink)}
-nav.main a:hover{background:var(--canvas);color:var(--ink)}
+nav.main a,nav.main button{border-radius:6px;color:var(--ink)}
+nav.main a:hover,nav.main button:hover{background:var(--canvas);color:var(--ink)}
 nav.main a[aria-current="page"]{background:transparent;color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--mauve);border-radius:0}
 .langs-switch{border-radius:8px;background:var(--canvas)}
 .langs-switch button{border-radius:6px;color:var(--ink)}

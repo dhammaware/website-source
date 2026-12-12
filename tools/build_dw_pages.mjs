@@ -90,9 +90,10 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261212a">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261212b">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261212w">
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
-<script src="/assets/dw-search.js?v=20261212s" defer></script>
+<script src="/assets/dw-search.js?v=20261212w" defer></script>
+<noscript><style>.dws-btn{display:none}</style></noscript>
 <script type="application/ld+json">${json}</script>
 </head>
 <body class="dwpage">
@@ -100,7 +101,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <a class="homebtn ic" href="${PATHS[l].home}" aria-label="${esc(t.home)}" title="${esc(t.home)}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 ${key === "sampajanna" ? `<a href="${PATHS[l].sampajanna}" aria-label="Sampajañña"><img class="only-light" src="/assets/sampajanna-wordmark.svg" alt="Sampajañña"><img class="only-dark" src="/assets/sampajanna-wordmark-dark.svg" alt="Sampajañña"></a>` : `<a href="${PATHS[l].home}" aria-label="DhammaWare"><img class="only-light" src="/assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></a>`}
 <nav class="crumb" aria-label="${t.crumb}"><a href="${PATHS[l].home}">DhammaWare</a><span>›</span>${esc(h1)}</nav>
-<a class="lang dws-btn" href="${PATHS[l].faq}" data-dw-search aria-label="${l === "en" ? "Search" : "Tìm kiếm"}" title="${l === "en" ? "Search ( / )" : "Tìm kiếm ( / )"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> ${l === "en" ? "Search" : "Tìm kiếm"}</a>
+<button type="button" class="lang dws-btn" data-dw-search aria-label="${l === "en" ? "Search" : "Tìm kiếm"}" title="${l === "en" ? "Search ( / )" : "Tìm kiếm ( / )"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> ${l === "en" ? "Search" : "Tìm kiếm"}</button>
 <a class="lang" href="${other}" hreflang="${t.otherLang}" lang="${t.otherLang}">${esc(t.other)}</a>
 </div></header>
 <main class="dwp">

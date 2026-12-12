@@ -157,7 +157,7 @@
     var back = el("div", "dws-back"); back.addEventListener("click", close); box.appendChild(back);
     var card = el("div", "dws-card"); box.appendChild(card);
     var top = el("div", "dws-top");
-    var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("class", "dws-ic"); ic.setAttribute("aria-hidden", "true");
+    var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("class", "dws-ic"); ic.setAttribute("width", "22"); ic.setAttribute("height", "22"); ic.setAttribute("aria-hidden", "true");
     ic.innerHTML = '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
     top.appendChild(ic);
     inp = el("input"); inp.type = "search"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", tn.btn); top.appendChild(inp);
@@ -263,8 +263,13 @@
     if (target && target.classList) { target.classList.add("dws-row"); setTimeout(function () { target.classList.remove("dws-row"); }, 4000); }
   }
   if (document.readyState === "complete") setTimeout(markHit, 400); else window.addEventListener("load", function () { setTimeout(markHit, 400); });
+  // Nạp tệp kiểu dáng một lần, TRƯỚC bind() vì ?tim= mở hộp ngay. Tệp chưa về mà hộp đã mở thì hộp còn trong suốt
+  // (vẫn nhận chữ gõ), không để hiện trần: trước đây kính lúp phình to cả trang trong chốc lát (Sư gặp 12/12/2026).
+  // Tệp về, lỗi, hoặc quá 5 giây thì bỏ lớp che.
+  var guard = document.createElement("style"); guard.textContent = ".dws{position:fixed;inset:0;overflow:hidden;opacity:0}"; document.head.appendChild(guard);
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/dw-search.css?v=" + V;
+  function reveal() { guard.remove(); }
+  l.onload = l.onerror = reveal; setTimeout(reveal, 5000); document.head.appendChild(l);
   window.dwSearch = { open: open, close: close };
   if (document.readyState !== "loading") bind(); else document.addEventListener("DOMContentLoaded", bind);
-  // Nạp tệp kiểu dáng một lần
-  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/dw-search.css?v=" + V; document.head.appendChild(l);
 })();
