@@ -33,15 +33,6 @@ class LuocVan(unittest.TestCase):
         t = "Vị ấy an trú sơ thiền … (Như trên) … cho đến tứ thiền."
         self.assertEqual(A.vi_sentences(t), [t])
 
-    def test_khong_cat_truoc_danh_xung(self):
-        for name in ("Thế Tôn", "Tỷ-kheo", "Tôn giả"):
-            for mark in ("…", "...", "… (như trên) …"):
-                t = f"Vị ấy đến chỗ {mark} {name} ở."
-                self.assertEqual(A.vi_sentences(t), [t])
-
-    def test_dong_loi_noi_van_cat(self):
-        self.assertEqual(len(A.vi_sentences("Vị ấy nói: “Lành thay, lành thay…” Thế Tôn im lặng nhận lời.")), 2)
-
     def test_van_cat_khi_sang_cau_moi(self):
         self.assertEqual(len(A.vi_sentences("Sắc là vô thường, thọ, tưởng, hành … Thức là thường hay vô thường?")), 2)
 

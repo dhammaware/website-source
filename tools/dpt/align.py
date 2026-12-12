@@ -54,14 +54,10 @@ CUT_ELL = re.compile(r'(?:…|\.\.\.)[”’"]?$')
 NEXT_NOTE = re.compile(r'\s*(?:\([Nn]hư trên|…|\.\.\.)')
 NEXT_WORD = re.compile(r'[\s\-–—“"‘(]*([^\W\d_]+)')
 
-# Danh xưng viết hoa ngay sau dấu lược: cũng không cắt (Sư dặn 12/12/2026). Có ngoặc, gạch mở lời nói thì vẫn cắt.
-NEXT_TITLE = re.compile(r'\s*(?:Thế Tôn|T[ỷỳ][- ]kheo|Tôn [Gg]iả|Như Lai|Phật|Bà-la-môn|Sa-môn|Hiền giả|Gia chủ)(?!\w)')
-
 def inside_elision(text, end):
     """True nếu chỗ cắt ở vị trí end nằm giữa một cụm lược văn."""
     if not CUT_ELL.search(text[max(0, end - 5):end]): return False
     if NEXT_NOTE.match(text, end): return True
-    if text[end - 1] in '….' and NEXT_TITLE.match(text, end): return True   # "…”" đóng lời nói thì vẫn là hết câu
     m = NEXT_WORD.match(text, end)
     return bool(m) and len(m.group(1)) >= 3 and is_foreign(m.group(1))
 
