@@ -137,3 +137,7 @@ a[href="/dpt/guide/"]:focus-visible,a[href="/dpt/guide/steps/"]:focus-visible{ou
 .dwp .dl .sha{font:12.5px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;word-break:break-all}
 .dwp pre.cmd{border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;max-width:880px}
 .dwp .app h3 .alogo{height:30px;width:auto;vertical-align:middle}
+
+/* Nút Tìm kiếm ở đầu trang là <button> (không phải liên kết, để không hiện địa chỉ khi rê chuột) nhưng trông như chữ bên cạnh. */
+header.top button.dws-btn{background:none;border:0;padding:0;margin:0;color:var(--mauve);cursor:pointer;line-height:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+header.top button.dws-btn:hover{color:var(--brand)}

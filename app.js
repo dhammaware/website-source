@@ -1213,7 +1213,7 @@ function vPortal(){
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></h1>
     <p class="plead">${esc(p.lead)}</p>
     <p class="hstat" id="hstat"></p>
-    <div class="hrow hsearch"><a class="btn ghost" href="${PAGE_OF("faq")}" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></a>${infoBtn(p.searchTip)}</div>
+    <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></button>${infoBtn(p.searchTip)}</div>
 
     <section class="hsec" id="s-dpt">
       <h2>${appLogo("dpt")}</h2>
@@ -1878,7 +1878,7 @@ function render(keepScroll){
   const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
   $("#nav").innerHTML = NAV_KEYS.map(k => `<a href="${NAV_HREF(k)}" title="${esc(NAV_LABEL(k))}" aria-label="${esc(NAV_LABEL(k))}" ${k===navKey?'aria-current="page"':''}>${MI[k]}<span class="t">${esc(NAV_LABEL(k))}</span></a>`).join("")
     // Tìm kiếm toàn website (Sư giao 06/12/2026): phím / hoặc Ctrl+K cũng mở; assets/dw-search.js
-    + `<a class="nav-search" href="${PAGE_OF("faq")}" data-dw-search title="${esc(t.navSearch)} ( / )" aria-label="${esc(t.navSearch)}">${MI.search}<span class="t">${esc(t.navSearch)}</span></a>`;
+    + `<button type="button" class="nav-search" data-dw-search title="${esc(t.navSearch)} ( / )" aria-label="${esc(t.navSearch)}">${MI.search}<span class="t">${esc(t.navSearch)}</span></button>`;
   renderSkinMenu(); renderReadMenu();
   const cur = $("#nav a[aria-current]"), nv = $("#nav");
   if(cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, cur.offsetLeft + cur.offsetWidth - nv.clientWidth + 48);
