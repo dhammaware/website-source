@@ -169,7 +169,8 @@ main.tnv{padding:24px 20px 48px}
 .tnv-path b{font:600 .95rem var(--ui)}
 .tnv-path small{display:block;color:var(--muted);font:400 .8rem/1.45 var(--ui);margin-top:3px}
 #join-contact{border-top:1px solid var(--line);padding-top:4px}
-.tnv-i{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--muted);background:var(--bg);color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help;vertical-align:middle;text-transform:none}
+/* Nền trong suốt: chế độ tối ép của trình duyệt điện thoại từng để nguyên nền trắng của nút (i) (Sư gửi ảnh 13/12/2026) */
+.tnv-i{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--muted);background:transparent;color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help;vertical-align:middle;text-transform:none}
 .tnv-i:hover,.tnv-i.on,.tnv-i:focus-visible{border-color:var(--mauve);color:var(--mauve);background:var(--soft);outline:none}
 .tnv-tip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .86rem/1.5 var(--ui);box-shadow:0 6px 18px rgba(0,0,0,.14)}
 @media (max-width:720px){.tnv-path,.tnv-path.ba-buoc{grid-template-columns:1fr}.tnv-path li{margin:-1px 0 0;border-radius:0!important}.tnv-path li:first-child{border-radius:8px 8px 0 0!important;margin-top:0}.tnv-path li:last-child{border-radius:0 0 8px 8px!important}}

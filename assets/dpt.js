@@ -48,7 +48,7 @@
   if (!main) return;
   // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Góp sức rà soát" ngay tại chỗ, không rời
   // trang. Chỉ tải dpt-lien-he.js/.css khi bấm, nên trang kinh không nặng thêm. Đã đăng nhập thì đưa thẳng vào Việc của bạn.
-  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261212b";
+  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261213a";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
@@ -207,7 +207,7 @@
   }
 })();
 /* Xoay ngang điện thoại (05/12/2026): nạp sau khi ba cột đã dựng, không phải dựng lại trang kinh. */
-(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261205d"; document.body.appendChild(s); })();
+(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261213c"; document.body.appendChild(s); })();
 
 /* Lời dẫn đầu trang đọc (Sư duyệt mẫu 07/12/2026): biểu tượng (i) bấm để ghim, Esc hoặc chạm chỗ khác thì đóng;
    trình duyệt nhớ người đọc có thu gọn lời dẫn hay không (localStorage dpt-intro). */
