@@ -91,7 +91,7 @@
    ],
    [
     "Đổi chữ nếu còn lỗi",
-    "Bấm chữ xanh lấy từ cột 1, hoặc nhập từ đề xuất."
+    "Bấm một chữ máy gợi ý từ cột 1 (hoặc gõ vào ô 'Gõ chữ khác'), rồi bấm 'Dùng chữ này'."
    ],
    [
     "Bấm gửi, rồi bấm lần nữa",
