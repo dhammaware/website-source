@@ -33,8 +33,8 @@ export default {
       return await route(request, env, ctx);
     } catch (e) {
       if (e instanceof HttpError) return fail(e.status, e.code);
-      console.log('loi', e && e.name, e && e.message && String(e.message).slice(0, 200));
-      return fail(500, 'server_error');
+      const code = logError(e);
+      return fail(code === 'db_daily_limit' ? 503 : 500, code);
     }
   },
   async scheduled(event, env, ctx) {
@@ -46,6 +46,14 @@ export default {
     if (event.cron === env.DIGEST_CRON) await weeklyDigest(env, now);
   },
 };
+
+// Ghi lỗi bất ngờ (không ghi email, mã đăng nhập, IP) và trả mã lỗi cho trang. Riêng khi D1 hết hạn mức trong ngày
+// của gói miễn phí (đặt lại lúc 00:00 UTC, 07:00 giờ Việt Nam) thì trả mã riêng để trang báo giờ thử lại.
+function logError(e) {
+  const msg = String((e && e.message) || '');
+  console.log('loi', e && e.name, msg.slice(0, 200));
+  return /D1_ERROR.*exceeded.*daily row (write|read) limit/i.test(msg) ? 'db_daily_limit' : 'server_error';
+}
 
 async function route(request, env) {
   const url = new URL(request.url);
@@ -513,16 +521,20 @@ async function startSession(env, volunteerId, now) {
   return sessionCookie(sid, Math.floor(LIMITS.sessionTtlMs / 1000));
 }
 
+// Đây là trang trình duyệt mở thẳng (không phải lời gọi từ mã), nên lỗi nào cũng đưa về trang /dpt/contribute/
+// kèm mã lỗi để trang báo bằng tiếng Việt hoặc Anh, không để người dùng thấy màn hình JSON.
 async function oauthCallback(request, env, url, provider, now, phase) {
+  try {
+    return await oauthFinish(request, env, url, provider, now, phase);
+  } catch (e) {
+    return backToPage(env, e instanceof HttpError ? e.code : logError(e));
+  }
+}
+
+async function oauthFinish(request, env, url, provider, now, phase) {
   // Người dùng bấm "Huỷ" ở trang của hãng: quay về, không báo lỗi to.
   if (url.searchParams.get('error')) return backToPage(env, 'huy');
-  let r;
-  try {
-    r = await finishAuth(env, provider, url.searchParams.get('code'), url.searchParams.get('state'), now);
-  } catch (e) {
-    if (e instanceof HttpError) return backToPage(env, e.code);
-    throw e;
-  }
+  const r = await finishAuth(env, provider, url.searchParams.get('code'), url.searchParams.get('state'), now);
   const linkIdentity = (vid) => env.DB.prepare(
     'INSERT OR IGNORE INTO identities (id_hash, provider, volunteer_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
     .bind(r.idHash, provider, vid, now, now);

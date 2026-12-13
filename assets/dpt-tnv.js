@@ -175,6 +175,7 @@
         already_decided: 'Bản này đã có người kiểm.', invite_quota: 'Quý vị đã dùng đủ 3 suất mời. Suất mời được trả lại khi người quý vị mời có 30 việc được giữ.',
         invite_paused: 'Quyền mời đang tạm dừng. Quản trị sẽ xem lại.', invite_not_allowed: 'Giai đoạn này chỉ Quản trị mời được.',
         quiz_wait: 'Quý vị làm lại bài thử được sau 24 giờ.', quiz_no_more_tries: 'Quý vị đã làm bài thử đủ 3 lần.', quiz_not_ready: 'Bài thử chưa sẵn sàng.',
+        db_daily_limit: 'Hôm nay hệ thống đã hết lượt ghi dữ liệu. Xin thử lại sau 07:00 (giờ Việt Nam).',
         login_required: 'Xin đăng nhập lại.', mail_not_configured: 'Máy chủ chưa sẵn sàng gửi thư.', turnstile_not_configured: 'Máy chủ chưa sẵn sàng.',
         unknown_sutta: 'Không có bài này trong hàng việc. Xin xem lại mã bài (ví dụ mn10).', network: 'Không kết nối được máy chủ.', _: 'Có lỗi. Xin thử lại sau.',
         chua_co_tai_khoan: 'Tài khoản này chưa tham gia. Xin điền tên hiển thị, đánh dấu ô đồng ý rồi bấm lại nút đăng nhập.', huy: 'Đã huỷ đăng nhập.',
@@ -348,6 +349,7 @@
         already_decided: 'Someone has already checked this.', invite_quota: 'You have used all 3 invitations. One comes back when a person you invited has 30 kept tasks.',
         invite_paused: 'Invitations are paused for you. An admin will look at it.', invite_not_allowed: 'At this stage only admins can invite.',
         quiz_wait: 'You can retake the test after 24 hours.', quiz_no_more_tries: 'You have taken the test 3 times.', quiz_not_ready: 'The test is not ready yet.',
+        db_daily_limit: 'The system has used up its data writes for today. Please try again after 00:00 UTC.',
         login_required: 'Please sign in again.', mail_not_configured: 'The server cannot send email yet.', turnstile_not_configured: 'The server is not ready yet.',
         unknown_sutta: 'This sutta is not in the work queue. Please check the code (e.g. mn10).', network: 'Cannot reach the server.', _: 'Something went wrong. Please try later.',
         chua_co_tai_khoan: 'This account has not joined yet. Please fill in a display name, tick the agreement box and try again.', huy: 'Sign-in cancelled.',
@@ -372,12 +374,17 @@
   function say(text, bad) {
     const m = $('msg'); setText(m, text); m.hidden = !text; m.classList.toggle('bad', !!bad);
   }
-  // Báo "đã gửi" ngay dưới nút vừa bấm (trên điện thoại, dòng báo ở đầu trang nằm ngoài màn hình).
-  function sayNear(form, text) {
-    say('');
-    let n = form.querySelector('.tnv-sent');
-    if (!n) { n = document.createElement('p'); n.className = 'notice tnv-sent'; n.setAttribute('role', 'status'); form.append(n); }
-    setText(n, text); n.hidden = false; n.scrollIntoView({ block: 'center' });
+  // Báo "đã gửi" hay báo lỗi ngay dưới nút vừa bấm rồi cuộn tới đó (trên điện thoại, dòng báo ở đầu trang nằm ngoài màn hình).
+  // Mỗi lúc chỉ có một dòng. `after`: đặt ngay sau phần tử ấy (nút hãng); không có thì đặt cuối khung.
+  function clearNear() { document.querySelectorAll('.tnv-sent').forEach((n) => n.remove()); }
+  function sayNear(box, text, bad, after) {
+    say(''); clearNear();
+    const n = document.createElement('p');
+    n.className = 'notice tnv-sent' + (bad ? ' bad' : ''); n.setAttribute('role', bad ? 'alert' : 'status');
+    setText(n, text);
+    if (after) after.after(n); else box.append(n);
+    n.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return n;
   }
   const errText = (code) => L().err[code] || L().err._;
 
@@ -472,22 +479,42 @@
 
   // ---- Turnstile (chống máy); chỉ tải khi máy chủ có khoá trang ----
   let siteKey = '';
-  const tsTokens = new WeakMap();
+  // Nhớ mã kiểm tra và số hiệu ô (widget id) theo từng khung. Làm lại ô phải gọi bằng số hiệu, nếu không ô vẫn
+  // xanh "Thành công" mà trang không còn mã (lỗi Sư gặp ngày 13/12/2026).
+  const tsTokens = new WeakMap(), tsIds = new WeakMap();
+  let tsScript = null;   // api.js chỉ tải một lần cho cả hai khung
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (!tsScript) tsScript = new Promise((ok, bad) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.onload = ok; s.onerror = bad; document.head.appendChild(s);
+    });
+    return tsScript;
+  }
   function mountTurnstile(form) {
     const box = form.querySelector('[data-ts]');
     if (!siteKey || !box || box.dataset.done) return;
     box.dataset.done = '1';
-    const render = () => window.turnstile.render(box, { sitekey: siteKey, language: lang, callback: (t) => tsTokens.set(form, t) });
-    if (window.turnstile) return render();
-    const s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    s.async = true; s.onload = render; document.head.appendChild(s);
+    loadTurnstile().then(() => {
+      tsIds.set(form, window.turnstile.render(box, { sitekey: siteKey, language: lang,
+        callback: (t) => { tsTokens.set(form, t); const n = form.querySelector('.tnv-ts-wait'); if (n) n.remove(); },   // ô đã xanh: bỏ lời "Xin chờ"
+        // Mã hết hạn (5 phút) hay ô báo lỗi: bỏ mã cũ; ô tự làm lại và gọi callback khi có mã mới.
+        'expired-callback': () => tsTokens.delete(form),
+        'error-callback': () => { tsTokens.delete(form); } }));
+    }).catch(() => {});
   }
   const tsToken = (form) => (siteKey ? tsTokens.get(form) || '' : 'x');
+  // Chưa có mã thì chỉ nhắc: không gửi, không làm lại ô.
+  function tsReady(form) {
+    if (tsToken(form)) return true;
+    sayNear(form, errText('turnstile_required'), true).classList.add('tnv-ts-wait');
+    return false;
+  }
   function resetTurnstile(form) {
-    const box = form.querySelector('[data-ts]');
-    if (siteKey && window.turnstile && box) { try { window.turnstile.reset(box.firstElementChild || box); } catch (e) {} }
     tsTokens.delete(form);
+    const id = tsIds.get(form);
+    if (siteKey && window.turnstile && id != null) { try { window.turnstile.reset(id); } catch (e) {} }
   }
 
   // Tên mục cũ trong địa chỉ (thư đã gửi, dấu trang đã lưu) đổi sang tên mới (Sư duyệt 12/12/2026). Chạy trước dpt-viec.js.
@@ -562,7 +589,7 @@
           b.appendChild(img);
         }
         b.appendChild(document.createTextNode(L().with_p(PROVIDER_NAMES[p])));
-        b.addEventListener('click', () => oauthGo(p, box.dataset.oauth));
+        b.addEventListener('click', () => oauthGo(p, box.dataset.oauth, b));
         box.appendChild(b);
       });
       box.hidden = !providers.length;
@@ -570,7 +597,8 @@
       if (or && or.hasAttribute('data-oauth-or')) or.hidden = !providers.length;
     });
   }
-  async function oauthGo(provider, intent) {
+  async function oauthGo(provider, intent, btn) {
+    clearNear();
     const body = { provider, intent };
     if (intent === 'register' && $('f-register').dataset.mode === 'one' && !$('f-register').display_name.value.trim()) {
       body.intent = 'login';   // một khung: tên để trống nghĩa là đã có tài khoản
@@ -581,7 +609,7 @@
       if (inviteCode) body.invite = inviteCode;
     }
     try { const r = await api('/oauth/start', body); location.assign(r.url); }
-    catch (e) { say(errText(e.message), true); }
+    catch (e) { sayNear(btn.parentNode, errText(e.message), true, btn.closest('.tnv-orow') || btn); }
   }
 
   async function render() {
@@ -676,33 +704,35 @@
 
   $('f-login').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
+    clearNear(); if (!tsReady(f)) return;
     try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); }
-    catch (e) { say(errText(e.message), true); }
+    catch (e) { sayNear(f, errText(e.message), true); }
     resetTurnstile(f);
   });
 
   $('f-register').addEventListener('submit', async (ev) => {
     ev.preventDefault(); const f = ev.target;
+    clearNear();
     if (f.dataset.mode === 'start') {
       if (!window.dptDongY.check()) return;
       try {
         await api('/signup', { token: pendingStart.token, display_name: f.display_name.value, public_name_ack: true });
         pendingStart = null; delete f.dataset.mode; say(L().logged_start);
         const i = await api('/me'); me = i.user; markAuth(me); render();
-      } catch (e) { say(errText(e.message), true); }
+      } catch (e) { sayNear(f, errText(e.message), true); }
       return;
     }
     if (f.dataset.mode === 'one' && !f.display_name.value.trim()) {   // đã có tài khoản: chỉ cần email
-      if (!window.dptDongY.checkEmail()) return;
+      if (!window.dptDongY.checkEmail() || !tsReady(f)) return;
       try { await api('/login', { email: f.email.value, turnstile: tsToken(f) }); sayNear(f, L().sent(f.email.value.trim())); f.reset(); }
-      catch (e) { say(errText(e.message), true); }
+      catch (e) { sayNear(f, errText(e.message), true); }
       resetTurnstile(f); return;
     }
-    if (!window.dptDongY.check({ email: true })) return;
+    if (!window.dptDongY.check({ email: true }) || !tsReady(f)) return;
     const body = { display_name: f.display_name.value, email: f.email.value, public_name_ack: f.ack.checked, turnstile: tsToken(f) };
     if (inviteCode) body.invite = inviteCode;
     try { await api('/register', body); sayNear(f, L().reg_sent(body.email.trim())); f.reset(); }
-    catch (e) { say(errText(e.message), true); }
+    catch (e) { sayNear(f, errText(e.message), true); }
     resetTurnstile(f);
   });
 

@@ -519,3 +519,5 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .tnv-gy-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 .tnv-gy-done{margin:8px 0 0;color:var(--ok,#1A7F37);font-weight:600}
 .tnv-gy-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+/* Lời báo ngay dưới nút vừa bấm (13/12/2026): trong hàng nút hãng thì chiếm trọn bề ngang. */
+.tnv-oauth .tnv-sent{width:100%;margin:4px 0}
