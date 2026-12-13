@@ -10,8 +10,10 @@ main.read{max-width:1100px;margin:0 auto;padding:22px 18px}
 
 /* Nhãn xám "Có lược văn": nền xám đặc, khác nhãn chờ (viền) và nhãn hổ phách (cần xem) */
 .cols>.para.c3{position:relative}
-.abbr-tag{display:inline-block;margin:8px 0 0 6px;white-space:nowrap}
-.abbr-label{display:inline-block;font:500 .75rem var(--ui);color:var(--muted);background:var(--line2);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
+/* Lề phải ở nhãn trạng thái: nhãn xám xuống dòng thì vẫn thẳng mép trái */
+.c3 .ph{margin-right:6px}
+.abbr-tag{display:inline-block;margin:8px 0 0;white-space:nowrap}
+.abbr-label{display:inline-block;font:500 .75rem var(--ui);color:var(--muted);color:color-mix(in srgb,var(--muted) 80%,var(--ink));background:var(--line2);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
 .abbr-tag .dpt-i{position:static;width:18px;height:18px;font:italic 600 11px/1 Georgia,serif}
 /* Khung lời giải canh theo mép ô cột 3, không tràn khỏi màn hình điện thoại */
 .abbr-tag .dpt-tip{left:12px;right:12px;top:auto;align-self:start;width:auto;max-width:280px;margin-top:26px;font-style:normal;transform:none;white-space:normal}
