@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Ujudhammo
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Khung Vào việc: gợi ý chọn tên, ô đồng ý kèm bản tóm tắt Điều khoản và Chính sách, nhắc đúng bước còn thiếu
-// (Sư duyệt mẫu 05/12/2026). Chỉ người mới; người đã có tài khoản (để trống tên) không phải đánh dấu.
+// Khung nhận lời mời: gợi ý chọn tên, ô đồng ý kèm bản tóm tắt Điều khoản và Chính sách, nhắc đúng bước còn thiếu
+// (Sư duyệt mẫu 05/12/2026). Phần kiểm email dùng cả cho ô email ở cửa vào (13/12/2026).
 // Máy chỉ biết bản tóm tắt đã mở, đã cuộn hết và đã hiện đủ SECONDS giây; không gửi và không lưu gì về việc đọc.
 // Đổi bản tóm tắt thì đối chiếu với trang Chính sách (T.vi/T.en trong app.js).
 (function () {
@@ -87,7 +87,7 @@
   }
   function atEnd() { if (!doc.hidden && sc.clientHeight && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8) end = true; status(); }
   function openDoc() { doc.hidden = false; atEnd(); }
-  function clear() { warn.hidden = true; const m = f.querySelector('label + .dy-warn'); if (m) m.hidden = true; if (hot) hot.classList.remove('dy-hot'); hot = null; }
+  function clear() { warn.hidden = true; document.querySelectorAll('label + .dy-warn').forEach((m) => { m.hidden = true; }); if (hot) hot.classList.remove('dy-hot'); hot = null; }
   function say(key, target) {
     clear(); warn.textContent = L()[key]; warn.hidden = false;
     hot = target; target.classList.add('dy-hot'); target.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -108,7 +108,10 @@
   const TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com',
     'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'icloud.con': 'icloud.com' };
   const FORM = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
-  const mail = f.elements.email, dead = new Set(), kept = new Set();
+  const dead = new Set(), kept = new Set();
+  // Một bộ kiểm cho mỗi ô email: ô ở cửa vào (#f-login) và ô ở khung lời mời.
+  function guardMail(form) {
+  const mail = form.elements.email;
   const domainOf = () => mail.value.trim().split('@')[1].toLowerCase();
   const mwarn = el('p', 'dy-warn'); mwarn.hidden = true; mwarn.setAttribute('role', 'alert'); mail.closest('label').after(mwarn);
   function sayText(text) { clear(); mwarn.textContent = text; mwarn.hidden = false; hot = mail; mail.classList.add('dy-hot'); mail.setAttribute('aria-invalid', 'true'); return false; }
@@ -134,9 +137,13 @@
   mail.addEventListener('keydown', async (ev) => {
     if (ev.key !== 'Enter' || ev.isComposing) return;
     ev.preventDefault();
-    if (mailOk() && await askDomain()) f.requestSubmit();
+    if (mailOk() && await askDomain()) form.requestSubmit();
   });
   mail.addEventListener('change', () => { if (mail.value.trim() && FORM.test(mail.value.trim())) { if (mailOk()) askDomain(); } else if (mail.value.trim()) mailOk(); });
+  return mailOk;
+  }
+  const inviteMailOk = guardMail(f), inviteMail = f.elements.email;
+  const doorForm = document.getElementById('f-login'), doorMailOk = doorForm ? guardMail(doorForm) : null;
 
   // Gọi trước khi tạo tài khoản mới. need = { email: true } khi gửi bằng email.
   function check(need) {
@@ -144,14 +151,13 @@
     const name = f.elements.display_name.value.trim();
     if (name.length < 2) return say('e_name', f.elements.display_name);
     if (/@|^https?:|www\./i.test(name) || name.replace(/\D/g, '').length >= 7) return say('e_bad', f.elements.display_name);
-    if (need && need.email && !mailOk()) { mail.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
+    if (need && need.email && !inviteMailOk()) { inviteMail.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
     if (!ck.checked) { if (!read) { openDoc(); return say('e_read', doc); } return say('e_tick', row); }
     clear(); return true;
   }
-  // Người đã có tài khoản (để trống tên) chỉ cần email đúng dạng.
+  // Ô email ở cửa vào: chỉ cần email đúng dạng.
   function checkEmail() {
-    paint();
-    if (!mailOk()) return false;
+    if (doorMailOk && !doorMailOk()) return false;
     clear(); return true;
   }
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

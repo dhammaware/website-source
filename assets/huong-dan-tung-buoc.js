@@ -9,82 +9,42 @@
  {
   "id": "tham-gia",
   "title": "Tham gia",
-  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261205a",
+  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261213e",
   "w": 400,
-  "h": 892.03125,
+  "h": 769,
   "boxes": [
-   [
-    21,
-    133.7,
-    358,
-    38.0
-   ],
-   [
-    21,
-    756.4,
-    358,
-    62.7
-   ],
-   [
-    21,
-    676.9,
-    358,
-    38.0
-   ],
-   [
-    70,
-    835.0,
-    260,
-    38.0
-   ]
+   [58, 108.2, 260, 132],
+   [31, 317.2, 338, 59.2],
+   [31, 524.2, 338, 42],
+   [88, 631.2, 200, 44]
   ],
   "steps": [
    [
-    "Gõ tên hiển thị",
-    "Pháp danh hoặc biệt danh đều được."
+    "Bấm Google, Yahoo hoặc Facebook",
+    "Không phải điền gì trước. Đăng nhập là đồng ý Điều khoản và Chính sách."
    ],
    [
-    "Đánh dấu ô đồng ý",
-    "Bấm đọc bản tóm tắt trước, cuộn đến cuối. Tên của quý vị sẽ hiện công khai."
+    "Hoặc vào bằng Email",
+    "Chỉ khi không dùng ba tài khoản trên. Gõ email, rồi bấm nút trong thư."
    ],
    [
-    "Gõ email",
-    "Dùng để nhận thư làm bài thử."
+    "Chọn tên hiển thị",
+    "Giữ tên gợi ý hoặc gõ pháp danh. Tên này hiện công khai."
    ],
    [
-    "Bấm \"Gửi thư làm bài thử\"",
-    "Rồi mở hộp thư, xem cả mục thư rác."
+    "Bấm \"Bắt đầu\"",
+    "Trang đưa sang bài thử."
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261205a",
+   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261213e",
    "w": 460,
-   "h": 852.65625,
+   "h": 747,
    "boxes": [
-    [
-     21,
-     133.7,
-     418,
-     38.0
-    ],
-    [
-     21,
-     717.0,
-     418,
-     62.7
-    ],
-    [
-     21,
-     637.5,
-     418,
-     38.0
-    ],
-    [
-     100,
-     795.7,
-     260,
-     38.0
-    ]
+    [88, 108.2, 260, 132],
+    [31, 317.2, 398, 37.6],
+    [31, 502.6, 398, 42],
+    [118, 609.6, 200, 44]
    ]
   }
  },

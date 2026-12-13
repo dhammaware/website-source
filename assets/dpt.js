@@ -46,9 +46,9 @@
 (function () {
   var main = document.querySelector("main.read > div");
   if (!main) return;
-  // Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút mở khung "Góp sức rà soát" ngay tại chỗ, không rời
-  // trang. Chỉ tải dpt-lien-he.js/.css khi bấm, nên trang kinh không nặng thêm. Đã đăng nhập thì đưa thẳng vào Việc của bạn.
-  var joinReady = false, joinWho = null, joinSt = "", joinBtns = [], JV = "20261213a";
+  // Tham gia từ trang kinh (13/12/2026, phương án A): nút dẫn thẳng tới /dpt/contribute/ kèm ?bai=, không mở khung tại
+  // chỗ nữa. dpt-lien-he.js/.css vẫn nạp lúc rảnh, chỉ để gắn biểu tượng (i) cạnh nút.
+  var joinReady = false, joinWho = null, joinBtns = [], JV = "20261213e";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
@@ -61,21 +61,12 @@
   function joinWhoLoad(cb) {
     if (joinWho !== null) return cb();
     fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); })
-      .then(function (d) { joinSt = d && d.user ? d.user.status : ""; joinWho = joinSt === "active"; }, function () { joinSt = ""; joinWho = false; })
+      .then(function (d) { joinWho = !!(d && d.user && d.user.status === "active"); }, function () { joinWho = false; })
       .then(function () { joinBtns.forEach(joinSet); cb(); });
   }
+  function joinHref() { return "/dpt/contribute/" + (suttaId() ? "?bai=" + encodeURIComponent(suttaId()) : ""); }
   function joinBtn(cls, txtActive, txtQuiz, tip) {
-    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = "/dpt/contribute/#signup"; b.setAttribute("data-lien-he", ""); b.setAttribute("data-lh-tip", tip);
-    b.addEventListener("click", function (ev) {
-      if (b.dataset.go) { delete b.dataset.go; return; }   // bấm lại sau khi đã kiểm: để khung mở như thường
-      ev.preventDefault(); ev.stopImmediatePropagation();
-      var finish = function () {
-        if (joinWho) { location.href = "/dpt/contribute/?bai=" + encodeURIComponent(suttaId()); return; }
-        if (joinSt === "trial") { location.href = "/dpt/contribute/"; return; }   // đã đăng nhập, chưa đạt: tới bài thử
-        joinLoad(function () { b.dataset.go = "1"; b.click(); });
-      };
-      joinWhoLoad(finish);
-    }, true);
+    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = joinHref(); b.setAttribute("data-lh-tip", tip);
     return b;
   }
   // Đăng nhập hay đăng xuất ở thẻ khác: hỏi lại máy chủ để nút góp sức đổi theo (không tải lại trang đang đọc).
@@ -136,9 +127,7 @@
         else chip.textContent = "Chờ người góp sức";
       }
       if (flag) {   // đoạn cần xem: mời rà ngay tại chỗ
-        var jr = el("div", "join-row"); jr.setAttribute("data-lien-he-box", "");
-        var nn = pis[j].querySelector(".n"), lab = nn ? nn.textContent.trim() : String(j + 1);
-        jr.setAttribute("data-lh-note", "Muốn rà " + suttaId().toUpperCase() + ", đoạn " + lab + ".");
+        var jr = el("div", "join-row");
         jr.appendChild(joinBtn("join-mini", "Tôi muốn rà đoạn này", "Làm bài thử để rà đoạn này", "row")); c3.appendChild(jr);
       }
       c3.classList.add(ok ? "st-ok" : flag ? "st-flag" : "st-n");
@@ -164,17 +153,15 @@
       var bs = seg.querySelectorAll("button"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-m") === m));
     }
     bar.appendChild(seg);
-    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = "/dpt/contribute/"; bar.appendChild(join);
+    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = joinHref(); bar.appendChild(join);
     bar.appendChild(guideLink("homebtn", "Hướng dẫn"));
-    // Cuối bài: khung mời tham gia; nút "Góp sức rà soát" trên đầu trang cuộn tới đây và mở khung, không đổi trang.
-    var endc = el("section", "join-end"); endc.id = "tham-gia"; endc.setAttribute("data-lien-he-box", "");
-    endc.setAttribute("data-lh-note", "Muốn rà " + suttaId().toUpperCase() + ".");
+    // Cuối bài: khung mời tham gia.
+    var endc = el("section", "join-end"); endc.id = "tham-gia";
     endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
     endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Rà kinh cần qua bài thử trước: 10 hàng, đúng từ 8 hàng trở lên. Làm ngay trên trình duyệt, không cần mật khẩu."));
     var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Làm bài thử để tham gia", "end"));
     /* thư mời tạm ẩn 11/12/2026; bật lại: var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/invitation/"; jrow.appendChild(rl); */ jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
     cols.insertAdjacentElement("afterend", endc);
-    join.addEventListener("click", function (ev) { ev.preventDefault(); endc.scrollIntoView({ behavior: "smooth", block: "center" }); var g = endc.querySelector(".je-go"); if (g) setTimeout(function () { g.click(); }, 350); });
     if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
     var lg = el("div", "legend");
     [["k", "đã rà"], ["w", "cần xem"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); });

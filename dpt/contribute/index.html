@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261213a">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261213b">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261213e">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261213a">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261206c">
 </head>
@@ -34,40 +34,61 @@
 </div></header>
 
 <main class="tnv"><div class="tnv-in">
+<!-- Trình duyệt trong ứng dụng (Zalo, Facebook, Messenger) hay bị hãng chặn đăng nhập: chỉ dẫn hai bước ở đầu trang -->
+<div class="tnv-inapp" id="inapp" role="alert" hidden>
+<b data-t="inapp_h">Đang mở trong ứng dụng (Zalo, Facebook, Messenger): đăng nhập thường bị chặn</b>
+<ol>
+<li data-t="inapp_1">Bấm dấu ba chấm ⋯ ở góc trên.</li>
+<li data-t="inapp_2">Chọn “Mở bằng trình duyệt” (Chrome hoặc Safari).</li>
+</ol>
+</div>
 <h1 class="title" data-t="title">Người rà soát DhammaPāṭha</h1>
 <p class="tnv-who" id="who" hidden></p>
 <p class="tnv-small" id="guide-p"><a id="guide-link" href="/dpt/guide/" title="Từng bước: đăng ký, làm bài thử, rà một hàng" data-t="guide">Hướng dẫn sử dụng, từng bước</a></p>
 <div class="notice" id="msg" role="status" aria-live="polite" hidden></div>
 
-<!-- Tham gia (phương án B, Sư chọn 02/12/2026, 07:19): bốn bước, mỗi bước có (i) -->
-<section id="v-join" class="tnv-card" hidden>
-<h2 data-t="j_h">Tham gia rà soát DhammaPāṭha</h2>
-<ol class="tnv-path ba-buoc">
-<li class="now"><span class="n">1</span><span><b data-t="j2_h">Đăng nhập</b><button type="button" class="tnv-i" data-i="j2" aria-label="Hướng dẫn">i</button><small data-t="j2_s">Google, Yahoo, Facebook hoặc liên kết qua email; không mật khẩu</small></span></li>
-<li><span class="n">2</span><span><b data-t="j3_h">Bài thử rà soát</b><button type="button" class="tnv-i" data-i="j3" aria-label="Hướng dẫn">i</button><small data-t="j3_s">10 hàng như việc thật, đúng 8 là đạt</small></span></li>
-<li><span class="n">3</span><span><b data-t="j4_h">Vào việc</b><button type="button" class="tnv-i" data-i="j4" aria-label="Hướng dẫn">i</button><small data-t="j4_s">Ba hàng tập, rồi việc thật</small></span></li>
-</ol>
+<!-- Đang hỏi máy chủ; quá 15 giây hay lỗi thì báo mã ngắn kèm nút "Thử lại" -->
+<div class="tnv-boot" id="v-boot" role="status" aria-live="polite">
+<p id="boot-text">Đang tải…</p>
+<p id="boot-act" hidden><button type="button" class="btn" id="boot-retry" data-t="retry">Thử lại</button><button type="button" class="tnv-i" data-i="retry" aria-label="Hướng dẫn">i</button></p>
+<noscript><p>Trang này cần JavaScript. / This page needs JavaScript.</p></noscript>
+</div>
+
+<!-- Cửa vào một chạm (13/12/2026): bấm nút hãng là đi ngay; tên hỏi sau. Email gấp ở cuối. -->
+<section id="v-login" class="tnv-card tnv-entry" hidden>
+<h2 data-t="entry_h">Tham gia hoặc đăng nhập</h2>
+<p data-t="entry_p">Bấm một nút dưới đây. Không cần mật khẩu.</p>
+<div class="tnv-oauth" data-oauth="login" hidden></div>
+<p class="tnv-consent"><span data-t="consent_a">Khi tiếp tục đăng nhập, quý vị đồng ý với</span> <a href="/#privacy" target="_blank" rel="noopener" data-t="consent_link">Điều khoản &amp; Chính sách</a>.<button type="button" class="tnv-i" data-i="consent" aria-label="Hướng dẫn">i</button></p>
+<p class="tnv-small tnv-newbie" id="entry-new" data-t="entry_new">Người mới: sau khi vào, làm bài thử 10 hàng; đúng từ 8 hàng thì được rà soát kinh.</p>
 <div id="join-contact" data-lien-he-box hidden>
 <h3 data-t="contact_h">Chưa có lời mời</h3>
 <p class="tnv-small" data-t="contact_p">Hiện DhammaPāṭha nhận người góp sức qua lời mời. Quý vị muốn tham gia thì bấm Góp sức rà soát, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.</p>
 <p class="tnv-contact"><a class="btn" id="contact-btn" data-lien-he data-lh-tip="open" href="mailto:contact@dhammaware.org" data-t="contact_btn">Góp sức rà soát</a> <!-- thu-moi-tam-an: <a class="tnv-letter" href="/dpt/invitation/" data-t="letter" data-lh-tip="letter">Đọc thư mời</a> --></p>
 </div>
+<details class="tnv-email" id="email-door">
+<summary><span data-t="email_door">Không dùng các tài khoản trên? Vào bằng Email</span><button type="button" class="tnv-i" data-i="email_door" aria-label="Hướng dẫn">i</button></summary>
+<p class="tnv-remind" data-t="email_remind">Nếu trước đây đã vào bằng Google, Yahoo hay Facebook, xin bấm lại đúng nút ấy để không tạo tài khoản thứ hai.</p>
+<form id="f-login">
+<label><span><span data-t="email">Email</span><button type="button" class="tnv-i" data-i="f_email" aria-label="Hướng dẫn">i</button></span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+<div class="ts" data-ts></div>
+<button type="submit" class="btn" data-t="send_link">Gửi liên kết qua email</button><button type="button" class="tnv-i" data-i="f_send" aria-label="Hướng dẫn">i</button>
+</form>
+</details>
 </section>
 
-<!-- Đăng nhập -->
-<section id="v-login" class="tnv-card" hidden>
-<h2 data-t="login_h">Đăng nhập</h2>
-<p data-t="login_p">Không có mật khẩu. Chọn tài khoản đã dùng khi tham gia, hoặc nhận một liên kết đăng nhập qua email.</p>
-<div class="tnv-oauth" data-oauth="login" hidden></div>
-<p class="tnv-or" data-oauth-or hidden><span data-t="or_email">hoặc dùng email</span></p>
-<form id="f-login">
-<label><span data-t="email">Email</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
-<div class="ts" data-ts></div>
-<button type="submit" class="btn" data-t="send_link">Gửi link đăng nhập</button>
+<!-- Vào trước, hỏi tên sau: một màn hình gọn, chỉ hiện khi tài khoản chưa có tên hiển thị -->
+<section id="v-name" class="tnv-card tnv-entry" hidden>
+<h2 data-t="name_h">Quý vị muốn dùng tên (hoặc pháp danh) nào để ghi nhận chỗ sửa?</h2>
+<form id="f-name">
+<label><span><span data-t="name">Tên hiển thị</span><button type="button" class="tnv-i" data-i="name_rules" aria-label="Hướng dẫn">i</button></span><input type="text" name="display_name" required maxlength="40" autocomplete="nickname"></label>
+<p class="tnv-small" data-t="name_public">Tên này sẽ hiện công khai cùng chỗ sửa được chấp nhận. Có thể giữ tên gợi ý.</p>
+<button type="submit" class="btn" data-t="start_btn">Bắt đầu</button><button type="button" class="tnv-i" data-i="start_go" aria-label="Hướng dẫn">i</button>
+<p class="tnv-consent"><span data-t="consent_name">Bấm Bắt đầu là quý vị đồng ý với</span> <a href="/#privacy" target="_blank" rel="noopener" data-t="consent_link">Điều khoản &amp; Chính sách</a> <span data-t="consent_name_b">và đồng ý tên trên hiện công khai.</span></p>
 </form>
 </section>
 
-<!-- Đăng ký (qua lời mời, hoặc tự đăng ký khi đã mở) -->
+<!-- Nhận lời mời (chỉ khi vào bằng liên kết mời) -->
 <section id="v-register" class="tnv-card" hidden>
 <h2 data-t="reg_h">Nhận lời mời</h2>
 <p id="reg-by"></p>
@@ -303,11 +324,11 @@
 <p>Copyright © 2026 Ujudhammo.</p>
 </div></footer>
 <script src="/assets/dpt-word.js?v=20261208b" defer></script>
-<script src="/assets/dpt-tnv.js?v=20261213d" defer></script>
-<script src="/assets/dpt-dong-y.js?v=20261213a" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261213e" defer></script>
+<script src="/assets/dpt-dong-y.js?v=20261213e" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261213c" defer></script>
 <script src="/assets/dpt-tu-dien.js?v=20261212b" defer></script>
 <script src="/assets/dpt-viec.js?v=20261212b" defer></script>
-<script src="/assets/dpt-lien-he.js?v=20261212b" defer></script>
+<script src="/assets/dpt-lien-he.js?v=20261213e" defer></script>
 </body>
 </html>

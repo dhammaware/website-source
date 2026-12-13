@@ -392,6 +392,17 @@ async function signup(request, env, body, now, phase) {
     .bind(h, now).first();
   if (!t) return fail(400, 'token_expired');
   const use = () => env.DB.prepare('UPDATE signup_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL RETURNING email').bind(now, h).first();
+  // Thẻ từ nút hãng: nếu trong lúc điền tên, cách đăng nhập ấy đã có tài khoản (bấm hãng hai lần, hai thẻ) thì vào
+  // tài khoản đó, không tạo thêm. Việc nối với tài khoản email cũ và chặn email đã làm lúc hãng gửi về.
+  if (t.id_hash) {
+    const linked = await env.DB.prepare(
+      'SELECT v.id, v.status FROM identities i JOIN volunteers v ON v.id = i.volunteer_id WHERE i.id_hash = ?').bind(t.id_hash).first();
+    if (linked) {
+      if (linked.status === 'locked') return fail(403, 'locked');
+      if (!(await use())) return fail(400, 'token_expired');
+      return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, linked.id, now) });
+    }
+  }
   const old = t.email ? await env.DB.prepare('SELECT id, status FROM volunteers WHERE email = ?').bind(t.email).first() : null;
   if (old) {
     if (old.status === 'locked') return fail(403, 'locked');
@@ -559,11 +570,12 @@ async function oauthFinish(request, env, url, provider, now, phase) {
   // 3. Chưa có tài khoản.
   if (r.email && await isBlockedEmail(env, r.email)) return backToPage(env, 'locked');
   if (r.intent !== 'register') {
-    // Chưa có tài khoản và chưa điền tên: giữ danh tính đã xác minh trong một thẻ vào việc, trang hỏi tên rồi vào tiếp.
+    // Chưa có tài khoản và chưa điền tên: giữ danh tính đã xác minh (bản băm) trong một thẻ vào việc, trang hỏi tên rồi
+    // vào tiếp. KHÔNG ghi email của hãng vào thẻ (Chính sách: không lưu email từ hãng); cột email để chuỗi rỗng.
     if (!selfSignupOpen(phase)) return backToPage(env, 'chua_co_tai_khoan');
     const tok = randomToken();
     await env.DB.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at, id_hash, provider) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(await sha256(tok), r.email || '', null, now, now + LIMITS.signupTokenTtlMs, r.idHash, provider).run();
+      .bind(await sha256(tok), '', null, now, now + LIMITS.signupTokenTtlMs, r.idHash, provider).run();
     return Response.redirect(`${env.SITE_ORIGIN}/dpt/contribute/#s=${tok}`, 303);
   }
   let invite = null;
