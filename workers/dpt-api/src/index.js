@@ -318,8 +318,8 @@ async function sendLoginLink(env, volunteerId, email, now) {
   const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
   const subject = start ? 'DhammaPāṭha: vào làm quen / getting started' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
   const vi = start
-    ? ['Bấm liên kết dưới đây để vào làm quen ba hàng mẫu.', 'Phần làm quen không chấm điểm; xong là đến hàng kinh thật.']
-    : ['Bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
+    ? ['Xin quý vị bấm liên kết dưới đây để vào làm quen ba hàng mẫu.', 'Phần làm quen không chấm điểm; xong là đến hàng kinh thật.']
+    : ['Xin quý vị bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
   const en = start
     ? 'Open the link to try three practice rows. Nothing is scored, and real sutta rows come next.'
     : 'Open the link to sign in and continue.';
@@ -331,7 +331,7 @@ async function sendLoginLink(env, volunteerId, email, now) {
   ].join('\n');
   const html = mailHtml({
     title: start ? 'Làm quen để cùng rà soát kinh' : 'Đăng nhập DhammaPāṭha',
-    paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')),
+    paras: vi.map((x) => x.replace('bấm liên kết', 'bấm nút')),
     button: { href: link, label: start ? 'Vào làm quen' : 'Đăng nhập' },
     after: [`Liên kết dùng một lần, ${hanVi}. Nút không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
     foot: `${en} Single use, ${hanEn}.`,
@@ -369,12 +369,12 @@ async function sendStartLink(env, email, name, now) {
   }
   const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
   const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
-  const vi = ['Bấm liên kết dưới đây để chọn tên hiển thị và làm quen ba hàng mẫu.', 'Phần làm quen không chấm điểm; xong là đến hàng kinh thật.'];
+  const vi = ['Xin quý vị bấm liên kết dưới đây để chọn tên hiển thị và làm quen ba hàng mẫu.', 'Phần làm quen không chấm điểm; xong là đến hàng kinh thật.'];
   const en = 'Open the link to choose a display name and try three practice rows. Nothing is scored, and real sutta rows come next.';
   const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '', '---', '', en, '', link, '',
     'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
   const html = mailHtml({
-    title: 'Làm quen để cùng rà soát kinh', paras: vi.map((x) => x.replace('Bấm liên kết', 'Bấm nút')), button: { href: link, label: 'Vào làm quen' },
+    title: 'Làm quen để cùng rà soát kinh', paras: vi.map((x) => x.replace('bấm liên kết', 'bấm nút')), button: { href: link, label: 'Vào làm quen' },
     after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Nút không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
     foot: en + ' Single use, valid for 7 days.',
   });
