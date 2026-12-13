@@ -526,6 +526,20 @@ async function phaseD() {
   }
   ok('chưa đạt bài thử: mọi đường gửi đề xuất, duyệt, góp từ điển đều bị chặn ở máy chủ');
   ok('giai đoạn D: tự đăng ký bằng hãng không cần mời, vẫn phải qua bài thử');
+  // Vào trước, hỏi tên sau (13/12/2026): bấm hãng không cần tên, không cần ô đồng ý, không cần Turnstile.
+  // Bấm hai lần trước khi điền tên: hai thẻ, chỉ một tài khoản. Thẻ không lấy tên hay email của hãng.
+  const who = { sub: 'd-twice', email: 'hang-moi@vi-du.org', email_verified: true };
+  const t1 = (await oidcFlow({ intent: 'login' }, who)).location.match(/#s=(.+)$/)[1];
+  const t2 = (await oidcFlow({ intent: 'login' }, who)).location.match(/#s=(.+)$/)[1];
+  const probe = await call('/signup', { body: { token: t1 } });
+  assert.equal(probe.data.need_name, true); assert.equal(probe.data.name, '');
+  const noAck = await call('/signup', { body: { token: t1, display_name: 'Người Hai Thẻ' } });
+  assert.equal(noAck.data.need_name, true); assert.equal(noAck.cookie, null);
+  const first = await call('/signup', { body: { token: t1, display_name: 'Người Hai Thẻ', public_name_ack: true } });
+  const second = await call('/signup', { body: { token: t2, display_name: 'Tên Khác', public_name_ack: true } });
+  const idOf = async (r) => (await call('/me', { method: 'GET', cookie: r.cookie })).data.user.id;
+  assert.equal(await idOf(first), await idOf(second));
+  ok('hãng, giai đoạn D: hỏi tên sau, chưa đồng ý thì chưa tạo tài khoản, hai thẻ chỉ ra một tài khoản');
 
   // Vào việc ngay: gửi khung Liên hệ thì nhận ngay thư mời vào việc, mỗi email một lần; email đã có tài khoản thì không.
   const admin = await signIn('qt1@vi-du.org');

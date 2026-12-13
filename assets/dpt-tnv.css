@@ -159,21 +159,9 @@ main.tnv{padding:24px 20px 48px}
 .tnv-text .fq{text-decoration:underline wavy #CF222E;text-underline-offset:3px;cursor:help}
 .tnv-text .fx.ma{background:none;border-bottom:0;padding:0}
 /* Tham gia: bốn bước (phương án B, Sư chọn 02/12/2026) và biểu tượng (i) */
-.tnv-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 14px;padding:0;list-style:none}
-.tnv-path.ba-buoc{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tnv-path li{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);margin-left:-1px;background:var(--bg)}
-.tnv-path li:first-child{border-radius:8px 0 0 8px;margin-left:0}
-.tnv-path li:last-child{border-radius:0 8px 8px 0}
-.tnv-path li.now{background:var(--soft);border-color:var(--mauve);position:relative;z-index:1}
-.tnv-path .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:600 .75rem var(--ui)}
-.tnv-path b{font:600 .95rem var(--ui)}
-.tnv-path small{display:block;color:var(--muted);font:400 .8rem/1.45 var(--ui);margin-top:3px}
-#join-contact{border-top:1px solid var(--line);padding-top:4px}
-/* Nền trong suốt: chế độ tối ép của trình duyệt điện thoại từng để nguyên nền trắng của nút (i) (Sư gửi ảnh 13/12/2026) */
 .tnv-i{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--muted);background:transparent;color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help;vertical-align:middle;text-transform:none}
 .tnv-i:hover,.tnv-i.on,.tnv-i:focus-visible{border-color:var(--mauve);color:var(--mauve);background:var(--soft);outline:none}
 .tnv-tip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .86rem/1.5 var(--ui);box-shadow:0 6px 18px rgba(0,0,0,.14)}
-@media (max-width:720px){.tnv-path,.tnv-path.ba-buoc{grid-template-columns:1fr}.tnv-path li{margin:-1px 0 0;border-radius:0!important}.tnv-path li:first-child{border-radius:8px 8px 0 0!important;margin-top:0}.tnv-path li:last-child{border-radius:0 0 8px 8px!important}}
 /* Bài đang làm (Sư chọn 02/12/2026): thanh tiến độ của bài, nút "Tiếp tục từ hàng …", danh sách bài mình đã làm */
 .tnv-cur{border:1px solid var(--line);border-top:3px solid var(--mauve);border-radius:8px;background:var(--surface);padding:12px 16px;margin:0 0 14px}
 .tnv-cur-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -379,10 +367,6 @@ html[data-mode="dark"]{
 #v-register button[type=submit],#v-login button[type=submit]{min-height:38px}
 #f-register>button[type=submit]{display:inline-block;vertical-align:middle;width:260px;max-width:calc(100% - 60px);margin:8px 6px 0 max(0px,calc(50% - 130px))}
 #f-register>button[type=submit]+.tnv-i{vertical-align:middle;margin:8px 0 0}
-#v-join .tnv-path,#v-join .tnv-path.ba-buoc{grid-template-columns:1fr;gap:0}
-#v-join .tnv-path li{margin:-1px 0 0;border-radius:0;padding:8px 12px}
-#v-join .tnv-path li:first-child{border-radius:8px 8px 0 0;margin-top:0}
-#v-join .tnv-path li:last-child{border-radius:0 0 8px 8px}
 .tnv-demo{width:fit-content;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto;text-align:center;font-size:.8rem;padding:5px 12px}
 #guide-p,.tnv-in>h1.title{text-align:center}
 /* Cột hẹp khi xoay ngang: chữ Pāli ghép dài được xuống dòng, không bị cắt */
@@ -522,3 +506,28 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .tnv-gy-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 /* Lời báo ngay dưới nút vừa bấm (13/12/2026): trong hàng nút hãng thì chiếm trọn bề ngang. */
 .tnv-oauth .tnv-sent{width:100%;margin:4px 0}
+
+/* Cửa vào một chạm (13/12/2026): nút hãng ở trên, email gấp ở cuối; màn hỏi tên; đang tải; trình duyệt trong ứng dụng */
+.tnv-entry{max-width:520px;margin-left:auto;margin-right:auto;text-align:center}
+.tnv-entry h2{line-height:1.4}
+.tnv-entry label{text-align:left}
+.tnv-entry label>span{display:flex;align-items:center}
+.tnv-consent{font-size:.86rem!important;color:var(--muted)}
+.tnv-consent a,.tnv-email summary{color:var(--mauve)}
+.tnv-consent a{text-decoration:underline}
+.tnv-newbie{border-top:1px solid var(--line);padding-top:12px;margin-top:14px!important}
+#f-name .btn{margin:6px 0 0;min-width:200px;min-height:44px;vertical-align:middle}
+#f-name .btn+.tnv-i,#f-login .btn+.tnv-i{vertical-align:middle}
+#f-login .btn{margin:12px 0 0;vertical-align:middle}
+#f-login .btn+.tnv-i{margin-top:12px}
+#f-name .btn+.tnv-i{margin-top:6px}
+.tnv-email{margin-top:18px;border-top:1px solid var(--line);padding-top:6px;text-align:left}
+.tnv-email summary{cursor:pointer;font:600 .9rem/1.5 var(--ui);padding:8px 0;text-align:center}
+.tnv-remind{font-size:.88rem!important;border:1px solid var(--warn);background:var(--warn-bg);border-radius:6px;padding:8px 12px}
+.tnv-boot{text-align:center;font:400 1rem/1.6 var(--ui);color:var(--muted);padding:28px 0}
+.tnv-boot[hidden]{display:none}
+.tnv-boot.bad{color:var(--ink)}
+.tnv-inapp{border:2px solid var(--warn);background:var(--warn-bg);border-radius:8px;padding:12px 16px;margin:0 0 16px;font:400 .95rem/1.6 var(--ui);color:var(--ink)}
+.tnv-inapp[hidden]{display:none}
+.tnv-inapp b{display:block;font-weight:600}
+.tnv-inapp ol{margin:6px 0 0;padding-left:22px}
