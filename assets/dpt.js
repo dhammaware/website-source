@@ -48,7 +48,7 @@
   if (!main) return;
   // Tham gia từ trang kinh (13/12/2026, phương án A): nút dẫn thẳng tới /dpt/contribute/ kèm ?bai=, không mở khung tại
   // chỗ nữa. dpt-lien-he.js/.css vẫn nạp lúc rảnh, chỉ để gắn biểu tượng (i) cạnh nút.
-  var joinReady = false, joinWho = null, joinBtns = [], JV = "20261213f";
+  var joinReady = false, joinWho = null, joinBtns = [], JV = "20261213g";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
@@ -56,7 +56,7 @@
     var sc = document.createElement("script"); sc.src = "/assets/dpt-lien-he.js?v=" + JV; sc.onload = function () { joinReady = true; cb(); };
     document.head.appendChild(sc);
   }
-  // Rà soát kinh chỉ dành cho người đã đạt bài thử (8/10). Người khác được mời làm bài thử trước (Sư dặn 04/12/2026, 12:36).
+  // Người mới làm quen ba hàng mẫu (không chấm điểm) rồi rà hàng thật (Sư duyệt 13/12/2026).
   function joinSet(b) { b.textContent = joinWho ? b.dataset.ta : b.dataset.tq; }
   function joinWhoLoad(cb) {
     if (joinWho !== null) return cb();
@@ -72,7 +72,7 @@
   // Đăng nhập hay đăng xuất ở thẻ khác: hỏi lại máy chủ để nút góp sức đổi theo (không tải lại trang đang đọc).
   window.addEventListener("storage", function (ev) { if (ev.key === "dpt-auth" && joinWho !== null) { joinWho = null; joinWhoLoad(function () {}); } });
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/guide/"; a.title = "Từng bước: đăng ký, làm bài thử, rà một hàng"; return a; }
+  function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/guide/"; a.title = "Từng bước: đăng ký, làm quen, rà một hàng"; return a; }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
 
   // 1. Ghi chú đầu trang
@@ -128,7 +128,7 @@
       }
       if (flag) {   // đoạn cần xem: mời rà ngay tại chỗ
         var jr = el("div", "join-row");
-        jr.appendChild(joinBtn("join-mini", "Tôi muốn rà đoạn này", "Làm bài thử để rà đoạn này", "row")); c3.appendChild(jr);
+        jr.appendChild(joinBtn("join-mini", "Tôi muốn rà đoạn này", "Tôi muốn rà đoạn này", "row")); c3.appendChild(jr);
       }
       c3.classList.add(ok ? "st-ok" : flag ? "st-flag" : "st-n");
       if (ok || flag) [pis[j], vi].forEach(function (p) { p.classList.add(ok ? "st-k-row" : "st-w-row"); });
@@ -158,8 +158,8 @@
     // Cuối bài: khung mời tham gia.
     var endc = el("section", "join-end"); endc.id = "tham-gia";
     endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
-    endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Rà kinh cần qua bài thử trước: 10 hàng, đúng từ 8 hàng trở lên. Làm ngay trên trình duyệt, không cần mật khẩu."));
-    var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Làm bài thử để tham gia", "end"));
+    endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Người mới làm quen ba hàng mẫu, không chấm điểm, rồi rà hàng thật. Làm ngay trên trình duyệt, không cần mật khẩu."));
+    var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Góp sức rà soát bài này", "end"));
     /* thư mời tạm ẩn 11/12/2026; bật lại: var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/invitation/"; jrow.appendChild(rl); */ jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
     cols.insertAdjacentElement("afterend", endc);
     if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
