@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Lệnh triển khai (Cloudflare Workers Builds chạy "npm run deploy" mỗi khi main đổi):
 #  1. áp lược đồ D1 mới (nếu có); 2. đưa Worker lên; 3. nạp hàng việc từ các trang /dpt/ hiện có.
-# Bước 3 chạy lại được: hàng đã có giữ nguyên (ON CONFLICT DO NOTHING), chỉ thêm hàng của bài mới nạp.
+# Bước 3 chạy lại được và chỉ ghi phần đổi: thêm hàng mới; hàng còn open chỉ sửa khi dữ liệu máy khác thật
+# (tools/dpt_tasks.py). Không đổi gì thì ghi 0 dòng, không ăn vào hạn mức ghi mỗi ngày của D1.
 set -eu
 npx wrangler d1 migrations apply dpt --remote
 npx wrangler deploy
