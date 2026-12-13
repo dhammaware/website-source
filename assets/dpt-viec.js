@@ -29,7 +29,7 @@
       // xem cả bài
       v_h: 'Đang xem việc của riêng quý vị', v_sub: (n) => `${n} hàng quý vị đã làm, tô nền`, prev: '◀ Hàng trước của tôi', next: 'Hàng sau của tôi ▶',
       only: 'Chỉ hiện hàng của tôi', to_list: '← Về danh sách việc của tôi', open_page: 'Mở trang kinh', c1: 'Pāli', c2: 'Việt · bản dịch Hòa thượng Thích Minh Châu',
-      c3: 'Bản của tôi', mine: (s) => 'Bạn đã làm · ' + s, nope: '—', loading: 'Đang mở bài…', v_err: 'Chưa mở được bài này.',
+      c3: 'Bản của tôi', mine: (s) => 'Quý vị đã làm · ' + s, nope: '—', loading: 'Đang mở bài…', v_err: 'Chưa mở được bài này. Xin quý vị thử lại.',
       // báo cáo
       r_h: 'Báo cáo người góp sức · DhammaPāṭha', r_per: (a, b) => `${a} đến ${b}`, r_all: 'từ lúc bắt đầu', r_made: (d) => `lập ngày ${d}`,
       r_by_k: 'Theo loại việc', r_by_s: 'Theo bài', r_ch: 'Các chữ đã sửa', r_sutta: 'Bài', r_row: 'Hàng', r_done: 'Hàng đã làm', r_wait: 'Chờ', r_last: 'Lần cuối',
@@ -52,7 +52,7 @@
       note_ret: 'Checker note: ', trunc: (n) => `Showing the latest ${n} items; totals above are complete.`, err: 'Could not load the list. Please try again.',
       v_h: 'Viewing only your own work', v_sub: (n) => `${n} rows you did, shaded`, prev: '◀ My previous row', next: 'My next row ▶',
       only: 'Show only my rows', to_list: '← Back to my list', open_page: 'Open the sutta page', c1: 'Pāli', c2: 'Vietnamese · translation by Ven. Thích Minh Châu',
-      c3: 'My version', mine: (s) => 'You did this · ' + s, nope: '—', loading: 'Opening the sutta…', v_err: 'Could not open this sutta.',
+      c3: 'My version', mine: (s) => 'You did this · ' + s, nope: '—', loading: 'Opening the sutta…', v_err: 'Could not open this sutta. Please try again.',
       r_h: 'Contributor report · DhammaPāṭha', r_per: (a, b) => `${a} to ${b}`, r_all: 'since the start', r_made: (d) => `made on ${d}`,
       r_by_k: 'By kind of work', r_by_s: 'By sutta', r_ch: 'Words you changed', r_sutta: 'Sutta', r_row: 'Row', r_done: 'Rows done', r_wait: 'Waiting', r_last: 'Last time',
       r_chg: 'Machine → you', r_res: 'Result', r_day: 'Date', print: 'Print or save as PDF', r_back: '← Back to the list', r_more: (n) => `… ${n} more lines`,

@@ -83,7 +83,7 @@
   "steps": [
    [
     "Đọc cột 3, bản máy",
-    "Đây là việc của bạn."
+    "Đây là việc của quý vị."
    ],
    [
     "Đối chiếu cột 1, Pāli",
