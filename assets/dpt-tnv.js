@@ -404,7 +404,7 @@
     const now = Date.now(), H = 3600e3;
     if (path === '/me') {
       const users = { trial: { name: 'Maggadassana', status: 'trial', role: 'ra_soat' }, tnv: { name: 'Tịnh Minh', status: 'active', role: 'ra_soat' }, quantri: { name: 'Quản trị', status: 'active', role: 'quan_tri' } };
-      return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'microsoft', 'yahoo'] : [] });
+      return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'yahoo', 'facebook'] : [] });
     }
     if (path === '/email-check') return ok({ nhan_thu: !/khong-co|\.invalid$/.test(b.domain) });
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
@@ -813,7 +813,7 @@
   });
   $('f-quiz').addEventListener('submit', async (ev) => {
     ev.preventDefault(); qSave();
-    if (Q.i < Q.items.length - 1) { Q.i++; renderQuiz(); window.scrollTo({ top: $('v-quiz').offsetTop, behavior: 'smooth' }); return; }
+    if (Q.i < Q.items.length - 1) { Q.i++; renderQuiz(); $('v-quiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }   // chừa chỗ cho đầu trang dính (scroll-padding-top)
     const answers = {}; Q.items.forEach((x) => { if (Q.ans[x.id]) answers[x.id] = Q.ans[x.id]; });
     try {
       const d = await api('/quiz/finish', { answers });

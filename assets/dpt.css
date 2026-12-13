@@ -392,7 +392,7 @@ a[href="/dpt/guide/"]:focus-visible,a[href="/dpt/guide/steps/"]:focus-visible{ou
 .intro-legend-en{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
 .intro-en{color:inherit}
 .intro-body [lang="en"]{font-style:normal}
-.dpt-i{display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid var(--muted);border-radius:50%;font:600 11px/1 var(--ui);color:var(--muted);cursor:help;position:relative;vertical-align:middle;margin-left:6px;background:var(--surface)}
+.dpt-i{display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid var(--muted);border-radius:50%;font:600 11px/1 var(--ui);color:var(--muted);cursor:help;position:relative;vertical-align:middle;margin-left:6px;background:transparent}
 .dpt-i:hover,.dpt-i:focus,.dpt-i.on{border-color:var(--brand);color:var(--brand)}
 .dpt-i .dpt-tip{display:none;position:absolute;z-index:5;left:50%;top:24px;transform:translateX(-50%);width:260px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.18);font:400 13px/1.5 var(--ui);text-align:left;font-weight:400}
 .dpt-i .dpt-tip>span{display:block}
