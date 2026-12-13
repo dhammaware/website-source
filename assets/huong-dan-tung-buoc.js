@@ -33,7 +33,7 @@
    ],
    [
     "Bấm \"Bắt đầu\"",
-    "Trang sẽ đưa sang một bài thử ngắn."
+    "Trang sẽ đưa sang ba hàng mẫu để làm quen."
    ]
   ],
   "dk": {

@@ -84,7 +84,8 @@ export function shouldPauseGop(recent) {
   const w = recent.slice(0, TD_LIMITS.pauseWindow);
   return w.filter(Boolean).length / TD_LIMITS.pauseWindow < TD_LIMITS.pauseBelow;
 }
-export function canReviewDict(me) { return !!me && (me.role === 'quan_tri' || !!me.duyet_tu_dien); }
+// Người đang ở giai đoạn mới chưa được duyệt từ điển, kể cả khi quyền đã giao từ trước.
+export function canReviewDict(me) { return !!me && !me.newcomer && (me.role === 'quan_tri' || !!me.duyet_tu_dien); }
 // Dòng từ điển hiện có buộc phải để Quản trị quyết không.
 export function needsAdmin(dictRow) {
   return !!dictRow && (LOCKED_STATES.includes(dictRow.trang_thai) || dictRow.nguon === 'su');

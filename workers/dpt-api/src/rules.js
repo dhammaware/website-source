@@ -12,16 +12,17 @@ export const VN_OFFSET_MS = 7 * 3600000; // ngày tính theo giờ Việt Nam
 export const LIMITS = {
   loginTokenTtlMs: 15 * 60000,      // link đăng nhập: 15 phút, dùng một lần
   signupTokenTtlMs: 30 * 60000,     // giữ danh tính hãng đã xác minh trong lúc điền tên: 30 phút
-  moiTokenTtlMs: 7 * 24 * 3600000,  // nút "Làm bài thử" trong thư Mời vào việc: 7 ngày, dùng một lần
+  moiTokenTtlMs: 7 * 24 * 3600000,  // nút "Vào làm quen" trong thư Mời vào việc: 7 ngày, dùng một lần
   sessionTtlMs: 30 * DAY_MS,        // phiên đăng nhập 30 ngày, gia hạn khi đang dùng
   sessionRefreshMs: DAY_MS,         // gia hạn tối đa một lần mỗi ngày
   inviteTtlMs: 7 * DAY_MS,          // liên kết mời hết hạn sau 7 ngày
   claimTtlMs: 30 * 60000,           // giữ một việc 30 phút, quá hạn thì tự nhả
   inviteQuotaReviewer: 3,           // người kiểm duyệt mời tối đa 3 người
   inviteReleaseKept: 30,            // người được mời có 30 việc được giữ thì trả lại một suất mời
-  quizSize: 10, quizPass: 8,        // bài thử 10 việc, đạt từ 8
-  quizRetryMs: DAY_MS, quizMaxTries: 3,
-  pauseWindow: 20, pauseBelow: 0.6, // 20 việc gần nhất được giữ dưới 60% thì tạm dừng
+  newWindow: 10, newKept: 8,        // người mới: trong 10 hàng được xem gần nhất giữ từ 8 thì hết giai đoạn mới
+  newPendingMax: 10,                // người mới: tối đa 10 hàng đang chờ xem
+  newDoubtEvery: 3,                 // người mới: cứ 3 hàng thì 1 hàng máy còn nghi (thường phải sửa)
+  pauseWindow: 20, pauseBelow: 0.6, // 20 việc gần nhất được giữ dưới 60% thì trở lại giai đoạn mới
   sameIpSignupsPerDay: 3,           // từ 3 tài khoản mới cùng một IP trong một ngày thì báo
   lockedInviteesPause: 2,           // người mời có từ 2 người được mời bị khoá thì tạm dừng
   loginMailsPerHourEmail: 5, loginMailsPerHourIp: 20, registerPerHourIp: 10,
@@ -78,7 +79,7 @@ export function k16(decided, now) {
   return { kept: kept.length, decided: total, accuracy, weeks: weeks.size, spanWeeks, eligible };
 }
 
-// 20 việc gần nhất được giữ dưới 60% thì mời làm lại bài thử (không tạm dừng; Sư 05/12/2026). `recent` là kết quả mới nhất trước (true = giữ).
+// 20 việc gần nhất được giữ dưới 60% thì trở lại giai đoạn mới (không khoá, không thi lại; Sư 13/12/2026). `recent` là kết quả mới nhất trước (true = giữ).
 export function shouldPause(recent) {
   if (recent.length < LIMITS.pauseWindow) return false;
   const w = recent.slice(0, LIMITS.pauseWindow);
@@ -93,13 +94,15 @@ export function canInvite(role, phase) {
 }
 export function selfSignupOpen(phase) { return phase === 'D'; }
 
-export function canReview(role) { return role === 'kiem_duyet' || role === 'quan_tri'; }
+// Người đang ở giai đoạn mới chưa được kiểm bài (và chưa duyệt từ điển, chưa mời người).
+export function canReview(role, newcomer) { return !newcomer && (role === 'kiem_duyet' || role === 'quan_tri'); }
 
-// Chấm bài thử: `items` [{id, answer}], `answers` {id: 'keep'|'change'}.
-export function gradeQuiz(items, answers) {
-  let score = 0;
-  for (const it of items) if (answers && answers[it.id] === it.answer) score++;
-  return { score, passed: score >= LIMITS.quizPass };
+// Giai đoạn mới: `recent` là kết quả đã xét từ lúc vào giai đoạn này, mới nhất trước (true = giữ).
+// seen/kept tính trên tối đa 10 hàng gần nhất; done: đủ 10 hàng được xem và giữ từ 8.
+export function newcomerState(recent) {
+  const w = recent.slice(0, LIMITS.newWindow);
+  const kept = w.filter(Boolean).length;
+  return { seen: w.length, kept, done: w.length >= LIMITS.newWindow && kept >= LIMITS.newKept };
 }
 
 // ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
