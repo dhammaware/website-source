@@ -51,9 +51,9 @@
  {
   "id": "mot-hang",
   "title": "Rà một hàng",
-  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261206c",
+  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261213h",
   "w": 400,
-  "h": 2023.078125,
+  "h": 2147,
   "boxes": [
    [
     9,
@@ -71,11 +71,11 @@
     19,
     1078.1,
     362,
-    305.2
+    325.2
    ],
    [
     19,
-    1912.1,
+    2036,
     362,
     36
    ]
@@ -99,9 +99,9 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261206c",
+   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261213h",
    "w": 1060,
-   "h": 1295.328125,
+   "h": 1459.40625,
    "boxes": [
     [
      367.7,
@@ -119,11 +119,11 @@
      19,
      582.5,
      1022,
-     229.1
+     325.2
     ],
     [
      19,
-     1246.3,
+     1410.4,
      180.5,
      36
     ]
