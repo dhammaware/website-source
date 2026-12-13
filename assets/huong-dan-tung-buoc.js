@@ -9,35 +9,35 @@
  {
   "id": "tham-gia",
   "title": "Tham gia",
-  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261213e",
+  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261213f",
   "w": 400,
-  "h": 769,
+  "h": 793,
   "boxes": [
-   [58, 108.2, 260, 132],
-   [31, 317.2, 338, 59.2],
-   [31, 524.2, 338, 42],
-   [88, 631.2, 200, 44]
+   [58, 132.5, 260, 132],
+   [31, 341.5, 338, 59.2],
+   [31, 548.5, 338, 42],
+   [88, 655.5, 200, 44]
   ],
   "steps": [
    [
     "Bấm Google, Yahoo hoặc Facebook",
-    "Không phải điền gì trước. Đăng nhập là đồng ý Điều khoản và Chính sách."
+    "Trước đó không cần điền gì. Khi đăng nhập, quý vị đồng ý Điều khoản và Chính sách."
    ],
    [
     "Hoặc vào bằng Email",
-    "Chỉ khi không dùng ba tài khoản trên. Gõ email, rồi bấm nút trong thư."
+    "Dành cho ai không dùng ba tài khoản trên: gõ email, rồi bấm nút trong thư."
    ],
    [
     "Chọn tên hiển thị",
-    "Giữ tên gợi ý hoặc gõ pháp danh. Tên này hiện công khai."
+    "Giữ tên gợi ý cũng được, hoặc gõ pháp danh. Tên này hiện công khai."
    ],
    [
     "Bấm \"Bắt đầu\"",
-    "Trang đưa sang bài thử."
+    "Trang sẽ đưa sang một bài thử ngắn."
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261213e",
+   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261213f",
    "w": 460,
    "h": 747,
    "boxes": [

@@ -48,7 +48,7 @@
   if (!main) return;
   // Tham gia từ trang kinh (13/12/2026, phương án A): nút dẫn thẳng tới /dpt/contribute/ kèm ?bai=, không mở khung tại
   // chỗ nữa. dpt-lien-he.js/.css vẫn nạp lúc rảnh, chỉ để gắn biểu tượng (i) cạnh nút.
-  var joinReady = false, joinWho = null, joinBtns = [], JV = "20261213e";
+  var joinReady = false, joinWho = null, joinBtns = [], JV = "20261213f";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
   function joinLoad(cb) {
     if (joinReady) return cb();
