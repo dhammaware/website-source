@@ -207,7 +207,7 @@
   }
 })();
 /* Xoay ngang điện thoại (05/12/2026): nạp sau khi ba cột đã dựng, không phải dựng lại trang kinh. */
-(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261205d"; document.body.appendChild(s); })();
+(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261213a"; document.body.appendChild(s); })();
 
 /* Lời dẫn đầu trang đọc (Sư duyệt mẫu 07/12/2026): biểu tượng (i) bấm để ghim, Esc hoặc chạm chỗ khác thì đóng;
    trình duyệt nhớ người đọc có thu gọn lời dẫn hay không (localStorage dpt-intro). */
