@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/dpt.css?v=20261213a">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261213e">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261213g">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261213a">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261206c">
 </head>
@@ -44,7 +44,7 @@
 </div>
 <h1 class="title" data-t="title">Người rà soát DhammaPāṭha</h1>
 <p class="tnv-who" id="who" hidden></p>
-<p class="tnv-small" id="guide-p"><a id="guide-link" href="/dpt/guide/" title="Từng bước: đăng ký, làm bài thử, rà một hàng" data-t="guide">Hướng dẫn sử dụng, từng bước</a></p>
+<p class="tnv-small" id="guide-p"><a id="guide-link" href="/dpt/guide/" title="Từng bước: đăng ký, làm quen, rà một hàng" data-t="guide">Hướng dẫn sử dụng, từng bước</a></p>
 <div class="notice" id="msg" role="status" aria-live="polite" hidden></div>
 
 <!-- Đang hỏi máy chủ; quá 15 giây hay lỗi thì báo mã ngắn kèm nút "Thử lại" -->
@@ -60,7 +60,7 @@
 <p data-t="entry_p">Xin mời chọn một nút dưới đây. Không cần mật khẩu.</p>
 <div class="tnv-oauth" data-oauth="login" hidden></div>
 <p class="tnv-consent"><span data-t="consent_a">Khi tiếp tục đăng nhập, quý vị đồng ý với</span> <a href="/#privacy" target="_blank" rel="noopener" data-t="consent_link">Điều khoản &amp; Chính sách</a>.<button type="button" class="tnv-i" data-i="consent" aria-label="Hướng dẫn">i</button></p>
-<p class="tnv-small tnv-newbie" id="entry-new" data-t="entry_new">Với người mới, sau khi vào sẽ có một bài thử ngắn 10 hàng để làm quen; đúng từ 8 hàng thì được mời rà soát kinh.</p>
+<p class="tnv-small tnv-newbie" id="entry-new" data-t="entry_new">Với người mới, sau khi vào có ba hàng mẫu để làm quen, không chấm điểm, rồi đến hàng thật.</p>
 <div id="join-contact" data-lien-he-box hidden>
 <h3 data-t="contact_h">Chưa có lời mời</h3>
 <p class="tnv-small" data-t="contact_p">Hiện DhammaPāṭha nhận người góp sức qua lời mời. Quý vị muốn tham gia thì bấm Góp sức rà soát, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.</p>
@@ -105,58 +105,11 @@
 </form>
 </section>
 
-<!-- Bài thử rà soát (Sư duyệt mẫu 04/12/2026): cùng khung ba cột với việc thật, mỗi lần một hàng, có (i) ở mọi chỗ -->
-<section id="v-quiz" class="tnv-work" hidden>
-<div class="tnv-head"><h2><span data-t="quiz_h">Bài thử rà soát</span><button type="button" class="tnv-i" data-i="q_h" aria-label="Hướng dẫn">i</button></h2><span class="tnv-small" id="q-count"></span></div>
-<p class="tq-lead" data-t="quiz_p">Bài thử ngắn để làm quen việc rà soát bản dịch trước khi nhận kinh thật.</p>
-<ul class="tq-facts">
-<li data-t="q_f1">10 hàng đã có đáp án</li>
-<li data-t="q_f2">Đúng từ 8 hàng thì được rà soát kinh thật</li>
-<li data-t="q_f3">Chưa đạt thì làm lại sau 24 giờ, tối đa 3 lần</li>
-<li><span data-t="q_f4">Bài thử không gửi gì vào kho kinh</span><button type="button" class="tnv-i" data-i="q_priv" aria-label="Hướng dẫn">i</button></li>
-</ul>
-<details class="tq-ex" id="q-ex" open>
-<summary><span data-t="q_ex_h">Hai hàng mẫu đã làm sẵn</span><button type="button" class="tnv-i" data-i="q_ex" aria-label="Hướng dẫn">i</button></summary>
-<div class="tq-ex-in">
-<div><b class="k" data-t="q_ex_ok">Hàng đúng · chọn "Đồng ý bản máy"</b>
-<p class="tnv-text" lang="pi">Evaṁ me sutaṁ—</p>
-<p class="tnv-text" lang="vi">Như vầy tôi nghe.</p>
-<span data-t="q_ex_ok_t">Cột 3 giống cột 2, không có chữ máy nghi, câu Việt dịch đúng câu Pāli của hàng này.</span></div>
-<div><b class="k" data-t="q_ex_fix">Hàng còn lỗi · chọn "Sửa bản máy"</b>
-<p class="tnv-text" lang="vi">… khi mang áo <span class="fq">Sanghati</span> (Tăng già lê), mang bát, mang y …</p>
-<span data-t="q_ex_fix_t">Cột 1 viết saṅghāṭi, nên sửa thành Saṅghāṭi. Chỉ sửa tên ấy, lời dịch của Hòa thượng giữ nguyên.</span></div>
-</div>
-</details>
-<p class="tnv-small tq-prog"><span data-t="q_prog">Tiến độ bài thử</span><button type="button" class="tnv-i" data-i="q_dots" aria-label="Hướng dẫn">i</button></p>
-<ol class="tq-dots" id="q-dots"></ol>
-<div id="qtask" class="tnv-box">
-<div class="tnv-box-h"><span id="q-title"></span><span class="badge warn" data-t="q_tag">Thử</span></div>
-<p class="tnv-why" id="q-why" hidden><b data-t="q_why">Máy nghi chữ:</b> <span id="q-note"></span><button type="button" class="tnv-i" data-i="q_why" aria-label="Hướng dẫn">i</button></p>
-<div class="tnv-legend"><b data-t="lg_h">Chú giải màu</b><button type="button" class="tnv-i" data-i="lg" aria-label="Hướng dẫn">i</button><span><span class="lg r" data-t="lg_r">⚠ gạch sóng đỏ</span> <span data-t="lg_r_s">nghi lỗi, cần xem</span></span><span><span class="lg y" data-t="lg_y">nền vàng</span> <span data-t="lg_y_s">lưu ý, giữ nguyên</span></span><span><span class="lg g" data-t="lg_g">✓ nền xanh</span> <span data-t="lg_g_s">máy đã sửa</span></span></div>
-<div class="tnv-pair tnv-3">
-<div class="c1"><div class="col-h"><span class="num">1</span><span data-t="c1_h">Cột 1 · Pāli</span><span class="col-tag" data-t="tg1">Đối chiếu · chỉ đọc</span><button type="button" class="tnv-i" data-i="c1" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="pi" id="q-pali"></p><div class="col-ft" data-t="noedit">Không sửa</div></div>
-<div class="c2"><div class="col-h"><span class="num">2</span><span data-t="c2_h">Cột 2 · bản dịch HT Thích Minh Châu</span><span class="col-tag" data-t="tg2">Bản gốc · chỉ đọc</span><button type="button" class="tnv-i" data-i="c2" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="q-vi"></p><div class="col-ft" data-t="noedit">Không sửa</div></div>
-<div class="c3"><div class="col-h"><span class="num">3</span><span data-t="q_c3_h">Cột 3 · bản máy</span><span class="col-tag" data-t="tg3">✎ Việc cần làm</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="q-c3"></p><div class="col-ft" id="q-cnt"></div></div>
-</div>
-<form id="f-quiz">
-<fieldset class="tnv-choice"><legend><span class="num">3</span><span data-t="decide">Bản máy ở cột 3 đã đúng chưa?</span><button type="button" class="tnv-i" data-i="decide" aria-label="Hướng dẫn">i</button></legend>
-<div class="tnv-opts">
-<label class="tnv-opt"><input type="radio" name="decision" value="keep" required><span><b data-t="keep">Đồng ý bản máy</b><small data-t="keep_s">Cột 3 không còn lỗi chữ, đúng hàng</small></span><kbd>1</kbd></label>
-<label class="tnv-opt"><input type="radio" name="decision" value="change"><span><b data-t="change">Sửa bản máy</b><small data-t="change_s">Chỉ đổi từng chữ trong câu cột 3</small></span><kbd>2</kbd></label>
-</div>
-</fieldset>
-<div id="q-prop-wrap" hidden>
-<div class="tnv-editors" id="q-editors"></div>
-<p class="tnv-small" data-t="q_scope">Câu đã khoá. Chỉ đổi được cách viết của từng chữ.</p>
-</div>
-<div class="tnv-act"><button type="submit" class="btn" id="q-send" disabled></button><button type="button" class="btn btn-2" id="q-back"></button><button type="button" class="tnv-i" data-i="q_send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="q_keys">Phím 1, 2 để chọn · Ctrl+Enter để sang hàng sau</span></div>
-</form>
-</div>
-</section>
 <!-- Làm việc (giao diện 2.0, Sư duyệt mẫu 02/12/2026): tiến độ một dòng, hướng dẫn ba bước cho người mới, cặp câu là điểm nhấn -->
 <section id="v-work" class="tnv-work" hidden>
-<div class="tnv-head"><h2 data-t="work_h">Việc cần làm</h2><button type="button" class="btn btn-2 btn-s" id="practice-again" data-t="pr_again" hidden>Làm lại hàng tập</button></div>
+<div class="tnv-head"><h2 id="work-h">Việc cần làm</h2><button type="button" class="btn btn-2 btn-s" id="practice-again" data-t="pr_again" hidden>Làm lại hàng tập</button></div>
 <p class="tnv-prog" id="stats"></p>
+<div id="task-wait" class="tnv-card tnv-empty" role="status" hidden><p><span id="wait-text"></span><button type="button" class="tnv-i" data-i="wait" aria-label="Hướng dẫn">i</button></p></div>
 <!-- Bài đang làm (Sư chọn 02/12/2026, 07:44): thanh tiến độ, "Tiếp tục từ hàng …", các bài đã làm. Chữ từ máy chủ đưa vào bằng textContent -->
 <div class="tnv-cur" id="cur" hidden>
 <div class="tnv-cur-top">
@@ -258,7 +211,7 @@
 <h2 data-t="rev_h">Kiểm lượt hai</h2>
 <div id="rev-empty" hidden><p data-t="no_rev">Không còn bản nào chờ kiểm.</p></div>
 <div id="rev" hidden>
-<p class="tnv-meta"><a id="r-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="r-row"></span> · <span id="r-kind"></span></p>
+<p class="tnv-meta"><a id="r-link" href="/dpt/"></a> · <span data-t="row">hàng</span> <span id="r-row"></span> · <span id="r-kind"></span> <span id="r-new" hidden><span class="badge" data-t="newc_tag">người mới</span><button type="button" class="tnv-i" data-i="newrev" aria-label="Hướng dẫn">i</button></span></p>
 <div class="tnv-pair">
 <div><div class="col-h">Pāli</div><p class="tnv-text" lang="pi" id="r-pali"></p></div>
 <div><div class="col-h" data-t="viet">Việt · bản dịch Hòa thượng Thích Minh Châu</div><p class="tnv-text" lang="vi" id="r-vi"></p></div>
@@ -276,7 +229,7 @@
 <!-- Mời người -->
 <section id="v-invite" class="tnv-card" hidden>
 <h2 data-t="inv_h">Mời người cùng làm</h2>
-<p class="tnv-small" data-t="inv_p">Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người quý vị mời làm được ngay.</p>
+<p class="tnv-small" data-t="inv_p">Mỗi liên kết dùng một lần, hết hạn sau 7 ngày. Người quý vị mời làm quen ba hàng mẫu rồi rà hàng thật.</p>
 <button type="button" class="btn" id="mk-invite" data-t="inv_btn">Tạo liên kết mời</button>
 <p id="inv-link-wrap" hidden><input type="text" id="inv-link" readonly class="tnv-copy"> <button type="button" class="btn btn-2" id="inv-copy" data-t="copy">Chép</button></p>
 <ul id="inv-list" class="tnv-list"></ul>
@@ -324,7 +277,7 @@
 <p>Copyright © 2026 Ujudhammo.</p>
 </div></footer>
 <script src="/assets/dpt-word.js?v=20261208b" defer></script>
-<script src="/assets/dpt-tnv.js?v=20261213f" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261213g" defer></script>
 <script src="/assets/dpt-dong-y.js?v=20261213e" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261213c" defer></script>
 <script src="/assets/dpt-tu-dien.js?v=20261212b" defer></script>
