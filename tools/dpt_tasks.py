@@ -12,6 +12,10 @@ Các loại ghep_doan, thieu_viet, thieu_pali, ra_soat không còn dựng cho t�
 dành cho việc của Quản trị hay thử). Hàng đã có trong D1 mà đủ điều kiện chinh_ta thì đổi loại (chỉ khi còn ở trạng thái open).
 Trong cùng mức: theo thứ tự bộ kinh Sư đã chốt (Trường, Trung, Tăng Chi, Tương Ưng, Tiểu Bộ), rồi số bài, rồi thứ tự hàng.
 
+Tiết kiệm lượt ghi D1 (13/12/2026; gói miễn phí 100.000 dòng mỗi ngày, tính cả chỉ mục; mỗi lần đẩy main là một lần nạp):
+  - hàng đã có chỉ được UPDATE khi kind, priority, ease hoặc machine_note thật sự khác (nạp lại y nguyên: ghi 0 dòng);
+  - priority tính từ vị trí bài và số hàng, KHÔNG từ số đếm chạy qua mọi bài: một bài đổi thì bài khác không bị đánh số lại.
+
 Ghi ra một tệp SQL để nạp vào D1 (chạy lại được: hàng đã có thì giữ nguyên, không ghi đè việc đang làm):
   python3 tools/dpt_tasks.py > /tmp/dpt-tasks.sql
   cd workers/dpt-api && npx wrangler d1 execute dpt --remote --file /tmp/dpt-tasks.sql
@@ -33,6 +37,11 @@ KINDS = {
 SPELL = ("chinh_ta", 400, "Máy nghi có chữ viết chưa đúng ở hàng này (chữ gạch sóng ở cột 3).")
 SPELL_FIXED = ("chinh_ta", 350, "Máy đã sửa chữ ở hàng này (chữ tô xanh ở cột 3); xin xác nhận máy sửa đúng.")
 ROW = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>\s*<p class="para" lang="vi">(.*?)</p>\s*<p class="para"><span class="ph">([^<]*)</span></p>', re.S)
+
+# Cột máy được phép sửa ở hàng còn open. Chỉ sửa khi có cột khác thật (IS NOT so được cả NULL).
+REFRESH = ("kind", "priority", "ease", "machine_note")
+UPDATE_IF_CHANGED = ("UPDATE SET " + ", ".join(f"{c} = excluded.{c}" for c in REFRESH) + " WHERE tasks.status = 'open' AND ("
+                     + " OR ".join(f"tasks.{c} IS NOT excluded.{c}" for c in REFRESH) + ");")
 
 def plain(fragment):
     label = re.match(r'<span class="n">([^<]*)</span>', fragment)
@@ -74,8 +83,9 @@ def main(argv):
     groups = set(argv[argv.index("--groups") + 1].split(",")) if "--groups" in argv else \
              (set(re.findall(r"[a-z]+", gfile.read_text("utf-8").split("#")[0])) if gfile.exists() else None)
     pages = sorted((p.parent.name for p in (ROOT / "dpt").glob("*/index.html") if re.match(r"[a-z][a-z\-]*\d", p.parent.name)), key=sort_key)
-    out, n, seq = [], 0, 0
-    for name in pages:
+    out, n = [], 0
+    # pos đếm trên MỌI bài (trước khi lọc --only/--groups) để mở thêm bộ không làm đổi số của bài đã nạp.
+    for pos, name in enumerate(pages):
         if only and name not in only: continue
         if groups and not only and ORDER[sort_key(name)[0]] not in groups: continue
         h = (ROOT / "dpt" / name / "index.html").read_text("utf-8")
@@ -91,15 +101,15 @@ def main(argv):
             label_v, vi, lowv = plain(m.group(2))
             if label == "—": label = label_v
             if lowp or lowv: note += f" Có {max(lowp, lowv)} cụm máy chưa chắc ranh giới câu (gạch chấm trên trang)."
-            seq += 1
-            # updated_at = 0: đánh dấu hàng do máy nạp; priority cộng thêm phần thứ tự để giữ đúng thứ tự bộ kinh.
+            # updated_at = 0: đánh dấu hàng do máy nạp; priority trừ đi phần thứ tự (vị trí bài, số hàng) để giữ đúng
+            # thứ tự bộ kinh. Một bài có dưới 10.000 hàng.
+            priority = prio * 10**8 - (pos * 10**4 + row_no)
             ease = ease_of(m.group(2), pali or "", vi or "") if kind == "chinh_ta" else 0
             out.append(
                 "INSERT INTO tasks (sutta, row_no, row_label, kind, priority, ease, pali, vi, machine_note, status, updated_at) VALUES "
-                f"({q(name)}, {row_no}, {q(label)}, {q(kind)}, {prio * 100000 - seq}, {ease}, {q(pali or '—')}, {q(vi or '—')}, {q(note)}, 'open', 0) "
+                f"({q(name)}, {row_no}, {q(label)}, {q(kind)}, {priority}, {ease}, {q(pali or '—')}, {q(vi or '—')}, {q(note)}, 'open', 0) "
                 "ON CONFLICT (sutta, row_no) DO "
-                + ("UPDATE SET kind = excluded.kind, priority = excluded.priority, ease = excluded.ease, machine_note = excluded.machine_note WHERE tasks.status = 'open';"
-                   if kind == "chinh_ta" else "NOTHING;"))
+                + (UPDATE_IF_CHANGED if kind == "chinh_ta" else "NOTHING;"))
             n += 1
     sys.stdout.write("\n".join(out) + "\n")
     print(f"-- {n} việc từ {len(pages) if not only else len(only)} bài", file=sys.stderr)
