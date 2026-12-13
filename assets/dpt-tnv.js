@@ -41,10 +41,10 @@
       g3: 'Đổi chữ rồi bấm gửi; cột 3 đã đúng thì bấm "Đồng ý bản máy". Câu lệch chỗ thì bấm số Pāli. Không chắc thì bấm "Để người khác xem".',
       pr: {
         again: 'Làm lại hàng tập', count: (i, n) => `Hàng tập ${i}/${n}.`, note: 'Hàng tập không gửi lên kho, không tính vào số liệu.',
-        steps: ['Chữ máy đã sửa', 'Một tên thiếu dấu', 'Thêm một tên Pāli'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
+        steps: ['Chữ máy đã sửa', 'Một tên thiếu dấu', 'Thêm một chữ Pāli'], tag: 'Tập', check: 'Kiểm tra', next: 'Sang hàng tập sau', go: 'Vào việc thật',
         done: 'Ba hàng làm quen đã xong, xin cảm ơn quý vị. Từ hàng sau là việc thật; bản gửi đi sẽ có người kiểm xem lại.',
         task: ['Ở cột 3, chữ tô xanh "Jīvaka" là chỗ máy đã sửa. Xin đối chiếu với cột 1 (jīvaka); thấy đúng thì bấm "Đồng ý bản máy".', 'Cột 3 có một chữ máy còn nghi (gạch sóng đỏ). Khung ngay dưới đã để sẵn chữ lấy từ cột 1: xin bấm chữ ấy để thay, rồi bấm "Kiểm tra".', 'Thêm một chữ máy nghi nữa. Xin đối chiếu cột 1, đổi chữ ở khung bên dưới rồi bấm "Kiểm tra".'],
-        why: ['Hàng tập: máy đã sửa một tên Pāli.', 'Hàng tập: máy nghi một tên Pāli thiếu dấu.', 'Hàng tập: máy nghi một tên Pāli viết sai.'],
+        why: ['Hàng tập: máy đã sửa một tên Pāli.', 'Hàng tập: máy nghi một tên Pāli thiếu dấu.', 'Hàng tập: máy nghi một chữ Pāli viết sai.'],
             },
       cur_h: 'Bài đang làm', cur_none: 'Chưa chọn bài. Máy đang đưa hàng cần xem theo thứ tự chung.', cur_change: 'Đổi bài',
       cur_go: (r) => `Tiếp tục từ hàng ${r}`, cur_done: 'Bài này đã có người làm hết các hàng.', cur_leg: (d, p, r, n, m) => [`Đã giữ ${d}`, `Chờ kiểm ${p}`, `Còn lại ${r}`, `Tổng ${n} hàng`, `Quý vị đã làm ${m}`],
@@ -150,6 +150,7 @@
       reg_sent: (e) => `Đã gửi thư tới ${e}. Xin mở thư và bấm nút "Vào làm quen". Nếu chưa thấy thư, quý vị xem giúp mục thư rác.`,
       start_btn: 'Bắt đầu', logged_start: 'Quý vị đã vào. Xin mời làm quen với ba hàng mẫu trước.',
       welcome_msg: 'Mời quý vị làm quen với ba hàng mẫu dưới đây. Không chấm điểm, không giới hạn số lần; bấm nhầm thì máy chỉ lại đúng chỗ.',
+      wait_again: 'Quý vị đang có 10 hàng chờ xem. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
       wait_msg: 'Quý vị đã gửi 10 hàng đầu tiên. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
       newc: (k, n) => `mới: ${k}/10 (đã xem ${n})`, newc_tag: 'người mới',
       logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.',
@@ -205,10 +206,10 @@
       g3: 'Change the word and send; if column 3 is right, tap "Agree with the machine". For a misplaced sentence, tap its Pāli number. Not sure? Choose "Leave for someone else".',
       pr: {
         again: 'Practice again', count: (i, n) => `Practice row ${i}/${n}.`, note: 'Practice rows are not sent or counted.',
-        steps: ['A word the machine fixed', 'A name missing its marks', 'One more Pāli name'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
+        steps: ['A word the machine fixed', 'A name missing its marks', 'One more Pāli word'], tag: 'Practice', check: 'Check', next: 'Next practice row', go: 'Start real work',
         done: 'The three practice rows are done, thank you. From the next row on it is real work, and a reviewer will look over what you send.',
         task: ['In column 3 the green word "Jīvaka" is one the machine has fixed. Please compare column 1 (jīvaka); if it looks right, tap "Agree with the machine".', 'Column 3 has a word the machine still doubts (red wavy line). The box below already offers the spelling from column 1: tap it to replace the word, then "Check".', 'One more doubted word. Please compare column 1, change it in the box below, then tap "Check".'],
-        why: ['Practice: the machine has fixed a Pāli name.', 'Practice: the machine suspects a Pāli name that lost its marks.', 'Practice: the machine suspects a misspelt Pāli name.'],
+        why: ['Practice: the machine has fixed a Pāli name.', 'Practice: the machine suspects a Pāli name that lost its marks.', 'Practice: the machine suspects a misspelt Pāli word.'],
             },
       cur_h: 'Current sutta', cur_none: 'No sutta chosen. The machine is giving rows that need checking, in the general order.', cur_change: 'Change sutta',
       cur_go: (r) => `Continue from row ${r}`, cur_done: 'Every row of this sutta has been taken.', cur_leg: (d, p, r, n, m) => [`Kept ${d}`, `Awaiting check ${p}`, `Left ${r}`, `${n} rows`, `You did ${m}`],
@@ -314,6 +315,7 @@
       reg_sent: (e) => `A message has been sent to ${e}. Please open it and press "Get started". If it is not there, kindly check the spam folder.`,
       start_btn: 'Start', logged_start: 'You are in. Three sample rows come first, to help you settle in.',
       welcome_msg: 'Here are three sample rows to help you settle in. There is no score and no limit; if a tap misses, the machine points to the place.',
+      wait_again: 'You have 10 rows waiting to be looked over. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
       wait_msg: 'You have sent your first 10 rows. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
       newc: (k, n) => `new: ${k}/10 (${n} seen)`, newc_tag: 'new contributor',
       logged: 'Signed in.', thanks: 'Sent. Thank you.',
@@ -1147,22 +1149,22 @@
       fb: {
         vi: { ok: 'Đúng. Tên Pāli trong bản dịch mất dấu; đối chiếu cột 1 (kammāsadhammaṁ) thì viết là "Kammāsadhamma". Chỉ đổi tên ấy, lời dịch còn lại giữ nguyên.',
               ok_skip: 'Không chắc thì để người khác xem là đúng cách. Ở đây theo cột 1 (kammāsadhammaṁ) thì "Kammasadhamma" viết là "Kammāsadhamma".',
-              no_keep: 'Quý vị xem lại chữ được gạch ở cột 3 giúp: "Kammasadhamma". Đối chiếu cột 1 (kammāsadhammaṁ), đổi chữ ấy ở khung bên dưới rồi bấm lại; thử bao nhiêu lần cũng được.',
+              no_keep: 'Quý vị xem lại chữ được gạch ở cột 3 giúp: "Kammasadhamma". Đối chiếu cột 1 (kammāsadhammaṁ), đổi chữ ấy ở khung sửa chữ rồi bấm lại; thử bao nhiêu lần cũng được.',
               no_fix: 'Chữ "Kammasadhamma" còn chưa đổi. Xin bấm gợi ý lấy từ cột 1, hoặc nhập "Kammāsadhamma" (có ā) rồi bấm "Dùng chữ này".' },
         en: { ok: 'Correct. The Pāli name lost its marks; column 1 (kammāsadhammaṁ) gives "Kammāsadhamma". Only that name changes; the rest of the translation stays.',
               ok_skip: 'When unsure, leaving it for someone else is right. Here column 1 (kammāsadhammaṁ) gives "Kammāsadhamma" for "Kammasadhamma".',
-              no_keep: 'Please look again at the underlined word in column 3: "Kammasadhamma". Compare column 1 (kammāsadhammaṁ), change it in the box below and tap again; you may try as often as you like.',
+              no_keep: 'Please look again at the underlined word in column 3: "Kammasadhamma". Compare column 1 (kammāsadhammaṁ), change it in the editing box and tap again; you may try as often as you like.',
               no_fix: '"Kammasadhamma" is not changed yet: tap the suggestion from column 1, or type "Kammāsadhamma" (with ā) and tap "Use".' } } },
     { sutta: 'mn10', row: '8.1', hot: 'Sanghati', page: { rows: [P2], at: 0 },
       check: (d, prop) => { const x = norm(prop); return d === 'keep' ? 'no_keep' : d === 'skip' ? 'ok_skip' : (/Saṅghāṭi/.test(x) && !/Sanghati/.test(x)) ? 'ok' : 'no_fix'; },
       fb: {
-        vi: { ok: 'Đúng. Tên Pāli trong bản dịch thiếu dấu; đối chiếu cột 1 (saṅghāṭi…) thì viết là "Saṅghāṭi". Chỉ đổi tên ấy, lời dịch còn lại giữ nguyên.',
+        vi: { ok: 'Đúng. Chữ Pāli trong bản dịch thiếu dấu; đối chiếu cột 1 (saṅghāṭi…) thì viết là "Saṅghāṭi". Chỉ đổi chữ ấy, lời dịch còn lại giữ nguyên.',
               ok_skip: 'Không chắc thì để người khác xem là đúng cách. Ở đây theo cột 1 (saṅghāṭi…) thì "Sanghati" viết là "Saṅghāṭi".',
-              no_keep: 'Quý vị xem lại chữ được gạch ở cột 3 giúp: "Sanghati". Đối chiếu cột 1 (saṅghāṭi…), đổi chữ ấy ở khung bên dưới rồi bấm lại; thử bao nhiêu lần cũng được.',
+              no_keep: 'Quý vị xem lại chữ được gạch ở cột 3 giúp: "Sanghati". Đối chiếu cột 1 (saṅghāṭi…), đổi chữ ấy ở khung sửa chữ rồi bấm lại; thử bao nhiêu lần cũng được.',
               no_fix: 'Chữ "Sanghati" còn chưa đổi. Xin bấm gợi ý lấy từ cột 1, hoặc nhập "Saṅghāṭi" (có ṅ, ā, ṭ) rồi bấm "Dùng chữ này".' },
-        en: { ok: 'Correct. The Pāli name lacks its diacritics; column 1 (saṅghāṭi…) gives "Saṅghāṭi". Only that name changes; the rest of the translation stays.',
+        en: { ok: 'Correct. The Pāli word lacks its diacritics; column 1 (saṅghāṭi…) gives "Saṅghāṭi". Only that word changes; the rest of the translation stays.',
               ok_skip: 'When unsure, leaving it for someone else is right. Here column 1 (saṅghāṭi…) gives "Saṅghāṭi" for "Sanghati".',
-              no_keep: 'Please look again at the underlined word in column 3: "Sanghati". Compare column 1 (saṅghāṭi…), change it in the box below and tap again; you may try as often as you like.',
+              no_keep: 'Please look again at the underlined word in column 3: "Sanghati". Compare column 1 (saṅghāṭi…), change it in the editing box and tap again; you may try as often as you like.',
               no_fix: '"Sanghati" is not changed yet: tap the suggestion from column 1, or type "Saṅghāṭi" (with ṅ, ā, ṭ) and tap "Use".' } } },
   ];
   PRACTICE.forEach((r) => {
@@ -1303,7 +1305,13 @@
     } catch (e) {
       if (e.message === 'welcome_required') { const i = await api('/me'); me = i.user; markAuth(me); return render(); }
       // Người mới đã gửi đủ 10 hàng đang chờ xem: hiện lời nhắn ở đúng chỗ của việc, không phải báo lỗi.
-      if (e.message === 'newcomer_wait') { current = null; setText($('wait-text'), L().wait_msg); return waiting(true); }
+      if (e.message === 'newcomer_wait') {
+        current = null;
+        // Lần đầu: "10 hàng đầu tiên"; đã từng có hàng được xem thì dùng câu cho các lần sau.
+        let again = false;
+        try { again = (await api('/stats')).reviewed > 0; } catch (err) { /* không đọc được thì giữ câu đầu */ }
+        setText($('wait-text'), again ? L().wait_again : L().wait_msg); return waiting(true);
+      }
       say(errText(e.message), e.message !== 'daily_cap');
     }
   }

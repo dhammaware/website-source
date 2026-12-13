@@ -684,7 +684,8 @@ async function myStats(env, me, now) {
   const today = await todayCount(env, me.id, now);
   const cap = dailyCap(kept);
   const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status = 'pending'").bind(me.id).first();
-  return json({ ok: true, kept, today, cap: cap === Infinity ? null : cap, pending: pending?.n || 0 });
+  const reviewed = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned')").bind(me.id).first();
+  return json({ ok: true, kept, today, cap: cap === Infinity ? null : cap, pending: pending?.n || 0, reviewed: reviewed?.n || 0 });
 }
 
 function taskView(t) {
