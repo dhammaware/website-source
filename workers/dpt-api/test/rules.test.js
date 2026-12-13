@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dailyCap, checkDisplayName, checkEmail, k16, shouldPause, canInvite, selfSignupOpen, gradeQuiz, vnDayStart, DAY_MS } from '../src/rules.js';
+import { dailyCap, checkDisplayName, checkEmail, k16, shouldPause, canInvite, selfSignupOpen, canReview, newcomerState, vnDayStart, DAY_MS } from '../src/rules.js';
 
 test('trần mỗi ngày 20 → 50 → không giới hạn', () => {
   assert.equal(dailyCap(0), 20); assert.equal(dailyCap(29), 20);
@@ -54,13 +54,17 @@ test('ai được mời theo giai đoạn', () => {
   assert.equal(selfSignupOpen('C'), false); assert.equal(selfSignupOpen('D'), true);
 });
 
-test('bài thử 8/10', () => {
-  const items = Array.from({ length: 10 }, (_, i) => ({ id: i, answer: i % 2 ? 'keep' : 'change' }));
-  const ans = Object.fromEntries(items.map(it => [it.id, it.answer]));
-  ans[0] = 'keep'; ans[1] = 'change';
-  assert.deepEqual(gradeQuiz(items, ans), { score: 8, passed: true });
-  ans[2] = 'keep';
-  assert.equal(gradeQuiz(items, ans).passed, false);
+test('giai đoạn mới: đủ 10 hàng được xem và giữ từ 8 thì hết', () => {
+  const t = (n) => Array(n).fill(true), f = (n) => Array(n).fill(false);
+  assert.deepEqual(newcomerState(t(9)), { seen: 9, kept: 9, done: false });        // chưa đủ 10 hàng được xem
+  assert.deepEqual(newcomerState([...f(2), ...t(8)]), { seen: 10, kept: 8, done: true });
+  assert.deepEqual(newcomerState([...f(3), ...t(7)]), { seen: 10, kept: 7, done: false });
+  assert.deepEqual(newcomerState([...t(10), ...f(10)]), { seen: 10, kept: 10, done: true });   // chỉ tính 10 hàng gần nhất
+});
+
+test('người ở giai đoạn mới chưa được kiểm bài', () => {
+  assert.equal(canReview('kiem_duyet'), true); assert.equal(canReview('kiem_duyet', 1), false);
+  assert.equal(canReview('ra_soat'), false);
 });
 
 test('ngày theo giờ Việt Nam', () => {
