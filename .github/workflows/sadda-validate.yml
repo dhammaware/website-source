@@ -6,7 +6,7 @@
 name: sadda-validate
 on:
   pull_request:
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", ".github/workflows/sadda-validate.yml"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", "assets/search-normalize.js", "tools/search_normalize.py", "tools/test_search_normalize.py", "tools/test-search-normalize.mjs", "data/search-normalize-cases.json", ".github/workflows/sadda-validate.yml"]
   push:
     branches: [main]
     paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "dpt/segments.json"]
@@ -30,3 +30,8 @@ jobs:
         run: |
           python3 tools/test_sadda_link_report.py
           python3 tools/sadda_link_report.py data/sadda
+      # Chuẩn hoá tìm không dấu (S1d): bản JS và bản Python phải cùng cho đúng các ca chung
+      - name: Kiểm thử chuẩn hoá tìm không dấu
+        run: |
+          python3 tools/test_search_normalize.py
+          node tools/test-search-normalize.mjs
