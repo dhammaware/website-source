@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/sadda/**", "tools/build_sadda.py"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/build_sadda.py", "tools/validate_sadda.py"]
 permissions:
   contents: write
 concurrency:
@@ -27,6 +27,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Kiểm lỗi dữ liệu trước khi đăng: có lỗi thì dừng, không dựng và không commit (Sư dặn 14/12/2026)
+      - name: Kiểm dữ liệu mục từ
+        run: |
+          python3 tools/test_validate_sadda.py
+          python3 tools/validate_sadda.py data/sadda
       - name: Dựng trang mục từ
         run: python3 tools/build_sadda.py data/sadda
       # Hỏi đáp tự cập nhật số mục từ và số liệu kho kinh (Sư dặn 01/12/2026: "Phải làm tự động")
