@@ -164,6 +164,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 
 - Cái gì cần thêm cho nhiều mục (cụm chủ đề, dạng biến cách trùng, bảng biến cách dùng chung) nằm ở TỆP RIÊNG ngoài `data/sadda/`, để thêm hay sửa không chạm mục đã duyệt: `data/sadda-shared-forms.json` (đã có), cụm chủ đề và bảng mẫu biến cách (sẽ thêm ở các PR sau; tên tệp chốt khi làm).
 - Số nét nghĩa 2–4 là mục tiêu cho mục MỚI; mục đã duyệt có 1 nét nghĩa không phải lỗi. Cấu tạo tách căn từ, tiền tố, hậu tố và câu giải thích cho người mới chỉ làm cho mục mới hoặc mục Sư chỉ định (nâng `version` của chính mục đó).
+- Liên kết kinh ba trạng thái (S1b): `python3 tools/sadda_link_report.py` đọc `dpt/segments.json` và báo từng câu kinh tầng canon là khớp, không rõ (bài có trong kho nhưng chưa nối được tới một câu: không khớp chữ, trang gộp có mã câu lặp, bộ kinh ngoài DN/MN/SN/AN) hoặc không thấy (mã bài không có trong kho; chỉ trạng thái này làm lượt kiểm hỏng). `sadda-validate.yml` chạy cùng công cụ kiểm lỗi. Chỉ đọc, không sửa mục nào.
 - Dạng biến cách dùng chung giữa hai mục chỉ nối ở tầng chỉ mục tra cứu (một dạng trỏ tới nhiều mục); không gộp nghĩa hai từ.
 
 ## Tìm kiếm toàn website (Sư giao và duyệt 06/12/2026)
