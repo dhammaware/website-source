@@ -41,8 +41,11 @@ def classify(ex, suttas):
     m = CODE.search(ref)
     if not m:
         o = OTHER.search(ref)
-        why = f"bộ kinh {o.group(1)} trình dựng chưa nhận (chỉ DN, MN, SN, AN)" if o else "ref_vi không có mã bài đọc được"
-        return "không rõ", why, None
+        if not o:
+            return "không rõ", "ref_vi không có mã bài đọc được", None
+        slug = o.group(0).lower().replace(" ", "")
+        have = "có" if slug in suttas else "không có"
+        return "không rõ", f"bộ kinh {o.group(1)} trình dựng chưa nhận (chỉ DN, MN, SN, AN); bài {slug} {have} trong kho", None
     slug = slug_of(m.group(0), suttas)
     if not slug:
         return "không thấy", f"bài {m.group(0)} không có trong dpt/segments.json", None
