@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
+import { sha256 } from '../src/lib.js';
 
 const BASE = 'http://oidc.test';
 const b64u = (b) => Buffer.from(b).toString('base64url');
@@ -21,19 +22,21 @@ test('đăng nhập hãng lần đầu: thẻ tạm không ghi email của hãng
   t.mock.method(globalThis, 'fetch', async (url) => Response.json(
     String(url).endsWith('/jwks') ? { keys: [jwk] } : { id_token: `${head}.${body}.${sig}` }));
 
+  const bind = 'b'.repeat(43), bindHash = await sha256(bind);   // cookie tạm của lượt đăng nhập và bản băm D1 giữ
   const writes = [];
   const DB = { prepare: (sql) => {
     let args = [];
     const stmt = {
       bind: (...a) => { args = a; return stmt; },
-      first: async () => (sql.startsWith('DELETE FROM oauth_states') ? { nonce: 'n1', verifier: 'v', intent: 'login' } : null),
+      first: async () => (sql.startsWith('DELETE FROM oauth_states') ? { nonce: 'n1', verifier: 'v', intent: 'login', bind_hash: bindHash } : null),
       run: async () => { writes.push({ sql, args }); return {}; },
       all: async () => ({ results: [] }),
     };
     return stmt;
   } };
   const env = { DB, SITE_ORIGIN: 'https://dhammaware.org', RATE_PEPPER: 'p', PHASE: 'D', DEV_MODE: '1', OIDC_DEV_BASE: BASE };
-  const r = await worker.fetch(new Request('https://dhammaware.org/api/dpt/oauth/callback/dev?code=c&state=' + 'x'.repeat(43)), env, {});
+  const r = await worker.fetch(new Request('https://dhammaware.org/api/dpt/oauth/callback/dev?code=c&state=' + 'x'.repeat(43),
+    { headers: { Cookie: '__Host-dpt-oauth=' + bind } }), env, {});
   assert.match(r.headers.get('Location'), /\/dpt\/contribute\/#s=/);
   const insert = writes.find((w) => w.sql.includes('INSERT INTO signup_tokens'));
   assert.ok(insert);

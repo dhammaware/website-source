@@ -6,7 +6,7 @@
 // xác nhận bản sửa của mình; chỉ đính chính đã chấp nhận mới công khai; không ghi dữ liệu cá nhân ra nhật ký.
 
 import {
-  randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, sessionCookie,
+  randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, readNamedCookie, sessionCookie, oauthBindCookie, OAUTH_BIND_COOKIE,
   clientIp, rateLimit, verifyTurnstile, sendMail, mailHtml, clip,
 } from './lib.js';
 import { checkDomain, domainTakesMail } from './email-mien.js';
@@ -514,7 +514,8 @@ async function oauthStart(request, env, body, now, phase) {
     }
     extra.display_name = n.name;
   }
-  return json({ ok: true, url: await startAuth(env, provider, extra, now) });
+  const started = await startAuth(env, provider, extra, now);
+  return json({ ok: true, url: started.url }, 200, { 'Set-Cookie': oauthBindCookie(started.bind) });
 }
 
 function backToPage(env, err, cookie) {
@@ -534,17 +535,23 @@ async function startSession(env, volunteerId, now) {
 // Đây là trang trình duyệt mở thẳng (không phải lời gọi từ mã), nên lỗi nào cũng đưa về trang /dpt/contribute/
 // kèm mã lỗi để trang báo bằng tiếng Việt hoặc Anh, không để người dùng thấy màn hình JSON.
 async function oauthCallback(request, env, url, provider, now, phase) {
+  let res;
   try {
-    return await oauthFinish(request, env, url, provider, now, phase);
+    res = await oauthFinish(request, env, url, provider, now, phase);
   } catch (e) {
-    return backToPage(env, e instanceof HttpError ? e.code : logError(e));
+    res = backToPage(env, e instanceof HttpError ? e.code : logError(e));
   }
+  // Cookie tạm đã hết việc: xoá ngay, dù đăng nhập thành công hay lỗi. Response.redirect có tiêu đề không sửa được nên dựng lại.
+  const headers = new Headers(res.headers);
+  headers.append('Set-Cookie', oauthBindCookie('', 0));
+  return new Response(null, { status: res.status, headers });
 }
 
 async function oauthFinish(request, env, url, provider, now, phase) {
   // Người dùng bấm "Huỷ" ở trang của hãng: quay về, không báo lỗi to.
   if (url.searchParams.get('error')) return backToPage(env, 'huy');
-  const r = await finishAuth(env, provider, url.searchParams.get('code'), url.searchParams.get('state'), now);
+  const r = await finishAuth(env, provider, url.searchParams.get('code'), url.searchParams.get('state'),
+    readNamedCookie(request, OAUTH_BIND_COOKIE), now);
   const linkIdentity = (vid) => env.DB.prepare(
     'INSERT OR IGNORE INTO identities (id_hash, provider, volunteer_id, created_at, last_used_at) VALUES (?, ?, ?, ?, ?)')
     .bind(r.idHash, provider, vid, now, now);
