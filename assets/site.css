@@ -497,7 +497,7 @@ nav.main{margin-right:auto}
 /* Chân trang kiểu thư GitHub (Sư duyệt hướng 23/11/2026): canh giữa, chữ mờ, biểu tượng nhỏ nét mảnh */
 footer{text-align:center;background:var(--bg);background:color-mix(in srgb,var(--ink) 3.5%,var(--bg))}
 .f-mark{width:160px;height:30px;margin:0 auto;background:var(--muted);opacity:.6;-webkit-mask:url(dhammaware-wordmark-mask.svg) center/contain no-repeat;mask:url(dhammaware-wordmark-mask.svg) center/contain no-repeat}
-.f-tag{font-family:var(--read);font-size:1.35rem;line-height:1.35;color:var(--muted);font-weight:400;max-width:640px;margin:14px auto 22px}
+.f-tag{font-family:var(--read);font-size:1.35rem;line-height:1.35;color:var(--muted);font-weight:400;max-width:780px;margin:14px auto 22px;text-wrap:balance}
 .f-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.88rem;margin:0 auto 22px;max-width:560px}
 .f-links a{color:var(--muted);text-decoration:none}.f-links a:hover{color:var(--ink);text-decoration:underline}
 .f-links .fl{white-space:nowrap}.f-links i{font-style:normal;color:var(--muted);opacity:.45;font-size:.7rem;margin:0 10px 0 0}

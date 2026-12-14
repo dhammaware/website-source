@@ -18,6 +18,14 @@
     document.head.appendChild(s);
   } catch (e) {}
 })();
+/* Chân trang dùng chung (Bước 1B, 14/12/2026): thay nội dung footer.foot tĩnh bằng chân trang chung; HTML tĩnh là dự phòng khi tắt JavaScript. */
+(function () {
+  try {
+    if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261214d";
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
 /* Hai nút của trang chủ trên mọi trang con (Sư dặn 05/12/2026): cỡ chữ, phông (Aa) và giao diện (bảng màu).
    Dùng chung khoá dw-zoom, dw-font, dw-skin với trang chủ; trang chủ có nút riêng trong app.js. */
 (function () {

@@ -1845,21 +1845,8 @@ function render(keepScroll){
   if(cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, cur.offsetLeft + cur.offsetWidth - nv.clientWidth + 48);
   $("#app").innerHTML = fn();
   document.title = TITLES(h);
-  const FI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const fic = [
-    ["#about", "DhammaWare", FI('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 3.5v6.7M12 13.8v6.7M3.5 12h6.7M13.8 12h6.7M6 6l4.7 4.7M13.3 13.3 18 18M18 6l-4.7 4.7M10.7 13.3 6 18"/>')],
-    ["#dhammapatha", "DhammaPāṭha", FI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>')],
-    ["#dhammasadda", "DhammaSadda", FI('<circle cx="9.5" cy="15" r="4.5"/><path d="M14 8v11.5"/><path d="M14 8c1.5-3.5 5.5-3.8 6.5-.8"/><circle cx="20.6" cy="9" r="1.3" fill="currentColor"/>')],
-    ["#software", "DhammaKey", FI('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.5 15v-3.6a1.6 1.6 0 0 1 3.2 0V15M11.7 11.4a1.6 1.6 0 0 1 3.2 0V15"/><circle cx="11.7" cy="17.6" r=".5" fill="currentColor"/>')],
-    ["mailto:contact@dhammaware.org", "contact@dhammaware.org", FI('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>')],
-    [S.github || "#", "GitHub", FI('<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>')]
-  ];
-  $("#foot").innerHTML = `
-    <div class="f-mark" aria-hidden="true"></div>
-    <p class="f-tag">${esc(t.foot.tag)}</p>
-    <nav class="f-links" aria-label="Footer">${[[PAGE_OF("about"), t.nav.about], [PAGE_OF("faq"), t.nav.faq], ["#feedback", t.sub["feedback"]], ["#privacy", t.legalShort], ["#software", t.nav.download], ["/dpt/contribute/", t.contribLogin]].map(([h, n], i) => `<span class="fl">${i ? '<i aria-hidden="true">•</i>' : ""}<a href="${h}">${esc(n)}</a></span>`).join("")}</nav>
-    <div class="f-icons">${fic.map(([h, n, svg]) => `<a href="${esc(h)}" title="${esc(n)}" aria-label="${esc(n)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${svg}</a>`).join("")}</div>
-    <div class="f-fine">Copyright © 2026 Ujudhammo</div>`;
+  // Chân trang dùng chung với các trang con (assets/dw-footer.js): một nguồn chữ và liên kết.
+  $("#foot").innerHTML = window.dwFooter.html("full", lang, true);
   sadWod(); dptStats();
   const pt = $("#ptabs");
   if(pt) pt.addEventListener("click", e => { const b = e.target.closest("[data-os]"); if(!b) return; storeOS = b.dataset.os; render(true); });
