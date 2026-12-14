@@ -384,8 +384,9 @@ a[href="/dpt/guide/"]:focus-visible,a[href="/dpt/guide/steps/"]:focus-visible{ou
 .intro-legend .intro-wide{grid-column:1/-1}
 .intro-sw{flex:none;min-width:84px;text-align:center;font-family:var(--font);padding:1px 8px;border-radius:4px}
 .intro-sw.intro-y{background:var(--hl,#FFF0B3)}
-.intro-sw.intro-r{background:var(--red,#FFE1DC);border-bottom:2px dotted var(--err,#CF222E)}
-.intro-sw.intro-g{background:var(--grn,#DAFBE1);border-bottom:2px solid var(--ok)}
+/* Ô mẫu dùng đúng nền của chữ thật (.orig, .fx) để đọc được ở mọi giao diện; không dùng màu sáng cố định (chữ trắng trên nền nhạt ở giao diện Tối). */
+.intro-sw.intro-r{background:rgba(207,34,46,.14);border-bottom:2px dotted var(--err,#CF222E)}
+.intro-sw.intro-g{background:var(--ok-bg);border-bottom:2px solid var(--ok)}
 .intro-sw.intro-q{border-bottom:2px wavy var(--err,#CF222E)}
 .intro-sw.intro-nigg{background:transparent}
 .intro-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
