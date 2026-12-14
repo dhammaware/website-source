@@ -121,6 +121,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Nạp kinh: máy lấy sẵn từ API/kho của nguồn rồi dựng trang tĩnh; trang KHÔNG gọi API của nguồn khi người đọc mở (Sư chốt 25/11/2026).
 - AI cho hàng "cần xem" (Sư cho phép 25/11/2026, có kiểm duyệt): chạy tay workflow `dpt-ai-de-nghi.yml` (khoá ở GitHub Secrets). AI phải nêu lý do và bằng chứng cho từng cặp; kết quả là danh sách đề nghị (tệp tải về, không commit), chờ duyệt. Chỉ đề nghị đã duyệt mới được áp vào trang.
 - Sau mỗi lần dựng lại trang DPT: chạy `python3 tools/build_dpt_stats.py` và đổi số `?v=` của `dpt.css`/`dpt.js`.
+- Sau mỗi lần dựng lại trang DPT cũng chạy `python3 tools/build_dpt_segments.py` (ghi `dpt/segments.json`: mã câu Pāli của từng bài, đọc từ chính các trang đã dựng; trang gộp nhiều kinh như `an1.11-20` có cờ `dup` vì mã câu lặp lại; `dpt-nap-kinh.yml` đã chạy sẵn). Dùng để kiểm liên kết mục từ DhammaSadda sang câu kinh. Kiểm thử: `python3 tools/test_build_dpt_segments.py`.
 
 ## DhammaPāṭha: nạp mọi bộ (Sư giao 30/11/2026; doc `dhammapatha-thuat-toan-ghep-doan-1.5`)
 - Phạm vi (Sư chốt 30/11/2026, 06:59: "Chúng ta chỉ xử lý lỗi kinh từ nguồn của hòa thượng Thích Minh Châu mà thôi"): CHỈ bản dịch HT Thích Minh Châu trên SuttaCentral, 3.398 bài: Trường Bộ 34, Trung Bộ 152, Tương Ưng 1.805, Tăng Chi 1.395, Tiểu Bộ 12 (Tiểu Tụng 9, Kinh Tập 3). Bản của người dịch khác (Tỳ khưu Indacanda…) không dùng; `load.py` lọc theo tên người dịch trong tệp nguồn.
