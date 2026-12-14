@@ -53,6 +53,16 @@ class T(unittest.TestCase):
         e, _w, _ = mutate(lambda x: x.update(approved_date="2026-12-10", publish_date="2026-12-01"))
         self.assertTrue(any("sớm hơn" in m for m in e))
 
+    def test_version_fields(self):
+        e, _w, _ = mutate(lambda x: x.update(version=2, revised_date="2026-12-20"))
+        self.assertEqual(e, [])
+        e, _w, _ = mutate(lambda x: x.update(version=0))
+        self.assertTrue(any("version" in m for m in e))
+        e, _w, _ = mutate(lambda x: x.update(version=True))
+        self.assertTrue(any("version" in m for m in e))
+        e, _w, _ = mutate(lambda x: x.update(approved_date="2026-12-10", revised_date="2026-12-01"))
+        self.assertTrue(any("revised_date" in m and "sớm hơn" in m for m in e))
+
     def test_bad_date(self):
         e, _w, _ = mutate(lambda x: x.update(approved_date="2026-13-40"))
         self.assertTrue(any("approved_date" in m for m in e))

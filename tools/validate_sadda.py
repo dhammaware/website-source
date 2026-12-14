@@ -5,7 +5,7 @@
 """Kiểm lỗi dữ liệu mục từ DhammaSadda lúc dựng (S1a, DhammaSadda 1.0).
 Dùng:  python3 tools/validate_sadda.py [thư mục dữ liệu, mặc định data/sadda] [--strict]
 Chỉ ĐỌC và BÁO, không sửa tệp nào (mục đã duyệt giữ nguyên chữ và ngày duyệt).
- - LỖI (thoát mã 1): thiếu khoá bắt buộc, id không khớp tên tệp, id hoặc lemma trùng, ngày sai hoặc ngày đăng sớm hơn ngày duyệt,
+ - LỖI (thoát mã 1): thiếu khoá bắt buộc, id không khớp tên tệp, id hoặc lemma trùng, ngày sai hoặc ngày đăng sớm hơn ngày duyệt, version hoặc revised_date sai dạng,
    thiếu bản Việt hoặc Anh, ví dụ thiếu trường, HTML thô trong chữ, ký hiệu không được dùng (™ ®).
  - CẢNH BÁO (mặc định không làm hỏng; --strict thì coi là lỗi): dạng biến cách trùng giữa hai mục, ký tự lạ trong IPA,
    số điểm Việt và Anh của phần ngữ pháp lệch nhau.
@@ -68,6 +68,15 @@ def check_entry(e, fname, errors, warns):
             E(f"publish_date '{pd}' không phải ngày YYYY-MM-DD")
         elif valid_date(e.get("approved_date")) and pd < e["approved_date"]:
             E(f"publish_date {pd} sớm hơn approved_date {e['approved_date']}")
+    # phiên bản mục từ (tuỳ chọn): mục đã duyệt chỉ nâng phiên bản khi thật sự sửa (Sư dặn 14/12/2026)
+    if "version" in e and not (isinstance(e["version"], int) and not isinstance(e["version"], bool) and e["version"] >= 1):
+        E(f"version '{e['version']}' phải là số nguyên từ 1")
+    if "revised_date" in e:
+        rd = e["revised_date"]
+        if not valid_date(rd):
+            E(f"revised_date '{rd}' không phải ngày YYYY-MM-DD")
+        elif valid_date(e.get("approved_date")) and rd < e["approved_date"]:
+            E(f"revised_date {rd} sớm hơn approved_date {e['approved_date']}")
     # nghĩa: phải có cả Việt và Anh
     ms = e.get("meanings")
     if not isinstance(ms, list) or not ms:
