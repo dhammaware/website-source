@@ -74,7 +74,7 @@ vi:{
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli: cách đọc, nghĩa và câu kinh có từ ấy.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
-    softH:"Phần mềm cho máy tính", softLead:"Miễn phí, không cần tài khoản. Bản Beta đã dùng được nhưng còn đang được thử trên nhiều loại máy.",
+    softH:"Phần mềm cho máy tính", softLine:"DhammaKey là bộ gõ tiếng Việt, Pāli và Sanskrit; Sampajañña giúp theo dõi tình trạng máy tính. Miễn phí, không cần tài khoản.", softGo:"Tải về", softLead:"Miễn phí, không cần tài khoản. Bản Beta đã dùng được nhưng còn đang được thử trên nhiều loại máy.",
     dkD:"Bộ gõ tiếng Việt, Pāli và Sanskrit liền mạch trong mọi ứng dụng.", sjD:"Giám sát và tối ưu hệ thống: cho biết máy đang thế nào, chăm sóc pin, nhắc khi máy nóng. Phần tối ưu còn đang phát triển.",
     stable:"Ổn định", betaL:"Beta", dlL:"Tải về", shaT:"Mã SHA-256", shaTip:"Dùng để kiểm tệp đã tải có nguyên vẹn không: so mã in ra bằng lệnh kiểm với mã ở đây; khác nhau thì đừng cài. Cách kiểm xem ở hướng dẫn cài đặt.",
     dkPage:"Giới thiệu DhammaKey", sjPage:"Giới thiệu Sampajañña", useL:"Cách dùng",
@@ -561,7 +561,7 @@ en:{
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
-    softH:"Software for your computer", softLead:"Free, no account needed. A Beta works already but is still being tested on many kinds of computer.",
+    softH:"Software for your computer", softLine:"DhammaKey is a typing tool for Vietnamese, Pāli and Sanskrit; Sampajañña helps you keep an eye on your computer. Free, no account needed.", softGo:"Download", softLead:"Free, no account needed. A Beta works already but is still being tested on many kinds of computer.",
     dkD:"A keyboard that types Vietnamese, Pāli and Sanskrit smoothly in every app.", sjD:"System monitoring and optimisation: shows how the computer is doing, looks after the battery, warns when it runs hot. The optimising part is still in development.",
     stable:"Stable", betaL:"Beta", dlL:"Download", shaT:"SHA-256 checksum", shaTip:"Lets you check that a downloaded file is intact: compare the code printed by the check command with the one here; if they differ, do not install. The installation guide shows how to check.",
     dkPage:"About DhammaKey", sjPage:"About Sampajañña", useL:"How to use",
@@ -1166,7 +1166,7 @@ function recHtml(){
   if(!b) return "";
   const label = p.platSub[row[1]];
   const url = b.url || buildUrl(b);
-  return `<a class="btn primary big" href="${esc(url)}" target="_blank" rel="noopener">${row[2]()} ${esc(p.recFor)} ${esc(label)} <small>${esc(b.version)}</small></a>${MY_ARCH[1] === false && MY_OS !== "Linux" ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
+  return `<a class="btn rec" href="${esc(url)}" target="_blank" rel="noopener">${row[2]()} ${esc(p.recFor)} ${esc(label)} <small>${esc(b.version)}</small></a>${MY_ARCH[1] === false && MY_OS !== "Linux" ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
 }
 // Bản Sampajañña cho máy người dùng: nhận dạng hệ điều hành và chip như DhammaKey (recKey), dùng chung MY_OS, MY_ARCH.
 // Chỉ gợi ý bản có thật trong config.js (sampajannaBuilds); chưa có bản cho máy ấy thì không hiện gì, không gợi ý bản khác.
@@ -1179,13 +1179,13 @@ function sjRecHtml(){
   if(!b) return "";
   const sub = {"sampajanna-win-x64":"win", "sampajanna-win-arm64":"winarm", "sampajanna-mac-x64":"macx", "sampajanna-mac-arm64":"macarm"}[k];
   const ic = MY_OS === "Windows" ? ICON.win : ICON.mac;
-  return `<a class="btn primary big" href="${esc(buildUrl(b))}" target="_blank" rel="noopener">${ic} ${esc(sj.recFor)} ${esc(p.platSub[sub])} <small>${esc(b.version)}${b.beta ? ` · ${esc(p.betaL)}` : ""}</small></a>${MY_ARCH[1] === false ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
+  return `<a class="btn rec" href="${esc(buildUrl(b))}" target="_blank" rel="noopener">${ic} ${esc(sj.recFor)} ${esc(p.platSub[sub])} <small>${esc(b.version)}${b.beta ? ` · ${esc(p.betaL)}` : ""}</small></a>${MY_ARCH[1] === false ? ` <span class="note">${esc(p.recGuess)}</span>` : ""}`;
 }
 /* ============ CÁC TRANG ============ */
 /* ============ TRANG CHỦ DHAMMAWARE (làm sạch 09/12/2026, Sư duyệt) ============
    Một cột, chữ là chính: mỗi sản phẩm xuất hiện đúng một chỗ.
    Thứ tự: tên và lời giới thiệu, ô tìm kiếm, DhammaPāṭha, DhammaSadda, phần mềm cho máy tính, nguyên tắc, dòng "đang xây dựng".
-   Liên kết #dhammapatha, #software, #apps mở trang chủ (cuộn tới đúng mục, xem SCROLL_TO); #about chuyển sang trang Giới thiệu. */
+   Liên kết #dhammapatha, #apps mở trang chủ (cuộn tới đúng mục, xem SCROLL_TO); #software mở trang Tải về (vSoftware); #about chuyển sang trang Giới thiệu. */
 const NK_LINK = {dn:"/dpt/#dn", mn:"/dpt/mn/", sn:"/dpt/sn/", an:"/dpt/an/", kn:"/dpt/kn/"};
 // Nút (i) dùng chung: rê chuột hiện, chạm hoặc bấm thì ghim (xem joinTip); lời giải nằm cùng hàng để không tràn khỏi màn hình
 const infoBtn = text => `<button type="button" class="pj-i" aria-label="${esc(t.dptJoinInfo)}" aria-expanded="false">i</button><span class="pj-tip" role="tooltip">${esc(text)}</span>`;
@@ -1201,12 +1201,40 @@ function swSha(rows, id){
 // Logo thật cỡ nhỏ của từng ứng dụng (bản chữ không khẩu hiệu, có bản sáng và tối); tên ứng dụng làm chữ thay thế
 const APPLOGO = {dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
 const appLogo = k => `<img class="alogo only-light" src="assets/${APPLOGO[k][1]}.svg" alt="${APPLOGO[k][0]}"><img class="alogo only-dark" src="assets/${APPLOGO[k][2]}.svg" alt="" aria-hidden="true">`;
-function vPortal(){
+// Hai thẻ phần mềm (DhammaKey, Sampajañña) dùng cho trang Tải về (#software); trang chủ chỉ có một dòng dẫn.
+function softCards(){
   const p = t.pt;
   const dkRows = DK_ROWS.map(([k, id, ic]) => { const b = dkBuild(k); return b ? [ic(), p.platSub[id], b, isBeta(k, b)] : null; }).filter(Boolean);
   const SJ = S.sampajannaBuilds || {};
   const sjRows = [["sampajanna-win-x64","win",ICON.win],["sampajanna-win-arm64","winarm",ICON.win],["sampajanna-mac-x64","macx",ICON.mac],["sampajanna-mac-arm64","macarm",ICON.mac]]
     .map(([k, id, ic]) => SJ[k] ? [ic, p.platSub[id], SJ[k], !!SJ[k].beta] : null).filter(Boolean);
+  return `
+      <article class="sw" id="dk-dhammakey">
+        <h3>${appLogo("dk")}</h3>
+        <p>${esc(p.dkD)}</p>
+        <div id="dk-rec">${recWrap(recHtml())}</div>
+        ${swRows(dkRows)}${swSha(dkRows, "sha-dhammakey")}
+        <p class="plink"><a href="#dhammakey">${esc(p.dkPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a> · <a href="#usage">${esc(p.useL)}</a></p>
+      </article>
+      ${sjRows.length ? `<article class="sw" id="dk-sampajanna">
+        <h3>${appLogo("sj")}</h3>
+        <p>${esc(p.sjD)}</p>
+        <div id="sj-rec">${recWrap(sjRecHtml())}</div>
+        ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}
+        <p class="plink"><a href="${lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
+      </article>` : ""}`;
+}
+function vSoftware(){
+  const p = t.pt;
+  return `<section class="portal home sw-page">
+    <h1 class="sw-h1">${esc(t.nav.download)}</h1>
+    <p class="plead">${esc(p.softLead)}</p>
+    ${softCards()}
+    <p class="plink sw-back"><a href="${lang === "en" ? "/?lang=en" : "/"}">‹ ${esc(t.nav.home)}</a></p>
+  </section>`;
+}
+function vPortal(){
+  const p = t.pt;
   const nk = Object.entries(p.nk).map(([k, [a, b]]) => `<li><a href="${NK_LINK[k]}"><span>${esc(a)}</span> <i lang="pi">${esc(b)}</i></a><span class="n" data-nk="${k}"></span></li>`).join("");
   const sadHref = lang === "en" ? "/en/sadda/" : "/sadda/";
   const vnOnly = lang === "vi";
@@ -1234,21 +1262,8 @@ function vPortal(){
 
     <section class="hsec" id="s-soft">
       <h2>${esc(p.softH)}</h2>
-      <p>${esc(p.softLead)}</p>
-      <article class="sw" id="dk-dhammakey">
-        <h3>${appLogo("dk")}</h3>
-        <p>${esc(p.dkD)}</p>
-        <div id="dk-rec">${recWrap(recHtml())}</div>
-        ${swRows(dkRows)}${swSha(dkRows, "sha-dhammakey")}
-        <p class="plink"><a href="#dhammakey">${esc(p.dkPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a> · <a href="#usage">${esc(p.useL)}</a></p>
-      </article>
-      ${sjRows.length ? `<article class="sw" id="dk-sampajanna">
-        <h3>${appLogo("sj")}</h3>
-        <p>${esc(p.sjD)}</p>
-        <div id="sj-rec">${recWrap(sjRecHtml())}</div>
-        ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}
-        <p class="plink"><a href="${lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
-      </article>` : ""}
+      <p>${esc(p.softLine)}</p>
+      <p class="plink"><a href="#software">${esc(p.softGo)} ›</a></p>
     </section>
 
     <section class="hsec" id="s-prin">
@@ -1814,10 +1829,10 @@ const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps",
   "co-gi-moi":"whats-new", "lo-trinh":"roadmap", "huong-dan":"help", "huong-dan-cai":"install-guide", "cach-dung":"usage", "cach-dung-windows":"usage-windows",
   "cach-dung-macos":"usage-macos", "cach-dung-linux":"usage-linux", "dhammapatha-gioi-thieu":"dhammapatha-about", "hoi-dap":"faq", "gioi-thieu":"about"};
 // Liên kết #hash vẫn mở trang chủ và cuộn tới đúng mục
-const SCROLL_TO = {dhammapatha:"s-dpt", "software":"s-soft"};
+const SCROLL_TO = {dhammapatha:"s-dpt"};
 const VIEWS = {
   "": [vPortal,"home"], "apps":[vPortal,"home"],
-  "dhammapatha":[vPortal,"home"], "software":[vPortal,"download"],
+  "dhammapatha":[vPortal,"home"], "software":[vSoftware,"download"],
   "privacy":[vLegal,"privacy"], "terms":[vLegal,"privacy"],
   "dhammakey":[vOverview,"download"], "download":[vDownload,"download"], "whats-new":[vLog,"download"],
   "roadmap":[vRoad,"download"], "help":[vHelp,"download"], "install-guide":[vInstall,"download"], "usage":[() => vGuide(guidePlat()),"download"], "usage-windows":[() => vGuide("windows"),"download"], "usage-macos":[() => vGuide("macos"),"download"], "usage-linux":[() => vGuide("linux"),"download"], "feedback":[vFeedback,"download"]
