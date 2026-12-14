@@ -368,4 +368,5 @@ def main():
         x = re.sub(r"(<!-- sadda:begin[^>]*-->\n).*?(  <!-- sadda:end -->)", lambda m: m.group(1)+sitemap_block(ents)+m.group(2), x, flags=re.S)
         sm.write_text(x, "utf-8"); made.append("sitemap.xml")
     print("\n".join(made))
-main()
+if __name__ == "__main__":
+    main()

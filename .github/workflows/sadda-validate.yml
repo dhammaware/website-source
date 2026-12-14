@@ -6,10 +6,10 @@
 name: sadda-validate
 on:
   pull_request:
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", ".github/workflows/sadda-validate.yml"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", ".github/workflows/sadda-validate.yml"]
   push:
     branches: [main]
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "dpt/segments.json"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,3 +25,8 @@ jobs:
         run: python3 tools/test_validate_sadda.py
       - name: Kiểm dữ liệu mục từ
         run: python3 tools/validate_sadda.py data/sadda
+      # Liên kết từ câu kinh sang DhammaPāṭha (S1b): chỉ lỗi khi mã bài không có trong kho; "không rõ" chỉ in ra
+      - name: Kiểm thử và báo liên kết kinh
+        run: |
+          python3 tools/test_sadda_link_report.py
+          python3 tools/sadda_link_report.py data/sadda
