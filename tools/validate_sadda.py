@@ -134,8 +134,22 @@ def forms_of(e):
     return fs
 
 
-def validate(src):
+def load_shared(path):
+    """Các cặp mục được phép trùng dạng biến cách (có lý do); trả về tập các cặp đã sắp thứ tự."""
+    ok = set()
+    if path and pathlib.Path(path).exists():
+        for r in json.loads(pathlib.Path(path).read_text("utf-8")):
+            ids = sorted(r.get("entries", []))
+            if len(ids) == 2 and str(r.get("reason_vi", "")).strip():
+                ok.add(tuple(ids))
+    return ok
+
+
+def validate(src, shared_path=None):
     errors, warns, ents = [], [], []
+    if shared_path is None:
+        shared_path = pathlib.Path(src).resolve().parent / "sadda-shared-forms.json"
+    shared = load_shared(shared_path)
     files = sorted(pathlib.Path(src).glob("*.json"))
     if not files:
         errors.append(f"{src}: không có tệp .json nào")
@@ -165,6 +179,8 @@ def validate(src):
             seen_form.setdefault(fm, (i, fname))
     # Gom theo cặp mục để báo gọn: liên kết tự động bỏ các dạng này (xem build_links trong build_sadda.py)
     for (a, b), fs in sorted(clash.items()):
+        if tuple(sorted((a, b))) in shared:
+            continue  # cặp đã ghi trong sadda-shared-forms.json
         ex = ", ".join(fs[:3]) + (" …" if len(fs) > 3 else "")
         warns.append(f"{len(fs)} dạng biến cách trùng giữa '{a}' và '{b}' (ví dụ {ex}); liên kết tự động sẽ bỏ các dạng này")
     return errors, warns, len(ents)

@@ -145,6 +145,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 ## DhammaSadda: sửa mục từ đã duyệt (Sư dặn 14/12/2026)
 - Mục từ đã duyệt KHÔNG sửa bừa: chỉ sửa hoặc bổ sung khi thật sự cần, và khi sửa thì nâng phiên bản của chính mục đó (không nâng hàng loạt). Chữ và ngày duyệt của mục khác giữ nguyên. Việc kiểm lỗi chỉ báo, không tự sửa (`tools/validate_sadda.py`).
 - Mục từ không gắn với bản dịch của Hòa thượng Thích Minh Châu (khác DhammaPāṭha): nghĩa và câu kinh dẫn lấy theo nguồn đã ghi ở từng mục.
+- Kiểm lỗi trước khi đăng (Sư chốt 14/12/2026): `sadda-daily.yml` chạy `tools/validate_sadda.py` trước khi dựng; có lỗi thì dừng, không đăng và không commit. Dạng biến cách trùng giữa hai mục (ví dụ nimitta và patibhaga-nimitta) KHÔNG sửa mục từ: ghi cặp và lý do vào `data/sadda-shared-forms.json`; cặp chưa ghi vẫn bị cảnh báo. Liên kết tự động trong chữ bỏ các dạng trùng, nghĩa hai mục không gộp.
 - Khoá phiên bản trong dữ liệu (tuỳ chọn, chưa dùng ở mục nào): `version` (số nguyên từ 1, mặc định 1) và `revised_date` (YYYY-MM-DD, không sớm hơn ngày duyệt); công cụ kiểm chấp nhận và kiểm đúng dạng khi có.
 
 ## Tìm kiếm toàn website (Sư giao và duyệt 06/12/2026)

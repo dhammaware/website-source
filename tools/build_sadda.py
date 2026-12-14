@@ -83,7 +83,7 @@ def _find(seq, key):
 def dpt_anchor(x):
     """Từ một câu kinh của mục từ (tầng canon) trả về '/dpt/<bài>/#<mã câu>' nếu bài và câu có thật trong kho, không thì None. Không đoán.
     Cách 1 (chữ Pāli): bản SuttaCentral hay tách câu ở dấu '…', nên chia câu mẫu theo '…' rồi đòi các đoạn khớp liên tiếp từng câu.
-    Cách 2 (nghĩa Việt, khi cách 1 không ra và bản dịch Việt của mục từ là của HT Minh Châu): khớp 6 chữ Việt đầu với cột Việt của bài."""
+    Chỉ khớp theo chữ Pāli (mục từ không gắn với bản dịch của HT Minh Châu, Sư dặn 14/12/2026)."""
     if x.get("tier") != "canon": return None
     m = re.search(r"\b(DN|MN|SN|AN)\s?\d+(?:\.\d+)?", x.get("ref_vi", ""))
     slug = dpt_slug(m.group(0)) if m else None
@@ -99,11 +99,6 @@ def dpt_anchor(x):
                     j+m < len(sents) and sents[j+m][1][:min(8, len(c))] == c[:min(8, len(c))] for m, c in enumerate(chunks[1:], 1)))]
             if len(hits) == 1: return f"/dpt/{slug}/#{sents[hits[0]][0]}"
             if hits and n >= 5: return f"/dpt/{slug}/#{sents[hits[0]][0]}"
-    if x.get("vi_src") == "mc":
-        kv = pwords(x.get("vi", ""))[:6]
-        if len(kv) >= 5:
-            for i, _ws, _b, vw in sents:
-                if _find(vw, kv): return f"/dpt/{slug}/#{i}"
     return None
 
 LINKS = {}

@@ -99,6 +99,24 @@ class T(unittest.TestCase):
         self.assertEqual(e, [])
         self.assertTrue(any("dạng biến cách trùng" in m for m in w))
 
+    def test_known_shared_forms_are_silent(self):
+        b = copy.deepcopy(BASE); b["id"] = "kama2"; b["lemma"] = "kamaa"
+        with tempfile.TemporaryDirectory() as d:
+            for n, e in (("kama.json", BASE), ("kama2.json", b)):
+                (pathlib.Path(d) / n).write_text(json.dumps(e, ensure_ascii=False), "utf-8")
+            sf = pathlib.Path(d) / "shared.json"
+            sf.write_text(json.dumps([{"entries": ["kama2", "kama"], "reason_vi": "cùng thân từ"}]), "utf-8")
+            _e, w, _ = V.validate(d, sf)
+            self.assertFalse(any("dạng biến cách trùng" in m for m in w))
+            # thiếu lý do thì không được miễn
+            sf.write_text(json.dumps([{"entries": ["kama2", "kama"]}]), "utf-8")
+            _e, w, _ = V.validate(d, sf)
+            self.assertTrue(any("dạng biến cách trùng" in m for m in w))
+
+    def test_real_data_known_pair_only(self):
+        _e, w, _ = V.validate(ROOT / "data" / "sadda")
+        self.assertEqual(w, [])
+
     def test_odd_ipa_is_warning(self):
         e, w, _ = mutate(lambda x: x.update(ipa="/kɑːmɑ☃/"))
         self.assertEqual(e, [])

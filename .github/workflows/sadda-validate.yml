@@ -6,10 +6,10 @@
 name: sadda-validate
 on:
   pull_request:
-    paths: ["data/sadda/**", "tools/validate_sadda.py", "tools/test_validate_sadda.py", ".github/workflows/sadda-validate.yml"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", ".github/workflows/sadda-validate.yml"]
   push:
     branches: [main]
-    paths: ["data/sadda/**", "tools/validate_sadda.py", "tools/test_validate_sadda.py"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py"]
   workflow_dispatch:
 permissions:
   contents: read
