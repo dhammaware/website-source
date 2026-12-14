@@ -64,7 +64,7 @@
     var st = document.createElement("style");
     if (!full) {
       f.classList.add("f-compact");
-      st.textContent = "footer.f-compact a{color:var(--muted);white-space:nowrap}footer.f-compact .f-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer.f-compact a:hover{color:var(--ink);text-decoration:underline}";
+      st.textContent = "footer.f-compact a{color:var(--muted);white-space:nowrap}footer.f-compact .f-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer.f-compact a:hover{color:var(--ink);text-decoration:underline}@media (max-width:640px){footer.f-compact .f-row{gap:4px 14px;padding:0 12px}footer.f-compact .f-row .sep{display:none}}";
       document.head.appendChild(st);
     } else {
       f.classList.add("f-full");
