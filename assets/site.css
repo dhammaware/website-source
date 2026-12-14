@@ -586,3 +586,17 @@ h3.sh{margin-top:22px}
 /* Logo thật của ứng dụng cạnh tên ở trang chủ: nhỏ gọn, thẳng hàng tiêu đề, không khung */
 .hsec h2 .alogo,.sw h3 .alogo{height:26px;width:auto;vertical-align:middle}
 .sw h3 .alogo{height:24px}
+
+/* ===== Trang Tải về: thẻ và nút gọn nhã (Sư duyệt mẫu 14/12/2026) ===== */
+.sw-h1{font-size:1.6rem;margin:6px 0 8px;color:var(--head,var(--ink))}
+.sw-page .plead{text-align:left;max-width:none;margin:0 0 6px;color:var(--muted)}
+.sw-page .sw{margin:18px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.sw-page .sw+.sw{margin-top:14px}
+.sw-page .sw p{color:var(--muted)}
+.btns .btn.rec{background:var(--soft,transparent);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:9px 14px;font-size:.95rem;width:auto;justify-content:flex-start;text-align:left;flex-wrap:nowrap}
+.btns .btn.rec:hover{border-color:var(--brand);color:var(--ink);filter:none}
+.btns .btn.rec small{color:var(--muted);margin-left:4px}
+.rec-h{margin:14px 0 8px}
+.sw-list .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;padding:6px 12px;font-size:.9rem}
+.sw-list .btn.ghost:hover{border-color:var(--brand)}
+.sw-back{margin-top:26px}
