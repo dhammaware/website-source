@@ -23,8 +23,7 @@
   Cache-Control: public, max-age=31536000, immutable
   Content-Disposition: attachment
 
-# Google Analytics (googletagmanager.com, google-analytics.com) chỉ chạy khi người đọc đã bấm "Đồng ý" trên bảng
-# xin phép của assets/dw-stats.js; CSP chỉ cho phép, không tự nạp gì.
+# Website không đặt cookie và không nạp Google Analytics (đã gỡ 09/12/2026); CSP chỉ cho phép Cloudflare Web Analytics.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
