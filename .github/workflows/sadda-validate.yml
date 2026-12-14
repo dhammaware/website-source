@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Kiểm lỗi dữ liệu mục từ DhammaSadda (S1a): chỉ đọc và báo, không sửa tệp, không commit, không dùng AI.
+# Chạy khi một PR hoặc lần đẩy lên main đổi data/sadda hoặc chính công cụ kiểm; lỗi thì làm hỏng lượt chạy, cảnh báo thì chỉ in ra.
+name: sadda-validate
+on:
+  pull_request:
+    paths: ["data/sadda/**", "tools/validate_sadda.py", "tools/test_validate_sadda.py", ".github/workflows/sadda-validate.yml"]
+  push:
+    branches: [main]
+    paths: ["data/sadda/**", "tools/validate_sadda.py", "tools/test_validate_sadda.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm thử công cụ kiểm lỗi
+        run: python3 tools/test_validate_sadda.py
+      - name: Kiểm dữ liệu mục từ
+        run: python3 tools/validate_sadda.py data/sadda
