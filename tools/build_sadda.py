@@ -216,7 +216,7 @@ def page(e, lang, draft):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js"></script>
+<script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261212a">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -291,7 +291,7 @@ def index_page(entries, lang):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js"></script>
+<script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261212a">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
