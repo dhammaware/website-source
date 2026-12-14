@@ -433,3 +433,14 @@ html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
 }
 .intro-steps li{flex-wrap:nowrap;align-items:flex-start}
 .intro-steps li>span{flex:1 1 auto;min-width:0}
+
+/* ===== Đầu trang con thống nhất (Bước 1A, Sư duyệt mẫu 14/12/2026) =====
+   Cùng chiều cao, cỡ nút và khoảng cách với đầu trang của DhammaSadda, Hỏi đáp, Giới thiệu (assets/sadda.css). Chỉ CSS. */
+.top-in{min-height:60px;gap:16px}
+.top img{height:32px}
+.crumb{font:500 14px/1.4 var(--ui)}
+.tool{height:36px;border-radius:8px}
+.langs-switch{height:36px;border-radius:8px}
+.langs-switch button{border-radius:6px}
+@media (max-width:640px){.top-in{gap:6px}.top img{height:28px}}
+@media (max-width:480px){.langs-switch .flag{display:none}}

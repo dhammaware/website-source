@@ -34,7 +34,7 @@
   if (SK.indexOf(skin) < 0) skin = "auto";
   var css = document.createElement("style");
   css.textContent = ".top-in .tools .dwv{margin-left:0}.dwv{display:flex;gap:6px;margin-left:auto;position:relative;flex:none}.top-in>.dwv~*{margin-left:0}" +
-    ".dwv>button{width:40px;height:40px;display:inline-flex;gap:3px;align-items:center;justify-content:center;border:1px solid var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted,inherit);cursor:pointer;padding:0;font:600 17px Georgia,serif}.dwv>button small{font:400 12px system-ui}.dwv svg{width:20px;height:20px}" +
+    ".dwv>button{width:36px;height:36px;display:inline-flex;gap:3px;align-items:center;justify-content:center;border:1px solid var(--line,#8886);border-radius:8px;background:transparent;color:var(--muted,inherit);cursor:pointer;padding:0;font:600 17px Georgia,serif}.dwv>button small{font:400 12px system-ui}.dwv svg{width:20px;height:20px}" +
     ".dwv-m{position:absolute;right:0;top:46px;width:230px;max-width:90vw;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#8886);border-radius:10px;padding:8px;z-index:30;box-shadow:0 8px 24px #0003;font:400 14px/1.4 system-ui}.dwv-m[hidden]{display:none}" +
     ".dwv-m p{margin:4px 6px 6px;font-weight:600}.dwv-m p.h{font-weight:400;font-size:12px;opacity:.75}.dwv-m button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;font:inherit;padding:7px 8px;border-radius:6px;cursor:pointer;text-align:left}" +
     ".dwv-m button[aria-pressed=true]{background:var(--soft,#8883);font-weight:600}.dwv-m i{width:16px;height:16px;border-radius:50%;border:1px solid #8888;flex:none}.dwv-s{display:flex;align-items:center;gap:4px}.dwv-s button{justify-content:center;width:56px;border:1px solid var(--line,#8886)}.dwv-s span{flex:1;text-align:center}.dwv-s button:disabled{opacity:.35}";
@@ -105,7 +105,7 @@
       var d = document.createElementNS(NS, "path"); d.setAttribute("d", "M16 16l4.5 4.5"); v.appendChild(d);
       b.appendChild(v);
       var st = document.createElement("style");
-      st.textContent = ".dws-tool{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted,inherit);cursor:pointer;flex:none}.dws-tool:hover{color:var(--ink,inherit)}@media (max-width:520px){.dws-tool{width:32px;height:32px}}";
+      st.textContent = ".dws-tool{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line,#8886);border-radius:8px;background:transparent;color:var(--muted,inherit);cursor:pointer;flex:none}.dws-tool:hover{color:var(--ink,inherit)}@media (max-width:520px){.dws-tool{width:32px;height:32px}}";
       document.head.appendChild(st);
       var host = head.querySelector(".top-in") || head.querySelector(".wrap") || head.firstElementChild || head, box = head.querySelector(".dwv");
       if (box && box.parentNode) box.parentNode.insertBefore(b, box); else host.appendChild(b);
