@@ -1682,49 +1682,6 @@ function vFeedback(){
   </section>`;
 }
 
-function vDpt(){
-  const d = t.dpt;
-  const list = a => `<ul class="clean">${a.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ul>`;
-  return `
-  <div class="prod-head">
-    <h1 class="sr-only">DhammaPāṭha</h1>
-    <span><img class="only-light prod-logo dpt-logo" src="assets/dhammapatha-logo.svg" alt="DhammaPāṭha"><img class="only-dark prod-logo dpt-logo" src="assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha"></span>
-    <p class="prod-tag">${esc(d.tag)} · ${tag("dev")}</p>
-  </div>
-  <section style="padding-top:20px">
-    <div style="display:flex;flex-direction:column;gap:12px;max-width:72ch">${d.lead.map(p => `<p class="lead" style="color:var(--ink)">${esc(p)}</p>`).join("")}</div>
-  </section>
-  <section style="padding-top:0">
-    <div class="sec-head"><h2>${esc(d.statusT)}</h2>${tag("dev")}</div>
-    <p class="lead" style="margin:-8px 0 16px">${esc(d.statusNote)}</p>
-    <div class="grid g2">${d.steps.map(([n,x],i) => `<div class="card"><h3>${i+1}. ${esc(n)}</h3><p>${esc(x)}</p></div>`).join("")}</div>
-  </section>
-  <section style="padding-top:0">
-    <div class="grid g2">
-      <div class="card"><h3>${esc(d.forT)}</h3>${list(d.forL)}</div>
-      <div class="card"><h3>${esc(d.doT)}</h3>${list(d.doL)}</div>
-    </div>
-  </section>
-  <section style="padding-top:0">
-    <div class="grid g2">
-      <div class="card"><h3>${esc(d.notT)}</h3>${list(d.notL)}</div>
-      <div class="card"><h3>${esc(d.whyT)}</h3><p>${esc(d.why)}</p></div>
-    </div>
-  </section>
-  <section style="padding-top:0">
-    <div class="block">
-      <div><h3>${esc(d.togetherT)}</h3></div>
-      <div style="display:flex;flex-direction:column;gap:10px">${d.together.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    </div>
-  </section>
-  <section style="padding-top:0">
-    <div class="grid g2">
-      <div class="card"><h3>${esc(d.srcT)}</h3><p>${esc(d.src)} <a href="https://suttacentral.net" target="_blank" rel="noopener">${esc(d.srcLink)}</a></p></div>
-      <div class="card"><p>${esc(d.contact)}</p><div style="margin-top:10px"><a class="btn ghost" href="#feedback">${esc(t.sub["feedback"])}</a></div></div>
-    </div>
-  </section>`;
-}
-
 let storeOS = "";
 function vStore(){
   // Đèn: Đang có = xanh chớp; Beta = cam chớp; chưa có = không chớp (Sư dặn 28/11/2026)
