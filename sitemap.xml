@@ -21,6 +21,20 @@
   </url>
   <!-- sadda:begin (tools/build_sadda.py tự sinh, đừng sửa tay) -->
   <url>
+    <loc>https://dhammaware.org/sadda/arati/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/arati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/arati/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/arati/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/arati/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/arati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/arati/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/arati/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/byapada/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/byapada/"/>
@@ -332,14 +346,14 @@
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
     <loc>https://dhammaware.org/faq/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>

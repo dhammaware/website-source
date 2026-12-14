@@ -1,5 +1,18 @@
 {
  "forms": {
+  "arati": "arati",
+  "aratibhi": "arati",
+  "aratisu": "arati",
+  "aratito": "arati",
+  "aratiyaṃ": "arati",
+  "aratiyo": "arati",
+  "aratiyā": "arati",
+  "aratiṃ": "arati",
+  "aratī": "arati",
+  "aratībhi": "arati",
+  "aratīhi": "arati",
+  "aratīnaṃ": "arati",
+  "aratīsu": "arati",
   "byāpāda": "byapada",
   "byāpādamhi": "byapada",
   "byāpādamhā": "byapada",
@@ -355,6 +368,11 @@
   "định": "samadhi-1"
  },
  "words": {
+  "arati": {
+   "l": "arati",
+   "vi": "sự không vui; sự chán, bất mãn, không hài lòng.",
+   "en": "dissatisfaction; dislike; discontent; aversion; boredom"
+  },
   "byapada": {
    "l": "byāpāda",
    "vi": "sự không ưa; ác ý; lòng hận thù, thù địch, muốn làm hại.",
