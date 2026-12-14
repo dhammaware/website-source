@@ -149,6 +149,23 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Kiểm lỗi trước khi đăng (Sư chốt 14/12/2026): `sadda-daily.yml` chạy `tools/validate_sadda.py` trước khi dựng; có lỗi thì dừng, không đăng và không commit. Dạng biến cách trùng giữa hai mục (ví dụ nimitta và patibhaga-nimitta) KHÔNG sửa mục từ: ghi cặp và lý do vào `data/sadda-shared-forms.json`; cặp chưa ghi vẫn bị cảnh báo. Liên kết tự động trong chữ bỏ các dạng trùng, nghĩa hai mục không gộp.
 - Khoá phiên bản trong dữ liệu (tuỳ chọn, chưa dùng ở mục nào): `version` (số nguyên từ 1, mặc định 1) và `revised_date` (YYYY-MM-DD, không sớm hơn ngày duyệt); công cụ kiểm chấp nhận và kiểm đúng dạng khi có.
 
+## DhammaSadda: sáu tầng và tên khoá (Sư và Gemini chốt 14/12/2026)
+- Sáu tầng của một mục từ ánh xạ vào khoá ĐÃ LƯU như sau; không đổi tên khoá của các mục đã duyệt (đổi là phải nâng phiên bản từng mục), trình dựng và trình kiểm đọc theo bảng này:
+
+| Tầng | Khoá đã lưu (`data/sadda/<id>.json`) |
+|---|---|
+| 1. Chữ Pāli và từ loại | `lemma`, `pos{vi,en}` |
+| 2. Phiên âm và gợi ý đọc | `ipa`, `hint_vi`, `syllables` |
+| 3. Cấu tạo (căn từ, tiền tố, hậu tố, ghép) | `formation{vi,en}` |
+| 4. Nét nghĩa Việt – Anh | `meanings[]` |
+| 5. Câu kinh minh hoạ, liên kết DhammaPāṭha | `examples[]` (liên kết suy từ `ref_vi` và chữ Pāli, `build_sadda.py`; không ghi tay mã câu) |
+| 6. Từ đồng căn, từ liên quan | `related[]` |
+| (Ngữ pháp) | `grammar{points, tables, ex_notes}` |
+
+- Cái gì cần thêm cho nhiều mục (cụm chủ đề, dạng biến cách trùng, bảng biến cách dùng chung) nằm ở TỆP RIÊNG ngoài `data/sadda/`, để thêm hay sửa không chạm mục đã duyệt: `data/sadda-shared-forms.json` (đã có), cụm chủ đề và bảng mẫu biến cách (sẽ thêm ở các PR sau; tên tệp chốt khi làm).
+- Số nét nghĩa 2–4 là mục tiêu cho mục MỚI; mục đã duyệt có 1 nét nghĩa không phải lỗi. Cấu tạo tách căn từ, tiền tố, hậu tố và câu giải thích cho người mới chỉ làm cho mục mới hoặc mục Sư chỉ định (nâng `version` của chính mục đó).
+- Dạng biến cách dùng chung giữa hai mục chỉ nối ở tầng chỉ mục tra cứu (một dạng trỏ tới nhiều mục); không gộp nghĩa hai từ.
+
 ## Tìm kiếm toàn website (Sư giao và duyệt 06/12/2026)
 - Nút "Tìm kiếm" kèm kính lúp ở menu chính và đầu các trang tĩnh Hỏi đáp, Giới thiệu; phím `/` hoặc Ctrl+K mở hộp (`assets/dw-search.js`, `dw-search.css`). Không máy chủ, không AI, không gửi chữ gõ đi đâu; chữ đưa vào trang bằng `textContent`.
 - Nút Tìm kiếm là `<button>`, không phải liên kết (Sư báo 12/12/2026: rê chuột hiện `/faq/`); trang tĩnh ẩn nút khi tắt JavaScript. Hình vẽ SVG mới phải có sẵn `width`/`height`, để không phình to khi tệp kiểu dáng chưa về.
