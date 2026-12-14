@@ -26,6 +26,10 @@ async function call(path, { method = 'POST', body, cookie, origin = ORIGIN } = {
   return { status: r.status, data, cookie: set ? set.split(';')[0] : null, headers: r.headers };
 }
 const tokenOf = (link) => link.split('#t=')[1];
+// Lấy cookie theo tên từ danh sách Set-Cookie (một phản hồi có thể có hai cookie: đăng nhập và cookie tạm của lượt đăng nhập).
+const setCookies = (headers) => headers.getSetCookie();
+const pickCookie = (headers, name) => { const c = setCookies(headers).find(x => x.startsWith(name + '=')); return c ? c.split(';')[0] : null; };
+const BIND = '__Host-dpt-oauth';
 
 async function signIn(email) {
   const r = await call('/login', { body: { email, turnstile: 'x' } });
@@ -129,9 +133,11 @@ function startOidc() {
   return new Promise(r => oidcServer.listen(OIDC_PORT, '127.0.0.1', r));
 }
 // Bấm nút đăng nhập bằng "hãng" giả: start → (hãng xác nhận) → callback. Trả { status, location, cookie }.
-async function oidcFlow(startBody, { sub, email, email_verified = false, nonceOverride, badKey, reuse } = {}) {
+async function oidcFlow(startBody, { sub, email, email_verified = false, nonceOverride, badKey, reuse, bindCookie } = {}) {
   const st = await call('/oauth/start', { body: { provider: 'dev', ...startBody } });
   if (st.status !== 200) return { error: st.data.error, status: st.status };
+  const startSet = setCookies(st.headers).find(x => x.startsWith(BIND + '='));
+  const bind = bindCookie === undefined ? pickCookie(st.headers, BIND) : bindCookie;   // bindCookie: null = không gửi cookie; chuỗi = cookie giả
   const u = new URL(st.data.url);
   const code = b64u(randomBytes(16));
   const t = Math.floor(Date.now() / 1000);
@@ -139,10 +145,12 @@ async function oidcFlow(startBody, { sub, email, email_verified = false, nonceOv
     iss: OIDC_BASE, aud: 'dev-client', sub, exp: t + 300, iat: t, nonce: nonceOverride || u.searchParams.get('nonce'),
     ...(email ? { email, email_verified } : {}) } });
   const cbUrl = `${BASE}/api/dpt/oauth/callback/dev?code=${code}&state=${encodeURIComponent(u.searchParams.get('state'))}`;
-  const r = await fetch(cbUrl, { redirect: 'manual', headers: { 'CF-Connecting-IP': '10.9.9.9' } });  // IP riêng, khỏi đụng luật cùng IP của các bước sau
-  const set = r.headers.get('Set-Cookie');
-  const out = { status: r.status, location: r.headers.get('Location') || '', cookie: set ? set.split(';')[0] : null, cbUrl };
-  if (reuse) { const r2 = await fetch(cbUrl, { redirect: 'manual' }); out.reuseLocation = r2.headers.get('Location') || ''; }
+  const cbHeaders = { 'CF-Connecting-IP': '10.9.9.9' };  // IP riêng, khỏi đụng luật cùng IP của các bước sau
+  if (bind) cbHeaders.Cookie = bind;
+  const r = await fetch(cbUrl, { redirect: 'manual', headers: cbHeaders });
+  const out = { status: r.status, location: r.headers.get('Location') || '', cookie: pickCookie(r.headers, '__Host-dpt'), startSet,
+    clearBind: setCookies(r.headers).find(x => x.startsWith(BIND + '=;')) || null, cbUrl };
+  if (reuse) { const r2 = await fetch(cbUrl, { redirect: 'manual', headers: bind ? { Cookie: bind } : {} }); out.reuseLocation = r2.headers.get('Location') || ''; }
   return out;
 }
 
@@ -152,10 +160,10 @@ async function fbFlow(startBody, id) {
   const u = new URL(st.data.url);
   assert.equal(u.searchParams.get('scope'), 'public_profile'); assert.equal(u.searchParams.get('nonce'), null);
   const code = b64u(randomBytes(16)); fbCodes.set(code, { id });
+  const bind = pickCookie(st.headers, BIND);
   const r = await fetch(`${BASE}/api/dpt/oauth/callback/devfb?code=${code}&state=${encodeURIComponent(u.searchParams.get('state'))}`,
-    { redirect: 'manual', headers: { 'CF-Connecting-IP': '10.9.9.8' } });
-  const set = r.headers.get('Set-Cookie');
-  return { status: r.status, location: r.headers.get('Location') || '', cookie: set ? set.split(';')[0] : null };
+    { redirect: 'manual', headers: { 'CF-Connecting-IP': '10.9.9.8', ...(bind ? { Cookie: bind } : {}) } });
+  return { status: r.status, location: r.headers.get('Location') || '', cookie: pickCookie(r.headers, '__Host-dpt') };
 }
 
 async function oidcTests(admin) {
@@ -190,6 +198,16 @@ async function oidcTests(admin) {
   assert.equal(meR.data.user.name, 'Bạn Hãng'); assert.equal(meR.data.user.status, 'trial');
   ok('hãng + lời mời: tạo tài khoản, vào làm quen ngay, dùng hết lời mời');
   assert.ok(reg.reuseLocation.endsWith('#loi=state_expired')); ok('hãng: state chỉ dùng một lần');
+  // Chống login CSRF: cookie tạm đặt lúc bắt đầu, xoá lúc quay về, và state chỉ đi với đúng trình duyệt đã bắt đầu.
+  assert.ok(reg.startSet, 'bắt đầu đăng nhập phải đặt cookie tạm');
+  for (const part of ['Path=/', 'Secure', 'HttpOnly', 'SameSite=Lax', 'Max-Age=600']) assert.ok(reg.startSet.includes(part), 'cookie tạm thiếu ' + part);
+  assert.ok(!/Domain=/i.test(reg.startSet)); ok('hãng: cookie tạm __Host-, HttpOnly, Secure, Lax, 10 phút');
+  assert.ok(reg.clearBind && reg.clearBind.includes('Max-Age=0')); ok('hãng: quay về thì xoá cookie tạm');
+  const noBind = await oidcFlow({ intent: 'login' }, { sub: 's1', bindCookie: null });
+  assert.equal(noBind.status, 303); assert.equal(noBind.cookie, null); assert.ok(noBind.location.endsWith('#loi=state_mismatch'));
+  assert.ok(noBind.clearBind); ok('hãng: không có cookie tạm (trình duyệt khác) thì từ chối, không đăng nhập');
+  const wrongBind = await oidcFlow({ intent: 'login' }, { sub: 's1', bindCookie: BIND + '=' + 'a'.repeat(43) });
+  assert.equal(wrongBind.cookie, null); assert.ok(wrongBind.location.endsWith('#loi=state_mismatch')); ok('hãng: cookie tạm của lượt khác thì từ chối');
   assert.equal((await call('/invite-check', { body: { code } })).data.valid, false);
 
   const again = await oidcFlow({ intent: 'login' }, { sub: 's1' });

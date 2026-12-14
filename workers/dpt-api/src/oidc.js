@@ -93,15 +93,16 @@ export function callbackUrl(env, name) {
 
 // Bước 1: tạo state, nonce, PKCE; trả địa chỉ trang đăng nhập của hãng. `extra` (ý định, tên hiển thị, lời mời)
 // nằm trong D1 cùng state, không đi qua trình duyệt hay hãng.
+// Trả { url, bind }: `bind` là mã ngẫu nhiên đưa vào cookie tạm của chính trình duyệt này; D1 chỉ giữ bản băm của nó.
 export async function startAuth(env, name, extra, now) {
   const p = providerConfig(env, name);
   if (!p) throw new HttpError(400, 'provider_unavailable');
-  const state = randomToken(), nonce = randomToken(), verifier = randomToken(48);
+  const state = randomToken(), nonce = randomToken(), verifier = randomToken(48), bind = randomToken();
   await env.DB.prepare(
-    `INSERT INTO oauth_states (state_hash, provider, nonce, verifier, intent, display_name, invite_code, created_at, expires_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    `INSERT INTO oauth_states (state_hash, provider, nonce, verifier, intent, display_name, invite_code, created_at, expires_at, bind_hash)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(await sha256(state), name, nonce, verifier, extra.intent, extra.display_name || null, extra.invite || null,
-      now, now + STATE_TTL_MS).run();
+      now, now + STATE_TTL_MS, await sha256(bind)).run();
   const q = new URLSearchParams({
     response_type: 'code', client_id: p.clientId, redirect_uri: callbackUrl(env, name),
     scope: p.scope, state, ...(p.kind === 'graph' ? {} : { nonce }), ...p.extra,
@@ -110,19 +111,22 @@ export async function startAuth(env, name, extra, now) {
     q.set('code_challenge', b64url(await crypto.subtle.digest('SHA-256', enc.encode(verifier))));
     q.set('code_challenge_method', 'S256');
   }
-  return `${p.auth}?${q}`;
+  return { url: `${p.auth}?${q}`, bind };
 }
 
 // Bước 2: hãng gửi người dùng về kèm code và state. Đổi code lấy ID token, kiểm tra kỹ, trả mã định danh.
-export async function finishAuth(env, name, code, state, now) {
+// `bind` là giá trị cookie tạm của trình duyệt vừa quay về; phải khớp với trình duyệt đã bắt đầu lượt này.
+export async function finishAuth(env, name, code, state, bind, now) {
   const p = providerConfig(env, name);
   if (!p) throw new HttpError(400, 'provider_unavailable');
   if (typeof code !== 'string' || !code || code.length > 2048) throw new HttpError(400, 'bad_code');
   if (typeof state !== 'string' || state.length < 20 || state.length > 100) throw new HttpError(400, 'bad_state');
   const st = await env.DB.prepare(
-    'DELETE FROM oauth_states WHERE state_hash = ? AND provider = ? AND expires_at > ? RETURNING nonce, verifier, intent, display_name, invite_code')
+    'DELETE FROM oauth_states WHERE state_hash = ? AND provider = ? AND expires_at > ? RETURNING nonce, verifier, intent, display_name, invite_code, bind_hash')
     .bind(await sha256(state), name, now).first();
   if (!st) throw new HttpError(400, 'state_expired');
+  // Dòng state đã bị xoá ở trên (dùng một lần) dù khớp hay không. Không có cookie hoặc không khớp: từ chối, như một lượt do người khác bắt đầu.
+  if (!st.bind_hash || typeof bind !== 'string' || !bind || bind.length > 100 || st.bind_hash !== await sha256(bind)) throw new HttpError(400, 'state_mismatch');
 
   const form = new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: callbackUrl(env, name) });
   const headers = { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' };

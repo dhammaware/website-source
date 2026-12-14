@@ -57,13 +57,22 @@ export function checkOrigin(request, env) {
 }
 
 export const COOKIE = '__Host-dpt';
-export function readCookie(request) {
+export function readNamedCookie(request, name) {
   const raw = request.headers.get('Cookie') || '';
   for (const part of raw.split(';')) {
     const [k, ...v] = part.trim().split('=');
-    if (k === COOKIE) return v.join('=');
+    if (k === name) return v.join('=');
   }
   return null;
+}
+export function readCookie(request) { return readNamedCookie(request, COOKIE); }
+
+// Cookie tạm gắn lượt đăng nhập bằng hãng với đúng trình duyệt đã bấm nút (chống login CSRF).
+// Tiền tố __Host- buộc Path=/ và không có Domain, nên trang con khác không ghi đè được. Hết hạn sau 10 phút như state.
+export const OAUTH_BIND_COOKIE = '__Host-dpt-oauth';
+export const OAUTH_BIND_TTL_SEC = 600;
+export function oauthBindCookie(value, maxAgeSec = OAUTH_BIND_TTL_SEC) {
+  return `${OAUTH_BIND_COOKIE}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`;
 }
 export function sessionCookie(value, maxAgeSec) {
   return `${COOKIE}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`;
