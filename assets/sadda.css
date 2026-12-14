@@ -109,17 +109,29 @@ footer.foot{background:var(--canvas)}
 .homebtn.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px}
 .homebtn.ic .hi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-/* Đầu trang DhammaSadda trên màn hẹp (12/12/2026): hàng trên logo và các nút (Tìm kiếm cạnh Aa), hàng dưới đường dẫn và liên kết đổi tiếng.
-   Trang .dwpage (Hỏi đáp, Giới thiệu) không đổi. */
-@media(max-width:759px){
-body:not(.dwpage) header.top .wrap{justify-content:flex-start;gap:4px 6px}
-body:not(.dwpage) header.top .wrap::after{content:"";order:1;flex-basis:100%}
-body:not(.dwpage) header.top [data-dw-search]{margin-left:auto}
-body:not(.dwpage) header.top .dwv{margin-left:0}
-body:not(.dwpage) header.top nav.crumb{order:2;display:flex;flex-wrap:wrap;white-space:normal;overflow:visible}
-body:not(.dwpage) header.top .lang{order:2;padding:6px 0}
+/* ===== Đầu trang con thống nhất (Bước 1A, Sư duyệt mẫu 14/12/2026; thay khối hai hàng 12/12/2026) =====
+   Cùng chiều cao, cỡ nút và kiểu nút với đầu trang của DhammaPāṭha (assets/dpt.css). Chỉ CSS, không đổi HTML.
+   Trên màn hẹp: một hàng, ẩn lối đi, liên kết đổi ngôn ngữ rút còn EN/VI, nút Tìm kiếm chỉ còn biểu tượng. */
+header.top{padding:0}
+header.top .wrap{min-height:60px;padding-top:12px;padding-bottom:10px;gap:16px;flex-wrap:nowrap;align-items:center}
+header.top nav.crumb{font:500 14px/1.4 Inter,system-ui,sans-serif}
+header.top a.lang,header.top button.dws-btn{display:inline-flex;align-items:center;gap:6px;flex:none;height:36px;padding:0 12px;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+header.top a.lang:hover,header.top button.dws-btn:hover{border-color:var(--mauve);color:var(--ink);text-decoration:none}
+header.top button.dws-btn svg{width:16px;height:16px;flex:none}
+@media(max-width:640px){
+header.top .wrap{gap:6px;padding-left:8px;padding-right:8px;padding-top:10px;padding-bottom:8px}
+header.top nav.crumb{display:none}
+header.top .dwv,header.top .wrap>.dwv{margin-left:0}
+header.top .wrap>a.lang,header.top .wrap>button.dws-btn{order:0}
+header.top a.lang[hreflang]{font-size:0;padding:0 10px}
+header.top a.lang[hreflang]::after{content:attr(hreflang);text-transform:uppercase;font:600 14px/1 Inter,system-ui,sans-serif}
+header.top button.dws-btn{font-size:0;gap:0;width:36px;padding:0;justify-content:center}
+header.top .homebtn.ic{width:36px;height:36px}
+header.top .wrap>nav.crumb+*{margin-left:auto}
 }
-@media(max-width:359px){
-body:not(.dwpage) header.top .wrap{padding:0 12px}
-body:not(.dwpage) header.top img{height:22px}
+@media(max-width:520px){
+header.top img{height:22px}
+header.top .homebtn.ic{width:34px;height:34px}
+header.top a.lang,header.top button.dws-btn{height:32px}
+header.top button.dws-btn{width:32px}
 }
