@@ -10,13 +10,15 @@
 #   /dpt/              mục lục chung
 # Trường Bộ (dn1–34) đã có trang và hàng việc của người góp sức: KHÔNG dựng lại phần lời kinh, chỉ thay cột mục lục bên trái.
 # Một hàng = một đoạn của chính bản dịch (ngắt theo người dịch). Nguồn ghi tự động theo nơi đã lấy (sources.json).
-# Chạy: DPT_SRC=<dữ liệu> python3 build_pages_v3.py <kho website> <thư mục kết quả ghép> <sources.json> [số ?v=]
+# Chạy: DPT_SRC=<dữ liệu> python3 build_pages_v3.py <kho website> <thư mục kết quả ghép> <sources.json> <số ?v=>
 import html, json, os, re, sys, glob
 from load import index, pli, vi_title, translator, SRC
 from seo_meta import meta as seo_meta   # thẻ cho máy tìm kiếm (Sư mở công khai 01/12/2026)
 
 WEB, ALN, SRCMAN = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8"))
-VER = sys.argv[4] if len(sys.argv) > 4 else "20261212b"
+# Số ?v= bắt buộc: không có số mặc định, vì một số cũ ghi đè lên trang đang chạy sẽ làm trình duyệt dùng lại tệp cũ.
+if len(sys.argv) < 5: sys.exit("Thiếu số ?v= (đối số thứ tư). Ví dụ: python3 build_pages_v3.py <kho> <ghép> <sources.json> 20261214a")
+VER = sys.argv[4]
 esc = lambda s: html.escape(str(s), quote=True)
 SCD = os.path.join(SRC, "sc-data", "structure", "tree")
 

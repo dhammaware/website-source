@@ -5,6 +5,11 @@ Người phụ trách: xem Project DhammaKey trên claude.ai (KHÔNG ghi tên ng
 ## Đặt tên (Sư dặn 05/12/2026)
 Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, tên tệp mã, khoá cấu hình) đặt tên bằng tiếng Anh; chú thích trong mã giữ tiếng Việt; không đổi tên thứ đã có.
 
+## English Code, Vietnamese Comments (Sư chốt 13/12/2026, áp dụng từ 14/12/2026; chi tiết: `luat/quy-uoc-dat-ten-ma.md` ở kho docs)
+- Mã viết mới đặt tên tiếng Anh: thư mục, tệp mã (`kebab-case`), hàm, biến, hằng số (JavaScript `camelCase`, `PascalCase`, `UPPER_SNAKE_CASE`; Python và SQL `snake_case`), mã lỗi API, enum, khoá JSON, cột cơ sở dữ liệu mới, nhánh Git.
+- Chú thích trong mã viết tiếng Việt, ngắn gọn, nói lý do nghiệp vụ.
+- Giữ nguyên: không đổi tên hàng loạt tệp, bảng, cột, đường dẫn cũ đang chạy ổn trong các PR không liên quan; chuỗi hiển thị bản Việt và hồ sơ nghiệm thu vẫn tiếng Việt.
+
 ## Địa chỉ người đọc thấy bằng tiếng Anh (Sư duyệt 12/12/2026)
 - Trang: `/about/`, `/faq/`, `/install-guide/steps/` (Anh thêm `/en/` đầu), `/dpt/guide/`, `/dpt/guide/steps/`, `/dpt/invitation/` (vẫn tạm ẩn, noindex), `/dpt/origins/`, `/dpt/contribute/`. Địa chỉ cũ chuyển tiếp 301 trong `_redirects` (cả có và không có dấu `/` cuối; `?…` và `#…` được giữ): không xoá.
 - Mục `#…`: `software`, `download`, `apps`, `privacy`, `terms`, `feedback`, `whats-new`, `roadmap`, `help`, `install-guide`, `usage`, `usage-windows|macos|linux`, `dhammapatha-about`; trang góp sức: `signup`, `admin`, `history`; mục lục `/dpt/`: `dn`. Tên cũ còn trong thư đã gửi và trong ~3.400 trang kinh (không sửa hàng loạt), nên bảng đổi tên phải giữ: `OLD_HASH` ở `app.js`, `assets/dpt-tnv.js`, `assets/dw-page.js`, và đoạn `#truong-bo` trong `assets/dpt.js`. Riêng id `gioi-thieu-trang`, `gioi-thieu-muc-luc` giữ nguyên.
