@@ -19,7 +19,7 @@ L = {
  "vi": {"lang":"vi","wod_cap":"Từ của ngày","srch_label":"Tìm một từ Pāli","srch_ph":"Ví dụ: panna hoặc paññā","srch_none":"Chưa thấy từ nào khớp trong các từ đã đăng.","srch_err":"Chưa tải được dữ liệu tìm kiếm; quý vị vẫn có thể chọn từ trong danh sách bên dưới.","srch_n":"{n} từ khớp","tip_srch":"Gõ chữ Pāli có dấu hay không dấu đều được, kể cả các dạng biến cách. Việc tìm diễn ra ngay trên máy của quý vị, không có gì được gửi đi.","wod_sub":"Mỗi ngày một từ","wod_full":"Xem mục từ đầy đủ","wod_none":"Câu kinh của từ này chưa nối được tới một đoạn cụ thể trên DhammaPāṭha; quý vị có thể đọc câu kinh trong mục từ đầy đủ.","wod_more":"Mở chi tiết và các từ liên quan","wod_less":"Thu gọn chi tiết","wod_h1":"Cấu tạo và phát âm","wod_h2":"Biến cách","wod_h3":"Các từ liên quan","wod_ipa":"IPA","wod_root":"Cấu tạo","tip_wod":"Mỗi ngày trang hiển thị một từ Pāli. Quý vị có thể mở chi tiết để xem cấu tạo, biến cách và các từ liên quan.","tip_more":"Bấm để mở hoặc thu gọn phần cấu tạo, phát âm, biến cách và từ liên quan. Không có gì được gửi đi khi quý vị bấm.","tip_kinh":"Liên kết chỉ hiện khi tìm được đúng câu kinh trong DhammaPāṭha; nếu chưa chắc, trang chỉ ghi chú và không nối đoán.","tip_label":"Giải thích","tip_all":"Các từ đã đăng","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
   "mean":"Nghĩa",
   "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng",
-  "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
+  "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gfunc":"Chức năng","gsg":"Số ít","gpl":"Số nhiều","tip_gtab":"Mỗi hàng là một cách. Cột Chức năng nói cách ấy thường dùng để làm gì trong câu; bảng gồm bảy cách chính và Hô cách (ālapana). Tên cách theo Kaccāyana.","tip_gcase":"Tên cách theo Kaccāyana, tên tiếng Việt, số thứ tự và viết tắt quen dùng (nom., acc., …).","tip_gfunc":"Cách ấy thường dùng để làm gì. Lời giải ngắn cho người mới, kèm câu sūtra của Kaccāyana.","gnote":"Có chỗ hình thái trùng nhau giữa các cách. Mỗi cách vẫn giữ một dòng riêng, vì chức năng khác nhau.","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách, câu sūtra và lời giải chức năng: Kaccāyana-vyākaraṇa, Kārakakappa; số sūtra (bản VRI/CST4, tipitaka.org) chỉ hiện khi mục có dữ liệu.","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
@@ -27,7 +27,7 @@ L = {
  "en": {"lang":"en","wod_cap":"Word of the day","srch_label":"Find a Pāli word","srch_ph":"For example: panna or paññā","srch_none":"No published word matches.","srch_err":"The search data could not be loaded; you can still pick a word from the list below.","srch_n":"Matches: {n}","tip_srch":"You can type Pāli with or without diacritics, including inflected forms. The search runs on your own device; nothing is sent anywhere.","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
   "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published words",
-  "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
+  "form":"Grammar","gcase":"Case (Kaccāyana)","gfunc":"Function","gsg":"Singular","gpl":"Plural","tip_gtab":"Each row is one case. The Function column says what that case is usually used for in a sentence; the table has the seven main cases and the vocative (ālapana). Case names follow Kaccāyana.","tip_gcase":"Case name after Kaccāyana, its number and the usual abbreviation (nom., acc., …).","tip_gfunc":"What the case is usually used for. A short line for newcomers, with the Kaccāyana sūtra.","gnote":"In places the forms of different cases coincide. Each case still keeps its own row, because its function differs.","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names, sūtra text and function lines: Kaccāyana-vyākaraṇa, Kārakakappa; sūtra numbers (VRI/CST4 edition, tipitaka.org) appear only where an entry has them.","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
@@ -129,10 +129,41 @@ def render_related(e, lang):
         return f'<a class="xl" href="{url(lang, tid)}">{esc(r["pali"])}</a>' if tid and tid != e["id"] else esc(r["pali"])
     return "".join(f'<li>{relw(r)} <span>{esc(r["vi"] if lang=="vi" else r["en"])}</span></li>' for r in e["related"])
 
+# Tám cách: tên Việt, lời giải chức năng song ngữ và câu sūtra Pāli (Kaccāyana-vyākaraṇa, Kārakakappa; Sư và Gemini chốt 15/12/2026).
+# Khoá là tên cách như lưu trong data/sadda (cột đầu của bảng biến cách); không ghi số sūtra.
+CASE_INFO = {
+ "paṭhamā": ("Chủ cách", "Chỉ nghĩa danh từ gốc; thường làm chủ ngữ trong câu.", "Nominal base meaning; typically the subject of a sentence.", "Liṅgatthe paṭhamā."),
+ "dutiyā": ("Đối cách", "Chỉ đối tượng trực tiếp của hành động (kamma).", "Direct object of an action (kamma).", "Kammatthe dutiyā."),
+ "tatiyā": ("Sử dụng cách", "Chỉ phương tiện, công cụ (karaṇa), tác nhân hoặc sự đi cùng (bằng, bởi, với).", "Means, instrument (karaṇa), agent, or accompaniment (by, with).", "Karaṇe tatiyā."),
+ "catutthī": ("Chỉ định cách", "Chỉ người nhận hoặc mục đích hướng tới (sampadāna: cho, đến, vì).", "Recipient or purpose (sampadāna: to, for).", "Sampadāne catutthī."),
+ "pañcamī": ("Xuất xứ cách", "Chỉ điểm xuất phát, sự tách rời hoặc nguyên nhân (apādāna: từ, do).", "Point of departure, separation, or cause (apādāna: from).", "Apādāne pañcamī."),
+ "chaṭṭhī": ("Sở hữu cách", "Chỉ sự sở hữu hoặc mối quan hệ thuộc về (sāmī: của).", "Possession or relation (sāmī: of).", "Sāmismiṃ chaṭṭhī."),
+ "sattamī": ("Định sở cách", "Chỉ nơi chốn, vị trí hoặc thời điểm (okāsa: ở, trong, tại, khi).", "Place, location, or time (okāsa: in, on, at).", "Okāse sattamī."),
+ "ālapana": ("Hô cách", "Dùng khi gọi hoặc xưng hô trực tiếp (này…).", "Direct address (vocative).", "Ālapane ca."),
+}
+
 def render_decl(tb, lang, t):
-    """Một bảng biến cách (dùng ở trang mục từ và ở khối chi tiết của trang chỉ mục)."""
-    rows = "".join(f'<tr><th scope="row"><span lang="pi">{esc(r[0])}</span> <small>({r[1]}, {esc(r[2])}; {t["gk"]} {r[5]})</small></th><td lang="pi">{esc(r[3])}</td><td lang="pi">{esc(r[4])}</td></tr>' for r in tb["rows"])
-    return f'<h3>{esc(tb[lang])}</h3><table class="decl"><thead><tr><th>{t["gcase"]}</th><th>{t["gsg"]}</th><th>{t["gpl"]}</th></tr></thead><tbody>{rows}</tbody></table>'
+    """Một bảng biến cách có cột Chức năng (dùng ở trang mục từ và ở khối chi tiết của trang chỉ mục).
+    Nhãn data-l lấy từ bảng nhãn của đúng ngôn ngữ để thẻ ở màn hình hẹp không lẫn tiếng Việt vào trang Anh."""
+    rows = ""
+    for r in tb["rows"]:
+        info = CASE_INFO.get(r[0])
+        vi_name = f"{info[0]} · " if info and lang == "vi" else ""
+        sut = f' · {t["gk"]} {esc(r[5])}' if r[5] else ""
+        func = ""
+        if info:
+            func = f'{esc(info[1] if lang == "vi" else info[2])}<br><small lang="pi"><i>“{esc(info[3])}”</i></small>'
+        rows += (f'<tr><th scope="row"><span lang="pi">{esc(r[0])}</span> <small>{vi_name}{r[1]} · {esc(r[2])}{sut}</small></th>'
+                 f'<td data-l="{esc(t["gfunc"])}">{func}</td>'
+                 f'<td lang="pi" data-l="{esc(t["gsg"])}">{esc(r[3])}</td><td lang="pi" data-l="{esc(t["gpl"])}">{esc(r[4])}</td></tr>')
+    # Có hai hàng trùng hình thái ở cùng một cột thì thêm câu giải thích ngắn cho người mới.
+    dup = any(len({r[c] for r in tb["rows"]}) < len(tb["rows"]) for c in (3, 4))
+    note = f'<p class="gnote">{esc(t["gnote"])}</p>' if dup else ""
+    head = (f'<th scope="col">{t["gcase"]} {tip_i(t["tip_gcase"], t["tip_label"])}</th>'
+            f'<th scope="col">{t["gfunc"]} {tip_i(t["tip_gfunc"], t["tip_label"])}</th>'
+            f'<th scope="col">{t["gsg"]}</th><th scope="col">{t["gpl"]}</th>')
+    return (f'<h3>{esc(tb[lang])} {tip_i(t["tip_gtab"], t["tip_label"])}</h3>'
+            f'<table class="decl fn"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{note}')
 
 def tip_i(text, label, extra=""):
     """Dấu (i) tĩnh: rê chuột hoặc chạm thì hiện lời giải; không cần JavaScript (Esc đóng thêm ở assets/sadda.js)."""
@@ -276,7 +307,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215d">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215e">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -351,7 +382,7 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215d">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215e">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>

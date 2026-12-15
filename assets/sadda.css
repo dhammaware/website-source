@@ -184,3 +184,16 @@ header.top a.lang[hreflang]{padding:0 8px}
 }
 /* Bảng biến cách rộng hơn màn hình hẹp thì cuộn ngang trong chính khung bảng, không làm cả trang tràn. */
 @media(max-width:640px){table.decl{display:block;max-width:100%;overflow-x:auto}}
+
+/* Bảng biến cách có cột Chức năng (S1g): từ 641px là bảng bốn cột; ≤640px mỗi cách là một thẻ, không cần cuộn ngang. */
+table.decl.fn td:nth-child(2){font:400 .88rem/1.5 Inter,system-ui,sans-serif;color:var(--muted)}
+table.decl.fn th[scope=col] .sd-i{margin-left:4px}
+.gnote{font:400 .85rem/1.55 Inter,system-ui,sans-serif;color:var(--muted);margin:4px 0 14px}
+@media(max-width:640px){
+table.decl.fn,table.decl.fn tbody{display:block;overflow:visible}
+table.decl.fn thead{position:absolute;left:-9999px}
+table.decl.fn tr{display:block;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px;background:var(--surface,transparent)}
+table.decl.fn th,table.decl.fn td{display:block;border:0;padding:3px 0}
+table.decl.fn td::before{content:attr(data-l) ": ";font:600 .75rem Inter,system-ui,sans-serif;color:var(--muted)}
+table.decl.fn td:nth-child(2)::before{display:block}
+}

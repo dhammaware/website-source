@@ -6,7 +6,7 @@
 name: sadda-validate
 on:
   pull_request:
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", "assets/search-normalize.js", "tools/search_normalize.py", "tools/test_search_normalize.py", "tools/test_build_sadda_index.py", "tools/test-search-normalize.mjs", "data/search-normalize-cases.json", "data/topic-clusters.json", "tools/validate_topic_clusters.py", "tools/test_topic_clusters.py", ".github/workflows/sadda-validate.yml"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", "assets/search-normalize.js", "tools/search_normalize.py", "tools/test_search_normalize.py", "tools/test_build_sadda_index.py", "tools/test_render_decl.py", "tools/test-search-normalize.mjs", "data/search-normalize-cases.json", "data/topic-clusters.json", "tools/validate_topic_clusters.py", "tools/test_topic_clusters.py", ".github/workflows/sadda-validate.yml"]
   push:
     branches: [main]
     paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "dpt/segments.json"]
@@ -35,6 +35,7 @@ jobs:
         run: |
           python3 tools/test_search_normalize.py
           python3 tools/test_build_sadda_index.py
+          python3 tools/test_render_decl.py
           node tools/test-search-normalize.mjs
       # Cụm chủ đề (S1c, đề xuất chờ Sư chốt): mã mục có thật, đã đăng, mỗi mục đã đăng nằm trong cụm hoặc ở "unassigned"
       - name: Kiểm cụm chủ đề
