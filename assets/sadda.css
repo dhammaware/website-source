@@ -206,3 +206,20 @@ section.tier{border:1px solid var(--line);border-radius:8px;background:var(--sur
 section.tier>h2{margin:0 0 8px;font:600 1rem Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 section.tier .ipa{margin-top:0}
 section.tier .pos{margin:0}
+
+/* Nút "Lưu từ này" (Đợt 2, S2a): chỉ hiện khi có JavaScript (sadda.js đặt lớp js trên html); không có JavaScript thì ẩn gọn */
+.sv{display:none;margin:12px 0 0}
+html.js .sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sv[hidden],.sv [hidden]{display:none!important}
+.sv-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 14px;font:500 .9rem/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+.sv-btn:hover{border-color:var(--mauve)}
+.sv-btn svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sv-btn.on{background:var(--soft);border-color:var(--mauve);color:var(--brand)}
+.sv-btn.on svg{fill:currentColor}
+.sv-sm{margin:10px 0 0}
+.sv-sm .sv-btn{min-height:32px;padding:4px 10px;font-size:.82rem}
+.sv-list{font:500 .85rem/1.4 Inter,system-ui,sans-serif}
+.sv .sd-i{display:inline-block}
+.sv .sd-tip{display:none}
+.sv .sd-i:hover .sd-tip,.sv .sd-i:focus-within .sd-tip{display:block}
+.sv-msg{flex-basis:100%;margin:2px 0 0;padding:9px 12px;border:1px solid var(--warn);border-radius:6px;background:var(--canvas);font:400 .88rem/1.5 Inter,system-ui,sans-serif}
