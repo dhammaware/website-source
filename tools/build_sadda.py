@@ -24,12 +24,15 @@ L = {
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
   "sl_title":"Danh sách từ của quý vị","sl_tip_label":"Giải thích",
-  "sl_tip_list":"Các từ quý vị đã lưu, giữ trong trình duyệt này. Quý vị lọc được theo trạng thái và theo chủ đề.",
+  "sl_tip_list":"Các từ quý vị đã lưu, giữ trong trình duyệt này. Quý vị lọc được theo trạng thái và theo chủ đề, và ôn lại bằng thẻ lật.",
   "sl_empty":"Quý vị chưa lưu từ nào. Ở trang của mỗi từ có nút “Lưu từ này”; từ đã lưu sẽ hiện ở đây.",
   "sl_status":"Trạng thái","sl_tip_status":"Quý vị tự đặt trạng thái cho từng từ. Trạng thái chỉ để quý vị sắp xếp việc học của mình.",
   "sl_topic":"Chủ đề","sl_tip_topic":"Các chủ đề do DhammaSadda gom sẵn. Một từ có thể thuộc nhiều chủ đề; từ chưa thuộc chủ đề nào chỉ hiện ở “Mọi chủ đề”.",
   "sl_all":"Tất cả","sl_review":"Cần xem lại","sl_known":"Đã quen","sl_alltopics":"Mọi chủ đề","sl_remove":"Bỏ lưu",
   "sl_nomatch":"Chưa có từ nào khớp với lựa chọn này. Quý vị có thể chọn “Tất cả” hoặc “Mọi chủ đề”.",
+  "sl_review_btn":"Ôn các từ này","sl_tip_review":"Mở từng thẻ cho các từ đang hiện trong danh sách. Không có điểm số hay xếp hạng; quý vị dừng lúc nào cũng được.",
+  "sl_flip":"Lật thẻ","sl_pos":"Thẻ {x} trong {y}","sl_tip_pos":"Chỉ cho biết quý vị đang ở thẻ nào trong lượt này. Không tính điểm và không lưu lại.",
+  "sl_open":"Mở trang của từ này ›","sl_back":"Quay lại danh sách","sl_end":"Đã hết các thẻ trong lượt này.","sl_again":"Ôn lại từ đầu",
   "sv_off":"Lưu từ này","sv_on":"Đã lưu","sv_list":"Xem danh sách đã lưu","sv_group":"Danh sách từ riêng",
   "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy.",
   "sv_tip_on":"Bấm lại để bỏ lưu. Từ bỏ lưu chỉ mất khỏi danh sách trong trình duyệt này.",
@@ -43,12 +46,15 @@ L = {
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
   "sl_title":"Your word list","sl_tip_label":"Explanation",
-  "sl_tip_list":"The words you have saved, kept in this browser. You can filter by status and by topic.",
+  "sl_tip_list":"The words you have saved, kept in this browser. You can filter by status and by topic, and review them with flip cards.",
   "sl_empty":"You have not saved any words yet. Each entry page has a “Save this word” button; saved words appear here.",
   "sl_status":"Status","sl_tip_status":"You set the status of each word yourself. It is only a way to organise your own study.",
   "sl_topic":"Topic","sl_tip_topic":"Topics grouped by DhammaSadda. A word can belong to more than one; a word with no topic appears only under “All topics”.",
   "sl_all":"All","sl_review":"To review","sl_known":"Familiar","sl_alltopics":"All topics","sl_remove":"Remove",
   "sl_nomatch":"No saved word matches this choice. You can choose “All” or “All topics”.",
+  "sl_review_btn":"Review these words","sl_tip_review":"Opens one card at a time for the words now shown. There are no scores or rankings; you can stop at any time.",
+  "sl_flip":"Turn over","sl_pos":"Card {x} of {y}","sl_tip_pos":"Shows only which card you are on in this round. Nothing is scored or kept.",
+  "sl_open":"Open this word’s page ›","sl_back":"Back to the list","sl_end":"There are no more cards in this round.","sl_again":"Start again",
   "sv_off":"Save this word","sv_on":"Saved","sv_list":"View saved list","sv_group":"Your word list",
   "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else.",
   "sv_tip_on":"Press again to remove it. A removed word is deleted only from the list in this browser.",
@@ -367,7 +373,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215h">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215i">
 <script src="/assets/sadda.js"></script>
 <script src="/assets/sadda-saved.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -408,7 +414,7 @@ def page(e, lang, draft):
 def index_page(entries, lang, wod=None):
     t = L[lang]; other = "en" if lang=="vi" else "vi"
     canon = SITE+idx(lang)
-    items = "".join(f'<li><a href="{url(lang,e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span>{esc(e["meanings"][0]["vi" if lang=="vi" else "en"])}</span></li>' for e in entries)
+    items = "".join(f'<li data-ipa="{esc(e.get("ipa", ""))}"><a href="{url(lang,e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span>{esc(e["meanings"][0]["vi" if lang=="vi" else "en"])}</span></li>' for e in entries)
     jsonld = {"@context":"https://schema.org","@graph":[
       {"@type":"CollectionPage","name":t["idx_title"],"url":canon,"inLanguage":lang,"description":t["idx_desc"]},
       {"@type":"BreadcrumbList","itemListElement":[
@@ -442,13 +448,13 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215h">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215i">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
 <script src="/assets/sadda-saved.js?v=20261215a" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
 <script src="/assets/sadda-search.js?v=20261215a" defer></script>
-<script src="/assets/sadda-list.js?v=20261215a" defer></script>
+<script src="/assets/sadda-list.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
