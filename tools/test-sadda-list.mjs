@@ -72,3 +72,49 @@ test("cleanClusters: chọn đúng ngôn ngữ, bỏ dữ liệu sai dạng", ()
   assert.deepEqual(cleanClusters(null, "vi"), []);
   assert.deepEqual(cleanClusters({ version: 1, clusters: "x" }, "vi"), []);
 });
+
+// ---- Lượt ôn (S2c) ----
+const { createSession } = require("../assets/sadda-list.js");
+
+test("lượt ôn: đi lần lượt, mỗi thẻ một lần, hết thì done", () => {
+  const s = createSession(["a", "b", "c"]);
+  assert.equal(s.total(), 3); assert.equal(s.position(), 1); assert.equal(s.current(), "a");
+  const seen = [];
+  while (!s.done()) { seen.push(s.current()); s.answer(); }
+  assert.deepEqual(seen, ["a", "b", "c"]);
+  assert.equal(s.current(), null);
+  s.answer(); s.flip();
+  assert.equal(s.done(), true); assert.equal(s.isFlipped(), false);
+});
+
+test("lượt ôn: lật thẻ rồi trả lời thì thẻ kế bắt đầu ở mặt trước", () => {
+  const s = createSession(["a", "b"]);
+  assert.equal(s.isFlipped(), false);
+  s.flip(); assert.equal(s.isFlipped(), true);
+  s.answer(); assert.equal(s.isFlipped(), false); assert.equal(s.position(), 2);
+});
+
+test("lượt ôn: không lặp thẻ đã trả lời trong cùng lượt", () => {
+  const s = createSession(["a", "b", "c"]);
+  s.answer(); s.answer();
+  assert.deepEqual(s.ids(), ["a", "b", "c"]);
+  assert.equal(s.current(), "c");
+});
+
+test("lượt ôn: bỏ từ đã bị bỏ lưu ở phần chưa xem, giữ phần đã xem", () => {
+  const s = createSession(["a", "b", "c", "d"]);
+  s.answer();
+  s.flip();
+  s.prune((id) => id !== "b" && id !== "a");
+  assert.deepEqual(s.ids(), ["a", "c", "d"]);
+  assert.equal(s.current(), "c"); assert.equal(s.isFlipped(), false); assert.equal(s.total(), 3);
+  s.prune(() => false);
+  assert.equal(s.done(), true);
+});
+
+test("lượt ôn: danh sách rỗng thì xong ngay; ids là bản sao", () => {
+  assert.equal(createSession([]).done(), true);
+  const src = ["a"]; const s = createSession(src); src.push("z");
+  assert.deepEqual(s.ids(), ["a"]);
+  s.ids().push("q"); assert.deepEqual(s.ids(), ["a"]);
+});

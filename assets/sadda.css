@@ -244,3 +244,16 @@ html.js .sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sl-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .sl .sd-i{display:inline-block}
 @media(max-width:520px){.sl{padding:12px}.sl-items li{grid-template-columns:1fr}}
+
+/* Thẻ ôn (Đợt 2, S2c): nằm trong khối #saved-list; không điểm số, chỉ hai nút trung tính */
+.sl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.sl-card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:210px;margin-top:14px;padding:26px 20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center}
+.sl-big{margin:0;font:600 2.2rem/1.2 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere}
+.sl-ipa{color:var(--muted);font:400 1rem Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.sl-mean{margin:4px 0 0;max-width:34em;font:400 1.05rem/1.55 "Source Serif 4",Georgia,serif}
+.sl-open{font:500 .88rem Inter,system-ui,sans-serif}
+.sl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sl-two .sl-btn{justify-content:center;padding:10px 14px}
+.sl-card+.sl-row{justify-content:center}
+.sl-pos{margin:10px 0 0;text-align:center;color:var(--muted);font:500 .8rem Inter,system-ui,sans-serif}
+@media(max-width:520px){.sl-two{grid-template-columns:1fr}.sl-big{font-size:1.9rem}}

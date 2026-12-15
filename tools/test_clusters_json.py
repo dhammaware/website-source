@@ -47,7 +47,7 @@ class ClustersJson(unittest.TestCase):
             m = re.search(r'id="saved-list"[^>]*data-i18n="([^"]+)"', h)
             i18n = json.loads(__import__("html").unescape(m.group(1)))
             self.assertEqual(set(i18n), {k[3:] for k in B.L[lang] if k.startswith("sl_")})
-            self.assertNotIn("thẻ lật", json.dumps(i18n, ensure_ascii=False)); self.assertNotIn("flip", json.dumps(i18n))
+            self.assertIn("review_btn", i18n)
             # khối đứng sau khung Từ của ngày
             self.assertLess(h.index('class="sd-wod"'), h.index('id="saved-list"'))
 
@@ -56,5 +56,18 @@ class ClustersJson(unittest.TestCase):
             self.assertTrue(B.L["en"].get(k), k)
             self.assertNotIn("!", B.L["vi"][k] + B.L["en"][k])
             self.assertIsNone(re.search(r"(?<!\w)(ạ|nhé|con|Sư|PR)(?!\w)", B.L["vi"][k] + " " + B.L["en"][k]), k)
+            # Không trò chơi hoá: không điểm số tính cho người học, phần trăm, huy hiệu, chuỗi ngày, lời khen
+            allt = (B.L["vi"][k] + " " + B.L["en"][k]).lower()
+            for bad in ("%", "huy hiệu", "chuỗi ngày", "streak", "badge", "tuyệt vời", "giỏi lắm", "well done", "great job", "congrat"):
+                self.assertNotIn(bad, allt, k)
+
+    def test_wordlist_has_ipa(self):
+        for path in ("sadda/index.html", "en/sadda/index.html"):
+            h = (ROOT / path).read_text("utf-8")
+            lis = re.findall(r'<li data-ipa="([^"]*)"><a href="/(?:en/)?sadda/', h)
+            self.assertGreater(len(lis), 10, path)
+            # Mục không có IPA trong dữ liệu thì để trống; thẻ ôn chỉ hiện chữ Pāli
+            self.assertEqual(len(lis), h.count('<li data-ipa='), path)
+            self.assertGreater(sum(1 for x in lis if x), len(lis) - 3, path)
 
 if __name__ == "__main__": unittest.main()
