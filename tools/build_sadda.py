@@ -16,7 +16,7 @@ SITE = "https://dhammaware.org"
 esc = lambda s: html.escape(s, quote=True)
 
 L = {
- "vi": {"lang":"vi","wod_cap":"Từ của ngày","wod_sub":"Mỗi ngày một từ","wod_full":"Xem mục từ đầy đủ","wod_none":"Câu kinh của từ này chưa nối được tới một đoạn cụ thể trên DhammaPāṭha; quý vị có thể đọc câu kinh trong mục từ đầy đủ.","wod_more":"Mở chi tiết và các từ liên quan","wod_less":"Thu gọn chi tiết","wod_h1":"Cấu tạo và phát âm","wod_h2":"Biến cách","wod_h3":"Các từ liên quan","wod_ipa":"IPA","wod_root":"Cấu tạo","tip_wod":"Mỗi ngày trang hiển thị một từ Pāli. Quý vị có thể mở chi tiết để xem cấu tạo, biến cách và các từ liên quan.","tip_more":"Bấm để mở hoặc thu gọn phần cấu tạo, phát âm, biến cách và từ liên quan. Không có gì được gửi đi khi quý vị bấm.","tip_kinh":"Liên kết chỉ hiện khi tìm được đúng câu kinh trong DhammaPāṭha; nếu chưa chắc, trang chỉ ghi chú và không nối đoán.","tip_label":"Giải thích","tip_all":"Các từ đã đăng","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
+ "vi": {"lang":"vi","wod_cap":"Từ của ngày","srch_label":"Tìm một từ Pāli","srch_ph":"Ví dụ: panna hoặc paññā","srch_none":"Chưa thấy từ nào khớp trong các từ đã đăng.","srch_err":"Chưa tải được dữ liệu tìm kiếm; quý vị vẫn có thể chọn từ trong danh sách bên dưới.","srch_n":"{n} từ khớp","tip_srch":"Gõ chữ Pāli có dấu hay không dấu đều được, kể cả các dạng biến cách. Việc tìm diễn ra ngay trên máy của quý vị, không có gì được gửi đi.","wod_sub":"Mỗi ngày một từ","wod_full":"Xem mục từ đầy đủ","wod_none":"Câu kinh của từ này chưa nối được tới một đoạn cụ thể trên DhammaPāṭha; quý vị có thể đọc câu kinh trong mục từ đầy đủ.","wod_more":"Mở chi tiết và các từ liên quan","wod_less":"Thu gọn chi tiết","wod_h1":"Cấu tạo và phát âm","wod_h2":"Biến cách","wod_h3":"Các từ liên quan","wod_ipa":"IPA","wod_root":"Cấu tạo","tip_wod":"Mỗi ngày trang hiển thị một từ Pāli. Quý vị có thể mở chi tiết để xem cấu tạo, biến cách và các từ liên quan.","tip_more":"Bấm để mở hoặc thu gọn phần cấu tạo, phát âm, biến cách và từ liên quan. Không có gì được gửi đi khi quý vị bấm.","tip_kinh":"Liên kết chỉ hiện khi tìm được đúng câu kinh trong DhammaPāṭha; nếu chưa chắc, trang chỉ ghi chú và không nối đoán.","tip_label":"Giải thích","tip_all":"Các từ đã đăng","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
   "mean":"Nghĩa",
   "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng",
   "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
@@ -24,7 +24,7 @@ L = {
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
- "en": {"lang":"en","wod_cap":"Word of the day","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
+ "en": {"lang":"en","wod_cap":"Word of the day","srch_label":"Find a Pāli word","srch_ph":"For example: panna or paññā","srch_none":"No published word matches.","srch_err":"The search data could not be loaded; you can still pick a word from the list below.","srch_n":"Matches: {n}","tip_srch":"You can type Pāli with or without diacritics, including inflected forms. The search runs on your own device; nothing is sent anywhere.","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
   "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published words",
   "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
@@ -137,6 +137,15 @@ def render_decl(tb, lang, t):
 def tip_i(text, label, extra=""):
     """Dấu (i) tĩnh: rê chuột hoặc chạm thì hiện lời giải; không cần JavaScript (Esc đóng thêm ở assets/sadda.js)."""
     return f'<span class="sd-i{extra}"><span class="sd-b" tabindex="0" role="button" aria-label="{esc(label)}">i</span><span class="sd-tip" role="tooltip">{esc(text)}</span></span>'
+
+def search_box(t):
+    """Ô tìm không dấu (S1e-2): ẩn khi không có JavaScript; chữ gõ chỉ xử lý trên máy, không gửi đi."""
+    return f'''<section class="sd-search" aria-label="{esc(t["srch_label"])}" data-none="{esc(t["srch_none"])}" data-err="{esc(t["srch_err"])}" data-count="{esc(t["srch_n"])}">
+<label class="sd-slabel" for="sd-q">{esc(t["srch_label"])} {tip_i(t["tip_srch"], t["tip_label"])}</label>
+<input id="sd-q" class="sd-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{esc(t["srch_ph"])}">
+<p class="sd-status sd-note" role="status" aria-live="polite"></p>
+<ul class="sd-results"></ul>
+</section>'''
 
 def word_of_day(e, lang, t):
     """Khung 'Từ của ngày' ở trang chỉ mục (S1e-1): từ, phiên âm, nghĩa chính, liên kết sang DhammaPāṭha khi khớp rõ, chi tiết thu gọn."""
@@ -343,7 +352,10 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261215d">
+<link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
+<script src="/assets/search-normalize.js?v=20261215a" defer></script>
+<script src="/assets/sadda-search.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -356,6 +368,7 @@ def index_page(entries, lang, wod=None):
 <main><div class="wrap"><article>
 <h1 class="sd-h1"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda" height="56"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda" height="56"></h1>
 <p class="lead sd-sub">{t["wod_sub"]}</p>
+{search_box(t)}
 {word_of_day(wod, lang, t) if wod else ""}
 <p class="lead">{t["idx_lead"]}</p>
 <h2>{t["idx_h"]}</h2>
