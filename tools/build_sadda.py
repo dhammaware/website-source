@@ -24,9 +24,9 @@ L = {
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
   "sv_off":"Lưu từ này","sv_on":"Đã lưu","sv_list":"Xem danh sách đã lưu","sv_group":"Danh sách từ riêng",
-  "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy. Quý vị có thể xuất danh sách thành tệp để tự giữ.",
+  "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy.",
   "sv_tip_on":"Bấm lại để bỏ lưu. Từ bỏ lưu chỉ mất khỏi danh sách trong trình duyệt này.",
-  "sv_blocked":"Trình duyệt này đang không cho lưu dữ liệu của trang, nên danh sách chỉ giữ được đến khi quý vị đóng trang. Quý vị có thể xuất tệp để giữ lại.",
+  "sv_blocked":"Trình duyệt này đang không cho lưu dữ liệu của trang, nên danh sách chỉ giữ được đến khi quý vị đóng trang.",
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
  "en": {"lang":"en","wod_cap":"Word of the day","srch_label":"Find a Pāli word","srch_ph":"For example: panna or paññā","srch_none":"No published word matches.","srch_err":"The search data could not be loaded; you can still pick a word from the list below.","srch_n":"Matches: {n}","tip_srch":"You can type Pāli with or without diacritics, including inflected forms. The search runs on your own device; nothing is sent anywhere.","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
@@ -36,9 +36,9 @@ L = {
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
   "sv_off":"Save this word","sv_on":"Saved","sv_list":"View saved list","sv_group":"Your word list",
-  "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else. You can export the list as a file to keep yourself.",
+  "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else.",
   "sv_tip_on":"Press again to remove it. A removed word is deleted only from the list in this browser.",
-  "sv_blocked":"This browser is not allowing the site to store data, so the list lasts only until you close the page. You can export a file to keep it.",
+  "sv_blocked":"This browser is not allowing the site to store data, so the list lasts only until you close the page.",
   "ev":{"under_review":"under review","verified":"checked"},"srcname":{"dpd":"DPD"}},
 }
 
