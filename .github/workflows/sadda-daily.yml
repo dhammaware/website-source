@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/build_sadda.py", "tools/validate_sadda.py"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "data/topic-clusters.json", "tools/build_sadda.py", "tools/validate_sadda.py"]
 permissions:
   contents: write
 concurrency:
