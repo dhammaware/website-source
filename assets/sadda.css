@@ -173,3 +173,14 @@ header.top button.dws-btn{width:32px}
 .sd-morewrap .sd-b{grid-row:2;grid-column:2;align-self:start;margin:25px 0 0 8px}
 .sd-morewrap .sd-tip{grid-row:1;grid-column:1/-1;margin:0 0 12px}
 .sd-morewrap>.sd-more{grid-row:2;grid-column:1}
+
+/* Đầu trang ở 320–360px không tràn ngang (S1e-3, Sư cho phép 15/12/2026): nút Trang chủ không bị ép nhỏ, chữ DhammaSadda và khoảng cách thu gọn vừa đủ. */
+header.top .homebtn.ic{flex:none}
+@media(max-width:360px){
+header.top .wrap{gap:4px;padding-left:6px;padding-right:6px}
+header.top .homebtn.ic{width:32px;height:32px}
+header.top img{height:20px}
+header.top a.lang[hreflang]{padding:0 8px}
+}
+/* Bảng biến cách rộng hơn màn hình hẹp thì cuộn ngang trong chính khung bảng, không làm cả trang tràn. */
+@media(max-width:640px){table.decl{display:block;max-width:100%;overflow-x:auto}}
