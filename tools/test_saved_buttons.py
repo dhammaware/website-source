@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_sadda as B
 
-ENTRIES = [p for p in sorted(ROOT.glob("sadda/*/index.html")) + sorted(ROOT.glob("en/sadda/*/index.html"))]
+ENTRIES = [p for p in sorted(p for p in ROOT.glob("sadda/*/index.html") if p.parent.name != "audio-proto") + sorted(ROOT.glob("en/sadda/*/index.html"))]
 INTERNAL = ("S2a", "dw_sadda", "localStorage", "PR ", "Sư ")
 
 class SavedButtons(unittest.TestCase):

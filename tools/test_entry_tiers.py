@@ -4,7 +4,7 @@
 import pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = [p for p in sorted(ROOT.glob("sadda/*/index.html")) + sorted(ROOT.glob("en/sadda/*/index.html")) if '<section class="tier"' in p.read_text("utf-8")]
+PAGES = [p for p in sorted(p for p in ROOT.glob("sadda/*/index.html") if p.parent.name != "audio-proto") + sorted(ROOT.glob("en/sadda/*/index.html")) if '<section class="tier"' in p.read_text("utf-8")]
 INTERNAL = ("lemma và pos", "Tổng Biên tập quyết", "theo quy ước chỉ làm", "Mục mới có 2 đến 4", "canon<", "lemma and pos keys")
 
 class EntryTiers(unittest.TestCase):

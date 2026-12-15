@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_sadda as B
 
 def published():
-    return {p.parent.name for p in (ROOT / "sadda").glob("*/index.html")}
+    return {p.parent.name for p in (ROOT / "sadda").glob("*/index.html") if p.parent.name != "audio-proto"}  # audio-proto là trang thử nghiệm, không phải mục từ
 
 class ClustersJson(unittest.TestCase):
     def test_only_published(self):
