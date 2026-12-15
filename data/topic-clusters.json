@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "status": "proposal_awaiting_approval",
+  "status_note": {
+    "vi": "ĐỀ XUẤT, chờ Sư chốt danh sách cụm và thứ tự. Chưa dùng ở đâu trên trang. Sư và Gemini sẽ sửa.",
+    "en": "PROPOSAL, awaiting approval of the cluster list and order. Not used anywhere on the site yet."
+  },
+  "as_of_date": "2026-12-15",
+  "clusters": [
+    {
+      "id": "five-hindrances",
+      "order": 1,
+      "title": {"vi": "Năm triền cái", "en": "The five hindrances"},
+      "description": {
+        "vi": "Năm chướng ngại thường nêu cho người hành thiền: dục tham, ác ý, hôn trầm và thuỵ miên, trạo cử và hối quá, hoài nghi.",
+        "en": "The five obstacles usually named for a meditator: sensual desire, ill will, sloth and torpor, restlessness and remorse, doubt."
+      },
+      "entries": ["kamacchanda", "byapada", "thina-middha", "uddhacca-kukkucca", "vicikiccha"]
+    },
+    {
+      "id": "jhana-factors",
+      "order": 2,
+      "title": {"vi": "Chi thiền của sơ thiền", "en": "Factors of the first jhāna"},
+      "description": {
+        "vi": "Năm yếu tố thường nêu cho sơ thiền: tầm, tứ, hỷ, lạc, nhất tâm.",
+        "en": "The five factors usually named for the first jhāna: applied thought, sustained thought, joy, happiness, one-pointedness."
+      },
+      "entries": ["vitakka", "vicara", "piti", "sukha", "ekaggata"]
+    },
+    {
+      "id": "samatha-and-samadhi",
+      "order": 3,
+      "title": {"vi": "Thiền Chỉ và định", "en": "Calm and concentration"},
+      "description": {
+        "vi": "Các từ quanh thiền Chỉ: định, cận định, thiền na, và tướng (nimitta) xuất hiện khi định sâu dần.",
+        "en": "Words around samatha practice: concentration, access concentration, jhāna, and the sign (nimitta) that appears as concentration deepens."
+      },
+      "entries": ["samatha", "samadhi-1", "upacara-samadhi", "jhana", "nimitta", "patibhaga-nimitta"]
+    },
+    {
+      "id": "five-faculties",
+      "order": 4,
+      "title": {"vi": "Năm quyền", "en": "The five faculties"},
+      "description": {
+        "vi": "Tín, tấn, niệm, định, tuệ. Từ samādhi cũng nằm ở cụm trước; mỗi mục vẫn là một mục riêng, nghĩa không gộp.",
+        "en": "Faith, energy, mindfulness, concentration, wisdom. The word samādhi also appears in the previous cluster; each entry remains separate and meanings are not merged."
+      },
+      "entries": ["saddha", "viriya", "sati", "samadhi-1", "panna"]
+    }
+  ],
+  "unassigned": [
+    {
+      "id": "kama",
+      "reason": {
+        "vi": "Chưa rõ nên đặt vào cụm nào; có liên hệ với kāmacchanda (cụm 1) nhưng không phải một triền cái riêng.",
+        "en": "Unclear which cluster fits; related to kāmacchanda (cluster 1) but not a hindrance of its own."
+      }
+    },
+    {
+      "id": "arati",
+      "reason": {
+        "vi": "Mục ghi là đạo quân thứ hai của Māra theo kinh Padhāna; chưa có cụm 'Māra và quân của Māra' vì chưa đủ mục từ đã đăng.",
+        "en": "The entry records it as the second army of Māra in the Padhāna Sutta; no 'Māra and his armies' cluster yet because too few entries are published."
+      }
+    }
+  ]
+}
