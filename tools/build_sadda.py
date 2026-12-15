@@ -101,17 +101,33 @@ def dpt_anchor(x):
             if hits and n >= 5: return f"/dpt/{slug}/#{sents[hits[0]][0]}"
     return None
 
+def entry_forms(e):
+    """Mọi dạng chữ (chữ thường) của một mục: lemma và các dạng trong bảng biến cách. Dùng chung cho liên kết và chỉ mục tìm."""
+    forms = {e["lemma"].lower()}
+    for tb in e.get("grammar",{}).get("tables",[]):
+        for r in tb["rows"]:
+            for c in (r[3], r[4]):
+                for f in c.split(","):
+                    if f.strip(): forms.add(f.strip().lower())
+    return forms
+
+def build_search_indexes(ents):
+    """Hai chỉ mục tìm không dấu (S1d-2): khoá là chữ đã chuẩn hoá bằng search_normalize.fold_key, giá trị là danh sách mã mục (đã xếp).
+    lemma: chữ Pāli chính của mục. forms: mọi dạng biến cách, một dạng có thể trỏ tới nhiều mục (không gộp nghĩa)."""
+    from search_normalize import fold_key
+    lem, frm = {}, {}
+    for e in ents:
+        lem.setdefault(fold_key(e["lemma"]), set()).add(e["id"])
+        for f in entry_forms(e): frm.setdefault(fold_key(f), set()).add(e["id"])
+    pack = lambda d: {"version": 1, "keys": {k: sorted(v) for k, v in sorted(d.items()) if k}}
+    return pack(lem), pack(frm)
+
 LINKS = {}
 def build_links(ents, lang_unused=None):
     """Liên kết nội bộ có chủ đích: chỉ trỏ tới mục ĐÃ đăng; khớp đúng chữ (lemma và dạng biến cách của chính mục); dạng trùng cho hai mục thì bỏ."""
     LINKS.clear(); seen = {}
     for e in ents:
-        forms = {e["lemma"].lower()}
-        for tb in e.get("grammar",{}).get("tables",[]):
-            for r in tb["rows"]:
-                for c in (r[3], r[4]):
-                    for f in c.split(","): forms.add(f.strip().lower())
-        for f in forms:
+        for f in entry_forms(e):
             if f and seen.setdefault(f, e["id"]) != e["id"]: seen[f] = None
     LINKS.update({f:i for f,i in seen.items() if i})
 _TOK = re.compile(r"[A-Za-zĀāĪīŪūṀṃṂṁṅñṭḍṇḷḹṛṝṣśĀ]+")
@@ -362,6 +378,9 @@ def main():
         forms = {"forms": dict(sorted(LINKS.items())), "vi": vi_terms,
                  "words": {e["id"]: {"l": e["lemma"], "vi": short(e["meanings"][0]["vi"]), "en": short(e["meanings"][0]["en"])} for e in ents}}
         (ROOT/"sadda"/"forms.json").write_text(json.dumps(forms, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/forms.json")
+        lem_idx, frm_idx = build_search_indexes(ents)
+        for name, data in (("index-lemma.json", lem_idx), ("index-forms.json", frm_idx)):
+            (ROOT/"sadda"/name).write_text(json.dumps(data, ensure_ascii=False, separators=(",",":"))+"\n", "utf-8"); made.append("sadda/"+name)
         nxt = sorted(upcoming, key=lambda w:(w["date"],w["lemma"]))[:7]
         (ROOT/"sadda"/"next.json").write_text(json.dumps(nxt, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/next.json")
         sm = ROOT/"sitemap.xml"; x = sm.read_text("utf-8")
