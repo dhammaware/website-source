@@ -184,3 +184,13 @@ header.top a.lang[hreflang]{padding:0 8px}
 }
 /* Bảng biến cách rộng hơn màn hình hẹp thì cuộn ngang trong chính khung bảng, không làm cả trang tràn. */
 @media(max-width:640px){table.decl{display:block;max-width:100%;overflow-x:auto}}
+
+/* Mục từ sáu tầng (S1f): thanh nhảy, khung từng tầng, số thứ tự. */
+.tiernav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.tiernav a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:500 .85rem Inter,system-ui,sans-serif;color:var(--ink);text-decoration:none;background:var(--bg)}
+.tiernav a:hover,.tiernav a:focus-visible{border-color:var(--mauve)}
+.tn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand);font:600 .8rem Inter,system-ui,sans-serif}
+section.tier{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px 18px;margin:0 0 14px;scroll-margin-top:12px}
+section.tier>h2{margin:0 0 8px;font:600 1rem Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section.tier .ipa{margin-top:0}
+section.tier .pos{margin:0}
