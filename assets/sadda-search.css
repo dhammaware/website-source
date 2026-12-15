@@ -1,0 +1,20 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+/* Ô tìm không dấu ở trang chỉ mục DhammaSadda (S1e-2). Không có JavaScript thì khối này ẩn, danh sách từ vẫn dùng được. */
+.sd-search{display:none;margin:0 0 22px}
+html.js .sd-search{display:block}
+.sd-slabel{display:block;margin:0 0 6px;font:500 .9rem Inter,system-ui,sans-serif;color:var(--muted)}
+.sd-q{display:block;width:100%;box-sizing:border-box;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:400 1rem Inter,system-ui,sans-serif}
+.sd-q:focus{outline:2px solid var(--mauve);outline-offset:1px;border-color:var(--mauve)}
+.sd-status{margin:8px 0 0;min-height:1.2em;font-size:.88rem}
+.sd-results{list-style:none;margin:6px 0 0;padding:0}
+.sd-results:empty{display:none}
+.sd-results li{margin:0;border:1px solid var(--line);border-top-width:0;background:var(--surface)}
+.sd-results li:first-child{border-top-width:1px;border-radius:8px 8px 0 0}
+.sd-results li:last-child{border-radius:0 0 8px 8px}
+.sd-results li:only-child{border-radius:8px}
+.sd-results a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none}
+.sd-results a:hover,.sd-results a:focus{background:var(--soft);outline:none}
+.sd-results .sd-rl{font:600 1.05rem "Source Serif 4",Georgia,serif;color:var(--brand)}
+.sd-results .sd-rm{display:block;margin-top:2px;font-size:.9rem;color:var(--muted)}
