@@ -23,6 +23,10 @@ L = {
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
+  "sv_off":"Lưu từ này","sv_on":"Đã lưu","sv_list":"Xem danh sách đã lưu","sv_group":"Danh sách từ riêng",
+  "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy.",
+  "sv_tip_on":"Bấm lại để bỏ lưu. Từ bỏ lưu chỉ mất khỏi danh sách trong trình duyệt này.",
+  "sv_blocked":"Trình duyệt này đang không cho lưu dữ liệu của trang, nên danh sách chỉ giữ được đến khi quý vị đóng trang.",
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
  "en": {"lang":"en","wod_cap":"Word of the day","srch_label":"Find a Pāli word","srch_ph":"For example: panna or paññā","srch_none":"No published word matches.","srch_err":"The search data could not be loaded; you can still pick a word from the list below.","srch_n":"Matches: {n}","tip_srch":"You can type Pāli with or without diacritics, including inflected forms. The search runs on your own device; nothing is sent anywhere.","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
@@ -31,6 +35,10 @@ L = {
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
+  "sv_off":"Save this word","sv_on":"Saved","sv_list":"View saved list","sv_group":"Your word list",
+  "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else.",
+  "sv_tip_on":"Press again to remove it. A removed word is deleted only from the list in this browser.",
+  "sv_blocked":"This browser is not allowing the site to store data, so the list lasts only until you close the page.",
   "ev":{"under_review":"under review","verified":"checked"},"srcname":{"dpd":"DPD"}},
 }
 
@@ -178,6 +186,17 @@ def search_box(t):
 <ul class="sd-results"></ul>
 </section>'''
 
+def save_block(eid, lang, t, small=False):
+    """Nút 'Lưu từ này' (S2a). Chỉ hiện khi có JavaScript (CSS .js .sv); chữ hai trạng thái nằm trong data-* để assets/sadda-saved.js đổi."""
+    icon = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'
+    cls = "sv sv-sm" if small else "sv"
+    tip = "" if small else " " + tip_i(t["sv_tip_off"], t["tip_label"])
+    link = "" if small else f' <a class="sv-list" href="{idx(lang)}#saved-list" hidden>{esc(t["sv_list"])}</a>'
+    return (f'<div class="{cls}" data-sv="{esc(eid)}" data-t-off="{esc(t["sv_off"])}" data-t-on="{esc(t["sv_on"])}"'
+            f' data-tip-off="{esc(t["sv_tip_off"])}" data-tip-on="{esc(t["sv_tip_on"])}" role="group" aria-label="{esc(t["sv_group"])}">'
+            f'<button class="sv-btn" type="button" aria-pressed="false">{icon}<span class="sv-lbl">{esc(t["sv_off"])}</span></button>'
+            f'{link}{tip}<p class="sv-msg sd-note" role="status" hidden>{esc(t["sv_blocked"])}</p></div>')
+
 def word_of_day(e, lang, t):
     """Khung 'Từ của ngày' ở trang chỉ mục (S1e-1): từ, phiên âm, nghĩa chính, liên kết sang DhammaPāṭha khi khớp rõ, chi tiết thu gọn."""
     vi = lang == "vi"; m0 = e["meanings"][0]
@@ -196,6 +215,7 @@ def word_of_day(e, lang, t):
 {mean}
 <p class="sd-row">{kinh}{(" " if kinh else "") + tip_i(t["tip_kinh"], t["tip_label"]) if kinh else ""}</p>
 <p class="sd-row"><a class="sd-full" href="{url(lang, e["id"])}">{esc(t["wod_full"])} ›</a></p>
+{save_block(e["id"], lang, t, small=True)}
 <div class="sd-morewrap">{tip_i(t["tip_more"], t["tip_label"], " sd-r")}<details class="sd-more">
 <summary><span class="sd-o">{esc(t["wod_more"])}</span><span class="sd-c">{esc(t["wod_less"])}</span></summary>
 <h3>{esc(t["wod_h1"])}</h3>
@@ -318,8 +338,9 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215g">
 <script src="/assets/sadda.js"></script>
+<script src="/assets/sadda-saved.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -333,7 +354,7 @@ def page(e, lang, draft):
 {banner}
 <h1 lang="pi">{esc(w)}</h1>
 {tier_nav}
-{tier(1, t["h_t1"], t["tip_t1"], f'<span class="pos">{esc(e["pos"][lang])}</span>')}
+{tier(1, t["h_t1"], t["tip_t1"], f'<span class="pos">{esc(e["pos"][lang])}</span>' + save_block(e["id"], lang, t))}
 {tier(2, t["h_t2"], t["tip_t2"], ipa_html)}
 {tier(3, t["h_t3"], t["tip_t3"], f'<p>{esc(formation)}</p>' if formation else '')}
 {tier(4, t["h_t4"], t["tip_t4"], f'<ol class="mean">{mean}</ol>')}
@@ -392,9 +413,10 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215g">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
+<script src="/assets/sadda-saved.js?v=20261215a" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
 <script src="/assets/sadda-search.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
