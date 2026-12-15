@@ -257,3 +257,17 @@ html.js .sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sl-card+.sl-row{justify-content:center}
 .sl-pos{margin:10px 0 0;text-align:center;color:var(--muted);font:500 .8rem Inter,system-ui,sans-serif}
 @media(max-width:520px){.sl-two{grid-template-columns:1fr}.sl-big{font-size:1.9rem}}
+
+/* Hộp "Sao lưu danh sách" (Đợt 2, S2d): do assets/sadda-backup.js dựng; không có JavaScript thì ẩn */
+.sl-box{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px 14px;margin-top:12px}
+.sl-box h3{margin:0 0 6px;font:600 .95rem Inter,system-ui,sans-serif;color:var(--ink)}
+.sl-box .sl-row{margin-top:8px}
+.sl-box .sl-lbl{margin-top:12px}
+.sl-ta{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:400 .85rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.sl-msg{margin:12px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);font:400 .9rem/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.sl-msg.err{border-color:var(--warn)}
+.sl-bk{margin-top:-10px}
+.sl-grp{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%}
+.sl .sd-tip{max-width:min(340px,calc(100vw - 96px))}
+.sl-grp .sd-tip{flex-basis:100%}
+.sl [hidden]{display:none!important}
