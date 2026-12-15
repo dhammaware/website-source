@@ -23,6 +23,13 @@ L = {
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
+  "sl_title":"Danh sách từ của quý vị","sl_tip_label":"Giải thích",
+  "sl_tip_list":"Các từ quý vị đã lưu, giữ trong trình duyệt này. Quý vị lọc được theo trạng thái và theo chủ đề.",
+  "sl_empty":"Quý vị chưa lưu từ nào. Ở trang của mỗi từ có nút “Lưu từ này”; từ đã lưu sẽ hiện ở đây.",
+  "sl_status":"Trạng thái","sl_tip_status":"Quý vị tự đặt trạng thái cho từng từ. Trạng thái chỉ để quý vị sắp xếp việc học của mình.",
+  "sl_topic":"Chủ đề","sl_tip_topic":"Các chủ đề do DhammaSadda gom sẵn. Một từ có thể thuộc nhiều chủ đề; từ chưa thuộc chủ đề nào chỉ hiện ở “Mọi chủ đề”.",
+  "sl_all":"Tất cả","sl_review":"Cần xem lại","sl_known":"Đã quen","sl_alltopics":"Mọi chủ đề","sl_remove":"Bỏ lưu",
+  "sl_nomatch":"Chưa có từ nào khớp với lựa chọn này. Quý vị có thể chọn “Tất cả” hoặc “Mọi chủ đề”.",
   "sv_off":"Lưu từ này","sv_on":"Đã lưu","sv_list":"Xem danh sách đã lưu","sv_group":"Danh sách từ riêng",
   "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy.",
   "sv_tip_on":"Bấm lại để bỏ lưu. Từ bỏ lưu chỉ mất khỏi danh sách trong trình duyệt này.",
@@ -35,6 +42,13 @@ L = {
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Terms",
+  "sl_title":"Your word list","sl_tip_label":"Explanation",
+  "sl_tip_list":"The words you have saved, kept in this browser. You can filter by status and by topic.",
+  "sl_empty":"You have not saved any words yet. Each entry page has a “Save this word” button; saved words appear here.",
+  "sl_status":"Status","sl_tip_status":"You set the status of each word yourself. It is only a way to organise your own study.",
+  "sl_topic":"Topic","sl_tip_topic":"Topics grouped by DhammaSadda. A word can belong to more than one; a word with no topic appears only under “All topics”.",
+  "sl_all":"All","sl_review":"To review","sl_known":"Familiar","sl_alltopics":"All topics","sl_remove":"Remove",
+  "sl_nomatch":"No saved word matches this choice. You can choose “All” or “All topics”.",
   "sv_off":"Save this word","sv_on":"Saved","sv_list":"View saved list","sv_group":"Your word list",
   "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else.",
   "sv_tip_on":"Press again to remove it. A removed word is deleted only from the list in this browser.",
@@ -197,6 +211,21 @@ def save_block(eid, lang, t, small=False):
             f'<button class="sv-btn" type="button" aria-pressed="false">{icon}<span class="sv-lbl">{esc(t["sv_off"])}</span></button>'
             f'{link}{tip}<p class="sv-msg sd-note" role="status" hidden>{esc(t["sv_blocked"])}</p></div>')
 
+def saved_list_shell(lang, t):
+    """Khung rỗng của khối 'Danh sách từ của quý vị' (S2b); assets/sadda-list.js điền và hiện. Không có JavaScript thì ẩn."""
+    i18n = {k[3:]: v for k, v in t.items() if k.startswith("sl_")}
+    return (f'<section class="sl" id="saved-list" data-lang="{lang}" data-i18n="{esc(json.dumps(i18n, ensure_ascii=False))}" '
+            f'aria-labelledby="sl-h" hidden></section>')
+
+def build_clusters_json(ents, topics):
+    """Cụm chủ đề công khai (S2b): chỉ mã mục đã đăng; cụm rỗng sau khi lọc thì bỏ. Không để trình duyệt đọc thẳng data/topic-clusters.json."""
+    pub = {e["id"] for e in ents}
+    out = []
+    for c in sorted(topics.get("clusters", []), key=lambda c: c.get("order", 0)):
+        es = [i for i in c["entries"] if i in pub]
+        if es: out.append({"id": c["id"], "title": {"vi": c["title"]["vi"], "en": c["title"]["en"]}, "entries": es})
+    return {"version": 1, "clusters": out}
+
 def word_of_day(e, lang, t):
     """Khung 'Từ của ngày' ở trang chỉ mục (S1e-1): từ, phiên âm, nghĩa chính, liên kết sang DhammaPāṭha khi khớp rõ, chi tiết thu gọn."""
     vi = lang == "vi"; m0 = e["meanings"][0]
@@ -338,7 +367,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215g">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215h">
 <script src="/assets/sadda.js"></script>
 <script src="/assets/sadda-saved.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -413,12 +442,13 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215g">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215h">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
 <script src="/assets/sadda-saved.js?v=20261215a" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
 <script src="/assets/sadda-search.js?v=20261215a" defer></script>
+<script src="/assets/sadda-list.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -433,6 +463,7 @@ def index_page(entries, lang, wod=None):
 <p class="lead sd-sub">{t["wod_sub"]}</p>
 {search_box(t)}
 {word_of_day(wod, lang, t) if wod else ""}
+{saved_list_shell(lang, t) if wod else ""}
 <p class="lead">{t["idx_lead"]}</p>
 <h2>{t["idx_h"]}</h2>
 <ul class="wordlist">{items}</ul>
@@ -502,6 +533,9 @@ def main():
         lem_idx, frm_idx = build_search_indexes(ents)
         for name, data in (("index-lemma.json", lem_idx), ("index-forms.json", frm_idx)):
             (ROOT/"sadda"/name).write_text(json.dumps(data, ensure_ascii=False, separators=(",",":"))+"\n", "utf-8"); made.append("sadda/"+name)
+        tc = ROOT/"data"/"topic-clusters.json"
+        if tc.exists():
+            (ROOT/"sadda"/"clusters.json").write_text(json.dumps(build_clusters_json(ents, json.loads(tc.read_text("utf-8"))), ensure_ascii=False, separators=(",",":"))+"\n", "utf-8"); made.append("sadda/clusters.json")
         nxt = sorted(upcoming, key=lambda w:(w["date"],w["lemma"]))[:7]
         (ROOT/"sadda"/"next.json").write_text(json.dumps(nxt, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/next.json")
         sm = ROOT/"sitemap.xml"; x = sm.read_text("utf-8")
