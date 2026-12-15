@@ -16,7 +16,7 @@ SITE = "https://dhammaware.org"
 esc = lambda s: html.escape(s, quote=True)
 
 L = {
- "vi": {"lang":"vi","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
+ "vi": {"lang":"vi","wod_cap":"Từ của ngày","wod_sub":"Mỗi ngày một từ","wod_full":"Xem mục từ đầy đủ","wod_none":"Câu kinh của từ này chưa nối được tới một đoạn cụ thể trên DhammaPāṭha; quý vị có thể đọc câu kinh trong mục từ đầy đủ.","wod_more":"Mở chi tiết và các từ liên quan","wod_less":"Thu gọn chi tiết","wod_h1":"Cấu tạo và phát âm","wod_h2":"Biến cách","wod_h3":"Các từ liên quan","wod_ipa":"IPA","wod_root":"Cấu tạo","tip_wod":"Mỗi ngày trang hiển thị một từ Pāli. Quý vị có thể mở chi tiết để xem cấu tạo, biến cách và các từ liên quan.","tip_more":"Bấm để mở hoặc thu gọn phần cấu tạo, phát âm, biến cách và từ liên quan. Không có gì được gửi đi khi quý vị bấm.","tip_kinh":"Liên kết chỉ hiện khi tìm được đúng câu kinh trong DhammaPāṭha; nếu chưa chắc, trang chỉ ghi chú và không nối đoán.","tip_label":"Giải thích","tip_all":"Các từ đã đăng","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
   "mean":"Nghĩa",
   "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng",
   "form":"Ngữ pháp","gcase":"Cách (Kaccāyana)","gsg":"Số ít","gpl":"Số nhiều","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách và số sūtra: Kaccāyana-vyākaraṇa, bản VRI/CST4, nguồn tipitaka.org (đánh số theo bản VRI).","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
@@ -24,7 +24,7 @@ L = {
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
   "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Điều khoản",
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
- "en": {"lang":"en","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
+ "en": {"lang":"en","wod_cap":"Word of the day","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
   "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published words",
   "form":"Grammar","gcase":"Case (Kaccāyana)","gsg":"Singular","gpl":"Plural","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names and sūtra numbers: Kaccāyana-vyākaraṇa, VRI/CST4 edition, source tipitaka.org (numbered as in the VRI edition).","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
@@ -122,6 +122,50 @@ def build_search_indexes(ents):
     pack = lambda d: {"version": 1, "keys": {k: sorted(v) for k, v in sorted(d.items()) if k}}
     return pack(lem), pack(frm)
 
+def render_related(e, lang):
+    """Danh sách từ liên quan; chỉ nối tới mục đã đăng (LINKS), từ khác ghi chữ thường."""
+    def relw(r):
+        tid = LINKS.get(r["pali"].lower())
+        return f'<a class="xl" href="{url(lang, tid)}">{esc(r["pali"])}</a>' if tid and tid != e["id"] else esc(r["pali"])
+    return "".join(f'<li>{relw(r)} <span>{esc(r["vi"] if lang=="vi" else r["en"])}</span></li>' for r in e["related"])
+
+def render_decl(tb, lang, t):
+    """Một bảng biến cách (dùng ở trang mục từ và ở khối chi tiết của trang chỉ mục)."""
+    rows = "".join(f'<tr><th scope="row"><span lang="pi">{esc(r[0])}</span> <small>({r[1]}, {esc(r[2])}; {t["gk"]} {r[5]})</small></th><td lang="pi">{esc(r[3])}</td><td lang="pi">{esc(r[4])}</td></tr>' for r in tb["rows"])
+    return f'<h3>{esc(tb[lang])}</h3><table class="decl"><thead><tr><th>{t["gcase"]}</th><th>{t["gsg"]}</th><th>{t["gpl"]}</th></tr></thead><tbody>{rows}</tbody></table>'
+
+def tip_i(text, label, extra=""):
+    """Dấu (i) tĩnh: rê chuột hoặc chạm thì hiện lời giải; không cần JavaScript (Esc đóng thêm ở assets/sadda.js)."""
+    return f'<span class="sd-i{extra}" tabindex="0" role="button" aria-label="{esc(label)}">i<span class="sd-tip" role="tooltip">{esc(text)}</span></span>'
+
+def word_of_day(e, lang, t):
+    """Khung 'Từ của ngày' ở trang chỉ mục (S1e-1): từ, phiên âm, nghĩa chính, liên kết sang DhammaPāṭha khi khớp rõ, chi tiết thu gọn."""
+    vi = lang == "vi"; m0 = e["meanings"][0]
+    anchor = next((a for a in (dpt_anchor(x) for x in e["examples"] if x.get("tier") == "canon") if a), None)
+    has_canon = any(x.get("tier") == "canon" for x in e["examples"])
+    if anchor: kinh = f'<a class="xl dptl" href="{anchor}">{esc(t["dptlink"])}</a>'
+    elif has_canon: kinh = f'<span class="sd-note">{esc(t["wod_none"])}</span>'
+    else: kinh = ""
+    mean = f'<p class="sd-mean">{esc(m0["vi"])}</p><p class="sd-mean2" lang="en">{esc(m0["en"])}</p>' if vi else f'<p class="sd-mean">{esc(m0["en"])}</p>'
+    hint = f' · {t["read"]}: {esc(e["hint_vi"])}' if vi and (e.get("hint_vi") or "").strip() else ""
+    form = e.get("formation", {}).get(lang, "")
+    tables = "".join(render_decl(tb, lang, t) for tb in e["grammar"].get("tables", []))
+    return f'''<section class="sd-wod" aria-labelledby="wod-h">
+<p class="sd-cap" id="wod-h">{esc(t["wod_cap"])} {tip_i(t["tip_wod"], t["tip_label"])}</p>
+<p class="sd-lemma"><a href="{url(lang, e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span class="sd-ipa">{esc(e["ipa"])}</span> <span class="pos">{esc(e["pos"][lang])}</span></p>
+{mean}
+<p class="sd-row">{kinh}{(" " if kinh else "") + tip_i(t["tip_kinh"], t["tip_label"]) if kinh else ""}</p>
+<p class="sd-row"><a class="sd-full" href="{url(lang, e["id"])}">{esc(t["wod_full"])} ›</a></p>
+<div class="sd-morewrap">{tip_i(t["tip_more"], t["tip_label"], " sd-r")}<details class="sd-more">
+<summary><span class="sd-o">{esc(t["wod_more"])}</span><span class="sd-c">{esc(t["wod_less"])}</span></summary>
+<h3>{esc(t["wod_h1"])}</h3>
+<ul class="sd-facts"><li>{esc(t["wod_root"])}: {esc(form) or "–"}</li><li>{esc(t["wod_ipa"])}: {esc(e["ipa"])} · {esc(t["syl"])}: {esc(e["syllables"])}{hint}</li></ul>
+<details class="sd-decl"><summary>{esc(t["wod_h2"])}</summary>{tables}</details>
+<h3>{esc(t["wod_h3"])}</h3>
+<ul class="chips">{render_related(e, lang)}</ul>
+</details></div>
+</section>'''
+
 LINKS = {}
 def build_links(ents, lang_unused=None):
     """Liên kết nội bộ có chủ đích: chỉ trỏ tới mục ĐÃ đăng; khớp đúng chữ (lemma và dạng biến cách của chính mục); dạng trùng cho hai mục thì bỏ."""
@@ -175,14 +219,9 @@ def page(e, lang, draft):
                 out += f'<blockquote lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{esc(gn)}</p>'
         if t["exnote"]: out += f'<p class="exnote">{t["exnote"]}</p>'
         return out
-    def relw(r):
-        tid = LINKS.get(r["pali"].lower())
-        return f'<a class="xl" href="{url(lang, tid)}">{esc(r["pali"])}</a>' if tid and tid != e["id"] else esc(r["pali"])
-    rel = "".join(f'<li>{relw(r)} <span>{esc(r["vi"] if lang=="vi" else r["en"])}</span></li>' for r in e["related"])
+    rel = render_related(e, lang)
     g = e["grammar"]
-    def gtable(tb):
-        rows = "".join(f'<tr><th scope="row"><span lang="pi">{esc(r[0])}</span> <small>({r[1]}, {esc(r[2])}; {t["gk"]} {r[5]})</small></th><td lang="pi">{esc(r[3])}</td><td lang="pi">{esc(r[4])}</td></tr>' for r in tb["rows"])
-        return f'<h3>{esc(tb[lang])}</h3><table class="decl"><thead><tr><th>{t["gcase"]}</th><th>{t["gsg"]}</th><th>{t["gpl"]}</th></tr></thead><tbody>{rows}</tbody></table>'
+    gtable = lambda tb: render_decl(tb, lang, t)
     gram_html = "<ul class=\"gram\">" + "".join(f"<li>{esc(x)}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
     cites = []
     for x in e["examples"]:
@@ -228,7 +267,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261212a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -266,7 +305,7 @@ def page(e, lang, draft):
 </html>
 '''
 
-def index_page(entries, lang):
+def index_page(entries, lang, wod=None):
     t = L[lang]; other = "en" if lang=="vi" else "vi"
     canon = SITE+idx(lang)
     items = "".join(f'<li><a href="{url(lang,e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span>{esc(e["meanings"][0]["vi" if lang=="vi" else "en"])}</span></li>' for e in entries)
@@ -303,7 +342,8 @@ def index_page(entries, lang):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261212a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215a">
+<script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -314,7 +354,9 @@ def index_page(entries, lang):
 <a class="lang" href="{idx(other)}" hreflang="{other}" lang="{other}">{t["other"]}</a>
 </div></header>
 <main><div class="wrap"><article>
-<h1>DhammaSadda</h1>
+<h1 class="sd-h1"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda" height="56"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda" height="56"></h1>
+<p class="lead sd-sub">{t["wod_sub"]}</p>
+{word_of_day(wod, lang, t) if wod else ""}
 <p class="lead">{t["idx_lead"]}</p>
 <h2>{t["idx_h"]}</h2>
 <ul class="wordlist">{items}</ul>
@@ -360,8 +402,11 @@ def main():
             d = ROOT / url(lang, e["id"]).strip("/"); d.mkdir(parents=True, exist_ok=True)
             (d/"index.html").write_text(page(e, lang, draft), "utf-8"); made.append(str(d/"index.html"))
     if ents and not draft:
+        # Từ của ngày (khớp app.js sadWod): mục có ngày đăng đúng hôm nay, chưa có thì mục mới nhất đã tới ngày
+        by_date = sorted(ents, key=lambda e: ((e.get("publish_date") or e["approved_date"]), e["id"]))
+        wod = next((e for e in by_date if (e.get("publish_date") or e["approved_date"]) == today), by_date[-1])
         for lang in ("vi","en"):
-            d = ROOT / idx(lang).strip("/"); (d/"index.html").write_text(index_page(ents, lang), "utf-8"); made.append(str(d/"index.html"))
+            d = ROOT / idx(lang).strip("/"); (d/"index.html").write_text(index_page(ents, lang, wod), "utf-8"); made.append(str(d/"index.html"))
         words = sorted(({"id":e["id"],"lemma":e["lemma"],"ipa":e.get("ipa",""),"date":e.get("publish_date") or e["approved_date"]} for e in ents), key=lambda w:(w["date"],w["id"]))
         (ROOT/"sadda"/"words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/words.json")
         # Bảng chữ -> mục từ cho trang kinh DhammaPāṭha (assets/dpt-sadda.js): chỉ mục đã đăng, dạng chữ nào thuộc hai mục thì bỏ (như build_links)
