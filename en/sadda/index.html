@@ -27,7 +27,10 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261215c">
+<link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
+<script src="/assets/search-normalize.js?v=20261215a" defer></script>
+<script src="/assets/sadda-search.js?v=20261215a" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "DhammaSadda · Pāli vocabulary", "url": "https://dhammaware.org/en/sadda/", "inLanguage": "en", "description": "One page per Pāli word: sourced meanings, grammar and passages."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DhammaWare", "item": "https://dhammaware.org/?lang=en"}, {"@type": "ListItem", "position": 2, "name": "DhammaSadda", "item": "https://dhammaware.org/en/sadda/"}]}]}</script>
 </head>
 <body>
@@ -40,6 +43,12 @@
 <main><div class="wrap"><article>
 <h1 class="sd-h1"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda" height="56"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda" height="56"></h1>
 <p class="lead sd-sub">One Pāli word a day</p>
+<section class="sd-search" aria-label="Find a Pāli word" data-none="No published word matches." data-err="The search data could not be loaded; you can still pick a word from the list below." data-count="Matches: {n}">
+<label class="sd-slabel" for="sd-q">Find a Pāli word <span class="sd-i"><span class="sd-b" tabindex="0" role="button" aria-label="Explanation">i</span><span class="sd-tip" role="tooltip">You can type Pāli with or without diacritics, including inflected forms. The search runs on your own device; nothing is sent anywhere.</span></span></label>
+<input id="sd-q" class="sd-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: panna or paññā">
+<p class="sd-status sd-note" role="status" aria-live="polite"></p>
+<ul class="sd-results"></ul>
+</section>
 <section class="sd-wod" aria-labelledby="wod-h">
 <p class="sd-cap" id="wod-h">Word of the day <span class="sd-i"><span class="sd-b" tabindex="0" role="button" aria-label="Explanation">i</span><span class="sd-tip" role="tooltip">One Pāli word is shown each day. You can open the details to see its formation, declension and related words.</span></span></p>
 <p class="sd-lemma"><a href="/en/sadda/arati/" lang="pi">arati</a> <span class="sd-ipa">/əɾət̪ɪ/</span> <span class="pos">noun, feminine</span></p>
