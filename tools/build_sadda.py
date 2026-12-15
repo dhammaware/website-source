@@ -136,7 +136,7 @@ def render_decl(tb, lang, t):
 
 def tip_i(text, label, extra=""):
     """Dấu (i) tĩnh: rê chuột hoặc chạm thì hiện lời giải; không cần JavaScript (Esc đóng thêm ở assets/sadda.js)."""
-    return f'<span class="sd-i{extra}" tabindex="0" role="button" aria-label="{esc(label)}">i<span class="sd-tip" role="tooltip">{esc(text)}</span></span>'
+    return f'<span class="sd-i{extra}"><span class="sd-b" tabindex="0" role="button" aria-label="{esc(label)}">i</span><span class="sd-tip" role="tooltip">{esc(text)}</span></span>'
 
 def word_of_day(e, lang, t):
     """Khung 'Từ của ngày' ở trang chỉ mục (S1e-1): từ, phiên âm, nghĩa chính, liên kết sang DhammaPāṭha khi khớp rõ, chi tiết thu gọn."""
@@ -267,7 +267,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215c">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -342,7 +342,7 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215c">
 <script src="/assets/sadda.js"></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>

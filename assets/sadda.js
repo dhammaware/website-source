@@ -37,6 +37,6 @@
 (function () {
   var d = document;
   d.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && d.activeElement && d.activeElement.classList.contains("sd-i")) d.activeElement.blur();
+    if (e.key === "Escape" && d.activeElement && d.activeElement.classList.contains("sd-b")) d.activeElement.blur();
   });
 })();
