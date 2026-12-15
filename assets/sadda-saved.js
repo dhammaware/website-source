@@ -15,6 +15,9 @@
   // Mã mục từ chỉ gồm chữ thường, số và gạch nối; chặn mọi mã lạ (kể cả "__proto__") khi đọc dữ liệu từ ngoài vào
   var ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
   var MAX_ITEMS = 2000;
+  // Giới hạn tệp sao lưu (S2d): quá lớn thì từ chối ngay, không đọc
+  var MAX_BYTES = 256 * 1024;
+  var APP = "dhammasadda";
 
   // Đọc và kiểm chặt chuỗi JSON đã lưu; hỏng thì coi như danh sách trống, không ném lỗi
   function parse(raw) {
@@ -33,6 +36,25 @@
       out[id] = s; n++;
     });
     return out;
+  }
+
+  // Kiểm tệp sao lưu do người dùng đưa vào: {"app":"dhammasadda","v":1,"items":{...}}.
+  // Trả {ok:false, reason:"size"|"format"} hoặc {ok:true, items:{id:state}, skipped:n}; mục sai mã hoặc sai trạng thái chỉ bị bỏ qua.
+  function parseBackup(text) {
+    if (typeof text !== "string" || text.length > MAX_BYTES) return { ok: false, reason: "size" };
+    var data;
+    try { data = JSON.parse(text); } catch (e) { return { ok: false, reason: "format" }; }
+    if (!data || typeof data !== "object" || Array.isArray(data) || data.app !== APP || data.v !== 1) return { ok: false, reason: "format" };
+    var items = data.items;
+    if (!items || typeof items !== "object" || Array.isArray(items)) return { ok: false, reason: "format" };
+    var keys = Object.keys(items);
+    if (keys.length > MAX_ITEMS) return { ok: false, reason: "size" };
+    var out = {}, skipped = 0;
+    keys.forEach(function (id) {
+      var st = items[id];
+      if (ID_RE.test(id) && typeof st === "string" && Object.prototype.hasOwnProperty.call(STATES, st)) out[id] = st; else skipped++;
+    });
+    return { ok: true, items: out, skipped: skipped };
   }
 
   // storage: đối tượng giống localStorage (getItem, setItem), hoặc null khi trình duyệt không cho dùng
@@ -89,6 +111,21 @@
       toggle: function (id) { return this.has(id) ? (this.remove(id), false) : this.save(id); },
       all: function () { var c = {}; Object.keys(items).forEach(function (k) { c[k] = items[k]; }); return c; },
       subscribe: function (fn) { listeners.push(fn); },
+      // Nội dung sao lưu (S2d): chỉ mã và trạng thái, không ngày giờ
+      exportJson: function () { return JSON.stringify({ app: APP, v: 1, items: items }, null, 1); },
+      // Nhập luôn là gộp: từ đã có giữ nguyên trạng thái, không ghi đè; từ mới nhận trạng thái trong tệp
+      importMerge: function (text) {
+        var r = parseBackup(text);
+        if (!r.ok) return r;
+        var added = 0, existing = 0, skipped = r.skipped, changed = false;
+        Object.keys(r.items).forEach(function (id) {
+          if (Object.prototype.hasOwnProperty.call(items, id)) { existing++; return; }
+          if (Object.keys(items).length >= MAX_ITEMS) { skipped++; return; }
+          items[id] = r.items[id]; added++; changed = true;
+        });
+        if (changed) { save(); emit(); }
+        return { ok: true, added: added, existing: existing, skipped: skipped };
+      },
       // Thẻ tab khác đổi danh sách thì nạp lại và báo cho giao diện (đồng bộ qua sự kiện storage)
       onStorageEvent: function (e) {
         if (!e || (e.key !== null && e.key !== KEY)) return;
@@ -135,7 +172,7 @@
     return store;
   }
 
-  var api = { KEY: KEY, parse: parse, createStore: createStore, bind: bind };
+  var api = { KEY: KEY, MAX_BYTES: MAX_BYTES, parse: parse, parseBackup: parseBackup, createStore: createStore, bind: bind };
   if (typeof document !== "undefined" && typeof window !== "undefined") {
     var go = function () { api.store = init(); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();

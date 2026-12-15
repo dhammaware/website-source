@@ -131,3 +131,84 @@ test("người nghe lỗi không làm hỏng việc lưu", () => {
   assert.equal(s.save("arati"), true);
   assert.equal(ok, 1);
 });
+
+// ---- Sao lưu: xuất và nhập (S2d) ----
+const { parseBackup, MAX_BYTES } = require("../assets/sadda-saved.js");
+const backup = (items, extra) => JSON.stringify({ app: "dhammasadda", v: 1, items, ...(extra || {}) });
+
+test("xuất: đúng dạng, chỉ mã và trạng thái", () => {
+  const s = createStore(() => fakeStorage());
+  s.save("arati"); s.save("jhana"); s.setState("jhana", "known");
+  const out = JSON.parse(s.exportJson());
+  assert.deepEqual(out, { app: "dhammasadda", v: 1, items: { arati: "review", jhana: "known" } });
+});
+
+test("xuất rồi nhập lại vào kho trống cho kết quả giống hệt", () => {
+  const a = createStore(() => fakeStorage());
+  a.save("arati"); a.save("kama"); a.setState("kama", "known");
+  const b = createStore(() => fakeStorage());
+  const r = b.importMerge(a.exportJson());
+  assert.deepEqual(r, { ok: true, added: 2, existing: 0, skipped: 0 });
+  assert.deepEqual(b.all(), a.all());
+});
+
+test("nhập luôn gộp: từ đã có giữ nguyên trạng thái, từ mới lấy trạng thái trong tệp", () => {
+  const st = fakeStorage();
+  const s = createStore(() => st);
+  s.save("arati"); s.setState("arati", "known");
+  const r = s.importMerge(backup({ arati: "review", panna: "known", sati: "review" }));
+  assert.deepEqual(r, { ok: true, added: 2, existing: 1, skipped: 0 });
+  assert.deepEqual(s.all(), { arati: "known", panna: "known", sati: "review" });
+  assert.deepEqual(JSON.parse(st.m.get(KEY)).items, s.all());
+});
+
+test("nhập: mục sai mã hoặc trạng thái bị bỏ qua và đếm", () => {
+  const s = createStore(() => fakeStorage());
+  // "__proto__" phải viết thẳng trong chuỗi JSON (trong đối tượng JS nó không thành khoá riêng)
+  const r = s.importMerge('{"app":"dhammasadda","v":1,"items":{"ok1":"review","Bad Id":"review","x":"zzz","y":5,"__proto__":"review"}}');
+  assert.deepEqual(r, { ok: true, added: 1, existing: 0, skipped: 4 });
+  assert.deepEqual(s.all(), { ok1: "review" });
+});
+
+test("nhập: tệp sai dạng thì không đổi gì", () => {
+  const st = fakeStorage();
+  const s = createStore(() => st);
+  s.save("arati");
+  const before = st.m.get(KEY);
+  const bad = ["", "{", "null", "[]", "123", '"x"', backup({}, { app: "khac" }), JSON.stringify({ app: "dhammasadda", v: 2, items: {} }),
+    JSON.stringify({ app: "dhammasadda", v: 1 }), JSON.stringify({ app: "dhammasadda", v: 1, items: [] }), JSON.stringify({ app: "dhammasadda", v: 1, items: "x" }),
+    JSON.stringify({ v: 1, items: { a: "review" } }), JSON.stringify({ v: 1, items: { arati: "known" } })];
+  bad.forEach((t) => { assert.deepEqual(s.importMerge(t), { ok: false, reason: "format" }, t); });
+  assert.equal(st.m.get(KEY), before);
+  assert.equal(s.importMerge(123).ok, false);
+});
+
+test("nhập: quá 256 KB hoặc quá 2.000 mục thì từ chối, không đổi gì", () => {
+  const s = createStore(() => fakeStorage());
+  assert.deepEqual(s.importMerge("x".repeat(MAX_BYTES + 1)), { ok: false, reason: "size" });
+  const many = {}; for (let i = 0; i < 2001; i++) many["w" + i] = "review";
+  assert.deepEqual(s.importMerge(backup(many)), { ok: false, reason: "size" });
+  assert.deepEqual(s.all(), {});
+  const exact = {}; for (let i = 0; i < 2000; i++) exact["w" + i] = "review";
+  const r = s.importMerge(backup(exact));
+  assert.equal(r.ok, true); assert.equal(r.added, 2000);
+  assert.equal(s.importMerge(backup({ moi: "review" })).skipped, 1);   // kho đầy: từ mới bị bỏ qua
+});
+
+test("nhập: báo cho giao diện đúng một lần, không báo khi không có gì mới", () => {
+  const s = createStore(() => fakeStorage());
+  let n = 0; s.subscribe(() => n++);
+  s.importMerge(backup({ a: "review", b: "known" })); assert.equal(n, 1);
+  s.importMerge(backup({ a: "known" })); assert.equal(n, 1);
+});
+
+test("nhập khi trình duyệt chặn lưu: vẫn gộp trong phiên", () => {
+  const s = createStore(() => fakeStorage(undefined, "all"));
+  const r = s.importMerge(backup({ a: "review" }));
+  assert.equal(r.added, 1); assert.equal(s.isBlocked(), true); assert.equal(s.has("a"), true);
+});
+
+test("parseBackup độc lập với kho", () => {
+  assert.equal(parseBackup(backup({ a: "review" })).ok, true);
+  assert.equal(Object.getPrototypeOf(parseBackup(backup({ a: "review" })).items), Object.prototype);
+});

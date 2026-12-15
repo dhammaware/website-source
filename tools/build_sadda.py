@@ -33,10 +33,23 @@ L = {
   "sl_review_btn":"Ôn các từ này","sl_tip_review":"Mở từng thẻ cho các từ đang hiện trong danh sách. Không có điểm số hay xếp hạng; quý vị dừng lúc nào cũng được.",
   "sl_flip":"Lật thẻ","sl_pos":"Thẻ {x} trong {y}","sl_tip_pos":"Chỉ cho biết quý vị đang ở thẻ nào trong lượt này. Không tính điểm và không lưu lại.",
   "sl_open":"Mở trang của từ này ›","sl_back":"Quay lại danh sách","sl_end":"Đã hết các thẻ trong lượt này.","sl_again":"Ôn lại từ đầu",
+  "bk_title":"Sao lưu danh sách","bk_tip_label":"Giải thích",
+  "bk_tip":"Danh sách chỉ nằm trong trình duyệt này. Xuất thành tệp để giữ lâu, hoặc để chuyển sang máy khác rồi nhập lại. DhammaWare không giữ bản sao của tệp.",
+  "bk_export_h":"Xuất danh sách","bk_export":"Xuất tệp (.json)","bk_tip_export":"Tạo một tệp trên máy của quý vị, gồm các từ đã lưu và trạng thái của từng từ. Nếu trình duyệt trong ứng dụng khác (ví dụ Zalo) không tải được tệp, quý vị hãy mở trang này bằng trình duyệt thông thường, hoặc dùng nút “Sao chép nội dung”.",
+  "bk_copy":"Sao chép nội dung","bk_tip_copy":"Sao chép toàn bộ nội dung danh sách để dán ở nơi khác, rồi dán vào ô bên dưới ở máy cần nhập. Dùng khi trình duyệt không tải được tệp.",
+  "bk_import_h":"Nhập danh sách","bk_choose":"Chọn tệp (.json)","bk_tip_import":"Các từ trong tệp được thêm vào danh sách hiện có. Từ đã có thì giữ nguyên trạng thái đang có. Việc nhập diễn ra ngay trên máy của quý vị.",
+  "bk_paste_label":"Hoặc dán nội dung đã sao chép","bk_paste_btn":"Nhập nội dung dán","bk_tip_paste":"Dán nội dung đã sao chép từ danh sách của quý vị. Cách nhập giống như nhập tệp: từ đã có giữ nguyên trạng thái, việc nhập diễn ra ngay trên máy của quý vị.",
+  "bk_file":"dhammasadda-danh-sach.json",
+  "bk_done_export":"Đã tạo tệp dhammasadda-danh-sach.json.","bk_done_copy":"Đã sao chép nội dung danh sách.",
+  "bk_copy_manual":"Trình duyệt chưa cho tự sao chép. Nội dung đã được chọn sẵn trong ô bên dưới; quý vị hãy nhấn giữ và chọn Sao chép.",
+  "bk_ok":"Đã nhập xong: thêm {added} từ, {existing} từ đã có sẵn, bỏ qua {skipped} mục không nhận ra.",
+  "bk_err_format":"Tệp này không đúng dạng danh sách của DhammaSadda nên chưa nhập được. Danh sách hiện tại vẫn giữ nguyên.",
+  "bk_err_size":"Tệp này quá lớn (giới hạn 256 KB và 2.000 mục) nên chưa nhập được. Danh sách hiện tại vẫn giữ nguyên.",
+  "bk_err_empty":"Chưa có nội dung để nhập.","bk_err_read":"Chưa đọc được tệp này. Danh sách hiện tại vẫn giữ nguyên.",
   "sv_off":"Lưu từ này","sv_on":"Đã lưu","sv_list":"Xem danh sách đã lưu","sv_group":"Danh sách từ riêng",
-  "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy.",
+  "sv_tip_off":"Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy. Quý vị có thể xuất danh sách thành tệp để tự giữ.",
   "sv_tip_on":"Bấm lại để bỏ lưu. Từ bỏ lưu chỉ mất khỏi danh sách trong trình duyệt này.",
-  "sv_blocked":"Trình duyệt này đang không cho lưu dữ liệu của trang, nên danh sách chỉ giữ được đến khi quý vị đóng trang.",
+  "sv_blocked":"Trình duyệt này đang không cho lưu dữ liệu của trang, nên danh sách chỉ giữ được đến khi quý vị đóng trang. Quý vị có thể xuất tệp để giữ lại.",
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
  "en": {"lang":"en","wod_cap":"Word of the day","srch_label":"Find a Pāli word","srch_ph":"For example: panna or paññā","srch_none":"No published word matches.","srch_err":"The search data could not be loaded; you can still pick a word from the list below.","srch_n":"Matches: {n}","tip_srch":"You can type Pāli with or without diacritics, including inflected forms. The search runs on your own device; nothing is sent anywhere.","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_wod":"One Pāli word is shown each day. You can open the details to see its formation, declension and related words.","tip_more":"Opens or collapses the formation, pronunciation, declension and related words. Nothing is sent anywhere when you press it.","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
@@ -55,10 +68,23 @@ L = {
   "sl_review_btn":"Review these words","sl_tip_review":"Opens one card at a time for the words now shown. There are no scores or rankings; you can stop at any time.",
   "sl_flip":"Turn over","sl_pos":"Card {x} of {y}","sl_tip_pos":"Shows only which card you are on in this round. Nothing is scored or kept.",
   "sl_open":"Open this word’s page ›","sl_back":"Back to the list","sl_end":"There are no more cards in this round.","sl_again":"Start again",
+  "bk_title":"Back up your list","bk_tip_label":"Explanation",
+  "bk_tip":"The list lives only in this browser. Export it to a file to keep it longer, or to move it to another device and import it there. DhammaWare keeps no copy of the file.",
+  "bk_export_h":"Export","bk_export":"Export file (.json)","bk_tip_export":"Creates a file on your device with the saved words and the status of each. If a browser built into another app (for example Zalo) cannot download the file, open this page in an ordinary browser, or use the “Copy text” button.",
+  "bk_copy":"Copy text","bk_tip_copy":"Copies the whole content of your list so you can paste it elsewhere, then paste it into the box below on the device where you want it. Use this when the browser cannot download a file.",
+  "bk_import_h":"Import","bk_choose":"Choose file (.json)","bk_tip_import":"Words in the file are added to your current list. A word already there keeps its current status. Importing happens on your device.",
+  "bk_paste_label":"Or paste copied text","bk_paste_btn":"Import pasted text","bk_tip_paste":"Paste the text you copied from your list. It is imported the same way as a file: a word already in the list keeps its status, and importing happens on your device.",
+  "bk_file":"dhammasadda-danh-sach.json",
+  "bk_done_export":"The file dhammasadda-danh-sach.json has been created.","bk_done_copy":"The content of your list has been copied.",
+  "bk_copy_manual":"This browser would not copy automatically. The text is selected in the box below; press and hold, then choose Copy.",
+  "bk_ok":"Import finished: {added} added, {existing} already in the list, {skipped} not recognised and skipped.",
+  "bk_err_format":"This file is not in the DhammaSadda list format, so it could not be imported. Your current list is unchanged.",
+  "bk_err_size":"This file is too large (limit 256 KB and 2,000 entries), so it could not be imported. Your current list is unchanged.",
+  "bk_err_empty":"There is no text to import.","bk_err_read":"This file could not be read. Your current list is unchanged.",
   "sv_off":"Save this word","sv_on":"Saved","sv_list":"View saved list","sv_group":"Your word list",
-  "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else.",
+  "sv_tip_off":"Words you save are kept in this browser only, are not sent anywhere and cannot be seen by anyone else. You can export the list as a file to keep yourself.",
   "sv_tip_on":"Press again to remove it. A removed word is deleted only from the list in this browser.",
-  "sv_blocked":"This browser is not allowing the site to store data, so the list lasts only until you close the page.",
+  "sv_blocked":"This browser is not allowing the site to store data, so the list lasts only until you close the page. You can export a file to keep it.",
   "ev":{"under_review":"under review","verified":"checked"},"srcname":{"dpd":"DPD"}},
 }
 
@@ -223,6 +249,12 @@ def saved_list_shell(lang, t):
     return (f'<section class="sl" id="saved-list" data-lang="{lang}" data-i18n="{esc(json.dumps(i18n, ensure_ascii=False))}" '
             f'aria-labelledby="sl-h" hidden></section>')
 
+def backup_shell(lang, t):
+    """Khung rỗng của hộp 'Sao lưu danh sách' (S2d); assets/sadda-backup.js điền và hiện. Không có JavaScript thì ẩn."""
+    i18n = {k[3:]: v for k, v in t.items() if k.startswith("bk_")}
+    return (f'<section class="sl sl-bk" id="saved-backup" data-lang="{lang}" data-i18n="{esc(json.dumps(i18n, ensure_ascii=False))}" '
+            f'aria-labelledby="bk-h" hidden></section>')
+
 def build_clusters_json(ents, topics):
     """Cụm chủ đề công khai (S2b): chỉ mã mục đã đăng; cụm rỗng sau khi lọc thì bỏ. Không để trình duyệt đọc thẳng data/topic-clusters.json."""
     pub = {e["id"] for e in ents}
@@ -373,9 +405,9 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215i">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215j">
 <script src="/assets/sadda.js"></script>
-<script src="/assets/sadda-saved.js?v=20261215a" defer></script>
+<script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -448,13 +480,14 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215i">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261215j">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js"></script>
-<script src="/assets/sadda-saved.js?v=20261215a" defer></script>
+<script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
 <script src="/assets/sadda-search.js?v=20261215a" defer></script>
 <script src="/assets/sadda-list.js?v=20261215b" defer></script>
+<script src="/assets/sadda-backup.js?v=20261215a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -470,6 +503,7 @@ def index_page(entries, lang, wod=None):
 {search_box(t)}
 {word_of_day(wod, lang, t) if wod else ""}
 {saved_list_shell(lang, t) if wod else ""}
+{backup_shell(lang, t) if wod else ""}
 <p class="lead">{t["idx_lead"]}</p>
 <h2>{t["idx_h"]}</h2>
 <ul class="wordlist">{items}</ul>
