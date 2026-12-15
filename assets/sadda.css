@@ -135,3 +135,41 @@ header.top .homebtn.ic{width:34px;height:34px}
 header.top a.lang,header.top button.dws-btn{height:32px}
 header.top button.dws-btn{width:32px}
 }
+
+/* ===== Trang chỉ mục: Từ của ngày (S1e-1, Sư duyệt mẫu 15/12/2026) ===== */
+.sd-h1{margin:6px 0 0;line-height:0}
+.sd-h1 img{height:56px;width:auto;display:block}
+.sd-sub{margin:6px 0 18px;font:500 1rem/1.4 Inter,system-ui,sans-serif;color:var(--muted)}
+.sd-wod{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:18px 20px;margin:0 0 26px}
+.sd-cap{margin:0 0 6px;font:600 .85rem/1.4 Inter,system-ui,sans-serif;color:var(--muted)}
+.sd-lemma{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sd-lemma>a{font:600 2rem/1.2 "Source Serif 4",Georgia,serif;color:var(--head);text-decoration:none}
+.sd-lemma>a:hover{text-decoration:underline}
+.sd-ipa{font:400 1rem/1.4 Inter,system-ui,sans-serif;color:var(--muted)}
+.sd-lemma .pos{margin:0}
+.sd-mean{margin:4px 0 0}.sd-mean2{margin:0;color:var(--muted);font-size:.95rem}
+.sd-row{margin:12px 0 0;font:400 .95rem/1.5 Inter,system-ui,sans-serif}
+.sd-note{color:var(--muted)}
+.sd-full{font-weight:500}
+.sd-more{margin:16px 0 0;border-top:1px solid var(--line2);padding-top:12px}
+.sd-more>summary{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 14px/1.3 Inter,system-ui,sans-serif;cursor:pointer;list-style:none}
+.sd-more>summary::-webkit-details-marker{display:none}
+.sd-more>summary:hover{border-color:var(--mauve)}
+.sd-more>summary .sd-c,.sd-more[open]>summary .sd-o{display:none}
+.sd-more[open]>summary .sd-c{display:inline}
+.sd-more h3{margin:18px 0 6px;font:600 1rem/1.4 Inter,system-ui,sans-serif}
+.sd-facts{margin:0;padding-left:18px;font-size:.95rem}
+.sd-decl{margin:12px 0 0}.sd-decl>summary{cursor:pointer;font:500 .95rem Inter,system-ui,sans-serif}
+.sd-decl table{width:100%}
+/* (i) tĩnh: rê chuột, chạm hoặc Tab thì hiện lời giải ngay dưới dòng (nằm trong dòng chảy, đẩy chữ xuống, không đè lên nghĩa); không cần JavaScript */
+.sd-b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border:1px solid var(--line);border-radius:50%;font:600 11px/1 Inter,system-ui,sans-serif;font-style:italic;color:var(--muted);background:var(--bg);cursor:help;vertical-align:middle}
+.sd-i:hover .sd-b,.sd-b:focus{border-color:var(--mauve);color:var(--brand)}
+.sd-tip{display:none;margin:8px 0 2px;max-width:340px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .85rem/1.5 Inter,system-ui,sans-serif;font-style:normal;text-align:left}
+.sd-i:hover .sd-tip,.sd-i:focus-within .sd-tip{display:block}
+@media(max-width:520px){.sd-wod{padding:14px}.sd-lemma>a{font-size:1.7rem}.sd-h1 img{height:48px}}
+/* (i) của khối chi tiết: nằm cùng hàng với nút, lời giải chiếm hàng riêng phía trên nút */
+.sd-morewrap{display:grid;grid-template-columns:1fr auto}
+.sd-morewrap>.sd-i{display:contents}
+.sd-morewrap .sd-b{grid-row:2;grid-column:2;align-self:start;margin:25px 0 0 8px}
+.sd-morewrap .sd-tip{grid-row:1;grid-column:1/-1;margin:0 0 12px}
+.sd-morewrap>.sd-more{grid-row:2;grid-column:1}

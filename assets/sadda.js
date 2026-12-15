@@ -32,3 +32,11 @@
     });
   });
 })();
+
+/* Dấu (i) tĩnh của trang chỉ mục (S1e): Esc hoặc chạm chỗ khác thì đóng (bỏ tiêu điểm); rê chuột hiện bằng CSS. */
+(function () {
+  var d = document;
+  d.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && d.activeElement && d.activeElement.classList.contains("sd-b")) d.activeElement.blur();
+  });
+})();
