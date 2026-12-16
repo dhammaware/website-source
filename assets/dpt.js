@@ -221,6 +221,90 @@
     cols.parentNode.insertBefore(bar, cols);
     cols.classList.add("three");
     setMode(mode);
+
+    // Tính năng 2 (Sư và Gemini duyệt thiết kế 16/12/2026): áp đính chính đã chấp nhận lên cột 3 và nút "Lưu PDF".
+    // Chạy hoàn toàn trên trình duyệt: chỉ đọc hai tệp tĩnh (dpt/reviewed.json, dpt/corrections/<bài>.json), không gửi gì đi,
+    // không lưu gì mới. Bài chưa rà soát xong thì nút mờ; chưa có tệp thì cũng mờ.
+    var sid = (location.pathname.match(/^\/dpt\/([a-z]+\d+(?:\.\d+)*(?:-\d+)?)\/$/) || [])[1];
+    var corrState = null, corrWait = [];
+    function applyCorr(rows) {
+      for (var key in rows) {
+        var jj = parseInt(key, 10) - 1, pj = pis[jj], v2 = pj && pj.nextElementSibling, cc = v2 && v2.nextElementSibling;
+        if (!cc || !cc.classList.contains("c3") || !rows[key] || typeof rows[key].text !== "string") continue;
+        var tb = cc.querySelector(".c3t"); if (!tb) continue;
+        var nn = tb.querySelector(".n"); tb.textContent = ""; if (nn) tb.appendChild(nn); tb.appendChild(document.createTextNode(rows[key].text)); tb.classList.add("acc");   // giữ số đoạn
+        var jr2 = cc.querySelector(".join-row"); if (jr2) jr2.parentNode.removeChild(jr2);
+        var ph = cc.querySelector(".ph"); if (ph) ph.textContent = "Đã rà soát: chữ đã được chấp nhận";
+        cc.classList.remove("st-n", "st-flag"); cc.classList.add("st-ok");
+      }
+    }
+    // cb(true) khi đã áp xong (hoặc bài không có đính chính); đọc một lần, các lần sau dùng lại.
+    function ensureCorr(cb) {
+      if (corrState === "done") return cb();
+      corrWait.push(cb);
+      if (corrState === "loading") return;
+      corrState = "loading";
+      function finish() { corrState = "done"; var w = corrWait; corrWait = []; w.forEach(function (f) { f(); }); }
+      if (!window.fetch || !sid) return finish();
+      fetch("/dpt/corrections/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (ix) {
+        if (!ix || !ix.suttas || ix.suttas.indexOf(sid) < 0) return null;
+        return fetch("/dpt/corrections/" + sid + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; });
+      }).then(function (d) { if (d && d.rows) applyCorr(d.rows); finish(); }).catch(finish);
+    }
+    if (window.requestIdleCallback) requestIdleCallback(function () { ensureCorr(function () {}); }); else setTimeout(function () { ensureCorr(function () {}); }, 1200);
+
+    // Đầu và cuối bản in (ẩn trên màn hình): tên và mã bài, nguồn, điều kiện sử dụng. Dòng nguồn lấy từ p.src có sẵn.
+    var ttl = h1 && h1.firstChild ? h1.firstChild.textContent.trim() : "";
+    var crumb = document.querySelector("nav.crumb > span:last-child");
+    var ph0 = el("div", "print-head");
+    ph0.appendChild(el("b", null, (crumb ? crumb.textContent.trim() + " · " : "") + ttl));
+    ph0.appendChild(el("span", null, "DhammaPāṭha · dhammaware.org"));
+    cols.parentNode.insertBefore(ph0, cols);
+    var pf = el("div", "print-foot"), srcP = main.querySelector("p.src");
+    pf.appendChild(bi("p", null, (srcP ? srcP.textContent.trim() + " " : "") + "Bản rà soát: DhammaPāṭha (dhammaware.org). Nội dung theo CC BY-NC-ND 4.0, dùng cho mục đích phi thương mại.",
+      "Pāli source: SuttaCentral, Mahāsaṅgīti edition. Vietnamese source: SuttaCentral, translation by Venerable Thích Minh Châu. Reviewed text: DhammaPāṭha (dhammaware.org). Licence: CC BY-NC-ND 4.0, for non-commercial use."));
+    cols.parentNode.insertBefore(pf, cols.nextSibling);
+
+    // Nút "Lưu PDF": mờ khi bài chưa nằm trong dpt/reviewed.json. Chọn "Cột 1 + 3" hoặc "Chỉ cột 3", rồi mở hộp thoại in.
+    var pdfWrap = el("div", "pdf-wrap"), pdfBtn = bi("button", "pdf-btn off", "Lưu PDF", "Save as PDF"), pdfMenu = el("div", "pdf-menu"), pdfInfo = null;
+    pdfBtn.type = "button"; pdfBtn.setAttribute("aria-disabled", "true"); pdfBtn.setAttribute("aria-haspopup", "menu");
+    var TIP_OFF = ["Bài này chưa rà soát xong nên chưa lưu thành PDF được. Khi mọi chỗ máy nghi đã được người góp sức xem lại và người kiểm chấp nhận, nút này sẽ mở.",
+      "This sutta has not finished review, so it cannot be saved as a PDF yet. Once every doubtful place has been looked at and accepted, this button will open."];
+    var TIP_ON = ["Mở hộp thoại in; ở chỗ chọn máy in hãy chọn “Lưu thành PDF” (Save as PDF). Nếu quý vị đang mở trang từ Zalo hoặc Facebook, xin mở bằng trình duyệt ngoài (Chrome, Safari) rồi lưu. Bản in có tên bài, nguồn và điều kiện sử dụng.",
+      "Opens the print dialog; choose “Save as PDF” as the printer. If you opened this page from Zalo or Facebook, please open it in your browser (Chrome, Safari) and save from there. The printout carries the sutta name, its sources and the terms of use."];
+    function setPdfInfo(t) { if (pdfInfo) pdfWrap.removeChild(pdfInfo); pdfInfo = info(t[0], t[1]); pdfWrap.appendChild(pdfInfo); }
+    [["c13", "Cột 1 + 3 (Pāli và bản rà soát)", "Columns 1 + 3 (Pāli and reviewed text)"], ["c3", "Chỉ cột 3 (bản rà soát)", "Column 3 only (reviewed text)"]].forEach(function (o) {
+      var b = bi("button", null, o[1], o[2]); b.type = "button"; b.setAttribute("role", "menuitem");
+      b.addEventListener("click", function () { pdfMenu.classList.remove("on"); pdfBtn.setAttribute("aria-expanded", "false"); printNow(o[0]); });
+      pdfMenu.appendChild(b);
+    });
+    pdfWrap.appendChild(pdfBtn); pdfWrap.appendChild(pdfMenu); setPdfInfo(TIP_OFF);
+    var root = document.documentElement;
+    function clearPrint() { root.removeAttribute("data-print"); document.removeEventListener("touchstart", clearPrint, true); document.removeEventListener("click", clearPrint, true); }
+    window.addEventListener("afterprint", clearPrint);
+    function printNow(kind) {
+      ensureCorr(function () {
+        root.setAttribute("data-print", kind);
+        // Trên điện thoại hộp thoại in có thể không báo afterprint: chạm hay bấm lại vào trang thì gỡ trạng thái in.
+        setTimeout(function () { document.addEventListener("touchstart", clearPrint, true); document.addEventListener("click", clearPrint, true); }, 600);
+        setTimeout(function () { window.print(); }, 50);
+      });
+    }
+    pdfBtn.addEventListener("click", function (e) {
+      if (pdfBtn.getAttribute("aria-disabled") === "true") return;
+      e.stopPropagation(); var on = pdfMenu.classList.toggle("on"); pdfBtn.setAttribute("aria-expanded", String(on));
+    });
+    document.addEventListener("click", function (e) { if (!pdfWrap.contains(e.target)) { pdfMenu.classList.remove("on"); pdfBtn.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { pdfMenu.classList.remove("on"); pdfBtn.setAttribute("aria-expanded", "false"); } });
+    bar.insertBefore(pdfWrap, tools);
+    function openPdf() { pdfBtn.classList.remove("off"); pdfBtn.setAttribute("aria-disabled", "false"); setPdfInfo(TIP_ON); }
+    function loadReviewed() {
+      if (!window.fetch || !sid) return;
+      fetch("/dpt/reviewed.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && d.suttas && d.suttas.indexOf(sid) >= 0) openPdf();
+      }).catch(function () {});
+    }
+    if (window.requestIdleCallback) requestIdleCallback(loadReviewed); else setTimeout(loadReviewed, 1200);
   }
 
   // 3. Mục lục: thẻ năm bộ
