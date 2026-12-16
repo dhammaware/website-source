@@ -186,8 +186,8 @@
     var numsWrap = el("div", "nums-wrap"), numsBtn = bi("button", "nums-btn", "Số đoạn", "Paragraph numbers");
     numsBtn.type = "button";
     numsWrap.appendChild(numsBtn);
-    numsWrap.appendChild(info("Bật hoặc tắt số đoạn ở lề trái bản đọc. Chỉ đổi cách hiện trên trang này; thẻ Rà soát luôn hiện số đoạn để đối chiếu.",
-      "Show or hide the paragraph numbers beside the text. This only changes how this page looks; the Review tab always shows them for reference."));
+    numsWrap.appendChild(info("Bật hoặc tắt số đoạn ở đầu mỗi đoạn. Chỉ đổi cách hiện trên trang này; thẻ Rà soát luôn hiện số đoạn để đối chiếu.",
+      "Show or hide the paragraph numbers above each paragraph. This only changes how this page looks; the Review tab always shows them for reference."));
     function setNums(on) { main.setAttribute("data-nums", on ? "on" : "off"); numsBtn.setAttribute("aria-pressed", String(on)); }
     var numsOn = true;
     try { numsOn = localStorage.getItem("dpt-nums") !== "off"; } catch (e) {}
