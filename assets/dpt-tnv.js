@@ -57,6 +57,9 @@
       contact_h: 'Chưa có lời mời', contact_p: 'Hiện DhammaPāṭha nhận người góp sức qua lời mời. Quý vị muốn tham gia thì bấm Góp sức rà soát, ghi tên hiển thị muốn dùng và email; Quản trị sẽ gửi liên kết mời về địa chỉ ấy.',
       contact_btn: 'Góp sức rà soát', letter: 'Đọc thư mời', mail_subj: 'Tham gia rà soát DhammaPāṭha', mail_body: 'Tên hiển thị muốn dùng: ', info: 'Hướng dẫn',
       tips: {
+        nd: 'Đánh dấu điều quý vị muốn ghi, rồi viết vài chữ ở ô dưới nếu cần. Chữ chưa chắc, nghi tách đoạn, nghi nguồn đến Quản trị; thừa chữ, thiếu ý và "Khác" đi cùng ghi chú để người kiểm đọc. Chọn cả hai nhóm thì lời ghi được chép vào cả hai nơi. Không chặn việc gửi.',
+        nb: 'Mở để đọc hàng liền trước và hai hàng liền sau, chỉ để đối chiếu. Không sửa được ở đây và không đổi gì ở hàng đang làm.',
+        ed_orig: 'Chữ ở cột 2 đúng như bản dịch gốc, trước khi máy sửa. Rê chuột lên chữ trong cột 3 cũng thấy bằng chứng.',
         dbt: 'Ghi điều quý vị còn nghi, dù đã gửi. Nghi tách đoạn hay nghi nguồn không làm hàng quay lại cho người khác; Quản trị đọc và xử lý riêng. Không chặn việc gửi.', why_keep: 'Ghi ngắn vì sao quý vị đồng ý hoặc sửa. Người kiểm lượt hai đọc được.', rsn: 'Chọn một nhóm cho lý do sửa chữ này. Chỉ người kiểm thấy và dùng cho thống kê chung; không công khai. Cần chọn thì nút Gửi mới sáng.', mm: 'Ghi chỗ bản dịch thừa chữ hoặc thiếu ý so với cột Pāli. Chỉ ghi chú, không sửa lời dịch.', 
         send: 'Nút "Gửi" sáng khi đã đổi chữ hoặc đã bấm số Pāli; chỉ gửi đúng phần ấy. Cột 3 đã đúng thì bấm "Đồng ý bản máy". Máy hỏi lại một lần; bấm lần nữa mới gửi.',
         lech: 'Chọn khi cột 1 và cột 3 không nói cùng một ý: câu Việt thuộc số Pāli khác, hoặc một bên thiếu câu. Quý vị chỉ bấm chọn số; hàng chuyển sang Quản trị xem, quý vị sang hàng sau. Lời dịch không bị đổi.',
@@ -73,7 +76,7 @@
       ed_pick: 'Các chữ đúng máy tìm được trong bản Pāli của chính hàng này, gần chữ đang mở nhất đứng trước. Bấm chọn một chữ rồi bấm "Dùng chữ này". Không có chữ nào được chọn sẵn. Hoa, thường giữ như bản dịch.',
       ed_type: 'Chỉ dùng khi máy chưa gợi ý đúng chữ. Chữ gõ phải có trong Pāli của hàng này (cột 1) và không quá xa chữ đang mở; máy kiểm ngay khi gõ. Hoa, thường tự theo bản dịch. Không khớp thì dùng "Ghi nghi ngờ".',
       ed_lock: 'Chữ Việt thường. DhammaPāṭha chỉ rà tên riêng và chữ Pāli viết sai dấu; lời dịch của Hòa thượng Thích Minh Châu không sửa. Nghi ngờ thì bấm "Ghi nghi ngờ", Quản trị sẽ xem.',
-      ed_doubt: 'Ghi chữ này vào ô "Còn nghi ngờ" của hàng; không chặn việc gửi và không đổi chữ nào.',
+      ed_doubt: 'Ghi chữ này vào khung "Ghi chú và nghi ngờ" của hàng; không chặn việc gửi và không đổi chữ nào.',
       tab_ghep: 'Người góp sức báo hàng có câu Việt không ứng với câu Pāli. Nhận thì hàng được ghi để ghép lại; "Không lệch" thì hàng về hàng việc.',
         tab_vol: 'Việc rà soát của người góp sức: số liệu trong tuần, người đủ điều kiện lên kiểm duyệt, điều cần xem, tiến độ theo người và theo bài, danh sách người góp sức.',
         tab_dev: 'Số máy đang dùng DhammaKey theo hệ điều hành, chip, đời máy và phiên bản, cùng lượt tải bộ cài. Chỉ có số đếm, không có tên, địa chỉ IP hay mã máy. Trang nhớ tab đã chọn lần trước.',
@@ -107,7 +110,7 @@
       tab_ghep: 'Đoạn ghép lỗi', ghep_p: 'Hàng người góp sức báo đoạn ghép lệch. Nhận thì hàng vào danh sách ghép lại; trả thì hàng về hàng việc.',
       ghep_what: 'Bài · hàng', ghep_kind: 'Kiểu lệch', ghep_pair: 'Cột 1 / cột 2 (đầu câu)', ghep_who: 'Số người báo', ghep_note: 'Ghi chú', ghep_act: 'Việc',
       ghep_accept: 'Nhận, ghi để ghép lại', ghep_return: 'Không lệch, trả về', ghep_nhan: 'Đã ghi để ghép lại', ghep_done: 'Đã ghi nhận.',
-      why_keep: 'Vì sao đồng ý với máy? (không bắt buộc)', rsn_h: 'Vì sao quý vị sửa chữ này?', rsn_diacritic: 'Dấu chưa đúng', rsn_typo: 'Gõ sai chữ', rsn_pali: 'Cho khớp bản Pāli', rsn_other: 'Lý do khác', rsn_need: 'Xin chọn một lý do ngắn để gửi.', mm_h: 'Bản dịch chưa khớp Pāli? (không bắt buộc)', mm_thua: 'Thừa chữ', mm_thieu: 'Thiếu ý', mm_note: 'Chữ Pāli nào, chữ Việt nào', dbt_h: 'Còn nghi ngờ? (không bắt buộc)', dbt_word: 'Chữ chưa chắc', dbt_split: 'Nghi tách đoạn', dbt_source: 'Nghi nguồn', dbt_other: 'Khác', dbt_note: 'Ghi vài chữ về điều còn nghi', note: 'Lý do, bằng chứng (không bắt buộc)',
+      why_keep: 'Vì sao đồng ý với máy? (không bắt buộc)', nd_h: 'Ghi chú và nghi ngờ (không bắt buộc)', nd_kind: 'Điều quý vị muốn ghi:', nd_text: 'Ghi vài chữ (không bắt buộc)', nb_h: 'Xem hàng kế cận (chỉ đọc)', nb_none: 'Không có hàng kế cận.', nb_prev: 'Hàng trước', nb_next: 'Hàng sau', ed_orig: (x) => `Chữ gốc ở cột 2: "${x}"`, ed_fixed: 'Máy đã sửa chữ này theo bản Pāli của hàng. Nếu quý vị thấy chưa đúng, chọn hoặc gõ chữ khác ở dưới.', ed_keep_fx: (x) => `"Giữ như cũ" giữ chữ máy đã sửa: ${x}`, ed_keep_tr: (x) => `"Giữ như cũ" giữ chữ trong bản dịch: ${x}`, rsn_h: 'Vì sao quý vị sửa chữ này?', rsn_diacritic: 'Dấu chưa đúng', rsn_typo: 'Gõ sai chữ', rsn_pali: 'Cho khớp bản Pāli', rsn_other: 'Lý do khác', rsn_need: 'Xin chọn một lý do ngắn để gửi.', mm_h: 'Bản dịch chưa khớp Pāli? (không bắt buộc)', mm_thua: 'Thừa chữ', mm_thieu: 'Thiếu ý', mm_note: 'Chữ Pāli nào, chữ Việt nào', dbt_h: 'Còn nghi ngờ? (không bắt buộc)', dbt_word: 'Chữ chưa chắc', dbt_split: 'Nghi tách đoạn', dbt_source: 'Nghi nguồn', dbt_other: 'Khác', dbt_note: 'Ghi vài chữ về điều còn nghi', note: 'Lý do, bằng chứng (không bắt buộc)',
       scope: 'Câu đã khoá: bấm chữ cần đổi ở cột 3. Chỉ đổi được cách viết của chính chữ ấy. Không đổi lời dịch của Hòa thượng.',
       mis_which: 'Câu nào bị lệch?', mis_ids: 'Câu ấy thuộc số Pāli:', mis_or: 'Hoặc hàng này thiếu câu:', mis_none: 'Chưa tải được số câu của bài này. Quý vị có thể bấm "Để người khác xem".',
       rel: { '-1': 'Hàng trước', 0: 'Hàng này', 1: 'Hàng sau' },
@@ -120,7 +123,7 @@
       gy_adm_h: 'Góp ý cho máy', gy_adm_p: 'Góp ý của người góp sức về cách máy rà chữ, để cải tiến thuật toán. Không có tên người, không email. Tự xoá sau 365 ngày.', gy_filter: 'Lọc theo loại', gy_all: 'Tất cả', gy_csv: 'Tải CSV',
       gy_col_kind: 'Loại', gy_col_where: 'Hàng · chữ', gy_col_note: 'Góp ý', gy_col_at: 'Ngày',
       ed_pick1: 'Máy gợi ý từ cột 1, quý vị chọn một chữ:', ed_none: 'Máy chưa tìm được gợi ý chắc chắn trong cột 1.', ed_type: 'Gõ chữ khác', ed_typed_ok: (x) => `✓ khớp "${x}" ở cột 1`, ed_noev: '✗ Không thấy chữ này trong Pāli của hàng (cột 1), hoặc quá khác chữ đang mở.', ed_nocase: 'Hoa, thường theo bản dịch:',
-      ed_lock: 'Chữ Việt thường. DhammaPāṭha chỉ rà tên riêng và chữ Pāli viết sai dấu, không sửa lời dịch.', ed_doubt: 'Ghi nghi ngờ', ed_doubted: 'Đã ghi vào ô "Còn nghi ngờ" của hàng.', ed_miss: 'Chữ này khác cột 1 mà máy chưa nghi. Bấm để xem.', ask_rest: (x) => ` Còn chữ khác khác cột 1, chưa xử lý: ${x}.`,
+      ed_lock: 'Chữ Việt thường. DhammaPāṭha chỉ rà tên riêng và chữ Pāli viết sai dấu, không sửa lời dịch.', ed_doubt: 'Ghi nghi ngờ', ed_doubted: 'Đã ghi vào khung "Ghi chú và nghi ngờ" của hàng.', ed_miss: 'Chữ này khác cột 1 mà máy chưa nghi. Bấm để xem.', ask_rest: (x) => ` Còn chữ khác khác cột 1, chưa xử lý: ${x}.`,
       ed_h: (w) => `Đang đổi chữ "${w}"`, ed_from: 'Từ cột 1, đã trả về gốc:', ed_ev: (x) => `trong hàng này: ${x}`, ed_nosug: 'Chưa có gợi ý cho chữ này.', ed_own: 'Từ đề xuất của quý vị', ed_use: 'Dùng chữ này', ed_revert: 'Giữ như cũ', ed_gop: 'Góp vào từ điển',
       ed_one: 'Chỉ nhập một chữ.', ed_other: 'Chỉ nhận cách viết khác của chính chữ ấy.', ed_pick: 'Bấm chữ cần đổi ở cột 3.', w_aria: (w) => `Mở chữ ${w} để đổi`,
       submit: 'Gửi và sang hàng sau', skip: 'Để người khác xem', rev_h: 'Kiểm lượt hai', no_rev: 'Không còn bản nào chờ kiểm.',
@@ -226,6 +229,9 @@
       contact_h: 'No invitation yet', contact_p: 'DhammaPāṭha currently takes contributors by invitation. To join, choose Help with the review and give the display name you would like and your email; an admin will send an invitation link to that address.',
       contact_btn: 'Help with the review', letter: 'Read the invitation (in Vietnamese)', mail_subj: 'Joining the DhammaPāṭha review', mail_body: 'Display name I would like: ', info: 'Help',
       tips: {
+        nd: 'Tick what you would like to note, then write a few words below if you wish. Unsure word, paragraph split and source go to administrators; extra words, missing sense and "Other" go with the note for the checker. If you tick both kinds, your words are copied to both. It does not block sending.',
+        nb: 'Open to read the row before and the two rows after, for reference only. Nothing can be edited here and nothing changes in the row you are working on.',
+        ed_orig: 'The word in column 2 exactly as in the original translation, before the machine changed it. Hovering a word in column 3 also shows the evidence.',
         dbt: 'Note what you still doubt, even after sending. Doubts about the paragraph split or the source do not send the row back to others; administrators read them separately. It never blocks sending.', why_keep: 'Briefly say why you agree or edit. The second checker can read it.', rsn: 'Choose a group for the reason you are changing this word. Only reviewers see it, for overall counts; it is not public. The Send button lights up once one is chosen.', mm: 'Note where the translation adds words or misses sense against the Pāli column. A note only; the translation is not edited.', 
         mis_which: 'Tap the Vietnamese sentence that is in the wrong place. The number beside it is the Pāli number the machine pairs it with.',
         mis_ids: 'Tap the number of the Pāli sentence that this Vietnamese translates. Numbers come from the previous row, this row and the next row; you may pick several. Tap only, nothing to type.',
@@ -240,7 +246,7 @@
         ed_pick: 'The right words the machine found in the Pāli of this very row, nearest to the opened word first. Tap one, then tap "Use this word". Nothing is chosen for you. Capitals follow the translation.',
         ed_type: 'Only when the machine has not suggested the right word. The word must occur in the Pāli of this row (column 1) and not be too far from the opened word; it is checked as you type. Capitals follow the translation. If it does not match, use "Note a doubt".',
         ed_lock: 'An ordinary Vietnamese word. DhammaPāṭha only reviews proper names and Pāli words with wrong diacritics; the translation itself is not edited. If in doubt, tap "Note a doubt" and an administrator will look.',
-        ed_doubt: 'Writes this word into the "Still in doubt?" box of the row. It does not block sending and changes no word.',
+        ed_doubt: 'Writes this word into the "Notes and doubts" box of the row. It does not block sending and changes no word.',
         lech: 'Choose this when columns 1 and 3 do not say the same thing: the Vietnamese belongs to another Pāli number, or one side is missing. You only tap numbers; the row goes to an administrator and you move on. The translation is not changed.',
         tab_ghep: 'Contributors reported rows whose Vietnamese does not match the Pāli. Accept marks the row for re-alignment; "Not misaligned" returns it to the work queue.',
         tab_vol: 'Contributor review work: this week\'s figures, people eligible to become checkers, things to look at, progress by person and by text, and the list of contributors.',
@@ -276,7 +282,7 @@
       tab_ghep: 'Misaligned joins', ghep_p: 'Rows where contributors reported a misaligned join. Accept puts the row on the re-alignment list; return sends it back to the work queue.',
       ghep_what: 'Text · row', ghep_kind: 'Kind', ghep_pair: 'Column 1 / column 2 (start)', ghep_who: 'Reporters', ghep_note: 'Note', ghep_act: 'Action',
       ghep_accept: 'Accept, mark for re-alignment', ghep_return: 'Not misaligned, return', ghep_nhan: 'Marked for re-alignment', ghep_done: 'Recorded.',
-      why_keep: 'Why do you agree with the machine? (optional)', rsn_h: 'Why are you changing this word?', rsn_diacritic: 'Diacritic not right', rsn_typo: 'Typing slip', rsn_pali: 'To match the Pāli', rsn_other: 'Another reason', rsn_need: 'Please choose one short reason to send.', mm_h: 'Translation not matching the Pāli? (optional)', mm_thua: 'Extra words', mm_thieu: 'Missing sense', mm_note: 'Which Pāli words, which Vietnamese words', dbt_h: 'Still in doubt? (optional)', dbt_word: 'Unsure of a word', dbt_split: 'Doubt the paragraph split', dbt_source: 'Doubt the source', dbt_other: 'Other', dbt_note: 'A few words on what is in doubt', note: 'Reason, evidence (optional)',
+      why_keep: 'Why do you agree with the machine? (optional)', nd_h: 'Notes and doubts (optional)', nd_kind: 'What you would like to note:', nd_text: 'A few words (optional)', nb_h: 'See nearby rows (read only)', nb_none: 'No nearby rows.', nb_prev: 'Previous row', nb_next: 'Next row', ed_orig: (x) => `Original word in column 2: "${x}"`, ed_fixed: 'The machine already changed this word to match the Pāli of the row. If it still looks wrong, choose or type another word below.', ed_keep_fx: (x) => `"Keep as it was" keeps the machine-corrected word: ${x}`, ed_keep_tr: (x) => `"Keep as it was" keeps the word in the translation: ${x}`, rsn_h: 'Why are you changing this word?', rsn_diacritic: 'Diacritic not right', rsn_typo: 'Typing slip', rsn_pali: 'To match the Pāli', rsn_other: 'Another reason', rsn_need: 'Please choose one short reason to send.', mm_h: 'Translation not matching the Pāli? (optional)', mm_thua: 'Extra words', mm_thieu: 'Missing sense', mm_note: 'Which Pāli words, which Vietnamese words', dbt_h: 'Still in doubt? (optional)', dbt_word: 'Unsure of a word', dbt_split: 'Doubt the paragraph split', dbt_source: 'Doubt the source', dbt_other: 'Other', dbt_note: 'A few words on what is in doubt', note: 'Reason, evidence (optional)',
       scope: 'The sentence is locked: tap the word to change in column 3. Only the spelling of that same word can change; the translation stays as it is.',
       mis_which: 'Which sentence is misplaced?', mis_ids: 'It belongs to Pāli number:', mis_or: 'Or this row lacks a sentence:', mis_none: 'The numbers of this sutta could not be loaded. You can choose "Leave for someone else".',
       rel: { '-1': 'Previous row', 0: 'This row', 1: 'Next row' },
@@ -289,7 +295,7 @@
       gy_adm_h: 'Feedback for the machine', gy_adm_p: 'Contributors\' notes on how the machine reviews words, for improving the algorithm. No names, no email. Deleted after 365 days.', gy_filter: 'Filter by kind', gy_all: 'All', gy_csv: 'Download CSV',
       gy_col_kind: 'Kind', gy_col_where: 'Row · word', gy_col_note: 'Note', gy_col_at: 'Date',
       ed_pick1: 'Suggested from column 1, choose one word:', ed_none: 'The machine found no sure suggestion in column 1.', ed_type: 'Type another word', ed_typed_ok: (x) => `✓ matches "${x}" in column 1`, ed_noev: '✗ This word is not in the Pāli of the row (column 1), or too far from the opened word.', ed_nocase: 'Capitals follow the translation:',
-      ed_lock: 'An ordinary Vietnamese word. DhammaPāṭha only reviews proper names and Pāli words with wrong diacritics, not the translation.', ed_doubt: 'Note a doubt', ed_doubted: 'Noted in the "Still in doubt?" box of the row.', ed_miss: 'This word differs from column 1 and the machine did not flag it. Tap to look.', ask_rest: (x) => ` Other words still differ from column 1 and are untouched: ${x}.`,
+      ed_lock: 'An ordinary Vietnamese word. DhammaPāṭha only reviews proper names and Pāli words with wrong diacritics, not the translation.', ed_doubt: 'Note a doubt', ed_doubted: 'Noted in the "Notes and doubts" box of the row.', ed_miss: 'This word differs from column 1 and the machine did not flag it. Tap to look.', ask_rest: (x) => ` Other words still differ from column 1 and are untouched: ${x}.`,
       ed_h: (w) => `Changing "${w}"`, ed_from: 'From column 1, base form:', ed_ev: (x) => `in this row: ${x}`, ed_nosug: 'No suggestion for this word.', ed_own: 'Your suggestion', ed_use: 'Use', ed_revert: 'Keep as it was', ed_gop: 'Add to dictionary',
       ed_one: 'Type one word only.', ed_other: 'Only another spelling of the same word is accepted.', ed_pick: 'Tap the word to change in column 3.', w_aria: (w) => `Open the word ${w} to change it`,
       submit: 'Send and go to the next row', skip: 'Leave for someone else', rev_h: 'Second check', no_rev: 'Nothing is waiting to be checked.',
@@ -926,12 +932,12 @@
       if (value == null || value === m.words[n].text) m.edits.delete(n); else m.edits.set(n, value);
       render(); o.changed(m);
     }
-    // Ghi chữ vào ô "Còn nghi ngờ" của hàng (không chặn việc gửi).
+    // Ghi chữ vào ô ghi chú duy nhất của hàng và đánh dấu "Chữ chưa chắc" (không chặn việc gửi).
     function noteDoubt(text) {
       const f = $('f-task'); if (!f || !f.dbt_word) return false;
       f.dbt_word.checked = true;
-      const t = f.dbt_text, have = t.value.split(/,\s*/).filter(Boolean);
-      if (!have.includes(text)) t.value = have.concat(text).join(', ').slice(0, 400);
+      const t = f.note, have = t.value.split(/,\s*/).filter(Boolean);
+      if (!have.includes(text)) t.value = have.concat(text).join(', ').slice(0, 600);
       const d = f.dbt_word.closest('details'); if (d) d.open = true;
       return true;
     }
@@ -962,8 +968,16 @@
         const v = typed || pick; use.disabled = !v;
         box.querySelectorAll('.tnv-cand').forEach((x) => x.setAttribute('aria-pressed', !typed && x.dataset.v === pick ? 'true' : 'false'));
       };
+      // Chữ gốc ở cột 2 và bằng chứng của máy (nếu máy đã sửa hoặc đã nghi)
+      const mk0 = w.mark, fixed = !!(mk0 && mk0.fx != null);
+      if (mk0 && (mk0.o != null || mk0.t)) {
+        const ev = mk('div', 'tnv-ed-row tnv-ed-evid');
+        if (mk0.o != null) ev.append(mk('span', '', C.ed_orig(mk0.o)), infoBtn('ed_orig'));
+        if (mk0.t) ev.append(mk('span', 'tnv-small', mk0.t));
+        box.append(ev);
+      }
       const lab = mk('div', 'tnv-ed-row');
-      lab.append(mk('span', '', cands.length ? C.ed_pick1 : C.ed_none), infoBtn(cands.length ? 'ed_pick' : 'ed_type'));
+      lab.append(mk('span', '', cands.length ? C.ed_pick1 : fixed ? C.ed_fixed : C.ed_none), infoBtn(cands.length ? 'ed_pick' : 'ed_type'));
       box.append(lab);
       if (cands.length) {
         const row = mk('div', 'tnv-ed-row');
@@ -980,14 +994,14 @@
       input.type = 'text'; input.maxLength = 60; input.autocomplete = 'off'; input.lang = 'pi'; input.spellcheck = false;
       label.append(mk('span', '', C.ed_type), input);
       verdict.hidden = true; verdict.setAttribute('role', 'status');
-      const doubtRow = mk('div', 'tnv-ed-row'); doubtRow.hidden = true; doubtRow.append(...doubtBtn(base));
+      const doubtRow = mk('div', 'tnv-ed-row'); doubtRow.append(...doubtBtn(base));
       const check = () => {
-        const v = input.value.normalize('NFC').trim(); typed = null; verdict.hidden = !v; doubtRow.hidden = true;
+        const v = input.value.normalize('NFC').trim(); typed = null; verdict.hidden = !v;
         if (v) pick = null;   // đang gõ thì chữ gõ thay chữ đã chọn: nút chỉ sáng khi chữ gõ khớp cột 1
         if (v) {
           const r = W.checkTyped(base, v, m.pali);
           verdict.classList.toggle('ok', !r.code);
-          if (r.code) { setText(verdict, r.code === 'word_one' ? C.ed_one : C.ed_noev); doubtRow.hidden = false; }
+          if (r.code) setText(verdict, r.code === 'word_one' ? C.ed_one : C.ed_noev);
           else { typed = r.word; setText(verdict, C.ed_typed_ok(r.word) + (r.word !== v ? ' · ' + C.ed_nocase + ' ' + r.word : '')); }
         }
         sync();
@@ -997,8 +1011,8 @@
       own.append(label, infoBtn('ed_type'));
       use.addEventListener('click', () => { const v = typed || pick; if (v) set(w.n, v); });
       const act = mk('div', 'tnv-ed-row'); act.append(use, rev, infoBtn('ed_own'));
-      box.append(own, verdict, act, doubtRow);
-      if (!cands.length) { const d = doubtBtn(base); const r = mk('div', 'tnv-ed-row'); r.append(...d); box.append(r); }
+      const keepNote = mk('p', 'tnv-small tnv-ed-keep', fixed ? C.ed_keep_fx(w.text) : C.ed_keep_tr(w.text));
+      box.append(own, verdict, act, keepNote, doubtRow);
       sync();
       if (window.dptTuDien && window.dptTuDien.canAdd()) {
         const g = mk('div', 'tnv-ed-row'), b = mk('button', 'tnv-link', C.ed_gop); b.type = 'button';
@@ -1110,8 +1124,29 @@
     const pali = row ? row.pali.flatMap((g) => g.sg.map((x) => x.text)).join(' ') : t.pali;
     ed.load(makeModel(pali, norm(t.vi), groups), !!keepMode);
     markCounts($('t-c3'), $('t-cnt'));
-    misReset(page);
+    misReset(page); nbReset(page);
   }
+  // Xem hàng kế cận (chỉ đọc): ít nhất một hàng trước và hai hàng sau, nếu có. Không đổi gì ở hàng đang làm.
+  let nbPage = null;
+  function nbReset(page) { nbPage = page; const d = $('nb-wrap'); if (d) { d.open = false; $('nb-body').replaceChildren(); } }
+  function nbRender() {
+    const C = L(), body = $('nb-body'); body.replaceChildren();
+    const rows = nbPage && nbPage.rows, at = nbPage && nbPage.at;
+    if (!rows) { body.append(mk('p', 'tnv-small', C.nb_none)); return; }
+    const pick = [];
+    for (const i of [at - 2, at - 1]) if (rows[i] && (i === at - 1 || !rows[at - 1].hasVi)) pick.push([i, C.nb_prev]);
+    for (const i of [at + 1, at + 2]) if (rows[i]) pick.push([i, C.nb_next]);
+    if (!pick.length) { body.append(mk('p', 'tnv-small', C.nb_none)); return; }
+    for (const [i, rel] of pick) {
+      const r = rows[i], div = mk('div', 'tnv-nb-row');
+      div.append(mk('span', 'tnv-small', `${rel} · ${r.label}`));
+      const pa = mk('p', 'tnv-nb-p'), vi = mk('p', 'tnv-nb-v');
+      pa.lang = 'pi'; setText(pa, r.pali.flatMap((g) => g.sg.map((x) => x.text)).join(' '));
+      vi.lang = 'vi'; setText(vi, r.vi.map((g) => norm(segsText(g.segs))).join(' '));
+      div.append(pa, vi); body.append(div);
+    }
+  }
+  document.addEventListener('toggle', (ev) => { if (ev.target && ev.target.id === 'nb-wrap' && ev.target.open) nbRender(); }, true);
   async function loadStats() {
     try {
       const s = await api('/stats', {}), P = L().prog, box = $('stats');
@@ -1400,9 +1435,11 @@
         say(L().lech_done); loadTask(); return;
       }
       // Ghi chú thừa chữ / thiếu ý đi cùng ô ghi chú sẵn có (không đổi máy chủ). Nhãn viết tiếng Việt để người kiểm đọc.
-      const mm = [f.mm_thua.checked && 'Thừa chữ', f.mm_thieu.checked && 'Thiếu ý'].filter(Boolean).join(', '), mt = f.mm_text.value.trim();
-      const note = [f.note.value.trim(), (mm || mt) && `[Chưa khớp Pāli${mm ? ': ' + mm : ''}] ${mt}`.trim()].filter(Boolean).join('\n');
-      const why = ['word', 'split', 'source', 'other'].filter(k => f['dbt_' + k] && f['dbt_' + k].checked), dtxt = f.dbt_text ? f.dbt_text.value.trim() : '';
+      // Một ô ghi chú duy nhất. Nhóm đi cùng ghi chú: thừa chữ, thiếu ý, khác. Nhóm cho Quản trị: chữ chưa chắc, nghi tách đoạn, nghi nguồn.
+      // Chọn cả hai nhóm thì chép lời ghi vào cả hai nơi.
+      const txt = f.note.value.trim(), tags = [f.mm_thua.checked && 'Thừa chữ', f.mm_thieu.checked && 'Thiếu ý', f.nd_other.checked && 'Khác'].filter(Boolean);
+      const note = [tags.length ? `[${tags.join(', ')}]` : '', tags.length || !f.dbt_word.checked && !f.dbt_split.checked && !f.dbt_source.checked ? txt : ''].filter(Boolean).join(' ').slice(0, 600);
+      const why = ['word', 'split', 'source'].filter(k => f['dbt_' + k].checked), dtxt = why.length ? txt.slice(0, 400) : '';
       await api(`/tasks/${current.id}/submit`, { decision: f.decision.value, proposal: f.decision.value === 'change' ? proposalOf(ed.model()) : null, note, reason: f.decision.value === 'change' ? (f.rsn.value || undefined) : undefined, doubt: (why.length || dtxt) ? { why, note: dtxt } : undefined });
       say(L().thanks); loadTask();
     } catch (e) {

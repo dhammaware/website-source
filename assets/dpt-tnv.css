@@ -470,7 +470,10 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .hv-page .hv-sum div{background:#fff;border-color:#D1D9E0}.hv-page .hv-sum b{color:#1F2328}
 .hv-page .foot{margin-top:22px;color:#59636E;font-size:.78rem;border-top:1px solid #D1D9E0;padding-top:8px}
 @media (max-width:640px){.hv-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-row{grid-template-columns:54px 1fr}.hv-row .act{grid-column:2}.hv-page{padding:20px 16px}}
-@media print{.top,.hv-bar,.hv-vbar,#msg,.notice,footer{display:none!important}.hv-page{border:0;padding:0;max-width:none}body{background:#fff}}
+@page{size:A4;margin:12mm 14mm}
+@media print{.top,.hv-bar,.hv-vbar,#msg,.notice,footer{display:none!important}.hv-page{border:0;padding:0;max-width:none;font-size:.8rem;line-height:1.4}body{background:#fff}
+.hv-page h1{font-size:1.25rem;margin:0 0 2px}.hv-page .sub{margin:0 0 8px}.hv-page h2{margin:12px 0 4px;break-after:avoid}
+.hv-page th,.hv-page td{padding:3px 6px}.hv-page tr{break-inside:avoid}.hv-page .hv-sum{margin:8px 0}.hv-page .foot{margin-top:12px}}
 
 /* Bấm chữ cột 3 (Sư duyệt mẫu 08/12/2026): chữ đúng máy gợi ý từ cột 1, gõ chữ khác, chữ Việt thường khoá, chữ máy bỏ sót */
 .tnv-text .miss{text-decoration:underline dotted var(--yel-bd,#9A6700);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
@@ -529,3 +532,13 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
   .tnv-card{padding:16px 10px}
   .tnv-oauth .btn img[src$="yahoo.svg"]{height:14px}
 }
+
+/* Chữ gốc và bằng chứng trong khung đổi chữ; giải thích "Giữ như cũ" (A2) */
+.tnv-ed-evid{flex-wrap:wrap;gap:4px 8px}
+.tnv-ed-keep{margin:4px 0}
+/* Xem hàng kế cận, chỉ đọc (B2) */
+.tnv-nb{margin:10px 0}
+.tnv-nb>summary{cursor:pointer}
+.tnv-nb-row{border-top:1px solid var(--line2,var(--line));padding:8px 0}
+.tnv-nb-p,.tnv-nb-v{margin:2px 0;font:400 .95rem/1.5 var(--font);overflow-wrap:anywhere}
+.tnv-nb-v{color:var(--muted)}
