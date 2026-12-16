@@ -116,7 +116,7 @@ vi:{
     lead:[
       "Kinh điển Nikāya bằng tiếng Việt, qua bản dịch của Hòa thượng Thích Minh Châu, được nhiều thế hệ Phật tử sử dụng học tập, nghiên cứu. Trải qua nhiều lần sao chép, ấn loát, nhiều phông chữ và nhiều trang, văn bản mang theo những lỗi nhỏ: chữ Pāli viết sai, tên người và địa danh viết mỗi nơi một cách, kỹ thuật gõ Pāli trong xuất bản còn nhiều hạn chế, nên các ký tự đặc biệt của Pāli phải tạm viết bằng ký tự Việt. Ví dụ, chữ “Nikayà” được dùng thay cho “Nikāya” (chữ a có gạch ngang). Một ví dụ khác là “Pùrana” viết thay cho “Pūraṇa”. Trong các ấn bản điện tử, đoạn lặp lời nói của Phật hoặc thánh tăng nhiều lúc được thể hiện bằng “như trên” hoặc “dấu ba chấm”. Người đọc có thể bắt gặp các lỗi phổ biến này ở cả năm bộ của Kinh Tạng.",
       "Từng lỗi thì nhỏ; góp lại, người học khó lòng biết chữ nào là của kinh, chữ nào là lỗi do “tam sao thất bổn”.",
-      "Đây là điều đáng tiếc khi thể hiện lời kinh Phật theo khía cạnh “ly kinh nhất tự” đã tồn tại trong thời gian dài.",
+      "Như vậy lời kinh chưa giữ trọn nguyên tắc “ly kinh nhất tự” vốn được gìn giữ lâu nay.",
       "DhammaPāṭha là một phần của DhammaWare, làm một việc hẹp: rà soát những lỗi ấy và trả chữ về đúng, để người đọc có một nơi tham khảo đáng tin. Dự án hy vọng giúp người học Phật ở nhiều nơi đọc kinh trên cùng một bản chữ đúng."
     ],
     statusT:"Hiện trạng",
@@ -168,7 +168,7 @@ vi:{
   ],
   highlights:"Điểm nổi bật của DhammaKey",
   hlVP:["Gõ Việt và Pāli không xung đột","Đang gõ tiếng Việt, giữ phím Alt phải để ra ā ī ū ṃ ṇ ṅ ñ ṭ ḍ ḷ. Các từ như buddha, majjhima, vipassanā được giữ nguyên, không bị biến thành chữ Việt."],
-  hlPW:["Bảo vệ ô mật khẩu","Khi gõ vào ô mật khẩu, thanh địa chỉ trình duyệt hay cửa sổ dòng lệnh, DhammaKey tự tắt gõ dấu: phím nào ra chữ nấy, không bao giờ làm sai mật khẩu."],
+  hlPW:["Bảo vệ ô mật khẩu","Khi gõ vào ô mật khẩu, thanh địa chỉ trình duyệt hay cửa sổ dòng lệnh, DhammaKey tự tắt gõ dấu: phím nào ra chữ nấy, mật khẩu được giữ nguyên."],
 
   /* Tổng quan DhammaKey */
   prodTag:"Bộ gõ đa ngôn ngữ · do DhammaWare phát triển",
@@ -194,7 +194,7 @@ vi:{
     "Bảo vệ ô mật khẩu: tự tắt gõ dấu ở ô mật khẩu, thanh địa chỉ trình duyệt, cửa sổ dòng lệnh, ô email và ô số.",
     "Nhiều bảng mã tiếng Việt: ngoài Unicode còn có TCVN3 (ABC), VNI Windows, VPS, VISCII, VIQR, Windows CP 1258, NCR, Unicode tổ hợp, để soạn tiếp các văn bản cũ; đổi ngay ở menu khay.",
     "Công cụ chuyển mã văn bản: đổi một đoạn văn giữa 10 bảng mã (Unicode, TCVN3, VNI, VPS, VISCII, VIQR…), mở từ menu khay.",
-    "Tự kiểm tra bản mới và cập nhật an toàn.",
+    "Tự kiểm tra bản mới. Bản cập nhật tải qua HTTPS và được kiểm mã SHA-256 trước khi chạy.",
     "Gửi góp ý ngay trong ứng dụng, không cần tài khoản.",
     "Bộ cài có trình hướng dẫn từng bước.",
     "Cài và gỡ gọn gàng, không để lại dấu vết."
@@ -229,7 +229,7 @@ vi:{
   ],
   soonShort:"sắp có",
   pwTitle:"Bảo vệ ô mật khẩu",
-  pwText:"Khi gõ vào ô mật khẩu, DhammaKey tự tắt gõ dấu, phím nào ra chữ nấy, không bao giờ làm sai mật khẩu. Rời ô là tự gõ dấu lại. Thanh địa chỉ của trình duyệt, cửa sổ dòng lệnh (Command Prompt, PowerShell, Windows Terminal…), ô email và ô số cũng được bảo vệ như vậy. Mỗi nơi tắt được riêng trong Cài đặt, trang “Tự tắt gõ dấu” (ví dụ tắt ở thanh địa chỉ nếu quý vị quen gõ từ khoá tiếng Việt ở đó).",
+  pwText:"Khi gõ vào ô mật khẩu, DhammaKey tự tắt gõ dấu, phím nào ra chữ nấy, mật khẩu được giữ nguyên. Rời ô là tự gõ dấu lại. Thanh địa chỉ của trình duyệt, cửa sổ dòng lệnh (Command Prompt, PowerShell, Windows Terminal…), ô email và ô số cũng được bảo vệ như vậy. Mỗi nơi tắt được riêng trong Cài đặt, trang “Tự tắt gõ dấu” (ví dụ tắt ở thanh địa chỉ nếu quý vị quen gõ từ khoá tiếng Việt ở đó).",
   pwFields:[["Ô văn bản","Tiếng Việt có dấu","bật gõ dấu"],["Ô mật khẩu","Tieengs Vieetj 2026","phím nào ra chữ nấy"],["Ô email","ten.ban@example.org","phím nào ra chữ nấy"]],
   trayTitle:"Biểu tượng ở khay hệ thống",
   trayText:"Phím màu măng cụt cho biết đang gõ ngôn ngữ nào. Bấm trái để bật/tắt, bấm phải để chọn kiểu gõ. Có thể chọn hiện chữ La-tinh hoặc chữ bản địa.",
@@ -604,7 +604,7 @@ en:{
     lead:[
       "Vietnamese editions of the Nikāyas, in the translation of Most Venerable Thích Minh Châu, have been used for study and research by many generations of Buddhists. Through many rounds of copying, printing, fonts and sites, the texts carry small errors: misspelled Pāli words, and names of people and places written differently from place to place. Typesetting of Pāli in publication was still limited, so the special characters of Pāli were written with Vietnamese letters. For example, “Nikayà” is used in place of “Nikāya” (the a with a macron). Another example is “Pùrana” written for “Pūraṇa”. In electronic editions, repeated passages of the Buddha’s words, and of the words of noble monks, are often shown as “như trên” (“as above”) or as “three dots”. Readers may meet these common errors across all five collections of the Sutta Piṭaka.",
       "Each one is minor; together they make it hardly possible for a reader to tell which words belong to the text and which are errors of “tam sao thất bổn” (copied three times, the original is lost).",
-      "This is a regrettable loss in presenting the words of the Buddha’s teaching, in the light of the long-standing principle “ly kinh nhất tự” (not to depart from the scripture by a single word).",
+      "So the texts do not fully keep the long-standing principle of “ly kinh nhất tự” (not to depart from the scripture by a single word).",
       "DhammaPāṭha is part of DhammaWare and does one narrow thing: it checks for these errors and restores the correct words, so readers have a dependable place to refer to. The project hopes to help students of the Buddha's teaching in many places read from the same correct text."
     ],
     statusT:"Status",
@@ -656,7 +656,7 @@ en:{
   ],
   highlights:"DhammaKey highlights",
   hlVP:["Vietnamese and Pāli, without conflict","While typing Vietnamese, hold Right Alt for ā ī ū ṃ ṇ ṅ ñ ṭ ḍ ḷ. Words like buddha, majjhima and vipassanā stay as typed and are not turned into Vietnamese."],
-  hlPW:["Password field protection","In a password field, a browser address bar or a command window, DhammaKey switches off tone marks by itself: every key types exactly what it says, so a password is never altered."],
+  hlPW:["Password field protection","In a password field, a browser address bar or a command window, DhammaKey switches off tone marks by itself: every key types exactly what it says, so a password is typed exactly as you press it."],
 
   prodTag:"Multilingual keyboard · developed by DhammaWare",
   long:[
@@ -681,7 +681,7 @@ en:{
     "Password field protection: tone marks switch off by themselves in password fields, browser address bars, command windows, email and number fields.",
     "Legacy Vietnamese encodings besides Unicode: TCVN3 (ABC), VNI Windows, VPS, VISCII, VIQR, Windows CP 1258, NCR, combining Unicode, to keep editing older documents; switch right from the tray menu.",
     "Text conversion tool: convert a passage between 10 encodings (Unicode, TCVN3, VNI, VPS, VISCII, VIQR…), opened from the tray menu.",
-    "Checks for new versions and updates safely.",
+    "Checks for new versions. Updates are downloaded over HTTPS and checked against their SHA-256 before they run.",
     "Send feedback from inside the app, no account needed.",
     "A step-by-step installer.",
     "Clean install and uninstall, nothing left behind."
@@ -716,7 +716,7 @@ en:{
   ],
   soonShort:"coming",
   pwTitle:"Password field protection",
-  pwText:"When you type in a password field, DhammaKey turns off tone marks by itself: every key types exactly what it says, so your password is never altered. Leave the field and tone marks come back. Browser address bars, command windows (Command Prompt, PowerShell, Windows Terminal…), email and number fields are protected the same way. Each can be switched off separately in Settings, on the “Turn off tone marks” page (for example the address bar, if you like typing Vietnamese search words there).",
+  pwText:"When you type in a password field, DhammaKey turns off tone marks by itself: every key types exactly what it says, so your password is typed exactly as you press it. Leave the field and tone marks come back. Browser address bars, command windows (Command Prompt, PowerShell, Windows Terminal…), email and number fields are protected the same way. Each can be switched off separately in Settings, on the “Turn off tone marks” page (for example the address bar, if you like typing Vietnamese search words there).",
   pwFields:[["Text field","Tiếng Việt có dấu","tone marks on"],["Password field","Tieengs Vieetj 2026","keys as typed"],["Email field","your.name@example.org","keys as typed"]],
   trayTitle:"The system tray icon",
   trayText:"A mangosteen-coloured key shows which language you are typing. Left-click to turn it on or off, right-click to choose an input method. Show Latin letters or native script, as you prefer.",
