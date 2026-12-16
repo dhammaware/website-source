@@ -88,7 +88,7 @@
   }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
   var h1 = main.querySelector("h1.title");
-  if (h1) h1.appendChild(info("Trang đặt bản Pāli cạnh bản dịch của Hòa thượng Thích Minh Châu. Máy rà chữ trước, người góp sức xem lại. Lời dịch được giữ nguyên.",
+  if (h1 && !main.querySelector(".idx-sets")) h1.appendChild(info("Trang đặt bản Pāli cạnh bản dịch của Hòa thượng Thích Minh Châu. Máy rà chữ trước, người góp sức xem lại. Lời dịch được giữ nguyên.",
     "This page sets the Pāli beside Venerable Thích Minh Châu's Vietnamese translation. A machine checks the spelling first, then volunteers review it. The translation itself is kept as it is."));
 
   // 1. Ghi chú đầu trang
@@ -309,7 +309,7 @@
 
   // 3. Mục lục: thẻ năm bộ
   var m = location.pathname.match(/^\/dpt\/(?:(mn|sn|an|kn)\/)?$/);
-  if (m && !cols && window.fetch) {
+  if (m && !cols && window.fetch && !main.querySelector(".idx-sets")) {   // mục lục /dpt/ mới đã có năm hàng <details> trong HTML
     fetch("/dpt/stats.json").then(function (r) { return r.json(); }).then(function (d) {
       var nik = el("nav", "nik"); nik.setAttribute("aria-label", "Năm bộ Nikāya");
       (d.groups || []).forEach(function (g) {
@@ -364,6 +364,16 @@
   box.addEventListener("toggle", function () {
     try { localStorage.setItem(KEY, box.open ? "open" : "closed"); } catch (err) {}
   });
+})();
+
+/* Mục lục /dpt/ (PR-4): liên kết có #<neo> (dn, trung-bo, tuong-ung-bo, tang-chi-bo, tieu-bo) thì mở đúng hàng <details>. */
+(function () {
+  function openFromHash() {
+    var id = location.hash.slice(1), box = id && document.querySelector('details.idx-set[id="' + id.replace(/"/g, "") + '"]');
+    if (box) { box.open = true; box.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();
 
 /* Mục lục /dpt/: mã mục cũ #truong-bo (trong các trang kinh, dấu trang đã lưu) đổi sang #dn (Sư duyệt 12/12/2026). */
