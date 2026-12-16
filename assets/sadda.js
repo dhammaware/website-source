@@ -1,6 +1,14 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+/* Liên kết giữ danh sách (#list=...): đọc rồi gỡ khỏi thanh địa chỉ ngay khi trang bắt đầu chạy, để phần này không nằm lại
+   trong lịch sử hay địa chỉ trang. Chỉ ở hai trang chỉ mục; assets/sadda-backup.js lấy giá trị ở window.dwListLink. */
+(function () {
+  var p = location.pathname, h = location.hash;
+  if (h.indexOf("#list=") !== 0 || !/^\/(en\/)?sadda\/(index\.html)?$/.test(p)) return;
+  window.dwListLink = h.slice(6);
+  try { history.replaceState(null, "", p + location.search); } catch (e) { /* không đổi được thì thôi */ }
+})();
 /* Nguồn của từng nghĩa: hiện khung theo chuột khi rê vào nghĩa đó; rời chuột thì ẩn.
    Không có JavaScript thì dòng nguồn vẫn hiện sẵn dưới mỗi nghĩa. */
 (function () {
