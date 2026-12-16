@@ -630,6 +630,10 @@ def process(page, glex, log, name):
         i = out.find('<p class="note-nigg">')
         j = out.find("</p>", i) + 4 if i >= 0 else -1
         if j > 3: out = out[:j] + "\n" + NOTE + out[j:]
+        else:
+            # Trang hiện nay gom ghi chú niggahīta vào khung "Bản đọc thử" (không còn .note-nigg): chèn ghi chú ngay trước tiêu đề bài.
+            k = out.find('<h1 class="title"')
+            if k > 0: out = out[:k].rstrip("\n") + "\n\n" + NOTE + "\n\n" + out[k:]
     if VER:
         out = re.sub(r'(/assets/dpt\.(?:css|js))\?v=\w+', r'\1', out)   # không gắn ?v= (xem _headers)
     return out, stats
