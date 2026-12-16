@@ -186,13 +186,12 @@
     var join = bi("a", "homebtn", "Góp sức rà soát", "Help review"); join.href = joinHref(); tools.appendChild(join);
     var gd = bi("a", "homebtn", "Hướng dẫn", "Guide"); gd.href = "/dpt/guide/"; tools.appendChild(gd);
     bar.appendChild(tools);
-    // Cuối bài: khung mời tham gia.
-    var endc = el("section", "join-end"); endc.id = "tham-gia";
-    endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
-    endc.appendChild(el("p", "je-p", (nW ? "Bài còn " + nW + " đoạn cần xem. " : "") + "Người mới làm quen ba hàng mẫu, không chấm điểm, rồi rà hàng thật. Làm ngay trên trình duyệt, không cần mật khẩu."));
-    var jrow = el("div", "je-row"); jrow.appendChild(joinBtn("homebtn je-go", "Rà soát bài này", "Góp sức rà soát bài này", "end"));
-    /* thư mời tạm ẩn 11/12/2026; bật lại: var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/invitation/"; jrow.appendChild(rl); */ jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
-    cols.insertAdjacentElement("afterend", endc);
+    // Đuôi trang (PR-6, mẫu Sư duyệt 16/12/2026): một cặp Trước/Sau, một dòng nguồn, MỘT dòng mời tham gia (thay khung mời và hai nút).
+    var endc = bi("p", "join-one", "Muốn góp sức rà soát? ", "Would you like to help review? "); endc.id = "tham-gia";
+    var jl = bi("a", null, "Vào làm quen", "Get started"); jl.href = joinHref(); endc.appendChild(jl);
+    endc.appendChild(bi("span", null, ": ba hàng mẫu, không mật khẩu.", ": three practice rows, no password."));
+    var srcEl = main.querySelector("p.src");
+    if (srcEl) srcEl.insertAdjacentElement("afterend", endc); else cols.insertAdjacentElement("afterend", endc);
     if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
     // Chú giải màu chỉ hiện một lần, ở thẻ Rà soát.
     var lg = el("div", "legend legend-once");

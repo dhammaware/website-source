@@ -317,11 +317,6 @@ footer.foot{font-size:.82rem}
 /* Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút nhỏ ở đoạn cần xem và khung cuối bài. Khung mở ngay tại chỗ. */
 .join-row{margin-top:8px}
 .join-mini{display:inline-block;padding:4px 12px;border-radius:999px;font:600 .82rem var(--ui);text-decoration:none;background:var(--pri,var(--brand));border:1px solid var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink,#fff));cursor:pointer}
-.join-end{margin:24px 0 8px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;background:var(--surface);max-width:560px}
-.join-end .je-h{display:block;font:600 1rem var(--ui);color:var(--head,var(--ink))}
-.join-end .je-p{margin:6px 0 12px;color:var(--muted);font:.92rem/1.5 var(--ui)}
-.join-end .je-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.join-end .je-go{background:var(--pri,var(--brand));border-color:var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink,#fff));padding:0 18px}
 /* Xoay ngang, máy tính bảng (Sư duyệt 05/12/2026): dưới 1000px mục lục xuống sau, nhường chỗ cho ba cột */
 @media (max-width:1000px){
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -523,3 +518,9 @@ main.read>div[data-view=read] .orig,main.read>div[data-view=pv] .orig{background
   .legend-once .lg-note>span{display:inline}
   html[data-ui="en"] .legend-once .lg-note>[lang="vi"]{display:none}
 }
+/* PR-6: đuôi trang gọn: Trước/Sau, một dòng nguồn, một dòng mời tham gia */
+main.read .pager,main.read .src,main.read .join-one{max-width:720px}
+main.read .src{color:var(--muted);font:.85rem/1.5 var(--ui);margin-top:18px}
+.join-one{font:.92rem/1.5 var(--ui);color:var(--muted);margin:14px 0 0}
+.join-one a{color:var(--brand)}
+@media (max-width:640px){.pager{flex-direction:column}.pager a:last-child{text-align:left}}
