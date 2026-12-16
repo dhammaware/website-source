@@ -317,22 +317,13 @@ def coll_page(k):
 INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/origins/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
 
 def main_index():
-    secs = []
-    for k, pk, vi, pl, ab, anchor in COLL:
-        if not ORDER[k]: secs.append(f'<h2 class="toc-h" id="{anchor}">{esc(vi)} · {esc(pl)} <small>sắp có</small></h2>'); continue
-        n = len(ORDER[k])
-        if k == "dn":
-            secs.append(f'<h2 class="toc-h" id="{anchor}">{esc(vi)} · {esc(pl)} <small>{n} bài</small></h2>\n' + toc_list(TREES[k]))
-        else:
-            parts = [c for c in TREES[k][1]] if k == "kn" else []
-            sub = "".join(f'<li><a href="/dpt/{k}/#{esc(c[0])}"><span class="toc-p">{esc(label(c[0]))}</span><span class="toc-v">{sum(1 for _ in leaves(c))} bài</span></a></li>' for c in parts)
-            secs.append(f'<h2 class="toc-h" id="{anchor}"><a href="/dpt/{k}/">{esc(vi)} · {esc(pl)}</a> <small>{n} bài</small></h2>'
-                        + (f'\n<ol class="toc">\n{sub}\n</ol>' if sub else f'\n<p><a href="/dpt/{k}/">Mục lục {esc(vi)}</a></p>'))
+    """Mục lục /dpt/ (PR-4, Sư và Gemini duyệt mẫu 16/12/2026): năm hàng <details>; phần thân do index_sets.render dựng.
+    Dải thư mời (INVITE_BAR) và khung lời dẫn (INDEX_INTRO) không còn ở trang này; hai trang mục lục từng bộ vẫn giữ INDEX_INTRO."""
+    import index_sets
+    counts = {k: len(ORDER[k]) for k, *_ in COLL}
+    dn = toc_list(TREES["dn"]) if ORDER["dn"] else ""
     body = (head("DhammaPāṭha · ứng dụng chính, kinh Nikāya Pāli và Việt", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
-            '\n\n<main class="read"><div>\n<h1 class="title">Mục lục</h1>\n<p class="title-sub">Kinh tạng. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
-            + INVITE_BAR + INDEX_INTRO + '\n' + "\n".join(secs) +
-            '\n<p class="src">Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang.</p>\n'
-            '</div></main>\n</div>\n\n' + FOOT)
+            '\n\n' + index_sets.render(counts, dn) + '\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)
 
 def refresh_dn_sidebar():

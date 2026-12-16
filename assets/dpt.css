@@ -567,3 +567,26 @@ main.read>div[data-nums=off][data-view=read] .cols.only-vi>.para[lang="vi"] .n{d
   html[data-print] .cols>.para,html[data-print] .cols>.para *{background:none!important;box-shadow:none!important}
   html[data-print] .c3t .fx,html[data-print] .c3t .fq{background:none!important;border:0!important;text-decoration:none!important;color:inherit!important}
 }
+
+/* PR-4: mục lục /dpt/ gọn (Sư và Gemini duyệt mẫu 16/12/2026): một dòng phụ đề kèm (i), năm bộ là năm hàng thu gọn. */
+html[data-ui="en"] .idx [lang="vi"]{display:none}
+html:not([data-ui="en"]) .idx [lang="en"]{display:none}
+.idx .title-sub{margin-bottom:18px}
+.idx .title-sub .dpt-i{margin-left:4px;vertical-align:middle}
+.idx-sets{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.idx-set+.idx-set{border-top:1px solid var(--line)}
+.idx-set>summary{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;list-style:none}
+.idx-set>summary::-webkit-details-marker{display:none}
+.idx-set>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 6px 0 2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.idx-set[open]>summary::before{transform:rotate(45deg)}
+.idx-set>summary:hover{background:var(--soft)}
+.idx-name{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.idx-name b{font:600 1rem var(--ui);color:var(--ink)}
+.idx-name i{font:400 .9rem var(--ui);font-style:normal;color:var(--muted)}
+.idx-n{flex:none;align-self:flex-start;font:400 .9rem var(--ui);color:var(--muted);white-space:nowrap}
+.idx-body{padding:0 14px 14px}
+.idx-body .toc-h3:first-child{margin-top:4px}
+.idx-open{margin:2px 0 0;font:500 .95rem var(--ui)}
+.idx-open a{color:var(--brand)}
+.idx .src{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.idx-set>summary::before{transition:none}}
