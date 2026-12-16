@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Mỗi đêm kéo danh sách bài DhammaPāṭha đã rà soát hoàn chỉnh về dpt/reviewed.json (đường công khai /api/dpt/reviewed,
+# chỉ có mã bài, không khoá bí mật). Chạy sau dpt-dinh-chinh (00:35) để hai tệp cùng một đêm. Không đổi thì không commit.
+name: dpt-reviewed
+on:
+  schedule:
+    - cron: "5 18 * * *"   # 18:05 UTC = 01:05 giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dpt-reviewed
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm thử công cụ
+        run: python3 tools/dpt/test_pull_reviewed.py
+      - name: Kéo danh sách bài đã rà soát
+        run: python3 tools/dpt/pull_reviewed.py
+      - name: Commit nếu có thay đổi
+        run: |
+          if [ -n "$(git status --porcelain dpt/reviewed.json)" ]; then
+            git config user.name "DhammaWare"
+            git config user.email "dev@dhammaware.org"
+            git add dpt/reviewed.json
+            git commit -m "DhammaPāṭha: danh sách bài đã rà soát (tự động)" -m "Tài-khoản: tk2"
+            git push origin HEAD:main
+          else
+            echo "Không có thay đổi."
+          fi
