@@ -1,8 +1,9 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   Sao lưu danh sách từ riêng của DhammaSadda (Đợt 2, bước S2d): xuất và nhập tệp (.json), kèm sao chép và dán nội dung
-   cho trình duyệt trong ứng dụng khác (ví dụ Zalo) không tải được tệp. Mọi việc diễn ra trên máy người đọc; không gọi mạng,
+   Mang danh sách từ riêng của DhammaSadda sang máy khác: mặc định thu gọn, nút chính sao chép "liên kết giữ danh sách"
+   (danh sách nằm sau dấu # của địa chỉ, trình duyệt không gửi phần này đi), bên dưới có xuất và nhập tệp (.json), sao chép
+   và dán nội dung cho trình duyệt trong ứng dụng khác (ví dụ Zalo). Mọi việc diễn ra trên máy người đọc; không gọi mạng,
    không gửi gì đi. Việc kiểm dữ liệu nhập nằm ở assets/sadda-saved.js (importMerge); mọi thông báo đưa vào trang bằng textContent. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -14,6 +15,46 @@
   function importMessage(r, s) {
     if (r && r.ok) return { text: s.ok.replace("{added}", r.added).replace("{existing}", r.existing).replace("{skipped}", r.skipped), error: false };
     return { text: r && r.reason === "size" ? s.err_size : s.err_format, error: true };
+  }
+
+  // Liên kết giữ danh sách: "1~r:a,b~k:c" (r = cần xem lại, k = đã quen); mã mục chỉ gồm chữ thường, số, gạch nối.
+  var LINK_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  var LINK_MAX = 64 * 1024;
+  var LINK_CODE = { review: "r", known: "k" };
+  function encodeLink(items) {
+    var groups = { r: [], k: [] };
+    Object.keys(items).sort().forEach(function (id) {
+      var c = LINK_CODE[items[id]];
+      if (c && LINK_ID.test(id)) groups[c].push(id);
+    });
+    var out = "1";
+    if (groups.r.length) out += "~r:" + groups.r.join(",");
+    if (groups.k.length) out += "~k:" + groups.k.join(",");
+    return (groups.r.length || groups.k.length) ? out : "";
+  }
+  // Trả {ok:true, text} (dạng tệp sao lưu để importMerge kiểm tiếp) hoặc {ok:false, reason}
+  function decodeLink(code) {
+    if (typeof code !== "string" || code.length > LINK_MAX) return { ok: false, reason: "size" };
+    var parts = code.split("~");
+    if (parts[0] !== "1" || parts.length < 2 || parts.length > 3) return { ok: false, reason: "format" };
+    var items = {}, seen = {};
+    for (var i = 1; i < parts.length; i++) {
+      var m = /^([rk]):([a-z0-9,-]*)$/.exec(parts[i]);
+      if (!m || seen[m[1]]) return { ok: false, reason: "format" };
+      seen[m[1]] = true;
+      var st = m[1] === "r" ? "review" : "known";
+      var ids = m[2] ? m[2].split(",") : [];
+      for (var j = 0; j < ids.length; j++) {
+        if (!LINK_ID.test(ids[j])) return { ok: false, reason: "format" };
+        if (!Object.prototype.hasOwnProperty.call(items, ids[j])) items[ids[j]] = st;
+      }
+    }
+    return { ok: true, text: JSON.stringify({ app: "dhammasadda", v: 1, items: items }) };
+  }
+  function buildLink(win, store) {
+    var code = encodeLink(store.all());
+    if (!code) return "";
+    return win.location.origin + win.location.pathname + "#list=" + code;
   }
 
   function mount(doc, panel, store, win) {
@@ -37,8 +78,13 @@
     function grp(b, tip) { var g = el("span", "sl-grp"); g.appendChild(b); g.appendChild(info(tip)); return g; }
     function btn(label) { var b = el("button", "sl-btn", label); b.type = "button"; return b; }
 
-    var h = el("h2", null, s.title + " "); h.id = "bk-h"; h.appendChild(info(s.tip));
-    panel.appendChild(h);
+    panel.setAttribute("aria-label", s.more);
+
+    // Mặc định thu gọn: chỉ một dòng bấm mở (Sư chốt 16/12/2026); mở rồi mới thấy lời dẫn và nút chính
+    var main = el("details", "bk-main");
+    main.appendChild(el("summary", "bk-sum", s.more));
+    panel.appendChild(main);
+    var body = el("div", "bk-body"); main.appendChild(body);
 
     // Thông báo chung của hộp (role=status khi thành công, role=alert khi lỗi)
     var msg = el("p", "sl-msg"); msg.hidden = true;
@@ -48,6 +94,31 @@
       msg.setAttribute("role", error ? "alert" : "status");
     }
 
+    // ---- Liên kết giữ danh sách (nút chính) ----
+    body.appendChild(el("p", "sl-note", s.more_intro));
+    var rl = el("div", "sl-row");
+    var bLink = btn(s.link_btn); bLink.classList.add("on");
+    rl.appendChild(grp(bLink, s.tip_link));
+    body.appendChild(rl);
+    var linkBox = el("textarea", "sl-ta"); linkBox.readOnly = true; linkBox.rows = 3; linkBox.hidden = true; linkBox.setAttribute("aria-label", s.link_btn);
+    body.appendChild(linkBox);
+    bLink.addEventListener("click", function () {
+      var url = buildLink(win, store);
+      if (!url) { say(s.err_nolist, true); return; }
+      var nav = win.navigator;
+      var manualLink = function () { linkBox.value = url; linkBox.hidden = false; linkBox.focus(); linkBox.select(); say(s.link_manual, false); };
+      if (nav && nav.clipboard && nav.clipboard.writeText) {
+        nav.clipboard.writeText(url).then(function () { linkBox.hidden = true; say(s.done_link, false); }, manualLink);
+      } else manualLink();
+    });
+    body.appendChild(msg);
+
+    // ---- Tệp lưu trên máy (gập kín bên dưới) ----
+    var fileD = el("details", "bk-file");
+    fileD.appendChild(el("summary", "bk-sum", s.file_sum));
+    var fb = el("div", "bk-body"); fileD.appendChild(fb);
+    body.appendChild(fileD);
+
     // ---- Xuất ----
     var bx = el("div", "sl-box"); bx.appendChild(el("h3", null, s.export_h));
     var r1 = el("div", "sl-row");
@@ -56,7 +127,7 @@
     bx.appendChild(r1);
     var manual = el("textarea", "sl-ta"); manual.readOnly = true; manual.rows = 5; manual.hidden = true; manual.setAttribute("aria-label", s.copy);
     bx.appendChild(manual);
-    panel.appendChild(bx);
+    fb.appendChild(bx);
 
     bExport.addEventListener("click", function () {
       try {
@@ -91,8 +162,7 @@
     var ta = el("textarea", "sl-ta"); ta.id = "bk-paste"; ta.rows = 4; ta.spellcheck = false; ta.setAttribute("autocomplete", "off");
     var r3 = el("div", "sl-row"); var bPaste = btn(s.paste_btn); r3.appendChild(bPaste);
     bi.appendChild(lab); bi.appendChild(ta); bi.appendChild(r3);
-    panel.appendChild(bi);
-    panel.appendChild(msg);
+    fb.appendChild(bi);
 
     function report(r) { var m = importMessage(r, s); say(m.text, m.error); }
     pick.addEventListener("click", function () { file.click(); });
@@ -114,10 +184,20 @@
       report(r);
     });
 
+    // ---- Mở liên kết có #list=: gộp vào danh sách sẵn có (assets/sadda.js đã gỡ phần #list= khỏi thanh địa chỉ) ----
+    if (typeof win.dwListLink === "string") {
+      var code = win.dwListLink; win.dwListLink = null;
+      var d = decodeLink(code);
+      var r = d.ok ? store.importMerge(d.text) : d;
+      main.open = true;
+      if (r.ok) say(s.link_ok.replace("{added}", r.added).replace("{existing}", r.existing).replace("{skipped}", r.skipped), false);
+      else say(s.link_err, true);
+    }
+
     panel.hidden = false;
   }
 
-  var api = { importMessage: importMessage, mount: mount };
+  var api = { importMessage: importMessage, encodeLink: encodeLink, decodeLink: decodeLink, mount: mount };
   if (typeof document !== "undefined" && typeof window !== "undefined") {
     var go = function () {
       var panel = document.getElementById("saved-backup");

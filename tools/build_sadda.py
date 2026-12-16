@@ -33,11 +33,17 @@ L = {
   "sl_review_btn":"Ôn các từ này","sl_tip_review":"Mở từng thẻ cho các từ đang hiện trong danh sách. Không có điểm số hay xếp hạng; quý vị dừng lúc nào cũng được.",
   "sl_flip":"Lật thẻ","sl_pos":"Thẻ {x} trong {y}","sl_tip_pos":"Chỉ cho biết quý vị đang ở thẻ nào trong lượt này. Không tính điểm và không lưu lại.",
   "sl_open":"Mở trang của từ này ›","sl_back":"Quay lại danh sách","sl_end":"Đã hết các thẻ trong lượt này.","sl_again":"Ôn lại từ đầu",
-  "bk_title":"Sao lưu danh sách","bk_tip_label":"Giải thích",
-  "bk_tip":"Danh sách chỉ nằm trong trình duyệt này. Xuất thành tệp để giữ lâu, hoặc để chuyển sang máy khác rồi nhập lại. DhammaWare không giữ bản sao của tệp.",
-  "bk_export_h":"Xuất danh sách","bk_export":"Xuất tệp (.json)","bk_tip_export":"Tạo một tệp trên máy của quý vị, gồm các từ đã lưu và trạng thái của từng từ. Nếu trình duyệt trong ứng dụng khác (ví dụ Zalo) không tải được tệp, quý vị hãy mở trang này bằng trình duyệt thông thường, hoặc dùng nút “Sao chép nội dung”.",
+  "bk_more":"Mang danh sách sang máy khác","bk_tip_label":"Giải thích",
+  "bk_more_intro":"Danh sách từ chỉ lưu ngay trên trình duyệt của máy này. Để giữ dự phòng hoặc mở trên điện thoại khác, quý vị sao chép đường dẫn bên dưới rồi tự gửi vào tin nhắn riêng (như Cloud của tôi trên Zalo) hoặc sổ ghi chú.",
+  "bk_link_btn":"Sao chép liên kết giữ danh sách","bk_tip_link":"Đường dẫn này chứa sẵn danh sách từ ngay bên trong và chỉ mở trên máy của quý vị; DhammaWare không nhận hay lưu lại thông tin này. Mở lại đường dẫn trên máy mới sẽ gộp các từ vào danh sách hiện có mà không xoá mất từ cũ.",
+  "bk_done_link":"Đã sao chép liên kết giữ danh sách.","bk_link_manual":"Trình duyệt chưa cho tự sao chép. Liên kết đã được chọn sẵn trong ô bên dưới; quý vị hãy nhấn giữ và chọn Sao chép.",
+  "bk_err_nolist":"Danh sách chưa có từ nào để tạo liên kết.",
+  "bk_link_ok":"Đã gộp danh sách từ liên kết: thêm {added} từ, {existing} từ đã có sẵn, bỏ qua {skipped} mục không nhận ra.",
+  "bk_link_err":"Liên kết này không đọc được nên chưa gộp. Danh sách hiện tại vẫn giữ nguyên.",
+  "bk_file_sum":"Dùng tệp lưu trên máy",
+  "bk_export_h":"Xuất danh sách","bk_export":"Xuất tệp","bk_tip_export":"Tạo một tệp trên máy của quý vị, gồm các từ đã lưu và trạng thái của từng từ. Nếu trình duyệt trong ứng dụng khác (ví dụ Zalo) không tải được tệp, quý vị hãy mở trang này bằng trình duyệt thông thường, hoặc dùng nút “Sao chép nội dung”.",
   "bk_copy":"Sao chép nội dung","bk_tip_copy":"Sao chép toàn bộ nội dung danh sách để dán ở nơi khác, rồi dán vào ô bên dưới ở máy cần nhập. Dùng khi trình duyệt không tải được tệp.",
-  "bk_import_h":"Nhập danh sách","bk_choose":"Chọn tệp (.json)","bk_tip_import":"Các từ trong tệp được thêm vào danh sách hiện có. Từ đã có thì giữ nguyên trạng thái đang có. Việc nhập diễn ra ngay trên máy của quý vị.",
+  "bk_import_h":"Nhập danh sách","bk_choose":"Chọn tệp","bk_tip_import":"Các từ trong tệp được thêm vào danh sách hiện có. Từ đã có thì giữ nguyên trạng thái đang có. Việc nhập diễn ra ngay trên máy của quý vị.",
   "bk_paste_label":"Hoặc dán nội dung đã sao chép","bk_paste_btn":"Nhập nội dung dán","bk_tip_paste":"Dán nội dung đã sao chép từ danh sách của quý vị. Cách nhập giống như nhập tệp: từ đã có giữ nguyên trạng thái, việc nhập diễn ra ngay trên máy của quý vị.",
   "bk_file":"dhammasadda-danh-sach.json",
   "bk_done_export":"Đã tạo tệp dhammasadda-danh-sach.json.","bk_done_copy":"Đã sao chép nội dung danh sách.",
@@ -68,11 +74,17 @@ L = {
   "sl_review_btn":"Review these words","sl_tip_review":"Opens one card at a time for the words now shown. There are no scores or rankings; you can stop at any time.",
   "sl_flip":"Turn over","sl_pos":"Card {x} of {y}","sl_tip_pos":"Shows only which card you are on in this round. Nothing is scored or kept.",
   "sl_open":"Open this word’s page ›","sl_back":"Back to the list","sl_end":"There are no more cards in this round.","sl_again":"Start again",
-  "bk_title":"Back up your list","bk_tip_label":"Explanation",
-  "bk_tip":"The list lives only in this browser. Export it to a file to keep it longer, or to move it to another device and import it there. DhammaWare keeps no copy of the file.",
-  "bk_export_h":"Export","bk_export":"Export file (.json)","bk_tip_export":"Creates a file on your device with the saved words and the status of each. If a browser built into another app (for example Zalo) cannot download the file, open this page in an ordinary browser, or use the “Copy text” button.",
+  "bk_more":"Move list to another device","bk_tip_label":"Explanation",
+  "bk_more_intro":"Your word list stays only in this browser. To keep a copy or open it on another device, copy the link below and save it in your personal notes or self-chat.",
+  "bk_link_btn":"Copy link to keep list","bk_tip_link":"This link carries your word list inside itself and works only on your device; DhammaWare never receives or stores it. Opening the link on another device merges those words into your current list without erasing existing ones.",
+  "bk_done_link":"The link that keeps your list has been copied.","bk_link_manual":"This browser would not copy automatically. The link is selected in the box below; press and hold, then choose Copy.",
+  "bk_err_nolist":"There are no words in your list yet, so there is no link to make.",
+  "bk_link_ok":"List merged from the link: {added} added, {existing} already in the list, {skipped} not recognised and skipped.",
+  "bk_link_err":"This link could not be read, so nothing was merged. Your current list is unchanged.",
+  "bk_file_sum":"Use a saved file instead",
+  "bk_export_h":"Export","bk_export":"Export file","bk_tip_export":"Creates a file on your device with the saved words and the status of each. If a browser built into another app (for example Zalo) cannot download the file, open this page in an ordinary browser, or use the “Copy text” button.",
   "bk_copy":"Copy text","bk_tip_copy":"Copies the whole content of your list so you can paste it elsewhere, then paste it into the box below on the device where you want it. Use this when the browser cannot download a file.",
-  "bk_import_h":"Import","bk_choose":"Choose file (.json)","bk_tip_import":"Words in the file are added to your current list. A word already there keeps its current status. Importing happens on your device.",
+  "bk_import_h":"Import","bk_choose":"Choose file","bk_tip_import":"Words in the file are added to your current list. A word already there keeps its current status. Importing happens on your device.",
   "bk_paste_label":"Or paste copied text","bk_paste_btn":"Import pasted text","bk_tip_paste":"Paste the text you copied from your list. It is imported the same way as a file: a word already in the list keeps its status, and importing happens on your device.",
   "bk_file":"dhammasadda-danh-sach.json",
   "bk_done_export":"The file dhammasadda-danh-sach.json has been created.","bk_done_copy":"The content of your list has been copied.",
@@ -318,7 +330,7 @@ def backup_shell(lang, t):
     """Khung rỗng của hộp 'Sao lưu danh sách' (S2d); assets/sadda-backup.js điền và hiện. Không có JavaScript thì ẩn."""
     i18n = {k[3:]: v for k, v in t.items() if k.startswith("bk_")}
     return (f'<section class="sl sl-bk" id="saved-backup" data-lang="{lang}" data-i18n="{esc(json.dumps(i18n, ensure_ascii=False))}" '
-            f'aria-labelledby="bk-h" hidden></section>')
+            f'hidden></section>')
 
 def build_clusters_json(ents, topics):
     """Cụm chủ đề công khai (S2b): chỉ mã mục đã đăng; cụm rỗng sau khi lọc thì bỏ. Không để trình duyệt đọc thẳng data/topic-clusters.json."""
@@ -470,8 +482,8 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261216e">
-<script src="/assets/sadda.js?v=20261216a"></script>
+<link rel="stylesheet" href="/assets/sadda.css?v=20261216f">
+<script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -545,14 +557,14 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261216e">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261216f">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
-<script src="/assets/sadda.js?v=20261216a"></script>
+<script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
 <script src="/assets/sadda-search.js?v=20261215a" defer></script>
 <script src="/assets/sadda-list.js?v=20261215b" defer></script>
-<script src="/assets/sadda-backup.js?v=20261215a" defer></script>
+<script src="/assets/sadda-backup.js?v=20261216a" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
