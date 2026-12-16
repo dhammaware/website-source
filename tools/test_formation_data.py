@@ -38,7 +38,7 @@ class FormationData(unittest.TestCase):
             h = b.render_formation_parts("jhana", lang, b.L[lang])
             self.assertIn('class="fparts"', h)
             self.assertIn("√jhā", h)
-            self.assertEqual(b.render_formation_parts("arati", lang, b.L[lang]), "")  # mục chưa có dữ liệu thì bỏ trống
+            self.assertEqual(b.render_formation_parts("sukha", lang, b.L[lang]), "")  # mục chưa có dữ liệu thì bỏ trống
 
     def test_pages_have_parts(self):
         for i in DATA["entries"]:
