@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dailyCap, checkDisplayName, checkEmail, k16, shouldPause, canInvite, selfSignupOpen, canReview, newcomerState, vnDayStart, DAY_MS } from '../src/rules.js';
+import { dailyCap, checkDisplayName, checkEmail, k16, shouldPause, canInvite, selfSignupOpen, canReview, newcomerState, newPendingLimit, vnDayStart, DAY_MS } from '../src/rules.js';
 
 test('trần mỗi ngày 20 → 50 → không giới hạn', () => {
   assert.equal(dailyCap(0), 20); assert.equal(dailyCap(29), 20);
@@ -70,4 +70,15 @@ test('người ở giai đoạn mới chưa được kiểm bài', () => {
 test('ngày theo giờ Việt Nam', () => {
   const t = Date.UTC(2026, 10, 29, 18, 0);            // 01:00 ngày 30/11 giờ VN
   assert.equal(new Date(vnDayStart(t)).toISOString(), '2026-11-29T17:00:00.000Z');
+});
+
+test('trần hàng chờ của người mới: 10, hạ còn 5 khi 5 hàng được xem gần nhất giữ dưới 60%', () => {
+  const t = n => Array(n).fill(true), f = n => Array(n).fill(false);
+  assert.equal(newPendingLimit([]), 10);                       // chưa có hàng nào được xem
+  assert.equal(newPendingLimit([...f(4)]), 10);                // chưa đủ 5 hàng: chưa đủ dữ kiện
+  assert.equal(newPendingLimit([...t(5)]), 10);
+  assert.equal(newPendingLimit([...t(3), ...f(2)]), 10);       // 3/5 = 60%: chưa hạ
+  assert.equal(newPendingLimit([...t(2), ...f(3)]), 5);        // 2/5 = 40%: hạ
+  assert.equal(newPendingLimit([...f(5)]), 5);
+  assert.equal(newPendingLimit([...t(5), ...f(10)]), 10);      // chỉ xét 5 hàng mới nhất: phục hồi thì trở lại 10
 });
