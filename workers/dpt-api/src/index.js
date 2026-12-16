@@ -19,6 +19,7 @@ import { countAndPass, deviceSummary } from './dem-may.js';
 import { myHistory } from './viec.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
+import { REVIEWED_SQL } from './reviewed.js';
 // Số hàng được giữ (accepted) để người góp sức được xem số chờ sửa và đã xong (Sư chọn 07/12/2026).
 const KHO_NGUONG = 10;
 
@@ -66,6 +67,7 @@ async function route(request, env) {
   // Đọc công khai, không cần đăng nhập.
   if (method === 'GET' && path === '/health') return json({ ok: true, phase });
   if (method === 'GET' && path === '/corrections') return corrections(url, env);
+  if (method === 'GET' && path === '/reviewed') return reviewed(env);
   if (method === 'GET' && path === '/tu-dien/da-nhan') return daNhan(url, env);
   if (method === 'GET' && path === '/kho-kinh') return khoKinh(request, env, now);
   if (method === 'GET' && path === '/me') {
@@ -1232,6 +1234,17 @@ async function corrections(url, env) {
   const items = r.results;
   return json({ ok: true, items, last: items.length ? items[items.length - 1].id : after }, 200,
     { 'Cache-Control': 'public, max-age=60', 'Access-Control-Allow-Origin': '*' });
+}
+
+// ---------- Bài đã kiểm duyệt hoàn chỉnh (Actions của kho website kéo về thành dpt/reviewed.json) ----------
+
+// Bài có ít nhất một hàng việc chính tả, mọi hàng đã xong, không còn bài nộp chờ duyệt và không còn bản sửa chờ người kiểm thứ hai.
+// Chỉ xét loại chinh_ta vì chỉ loại này được phát cho người góp sức; hàng loại khác không bao giờ "xong". Chỉ trả mã bài.
+
+async function reviewed(env) {
+  const r = await env.DB.prepare(REVIEWED_SQL).all();
+  return json({ ok: true, suttas: r.results.map(x => x.sutta) }, 200,
+    { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' });
 }
 
 // ---------- Việc định kỳ ----------
