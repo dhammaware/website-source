@@ -7,7 +7,7 @@ CREATE TABLE rechecks (
   submission_id      INTEGER NOT NULL UNIQUE REFERENCES submissions(id),
   first_reviewer_id  INTEGER NOT NULL REFERENCES volunteers(id),
   second_reviewer_id INTEGER REFERENCES volunteers(id),
-  status             TEXT NOT NULL DEFAULT 'cho' CHECK (status IN ('cho','giu','tra')),  -- chờ | giữ nguyên | trả lại
+  status             TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','kept','returned')),  -- chờ | giữ nguyên | trả lại
   note               TEXT,
   created_at         INTEGER NOT NULL,
   decided_at         INTEGER

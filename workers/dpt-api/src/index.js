@@ -988,7 +988,7 @@ async function nextReview(env, me) {
   const r = await env.DB.prepare(
     `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, 0 AS newcomer
        FROM rechecks r JOIN submissions s ON s.id = r.submission_id JOIN tasks t ON t.id = s.task_id
-      WHERE r.status = 'cho' AND s.volunteer_id != ? AND r.first_reviewer_id != ? ORDER BY r.created_at LIMIT 1`).bind(me.id, me.id).first();
+      WHERE r.status = 'pending' AND s.volunteer_id != ? AND r.first_reviewer_id != ? ORDER BY r.created_at LIMIT 1`).bind(me.id, me.id).first();
   if (r) return view(r, true);
   const s = await env.DB.prepare(
     `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, v.newcomer
@@ -1016,7 +1016,7 @@ async function decideReview(env, me, id, body, now) {
       await env.DB.batch([
         env.DB.prepare("UPDATE tasks SET status = 'done', updated_at = ? WHERE id = ?").bind(now, t.id),
         env.DB.prepare(
-          "INSERT INTO rechecks (submission_id, first_reviewer_id, status, created_at) VALUES (?, ?, 'cho', ?)")
+          "INSERT INTO rechecks (submission_id, first_reviewer_id, status, created_at) VALUES (?, ?, 'pending', ?)")
           .bind(s.id, me.id, now),
       ]);
     } else {
@@ -1053,9 +1053,9 @@ async function insertCorrection(env, s, t, now) {
 async function decideRecheck(env, me, id, result, note, now) {
   const r = await env.DB.prepare(
     `UPDATE rechecks SET status = ?, second_reviewer_id = ?, note = ?, decided_at = ?
-      WHERE submission_id = ? AND status = 'cho' AND first_reviewer_id != ?
+      WHERE submission_id = ? AND status = 'pending' AND first_reviewer_id != ?
         AND submission_id IN (SELECT id FROM submissions WHERE volunteer_id != ?) RETURNING *`)
-    .bind(result === 'accept' ? 'giu' : 'tra', me.id, note, now, id, me.id, me.id).first();
+    .bind(result === 'accept' ? 'kept' : 'returned', me.id, note, now, id, me.id, me.id).first();
   if (!r) return fail(409, 'already_decided');
   const s = await env.DB.prepare('SELECT * FROM submissions WHERE id = ?').bind(id).first();
   const t = await env.DB.prepare('SELECT * FROM tasks WHERE id = ?').bind(s.task_id).first();
