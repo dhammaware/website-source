@@ -74,7 +74,7 @@ vi:{
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli: cách đọc, nghĩa và câu kinh có từ ấy.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
-    softH:"Phần mềm cho máy tính", softLine:"DhammaKey là bộ gõ tiếng Việt, Pāli và Sanskrit; Sampajañña giúp theo dõi tình trạng máy tính. Không cần tài khoản.", softGo:"Tải về", softLead:"Không cần tài khoản. Bản Beta đã dùng được nhưng còn đang được thử trên nhiều loại máy.",
+    softH:"Phần mềm cho máy tính", softLine:"DhammaKey là bộ gõ tiếng Việt, Pāli và Sanskrit; Sampajañña giúp theo dõi tình trạng máy tính.", softGo:"Tải về", softLead:"Bản Beta đã dùng được nhưng còn đang được thử trên nhiều loại máy.",
     dkD:"Bộ gõ tiếng Việt, Pāli và Sanskrit liền mạch trong mọi ứng dụng.", sjD:"Giám sát và tối ưu hệ thống: cho biết máy đang thế nào, chăm sóc pin, nhắc khi máy nóng. Phần tối ưu còn đang phát triển.",
     stable:"Ổn định", betaL:"Beta", dlL:"Tải về", shaT:"Mã SHA-256", shaTip:"Dùng để kiểm tệp đã tải có nguyên vẹn không: so mã in ra bằng lệnh kiểm với mã ở đây; khác nhau thì đừng cài. Cách kiểm xem ở hướng dẫn cài đặt.",
     dkPage:"Giới thiệu DhammaKey", sjPage:"Giới thiệu Sampajañña", useL:"Cách dùng",
@@ -87,7 +87,7 @@ vi:{
         winT:"Windows 10 trở lên (64 bit)", win:["Tải tệp .msi ở nút “Tải cho Windows”.","Bấm đúp tệp để cài. Nếu Windows hiện “Windows protected your PC” (SmartScreen; nghĩa: Windows đã bảo vệ máy tính): bấm “More info” (Thông tin thêm), rồi “Run anyway” (Vẫn chạy).","Làm theo các bước của bộ cài. Câu hỏi về trình điều khiển PawnIO (để đo nhiệt độ bộ xử lý chính xác) mặc định tắt; chỉ bật khi quý vị cần.","Nếu Windows 11 bật Smart App Control và chặn hẳn, xem phần Windows của Hướng dẫn cài đặt DhammaKey ở trên (cùng cách xử lý)."],
         macT:"macOS 10.13 trở lên (máy chip Intel)", mac:["Tải tệp .pkg ở nút “Tải cho macOS (Intel)”.","Bấm chuột phải (hoặc giữ Control rồi bấm) vào tệp .pkg, chọn “Mở”, rồi bấm “Mở” ở hộp thoại cảnh báo.","Nếu macOS 15 trở lên vẫn không cho mở: mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật, kéo xuống, bấm “Vẫn mở” cạnh tên tệp, nhập mật khẩu máy rồi mở lại tệp.","Máy chip Apple (M1 trở lên) chưa có bản riêng; hiện chưa nên cài bản Intel lên máy ấy."],
         hashT:"Kiểm tra mã SHA-256", hash:"So mã in ra với mã ghi ở trang Tải về; khác nhau thì đừng cài.", hashWin:"certutil -hashfile Sampajanna-0.1.0-windows-x64.msi SHA256", hashMac:"shasum -a 256 Sampajanna-0.1.0-macos-intel.pkg"},
-      now:[["cpu","b","Cho biết máy đang thế nào: bộ xử lý, bộ nhớ, ổ đĩa và nhiệt độ"],["battery","g","Chăm sóc pin: độ chai, lịch sử sức chứa, hướng dẫn hiệu chuẩn và mẹo giữ pin bền"],["apps","b","Chỉ ra ứng dụng nào đang làm máy nặng và nóng"],["bell","o","Nhắc đúng lúc khi máy nóng, pin chai, ổ gần đầy hay RAM đầy"],["mic","b","Đo độ ồn của môi trường để chọn giờ hành thiền, chỉ khi quý vị bật; không ghi âm"],["shield","g","Số liệu ở lại trên máy, không cần tài khoản"]],
+      now:[["cpu","b","Cho biết máy đang thế nào: bộ xử lý, bộ nhớ, ổ đĩa và nhiệt độ"],["battery","g","Chăm sóc pin: độ chai, lịch sử sức chứa, hướng dẫn hiệu chuẩn và mẹo giữ pin bền"],["apps","b","Chỉ ra ứng dụng nào đang làm máy nặng và nóng"],["bell","o","Nhắc đúng lúc khi máy nóng, pin chai, ổ gần đầy hay RAM đầy"],["mic","b","Đo độ ồn của môi trường để chọn giờ hành thiền, chỉ khi quý vị bật; không ghi âm"],["shield","g","Số liệu ở lại trên máy"]],
       nowH:"Ứng dụng làm được gì", statH:"Tình trạng", devH:"Đang phát triển",
       dev:[["five","p","Tổng quan tình trạng máy theo năm nhóm"],["broom","o","Dọn tệp tạm, có liệt kê rõ và cho hoàn tác"]]},
     
@@ -195,7 +195,7 @@ vi:{
     "Nhiều bảng mã tiếng Việt: ngoài Unicode còn có TCVN3 (ABC), VNI Windows, VPS, VISCII, VIQR, Windows CP 1258, NCR, Unicode tổ hợp, để soạn tiếp các văn bản cũ; đổi ngay ở menu khay.",
     "Công cụ chuyển mã văn bản: đổi một đoạn văn giữa 10 bảng mã (Unicode, TCVN3, VNI, VPS, VISCII, VIQR…), mở từ menu khay.",
     "Tự kiểm tra bản mới. Bản cập nhật tải qua HTTPS và được kiểm mã SHA-256 trước khi chạy.",
-    "Gửi góp ý ngay trong ứng dụng, không cần tài khoản.",
+    "Gửi góp ý ngay trong ứng dụng.",
     "Bộ cài có trình hướng dẫn từng bước.",
     "Cài và gỡ gọn gàng, không để lại dấu vết."
   ],
@@ -243,7 +243,7 @@ vi:{
 
   /* Tải về */
   dlTitle:"Tải DhammaKey",
-  dlLead:"Không cần tài khoản.",
+  dlLead:"Chọn bản phù hợp với máy của quý vị.",
   instT:"Hướng dẫn cài đặt",
   instPick:"Chọn hệ điều hành của quý vị, phần hướng dẫn tương ứng sẽ mở ra.",
   instLink:"Hướng dẫn cài đặt và kiểm tra tệp",
@@ -443,13 +443,12 @@ vi:{
     ["Gõ ra chữ sai, dấu bị lặp hai lần?",["Thường là do một bộ gõ tiếng Việt khác cũng đang chạy. Khi gặp trường hợp này, biểu tượng DhammaKey chuyển sang màu đỏ và DhammaKey đề nghị tắt bộ gõ kia.","Quý vị có thể đồng ý tắt, hoặc tự thoát bộ gõ kia. Mục “Bộ gõ khác” trong Bảng điều khiển cũng giúp việc này."]],
     ["Gõ “buddha” có bị biến thành chữ có dấu không?",["Không. DhammaKey kiểm tra chính tả: từ không phải tiếng Việt được giữ nguyên các phím đã gõ, nên buddha, majjhima, vipassanā vẫn đúng."]],
     ["Viết ṃ hay ṁ?",["Tuỳ quý vị chọn trong mục “Pāli và Sanskrit” của Bảng điều khiển: ṃ hoặc ṁ."]],
-    ["Gỡ DhammaKey thế nào?",["Mở Cài đặt (Settings) của Windows → Ứng dụng (Apps), chọn DhammaKey → Gỡ cài đặt (Uninstall).","Sau khi gỡ, Windows trở về bộ gõ cũ, không để lại dấu vết."]],
-    ["DhammaKey có cần đăng ký không?",["Không cần tài khoản. DhammaKey được trao tặng theo tinh thần dāna."]]
+    ["Gỡ DhammaKey thế nào?",["Mở Cài đặt (Settings) của Windows → Ứng dụng (Apps), chọn DhammaKey → Gỡ cài đặt (Uninstall).","Sau khi gỡ, Windows trở về bộ gõ cũ, không để lại dấu vết."]]
   ],
 
   /* Góp ý */
   fbTitle:"Góp ý",
-  fbText:"Mọi góp ý, báo lỗi hay đề xuất đều được đón nhận. Biểu mẫu góp ý giống với trong ứng dụng, không cần tài khoản.",
+  fbText:"Mọi góp ý, báo lỗi hay đề xuất đều được đón nhận. Biểu mẫu góp ý giống với trong ứng dụng.",
   fbBtn:"Mở biểu mẫu góp ý", fbSoon:"Biểu mẫu sắp có",
   fbInApp:"Trong ứng dụng: Bảng điều khiển → mục Góp ý.",
   fbEmailLabel:"Hoặc gửi email:",
@@ -546,7 +545,7 @@ vi:{
       ["Góp ý, báo lỗi, rút khỏi người góp sức, yêu cầu mã nguồn Qt:", "feedback@dhammaware.org"],
       ["Báo lỗ hổng bảo mật:", "security@dhammaware.org"]]]
   ],
-  foot:{tag:"Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", dana:"Mọi phần mềm phát hành theo tinh thần dāna, không cần tài khoản."}
+  foot:{tag:"Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", dana:"Mọi phần mềm phát hành theo tinh thần dāna."}
 },
 
 en:{
@@ -562,7 +561,7 @@ en:{
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
-    softH:"Software for your computer", softLine:"DhammaKey is a typing tool for Vietnamese, Pāli and Sanskrit; Sampajañña helps you keep an eye on your computer. No account needed.", softGo:"Download", softLead:"No account needed. A Beta works already but is still being tested on many kinds of computer.",
+    softH:"Software for your computer", softLine:"DhammaKey is a typing tool for Vietnamese, Pāli and Sanskrit; Sampajañña helps you keep an eye on your computer.", softGo:"Download", softLead:"A Beta works already but is still being tested on many kinds of computer.",
     dkD:"A keyboard that types Vietnamese, Pāli and Sanskrit smoothly in every app.", sjD:"System monitoring and optimisation: shows how the computer is doing, looks after the battery, warns when it runs hot. The optimising part is still in development.",
     stable:"Stable", betaL:"Beta", dlL:"Download", shaT:"SHA-256 checksum", shaTip:"Lets you check that a downloaded file is intact: compare the code printed by the check command with the one here; if they differ, do not install. The installation guide shows how to check.",
     dkPage:"About DhammaKey", sjPage:"About Sampajañña", useL:"How to use",
@@ -575,7 +574,7 @@ en:{
         winT:"Windows 10 or later (64-bit)", win:["Download the .msi file with the “Download for Windows” button.","Double-click it to install. If Windows shows “Windows protected your PC” (SmartScreen): click “More info”, then “Run anyway”.","Follow the installer. The question about the PawnIO driver (for exact processor temperature) is off by default; turn it on only if you need it.","If Windows 11 has Smart App Control on and blocks it outright, see the Windows part of the DhammaKey installation guide above (same remedy)."],
         macT:"macOS 10.13 or later (Intel-chip Macs)", mac:["Download the .pkg file with the “Download for macOS (Intel)” button.","Right-click (or Control-click) the .pkg file, choose “Open”, then click “Open” in the warning dialog.","If macOS 15 or later still will not open it: open System Settings → Privacy & Security, scroll down, click “Open Anyway” next to the file name, enter the computer’s password, then open the file again.","Apple-chip Macs (M1 and later) have no separate version yet; do not install the Intel version on them for now."],
         hashT:"Check the SHA-256", hash:"Compare the printed value with the one on the Download page; if they differ, do not install.", hashWin:"certutil -hashfile Sampajanna-0.1.0-windows-x64.msi SHA256", hashMac:"shasum -a 256 Sampajanna-0.1.0-macos-intel.pkg"},
-      now:[["cpu","b","Shows how the computer is doing: processor, memory, disk and temperature"],["battery","g","Looks after the battery: wear, capacity history, calibration guide and tips for a longer life"],["apps","b","Points out which apps are making the computer heavy and hot"],["bell","o","Reminds you in good time about heat, a worn battery, a nearly full disk or full RAM"],["shield","g","Data stays on the computer, no account needed"],["mic","b","Measures ambient noise to choose a time to meditate, only when you turn it on; nothing is recorded"]],
+      now:[["cpu","b","Shows how the computer is doing: processor, memory, disk and temperature"],["battery","g","Looks after the battery: wear, capacity history, calibration guide and tips for a longer life"],["apps","b","Points out which apps are making the computer heavy and hot"],["bell","o","Reminds you in good time about heat, a worn battery, a nearly full disk or full RAM"],["shield","g","Data stays on the computer"],["mic","b","Measures ambient noise to choose a time to meditate, only when you turn it on; nothing is recorded"]],
       nowH:"What the app does", statH:"Status", devH:"In development",
       dev:[["five","p","Overview of the computer’s condition in five groups"],["broom","o","Clean temporary files, with a clear list and undo"]]},
     
@@ -682,7 +681,7 @@ en:{
     "Legacy Vietnamese encodings besides Unicode: TCVN3 (ABC), VNI Windows, VPS, VISCII, VIQR, Windows CP 1258, NCR, combining Unicode, to keep editing older documents; switch right from the tray menu.",
     "Text conversion tool: convert a passage between 10 encodings (Unicode, TCVN3, VNI, VPS, VISCII, VIQR…), opened from the tray menu.",
     "Checks for new versions. Updates are downloaded over HTTPS and checked against their SHA-256 before they run.",
-    "Send feedback from inside the app, no account needed.",
+    "Send feedback from inside the app.",
     "A step-by-step installer.",
     "Clean install and uninstall, nothing left behind."
   ],
@@ -729,7 +728,7 @@ en:{
   free:"In DhammaWare's spirit of dāna, DhammaKey is offered to everyone. Anyone may download it, use it and send feedback to help it grow.",
 
   dlTitle:"Download DhammaKey",
-  dlLead:"No account needed.",
+  dlLead:"Choose the version that suits your computer.",
   instT:"Installation guide",
   instPick:"Choose your operating system and its instructions will open.",
   instLink:"Installation guide and file check",
@@ -924,12 +923,11 @@ en:{
     ["Letters come out wrong, or tone marks appear twice?",["Usually another Vietnamese keyboard is running at the same time. When this happens, the DhammaKey icon turns red and DhammaKey offers to turn the other keyboard off.","You can accept, or quit the other keyboard yourself. The “Other keyboards” section of the control panel helps with this too."]],
     ["Will “buddha” be turned into Vietnamese?",["No. DhammaKey checks spelling: words that are not Vietnamese keep the keys you typed, so buddha, majjhima and vipassanā stay correct."]],
     ["ṃ or ṁ?",["Your choice, in the “Pāli and Sanskrit” section of the control panel."]],
-    ["How do I uninstall DhammaKey?",["Open Windows Settings → Apps, select DhammaKey → Uninstall.","Windows returns to your previous keyboard, with nothing left behind."]],
-    ["Does DhammaKey need registration?",["No account is needed. DhammaKey is offered in the spirit of dāna."]]
+    ["How do I uninstall DhammaKey?",["Open Windows Settings → Apps, select DhammaKey → Uninstall.","Windows returns to your previous keyboard, with nothing left behind."]]
   ],
 
   fbTitle:"Feedback",
-  fbText:"All feedback, bug reports and suggestions are welcome. The form is the same one used inside the app, and no account is needed.",
+  fbText:"All feedback, bug reports and suggestions are welcome. The form is the same one used inside the app.",
   fbBtn:"Open the feedback form", fbSoon:"Form coming soon",
   fbEmailLabel:"Or send an email:",
   shotsTitle:"Screenshots",
@@ -1024,7 +1022,7 @@ en:{
       ["Feedback, error reports, leaving the contributor programme, requests for Qt source code:", "feedback@dhammaware.org"],
       ["Security vulnerabilities:", "security@dhammaware.org"]]]
   ],
-  foot:{tag:"Small, simple apps for people learning Pāli and its texts.", dana:"All software is released in the spirit of dāna, no account needed."}
+  foot:{tag:"Small, simple apps for people learning Pāli and its texts.", dana:"All software is released in the spirit of dāna."}
 }
 };
 const MIN_OS = [["Windows","7 SP1"],["macOS","10.13"],["Linux","Ubuntu 14.04, CentOS 7"],["Android","5.0"],["iOS","15"]];
