@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+"""Kiểm data/declension-patterns.json trên MỌI bảng biến cách thuộc mẫu: các cách ghi trong claims phải thật sự dùng
+chung dạng (và đuôi ghi trong endings phải có thật). Cũng kiểm đủ Việt, Anh và không lọt chữ nội bộ."""
+import glob, json, pathlib, re, sys, unittest
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import build_sadda as b
+
+ROOT = pathlib.Path(__file__).parent.parent
+PAT = json.loads((ROOT / "data/declension-patterns.json").read_text("utf-8"))["patterns"]
+COL = {"sg": 3, "pl": 4}
+RARE = {"vāyodhātu", "sukhadukkha"}  # mẫu chỉ có một bảng, chưa viết ghi chú
+
+def tables():
+    for f in sorted(glob.glob(str(ROOT / "data/sadda/*.json"))):
+        d = json.load(open(f, encoding="utf-8"))
+        for tb in d["grammar"]["tables"]:
+            yield d["id"], tb
+
+def forms(row, col):
+    return {x.strip() for x in row[col].split(",") if x.strip()}
+
+class Patterns(unittest.TestCase):
+    def test_every_table_pattern_known_or_rare(self):
+        for i, tb in tables():
+            m = b.pattern_of(tb)
+            self.assertTrue(m in PAT or m in RARE, f"{i}: mẫu {m!r} chưa có ghi chú")
+
+    def test_claims_hold_on_every_table(self):
+        n = 0
+        for i, tb in tables():
+            m = b.pattern_of(tb)
+            if m not in PAT: continue
+            by_case = {r[0]: r for r in tb["rows"]}
+            for note in PAT[m]["notes"]:
+                for c in note["claims"]:
+                    col = COL[c["number"]]
+                    shared = set.intersection(*(forms(by_case[k], col) for k in c["cases"]))
+                    self.assertGreaterEqual(len(shared), c.get("min_shared", 1), f"{i} {m} {c}")
+                    for e in c.get("endings", []):
+                        self.assertTrue(any(s.endswith(e) for s in shared), f"{i} {m}: không có đuôi -{e} trong {sorted(shared)}")
+                    n += 1
+        self.assertGreater(n, 50)
+
+    def test_text_complete_and_clean(self):
+        for m, p in PAT.items():
+            for lang in ("vi", "en"):
+                self.assertTrue(p["title"][lang].strip())
+                for note in p["notes"]:
+                    t = note[lang]
+                    self.assertTrue(t.strip() and "!" not in t, (m, lang))
+                    self.assertNotRegex(t, r"(?<!\w)(ạ|nhé|con|Sư|PR)(?!\w)")
+            self.assertTrue(all(note["claims"] for note in p["notes"]))
+
+    def test_render(self):
+        e = json.loads(ROOT.joinpath("data/sadda/arati.json").read_text("utf-8"))
+        tb = e["grammar"]["tables"][0]
+        for lang in ("vi", "en"):
+            h = b.render_decl(tb, lang, b.L[lang], fold=True)
+            self.assertIn('class="gpat"', h)
+            self.assertIn(PAT["āpatti"]["title"][lang], h)
+            self.assertNotIn('class="gpat"', b.render_decl(tb, lang, b.L[lang]))  # trang chỉ mục không đổi
+
+if __name__ == "__main__": unittest.main()
