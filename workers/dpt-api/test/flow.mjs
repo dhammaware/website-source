@@ -381,6 +381,7 @@ async function phaseA() {
   ok('người mới: cứ ba hàng có một hàng máy còn nghi, hết thì lấy hàng khác');
   const full = await call('/tasks/next', { cookie: vol });
   assert.equal(full.status, 429); assert.equal(full.data.error, 'newcomer_wait');
+  assert.equal(full.data.waiting, 10); assert.equal(full.data.limit, 10);   // trang đọc số hàng chờ và trần từ máy chủ
   ok('người mới: đủ 10 hàng đang chờ xem thì máy chủ không phát thêm');
   let row = (await call('/admin/overview', { cookie: admin })).data.volunteers.find(v => v.display_name === 'Tâm An');
   assert.equal(row.newcomer, 1); assert.deepEqual(row.newc, { kept: 1, seen: 2 });

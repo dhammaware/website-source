@@ -440,6 +440,15 @@ html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
 @media (max-width:640px){.top-in{gap:6px}.top img{height:28px}}
 @media (max-width:480px){.langs-switch .flag{display:none}}
 
+/* Đầu trang ở màn hình hẹp 320px: bốn khối (nút trang chủ, logo, chọn ngôn ngữ, ba nút công cụ) rộng hơn màn hình
+   nên mép phải bị cắt. Thu logo, nút và khoảng cách vừa đủ; không đổi gì ở màn hình rộng hơn. */
+@media (max-width:340px){
+  header.top .top-in{gap:3px;padding:8px 6px}
+  header.top .top-in a > img.only-light,header.top .top-in a > img.only-dark{height:18px !important;width:auto}
+  header.top .top-in .tool,header.top .top-in button.dws-btn{width:28px}
+  header.top .top-in .tools{gap:4px}
+  header.top .top-in .langs-switch button{padding:0 6px;gap:4px}
+}
 /* ===== Trang đọc ba thẻ (PR-5, Sư và Gemini duyệt mẫu 16/12/2026) =====
    Chỉ Việt (mặc định) | Pāli – Việt | Rà soát. Cả ba cùng một địa chỉ; chữ Pāli và Việt luôn nằm đủ trong HTML,
    thẻ chỉ ẩn hiện bằng CSS. dpt.js đặt data-view (read | pv | rv) lên khung bài. */
