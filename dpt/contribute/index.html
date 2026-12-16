@@ -185,6 +185,9 @@
 <button type="button" class="tnv-num-btn" data-missing="thieu_pali" aria-pressed="false" data-t="kieu_thieu_pali_l">Hàng này thiếu câu Pāli</button>
 </div></fieldset>
 </div>
+<!-- Nhóm lý do khi sửa chữ (PR-8d): bắt buộc chọn một; chỉ người kiểm thấy -->
+<fieldset class="tnv-choice tnv-kieu" id="why-wrap" hidden><legend><span data-t="rsn_h">Vì sao quý vị sửa chữ này?</span><button type="button" class="tnv-i" data-i="rsn" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-chips"><label class="tnv-chip"><input type="radio" name="rsn" value="diacritic"><span data-t="rsn_diacritic">Dấu chưa đúng</span></label><label class="tnv-chip"><input type="radio" name="rsn" value="typo"><span data-t="rsn_typo">Gõ sai chữ</span></label><label class="tnv-chip"><input type="radio" name="rsn" value="pali_form"><span data-t="rsn_pali">Cho khớp bản Pāli</span></label><label class="tnv-chip"><input type="radio" name="rsn" value="other"><span data-t="rsn_other">Lý do khác</span></label></div></fieldset>
 <details id="note-wrap" class="tnv-more" hidden><summary data-t="more">Ghi chú (không bắt buộc)</summary>
 <label><span id="note-keep" data-t="why_keep" hidden>Vì sao đồng ý với máy? (không bắt buộc)</span><span id="note-change" data-t="note">Lý do, bằng chứng (không bắt buộc)</span><button type="button" class="tnv-i" data-i="why_keep" aria-label="Hướng dẫn">i</button><textarea name="note" rows="2" maxlength="600"></textarea></label>
 <fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mm_h">Bản dịch chưa khớp Pāli? (không bắt buộc)</span><button type="button" class="tnv-i" data-i="mm" aria-label="Hướng dẫn">i</button></legend>
@@ -285,7 +288,7 @@
 <p>Copyright © 2026 Ujudhammo.</p>
 </div></footer>
 <script src="/assets/dpt-word.js?v=20261208b" defer></script>
-<script src="/assets/dpt-tnv.js?v=20261216k" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261216b" defer></script>
 <script src="/assets/dpt-dong-y.js?v=20261216b" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261213c" defer></script>
 <script src="/assets/dpt-tu-dien.js?v=20261213j" defer></script>
