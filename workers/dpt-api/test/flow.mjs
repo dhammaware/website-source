@@ -5,7 +5,8 @@
 import '../../../assets/dpt-word.js';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import { parsePage } from '../src/rules.js';
 import { generateKeyPairSync, createSign, createHash, createHmac, randomBytes } from 'node:crypto';
 
@@ -72,6 +73,17 @@ async function sendRows(cookie, n) {
     rows.push(t.data.task);
   }
   return rows;
+}
+// Đổi các bản gửi đang chờ của một người thành "sửa" (kèm nhóm lý do) để thử ngưỡng người mới, chỉ tính hàng có sửa thật.
+// Hàng sửa thật cần chữ nước ngoài kiểm được, dữ liệu thử không đủ cho 10 hàng, nên đổi thẳng trong cơ sở dữ liệu cục bộ.
+function asChange(displayName) {
+  const find = (d) => readdirSync(d).flatMap((n) => { const f = d + '/' + n; return statSync(f).isDirectory() ? find(f) : /\.sqlite$/.test(n) ? [f] : []; });
+  const file = find(process.env.DB_DIR).find((f) => { const db = new DatabaseSync(f); try { db.prepare('SELECT 1 FROM submissions LIMIT 1').get(); return true; } catch { return false; } finally { db.close(); } });
+  const db = new DatabaseSync(file);
+  try {
+    return db.prepare(`UPDATE submissions SET decision = 'change', reason_group = 'typo'
+      WHERE status = 'pending' AND decision = 'keep' AND volunteer_id = (SELECT id FROM volunteers WHERE display_name = ?)`).run(displayName).changes;
+  } finally { db.close(); }
 }
 // Xét hết hàng đang chờ; `result(i)` cho bản thứ i là 'accept' hay 'return'.
 async function reviewAll(admin, result = () => 'accept') {
@@ -302,7 +314,13 @@ async function phaseA() {
   if (vnWord) await submitBad(viN.replace(vnWord, vnWord + vnWord.slice(-1)), 'word_locked');   // chữ Việt thường khoá
   ok('máy chủ chặn đổi chữ Việt thường và đề xuất ngoài khuôn');
   const fixed = viN.replace(word, to);
-  const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: fixed, note: 'Đối chiếu PTS D.I.50' } });
+  // Nhóm lý do chọn nhanh (PR-8d): sửa chữ mà thiếu hoặc sai nhóm thì bị từ chối, hàng vẫn còn giữ để gửi lại.
+  for (const bad of [undefined, '', 'bogus']) {
+    const r0 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: fixed, reason: bad } });
+    assert.equal(r0.data.error, 'reason_required', String(bad));
+  }
+  ok('sửa chữ phải kèm nhóm lý do trong danh sách');
+  const s1 = await call(`/tasks/${t1.data.task.id}/submit`, { cookie: vol, body: { decision: 'change', proposal: fixed, reason: 'pali_form', note: 'Đối chiếu PTS D.I.50' } });
   assert.equal(s1.status, 200); ok('gửi đề xuất sửa');
   const t2 = await call('/tasks/next', { cookie: vol });
   const s2 = await call(`/tasks/${t2.data.task.id}/submit`, { cookie: vol, body: { decision: 'keep', note: 'Ghép đúng',
@@ -384,8 +402,9 @@ async function phaseA() {
   assert.equal(full.data.waiting, 10); assert.equal(full.data.limit, 10);   // trang đọc số hàng chờ và trần từ máy chủ
   ok('người mới: đủ 10 hàng đang chờ xem thì máy chủ không phát thêm');
   let row = (await call('/admin/overview', { cookie: admin })).data.volunteers.find(v => v.display_name === 'Tâm An');
-  assert.equal(row.newcomer, 1); assert.deepEqual(row.newc, { kept: 1, seen: 2 });
-  ok('Quản trị thấy "mới: 1/10 (đã xem 2)"');
+  assert.equal(row.newcomer, 1); assert.deepEqual(row.newc, { kept: 1, seen: 1 });
+  ok('Quản trị thấy "mới: 1/10 (đã xem 1)": hàng "Đồng ý bản máy" không tính vào ngưỡng');
+  assert.equal(asChange('Tâm An'), 10);
   await reviewAll(admin);
   row = (await call('/admin/overview', { cookie: admin })).data.volunteers.find(v => v.display_name === 'Tâm An');
   assert.equal(row.newcomer, 0); assert.equal(row.newc, undefined); ok('giữ từ 8 trong 10 hàng được xem gần nhất: hết giai đoạn mới');
@@ -458,6 +477,7 @@ async function phaseA() {
   assert.equal((await call(`/admin/volunteers/${rvId}`, { cookie: admin, body: { action: 'grant_dict' } })).data.error, 'still_newcomer');
   ok('đang ở giai đoạn mới thì chưa được trao quyền kiểm bài, duyệt từ điển');
   await sendRows(reviewer, 10);
+  assert.equal(asChange('Người Kiểm'), 10);
   await reviewAll(admin);
   await call(`/admin/volunteers/${rvId}`, { cookie: admin, body: { action: 'promote' } });
   const rvInvite = await call('/invites', { cookie: reviewer });
@@ -476,6 +496,10 @@ async function phaseA() {
   const adminMe = await call('/me', { method: 'GET', cookie: admin });
   assert.equal(adminMe.data.user.can_invite, true); ok('Quản trị không bị dừng quyền mời');
 
+  // Các hàng "sửa" đổi thẳng ở cơ sở dữ liệu cho phép thử ngưỡng người mới có thể đã được chọn xem lại: xét hết trước.
+  for (let q = await call('/reviews/next', { cookie: reviewer }); q.data.review && q.data.review.recheck; q = await call('/reviews/next', { cookie: reviewer })) {
+    await call(`/reviews/${q.data.review.id}`, { cookie: reviewer, body: { result: 'accept' } });
+  }
   // Mẫu xem lại lượt hai: hàng được nhận ở lượt một chưa vào bản công khai cho tới khi người kiểm thứ hai giữ lại.
   let before = (await call('/corrections?after=0', { method: 'GET', origin: null })).data.items.length;
   for (const verdict of ['accept', 'return']) {
@@ -588,9 +612,17 @@ async function phaseD() {
 
   const admin = await signIn('qt1@vi-du.org');
   // Người mới giữ dưới 8/10: không khoá, vẫn làm tiếp, Quản trị được báo đúng một lần.
+  // Hàng "Đồng ý bản máy" được chấp nhận không tính: ba hàng ấy để số đã xem vẫn bằng 0.
+  await sendRows(a.cookie, 3);
+  await reviewAll(admin);
+  const keepsOnly = (await call('/admin/overview', { cookie: admin })).data.volunteers.find(v => v.display_name === 'Tự Đến');
+  assert.equal(keepsOnly.newcomer, 1); assert.deepEqual(keepsOnly.newc, { kept: 0, seen: 0 });
+  ok('người mới chỉ có hàng "Đồng ý bản máy": chưa tính hàng nào vào ngưỡng 8/10');
   await sendRows(a.cookie, 10);
+  asChange('Tự Đến');
   await reviewAll(admin, (i) => (i < 3 ? 'return' : 'accept'));
   await sendRows(a.cookie, 1);
+  asChange('Tự Đến');
   await reviewAll(admin, () => 'return');
   const after = await call('/admin/overview', { cookie: admin });
   const row = after.data.volunteers.find(v => v.display_name === 'Tự Đến');

@@ -845,13 +845,16 @@ async function submitTask(env, me, id, body, now) {
     const c = globalThis.dptWord.checkProposal(base.vi, body.proposal, base.pali || '');
     if (!c.ok) return fail(400, c.code);
     proposal = c.proposal;
+    // Sửa chữ phải kèm một nhóm lý do chọn nhanh (nhóm ngoài danh sách bị từ chối); đồng ý bản máy thì không có.
+    if (!REASON_GROUPS.has(body.reason)) return fail(400, 'reason_required');
   }
+  const reason = decision === 'change' ? body.reason : null;
   // Ghi bản gửi và đóng hàng trong cùng một giao dịch; người mới đã đủ 10 hàng chờ thì không ghi gì (kể cả khi gửi song song).
   const room = me.newcomer ? ` AND ${WAITING_SQL} < ?` : '';
   const [ins] = await env.DB.batch([
-    env.DB.prepare(`INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at)
-      SELECT id, ?, ?, ?, ?, ? FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?${room} RETURNING id`)
-      .bind(me.id, decision, proposal, note, now, id, me.id, ...(me.newcomer ? [me.id, me.id, await newcomerLimit(env, me)] : [])),
+    env.DB.prepare(`INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, reason_group, created_at)
+      SELECT id, ?, ?, ?, ?, ?, ? FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?${room} RETURNING id`)
+      .bind(me.id, decision, proposal, note, reason, now, id, me.id, ...(me.newcomer ? [me.id, me.id, await newcomerLimit(env, me)] : [])),
     env.DB.prepare(`UPDATE tasks SET status = 'submitted', claimed_by = NULL, claim_expires = NULL, updated_at = ?
       WHERE id = ? AND status = 'claimed' AND claimed_by = ?
         AND EXISTS (SELECT 1 FROM submissions WHERE task_id = ? AND volunteer_id = ? AND status = 'pending')`)
@@ -861,6 +864,8 @@ async function submitTask(env, me, id, body, now) {
   await saveDoubts(env, me, id, body.doubt, now);
   return json({ ok: true });
 }
+
+const REASON_GROUPS = new Set(['diacritic', 'typo', 'pali_form', 'other']);
 
 // Nghi ngờ ghi ngay tại hàng (Sư dặn 07/12/2026: "Ghi lại mọi nghi ngờ"). Không chặn việc gửi; lý do ngoài danh sách bị bỏ.
 const DOUBT_WHY = new Set(['word', 'split', 'source', 'other']);
@@ -996,16 +1001,16 @@ async function adminGhepLoiXet(env, me, taskId, body, now) {
 async function nextReview(env, me) {
   if (!canReview(me.role, me.newcomer)) return fail(403, 'reviewer_only');
   const view = (s, recheck) => json({ ok: true, review: {
-    id: s.id, decision: s.decision, proposal: s.proposal, note: s.note, newcomer: !!s.newcomer, recheck,
+    id: s.id, decision: s.decision, proposal: s.proposal, note: s.note, reason_group: s.reason_group || null, newcomer: !!s.newcomer, recheck,
     task: { sutta: s.sutta, row_no: s.row_no, row: s.row_label, kind: s.kind, pali: s.pali, vi: s.vi, note: s.machine_note } } });
   // Bản xem lại lượt hai đi trước (chỉ khoảng 10% hàng, và bản công khai đang chờ chúng): người kiểm khác với người gửi và người đã chấp nhận.
   const r = await env.DB.prepare(
-    `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, 0 AS newcomer
+    `SELECT s.id, s.decision, s.proposal, s.note, s.reason_group, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, 0 AS newcomer
        FROM rechecks r JOIN submissions s ON s.id = r.submission_id JOIN tasks t ON t.id = s.task_id
       WHERE r.status = 'pending' AND s.volunteer_id != ? AND r.first_reviewer_id != ? ORDER BY r.created_at LIMIT 1`).bind(me.id, me.id).first();
   if (r) return view(r, true);
   const s = await env.DB.prepare(
-    `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, v.newcomer
+    `SELECT s.id, s.decision, s.proposal, s.note, s.reason_group, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, v.newcomer
        FROM submissions s JOIN tasks t ON t.id = s.task_id JOIN volunteers v ON v.id = s.volunteer_id
       WHERE s.status = 'pending' AND s.volunteer_id != ? ORDER BY v.newcomer DESC, s.created_at LIMIT 1`).bind(me.id).first();
   return s ? view(s, false) : json({ ok: true, review: null });
@@ -1094,11 +1099,12 @@ async function checkAccuracy(env, volunteerId, now) {
     .bind(volunteerId).first();
   if (!v || v.status === 'locked' || v.role === 'quan_tri') return;
   const r = await env.DB.prepare(
-    `SELECT status FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned') AND created_at >= ?
+    `SELECT status, decision FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned') AND created_at >= ?
       ORDER BY reviewed_at DESC LIMIT ?`).bind(volunteerId, v.since, LIMITS.pauseWindow).all();
   const recent = r.results.map(x => x.status === 'accepted');
   if (v.newcomer) {
-    const st = newcomerState(recent);
+    // Ngưỡng 8/10 chỉ tính hàng có sửa thật; hàng "Đồng ý bản máy" không tính (cả hai phía của phân số).
+    const st = newcomerState(r.results.filter(x => x.decision === 'change').map(x => x.status === 'accepted'));
     if (st.done) { await env.DB.prepare('UPDATE volunteers SET newcomer = 0 WHERE id = ?').bind(volunteerId).run(); return; }
     if (st.seen < LIMITS.newWindow) return;
     await env.DB.prepare(
@@ -1122,15 +1128,15 @@ async function overview(env, now) {
   const vols = (await env.DB.prepare(
     'SELECT id, display_name, role, status, status_note, can_invite, invited_by, created_at, duyet_tu_dien, gop_tam_dung, newcomer, activated_at FROM volunteers ORDER BY id').all()).results;
   const decided = (await env.DB.prepare(
-    "SELECT volunteer_id, status, reviewed_at, created_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
+    "SELECT volunteer_id, status, decision, reviewed_at, created_at FROM submissions WHERE status IN ('accepted','returned')").all()).results;
   const byVol = new Map();
   for (const d of decided) {
     if (!byVol.has(d.volunteer_id)) byVol.set(d.volunteer_id, []);
-    byVol.get(d.volunteer_id).push({ accepted: d.status === 'accepted', at: d.reviewed_at, sent: d.created_at });
+    byVol.get(d.volunteer_id).push({ accepted: d.status === 'accepted', at: d.reviewed_at, sent: d.created_at, change: d.decision === 'change' });
   }
   // Người mới: "mới: X/10" tính từ các hàng gửi sau khi vào giai đoạn này, không lưu thêm.
   const newc = (v) => {
-    const st = newcomerState((byVol.get(v.id) || []).filter(d => d.sent >= (v.activated_at || 0))
+    const st = newcomerState((byVol.get(v.id) || []).filter(d => d.sent >= (v.activated_at || 0) && d.change)
       .sort((a, b) => b.at - a.at).map(d => d.accepted));
     return { kept: st.kept, seen: st.seen };
   };
