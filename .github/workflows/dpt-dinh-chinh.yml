@@ -29,12 +29,16 @@ jobs:
         run: python3 tools/dpt_pull_corrections.py
       - name: Khoá các hàng đã có đính chính
         run: python3 tools/dpt/lock_rows.py --update .
+      - name: Kiểm thử dựng dpt/corrections
+        run: python3 tools/dpt/test_build_corrections.py
+      - name: Dựng dpt/corrections (chữ cột 3 đã chấp nhận, không tên người)
+        run: python3 tools/dpt/build_corrections.py .
       - name: Commit nếu có thay đổi
         run: |
-          if [ -n "$(git status --porcelain data/dpt)" ]; then
+          if [ -n "$(git status --porcelain data/dpt dpt/corrections)" ]; then
             git config user.name "DhammaWare"
             git config user.email "dev@dhammaware.org"
-            git add data/dpt
+            git add data/dpt dpt/corrections
             git commit -m "DhammaPāṭha: đính chính đã chấp nhận (tự động)" -m "Tài-khoản: tk1"
             git push origin HEAD:main
           else
