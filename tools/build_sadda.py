@@ -196,7 +196,7 @@ CASE_INFO = {
  "ālapana": ("Hô cách", "Dùng khi gọi hoặc xưng hô trực tiếp (này…).", "Direct address (vocative).", "Ālapane ca."),
 }
 
-def render_decl(tb, lang, t):
+def render_decl(tb, lang, t, fold=False):
     """Một bảng biến cách có cột Chức năng (dùng ở trang mục từ và ở khối chi tiết của trang chỉ mục).
     Nhãn data-l lấy từ bảng nhãn của đúng ngôn ngữ để thẻ ở màn hình hẹp không lẫn tiếng Việt vào trang Anh."""
     rows = ""
@@ -216,8 +216,12 @@ def render_decl(tb, lang, t):
     head = (f'<th scope="col">{t["gcase"]} {tip_i(t["tip_gcase"], t["tip_label"])}</th>'
             f'<th scope="col">{t["gfunc"]} {tip_i(t["tip_gfunc"], t["tip_label"])}</th>'
             f'<th scope="col">{t["gsg"]}</th><th scope="col">{t["gpl"]}</th>')
-    return (f'<h3>{esc(tb[lang])} {tip_i(t["tip_gtab"], t["tip_label"])}</h3>'
-            f'<table class="decl fn"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{note}')
+    table = f'<table class="decl fn"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{note}'
+    if fold:
+        # Trang mục từ: mỗi bảng nằm trong <details> mở sẵn; assets/sadda.js thu lại khi màn hình hẹp (≤640px). Tắt JavaScript thì vẫn mở.
+        return (f'<details class="gdecl" open><summary>{esc(tb[lang])}</summary>'
+                f'<p class="gtip">{tip_i(t["tip_gtab"], t["tip_label"])}</p>{table}</details>')
+    return f'<h3>{esc(tb[lang])} {tip_i(t["tip_gtab"], t["tip_label"])}</h3>{table}'
 
 def tip_i(text, label, extra=""):
     """Dấu (i) tĩnh: rê chuột hoặc chạm thì hiện lời giải; không cần JavaScript (Esc đóng thêm ở assets/sadda.js)."""
@@ -348,7 +352,7 @@ def page(e, lang, draft):
         return out
     rel = render_related(e, lang)
     g = e["grammar"]
-    gtable = lambda tb: render_decl(tb, lang, t)
+    gtable = lambda tb: render_decl(tb, lang, t, fold=True)
     gram_html = "<ul class=\"gram\">" + "".join(f"<li>{esc(x)}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
     cites = []
     for x in e["examples"]:
@@ -405,8 +409,8 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215j">
-<script src="/assets/sadda.js"></script>
+<link rel="stylesheet" href="/assets/sadda.css?v=20261216a">
+<script src="/assets/sadda.js?v=20261216a"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -480,9 +484,9 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261215j">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261216a">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
-<script src="/assets/sadda.js"></script>
+<script src="/assets/sadda.js?v=20261216a"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
 <script src="/assets/sadda-search.js?v=20261215a" defer></script>
