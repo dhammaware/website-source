@@ -182,6 +182,21 @@
       var bs = seg.querySelectorAll("[role=tab]"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-selected", String(bs[k].getAttribute("data-v") === m));
     }
     bar.appendChild(seg);
+    // Nút bật/tắt số đoạn (chỉ ở thẻ Chỉ Việt và Pāli – Việt; thẻ Rà soát luôn hiện số để đối chiếu). Nhớ ở dpt-nums (on | off).
+    var numsWrap = el("div", "nums-wrap"), numsBtn = bi("button", "nums-btn", "Số đoạn", "Paragraph numbers");
+    numsBtn.type = "button";
+    numsWrap.appendChild(numsBtn);
+    numsWrap.appendChild(info("Bật hoặc tắt số đoạn ở đầu mỗi đoạn. Chỉ đổi cách hiện trên trang này; thẻ Rà soát luôn hiện số đoạn để đối chiếu.",
+      "Show or hide the paragraph numbers above each paragraph. This only changes how this page looks; the Review tab always shows them for reference."));
+    function setNums(on) { main.setAttribute("data-nums", on ? "on" : "off"); numsBtn.setAttribute("aria-pressed", String(on)); }
+    var numsOn = true;
+    try { numsOn = localStorage.getItem("dpt-nums") !== "off"; } catch (e) {}
+    setNums(numsOn);
+    numsBtn.addEventListener("click", function () {
+      numsOn = !numsOn; setNums(numsOn);
+      try { localStorage.setItem("dpt-nums", numsOn ? "on" : "off"); } catch (e) {}
+    });
+    bar.appendChild(numsWrap);
     var tools = el("div", "bar-links");
     var join = bi("a", "homebtn", "Góp sức rà soát", "Help review"); join.href = joinHref(); tools.appendChild(join);
     var gd = bi("a", "homebtn", "Hướng dẫn", "Guide"); gd.href = "/dpt/guide/"; tools.appendChild(gd);

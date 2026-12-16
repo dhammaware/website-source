@@ -500,6 +500,13 @@ async function phaseA() {
     ok(verdict === 'accept' ? 'xem lại lượt hai: giữ lại thì mới vào bản công khai' : 'xem lại lượt hai: hoàn lại thì không công khai, việc về hàng chờ');
   }
 
+  // Bài đã kiểm duyệt hoàn chỉnh: đường công khai chỉ trả mã bài, không tên người, không email; bài còn hàng chưa xong không có trong danh sách.
+  const rv = await call('/reviewed', { method: 'GET', origin: null });
+  assert.equal(rv.status, 200); assert.equal(rv.data.ok, true); assert.ok(Array.isArray(rv.data.suttas));
+  assert.ok(rv.data.suttas.every(x => /^[a-z]+\d+(\.\d+)*(-\d+)?$/.test(x)));
+  assert.equal(JSON.stringify(rv.data).includes('@'), false);
+  assert.deepEqual(Object.keys(rv.data).sort(), ['ok', 'suttas']); ok('bài hoàn chỉnh: chỉ có mã bài');
+
   // Nút "Có giúp ích không?": không cần đăng nhập, chỉ đếm, chặn trang lạ và trang khác gọi vào.
   assert.equal((await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' } })).status, 200);
   await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' } });
