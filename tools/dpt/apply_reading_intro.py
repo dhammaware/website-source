@@ -15,7 +15,7 @@ changed = skipped = 0
 for f in sorted(glob.glob(os.path.join(root, "**", "index.html"), recursive=True)):
     src = open(f, encoding="utf-8").read()
     out = apply_intro(src)
-    out = re.sub(r'/assets/dpt\.(css|js)\?v=\w+', lambda m: f'/assets/dpt.{m.group(1)}?v={ver}', out)
+    out = re.sub(r'(/assets/dpt\.(?:css|js))\?v=\w+', r'\1', out)   # không gắn ?v= (xem _headers)
     if out != src:
         open(f, "w", encoding="utf-8").write(out); changed += 1
     else:
