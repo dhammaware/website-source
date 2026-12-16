@@ -30,8 +30,8 @@
       },
       err: {
         name_required: 'Xin quý vị ghi tên hiển thị.', name_short: 'Tên hiển thị cần ít nhất 2 chữ; xin quý vị ghi thêm.', name_long: 'Tên hiển thị tối đa 40 chữ; xin quý vị rút gọn giúp.',
-        name_chars: 'Tên hiển thị có ký tự chưa dùng được; xin quý vị đổi sang chữ khác giúp.', name_email: 'Tên hiển thị sẽ hiện công khai, nên xin quý vị đừng dùng địa chỉ email.',
-        name_link: 'Tên hiển thị sẽ hiện công khai, nên xin quý vị đừng dùng đường dẫn.', name_phone: 'Tên hiển thị sẽ hiện công khai, nên xin quý vị đừng dùng số điện thoại.',
+        name_chars: 'Tên hiển thị có ký tự chưa dùng được; xin quý vị đổi sang chữ khác giúp.', name_email: 'Tên hiển thị sẽ hiện công khai, nên xin quý vị chọn một tên không phải địa chỉ email.',
+        name_link: 'Tên hiển thị sẽ hiện công khai, nên xin quý vị chọn một tên không phải đường dẫn.', name_phone: 'Tên hiển thị sẽ hiện công khai, nên xin quý vị chọn một tên không phải số điện thoại.',
         email_required: 'Xin quý vị ghi địa chỉ email để nhận thư trả lời.', email_invalid: 'Địa chỉ email chưa đúng dạng, xin quý vị xem lại giúp.', text_too_long: 'Đôi lời tối đa 1.000 chữ; xin quý vị rút gọn giúp.',
         turnstile_required: 'Ô kiểm tra chống máy chưa hiện xong; xin quý vị chờ giây lát.', turnstile_failed: 'Bước kiểm tra chống máy chưa qua; xin quý vị thử lại.',
         too_many: 'Quý vị đã gửi nhiều lần trong thời gian ngắn; xin thử lại sau một giờ.', network: 'Chưa kết nối được với máy chủ; xin quý vị kiểm tra mạng rồi thử lại sau ít phút.',
@@ -59,8 +59,8 @@
       },
       err: {
         name_required: 'Kindly enter a display name.', name_short: 'The display name needs at least 2 characters; kindly add a little more.', name_long: 'The display name can be at most 40 characters; kindly shorten it.',
-        name_chars: 'The display name has characters that cannot be used; kindly choose another.', name_email: 'The display name is shown publicly, so kindly do not use an email address.',
-        name_link: 'The display name is shown publicly, so kindly do not use a web address.', name_phone: 'The display name is shown publicly, so kindly do not use a phone number.',
+        name_chars: 'The display name has characters that cannot be used; kindly choose another.', name_email: 'The display name is shown publicly, so kindly choose a name that is not an email address.',
+        name_link: 'The display name is shown publicly, so kindly choose a name that is not a web address.', name_phone: 'The display name is shown publicly, so kindly choose a name that is not a phone number.',
         email_required: 'Kindly enter an email address so that a reply can reach you.', email_invalid: 'The email address does not look right; kindly check it.', text_too_long: 'A few words: at most 1,000 characters; kindly shorten it.',
         turnstile_required: 'The anti-bot check has not finished appearing; kindly wait a moment.', turnstile_failed: 'The anti-bot check did not pass; kindly try again.',
         too_many: 'Several messages were sent in a short time; kindly try again in an hour.', network: 'Cannot reach the server yet; kindly check the connection and try again in a few minutes.',

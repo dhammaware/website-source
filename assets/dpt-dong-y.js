@@ -9,7 +9,7 @@
   const T = {
     vi: {
       agree: 'Tôi đã đọc và đồng ý', terms: 'Điều khoản và Chính sách (tóm tắt)', rules_h: 'Gợi ý chọn tên', rules_n: '(2 đến 40 chữ)',
-      rules: ['Quý vị có thể dùng pháp danh, biệt danh hoặc tên thường gọi. Chữ Việt có dấu và chữ Pāli đều được.', 'Mỗi người xin giữ một tên.', 'Xin đừng dùng email, số điện thoại hay địa chỉ web.',
+      rules: ['Quý vị có thể dùng pháp danh, biệt danh hoặc tên thường gọi. Chữ Việt có dấu và chữ Pāli đều được.', 'Mỗi người xin giữ một tên.', 'Xin không dùng email, số điện thoại hay địa chỉ web.',
         'Để tránh hiểu lầm, xin đừng lấy tên người khác, tên tổ chức, hay phẩm vị, chức vụ mình không có; cũng xin tránh quảng cáo và lời dễ làm người khác buồn.',
         'Tên này hiện công khai cạnh chỗ sửa được giữ lại, và vẫn ở đó khi quý vị thôi tham gia. Nếu muốn dùng tên thật, xin cân nhắc trước.'],
       doc_h: 'Điều cần biết trước khi tham gia',
@@ -24,13 +24,13 @@
     },
     en: {
       agree: 'I have read and accept the', terms: 'Terms and Policy (summary)', rules_h: 'Choosing a name', rules_n: '(2 to 40 characters)',
-      rules: ['You may use a Dhamma name, a nickname or the name people call you. Vietnamese marks and Pāli letters are welcome.', 'Please keep one name per person.', 'Please do not use an email, phone number or web address.',
+      rules: ['You may use a Dhamma name, a nickname or the name people call you. Vietnamese marks and Pāli letters are welcome.', 'Please keep one name per person.', 'Please leave out an email, phone number or web address.',
         'To avoid misunderstanding, please do not take another person\'s or an organisation\'s name, or a title or office you do not hold; please also avoid advertising and words that may hurt others.',
         'The name is shown publicly beside accepted changes and stays there if you stop taking part. Please think first before using your real name.'],
       doc_h: 'Before you join',
       doc: ['DhammaPāṭha is voluntary work: no pay, no ranking.', 'No password. You sign in with an emailed link or a Google, Yahoo or Facebook account.',
         'Your display name is public with each accepted change: text, line, old words, proposed words, reason, date.', 'Your email is not shown.',
-        'Only fix typing errors and report misaligned lines. Do not change the translation.', 'To leave, write to feedback@dhammaware.org. Your email is deleted; the name on accepted changes stays.'],
+        'Only fix typing errors and report misaligned lines; the translation stays as it is.', 'To leave, write to feedback@dhammaware.org. Your email is deleted; the name on accepted changes stays.'],
       full: 'Read the full Policy and Terms', scroll: 'Scroll to the end.', wait: (s) => `${s} seconds left.`, ok: 'Done. You can now tick the box.',
       e_name: 'Missing step: type a display name (at least 2 characters).', e_bad: 'That looks like an email, phone number or web address. Please choose another.', e_email: 'Missing step: type a valid email, e.g. name@mail.com.',
       e_read: 'Please read the summary below the box first: scroll to the end and let the timer finish.', e_tick: 'Missing step: tick the box.',
