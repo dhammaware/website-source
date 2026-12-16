@@ -239,6 +239,19 @@
   "sukhānaṃ": "sukha",
   "sukhāni": "sukha",
   "sukhāya": "sukha",
+  "taṇha": "tanha",
+  "taṇhato": "tanha",
+  "taṇhaṃ": "tanha",
+  "taṇhe": "tanha",
+  "taṇhā": "tanha",
+  "taṇhābhi": "tanha",
+  "taṇhāhi": "tanha",
+  "taṇhānaṃ": "tanha",
+  "taṇhāsu": "tanha",
+  "taṇhāto": "tanha",
+  "taṇhāya": "tanha",
+  "taṇhāyaṃ": "tanha",
+  "taṇhāyo": "tanha",
   "thīnamiddha": "thina-middha",
   "thīnamiddhamhi": "thina-middha",
   "thīnamiddhamhā": "thina-middha",
@@ -460,6 +473,11 @@
    "l": "sukha",
    "vi": "sự dễ chịu, an lạc; hạnh phúc; sự mãn nguyện.",
    "en": "ease; comfort; happiness; pleasure; contentment"
+  },
+  "tanha": {
+   "l": "taṇhā",
+   "vi": "sự khao khát; sự ham muốn; lòng ham (đối với…).",
+   "en": "craving; wanting; desire (for)"
   },
   "thina-middha": {
    "l": "thīnamiddha",
