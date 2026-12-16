@@ -1242,7 +1242,7 @@ function vPortal(){
   const vnOnly = lang === "vi";
   return `
   <section class="portal home">
-    <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></h1>
+    <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
     <p class="plead">${esc(p.lead)}</p>
     <p class="hstat" id="hstat"></p>
     <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></button>${infoBtn(p.searchTip)}</div>
