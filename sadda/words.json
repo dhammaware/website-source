@@ -2,7 +2,7 @@
  {
   "id": "samatha",
   "lemma": "samatha",
-  "ipa": "/ˈsa.ma.t̪ʰa/",
+  "ipa": "/s̪əmət̪ʰə/",
   "date": "2026-11-24"
  },
  {
@@ -32,7 +32,7 @@
  {
   "id": "patibhaga-nimitta",
   "lemma": "paṭibhāganimitta",
-  "ipa": "",
+  "ipa": "/pəʈɪbʰɑːgən̪ɪmɪt̪t̪ə/",
   "date": "2026-11-29"
  },
  {
@@ -130,5 +130,11 @@
   "lemma": "arati",
   "ipa": "/əɾət̪ɪ/",
   "date": "2026-12-15"
+ },
+ {
+  "id": "khuppipasa",
+  "lemma": "khuppipāsā",
+  "ipa": "/kʰuppɪpɑːs̪ɑː/",
+  "date": "2026-12-16"
  }
 ]

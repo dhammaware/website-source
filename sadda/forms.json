@@ -63,6 +63,19 @@
   "jhānānaṃ": "jhana",
   "jhānāni": "jhana",
   "jhānāya": "jhana",
+  "khuppipāsa": "khuppipasa",
+  "khuppipāsato": "khuppipasa",
+  "khuppipāsaṃ": "khuppipasa",
+  "khuppipāse": "khuppipasa",
+  "khuppipāsā": "khuppipasa",
+  "khuppipāsābhi": "khuppipasa",
+  "khuppipāsāhi": "khuppipasa",
+  "khuppipāsānaṃ": "khuppipasa",
+  "khuppipāsāsu": "khuppipasa",
+  "khuppipāsāto": "khuppipasa",
+  "khuppipāsāya": "khuppipasa",
+  "khuppipāsāyaṃ": "khuppipasa",
+  "khuppipāsāyo": "khuppipasa",
   "kāma": "kama",
   "kāmacchanda": "kamacchanda",
   "kāmacchandamhi": "kamacchanda",
@@ -397,6 +410,11 @@
    "l": "kāmacchanda",
    "vi": "sự ham muốn dục lạc; dục tham; xung động hướng tới dục trần.",
    "en": "interest in sensual pleasure; sensual desire; sensual impulse"
+  },
+  "khuppipasa": {
+   "l": "khuppipāsā",
+   "vi": "đói và khát.",
+   "en": "hunger and thirst"
   },
   "nimitta": {
    "l": "nimitta",
