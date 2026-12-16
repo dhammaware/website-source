@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. BẢN THỬ 5 MỤC, Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 5 mục đầu đã được duyệt 16/12/2026.",
+ "roles": ["root", "prefix", "suffix", "word"],
+ "entries": {
+  "jhana": {
+   "parts": [
+    {"text": "√jhā", "role": "root", "gloss": {"vi": "thiền định, chăm chú nhìn", "en": "to meditate, to gaze"}},
+    {"text": "ana", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ chỉ việc làm của căn từ", "en": "a suffix forming a noun of the action of the root"}}
+   ],
+   "explain": {"vi": "Chữ jhāna gồm căn từ jhā (thiền định, chăm chú nhìn) và hậu tố -ana. DPD cho rằng chữ này đến từ động từ jhāyati.", "en": "The word jhāna is made of the root jhā (to meditate, to gaze) and the suffix -ana. DPD derives it from the verb jhāyati."}
+  },
+  "sati": {
+   "parts": [
+    {"text": "√sar", "role": "root", "gloss": {"vi": "nhớ", "en": "to remember"}},
+    {"text": "ti", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ chỉ hành động hoặc trạng thái", "en": "a suffix forming a noun of action or state"}}
+   ],
+   "explain": {"vi": "Khi căn từ √sar ghép với hậu tố -ti, âm r lược bỏ thành dạng sati.", "en": "When the root √sar joins the suffix -ti, the r is dropped, giving the form sati."}
+  },
+  "vicara": {
+   "parts": [
+    {"text": "vi", "role": "prefix", "gloss": {"vi": "tiền tố đứng trước căn từ", "en": "a prefix placed before the root"}},
+    {"text": "√car", "role": "root", "gloss": {"vi": "đi, di chuyển", "en": "to move, to go about"}}
+   ],
+   "explain": {"vi": "Chữ vicāra gồm tiền tố vi- và căn từ car. DPD giải là “khiến di chuyển xung quanh”.", "en": "The word vicāra is made of the prefix vi- and the root car. DPD glosses it as “causing to move around”."}
+  },
+  "ekaggata": {
+   "parts": [
+    {"text": "eka", "role": "word", "gloss": {"vi": "một", "en": "one"}},
+    {"text": "agga", "role": "word", "gloss": {"vi": "đỉnh, điểm", "en": "point, peak"}},
+    {"text": "tā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ trừu tượng chỉ tính chất hay trạng thái", "en": "a suffix forming an abstract noun of quality or state"}}
+   ],
+   "explain": {"vi": "Chữ ekaggatā ghép eka (một) với agga (đỉnh, điểm), thêm hậu tố -tā chỉ trạng thái. Nghĩa đen: trạng thái “một điểm”.", "en": "The word ekaggatā joins eka (one) with agga (point), plus the suffix -tā marking a state. Literally: the state of “one point”."}
+  },
+  "upacara-samadhi": {
+   "parts": [
+    {"text": "upacāra", "role": "word", "gloss": {"vi": "vùng lân cận, sự tiếp cận", "en": "neighbourhood, approach"}},
+    {"text": "samādhi", "role": "word", "gloss": {"vi": "định", "en": "concentration"}}
+   ],
+   "compound": {"vi": "kammadhāraya", "en": "kammadhāraya"},
+   "explain": {"vi": "Chữ upacārasamādhi là từ ghép loại kammadhāraya (theo DPD): hai chữ upacāra và samādhi ghép lại thành một chữ.", "en": "The word upacārasamādhi is a kammadhāraya compound (per DPD): the two words upacāra and samādhi are joined into one."}
+  }
+ }
+}
