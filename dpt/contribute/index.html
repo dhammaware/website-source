@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/dpt.css">
-<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261216a">
+<link rel="stylesheet" href="/assets/dpt-tnv.css?v=20261217a">
 <link rel="stylesheet" href="/assets/dpt-lien-he.css?v=20261213a">
 <link rel="stylesheet" href="/assets/dpt-tu-dien.css?v=20261206c">
 </head>
@@ -165,6 +165,7 @@
 <div class="c3"><div class="col-h"><span class="num">3</span><span data-t="c3_h">Cột 3 · bản máy</span><span class="col-tag" data-t="tg3">✎ Việc cần làm</span><button type="button" class="tnv-i" data-i="c3" aria-label="Hướng dẫn">i</button></div><p class="tnv-text" lang="vi" id="t-c3"></p><div class="col-ft" id="t-cnt"></div></div>
 </div>
 <form id="f-task">
+<details id="nb-wrap" class="tnv-more tnv-nb"><summary><span data-t="nb_h">Xem hàng kế cận (chỉ đọc)</span><button type="button" class="tnv-i" data-i="nb" aria-label="Hướng dẫn">i</button></summary><div id="nb-body"></div></details>
 <!-- Bố cục theo bản mẫu Sư duyệt 05/12/2026: khung sửa, hàng số Pāli, rồi gửi -->
 <div hidden><input type="radio" name="decision" value="keep"><input type="radio" name="decision" value="change"><input type="radio" name="decision" value="lech"></div>
 <div id="prop-wrap">
@@ -188,16 +189,15 @@
 <!-- Nhóm lý do khi sửa chữ (PR-8d): bắt buộc chọn một; chỉ người kiểm thấy -->
 <fieldset class="tnv-choice tnv-kieu" id="why-wrap" hidden><legend><span data-t="rsn_h">Vì sao quý vị sửa chữ này?</span><button type="button" class="tnv-i" data-i="rsn" aria-label="Hướng dẫn">i</button></legend>
 <div class="tnv-chips"><label class="tnv-chip"><input type="radio" name="rsn" value="diacritic"><span data-t="rsn_diacritic">Dấu chưa đúng</span></label><label class="tnv-chip"><input type="radio" name="rsn" value="typo"><span data-t="rsn_typo">Gõ sai chữ</span></label><label class="tnv-chip"><input type="radio" name="rsn" value="pali_form"><span data-t="rsn_pali">Cho khớp bản Pāli</span></label><label class="tnv-chip"><input type="radio" name="rsn" value="other"><span data-t="rsn_other">Lý do khác</span></label></div></fieldset>
-<details id="note-wrap" class="tnv-more" hidden><summary data-t="more">Ghi chú (không bắt buộc)</summary>
-<label><span id="note-keep" data-t="why_keep" hidden>Vì sao đồng ý với máy? (không bắt buộc)</span><span id="note-change" data-t="note">Lý do, bằng chứng (không bắt buộc)</span><button type="button" class="tnv-i" data-i="why_keep" aria-label="Hướng dẫn">i</button><textarea name="note" rows="2" maxlength="600"></textarea></label>
-<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="mm_h">Bản dịch chưa khớp Pāli? (không bắt buộc)</span><button type="button" class="tnv-i" data-i="mm" aria-label="Hướng dẫn">i</button></legend>
-<div class="tnv-chips"><label class="tnv-chip"><input type="checkbox" name="mm_thua"><span data-t="mm_thua">Thừa chữ</span></label><label class="tnv-chip"><input type="checkbox" name="mm_thieu"><span data-t="mm_thieu">Thiếu ý</span></label></div>
-<label><span data-t="mm_note">Chữ Pāli nào, chữ Việt nào</span><textarea name="mm_text" rows="2" maxlength="300"></textarea></label></fieldset>
-<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="dbt_h">Còn nghi ngờ? (không bắt buộc)</span><button type="button" class="tnv-i" data-i="dbt" aria-label="Hướng dẫn">i</button></legend>
-<div class="tnv-chips"><label class="tnv-chip"><input type="checkbox" name="dbt_word"><span data-t="dbt_word">Chữ chưa chắc</span></label><label class="tnv-chip"><input type="checkbox" name="dbt_split"><span data-t="dbt_split">Nghi tách đoạn</span></label><label class="tnv-chip"><input type="checkbox" name="dbt_source"><span data-t="dbt_source">Nghi nguồn</span></label><label class="tnv-chip"><input type="checkbox" name="dbt_other"><span data-t="dbt_other">Khác</span></label></div>
-<label><span data-t="dbt_note">Ghi vài chữ về điều còn nghi</span><textarea name="dbt_text" rows="2" maxlength="400"></textarea></label></fieldset>
+<details id="note-wrap" class="tnv-more" hidden><summary data-t="nd_h">Ghi chú và nghi ngờ (không bắt buộc)</summary>
+<fieldset class="tnv-choice tnv-kieu"><legend><span data-t="nd_kind">Điều quý vị muốn ghi:</span><button type="button" class="tnv-i" data-i="nd" aria-label="Hướng dẫn">i</button></legend>
+<div class="tnv-chips"><label class="tnv-chip"><input type="checkbox" name="dbt_word"><span data-t="dbt_word">Chữ chưa chắc</span></label><label class="tnv-chip"><input type="checkbox" name="dbt_split"><span data-t="dbt_split">Nghi tách đoạn</span></label><label class="tnv-chip"><input type="checkbox" name="dbt_source"><span data-t="dbt_source">Nghi nguồn</span></label><label class="tnv-chip"><input type="checkbox" name="mm_thua"><span data-t="mm_thua">Thừa chữ</span></label><label class="tnv-chip"><input type="checkbox" name="mm_thieu"><span data-t="mm_thieu">Thiếu ý</span></label><label class="tnv-chip"><input type="checkbox" name="nd_other"><span data-t="dbt_other">Khác</span></label></div></fieldset>
+<label><span data-t="nd_text">Ghi vài chữ (không bắt buộc)</span><textarea name="note" rows="2" maxlength="600"></textarea></label>
 </details>
 <div class="tnv-fb" id="pr-fb" role="status" hidden></div>
+
+<p class="tnv-sum" id="t-sum" role="status"></p>
+<div class="tnv-act"><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="t-agree" data-t="keep">Đồng ý bản máy</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><button type="button" class="tnv-i" data-i="send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="keys">Ctrl+Enter để gửi</span></div>
 <section class="tnv-gy" id="gy" aria-labelledby="gy-h" hidden>
 <div class="tnv-gy-head"><span class="tnv-sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 3.5V16H5.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></span><b id="gy-h" data-t="gy_h">Góp ý cho máy</b><button type="button" class="tnv-i" data-i="gy" aria-label="Hướng dẫn">i</button><span class="tnv-small" data-t="gy_opt">Không bắt buộc · không chặn việc gửi</span><span class="tnv-gy-sp"></span><button type="button" class="btn btn-2 btn-s" id="gy-toggle" aria-expanded="false" aria-controls="gy-body" data-t="gy_open">Mở ▾</button></div>
 <div id="gy-body" hidden>
@@ -211,8 +211,6 @@
 <p class="tnv-gy-done" id="gy-done" role="status" hidden></p>
 </div>
 </section>
-<p class="tnv-sum" id="t-sum" role="status"></p>
-<div class="tnv-act"><button type="submit" class="btn" id="t-send" disabled data-t="submit">Gửi và sang hàng sau</button><button type="button" class="btn btn-2" id="t-agree" data-t="keep">Đồng ý bản máy</button><button type="button" class="btn btn-2" id="skip" data-t="skip">Để người khác xem</button><button type="button" class="tnv-i" data-i="send" aria-label="Hướng dẫn">i</button><span class="tnv-keys" data-t="keys">Ctrl+Enter để gửi</span></div>
 </form>
 </div>
 </section>
@@ -288,7 +286,7 @@
 <p>Copyright © 2026 Ujudhammo.</p>
 </div></footer>
 <script src="/assets/dpt-word.js?v=20261208b" defer></script>
-<script src="/assets/dpt-tnv.js?v=20261216b" defer></script>
+<script src="/assets/dpt-tnv.js?v=20261217a" defer></script>
 <script src="/assets/dpt-dong-y.js?v=20261216b" defer></script>
 <script src="/assets/dpt-xoay.js?v=20261213c" defer></script>
 <script src="/assets/dpt-tu-dien.js?v=20261213j" defer></script>
