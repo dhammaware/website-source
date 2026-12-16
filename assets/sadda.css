@@ -276,3 +276,8 @@ details.gdecl{margin:14px 0 6px}
 details.gdecl>summary{cursor:pointer;font:600 1rem/1.4 Inter,system-ui,sans-serif;color:var(--head);padding:6px 0;min-height:32px}
 details.gdecl>summary:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
 details.gdecl>.gtip{margin:2px 0 8px;font:400 .85rem Inter,system-ui,sans-serif;color:var(--muted)}
+/* Ghi chú quy luật của nhóm danh từ dưới bảng biến cách (G2). */
+.gpat{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--canvas)}
+.gpat-h{margin:0 0 6px;font:600 .9rem/1.4 Inter,system-ui,sans-serif;color:var(--head)}
+.gpat ul{margin:0;padding-left:1.2em;font:400 .9rem/1.55 Inter,system-ui,sans-serif}
+.gpat li{margin:0 0 4px}

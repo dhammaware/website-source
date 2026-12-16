@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "_comment": "Ghi chú quy luật của từng nhóm danh từ (mẫu biến cách). Khoá là tên mẫu trong tiêu đề bảng (giữa dấu “ ”). BẢN NHÁP chờ Sư duyệt lời. Mỗi dòng có claims: các cách dùng chung một dạng, kiểm bằng tools/test_declension_patterns.py trên mọi bảng thuộc mẫu.",
+ "patterns": {
+  "āpatti": {
+   "title": {"vi": "Danh từ giống cái, gốc -i (mẫu āpatti)", "en": "Feminine nouns with an -i stem (pattern āpatti)"},
+   "notes": [
+    {"vi": "Số ít: đuôi -iyā dùng chung cho năm cách (Sử dụng, Chỉ định, Xuất xứ, Sở hữu, Định sở). Muốn biết đang ở cách nào phải dựa vào câu văn, không dựa vào đuôi chữ. Chủ cách và Hô cách số ít cũng cùng một dạng.",
+     "en": "Singular: the ending -iyā is shared by five cases (Instrumental, Dative, Ablative, Genitive, Locative). To tell which case is meant, rely on the sentence, not on the ending. The singular Nominative and Vocative also share one form.",
+     "claims": [{"number": "sg", "cases": ["tatiyā", "catutthī", "pañcamī", "chaṭṭhī", "sattamī"], "endings": ["iyā"]}, {"number": "sg", "cases": ["paṭhamā", "ālapana"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung hai dạng, đuôi ngắn -iyo và đuôi dài -ī. Bảng ghi cả hai vì cả hai đều có.",
+     "en": "Plural: the Nominative, Accusative and Vocative share two forms, a short ending -iyo and a long ending -ī. The table lists both because both occur.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["iyo", "ī"], "min_shared": 2}]},
+    {"vi": "Số nhiều: Sử dụng và Xuất xứ dùng chung các đuôi -ibhi, -ībhi, -īhi; Chỉ định và Sở hữu dùng chung đuôi -īnaṃ. Trước đuôi số nhiều, i cuối của gốc thường kéo dài thành ī.",
+     "en": "Plural: the Instrumental and Ablative share the endings -ibhi, -ībhi, -īhi; the Dative and Genitive share -īnaṃ. Before a plural ending, the final i of the stem is usually lengthened to ī.",
+     "claims": [{"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ibhi", "ībhi", "īhi"], "min_shared": 3}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["īnaṃ"]}]}
+   ]
+  },
+  "vedanā": {
+   "title": {"vi": "Danh từ giống cái, gốc -ā (mẫu vedanā)", "en": "Feminine nouns with an -ā stem (pattern vedanā)"},
+   "notes": [
+    {"vi": "Số ít: đuôi -āya dùng chung cho năm cách (Sử dụng, Chỉ định, Xuất xứ, Sở hữu, Định sở). Chủ cách và Sử dụng cách còn chung dạng đuôi -ā.",
+     "en": "Singular: the ending -āya is shared by five cases (Instrumental, Dative, Ablative, Genitive, Locative). The Nominative and Instrumental also share the ending -ā.",
+     "claims": [{"number": "sg", "cases": ["tatiyā", "catutthī", "pañcamī", "chaṭṭhī", "sattamī"], "endings": ["āya"]}, {"number": "sg", "cases": ["paṭhamā", "tatiyā"], "endings": ["ā"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung hai dạng, đuôi -ā và -āyo. Sử dụng và Xuất xứ dùng chung đuôi -ābhi, -āhi; Chỉ định và Sở hữu dùng chung đuôi -ānaṃ.",
+     "en": "Plural: the Nominative, Accusative and Vocative share two forms, the endings -ā and -āyo. The Instrumental and Ablative share -ābhi and -āhi; the Dative and Genitive share -ānaṃ.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["ā", "āyo"], "min_shared": 2}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ābhi", "āhi"], "min_shared": 2}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ānaṃ"]}]}
+   ]
+  },
+  "dhamma": {
+   "title": {"vi": "Danh từ giống đực, gốc -a (mẫu dhamma)", "en": "Masculine nouns with an -a stem (pattern dhamma)"},
+   "notes": [
+    {"vi": "Số ít: Chỉ định và Sở hữu dùng chung đuôi -assa. Sử dụng, Xuất xứ và Hô cách cùng có đuôi -ā.",
+     "en": "Singular: the Dative and Genitive share the ending -assa. The Instrumental, Ablative and Vocative share the ending -ā.",
+     "claims": [{"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["assa"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī", "ālapana"], "endings": ["ā"]}]},
+    {"vi": "Số nhiều: Chủ cách và Hô cách cùng đuôi -ā. Sử dụng và Xuất xứ dùng chung đuôi -ebhi, -ehi; Chỉ định và Sở hữu dùng chung đuôi -ānaṃ.",
+     "en": "Plural: the Nominative and Vocative share the ending -ā. The Instrumental and Ablative share -ebhi and -ehi; the Dative and Genitive share -ānaṃ.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "ālapana"], "endings": ["ā"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ebhi", "ehi"], "min_shared": 2}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ānaṃ"]}]}
+   ]
+  },
+  "citta": {
+   "title": {"vi": "Danh từ giống trung, gốc -a (mẫu citta)", "en": "Neuter nouns with an -a stem (pattern citta)"},
+   "notes": [
+    {"vi": "Số ít: Chủ cách, Đối cách và Hô cách cùng đuôi -aṃ. Chỉ định và Sở hữu dùng chung đuôi -assa. Sử dụng, Xuất xứ và Hô cách cùng có đuôi -ā.",
+     "en": "Singular: the Nominative, Accusative and Vocative share the ending -aṃ. The Dative and Genitive share -assa. The Instrumental, Ablative and Vocative share the ending -ā.",
+     "claims": [{"number": "sg", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["aṃ"]}, {"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["assa"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī", "ālapana"], "endings": ["ā"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách cùng đuôi -āni, là dạng số nhiều riêng của giống trung. Sử dụng và Xuất xứ dùng chung đuôi -ebhi, -ehi; Chỉ định và Sở hữu dùng chung đuôi -ānaṃ.",
+     "en": "Plural: the Nominative, Accusative and Vocative share the ending -āni, the plural form specific to the neuter. The Instrumental and Ablative share -ebhi and -ehi; the Dative and Genitive share -ānaṃ.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["āni"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ebhi", "ehi"], "min_shared": 2}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ānaṃ"]}]}
+   ]
+  },
+  "gahapati": {
+   "title": {"vi": "Danh từ giống đực, gốc -i (mẫu gahapati)", "en": "Masculine nouns with an -i stem (pattern gahapati)"},
+   "notes": [
+    {"vi": "Số ít: Chủ cách và Hô cách cùng dạng gốc, không đuôi. Sử dụng và Xuất xứ dùng chung đuôi -inā; Chỉ định và Sở hữu dùng chung hai đuôi -ino và -issa.",
+     "en": "Singular: the Nominative and Vocative share the bare stem form, with no ending. The Instrumental and Ablative share -inā; the Dative and Genitive share two endings, -ino and -issa.",
+     "claims": [{"number": "sg", "cases": ["paṭhamā", "ālapana"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["inā"]}, {"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ino", "issa"], "min_shared": 2}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung hai dạng, đuôi -ayo và -ī. Sử dụng và Xuất xứ dùng chung các đuôi -ibhi, -ībhi, -īhi; Chỉ định và Sở hữu dùng chung đuôi -īnaṃ.",
+     "en": "Plural: the Nominative, Accusative and Vocative share two forms, the endings -ayo and -ī. The Instrumental and Ablative share -ibhi, -ībhi, -īhi; the Dative and Genitive share -īnaṃ.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["ayo", "ī"], "min_shared": 2}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ibhi", "ībhi", "īhi"], "min_shared": 3}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["īnaṃ"]}]}
+   ]
+  }
+ }
+}
