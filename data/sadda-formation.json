@@ -1,11 +1,11 @@
 {
  "version": 1,
- "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. BẢN THỬ 5 MỤC, Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 5 mục đầu đã được duyệt 16/12/2026; đợt 1 (10 mục tiếp theo) chờ duyệt.",
+ "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 15 mục đầu (5 mục thử và đợt 1) đã được duyệt 16/12/2026.",
  "roles": ["root", "prefix", "suffix", "word"],
  "entries": {
   "arati": {
    "parts": [
-    {"text": "na", "role": "prefix", "gloss": {"vi": "không, phủ định", "en": "not, negation"}, "needs_check": true},
+    {"text": "na", "role": "prefix", "gloss": {"vi": "không, phủ định", "en": "not, negation"}},
     {"text": "rati", "role": "word", "gloss": {"vi": "vui, thích thú", "en": "delight"}}
    ],
    "explain": {"vi": "Chữ arati ghép na (không) với rati (vui), nghĩa là “không vui”.", "en": "The word arati joins na (not) with rati (delight), meaning “not delighting”."}
@@ -13,14 +13,14 @@
   "bhiru": {
    "parts": [
     {"text": "√bhī", "role": "root", "gloss": {"vi": "sợ", "en": "to fear"}},
-    {"text": "ru", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ hoặc tính từ từ căn từ", "en": "a suffix forming a noun or adjective from the root"}, "needs_check": true}
+    {"text": "ru", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ hoặc tính từ từ căn từ", "en": "a suffix forming a noun or adjective from the root"}}
    ],
    "explain": {"vi": "Chữ bhīru gồm căn từ bhī (sợ) và hậu tố -ru.", "en": "The word bhīru is made of the root bhī (to fear) and the suffix -ru."}
   },
   "kama": {
    "parts": [
     {"text": "√kam", "role": "root", "gloss": {"vi": "ham muốn", "en": "to desire"}},
-    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ kāma gồm căn từ kam (ham muốn) và hậu tố -a.", "en": "The word kāma is made of the root kam (to desire) and the suffix -a."}
   },
@@ -33,38 +33,38 @@
   },
   "kammatthana": {
    "parts": [
-    {"text": "kamma", "role": "word", "gloss": {"vi": "việc làm", "en": "work, action"}, "needs_check": true},
-    {"text": "ṭhāna", "role": "word", "gloss": {"vi": "chỗ, nơi", "en": "place, position"}, "needs_check": true}
+    {"text": "kamma", "role": "word", "gloss": {"vi": "việc làm", "en": "work, action"}},
+    {"text": "ṭhāna", "role": "word", "gloss": {"vi": "chỗ, nơi", "en": "place, position"}}
    ],
    "explain": {"vi": "Chữ kammaṭṭhāna ghép kamma và ṭhāna; DPD giải là “chỗ làm việc”.", "en": "The word kammaṭṭhāna joins kamma and ṭhāna; DPD glosses it as “workplace”."}
   },
   "labha": {
    "parts": [
     {"text": "√labh", "role": "root", "gloss": {"vi": "nhận được", "en": "to obtain"}},
-    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ lābha gồm căn từ labh (nhận được) và hậu tố -a.", "en": "The word lābha is made of the root labh (to obtain) and the suffix -a."}
   },
   "makkha": {
    "parts": [
     {"text": "√makkh", "role": "root", "gloss": {"vi": "làm mờ, xóa đi", "en": "to rub out"}},
-    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ makkha gồm căn từ makkh (làm mờ, xóa đi) và hậu tố -a.", "en": "The word makkha is made of the root makkh (to rub out) and the suffix -a."}
   },
   "nimitta": {
    "parts": [
-    {"text": "ni", "role": "prefix", "gloss": {"vi": "xuống", "en": "down"}, "needs_check": true},
-    {"text": "√mā", "role": "root", "gloss": {"vi": "đo", "en": "to measure"}, "needs_check": true},
-    {"text": "tta", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "ni", "role": "prefix", "gloss": {"vi": "xuống", "en": "down"}},
+    {"text": "√mā", "role": "root", "gloss": {"vi": "đo", "en": "to measure"}},
+    {"text": "tta", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ nimitta gồm tiền tố ni-, căn từ mā và hậu tố -tta. DPD giải là “đo xuống, đánh dấu”.", "en": "The word nimitta is made of the prefix ni-, the root mā and the suffix -tta. DPD glosses it as “measured down”."}
   },
   "saddha": {
    "parts": [
-    {"text": "sad", "role": "word", "gloss": {"vi": "thành phần đầu của chữ", "en": "the first component of the word"}, "needs_check": true},
-    {"text": "√dhā", "role": "root", "gloss": {"vi": "đặt", "en": "to place"}, "needs_check": true},
-    {"text": "ā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ giống cái", "en": "a suffix forming a feminine noun"}, "needs_check": true}
+    {"text": "sad", "role": "word", "gloss": {"vi": "thành phần đầu của chữ", "en": "the first component of the word"}},
+    {"text": "√dhā", "role": "root", "gloss": {"vi": "đặt", "en": "to place"}},
+    {"text": "ā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ giống cái", "en": "a suffix forming a feminine noun"}}
    ],
    "explain": {"vi": "Chữ saddhā gồm sad, căn từ dhā và hậu tố -ā. DPD giải là “đặt tâm vào”.", "en": "The word saddhā is made of sad, the root dhā and the suffix -ā. DPD glosses it as “putting the heart”."}
   },
@@ -72,7 +72,7 @@
    "parts": [
     {"text": "vi", "role": "prefix", "gloss": {"vi": "tiền tố đứng trước căn từ", "en": "a prefix placed before the root"}},
     {"text": "√takk", "role": "root", "gloss": {"vi": "suy nghĩ", "en": "to think"}},
-    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "a", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ vitakka gồm tiền tố vi-, căn từ takk (suy nghĩ) và hậu tố -a.", "en": "The word vitakka is made of the prefix vi-, the root takk (to think) and the suffix -a."}
   },
