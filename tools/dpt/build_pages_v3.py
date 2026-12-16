@@ -163,7 +163,7 @@ def head(title, canon):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/dpt.css?v={VER}">
+<link rel="stylesheet" href="/assets/dpt.css">
 </head>
 <body>
 '''
@@ -187,7 +187,7 @@ FOOT = f'''<footer class="foot"><div class="wrap">
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#privacy">Bảo mật & Điều khoản</a></p>
 <p>Copyright © 2026 Ujudhammo.</p>
 </footer>
-<script src="/assets/dpt.js?v={VER}" defer></script>
+<script src="/assets/dpt.js" defer></script>
 </body>
 </html>
 '''
@@ -342,7 +342,7 @@ def refresh_dn_sidebar():
         if not os.path.exists(f): continue
         p = open(f, encoding="utf-8").read()
         p, k = re.subn(r'<aside class="side".*?</aside>', lambda _m: sidebar(uid, "dn"), p, count=1, flags=re.S); assert k == 1
-        p = re.sub(r'/assets/dpt\.(css|js)\?v=\w+', lambda m: f'/assets/dpt.{m.group(1)}?v={VER}', p)
+        p = re.sub(r'(/assets/dpt\.(?:css|js))\?v=\w+', r'\1', p)   # dpt.css/dpt.js không gắn ?v= (xem _headers)
         p = apply_intro(p)
         open(f, "w", encoding="utf-8").write(p)
 

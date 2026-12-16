@@ -11,6 +11,8 @@
   const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
+      page_title: 'Góp sức rà soát · DhammaPāṭha',
+      page_desc: 'Cùng rà soát chữ trong bản dịch kinh của Hòa thượng Thích Minh Châu. Đăng nhập một chạm, làm quen ba hàng mẫu rồi nhận từng việc nhỏ.',
       guide: 'Cách tham gia rà soát, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Người rà soát DhammaPāṭha', policy: 'Bảo mật & Điều khoản',
       entry_h: 'Tham gia hoặc đăng nhập', entry_p: 'Xin mời chọn một nút dưới đây. Không cần mật khẩu.',
       consent_a: 'Khi tiếp tục đăng nhập, quý vị đồng ý với', consent_link: 'Điều khoản & Chính sách', consent_name: 'Khi bấm Bắt đầu, quý vị đồng ý với', consent_name_b: 'và đồng ý tên trên hiện công khai.',
@@ -177,6 +179,8 @@
       },
     },
     en: {
+      page_title: 'Contribute · DhammaPāṭha',
+      page_desc: 'Help review the words in the Vietnamese translation of the suttas by Venerable Thích Minh Châu. Sign in with one tap, try three sample rows, then take small tasks one at a time.',
       guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'DhammaPāṭha reviewers', policy: 'Privacy & Terms',
       entry_h: 'Join or sign in', entry_p: 'Please choose one of the buttons below. No password is needed.',
       consent_a: 'By continuing to sign in, you agree to the', consent_link: 'Terms & Privacy Policy', consent_name: 'When you press Start, you agree to the', consent_name_b: 'and to the name above being shown publicly.',
@@ -352,6 +356,10 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    // Tiêu đề và mô tả theo ngôn ngữ đang chọn (bản tĩnh trong HTML là tiếng Việt cho khung xem trước khi chia sẻ).
+    document.title = L().page_title;
+    [['meta[name="description"]', 'page_desc'], ['meta[property="og:title"]', 'page_title'], ['meta[property="og:description"]', 'page_desc']]
+      .forEach(([q, k]) => { const m = document.querySelector(q); if (m) m.setAttribute('content', L()[k]); });
     document.querySelectorAll('[data-t]').forEach((el) => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-ph]').forEach((el) => { const v = L()[el.dataset.ph]; if (typeof v === 'string') el.placeholder = v; });
     setText($('lang'), lang === 'vi' ? 'English' : 'Tiếng Việt');
