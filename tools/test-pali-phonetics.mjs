@@ -77,10 +77,9 @@ test("gợi ý đọc nháp khớp mẫu duy nhất hiện có (samatha)", () =>
   assert.equal(P.analyze("samatha").hintDraft, "xá má thá");
 });
 
-test("đối chiếu 30 mục từ: âm tiết khớp hết, lệch IPA chỉ ở ba mục đã biết", () => {
+test("đối chiếu mục từ đã duyệt: âm tiết và IPA khớp hết", () => {
   const rows = compareAll();
   assert.equal(rows.length >= 30, true);
   assert.deepEqual(rows.filter((r) => !r.sylSame).map((r) => r.id), []);
-  const notMatch = rows.filter((r) => r.ipaState !== "match").map((r) => r.id + ":" + r.ipaState).sort();
-  assert.deepEqual(notMatch, ["attukkamsana:differ", "patibhaga-nimitta:missing", "samatha:differ"].sort().map((x) => x), "danh sách lệch đã đổi");
+  assert.deepEqual(rows.filter((r) => r.ipaState !== "match").map((r) => r.id + ":" + r.ipaState), [], "IPA lệch: xem tools/pali-phonetics-report.mjs");
 });
