@@ -73,7 +73,23 @@
   window.addEventListener("storage", function (ev) { if (ev.key === "dpt-auth" && joinWho !== null) { joinWho = null; joinWhoLoad(function () {}); } });
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/guide/"; a.title = "Từng bước: đăng ký, làm quen, rà một hàng"; return a; }
+  // Chữ hai ngôn ngữ: hai <span lang> cạnh nhau, CSS chỉ hiện một theo html[data-ui] (cùng khoá dw-lang với cả trang).
+  function bi(tag, cls, vi, en) {
+    var e = el(tag, cls); e.classList.add("bi");
+    e.appendChild(el("span", null, vi)).setAttribute("lang", "vi"); e.appendChild(el("span", null, en)).setAttribute("lang", "en");
+    return e;
+  }
+  // Biểu tượng (i): rê chuột hiện, chạm hoặc bấm thì ghim (mã chung ở khối ".dpt-i" bên dưới).
+  function info(vi, en) {
+    var i = el("span", "dpt-i bi", "i"); i.tabindex = 0; i.setAttribute("tabindex", "0"); i.setAttribute("role", "button");
+    i.setAttribute("aria-label", "Giải thích / Help");
+    var tip = el("span", "dpt-tip"); tip.appendChild(el("span", null, vi)).setAttribute("lang", "vi"); tip.appendChild(el("span", null, en)).setAttribute("lang", "en");
+    i.appendChild(tip); return i;
+  }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
+  var h1 = main.querySelector("h1.title");
+  if (h1) h1.appendChild(info("Trang đặt bản Pāli cạnh bản dịch của Hòa thượng Thích Minh Châu. Máy rà chữ trước, người góp sức xem lại. Lời dịch được giữ nguyên.",
+    "This page sets the Pāli beside Venerable Thích Minh Châu's Vietnamese translation. A machine checks the spelling first, then volunteers review it. The translation itself is kept as it is."));
 
   // 1. Ghi chú đầu trang
   var notes = main.querySelectorAll(":scope > .notice, :scope > .note-nigg, :scope > .note-fx");
@@ -95,10 +111,13 @@
   var cols = main.querySelector(".cols");
   if (cols) {
     var heads = cols.querySelectorAll(":scope > .col-h");
-    [["1", "Pāli", "bản gốc, để đối chiếu"], ["2", "Việt · bản dịch HT Thích Minh Châu", "đúng như nguồn"], ["3", "Đã rà soát bằng máy", "chờ người góp sức"]].forEach(function (h, i) {
+    // Ba tiêu đề ngắn, cùng một dòng, để ba cột luôn thẳng hàng; lời giải thích nằm trong (i).
+    [["1", "Pāli", "Pāli", "Bản Pāli (SuttaCentral), để đối chiếu; không sửa ở đây.", "The Pāli text (SuttaCentral), for comparison; not edited here."],
+     ["2", "Bản dịch gốc", "Original translation", "Bản dịch của Hòa thượng Thích Minh Châu, đúng như nguồn.", "Venerable Thích Minh Châu's translation, exactly as in the source."],
+     ["3", "Bản rà soát", "Reviewed text", "Bản máy đã rà chữ, chờ người góp sức xem lại.", "The machine-checked text, waiting for a volunteer to review."]].forEach(function (h, i) {
       if (!heads[i]) return;
-      heads[i].textContent = ""; heads[i].appendChild(el("span", "num", h[0])); heads[i].appendChild(document.createTextNode(h[1] + " "));
-      heads[i].appendChild(el("small", null, "· " + h[2]));
+      heads[i].textContent = ""; heads[i].appendChild(el("span", "num", h[0])); heads[i].appendChild(bi("span", null, h[1], h[2]));
+      heads[i].appendChild(info(h[3], h[4]));
     });
     var pis = cols.querySelectorAll(":scope > .para.pali"), nW = 0, nK = 0;
     for (var j = 0; j < pis.length; j++) {
@@ -138,23 +157,35 @@
     [[pis.length, "đoạn"], [nK, "đã rà soát"], [nW, "cần xem"]].forEach(function (x) {
       var s = el("span"); s.appendChild(el("b", null, x[0].toLocaleString("vi-VN"))); s.appendChild(document.createTextNode(x[1])); stats.appendChild(s);
     });
-    var bar = el("div", "dpt-bar"), seg = el("div", "seg");
-    seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Cách hiện");
-    var MODES = ["", "vi-c3", "only-vi"], mode = "";
-    try { mode = localStorage.getItem("dpt-mode") || ""; } catch (e) {}
-    if (MODES.indexOf(mode) < 0) mode = "";   // giá trị cũ "only-pi" (giao diện hai cột) về Ba cột
-    [["", "Ba cột"], ["vi-c3", "Việt và bản rà soát"], ["only-vi", "Chỉ Việt"]].forEach(function (m) {
-      var bt = el("button", null, m[1]); bt.type = "button"; bt.setAttribute("data-m", m[0]);
+    // Ba thẻ cách đọc (Sư và Gemini duyệt mẫu 16/12/2026): Chỉ Việt (mặc định), Pāli – Việt, Rà soát. Cả ba cùng một địa chỉ,
+    // chữ Pāli và Việt vẫn nằm đủ trong HTML; thẻ chỉ ẩn hiện bằng CSS. Nhớ lựa chọn ở dpt-mode (read | pv | rv).
+    var bar = el("div", "dpt-bar"), seg = el("div", "tabs");
+    seg.setAttribute("role", "tablist"); seg.setAttribute("aria-label", "Cách hiện / View");
+    var VIEWS = ["read", "pv", "rv"], mode = "read";
+    try {
+      var sv = localStorage.getItem("dpt-mode");
+      if (sv === "pv" || sv === "rv" || sv === "read") mode = sv;
+      else if (sv === "" || sv === "vi-c3") mode = "rv";   // giá trị cũ: Ba cột, Việt và bản rà soát
+    } catch (e) {}
+    [["read", "Chỉ Việt", "Vietnamese", null],
+     ["pv", "Pāli – Việt", "Pāli – Vietnamese", null],
+     ["rv", "Rà soát", "Review", ["Chọn thẻ này để xem bản máy rà soát cạnh bản gốc và góp sức xem lại. Hai thẻ kia chỉ để đọc.",
+       "Choose this tab to see the machine-checked text beside the original and help review it. The other two tabs are for reading only."]]].forEach(function (m) {
+      var bt = bi("button", null, m[1], m[2]); bt.type = "button"; bt.setAttribute("role", "tab"); bt.setAttribute("data-v", m[0]);
+      if (m[3]) bt.appendChild(info(m[3][0], m[3][1]));
       bt.addEventListener("click", function () { setMode(m[0]); try { localStorage.setItem("dpt-mode", m[0]); } catch (e) {} });
       seg.appendChild(bt);
     });
     function setMode(m) {
-      cols.classList.remove("vi-c3", "only-vi"); if (m) cols.classList.add(m);
-      var bs = seg.querySelectorAll("button"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-pressed", String(bs[k].getAttribute("data-m") === m));
+      cols.classList.remove("only-vi", "pv", "vi-c3"); main.setAttribute("data-view", m);
+      if (m === "read") cols.classList.add("only-vi"); else if (m === "pv") cols.classList.add("pv");
+      var bs = seg.querySelectorAll("[role=tab]"); for (var k = 0; k < bs.length; k++) bs[k].setAttribute("aria-selected", String(bs[k].getAttribute("data-v") === m));
     }
     bar.appendChild(seg);
-    var join = el("a", "homebtn", "Góp sức rà soát"); join.href = joinHref(); bar.appendChild(join);
-    bar.appendChild(guideLink("homebtn", "Hướng dẫn"));
+    var tools = el("div", "bar-links");
+    var join = bi("a", "homebtn", "Góp sức rà soát", "Help review"); join.href = joinHref(); tools.appendChild(join);
+    var gd = bi("a", "homebtn", "Hướng dẫn", "Guide"); gd.href = "/dpt/guide/"; tools.appendChild(gd);
+    bar.appendChild(tools);
     // Cuối bài: khung mời tham gia.
     var endc = el("section", "join-end"); endc.id = "tham-gia";
     endc.appendChild(el("b", "je-h", "Muốn góp sức rà soát bài này?"));
@@ -163,11 +194,13 @@
     /* thư mời tạm ẩn 11/12/2026; bật lại: var rl = el("a", "homebtn", "Đọc thư mời"); rl.href = "/dpt/invitation/"; jrow.appendChild(rl); */ jrow.appendChild(guideLink("homebtn", "Hướng dẫn từng bước")); endc.appendChild(jrow);
     cols.insertAdjacentElement("afterend", endc);
     if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
-    var lg = el("div", "legend");
-    [["k", "đã rà"], ["w", "cần xem"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s); });
-    [["orig", "Ananda", " chữ gốc, máy đã sửa"], ["fx", "Ānanda", " chữ máy sửa"], ["fq", "Sanghati", " chữ máy nghi"]].forEach(function (x) {
-      var s = el("span"); s.appendChild(el("span", x[0], x[1])); s.appendChild(document.createTextNode(x[2])); lg.appendChild(s);
+    // Chú giải màu chỉ hiện một lần, ở thẻ Rà soát.
+    var lg = el("div", "legend legend-once");
+    [["k", "đã rà", "reviewed"], ["w", "cần xem", "needs a look"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(bi("span", null, x[1], x[2])); lg.appendChild(s); });
+    [["orig", "Ananda", " chữ gốc, máy đã sửa", " original, changed by the machine"], ["fx", "Ānanda", " chữ máy sửa", " the machine's fix"], ["fq", "Sanghati", " chữ máy nghi", " the machine doubts it"]].forEach(function (x) {
+      var s = el("span"); s.appendChild(el("span", x[0], x[1])); s.appendChild(bi("span", null, x[2], x[3])); lg.appendChild(s);
     });
+    lg.appendChild(bi("span", "lg-note", "Chạm hoặc rê chuột vào chữ được tô để xem chữ gốc và lý do.", "Tap or hover on a highlighted word to see the original and the reason."));
     bar.appendChild(lg);
     var title = main.querySelector(".title-sub") || main.querySelector(".title");
     if (title) title.insertAdjacentElement("afterend", stats);
@@ -210,7 +243,8 @@
   });
   var box = document.getElementById("gioi-thieu-trang");
   if (!box) return;
-  try { var saved = localStorage.getItem(KEY); if (saved === "closed") box.removeAttribute("open"); else if (saved === "open") box.setAttribute("open", ""); } catch (err) {}
+  box.removeAttribute("open");   // mặc định thu gọn (thẻ Rà soát đã có chú giải ngắn); người đọc mở thì trình duyệt nhớ
+  try { if (localStorage.getItem(KEY) === "open") box.setAttribute("open", ""); } catch (err) {}
   box.addEventListener("toggle", function () {
     try { localStorage.setItem(KEY, box.open ? "open" : "closed"); } catch (err) {}
   });

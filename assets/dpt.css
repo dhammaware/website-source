@@ -444,3 +444,73 @@ html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
 .langs-switch button{border-radius:6px}
 @media (max-width:640px){.top-in{gap:6px}.top img{height:28px}}
 @media (max-width:480px){.langs-switch .flag{display:none}}
+
+/* ===== Trang đọc ba thẻ (PR-5, Sư và Gemini duyệt mẫu 16/12/2026) =====
+   Chỉ Việt (mặc định) | Pāli – Việt | Rà soát. Cả ba cùng một địa chỉ; chữ Pāli và Việt luôn nằm đủ trong HTML,
+   thẻ chỉ ẩn hiện bằng CSS. dpt.js đặt data-view (read | pv | rv) lên khung bài. */
+html[data-ui="en"] .bi>[lang="vi"],html[data-ui="en"] .bi .dpt-tip>[lang="vi"]{display:none}
+html:not([data-ui="en"]) .bi>[lang="en"],html:not([data-ui="en"]) .bi .dpt-tip>[lang="en"]{display:none}
+.title .dpt-i{vertical-align:middle;margin-left:8px}
+.col-h .dpt-i{margin-left:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;flex:1 1 auto}
+.tabs [role=tab]{font:500 .92rem var(--ui);padding:9px 14px;border:0;background:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
+.dpt-bar{gap:4px 14px}
+.dpt-bar .bar-links{display:none;gap:8px;align-items:center}
+.legend-once{display:none;flex-basis:100%;margin-left:0;gap:6px 14px}
+.legend-once .lg-note{flex-basis:100%;white-space:normal}
+main.read>div[data-view=rv] .dpt-bar .bar-links{display:flex}
+main.read>div[data-view=rv] .legend-once{display:flex}
+/* Phần giới thiệu và số liệu chỉ ở thẻ Rà soát; ghi chú "Bản đọc thử" ở thẻ Pāli – Việt và Rà soát. */
+main.read>div[data-view=read] .intro,main.read>div[data-view=pv] .intro,
+main.read>div[data-view=read] .flash,
+main.read>div[data-view=read] .dpt-stats,main.read>div[data-view=pv] .dpt-stats{display:none}
+/* Chấm trạng thái ở số đoạn chỉ có ở thẻ Rà soát */
+main.read>div[data-view=read] .n::after,main.read>div[data-view=pv] .n::after{display:none}
+/* Tô màu chữ máy sửa chỉ ở thẻ Rà soát; thẻ đọc giữ chữ trơn */
+:root{--hl-orig-bg:#FFEBE9;--hl-orig-fg:#82071E;--hl-fx-bg:#DAFBE1;--hl-fx-fg:#0F5323;--hl-fq:#CF222E}
+@media (prefers-color-scheme:dark){:root:not([data-skin]){--hl-orig-bg:#4C1D1D;--hl-orig-fg:#FFB4AB;--hl-fx-bg:#14391F;--hl-fx-fg:#7EE787;--hl-fq:#FF7B72}}
+html[data-skin=dark]{--hl-orig-bg:#4C1D1D;--hl-orig-fg:#FFB4AB;--hl-fx-bg:#14391F;--hl-fx-fg:#7EE787;--hl-fq:#FF7B72}
+.legend .orig,.para .orig{background:var(--hl-orig-bg);color:var(--hl-orig-fg);border-bottom:0;padding:0 3px;border-radius:3px}
+.legend .fx,.para .fx{background:var(--hl-fx-bg);color:var(--hl-fx-fg);border-bottom:2px solid var(--hl-fx-fg);padding:0 3px;border-radius:3px}
+.para .fx.ma{background:none;color:inherit;border-bottom:0;padding:0}
+.legend .fq,.para .fq{text-decoration:underline wavy var(--hl-fq);text-underline-offset:3px;text-decoration-thickness:1px}
+main.read>div[data-view=read] .orig,main.read>div[data-view=pv] .orig{background:none;color:inherit;padding:0;border:0;cursor:auto}
+/* Thẻ Pāli – Việt: hai cột; thẻ Chỉ Việt: một cột (đã có .only-vi) */
+.cols.pv{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols.pv>.para:not([lang]),.cols.pv>.col-h:nth-child(3){display:none}
+.cols.pv>.para[lang="vi"] .n{visibility:visible}
+/* Khi chưa có JavaScript: hai cột Pāli – Việt, không hiện hàng trạng thái */
+.cols:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols:not(.three)>.para:not([lang]),.cols:not(.three)>.col-h:nth-child(3){display:none}
+@media (max-width:640px){
+  .cols.pv{grid-template-columns:minmax(0,1fr)}
+  .cols:not(.three){grid-template-columns:minmax(0,1fr)}
+  .cols.three>.para.c3::before{content:"Bản rà soát"}
+  html[data-ui="en"] .cols.three>.para.c3::before{content:"Reviewed text"}
+  .cols.pv>.para.pali{color:var(--muted);font-size:.95em}
+}
+@media (max-width:420px){
+  .tabs{overflow-x:visible;gap:0}
+  .tabs [role=tab]{flex:1 1 auto;justify-content:center;padding:9px 6px;font-size:.84rem;white-space:normal;text-align:center}
+  .tabs .dpt-i{display:none}
+}
+
+.cols.only-vi>.col-h{display:none}
+/* PR-5: màn hình hẹp, cho thanh liên kết và chú giải tự xuống dòng */
+@media (max-width:480px){
+  .dpt-bar{flex-wrap:wrap;min-width:0}
+  .dpt-bar .bar-links{flex-wrap:wrap;min-width:0;max-width:100%}
+  .dpt-bar .bar-links a,.dpt-bar .bar-links button{max-width:100%;white-space:normal}
+  .legend-once{min-width:0;max-width:100%;flex-wrap:wrap}
+  .legend-once>*{min-width:0;white-space:normal}
+}
+@media (max-width:480px){
+  .legend-once .lg-note{display:block;width:100%;overflow-wrap:anywhere}
+  .dpt-bar .bar-links a{border-radius:8px}
+}
+@media (max-width:480px){
+  .legend-once .lg-note,.legend-once .lg-note>span{white-space:normal !important;overflow-wrap:anywhere}
+  .legend-once .lg-note>span{display:inline}
+  html[data-ui="en"] .legend-once .lg-note>[lang="vi"]{display:none}
+}
