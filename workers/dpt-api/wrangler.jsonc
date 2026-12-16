@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — Worker tài khoản tình nguyện viên. Chạy ở /api/dpt/* của dhammaware.org (và đếm ở /update/latest.json, /download/dhammakey/*) (route ưu tiên hơn
 // Custom Domain của dự án website, nên trang web không bị đụng tới). Khoá bí mật KHÔNG để ở đây:
-//   npx wrangler secret put TURNSTILE_SECRET | BREVO_API_KEY | RATE_PEPPER
+//   npx wrangler secret put TURNSTILE_SECRET | BREVO_API_KEY | RATE_PEPPER | NOTIFY_TO
 {
   "name": "dpt-api",
   "main": "src/index.js",
@@ -36,6 +36,11 @@
     "MAIL_FROM": "noreply@dhammaware.org",
     "DIGEST_CRON": "15 1 * * 1",
     "MOI_CRON": "5 * * * *",
+    // Thư thông báo (Chính sách mục 4, áp dụng từ 20/12/2026): ngày bắt đầu, lịch chạy, trần thư mỗi ngày (không tính thư đăng nhập).
+    // Địa chỉ nhận thư vận hành NOTIFY_TO là bí mật: chỉ đặt bằng `npx wrangler secret put NOTIFY_TO`, KHÔNG ghi ở đây.
+    "NOTIFY_FROM": "2026-12-20",
+    "NOTIFY_CRON": "20 18 * * *",
+    "NOTIFY_DAILY_CAP": "100",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGYjCSv3a4nunI8U",
     "DEV_MODE": "0",
     "GOOGLE_CLIENT_ID": "77034294929-2i4683v8hkic97hha85cq0uj26ogpbsu.apps.googleusercontent.com",

@@ -17,6 +17,7 @@ import {
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
 import { myHistory } from './viec.js';
+import { notifyDaily, unsubscribeRoute } from './notify.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
 import { REVIEWED_SQL } from './reviewed.js';
@@ -45,6 +46,8 @@ export default {
     await housekeeping(env, now);
     await moiVaoViec(env, now);
     if (event.cron === env.DIGEST_CRON) await weeklyDigest(env, now);
+    // Thư thông báo hằng ngày (Chính sách mục 4): lỗi ở đây không được làm hỏng việc định kỳ khác.
+    if (event.cron === env.NOTIFY_CRON) { try { await notifyDaily(env, now); } catch (e) { logError(e); } }
   },
 };
 
@@ -78,6 +81,9 @@ async function route(request, env) {
   // Hãng (Google, Microsoft, Yahoo) gửi người dùng quay về đây sau khi đăng nhập ở trang của hãng.
   let cb;
   if (method === 'GET' && (cb = path.match(/^\/oauth\/callback\/([a-z]+)$/))) return oauthCallback(request, env, url, cb[1], now, phase);
+
+  // Tắt thư thông báo: GET hiện trang xác nhận một nút, POST mới tắt (cũng là đích của List-Unsubscribe-Post). Không cần Origin.
+  if (path === '/notify/off' && (method === 'GET' || method === 'POST')) return unsubscribeRoute(request, env, url);
 
   if (method !== 'POST') return fail(405, 'method');
   checkOrigin(request, env);

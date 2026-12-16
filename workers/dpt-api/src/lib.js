@@ -107,7 +107,8 @@ export async function verifyTurnstile(env, token, ip) {
 
 // Gửi thư qua Brevo từ noreply@dhammaware.org. Chạy thử cục bộ (DEV_MODE=1, không có khoá) thì trả lại nội dung
 // để kiểm thử đọc được link, không gửi đi đâu.
-export async function sendMail(env, to, subject, text, replyTo, html) {
+// headers (tuỳ chọn): tiêu đề thư thêm, ví dụ List-Unsubscribe cho thư thông báo.
+export async function sendMail(env, to, subject, text, replyTo, html, headers) {
   if (!env.BREVO_API_KEY) {
     if (env.DEV_MODE === '1') return { dev: true, subject, text, html };
     throw new HttpError(503, 'mail_not_configured');
@@ -120,6 +121,7 @@ export async function sendMail(env, to, subject, text, replyTo, html) {
       to: [{ email: to }],
       subject, textContent: text, ...(html ? { htmlContent: html } : {}),
       ...(replyTo ? { replyTo: { email: replyTo } } : {}),
+      ...(headers ? { headers } : {}),
     }),
   });
   if (!r.ok) { console.log('mail_failed', r.status); throw new HttpError(502, 'mail_failed'); }
