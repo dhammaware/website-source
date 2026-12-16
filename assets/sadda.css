@@ -287,3 +287,9 @@ ul.fparts{margin:0 0 8px;padding-left:1.2em;font:400 .95rem/1.55 Inter,system-ui
 ul.fparts li{margin:0 0 3px} ul.fparts small{color:var(--muted)}
 .fcomp{margin:0 0 6px;color:var(--muted)}
 .fx{margin:0 0 10px;font:400 .9rem/1.55 Inter,system-ui,sans-serif;color:var(--muted)}
+/* Dạng biến cách có mặt trong câu kinh minh hoạ (G4). */
+mark.gform{background:var(--soft);color:inherit;border-radius:3px;padding:0 2px}
+sup.gxs{margin-left:1px;font:600 .7rem Inter,system-ui,sans-serif}
+sup.gxs a{padding:2px 3px;text-decoration:none;color:var(--brand)}
+sup.gxs a:focus-visible{outline:2px solid var(--mauve);outline-offset:1px}
+blockquote[id^="ex"]{scroll-margin-top:12px}
