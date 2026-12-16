@@ -631,7 +631,7 @@ def process(page, glex, log, name):
         j = out.find("</p>", i) + 4 if i >= 0 else -1
         if j > 3: out = out[:j] + "\n" + NOTE + out[j:]
     if VER:
-        out = re.sub(r'/assets/dpt\.(css|js)\?v=\w+', lambda m: f'/assets/dpt.{m.group(1)}?v={VER}', out)
+        out = re.sub(r'(/assets/dpt\.(?:css|js))\?v=\w+', r'\1', out)   # không gắn ?v= (xem _headers)
     return out, stats
 
 VER = None

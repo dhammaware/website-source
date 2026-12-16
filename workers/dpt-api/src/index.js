@@ -12,7 +12,7 @@ import {
 import { checkDomain, domainTakesMail } from './email-mien.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
-  canInvite, selfSignupOpen, canReview, newcomerState, pickRecheck, DAY_MS, checkMisalign, parsePage, GHEP_LOI_DAY,
+  canInvite, selfSignupOpen, canReview, newcomerState, newPendingLimit, pickRecheck, DAY_MS, checkMisalign, parsePage, GHEP_LOI_DAY,
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
@@ -272,7 +272,7 @@ async function currentUser(request, env, now) {
   const idHash = await sha256(raw);
   const row = await env.DB.prepare(
     `SELECT s.id_hash, s.expires_at, s.refreshed_at, v.id, v.display_name, v.role, v.status, v.status_note, v.can_invite, v.focus_sutta,
-            v.duyet_tu_dien, v.gop_tam_dung, v.newcomer
+            v.duyet_tu_dien, v.gop_tam_dung, v.newcomer, v.activated_at
        FROM sessions s JOIN volunteers v ON v.id = s.volunteer_id WHERE s.id_hash = ?`).bind(idHash).first();
   if (!row || row.expires_at < now || row.status === 'locked') return null;
   if (now - row.refreshed_at > LIMITS.sessionRefreshMs) {   // gia hạn khi đang dùng, tối đa một lần mỗi ngày
@@ -678,10 +678,22 @@ async function todayCount(env, id, now) {
 // Người mới: số hàng đang chờ người xem (bản đã gửi và báo ghép lệch chưa xử lý). Đủ 10 thì tạm chưa phát thêm.
 const WAITING_SQL = `((SELECT COUNT(*) FROM submissions WHERE volunteer_id = ? AND status = 'pending')
   + (SELECT COUNT(*) FROM ghep_loi WHERE volunteer_id = ? AND trang_thai = 'cho'))`;
+// Trần hàng chờ hiện hành của người mới (10, hoặc 5 khi tỷ lệ giữ lại thấp; xem rules.js newPendingLimit).
+async function newcomerLimit(env, me) {
+  const r = await env.DB.prepare(
+    `SELECT status FROM submissions WHERE volunteer_id = ? AND status IN ('accepted','returned') AND created_at >= ?
+      ORDER BY reviewed_at DESC LIMIT ?`).bind(me.id, me.activated_at || 0, LIMITS.newThrottleWindow).all();
+  return newPendingLimit(r.results.map(x => x.status === 'accepted'));
+}
 async function newcomerFull(env, me) {
   if (!me.newcomer) return false;
   const r = await env.DB.prepare(`SELECT ${WAITING_SQL} AS n`).bind(me.id, me.id).first();
-  return (r?.n || 0) >= LIMITS.newPendingMax;
+  return (r?.n || 0) >= await newcomerLimit(env, me);
+}
+// Người mới chạm trần hàng chờ: trả 429 kèm số hàng đang chờ và trần hiện hành, để trang nói đúng con số thay vì "10" cố định.
+async function newcomerWaitFail(env, me) {
+  const r = await env.DB.prepare(`SELECT ${WAITING_SQL} AS n`).bind(me.id, me.id).first();
+  return json({ ok: false, error: 'newcomer_wait', waiting: r?.n || 0, limit: await newcomerLimit(env, me) }, 429);
 }
 // Hàng máy còn nghi (chữ gạch sóng) có priority trên mức này; hàng máy đã sửa ở dưới (tools/dpt_tasks.py: 400 và 350).
 const DOUBT_PRIORITY = 350 * 1e8;
@@ -709,7 +721,7 @@ async function nextTask(env, me, now, skipRaw) {
   if (await newcomerFull(env, me)) {
     await env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed'")
       .bind(now, me.id).run();
-    return fail(429, 'newcomer_wait');
+    return newcomerWaitFail(env, me);
   }
   const held = await env.DB.prepare("SELECT * FROM tasks WHERE status = 'claimed' AND claimed_by = ? AND claim_expires > ? LIMIT 1")
     .bind(me.id, now).first();
@@ -837,13 +849,13 @@ async function submitTask(env, me, id, body, now) {
   const [ins] = await env.DB.batch([
     env.DB.prepare(`INSERT INTO submissions (task_id, volunteer_id, decision, proposal, note, created_at)
       SELECT id, ?, ?, ?, ?, ? FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?${room} RETURNING id`)
-      .bind(me.id, decision, proposal, note, now, id, me.id, ...(me.newcomer ? [me.id, me.id, LIMITS.newPendingMax] : [])),
+      .bind(me.id, decision, proposal, note, now, id, me.id, ...(me.newcomer ? [me.id, me.id, await newcomerLimit(env, me)] : [])),
     env.DB.prepare(`UPDATE tasks SET status = 'submitted', claimed_by = NULL, claim_expires = NULL, updated_at = ?
       WHERE id = ? AND status = 'claimed' AND claimed_by = ?
         AND EXISTS (SELECT 1 FROM submissions WHERE task_id = ? AND volunteer_id = ? AND status = 'pending')`)
       .bind(now, id, me.id, id, me.id),
   ]);
-  if (!ins.results.length) return (await newcomerFull(env, me)) ? fail(429, 'newcomer_wait') : fail(409, 'not_claimed');
+  if (!ins.results.length) return (await newcomerFull(env, me)) ? newcomerWaitFail(env, me) : fail(409, 'not_claimed');
   await saveDoubts(env, me, id, body.doubt, now);
   return json({ ok: true });
 }
@@ -918,7 +930,7 @@ async function ghepLoi(env, me, id, body, now) {
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE volunteer_id = ? AND created_at >= ?')
     .bind(me.id, vnDayStart(now)).first();
   if ((n?.n || 0) >= GHEP_LOI_DAY) return fail(429, 'ghep_loi_daily_cap');
-  if (await newcomerFull(env, me)) return fail(429, 'newcomer_wait');
+  if (await newcomerFull(env, me)) return newcomerWaitFail(env, me);
   const task = await env.DB.prepare("SELECT sutta, row_no, row_label FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?")
     .bind(id, me.id).first();
   if (!task) return fail(409, 'not_claimed');

@@ -11,6 +11,8 @@
   const DEMO = /\.pages\.dev$/.test(location.hostname) || new URLSearchParams(location.search).has('thu');
   const T = {
     vi: {
+      page_title: 'Góp sức rà soát · DhammaPāṭha',
+      page_desc: 'Cùng rà soát chữ trong bản dịch kinh của Hòa thượng Thích Minh Châu. Đăng nhập một chạm, làm quen ba hàng mẫu rồi nhận từng việc nhỏ.',
       guide: 'Cách tham gia rà soát, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Người rà soát DhammaPāṭha', policy: 'Bảo mật & Điều khoản',
       entry_h: 'Tham gia hoặc đăng nhập', entry_p: 'Xin mời chọn một nút dưới đây. Không cần mật khẩu.',
       consent_a: 'Khi tiếp tục đăng nhập, quý vị đồng ý với', consent_link: 'Điều khoản & Chính sách', consent_name: 'Khi bấm Bắt đầu, quý vị đồng ý với', consent_name_b: 'và đồng ý tên trên hiện công khai.',
@@ -151,8 +153,9 @@
       reg_sent: (e) => `Đã gửi thư tới ${e}. Xin mở thư và bấm nút "Vào làm quen". Nếu chưa thấy thư, quý vị xem giúp mục thư rác.`,
       start_btn: 'Bắt đầu', logged_start: 'Quý vị đã vào. Xin mời làm quen với ba hàng mẫu trước.',
       welcome_msg: 'Mời quý vị làm quen với ba hàng mẫu dưới đây. Không chấm điểm, không giới hạn số lần; bấm nhầm thì máy chỉ lại đúng chỗ.',
-      wait_again: 'Quý vị đang có 10 hàng chờ xem. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
-      wait_msg: 'Quý vị đã gửi 10 hàng đầu tiên. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
+      wait_again: 'Quý vị đang có {n} hàng chờ xem. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
+      wait_more: 'Trong lúc chờ, quý vị có thể đọc kinh trong Mục lục.',
+      wait_msg: 'Quý vị đã gửi {n} hàng đầu tiên. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
       newc: (k, n) => `mới: ${k}/10 (đã xem ${n})`, newc_tag: 'người mới', recheck_tag: 'xem lại lượt hai',
       logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.',
       err: {
@@ -177,6 +180,8 @@
       },
     },
     en: {
+      page_title: 'Contribute · DhammaPāṭha',
+      page_desc: 'Help review the words in the Vietnamese translation of the suttas by Venerable Thích Minh Châu. Sign in with one tap, try three sample rows, then take small tasks one at a time.',
       guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'DhammaPāṭha reviewers', policy: 'Privacy & Terms',
       entry_h: 'Join or sign in', entry_p: 'Please choose one of the buttons below. No password is needed.',
       consent_a: 'By continuing to sign in, you agree to the', consent_link: 'Terms & Privacy Policy', consent_name: 'When you press Start, you agree to the', consent_name_b: 'and to the name above being shown publicly.',
@@ -317,8 +322,9 @@
       reg_sent: (e) => `A message has been sent to ${e}. Please open it and press "Get started". If it is not there, kindly check the spam folder.`,
       start_btn: 'Start', logged_start: 'You are in. Three sample rows come first, to help you settle in.',
       welcome_msg: 'Here are three sample rows to help you settle in. There is no score and no limit; if a tap misses, the machine points to the place.',
-      wait_again: 'You have 10 rows waiting to be looked over. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
-      wait_msg: 'You have sent your first 10 rows. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
+      wait_again: 'You have {n} rows waiting to be looked over. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
+      wait_more: 'While you wait, you are welcome to read the suttas in the Index.',
+      wait_msg: 'You have sent your first {n} rows. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
       newc: (k, n) => `new: ${k}/10 (${n} seen)`, newc_tag: 'new contributor', recheck_tag: 'second look',
       logged: 'Signed in.', thanks: 'Sent. Thank you.',
       err: {
@@ -352,6 +358,10 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    // Tiêu đề và mô tả theo ngôn ngữ đang chọn (bản tĩnh trong HTML là tiếng Việt cho khung xem trước khi chia sẻ).
+    document.title = L().page_title;
+    [['meta[name="description"]', 'page_desc'], ['meta[property="og:title"]', 'page_title'], ['meta[property="og:description"]', 'page_desc']]
+      .forEach(([q, k]) => { const m = document.querySelector(q); if (m) m.setAttribute('content', L()[k]); });
     document.querySelectorAll('[data-t]').forEach((el) => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-ph]').forEach((el) => { const v = L()[el.dataset.ph]; if (typeof v === 'string') el.placeholder = v; });
     setText($('lang'), lang === 'vi' ? 'English' : 'Tiếng Việt');
@@ -386,7 +396,7 @@
       let r;
       try { r = await fetch(API + path, opt); } catch (e) { throw new Error(late() ? 'timeout' : 'network'); }
       const d = await r.json().catch(() => ({ ok: false, error: late() ? 'timeout' : 'http_' + r.status }));
-      if (!r.ok || d.ok === false) throw new Error(d.error || 'http_' + r.status);
+      if (!r.ok || d.ok === false) { const er = new Error(d.error || 'http_' + r.status); er.data = d; throw er; }
       return d;
     } finally { clearTimeout(timer); }
   }
@@ -1312,7 +1322,9 @@
         // Lần đầu: "10 hàng đầu tiên"; đã từng có hàng được xem thì dùng câu cho các lần sau.
         let again = false;
         try { again = (await api('/stats')).reviewed > 0; } catch (err) { /* không đọc được thì giữ câu đầu */ }
-        setText($('wait-text'), again ? L().wait_again : L().wait_msg); return waiting(true);
+        // Số hàng chờ do máy chủ báo (trần có thể thấp hơn 10); thiếu thì dùng 10.
+        const n = e.data && Number.isInteger(e.data.waiting) ? e.data.waiting : 10;
+        setText($('wait-text'), (again ? L().wait_again : L().wait_msg).replace('{n}', String(n)) + ' ' + L().wait_more); return waiting(true);
       }
       say(errText(e.message), e.message !== 'daily_cap');
     }

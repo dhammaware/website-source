@@ -262,6 +262,16 @@ html.js .sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sl-box{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px 14px;margin-top:12px}
 .sl-box h3{margin:0 0 6px;font:600 .95rem Inter,system-ui,sans-serif;color:var(--ink)}
 .sl-box .sl-row{margin-top:8px}
+/* Hộp mang danh sách sang máy khác: thu gọn mặc định, dòng bấm mở có mũi tên ▸ */
+.sl-bk{padding:10px 14px}
+.bk-sum{cursor:pointer;list-style:none;font:500 .92rem Inter,system-ui,sans-serif;color:var(--brand);padding:4px 0;overflow-wrap:anywhere}
+.bk-sum::-webkit-details-marker{display:none}
+.bk-sum::before{content:"\25B8";display:inline-block;width:1.1em}
+details[open]>.bk-sum::before{content:"\25BE"}
+.bk-sum:focus-visible{outline:2px solid var(--mauve);outline-offset:2px;border-radius:4px}
+.bk-body{padding:4px 0 2px}
+.bk-file{margin-top:14px}
+.bk-file>.bk-sum{color:var(--muted)}
 .sl-box .sl-lbl{margin-top:12px}
 .sl-ta{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:400 .85rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
 .sl-msg{margin:12px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);font:400 .9rem/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
