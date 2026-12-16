@@ -1,8 +1,78 @@
 {
  "version": 1,
- "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 15 mục đầu (5 mục thử và đợt 1) đã được duyệt 16/12/2026.",
+ "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 25 mục đầu (5 mục thử, đợt 1 và đợt 2) đã được duyệt 16/12/2026.",
  "roles": ["root", "prefix", "suffix", "word"],
  "entries": {
+  "attukkamsana": {
+   "parts": [
+    {"text": "atta", "role": "word", "gloss": {"vi": "mình", "en": "self"}},
+    {"text": "ukkaṃsanā", "role": "word", "gloss": {"vi": "sự đề cao", "en": "elevating"}}
+   ],
+   "explain": {"vi": "Chữ attukkaṃsana ghép atta (mình) với ukkaṃsanā (sự đề cao), nghĩa là “tự đề cao mình”.", "en": "The word attukkaṃsana joins atta (self) with ukkaṃsanā (elevating), meaning “elevating oneself”."}
+  },
+  "byapada": {
+   "parts": [
+    {"text": "byāpajjati", "role": "word", "gloss": {"vi": "trở nên sai lệch, hư hỏng", "en": "to go wrong"}}
+   ],
+   "explain": {"vi": "Chữ byāpāda có gốc từ động từ byāpajjati (trở nên sai lệch, hư hỏng).", "en": "The word byāpāda comes from the verb byāpajjati (to go wrong)."}
+  },
+  "khuppipasa": {
+   "parts": [
+    {"text": "khudā", "role": "word", "gloss": {"vi": "đói", "en": "hunger"}},
+    {"text": "pipāsā", "role": "word", "gloss": {"vi": "khát", "en": "thirst"}}
+   ],
+   "compound": {"vi": "dvanda", "en": "dvanda"},
+   "explain": {"vi": "Chữ khuppipāsā là từ ghép loại dvanda (theo DPD): khudā (đói) và pipāsā (khát) đi đôi với nhau.", "en": "The word khuppipāsā is a dvanda compound (per DPD): khudā (hunger) and pipāsā (thirst) go as a pair."}
+  },
+  "panna": {
+   "parts": [
+    {"text": "pajānāti", "role": "word", "gloss": {"vi": "biết rõ", "en": "to know clearly"}}
+   ],
+   "explain": {"vi": "Chữ paññā có gốc từ pajānāti (biết rõ), là danh từ trừu tượng.", "en": "The word paññā comes from pajānāti (to know clearly) and is an abstract noun."}
+  },
+  "patibhaga-nimitta": {
+   "parts": [
+    {"text": "paṭibhāga", "role": "word", "gloss": {"vi": "bản sao, tương ứng", "en": "counterpart"}},
+    {"text": "nimitta", "role": "word", "gloss": {"vi": "dấu hiệu, tướng", "en": "sign, mark"}}
+   ],
+   "explain": {"vi": "Chữ paṭibhāganimitta ghép paṭibhāga (bản sao, tương ứng) với nimitta. DPD ghi mục này chưa được kiểm hết.", "en": "The word paṭibhāganimitta joins paṭibhāga (counterpart) with nimitta. DPD marks this entry as not fully checked."}
+  },
+  "piti": {
+   "parts": [
+    {"text": "piya", "role": "word", "gloss": {"vi": "thân thiết, đáng yêu", "en": "dear, lovely"}}
+   ],
+   "explain": {"vi": "Chữ pīti có gốc từ piya (thân thiết, đáng yêu), là danh từ trừu tượng.", "en": "The word pīti comes from piya (dear, lovely) and is an abstract noun."}
+  },
+  "samadhi-1": {
+   "parts": [
+    {"text": "saṃ", "role": "prefix", "gloss": {"vi": "cùng, với", "en": "together, with"}},
+    {"text": "ā", "role": "prefix", "gloss": {"vi": "hướng tới", "en": "towards"}},
+    {"text": "√dhā", "role": "root", "gloss": {"vi": "đặt", "en": "to place"}},
+    {"text": "i", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
+   ],
+   "explain": {"vi": "Chữ samādhi gồm tiền tố saṃ-, tiền tố ā-, căn từ dhā và hậu tố -i. DPD giải là “đặt, an lập cùng một chỗ”.", "en": "The word samādhi is made of the prefixes saṃ- and ā-, the root dhā and the suffix -i. DPD glosses it as “placing together”."}
+  },
+  "samatha": {
+   "parts": [
+    {"text": "sammati", "role": "word", "gloss": {"vi": "lắng xuống, yên đi", "en": "to become calm"}}
+   ],
+   "explain": {"vi": "Chữ samatha có gốc từ động từ sammati (lắng xuống, yên đi), là danh từ trừu tượng.", "en": "The word samatha comes from the verb sammati (to become calm) and is an abstract noun."}
+  },
+  "tanha": {
+   "parts": [
+    {"text": "√tas", "role": "root", "gloss": {"vi": "khát", "en": "to thirst"}},
+    {"text": "ṇhā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}},
+    {"text": "ā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ giống cái", "en": "a suffix forming a feminine noun"}}
+   ],
+   "explain": {"vi": "Chữ taṇhā gồm căn từ tas, hậu tố -ṇhā và hậu tố -ā. DPD giải là “khát”.", "en": "The word taṇhā is made of the root tas, the suffix -ṇhā and the suffix -ā. DPD glosses it as “thirst”."}
+  },
+  "viriya": {
+   "parts": [
+    {"text": "√vīr", "role": "root", "gloss": {"vi": "anh dũng", "en": "hero"}},
+    {"text": "iya", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
+   ],
+   "explain": {"vi": "Chữ viriya gồm căn từ vīr và hậu tố -iya. DPD giải là “dạng của sự anh dũng”.", "en": "The word viriya is made of the root vīr and the suffix -iya. DPD glosses it as “the manner of a hero”."}
+  },
   "arati": {
    "parts": [
     {"text": "na", "role": "prefix", "gloss": {"vi": "không, phủ định", "en": "not, negation"}},
