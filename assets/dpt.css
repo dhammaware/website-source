@@ -533,3 +533,37 @@ main.read>div[data-nums=off][data-view=read] .para .n,main.read>div[data-nums=of
 /* Thẻ Chỉ Việt trên màn hình hẹp: số đoạn nằm ở bản Việt (cột Pāli đã ẩn), để nút Số đoạn có tác dụng */
 .cols.only-vi>.para[lang="vi"] .n{display:block;visibility:visible}
 main.read>div[data-nums=off][data-view=read] .cols.only-vi>.para[lang="vi"] .n{display:none}
+
+/* Tính năng 2: nút Lưu PDF và bản in (Sư và Gemini duyệt thiết kế 16/12/2026) */
+.pdf-wrap{position:relative;display:flex;align-items:center;gap:4px}
+.pdf-btn{font:500 .84rem var(--ui);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);color:var(--ink);cursor:pointer}
+.pdf-btn.off{opacity:.5;cursor:not-allowed}
+.pdf-menu{position:absolute;top:100%;left:0;z-index:6;min-width:250px;max-width:calc(100vw - 32px);display:none;flex-direction:column;gap:2px;padding:6px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.pdf-menu.on{display:flex}
+.pdf-menu button{font:500 .84rem var(--ui);text-align:left;padding:7px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.pdf-menu button:hover,.pdf-menu button:focus-visible{background:var(--soft,var(--surface))}
+.print-head,.print-foot{display:none}
+.c3t.acc{display:block}
+@media print{
+  html[data-print] header.top,html[data-print] aside.side,html[data-print] footer.foot,html[data-print] .dpt-bar,html[data-print] .pager,
+  html[data-print] .join-one,html[data-print] .flash,html[data-print] .dpt-stats,html[data-print] .join-row,html[data-print] .dpt-i,
+  html[data-print] .col-h,html[data-print] .ph,html[data-print] #gioi-thieu-trang,html[data-print] .legend,html[data-print] main.read h1.title,
+  html[data-print] main.read .title-sub,html[data-print] .langs-switch,html[data-print] .sd-link,html[data-print] .note-nigg,html[data-print] .notice,html[data-print] main.read p.src,html[data-print] .dw-hi,html[data-print] #dw-hi,html[data-print] .dw-hi-wrap{display:none!important}
+  html[data-print] body{background:#fff!important;color:#000!important}
+  html[data-print] .shell{display:block!important;max-width:none!important}
+  html[data-print] main.read{padding:0!important}
+  html[data-print] .print-head{display:flex!important;flex-direction:column;gap:2px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #999;font:400 11pt var(--ui)}
+  html[data-print] .print-head b{font-size:15pt}
+  html[data-print] .print-foot{display:block!important;margin-top:14px;padding-top:8px;border-top:1px solid #999;font:400 9pt/1.4 var(--ui);color:#333}
+  html[data-print] .print-foot p{margin:0}
+  html[data-print] .cols{display:grid!important;gap:0 18px!important;max-width:none!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  html[data-print=c3] .cols{grid-template-columns:minmax(0,1fr)!important}
+  html[data-print] .cols>.para{border:0!important;padding:0 0 6px!important;margin:0!important;color:#000!important;font-size:11pt!important;line-height:1.45!important;display:block!important}
+  html[data-print] .cols>.para[lang="vi"]{display:none!important}
+  html[data-print=c3] .cols>.para.pali{display:none!important}
+  html[data-print] .cols>.para .n{display:block!important;visibility:visible!important;font:500 8pt var(--ui);color:#555}
+  html[data-print=c13] .cols>.para.c3 .n{display:none!important}
+  html[data-print] .cols.three>.para.c3::before{content:none!important}
+  html[data-print] .cols>.para,html[data-print] .cols>.para *{background:none!important;box-shadow:none!important}
+  html[data-print] .c3t .fx,html[data-print] .c3t .fq{background:none!important;border:0!important;text-decoration:none!important;color:inherit!important}
+}
