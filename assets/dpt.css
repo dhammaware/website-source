@@ -524,3 +524,12 @@ main.read .src{color:var(--muted);font:.85rem/1.5 var(--ui);margin-top:18px}
 .join-one{font:.92rem/1.5 var(--ui);color:var(--muted);margin:14px 0 0}
 .join-one a{color:var(--brand)}
 @media (max-width:640px){.pager{flex-direction:column}.pager a:last-child{text-align:left}}
+/* Tính năng 1: nút Số đoạn (chỉ ở thẻ Chỉ Việt và Pāli – Việt) */
+.nums-wrap{display:none;align-items:center;gap:4px;margin-left:auto}
+main.read>div[data-view=read] .nums-wrap,main.read>div[data-view=pv] .nums-wrap{display:flex}
+.nums-btn{font:500 .84rem var(--ui);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface,transparent);color:var(--ink);cursor:pointer}
+.nums-btn[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}
+main.read>div[data-nums=off][data-view=read] .para .n,main.read>div[data-nums=off][data-view=pv] .para .n{display:none}
+/* Thẻ Chỉ Việt trên màn hình hẹp: số đoạn nằm ở bản Việt (cột Pāli đã ẩn), để nút Số đoạn có tác dụng */
+.cols.only-vi>.para[lang="vi"] .n{display:block;visibility:visible}
+main.read>div[data-nums=off][data-view=read] .cols.only-vi>.para[lang="vi"] .n{display:none}
