@@ -78,6 +78,41 @@ def rewrite(root):
     f.write_text(out, "utf-8")
     return counts
 
+
+# ---------- Trang mục lục từng bộ (/dpt/mn/, /dpt/sn/, /dpt/an/, /dpt/kn/) ----------
+TIP_SUB_VI = "Mục lục của bộ này liệt kê các bài kinh có bản Pāli và bản dịch Hòa thượng Thích Minh Châu, đã được máy ghép đoạn. Bản ghép bằng máy nên còn sai sót; mỗi bài ghi rõ đoạn nào đã rà và đoạn nào còn cần xem."
+TIP_SUB_EN = "This index lists the discourses of this collection that have a Pāli text and Venerable Thích Minh Châu's Vietnamese translation, aligned by paragraph by machine. Because the alignment is done by machine it may contain errors; each discourse shows which paragraphs have been reviewed and which still need a look."
+TR_EN = {"bản dịch Hòa thượng Thích Minh Châu": "translation by Venerable Thích Minh Châu"}
+EN_OF = {vi: en for _k, _a, vi, en, _pl in SETS}
+
+def sub_head(cvi, cpl, n, trs):
+    """Đầu trang mục lục một bộ: tiêu đề hai ngôn ngữ, MỘT dòng phụ đề kèm (i); không còn khung lời dẫn cũ."""
+    en = EN_OF.get(cvi, cvi)
+    tr_en = TR_EN.get(trs, trs)
+    tip = (f'<span class="dpt-i" tabindex="0" role="button" aria-label="Giải thích / Help">i<span class="dpt-tip">'
+           f'<span lang="vi">{esc(TIP_SUB_VI)}</span><span lang="en">{esc(TIP_SUB_EN)}</span></span></span>')
+    return ('<main class="read"><div class="idx">\n'
+            + bi("h1", f"{esc(cvi)} · {esc(cpl)}", f"{esc(en)} · {esc(cpl)}", "title") + "\n"
+            + f'<p class="title-sub" data-n="{n}" data-tr="{esc(trs)}"><span lang="vi">{fmt(n, ".")} bài có bản Việt · {esc(trs)}. Chọn một bài để đọc song song Pāli và Việt.</span>'
+              f'<span lang="en">{fmt(n, ",")} suttas with a Vietnamese text · {esc(tr_en)}. Choose a discourse to read the Pāli and Vietnamese side by side.</span> {tip}</p>')
+
+def rewrite_sub(root, k):
+    """Viết lại phần đầu của /dpt/<k>/index.html (chạy lại cho kết quả giống hệt); danh sách bài giữ nguyên."""
+    f = pathlib.Path(root) / "dpt" / k / "index.html"
+    h = f.read_text("utf-8")
+    cvi, _en, pl = next((vi, en, pl) for kk, _a, vi, en, pl in SETS if kk == k)
+    m = re.search(r'<p class="title-sub" data-n="(\d+)" data-tr="([^"]*)">', h)
+    if m: n, trs = int(m.group(1)), html.unescape(m.group(2))
+    else:
+        m = re.search(r'<p class="title-sub">(\d+) bài có bản Việt · (.*?)\. Chọn', h); n, trs = int(m.group(1)), html.unescape(m.group(2))
+    i = h.index('<main class="read">')
+    # phần đầu kết thúc ở chỗ bắt đầu danh sách: thẻ <h3 class="toc-h3"> hoặc <ol class="toc"> đầu tiên sau tiêu đề
+    j = min(x for x in (h.find('<h3 class="toc-h3"', i), h.find('<ol class="toc"', i)) if x >= 0)
+    out = h[:i] + sub_head(cvi, pl, n, trs) + "\n" + h[j:]
+    f.write_text(out, "utf-8")
+    return n
+
 if __name__ == "__main__":
     root = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent.parent
     print(rewrite(root))
+    for _k in ("mn", "sn", "an", "kn"): print(_k, rewrite_sub(root, _k))

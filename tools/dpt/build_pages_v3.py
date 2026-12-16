@@ -304,12 +304,13 @@ def toc_list(n, depth=0):
     return (f'<h3 class="toc-h3" id="{esc(uid)}">{esc(label(uid))}</h3>\n' if depth else '') + inner
 
 def coll_page(k):
+    """Mục lục một bộ (PR-4b, Sư và Gemini duyệt 16/12/2026): đầu trang do index_sets.sub_head dựng, không còn INDEX_INTRO."""
+    import index_sets
     _, _, cvi, cpl, cab, _ = coll_of(k); n = len(ORDER[k])
-    trs = sorted({SRCMAN[u]["translator_vi"] for u in ORDER[k]})
+    trs = ", ".join(sorted({SRCMAN[u]["translator_vi"] for u in ORDER[k]}))
     body = (head(f"{cvi} · {cpl} · Mục lục · DhammaPāṭha", f"/dpt/{k}/") + topbar([(cvi, None)]) +
-            '\n<div class="shell">\n' + sidebar(None, k) + '\n\n<main class="read"><div>\n'
-            f'<h1 class="title">{esc(cvi)} · {esc(cpl)}</h1>\n<p class="title-sub">{n} bài có bản Việt · {esc(", ".join(trs))}. Chọn một bài để đọc song song Pāli và Việt.</p>\n'
-            + INDEX_INTRO + '\n' + toc_list(TREES[k]) + '\n</div></main>\n</div>\n\n' + FOOT)
+            '\n<div class="shell">\n' + sidebar(None, k) + '\n\n' + index_sets.sub_head(cvi, cpl, n, trs) + '\n'
+            + toc_list(TREES[k]) + '\n</div></main>\n</div>\n\n' + FOOT)
     os.makedirs(os.path.join(WEB, "dpt", k), exist_ok=True)
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
