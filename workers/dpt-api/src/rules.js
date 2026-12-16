@@ -21,6 +21,7 @@ export const LIMITS = {
   inviteReleaseKept: 30,            // người được mời có 30 việc được giữ thì trả lại một suất mời
   newWindow: 10, newKept: 8,        // người mới: trong 10 hàng được xem gần nhất giữ từ 8 thì hết giai đoạn mới
   newPendingMax: 10,                // người mới: tối đa 10 hàng đang chờ xem
+  recheckPercent: 10,               // xem lại lượt hai: 10% bản sửa đã chấp nhận được giữ lại cho người kiểm thứ hai
   newDoubtEvery: 3,                 // người mới: cứ 3 hàng thì 1 hàng máy còn nghi (thường phải sửa)
   pauseWindow: 20, pauseBelow: 0.6, // 20 việc gần nhất được giữ dưới 60% thì trở lại giai đoạn mới
   sameIpSignupsPerDay: 3,           // từ 3 tài khoản mới cùng một IP trong một ngày thì báo
@@ -104,6 +105,10 @@ export function newcomerState(recent) {
   const kept = w.filter(Boolean).length;
   return { seen: w.length, kept, done: w.length >= LIMITS.newWindow && kept >= LIMITS.newKept };
 }
+
+// Chọn ngẫu nhiên bản sửa đã chấp nhận để người kiểm thứ hai xem lại. `r` là số ngẫu nhiên [0,1) do nơi gọi cấp
+// (máy chủ dùng crypto, kiểm thử đưa số cố định); người kiểm không đoán trước được bản nào bị chọn.
+export function pickRecheck(r, percent = LIMITS.recheckPercent) { return r * 100 < percent; }
 
 // ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
 export const KIEU_LECH = ['tren', 'duoi', 'thieu_viet', 'thieu_pali', 'cat_sai', 'khac'];

@@ -92,6 +92,7 @@
         skip: 'Không chắc thì quý vị để hàng này lại cho người khác. Không bị tính là sai.',
         wait: 'Khi người kiểm xem xong, trang lại đưa hàng mới. Quý vị không cần làm gì thêm; lúc khác ghé lại cũng được.',
         newc: 'Người này đang ở giai đoạn mới. Số đầu là số hàng được giữ trong 10 hàng được xem gần nhất; giữ từ 8 thì máy tự kết thúc giai đoạn này. Chưa đạt thì không khoá, Quản trị được báo một lần để quyết. Trong giai đoạn này chưa trao được quyền kiểm bài hay duyệt từ điển.',
+        recheck: 'Bản này đã được một người kiểm nhận. Một số bản được chọn ngẫu nhiên để người kiểm thứ hai xem lại trước khi vào bản kinh công khai. Xét như mọi bản khác.',
         newrev: 'Người gửi mới tham gia, nên máy đưa bản này lên trước để họ đỡ phải chờ. Xét như mọi bản khác.',
         cur: 'Chọn một bài thì máy đưa lần lượt từng hàng của bài ấy, từ trên xuống. Máy chủ nhớ bài đang làm: hôm sau hay đổi máy, vào lại vẫn tiếp tục đúng chỗ. Thanh tiến độ tính cả hàng người khác đã làm trong bài.',
         today: 'Số hàng quý vị gửi hôm nay. Người mới có mức trần mỗi ngày.', kept: 'Số bản đã được người kiểm giữ lại.', pending: 'Số bản đang chờ người kiểm lượt hai.',
@@ -152,7 +153,7 @@
       welcome_msg: 'Mời quý vị làm quen với ba hàng mẫu dưới đây. Không chấm điểm, không giới hạn số lần; bấm nhầm thì máy chỉ lại đúng chỗ.',
       wait_again: 'Quý vị đang có 10 hàng chờ xem. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
       wait_msg: 'Quý vị đã gửi 10 hàng đầu tiên. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
-      newc: (k, n) => `mới: ${k}/10 (đã xem ${n})`, newc_tag: 'người mới',
+      newc: (k, n) => `mới: ${k}/10 (đã xem ${n})`, newc_tag: 'người mới', recheck_tag: 'xem lại lượt hai',
       logged: 'Đã đăng nhập.', thanks: 'Đã gửi. Xin cảm ơn.',
       err: {
         token_expired: 'Liên kết này đã dùng hoặc đã hết hạn. Xin quý vị yêu cầu một liên kết mới.', invite_invalid: 'Lời mời này đã dùng hoặc đã hết hạn. Quý vị có thể tự đăng ký ngay ở trang này.',
@@ -257,6 +258,7 @@
         skip: 'Not sure? Leave this row for someone else. It does not count as wrong.',
         wait: 'Once a reviewer has looked, the page offers new rows again. There is nothing else to do; you are welcome to come back later.',
         newc: 'This person is still new. The first number is how many of the latest 10 reviewed rows were kept; from 8 the machine ends this stage by itself. Below that nobody is locked; the administrators are told once and decide. Checking or dictionary rights cannot be given during this stage.',
+        recheck: 'Another reviewer has accepted this one. A few are chosen at random for a second reviewer before they reach the public text. Judge it like any other.',
         newrev: 'The sender has joined recently, so the machine shows this first to shorten their wait. Judge it like any other.',
         cur: 'Choose a sutta and the machine gives you its rows one by one, from the top. The server remembers it: tomorrow or on another device you continue from the same place. The bar counts rows done by others too.',
         today: 'Rows you sent today. New contributors have a daily limit.', kept: 'Rows a checker has kept.', pending: 'Rows waiting for a second check.',
@@ -317,7 +319,7 @@
       welcome_msg: 'Here are three sample rows to help you settle in. There is no score and no limit; if a tap misses, the machine points to the place.',
       wait_again: 'You have 10 rows waiting to be looked over. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
       wait_msg: 'You have sent your first 10 rows. A reviewer will look them over, to keep a steady rhythm together, and then new rows will open. Thank you for the time you have given.',
-      newc: (k, n) => `new: ${k}/10 (${n} seen)`, newc_tag: 'new contributor',
+      newc: (k, n) => `new: ${k}/10 (${n} seen)`, newc_tag: 'new contributor', recheck_tag: 'second look',
       logged: 'Signed in.', thanks: 'Sent. Thank you.',
       err: {
         token_expired: 'This link was used or has expired. Please request a new one.', invite_invalid: 'This invitation was used or has expired. You can sign up on this page.',
@@ -1458,6 +1460,7 @@
       if (!currentReview) return show('rev-empty');
       fillPair('r', currentReview.task);
       show('r-new', !!currentReview.newcomer);
+      show('r-re', !!currentReview.recheck);
       setText($('r-decision'), L().dec[currentReview.decision]);
       show('r-proposal-wrap', !!currentReview.proposal); reviewProposal($('r-proposal'), currentReview.task.vi, currentReview.proposal, currentReview.task.pali);
       show('r-note-wrap', !!currentReview.note); setText($('r-note'), currentReview.note);

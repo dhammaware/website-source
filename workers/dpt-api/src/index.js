@@ -12,7 +12,7 @@ import {
 import { checkDomain, domainTakesMail } from './email-mien.js';
 import {
   LIMITS, dailyCap, vnDayStart, vnDayKey, checkDisplayName, checkEmail, k16, shouldPause,
-  canInvite, selfSignupOpen, canReview, newcomerState, DAY_MS, checkMisalign, parsePage, GHEP_LOI_DAY,
+  canInvite, selfSignupOpen, canReview, newcomerState, pickRecheck, DAY_MS, checkMisalign, parsePage, GHEP_LOI_DAY,
 } from './rules.js';
 import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
@@ -981,14 +981,20 @@ async function adminGhepLoiXet(env, me, taskId, body, now) {
 
 async function nextReview(env, me) {
   if (!canReview(me.role, me.newcomer)) return fail(403, 'reviewer_only');
+  const view = (s, recheck) => json({ ok: true, review: {
+    id: s.id, decision: s.decision, proposal: s.proposal, note: s.note, newcomer: !!s.newcomer, recheck,
+    task: { sutta: s.sutta, row_no: s.row_no, row: s.row_label, kind: s.kind, pali: s.pali, vi: s.vi, note: s.machine_note } } });
+  // Bản xem lại lượt hai đi trước (chỉ khoảng 10% hàng, và bản công khai đang chờ chúng): người kiểm khác với người gửi và người đã chấp nhận.
+  const r = await env.DB.prepare(
+    `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, 0 AS newcomer
+       FROM rechecks r JOIN submissions s ON s.id = r.submission_id JOIN tasks t ON t.id = s.task_id
+      WHERE r.status = 'cho' AND s.volunteer_id != ? AND r.first_reviewer_id != ? ORDER BY r.created_at LIMIT 1`).bind(me.id, me.id).first();
+  if (r) return view(r, true);
   const s = await env.DB.prepare(
     `SELECT s.id, s.decision, s.proposal, s.note, s.created_at, t.sutta, t.row_no, t.row_label, t.kind, t.pali, t.vi, t.machine_note, v.newcomer
        FROM submissions s JOIN tasks t ON t.id = s.task_id JOIN volunteers v ON v.id = s.volunteer_id
       WHERE s.status = 'pending' AND s.volunteer_id != ? ORDER BY v.newcomer DESC, s.created_at LIMIT 1`).bind(me.id).first();
-  if (!s) return json({ ok: true, review: null });
-  return json({ ok: true, review: {
-    id: s.id, decision: s.decision, proposal: s.proposal, note: s.note, newcomer: !!s.newcomer,
-    task: { sutta: s.sutta, row_no: s.row_no, row: s.row_label, kind: s.kind, pali: s.pali, vi: s.vi, note: s.machine_note } } });
+  return s ? view(s, false) : json({ ok: true, review: null });
 }
 
 async function decideReview(env, me, id, body, now) {
@@ -1000,21 +1006,68 @@ async function decideReview(env, me, id, body, now) {
     `UPDATE submissions SET status = ?, reviewer_id = ?, review_note = ?, reviewed_at = ?
       WHERE id = ? AND status = 'pending' AND volunteer_id != ? RETURNING *`)
     .bind(result === 'accept' ? 'accepted' : 'returned', me.id, note, now, id, me.id).first();
-  if (!s) return fail(409, 'already_decided');
+  if (!s) return decideRecheck(env, me, id, result, note, now);
   const t = await env.DB.prepare('SELECT * FROM tasks WHERE id = ?').bind(s.task_id).first();
   if (result === 'accept') {
-    const by = await env.DB.prepare('SELECT display_name FROM volunteers WHERE id = ?').bind(s.volunteer_id).first();
-    await env.DB.batch([
-      env.DB.prepare("UPDATE tasks SET status = 'done', updated_at = ? WHERE id = ?").bind(now, t.id),
-      env.DB.prepare(
-        `INSERT INTO corrections (submission_id, sutta, row_no, row_label, kind, decision, old_text, new_text, note, by_name, accepted_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .bind(s.id, t.sutta, t.row_no, t.row_label, t.kind, s.decision, null, s.proposal, s.note,
-          by.display_name, now),
-    ]);
+    // Mẫu xem lại: khoảng 10% hàng được nhận chưa vào bản công khai, chờ người kiểm thứ hai.
+    // Máy thử (DEV_MODE) không bốc thăm: chỉ test_recheck mới ép được, để kiểm thử không chập chờn.
+    const again = env.DEV_MODE === '1' ? body.test_recheck === true : pickRecheck(randomUnit());
+    if (again) {
+      await env.DB.batch([
+        env.DB.prepare("UPDATE tasks SET status = 'done', updated_at = ? WHERE id = ?").bind(now, t.id),
+        env.DB.prepare(
+          "INSERT INTO rechecks (submission_id, first_reviewer_id, status, created_at) VALUES (?, ?, 'cho', ?)")
+          .bind(s.id, me.id, now),
+      ]);
+    } else {
+      await insertCorrection(env, s, t, now);
+    }
   } else {
     // "Hoàn lại": đưa việc về hàng chờ, lịch sử giữ nguyên, không xoá.
     await env.DB.prepare("UPDATE tasks SET status = 'open', updated_at = ? WHERE id = ? AND status = 'submitted'").bind(now, t.id).run();
+  }
+  await checkAccuracy(env, s.volunteer_id, now);
+  return json({ ok: true });
+}
+
+function randomUnit() {
+  const a = new Uint32Array(1);
+  crypto.getRandomValues(a);
+  return a[0] / 4294967296;
+}
+
+// Ghi đính chính công khai (tên hiển thị người rà, không email).
+async function insertCorrection(env, s, t, now) {
+  const by = await env.DB.prepare('SELECT display_name FROM volunteers WHERE id = ?').bind(s.volunteer_id).first();
+  await env.DB.batch([
+    env.DB.prepare("UPDATE tasks SET status = 'done', updated_at = ? WHERE id = ?").bind(now, t.id),
+    env.DB.prepare(
+      `INSERT INTO corrections (submission_id, sutta, row_no, row_label, kind, decision, old_text, new_text, note, by_name, accepted_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(s.id, t.sutta, t.row_no, t.row_label, t.kind, s.decision, null, s.proposal, s.note,
+        by.display_name, now),
+  ]);
+}
+
+// Lượt hai: người kiểm khác (không phải người gửi, không phải người kiểm lượt một) xét hàng đã được nhận.
+async function decideRecheck(env, me, id, result, note, now) {
+  const r = await env.DB.prepare(
+    `UPDATE rechecks SET status = ?, second_reviewer_id = ?, note = ?, decided_at = ?
+      WHERE submission_id = ? AND status = 'cho' AND first_reviewer_id != ?
+        AND submission_id IN (SELECT id FROM submissions WHERE volunteer_id != ?) RETURNING *`)
+    .bind(result === 'accept' ? 'giu' : 'tra', me.id, note, now, id, me.id, me.id).first();
+  if (!r) return fail(409, 'already_decided');
+  const s = await env.DB.prepare('SELECT * FROM submissions WHERE id = ?').bind(id).first();
+  const t = await env.DB.prepare('SELECT * FROM tasks WHERE id = ?').bind(s.task_id).first();
+  if (result === 'accept') {
+    await insertCorrection(env, s, t, now);
+  } else {
+    await env.DB.batch([
+      env.DB.prepare("UPDATE submissions SET status = 'returned', review_note = ?, reviewed_at = ? WHERE id = ?").bind(note, now, s.id),
+      env.DB.prepare("UPDATE tasks SET status = 'open', updated_at = ? WHERE id = ?").bind(now, t.id),
+      env.DB.prepare("INSERT INTO flags (volunteer_id, kind, detail, created_at) VALUES (?, 'recheck_reverted', ?, ?)")
+        .bind(s.volunteer_id, 'Hàng đã nhận ở lượt một bị người kiểm lượt hai hoàn lại.', now),
+    ]);
   }
   await checkAccuracy(env, s.volunteer_id, now);
   return json({ ok: true });

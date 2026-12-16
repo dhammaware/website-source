@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dailyCap, checkDisplayName, checkEmail, k16, shouldPause, canInvite, selfSignupOpen, canReview, newcomerState, vnDayStart, DAY_MS } from '../src/rules.js';
+import { dailyCap, checkDisplayName, checkEmail, k16, shouldPause, canInvite, selfSignupOpen, canReview, newcomerState, pickRecheck, vnDayStart, DAY_MS } from '../src/rules.js';
 
 test('trần mỗi ngày 20 → 50 → không giới hạn', () => {
   assert.equal(dailyCap(0), 20); assert.equal(dailyCap(29), 20);
@@ -70,4 +70,11 @@ test('người ở giai đoạn mới chưa được kiểm bài', () => {
 test('ngày theo giờ Việt Nam', () => {
   const t = Date.UTC(2026, 10, 29, 18, 0);            // 01:00 ngày 30/11 giờ VN
   assert.equal(new Date(vnDayStart(t)).toISOString(), '2026-11-29T17:00:00.000Z');
+});
+
+test('mẫu xem lại lượt hai: khoảng 10%', () => {
+  assert.equal(pickRecheck(0), true);
+  assert.equal(pickRecheck(0.099), true);
+  assert.equal(pickRecheck(0.1), false);
+  assert.equal(pickRecheck(0.99), false);
 });
