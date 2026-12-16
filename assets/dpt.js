@@ -243,6 +243,24 @@
   });
   var box = document.getElementById("gioi-thieu-trang");
   if (!box) return;
+  // Tên ba cột trong lời dẫn tĩnh khớp với tiêu đề cột mới (không cần dựng lại trang).
+  (function () {
+    function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+    var hs = box.querySelectorAll(".intro-card h3"), names = ["Pāli", "Bản dịch gốc", "Bản rà soát"];
+    for (var q = 0; q < hs.length && q < 3; q++) if (hs[q].firstChild && hs[q].firstChild.nodeType === 3) hs[q].firstChild.nodeValue = names[q];
+    var ps = box.querySelectorAll(".intro-card p[lang=en]");
+    if (ps[1]) ps[1].textContent = "Venerable Thích Minh Châu's translation, as published, untouched.";
+    var pv = box.querySelectorAll(".intro-card p[lang=vi]");
+    if (pv[1]) pv[1].textContent = "Bản dịch của Hòa thượng Thích Minh Châu, đúng như nguồn, chưa ai chạm vào.";
+    var h3 = box.querySelectorAll(".intro-card h3"), en = ["Pāli", "Original translation", "Reviewed text"];
+    // Tên tiếng Anh: thêm span lang=en cạnh tên Việt để CSS chọn theo ngôn ngữ giao diện.
+    for (var r = 0; r < h3.length && r < 3; r++) if (h3[r].firstChild && h3[r].firstChild.nodeType === 3 && r > 0) {
+      var vi = mk("span", null, names[r]); vi.setAttribute("lang", "vi");
+      var e2 = mk("span", null, en[r]); e2.setAttribute("lang", "en");
+      var wrap = mk("span", "bi"); wrap.appendChild(vi); wrap.appendChild(e2);
+      h3[r].replaceChild(wrap, h3[r].firstChild);
+    }
+  })();
   box.removeAttribute("open");   // mặc định thu gọn (thẻ Rà soát đã có chú giải ngắn); người đọc mở thì trình duyệt nhớ
   try { if (localStorage.getItem(KEY) === "open") box.setAttribute("open", ""); } catch (err) {}
   box.addEventListener("toggle", function () {
