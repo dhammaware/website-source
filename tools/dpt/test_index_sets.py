@@ -32,6 +32,16 @@ def main():
         assert real[i:j] == ix.render(c, dn), "dpt/index.html lệch với index_sets.render"
         assert sum(c.values()) == 3398, sum(c.values())   # đủ 3.398 bài
         assert len(re.findall(r'href="/dpt/dn\d+/"', real)) == c["dn"]
+    # trang mục lục từng bộ: viết lại ra đúng dạng, chạy lại giống hệt, danh sách bài còn nguyên
+    for k, total in (("mn", 152), ("sn", 1805), ("an", 1395), ("kn", 12)):
+        pg = (ROOT / "dpt" / k / "index.html").read_text("utf-8")
+        if 'class="idx"' not in pg: continue
+        assert "gioi-thieu-muc-luc" not in pg and pg.count("dpt-i") == 1, k
+        n = int(re.search(r'<p class="title-sub" data-n="(\d+)"', pg).group(1)); assert n == total, (k, n)
+        assert len(re.findall(r'<li><a href="/dpt/', pg)) >= (total if k != "kn" else 12), k
+        i = pg.index('<main class="read">'); j = pg.index('<h3 class="toc-h3"', i) if k != "kn" or True else 0
+        m = re.search(r'data-tr="([^"]*)"', pg); import html as _h
+        assert pg[i:j].rstrip() == ix.sub_head({"mn": "Trung Bộ", "sn": "Tương Ưng Bộ", "an": "Tăng Chi Bộ", "kn": "Tiểu Bộ"}[k], next(p for kk, _a, _v, _e, p in ix.SETS if kk == k), n, _h.unescape(m.group(1))).rstrip(), k
     print("OK")
 
 if __name__ == "__main__":

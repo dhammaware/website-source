@@ -88,7 +88,7 @@
   }
   var sub = main.querySelector(".title-sub") || main.querySelector(".title");
   var h1 = main.querySelector("h1.title");
-  if (h1 && !main.querySelector(".idx-sets")) h1.appendChild(info("Trang đặt bản Pāli cạnh bản dịch của Hòa thượng Thích Minh Châu. Máy rà chữ trước, người góp sức xem lại. Lời dịch được giữ nguyên.",
+  if (h1 && !main.classList.contains("idx")) h1.appendChild(info("Trang đặt bản Pāli cạnh bản dịch của Hòa thượng Thích Minh Châu. Máy rà chữ trước, người góp sức xem lại. Lời dịch được giữ nguyên.",
     "This page sets the Pāli beside Venerable Thích Minh Châu's Vietnamese translation. A machine checks the spelling first, then volunteers review it. The translation itself is kept as it is."));
 
   // 1. Ghi chú đầu trang
@@ -307,22 +307,7 @@
     if (window.requestIdleCallback) requestIdleCallback(loadReviewed); else setTimeout(loadReviewed, 1200);
   }
 
-  // 3. Mục lục: thẻ năm bộ
-  var m = location.pathname.match(/^\/dpt\/(?:(mn|sn|an|kn)\/)?$/);
-  if (m && !cols && window.fetch && !main.querySelector(".idx-sets")) {   // mục lục /dpt/ mới đã có năm hàng <details> trong HTML
-    fetch("/dpt/stats.json").then(function (r) { return r.json(); }).then(function (d) {
-      var nik = el("nav", "nik"); nik.setAttribute("aria-label", "Năm bộ Nikāya");
-      (d.groups || []).forEach(function (g) {
-        var a = el("a", g.key === (m[1] || "dn") ? "on" : "");
-        a.href = g.key === "dn" ? "/dpt/#dn" : "/dpt/" + encodeURIComponent(g.key) + "/";  // Trường Bộ nằm ngay trên /dpt/
-        a.appendChild(el("b", null, g.vi)); a.appendChild(el("i", null, g.en));
-        a.appendChild(el("span", null, Number(g.n).toLocaleString("vi-VN") + " bài"));
-        nik.appendChild(a);
-      });
-      sub.insertAdjacentElement("afterend", nik);
-      var gp = el("p", "dpt-guide"); gp.appendChild(guideLink("", "Hướng dẫn sử dụng DhammaPāṭha, từng bước")); nik.insertAdjacentElement("beforebegin", gp);
-    }).catch(function () {});
-  }
+  // 3. (Đã bỏ ở PR-4, 16/12/2026) Thẻ năm bộ và liên kết Hướng dẫn dựng bằng JavaScript ở các trang mục lục: mục lục nay là HTML tĩnh gọn (index_sets.py).
 })();
 /* Xoay ngang điện thoại (05/12/2026): nạp sau khi ba cột đã dựng, không phải dựng lại trang kinh. */
 (function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261213c"; document.body.appendChild(s); })();
