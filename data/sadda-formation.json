@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 15 mục đầu (5 mục thử và đợt 1) đã được duyệt 16/12/2026; đợt 2 (10 mục tiếp theo) chờ duyệt.",
+ "_comment": "Cấu tạo có cấu trúc của mục từ (Lớp 1), tệp riêng để không sửa mục đã duyệt. Sư duyệt lời 16/12/2026. Nguồn: DPD, chỉ tách lại chuỗi `formation` đã có; mỗi `text` phải có trong chuỗi ấy (kiểm bằng tools/test_formation_data.py). Câu giải thích vượt ra ngoài chuỗi DPD (vai trò hậu tố, tiền tố, nghĩa căn từ) đánh dấu `needs_check` cho tới khi Sư duyệt chữ; 25 mục đầu (5 mục thử, đợt 1 và đợt 2) đã được duyệt 16/12/2026.",
  "roles": ["root", "prefix", "suffix", "word"],
  "entries": {
   "attukkamsana": {
@@ -45,10 +45,10 @@
   },
   "samadhi-1": {
    "parts": [
-    {"text": "saṃ", "role": "prefix", "gloss": {"vi": "cùng, với", "en": "together, with"}, "needs_check": true},
-    {"text": "ā", "role": "prefix", "gloss": {"vi": "hướng tới", "en": "towards"}, "needs_check": true},
+    {"text": "saṃ", "role": "prefix", "gloss": {"vi": "cùng, với", "en": "together, with"}},
+    {"text": "ā", "role": "prefix", "gloss": {"vi": "hướng tới", "en": "towards"}},
     {"text": "√dhā", "role": "root", "gloss": {"vi": "đặt", "en": "to place"}},
-    {"text": "i", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "i", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ samādhi gồm tiền tố saṃ-, tiền tố ā-, căn từ dhā và hậu tố -i. DPD giải là “đặt, an lập cùng một chỗ”.", "en": "The word samādhi is made of the prefixes saṃ- and ā-, the root dhā and the suffix -i. DPD glosses it as “placing together”."}
   },
@@ -61,15 +61,15 @@
   "tanha": {
    "parts": [
     {"text": "√tas", "role": "root", "gloss": {"vi": "khát", "en": "to thirst"}},
-    {"text": "ṇhā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true},
+    {"text": "ṇhā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}},
     {"text": "ā", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ giống cái", "en": "a suffix forming a feminine noun"}}
    ],
    "explain": {"vi": "Chữ taṇhā gồm căn từ tas, hậu tố -ṇhā và hậu tố -ā. DPD giải là “khát”.", "en": "The word taṇhā is made of the root tas, the suffix -ṇhā and the suffix -ā. DPD glosses it as “thirst”."}
   },
   "viriya": {
    "parts": [
-    {"text": "√vīr", "role": "root", "gloss": {"vi": "anh dũng", "en": "hero"}, "needs_check": true},
-    {"text": "iya", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}, "needs_check": true}
+    {"text": "√vīr", "role": "root", "gloss": {"vi": "anh dũng", "en": "hero"}},
+    {"text": "iya", "role": "suffix", "gloss": {"vi": "hậu tố tạo danh từ từ căn từ", "en": "a suffix forming a noun from the root"}}
    ],
    "explain": {"vi": "Chữ viriya gồm căn từ vīr và hậu tố -iya. DPD giải là “dạng của sự anh dũng”.", "en": "The word viriya is made of the root vīr and the suffix -iya. DPD glosses it as “the manner of a hero”."}
   },
