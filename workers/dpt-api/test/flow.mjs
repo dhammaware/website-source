@@ -476,6 +476,30 @@ async function phaseA() {
   const adminMe = await call('/me', { method: 'GET', cookie: admin });
   assert.equal(adminMe.data.user.can_invite, true); ok('Quản trị không bị dừng quyền mời');
 
+  // Mẫu xem lại lượt hai: hàng được nhận ở lượt một chưa vào bản công khai cho tới khi người kiểm thứ hai giữ lại.
+  let before = (await call('/corrections?after=0', { method: 'GET', origin: null })).data.items.length;
+  for (const verdict of ['accept', 'return']) {
+    const tk = await call('/tasks/next', { cookie: admin });
+    assert.ok(tk.data.task, 'còn hàng để thử xem lại');
+    await call(`/tasks/${tk.data.task.id}/submit`, { cookie: admin, body: { decision: 'keep' } });
+    const first = await call('/reviews/next', { cookie: reviewer });
+    assert.ok(first.data.review && !first.data.review.recheck);
+    const forced = await call(`/reviews/${first.data.review.id}`, { cookie: reviewer, body: { result: 'accept', test_recheck: true } });
+    assert.equal(forced.status, 200);
+    const mid = await call('/corrections?after=0', { method: 'GET', origin: null });
+    assert.equal(mid.data.items.length, before, 'chưa công khai khi chưa qua lượt hai');
+    assert.notEqual((await call('/reviews/next', { cookie: reviewer })).data.review?.id, first.data.review.id, 'người kiểm lượt một không tự xem lại');
+    assert.notEqual((await call('/reviews/next', { cookie: admin })).data.review?.id, first.data.review.id, 'người gửi không tự xem lại');
+    const second = await call('/reviews/next', { cookie: admin2 });
+    assert.equal(second.data.review.recheck, true); assert.equal(second.data.review.id, first.data.review.id);
+    assert.equal((await call(`/reviews/${second.data.review.id}`, { cookie: reviewer, body: { result: verdict } })).data.error, 'already_decided');
+    assert.equal((await call(`/reviews/${second.data.review.id}`, { cookie: admin2, body: { result: verdict } })).status, 200);
+    const after = await call('/corrections?after=0', { method: 'GET', origin: null });
+    assert.equal(after.data.items.length, before + (verdict === 'accept' ? 1 : 0));
+    before = after.data.items.length;
+    ok(verdict === 'accept' ? 'xem lại lượt hai: giữ lại thì mới vào bản công khai' : 'xem lại lượt hai: hoàn lại thì không công khai, việc về hàng chờ');
+  }
+
   // Nút "Có giúp ích không?": không cần đăng nhập, chỉ đếm, chặn trang lạ và trang khác gọi vào.
   assert.equal((await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' } })).status, 200);
   await call('/helpful', { body: { page: '/dpt/dn1/', vote: 'yes' } });

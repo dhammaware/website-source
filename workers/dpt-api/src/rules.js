@@ -21,6 +21,7 @@ export const LIMITS = {
   inviteReleaseKept: 30,            // người được mời có 30 việc được giữ thì trả lại một suất mời
   newWindow: 10, newKept: 8,        // người mới: trong 10 hàng được xem gần nhất giữ từ 8 thì hết giai đoạn mới
   newPendingMax: 10,                // người mới: tối đa 10 hàng đang chờ xem
+  recheckPercent: 10,               // xem lại lượt hai: 10% bản sửa đã chấp nhận được giữ lại cho người kiểm thứ hai
   newPendingMin: 5,                 // trần thu hẹp khi tỷ lệ giữ lại thấp (xem newPendingLimit)
   newThrottleWindow: 5, newThrottleBelow: 0.6, // 5 hàng được xem gần nhất giữ dưới 60% thì hạ trần xuống newPendingMin
   newDoubtEvery: 3,                 // người mới: cứ 3 hàng thì 1 hàng máy còn nghi (thường phải sửa)
@@ -107,6 +108,9 @@ export function newcomerState(recent) {
   return { seen: w.length, kept, done: w.length >= LIMITS.newWindow && kept >= LIMITS.newKept };
 }
 
+// Chọn ngẫu nhiên bản sửa đã chấp nhận để người kiểm thứ hai xem lại. `r` là số ngẫu nhiên [0,1) do nơi gọi cấp
+// (máy chủ dùng crypto, kiểm thử đưa số cố định); người kiểm không đoán trước được bản nào bị chọn.
+export function pickRecheck(r, percent = LIMITS.recheckPercent) { return r * 100 < percent; }
 // Trần hàng chờ của người mới: bình thường 10; khi 5 hàng được xem gần nhất giữ dưới 60% (nghĩa là từ 3 hàng bị trả lại trở lên)
 // thì hạ còn 5, để người kiểm không bị ngập bởi bản sửa chưa chắc. Tự trở lại 10 khi tỷ lệ phục hồi. Chưa đủ 5 hàng được xem
 // thì giữ 10 (chưa có đủ dữ kiện). `recent` là kết quả đã xét từ lúc vào giai đoạn này, mới nhất trước (true = giữ).
