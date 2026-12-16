@@ -6,7 +6,7 @@
 name: sadda-validate
 on:
   pull_request:
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", "assets/search-normalize.js", "tools/search_normalize.py", "tools/test_search_normalize.py", "tools/test_build_sadda_index.py", "tools/test_render_decl.py", "tools/test_entry_tiers.py", "tools/test_saved_buttons.py", "tools/test_clusters_json.py", "tools/test_backup_box.py", "tools/test-sadda-backup.mjs", "tools/test-pali-phonetics.mjs", "tools/pali-phonetics-report.mjs", "assets/pali-phonetics.js", "assets/sadda-backup.js", "tools/test-sadda-list.mjs", "assets/sadda-list.js", "tools/test-sadda-saved.mjs", "assets/sadda-saved.js", "assets/sadda.css", "tools/test-search-normalize.mjs", "data/search-normalize-cases.json", "data/topic-clusters.json", "tools/validate_topic_clusters.py", "tools/test_topic_clusters.py", ".github/workflows/sadda-validate.yml"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "tools/test_sadda_link_report.py", "tools/build_sadda.py", "dpt/segments.json", "assets/search-normalize.js", "tools/search_normalize.py", "tools/test_search_normalize.py", "tools/test_build_sadda_index.py", "tools/test_render_decl.py", "tools/test_decl_fold.py", "tools/test_entry_tiers.py", "tools/test_saved_buttons.py", "tools/test_clusters_json.py", "tools/test_backup_box.py", "tools/test-sadda-backup.mjs", "tools/test-pali-phonetics.mjs", "tools/pali-phonetics-report.mjs", "assets/pali-phonetics.js", "assets/sadda-backup.js", "tools/test-sadda-list.mjs", "assets/sadda-list.js", "tools/test-sadda-saved.mjs", "assets/sadda-saved.js", "assets/sadda.css", "tools/test-search-normalize.mjs", "data/search-normalize-cases.json", "data/topic-clusters.json", "tools/validate_topic_clusters.py", "tools/test_topic_clusters.py", ".github/workflows/sadda-validate.yml"]
   push:
     branches: [main]
     paths: ["data/sadda/**", "data/sadda-shared-forms.json", "tools/validate_sadda.py", "tools/test_validate_sadda.py", "tools/sadda_link_report.py", "dpt/segments.json"]
@@ -36,6 +36,7 @@ jobs:
           python3 tools/test_search_normalize.py
           python3 tools/test_build_sadda_index.py
           python3 tools/test_render_decl.py
+          python3 tools/test_decl_fold.py
           python3 tools/test_entry_tiers.py
           python3 tools/test_saved_buttons.py
           python3 tools/test_clusters_json.py

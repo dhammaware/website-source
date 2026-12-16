@@ -40,3 +40,13 @@
     if (e.key === "Escape" && d.activeElement && d.activeElement.classList.contains("sd-b")) d.activeElement.blur();
   });
 })();
+
+/* Bảng biến cách trên trang mục từ (G1): mở sẵn; màn hình hẹp (≤640px) thì thu lại lúc tải trang để trang không quá dài.
+   Chỉ xét một lần khi tải, không theo dõi đổi kích thước. Tắt JavaScript thì các bảng vẫn mở. */
+(function () {
+  var d = document;
+  d.addEventListener("DOMContentLoaded", function () {
+    if (!window.matchMedia || !window.matchMedia("(max-width:640px)").matches) return;
+    Array.prototype.forEach.call(d.querySelectorAll("details.gdecl"), function (x) { x.removeAttribute("open"); });
+  });
+})();

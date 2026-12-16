@@ -271,3 +271,8 @@ html.js .sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sl .sd-tip{max-width:min(340px,calc(100vw - 96px))}
 .sl-grp .sd-tip{flex-basis:100%}
 .sl [hidden]{display:none!important}
+/* Bảng biến cách thu gọn được (G1): tiêu đề là dòng bấm được; (i) nằm ngay dưới tiêu đề khi mở. */
+details.gdecl{margin:14px 0 6px}
+details.gdecl>summary{cursor:pointer;font:600 1rem/1.4 Inter,system-ui,sans-serif;color:var(--head);padding:6px 0;min-height:32px}
+details.gdecl>summary:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+details.gdecl>.gtip{margin:2px 0 8px;font:400 .85rem Inter,system-ui,sans-serif;color:var(--muted)}
