@@ -87,3 +87,10 @@ Biến `PHASE` trong `wrangler.jsonc`:
 cd workers/dpt-api && npm install && npm test && bash test/run-local.sh A && bash test/run-local.sh D
 ```
 Chế độ thử (`DEV_MODE=1`) không gửi thư, không gọi Turnstile; link đăng nhập trả thẳng về trong câu trả lời. Máy chủ thật luôn để `DEV_MODE` là `"0"`.
+
+## Thư thông báo (Chính sách mục 4, áp dụng từ 20/12/2026)
+
+- Mã ở `src/notify.js`, chạy trong cron hằng ngày `NOTIFY_CRON` (01:20 giờ Việt Nam). Chỉ chạy khi `NOTIFY_FROM` (ngày, giờ Việt Nam) đã tới; để trống thì tắt hẳn.
+- Trước khi gộp: Sư chạy migration `0022_notify_mail.sql` trên D1 thật, rồi mới đẩy Worker. Đặt địa chỉ nhận thư vận hành bằng Secret: `npx wrangler secret put NOTIFY_TO` (một hay nhiều địa chỉ, cách nhau dấu phẩy). Không ghi địa chỉ ấy vào `wrangler.jsonc`.
+- Trần `NOTIFY_DAILY_CAP` (mặc định 100 thư mỗi ngày) chỉ tính thư thông báo; thư đăng nhập không qua bộ đếm này. Gói Brevo miễn phí ghi 300 thư mỗi ngày (kiểm lại ở bảng điều khiển Brevo trước khi bật).
+- Liên kết tắt: `GET /api/dpt/notify/off?t=…` chỉ hiện trang một nút; `POST` cùng địa chỉ mới tắt (cũng là đích của `List-Unsubscribe-Post`).
