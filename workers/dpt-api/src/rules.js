@@ -21,6 +21,8 @@ export const LIMITS = {
   inviteReleaseKept: 30,            // người được mời có 30 việc được giữ thì trả lại một suất mời
   newWindow: 10, newKept: 8,        // người mới: trong 10 hàng được xem gần nhất giữ từ 8 thì hết giai đoạn mới
   newPendingMax: 10,                // người mới: tối đa 10 hàng đang chờ xem
+  newPendingMin: 5,                 // trần thu hẹp khi tỷ lệ giữ lại thấp (xem newPendingLimit)
+  newThrottleWindow: 5, newThrottleBelow: 0.6, // 5 hàng được xem gần nhất giữ dưới 60% thì hạ trần xuống newPendingMin
   newDoubtEvery: 3,                 // người mới: cứ 3 hàng thì 1 hàng máy còn nghi (thường phải sửa)
   pauseWindow: 20, pauseBelow: 0.6, // 20 việc gần nhất được giữ dưới 60% thì trở lại giai đoạn mới
   sameIpSignupsPerDay: 3,           // từ 3 tài khoản mới cùng một IP trong một ngày thì báo
@@ -103,6 +105,15 @@ export function newcomerState(recent) {
   const w = recent.slice(0, LIMITS.newWindow);
   const kept = w.filter(Boolean).length;
   return { seen: w.length, kept, done: w.length >= LIMITS.newWindow && kept >= LIMITS.newKept };
+}
+
+// Trần hàng chờ của người mới: bình thường 10; khi 5 hàng được xem gần nhất giữ dưới 60% (nghĩa là từ 3 hàng bị trả lại trở lên)
+// thì hạ còn 5, để người kiểm không bị ngập bởi bản sửa chưa chắc. Tự trở lại 10 khi tỷ lệ phục hồi. Chưa đủ 5 hàng được xem
+// thì giữ 10 (chưa có đủ dữ kiện). `recent` là kết quả đã xét từ lúc vào giai đoạn này, mới nhất trước (true = giữ).
+export function newPendingLimit(recent) {
+  const w = recent.slice(0, LIMITS.newThrottleWindow);
+  if (w.length < LIMITS.newThrottleWindow) return LIMITS.newPendingMax;
+  return w.filter(Boolean).length / w.length < LIMITS.newThrottleBelow ? LIMITS.newPendingMin : LIMITS.newPendingMax;
 }
 
 // ---------- Báo đoạn ghép lệch (Sư duyệt mẫu 04/12/2026) ----------
