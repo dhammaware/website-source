@@ -683,6 +683,11 @@ async function newcomerFull(env, me) {
   const r = await env.DB.prepare(`SELECT ${WAITING_SQL} AS n`).bind(me.id, me.id).first();
   return (r?.n || 0) >= LIMITS.newPendingMax;
 }
+// Người mới chạm trần hàng chờ: trả 429 kèm số hàng đang chờ và trần hiện hành, để trang nói đúng con số thay vì "10" cố định.
+async function newcomerWaitFail(env, me) {
+  const r = await env.DB.prepare(`SELECT ${WAITING_SQL} AS n`).bind(me.id, me.id).first();
+  return json({ ok: false, error: 'newcomer_wait', waiting: r?.n || 0, limit: LIMITS.newPendingMax }, 429);
+}
 // Hàng máy còn nghi (chữ gạch sóng) có priority trên mức này; hàng máy đã sửa ở dưới (tools/dpt_tasks.py: 400 và 350).
 const DOUBT_PRIORITY = 350 * 1e8;
 
@@ -709,7 +714,7 @@ async function nextTask(env, me, now, skipRaw) {
   if (await newcomerFull(env, me)) {
     await env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed'")
       .bind(now, me.id).run();
-    return fail(429, 'newcomer_wait');
+    return newcomerWaitFail(env, me);
   }
   const held = await env.DB.prepare("SELECT * FROM tasks WHERE status = 'claimed' AND claimed_by = ? AND claim_expires > ? LIMIT 1")
     .bind(me.id, now).first();
@@ -843,7 +848,7 @@ async function submitTask(env, me, id, body, now) {
         AND EXISTS (SELECT 1 FROM submissions WHERE task_id = ? AND volunteer_id = ? AND status = 'pending')`)
       .bind(now, id, me.id, id, me.id),
   ]);
-  if (!ins.results.length) return (await newcomerFull(env, me)) ? fail(429, 'newcomer_wait') : fail(409, 'not_claimed');
+  if (!ins.results.length) return (await newcomerFull(env, me)) ? newcomerWaitFail(env, me) : fail(409, 'not_claimed');
   await saveDoubts(env, me, id, body.doubt, now);
   return json({ ok: true });
 }
@@ -918,7 +923,7 @@ async function ghepLoi(env, me, id, body, now) {
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM ghep_loi WHERE volunteer_id = ? AND created_at >= ?')
     .bind(me.id, vnDayStart(now)).first();
   if ((n?.n || 0) >= GHEP_LOI_DAY) return fail(429, 'ghep_loi_daily_cap');
-  if (await newcomerFull(env, me)) return fail(429, 'newcomer_wait');
+  if (await newcomerFull(env, me)) return newcomerWaitFail(env, me);
   const task = await env.DB.prepare("SELECT sutta, row_no, row_label FROM tasks WHERE id = ? AND status = 'claimed' AND claimed_by = ?")
     .bind(id, me.id).first();
   if (!task) return fail(409, 'not_claimed');
