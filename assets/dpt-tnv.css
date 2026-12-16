@@ -522,3 +522,10 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .tnv-inapp[hidden]{display:none}
 .tnv-inapp b{display:block;font-weight:600}
 .tnv-inapp ol{margin:6px 0 0;padding-left:22px}
+
+/* Cổng đăng nhập trên màn hẹp: nút hãng gọn lại để nhãn nằm trên một dòng (320px) */
+@media (max-width:420px){
+  .tnv-oauth .tnv-orow .btn{gap:6px;padding-left:8px;padding-right:8px;font-size:.88rem;white-space:nowrap;justify-content:center}
+  .tnv-card{padding:16px 10px}
+  .tnv-oauth .btn img[src$="yahoo.svg"]{height:14px}
+}
