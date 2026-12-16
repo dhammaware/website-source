@@ -18,6 +18,14 @@
 /app.js
   Cache-Control: no-cache
 
+# Mã giao diện trang đọc kinh DhammaPāṭha (Sư duyệt 16/12/2026): các trang kinh gọi /assets/dpt.js và /assets/dpt.css
+# KHÔNG gắn ?v=, nên sửa hai tệp này không phải đổi 3.400 trang. Trình duyệt đệm tối đa 1 giờ rồi hỏi lại bằng ETag
+# (tệp không đổi thì nhận 304, không tải lại). Các tệp phụ do dpt.js nạp vẫn theo số JV trong dpt.js.
+/assets/dpt.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/assets/dpt.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
 # Tệp cài đặt theo phiên bản: không bao giờ thay đổi, cho trình duyệt tải về
 /download/*
   Cache-Control: public, max-age=31536000, immutable
