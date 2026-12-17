@@ -46,4 +46,5 @@ mark.dpt-hl{background:var(--hl,#FFF1B8);color:inherit;border-radius:3px;padding
 .dpf-i:hover,.dpf-i.on,.dpf-i:focus-visible{border-color:var(--mauve,#0969DA);color:var(--mauve,#0969DA);background:var(--soft);outline:none}
 .dpf-tip{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);font:400 .84rem/1.5 var(--ui);overflow-wrap:anywhere}
 .st-sent .ph{color:var(--ok)}
-@media (max-width:520px){.dpf{padding:12px 12px}.dpf-act .dpf-b{flex:1 1 100%}}
+@media (max-width:520px){.dpf{padding:12px 12px}.dpf-act .dpf-b{flex:1 1 calc(100% - 34px)}}
+.dpf-pali{display:flex;flex-wrap:wrap;align-items:center;gap:6px}

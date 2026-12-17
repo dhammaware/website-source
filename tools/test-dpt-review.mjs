@@ -59,7 +59,7 @@ await t.p.waitForSelector('.dpf');
 assert.ok(await t.p.locator('.dpf-ex').count());
 assert.equal(t.calls.filter((c) => c.a === '/tasks/claim-row').length, 0);
 ok('chạm chữ nghi mở thẻ, chưa nhận hàng');
-if (shots) await t.p.screenshot({ path: shots + '/b5-card.png' });
+if (shots) await t.p.locator('.dpf').screenshot({ path: shots + '/b5-card.png' });
 
 // 3. Lưu: giữ như cũ rồi lưu thì gọi claim-row và submit đúng một lần
 await t.p.locator('.dpf-b2').first().click();
@@ -105,7 +105,7 @@ await t.p.locator('.cols .para[lang=vi] .fq-hit').first().click();
 await t.p.waitForSelector('.dpf');
 assert.ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= 320));
 ok('320px không tràn ngang');
-if (shots) await t.p.screenshot({ path: shots + '/b5-card-320.png' });
+if (shots) await t.p.locator('.dpf').screenshot({ path: shots + '/b5-card-320.png' });
 await t.p.close();
 
 // 6. Chưa đăng nhập: bấm Lưu mở hộp xác nhận (dpt-auth)
