@@ -13,6 +13,17 @@
   "aratīhi": "arati",
   "aratīnaṃ": "arati",
   "aratīsu": "arati",
+  "bhīru": "bhiru",
+  "bhīrusu": "bhiru",
+  "bhīruto": "bhiru",
+  "bhīruyaṃ": "bhiru",
+  "bhīruyo": "bhiru",
+  "bhīruyā": "bhiru",
+  "bhīruṃ": "bhiru",
+  "bhīrū": "bhiru",
+  "bhīrūhi": "bhiru",
+  "bhīrūnaṃ": "bhiru",
+  "bhīrūsu": "bhiru",
   "byāpāda": "byapada",
   "byāpādamhi": "byapada",
   "byāpādamhā": "byapada",
@@ -398,6 +409,11 @@
    "l": "arati",
    "vi": "sự không vui; sự chán, bất mãn, không hài lòng.",
    "en": "dissatisfaction; dislike; discontent; aversion; boredom"
+  },
+  "bhiru": {
+   "l": "bhīru",
+   "vi": "sự sợ hãi; nỗi kinh sợ.",
+   "en": "fear; terror"
   },
   "byapada": {
    "l": "byāpāda",
