@@ -598,3 +598,5 @@ html[data-hide-doubt] main.read>div[data-view=read] .para .fq,html[data-hide-dou
 /* Thẻ Rà soát: cột 2 giữ chữ gốc, không gạch sóng (đã có ở cột 3) */
 main.read>div[data-view=rv] .para[lang=vi] .fq{text-decoration:none;cursor:auto;background:none;padding:0;margin:0}
 .st-sent .fq{text-decoration:none;cursor:auto}
+/* Chữ Pāli được tô khi rê chuột vào chữ máy sửa hoặc chữ máy nghi (dpt.js, dpt-fix.js) */
+mark.dpt-hl{background:#FFC83D;color:#1F2328;box-shadow:0 0 0 2px #FFC83D;border-radius:3px;padding:0 2px;font-weight:600}   /* đậm hơn nền vàng nhạt của cả câu (.s.hl) để chữ tương ứng nổi ở mọi giao diện */
