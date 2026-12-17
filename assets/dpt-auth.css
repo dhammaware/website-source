@@ -1,0 +1,45 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaPāṭha · hộp thoại xác thực tại chỗ (B4, mẫu Sư duyệt 17/12/2026). Dùng biến màu của dpt.css (năm giao diện);
+   mọi lớp bắt đầu bằng dpa- để không đụng trang khác. */
+.dpa-ov{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(13,17,23,.55);overflow-y:auto}
+.dpa-dlg{position:relative;box-sizing:border-box;width:100%;max-width:400px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;margin:auto;padding:20px 20px 18px;background:var(--surface,#fff);color:var(--ink,#1F2328);border:1px solid var(--line,#D1D9E0);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:400 .95rem/1.55 var(--ui,Inter,system-ui,sans-serif)}
+.dpa-dlg:focus{outline:none}
+.dpa-dlg *{box-sizing:border-box;min-width:0}
+.dpa-h{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:600 1.1rem/1.3 var(--ui,Inter,system-ui,sans-serif);color:var(--head,var(--ink,#1F2328))}
+.dpa-x{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;color:var(--muted,#59636E);font:400 20px/1 var(--ui,Inter,system-ui,sans-serif);cursor:pointer}
+.dpa-x:hover,.dpa-x:focus-visible{background:var(--soft,#DDF4FF);color:var(--ink,#1F2328);outline:none}
+.dpa-h{padding-right:34px}
+.dpa-sub{margin:0 0 14px;color:var(--muted,#59636E);font-size:.9rem}
+.dpa-sec{margin:0 0 14px}
+.dpa-sec>.dpa-l{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:600 .88rem var(--ui,Inter,system-ui,sans-serif)}
+.dpa-g{min-height:44px;display:flex;justify-content:center;overflow:hidden}
+.dpa-or{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--muted,#59636E);font-size:.8rem}
+.dpa-or::before,.dpa-or::after{content:"";flex:1;height:1px;background:var(--line,#D1D9E0)}
+.dpa-row{display:flex;gap:8px;align-items:stretch}
+.dpa-in{flex:1 1 0;width:100%;min-width:0;min-height:40px;padding:8px 10px;font:400 1rem var(--ui,Inter,system-ui,sans-serif);color:var(--ink,#1F2328);background:var(--bg,#fff);border:1px solid var(--line,#D1D9E0);border-radius:8px}
+.dpa-in:focus{outline:2px solid var(--mauve,#0969DA);outline-offset:1px}
+.dpa-code{letter-spacing:.5em;text-align:center;font-variant-numeric:tabular-nums;font-size:1.25rem;padding-left:.5em}
+.dpa-b{flex:none;min-height:40px;padding:8px 14px;font:600 .92rem var(--ui,Inter,system-ui,sans-serif);color:var(--pri-ink,#fff);background:var(--pri,#1F883D);border:1px solid var(--pri-bd,#1A7F37);border-radius:8px;cursor:pointer;white-space:nowrap}
+.dpa-b:hover{filter:brightness(1.08)}
+.dpa-b[disabled]{opacity:.5;cursor:default;filter:none}
+.dpa-b2{color:var(--ink,#1F2328);background:var(--surface,#fff);border-color:var(--line,#D1D9E0)}
+.dpa-b.dpa-full{width:100%;flex:1 1 auto}
+.dpa-ts{margin:8px 0 0;min-height:0;overflow:hidden}
+.dpa-note{margin:8px 0 0;color:var(--muted,#59636E);font-size:.84rem}
+.dpa-msg{margin:10px 0 0;padding:8px 10px;border-radius:8px;font-size:.88rem;background:var(--soft,#DDF4FF);color:var(--ink,#1F2328);overflow-wrap:anywhere}
+.dpa-msg.bad{background:var(--warn-bg,#FFF8C5);color:var(--ink,#1F2328);border-left:3px solid var(--warn,#9A6700)}
+.dpa-more{margin:0}
+.dpa-more>summary{cursor:pointer;font:600 .88rem var(--ui,Inter,system-ui,sans-serif);color:var(--muted,#59636E);padding:6px 0}
+.dpa-more>summary:hover,.dpa-more>summary:focus-visible{color:var(--ink,#1F2328);outline:none}
+.dpa-more .dpa-opt{display:flex;align-items:center;gap:6px;margin:6px 0}
+.dpa-more .dpa-opt .dpa-b{flex:1 1 0}
+.dpa-chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.88rem}
+.dpa-chk input{margin-top:3px;flex:none}
+.dpa-back{margin:12px 0 0;padding:0;border:0;background:none;color:var(--muted,#59636E);font:600 .85rem var(--ui,Inter,system-ui,sans-serif);cursor:pointer;text-decoration:underline}
+/* Biểu tượng (i): rê chuột hoặc tiêu điểm thì hiện, chạm hoặc bấm thì ghim, Esc đóng */
+.dpa-i{position:relative;flex:none;display:inline-grid;place-items:center;width:18px;height:18px;padding:0;border-radius:50%;border:1px solid var(--muted,#59636E);background:transparent;color:var(--muted,#59636E);font:italic 600 11px/1 Georgia,serif;cursor:help}
+.dpa-i:hover,.dpa-i.on,.dpa-i:focus-visible{border-color:var(--mauve,#0969DA);color:var(--mauve,#0969DA);background:var(--soft,#DDF4FF);outline:none}
+.dpa-tip{margin:6px 0 0;padding:8px 10px;border:1px solid var(--line,#D1D9E0);border-radius:8px;background:var(--canvas,#F6F8FA);color:var(--ink,#1F2328);font:400 .84rem/1.5 var(--ui,Inter,system-ui,sans-serif);font-style:normal;overflow-wrap:anywhere}
+@media (max-width:360px){.dpa-dlg{padding:16px 14px 14px}.dpa-row{flex-wrap:wrap}.dpa-row .dpa-b{flex:1 1 100%}}

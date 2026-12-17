@@ -1,0 +1,389 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaPāṭha · hộp thoại xác thực tại chỗ (B4, Sư duyệt mẫu 17/12/2026). MÔ-ĐUN RIÊNG: chưa nối vào chạm sửa chữ trên trang kinh
+   (việc của B5). Gọi: window.dptAuth.open({ lang, onDone(), onCancel(), bai }).
+   Ba lối: Google một chạm, mã 6 chữ số qua email (kèm Turnstile, hỏi tên hiển thị khi người mới), và lối cũ (Facebook, Yahoo,
+   liên kết qua email). Không Passkey (B6). Không localStorage. Mã của Google và Turnstile CHỈ được nạp khi hộp mở (trang kinh
+   chưa mở hộp thì không gọi ra ngoài). Mọi chữ vào trang bằng textContent. Máy chủ: /otp/*, /gis/*, /signup (B2); cả nhóm đóng
+   (404 not_available) cho tới khi đặt INLINE_AUTH_FROM, khi ấy hộp báo nhẹ và không nạp gì thêm. */
+(function (root) {
+  'use strict';
+  const API = '/api/dpt';
+  const GIS_SRC = 'https://accounts.google.com/gsi/client';
+  const TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  const NAME_MIN = 2, NAME_MAX = 40;
+
+  const T = {
+    vi: {
+      title: 'Xác nhận để lưu chữ sửa', sub: 'Một lần thôi; sau đó trang lưu ngay.', close: 'Đóng',
+      mail_h: 'Nhận mã 6 chữ số qua email', email: 'Email', send: 'Gửi mã', sending: 'Đang gửi…',
+      code: 'Mã 6 chữ số', verify: 'Xác nhận', valid: 'Mã có hiệu lực 10 phút.', resend: 'Gửi lại mã', resend_in: (n) => `Gửi lại sau ${n} giây`,
+      sent: (e) => `Đã gửi mã tới ${e}. Nếu chưa thấy, xin xem thư mục thư rác.`, change: 'Đổi email', back: 'Quay lại',
+      other: 'Chọn cách khác', fb: 'Tiếp tục với Facebook', yh: 'Tiếp tục với Yahoo', link: 'Gửi liên kết đăng nhập qua email',
+      link_sent: (e) => `Đã gửi thư tới ${e}. Quý vị bấm liên kết trong thư để vào.`, or: 'hoặc',
+      name_h: 'Chọn tên hiển thị', name_l: 'Tên hiển thị', name_hint: 'Từ 2 đến 40 chữ. Có thể là tên thật hoặc biệt danh.',
+      name_ack: 'Tôi đồng ý tên này được ghi công khai cạnh các đính chính đã được chấp nhận.', name_go: 'Bắt đầu',
+      done: 'Đã xác nhận. Trang đang lưu chữ sửa của quý vị.', loading: 'Đang mở…', closed: 'Cách xác nhận này chưa mở. Xin quý vị thử lại sau.',
+      g_fail: 'Chưa nạp được nút Google. Quý vị có thể dùng mã qua email.', ts_fail: 'Chưa nạp được bước chống máy. Xin tải lại trang rồi thử lại.',
+      email_bad: 'Địa chỉ email chưa đúng dạng, xin quý vị xem lại giúp.', code_bad: 'Xin nhập đủ 6 chữ số.',
+      name_bad: 'Tên hiển thị cần từ 2 đến 40 chữ.', need_ack: 'Xin đánh dấu ô đồng ý về tên hiển thị.', net: 'Chưa kết nối được. Xin thử lại.',
+      tip: {
+        title: 'Máy chủ cần biết đây là một người thật trước khi lưu chữ sửa. Chỉ làm một lần trên mỗi trình duyệt; mật khẩu không có ở đây.',
+        google: 'Dùng tài khoản Google đang đăng nhập trên máy. DhammaPāṭha chỉ nhận xác nhận từ Google, không nhận email, tên hay ảnh của quý vị.',
+        mail: 'Quý vị nhập email, nhận một mã 6 chữ số, rồi nhập mã vào đây. Mã chỉ dùng một lần và hết hạn sau 10 phút.',
+        code: 'Nhập đủ 6 chữ số trong thư. Nhập sai quá 5 lần thì mã bị khoá, quý vị cần xin mã mới.',
+        other: 'Các cách cũ vẫn dùng được: Facebook, Yahoo, hoặc một liên kết gửi qua email (bấm liên kết là vào, trang sẽ mở lại ở chỗ này).',
+        fb: 'Mở trang đăng nhập của Facebook ngay trong tab này. DhammaPāṭha chỉ nhận xác nhận, không nhận email hay tên từ Facebook.',
+        yh: 'Mở trang đăng nhập của Yahoo ngay trong tab này. DhammaPāṭha chỉ nhận xác nhận, không nhận email hay tên từ Yahoo.',
+        link: 'Gửi tới email một liên kết đăng nhập. Bấm liên kết trong thư là vào, không cần nhập mã.',
+        name: 'Tên này hiện công khai cạnh các đính chính đã được chấp nhận. Quý vị có thể chọn biệt danh; không dùng email hay số điện thoại.',
+        ack: 'Tên hiển thị là thông tin công khai duy nhất của quý vị trên DhammaPāṭha. Quý vị đánh dấu để xác nhận đã biết điều này.'
+      },
+      err: {
+        email_invalid: 'Địa chỉ email chưa đúng dạng, xin quý vị xem lại giúp.', otp_invalid: 'Mã chưa đúng. Xin xem lại thư và nhập lại.',
+        otp_expired: 'Mã đã hết hạn. Xin bấm gửi lại mã.', otp_locked: 'Nhập sai nhiều lần nên mã đã khoá. Xin bấm gửi lại mã để lấy mã mới.',
+        too_many: 'Thử nhiều lần quá. Xin chờ một lúc.', turnstile_failed: 'Chưa qua bước kiểm tra chống máy. Xin thử lại.',
+        turnstile_required: 'Xin chờ ô kiểm tra chống máy hiện xong.', locked: 'Tài khoản này đã khoá. Nếu quý vị thấy có nhầm lẫn, xin viết tới feedback@dhammaware.org.',
+        invite_required: 'Hiện chỉ nhận người góp sức qua lời mời.', token_expired: 'Phiên đã hết hạn. Xin xác nhận lại từ đầu.',
+        state_expired: 'Phiên Google đã hết hạn. Xin bấm lại nút Google.', state_mismatch: 'Lượt này không bắt đầu từ trình duyệt đang dùng. Xin bấm lại; nếu trình duyệt chặn cookie, xin cho phép cookie với dhammaware.org.',
+        name_phone: 'Tên hiển thị trông như số điện thoại. Xin chọn tên khác.', ack_required: 'Xin đánh dấu ô đồng ý về tên hiển thị.',
+        provider_unavailable: 'Cách này chưa sẵn sàng.', not_available: 'Cách xác nhận này chưa mở. Xin quý vị thử lại sau.'
+      }
+    },
+    en: {
+      title: 'Confirm to save your edit', sub: 'Once only; after that the page saves straight away.', close: 'Close',
+      mail_h: 'Get a 6-digit code by email', email: 'Email', send: 'Send code', sending: 'Sending…',
+      code: '6-digit code', verify: 'Confirm', valid: 'The code is valid for 10 minutes.', resend: 'Send again', resend_in: (n) => `Send again in ${n} s`,
+      sent: (e) => `A code was sent to ${e}. If it does not arrive, please look in the spam folder.`, change: 'Change email', back: 'Back',
+      other: 'Choose another way', fb: 'Continue with Facebook', yh: 'Continue with Yahoo', link: 'Send a sign-in link by email',
+      link_sent: (e) => `A message was sent to ${e}. Please open the link in it to continue.`, or: 'or',
+      name_h: 'Choose a display name', name_l: 'Display name', name_hint: '2 to 40 characters. A real name or a nickname.',
+      name_ack: 'I agree that this name is shown publicly next to my accepted corrections.', name_go: 'Start',
+      done: 'Confirmed. The page is saving your edit.', loading: 'Opening…', closed: 'This way of confirming is not open yet. Please try again later.',
+      g_fail: 'The Google button could not load. You can use a code by email instead.', ts_fail: 'The anti-bot step could not load. Please reload the page and try again.',
+      email_bad: 'The email address does not look right; kindly check it.', code_bad: 'Please enter all 6 digits.',
+      name_bad: 'The display name needs 2 to 40 characters.', need_ack: 'Please tick the box about the display name.', net: 'Could not connect. Please try again.',
+      tip: {
+        title: 'The server needs to know you are a real person before saving your edit. You do this once per browser; there is no password here.',
+        google: 'Use the Google account already signed in on this device. DhammaPāṭha only receives a confirmation from Google, never your email, name or photo.',
+        mail: 'Enter your email, receive a 6-digit code, then type it here. The code works once and expires after 10 minutes.',
+        code: 'Enter all 6 digits from the message. After 5 wrong tries the code is locked and you need a new one.',
+        other: 'The older ways still work: Facebook, Yahoo, or a link sent by email (opening the link signs you in; the page reopens here).',
+        fb: 'Opens Facebook sign-in in this tab. DhammaPāṭha only receives a confirmation, never your email or name from Facebook.',
+        yh: 'Opens Yahoo sign-in in this tab. DhammaPāṭha only receives a confirmation, never your email or name from Yahoo.',
+        link: 'Sends a sign-in link to your email. Opening the link signs you in; no code to type.',
+        name: 'This name is shown publicly next to your accepted corrections. A nickname is fine; please do not use an email or phone number.',
+        ack: 'The display name is the only public detail about you on DhammaPāṭha. Tick the box to confirm you know this.'
+      },
+      err: {
+        email_invalid: 'The email address does not look right; kindly check it.', otp_invalid: 'That code is not right. Please check the message and try again.',
+        otp_expired: 'The code has expired. Please send a new one.', otp_locked: 'Too many wrong tries, so the code is locked. Please send a new one.',
+        too_many: 'Too many tries. Please wait a while.', turnstile_failed: 'The anti-bot check did not pass. Please try again.',
+        turnstile_required: 'Please wait for the anti-bot check to finish.', locked: 'This account is locked. If this seems mistaken, please write to feedback@dhammaware.org.',
+        invite_required: 'Contributors are currently accepted by invitation only.', token_expired: 'The session expired. Please confirm again from the start.',
+        state_expired: 'The Google session expired. Please press the Google button again.', state_mismatch: 'This attempt did not start in the browser you are using. Please try again; if the browser blocks cookies, please allow them for dhammaware.org.',
+        name_phone: 'The display name looks like a phone number. Please choose another.', ack_required: 'Please tick the box about the display name.',
+        provider_unavailable: 'This way is not ready yet.', not_available: 'This way of confirming is not open yet. Please try again later.'
+      }
+    }
+  };
+
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+
+  async function call(path, body) {
+    const opt = body === undefined ? { method: 'GET', credentials: 'same-origin' }
+      : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    let r;
+    try { r = await fetch(API + path, opt); } catch (e) { throw new Error('network'); }
+    const d = await r.json().catch(() => ({ ok: false, error: 'http_' + r.status }));
+    if (!r.ok || d.ok === false) { const er = new Error(d.error || 'http_' + r.status); er.data = d; throw er; }
+    return d;
+  }
+
+  const loaded = {};
+  function loadScript(src) {
+    if (loaded[src]) return loaded[src];
+    loaded[src] = new Promise((res, rej) => {
+      const s = document.createElement('script'); s.src = src; s.async = true; s.defer = true;
+      s.onload = () => res(); s.onerror = () => { delete loaded[src]; rej(new Error('script')); };
+      document.head.appendChild(s);
+    });
+    return loaded[src];
+  }
+
+  let current = null;
+
+  function open(opts) {
+    opts = opts || {};
+    if (current) return current.api;
+    const lang = (opts.lang || document.documentElement.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi';
+    const L = T[lang];
+    const prevFocus = document.activeElement;
+    const ov = mk('div', 'dpa-ov'), dlg = mk('div', 'dpa-dlg');
+    const hid = 'dpa-h-' + Math.random().toString(36).slice(2, 8);
+    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', hid);
+    dlg.lang = lang; dlg.tabIndex = -1;
+    ov.appendChild(dlg);
+    const bodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    let finished = false, tsId = null, tsToken = '', tsReady = null, resendTimer = 0, mailCooling = 0, closedLane = false;
+    let me = null;
+
+    // ---- (i): rê chuột hoặc tiêu điểm thì hiện, bấm thì ghim, Esc đóng ----
+    function info(text) {
+      const b = mk('button', 'dpa-i', 'i'), tip = mk('p', 'dpa-tip', text);
+      b.type = 'button'; b.setAttribute('aria-label', lang === 'en' ? 'Explain' : 'Giải thích'); tip.hidden = true;
+      let pinned = false;
+      const show = () => { tip.hidden = false; b.classList.add('on'); };
+      const hide = () => { if (!pinned) { tip.hidden = true; b.classList.remove('on'); } };
+      b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide);
+      b.addEventListener('focus', show); b.addEventListener('blur', hide);
+      b.addEventListener('click', (ev) => { ev.preventDefault(); pinned = !pinned; if (pinned) show(); else { tip.hidden = true; b.classList.remove('on'); } });
+      b._unpin = () => { pinned = false; tip.hidden = true; b.classList.remove('on'); };
+      return { b, tip };
+    }
+    const tips = [];
+    function labelRow(text, tipText) { const w = mk('div', 'dpa-l'), i = info(tipText); w.append(mk('span', '', text), i.b); tips.push(i.b); return { row: w, tip: i.tip }; }
+
+    function say(box, text, bad) { box.textContent = text || ''; box.hidden = !text; box.classList.toggle('bad', !!bad); }
+    function errText(e) {
+      const c = e && e.message;
+      if (c === 'not_available') closedLane = true;
+      return L.err[c] || (c === 'network' || c === 'timeout' ? L.net : L.net);
+    }
+
+    // ---- Turnstile: nạp khi quý vị chạm vào ô email ----
+    function ensureTurnstile(box) {
+      if (tsReady) return tsReady;
+      const key = me && me.turnstile_site_key;
+      if (!key) { tsReady = Promise.reject(new Error('no_key')); tsReady.catch(() => {}); return tsReady; }
+      tsReady = loadScript(TS_SRC).then(() => {
+        if (!root.turnstile) throw new Error('script');
+        const compact = (dlg.clientWidth || 320) < 340;
+        tsId = root.turnstile.render(box, { sitekey: key, size: compact ? 'compact' : 'normal', callback: (t) => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; }, 'error-callback': () => { tsToken = ''; } });
+      });
+      tsReady.catch(() => {});
+      return tsReady;
+    }
+    function resetTurnstile() { tsToken = ''; try { if (tsId != null && root.turnstile) root.turnstile.reset(tsId); } catch (e) { /* bỏ qua */ } }
+
+    // ---- Khung ----
+    const x = mk('button', 'dpa-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.close);
+    const h = mk('h3', 'dpa-h'); h.id = hid; h.append(mk('span', '', L.title));
+    const hi = info(L.tip.title); h.append(hi.b); tips.push(hi.b);
+    const sub = mk('p', 'dpa-sub', L.sub);
+    const stage = mk('div', 'dpa-stage');
+    dlg.append(x, h, hi.tip, sub, stage);
+
+    function finish() {
+      if (finished) return; finished = true;
+      stage.textContent = ''; sub.hidden = true;
+      stage.append(mk('p', 'dpa-msg', L.done));
+      if (typeof opts.onDone === 'function') { try { opts.onDone(); } catch (e) { /* bỏ qua */ } }
+      setTimeout(() => close(true), 700);
+    }
+
+    // ---- Bước chính ----
+    function viewMain(prefill) {
+      stage.textContent = ''; sub.hidden = false;
+      const provs = me && me.providers ? (Array.isArray(me.providers) ? me.providers : Object.keys(me.providers)) : [];
+      const has = (p) => provs.indexOf(p) >= 0;
+
+      // Google
+      const gs = mk('div', 'dpa-sec'), gl = labelRow('Google', L.tip.google), gbox = mk('div', 'dpa-g'), gmsg = mk('p', 'dpa-msg', ''); gmsg.hidden = true;
+      gs.append(gl.row, gl.tip, gbox, gmsg);
+      if (has('google')) stage.append(gs, mk('div', 'dpa-or', L.or));
+      // Email + mã
+      const ms = mk('div', 'dpa-sec'), ml = labelRow(L.mail_h, L.tip.mail);
+      const erow = mk('div', 'dpa-row'), email = mk('input', 'dpa-in'), send = mk('button', 'dpa-b', L.send);
+      if (prefill) email.value = prefill;
+      email.type = 'email'; email.autocomplete = 'email'; email.inputMode = 'email'; email.maxLength = 254; email.setAttribute('aria-label', L.email); email.placeholder = L.email;
+      send.type = 'button'; erow.append(email, send);
+      const tsBox = mk('div', 'dpa-ts'), msg = mk('p', 'dpa-msg', ''); msg.hidden = true;
+      ms.append(ml.row, ml.tip, erow, tsBox, msg);
+      stage.append(ms);
+      // Cách khác
+      const det = mk('details', 'dpa-more'), sm = mk('summary', '', L.other);
+      const mkOpt = (label, tipText, fn) => { const r = mk('div', 'dpa-opt'), b = mk('button', 'dpa-b dpa-b2', label), i = info(tipText); b.type = 'button'; r.append(b, i.b); tips.push(i.b); b.addEventListener('click', fn); return [r, i.tip]; };
+      det.append(sm);
+      const oi = info(L.tip.other); tips.push(oi.b); det.append(oi.b, oi.tip);
+      const oauth = async (p) => { try { const r = await call('/oauth/start', { provider: p, intent: 'login' }); markReturn(); location.assign(r.url); } catch (e) { say(msg, errText(e), true); } };
+      if (has('facebook')) det.append(...mkOpt(L.fb, L.tip.fb, () => oauth('facebook')));
+      if (has('yahoo')) det.append(...mkOpt(L.yh, L.tip.yh, () => oauth('yahoo')));
+      det.append(...mkOpt(L.link, L.tip.link, async () => {
+        const v = email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(msg, L.email_bad, true); email.focus(); return; }
+        try { await ensureTurnstile(tsBox); } catch (e) { say(msg, L.ts_fail, true); return; }
+        if (!tsToken) { say(msg, L.err.turnstile_required, true); return; }
+        try { await call('/login', { email: v, turnstile: tsToken }); say(msg, L.link_sent(v), false); } catch (e) { say(msg, errText(e), true); } finally { resetTurnstile(); }
+      }));
+      stage.append(det);
+
+      email.addEventListener('focus', () => { ensureTurnstile(tsBox).catch(() => { say(msg, L.ts_fail, true); }); }, { once: true });
+      const doSend = async () => {
+        const v = email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(msg, L.email_bad, true); email.focus(); return; }
+        try { await ensureTurnstile(tsBox); } catch (e) { say(msg, L.ts_fail, true); return; }
+        if (!tsToken) { say(msg, L.err.turnstile_required, true); return; }
+        send.disabled = true; send.textContent = L.sending; say(msg, '');
+        try { await call('/otp/send', { email: v, turnstile: tsToken }); viewCode(v); }
+        catch (e) { say(msg, errText(e), true); }
+        finally { send.disabled = false; send.textContent = L.send; resetTurnstile(); }
+      };
+      send.addEventListener('click', doSend);
+      email.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); doSend(); } });
+
+      if (has('google')) startGoogle(gbox, gmsg, gs, stage);
+      if (!provs.length && !has('google')) { /* chỉ còn lối email */ }
+      // Không tự đưa tiêu điểm vào ô email: bước chống máy chỉ nạp khi quý vị chạm vào ô ấy
+      setTimeout(() => { try { if (!dlg.contains(document.activeElement)) dlg.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ } }, 0);
+    }
+
+    // Quay lại đúng bài sau khi đi vòng qua hãng (B5 dùng khoá này để trở về đúng hàng)
+    function markReturn() { try { if (opts.bai) sessionStorage.setItem('dpt-bai', String(opts.bai).slice(0, 20)); } catch (e) { /* bỏ qua */ } }
+
+    // ---- Google một chạm ----
+    async function startGoogle(gbox, gmsg, gsec, host) {
+      const hideLane = () => { gsec.hidden = true; const orl = host.querySelector('.dpa-or'); if (orl) orl.hidden = true; };
+      try {
+        const n = await call('/gis/nonce', {});
+        await loadScript(GIS_SRC);
+        const g = root.google && root.google.accounts && root.google.accounts.id;
+        if (!g) throw new Error('script');
+        g.initialize({
+          client_id: n.client_id, nonce: n.nonce, auto_select: false, cancel_on_tap_outside: false, ux_mode: 'popup',
+          callback: async (resp) => {
+            try {
+              const r = await call('/gis/token', { credential: resp.credential });
+              if (r.signed_in) finish(); else if (r.need_name) viewName(r.token);
+            } catch (e) {
+              say(gmsg, errText(e), true);
+              if (e.message === 'state_expired' || e.message === 'state_mismatch') { gbox.textContent = ''; startGoogle(gbox, gmsg, gsec, host); }
+            }
+          }
+        });
+        const w = Math.max(200, Math.min(320, (gbox.clientWidth || 280)));
+        g.renderButton(gbox, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: w, locale: lang });
+      } catch (e) {
+        if (e.message === 'not_available') { closedLane = true; hideLane(); closedNote(); }
+        else say(gmsg, L.g_fail, true);
+      }
+    }
+    function closedNote() {
+      if (stage.querySelector('.dpa-closed')) return;
+      const p = mk('p', 'dpa-msg dpa-closed', L.closed); stage.prepend(p);
+    }
+
+    // ---- Nhập mã ----
+    function viewCode(addr) {
+      stage.textContent = ''; sub.hidden = false;
+      const s = mk('div', 'dpa-sec'), l = labelRow(L.code, L.tip.code);
+      const row = mk('div', 'dpa-row'), code = mk('input', 'dpa-in dpa-code'), ok = mk('button', 'dpa-b', L.verify);
+      code.type = 'text'; code.inputMode = 'numeric'; code.autocomplete = 'one-time-code'; code.maxLength = 6; code.pattern = '[0-9]{6}'; code.setAttribute('aria-label', L.code); code.placeholder = '······';
+      ok.type = 'button'; row.append(code, ok);
+      const msg = mk('p', 'dpa-msg', L.sent(addr)); const note = mk('p', 'dpa-note', L.valid);
+      const bar = mk('div', 'dpa-row'), rs = mk('button', 'dpa-b dpa-b2', L.resend), ch = mk('button', 'dpa-b dpa-b2', L.change);
+      rs.type = 'button'; ch.type = 'button'; rs.disabled = true; bar.append(rs, ch);
+      bar.style.marginTop = '10px';
+      s.append(l.row, l.tip, row, msg, note, bar);
+      stage.append(s);
+      clearInterval(resendTimer); mailCooling = 30;
+      const tick = () => { if (mailCooling > 0) { rs.disabled = true; rs.textContent = L.resend_in(mailCooling); mailCooling--; } else { rs.disabled = false; rs.textContent = L.resend; clearInterval(resendTimer); } };
+      tick(); resendTimer = setInterval(tick, 1000);
+      code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 6); if (code.value.length === 6) go(); });
+      code.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } });
+      let busy = false;
+      async function go() {
+        if (busy) return;
+        if (!/^[0-9]{6}$/.test(code.value)) { say(msg, L.code_bad, true); return; }
+        busy = true; ok.disabled = true; say(msg, '');
+        try {
+          const r = await call('/otp/verify', { email: addr, code: code.value });
+          if (r.signed_in) finish(); else if (r.need_name) viewName(r.token);
+        } catch (e) {
+          const d = e.data || {};
+          say(msg, errText(e), true);
+          if (e.message === 'otp_invalid') { code.value = ''; code.focus(); }
+          void d;
+        } finally { busy = false; ok.disabled = false; }
+      }
+      ok.addEventListener('click', go);
+      rs.addEventListener('click', async () => {
+        // Gửi lại cần Turnstile mới: quay về bước email (giữ sẵn email) để quý vị qua kiểm tra một lần nữa
+        viewMain(addr);
+      });
+      ch.addEventListener('click', () => viewMain());
+      setTimeout(() => { try { code.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ } }, 0);
+    }
+
+    // ---- Hỏi tên hiển thị (người mới) ----
+    function viewName(token) {
+      stage.textContent = ''; sub.hidden = true;
+      const s = mk('div', 'dpa-sec'), l = labelRow(L.name_h, L.tip.name);
+      const lab = mk('label', 'dpa-l'), name = mk('input', 'dpa-in'), hint = mk('p', 'dpa-note', L.name_hint);
+      name.type = 'text'; name.maxLength = NAME_MAX + 10; name.autocomplete = 'nickname'; name.setAttribute('aria-label', L.name_l); name.placeholder = L.name_l;
+      const chk = mk('label', 'dpa-chk'), cb = mk('input'), ack = info(L.tip.ack); cb.type = 'checkbox'; tips.push(ack.b);
+      chk.append(cb, mk('span', '', L.name_ack), ack.b);
+      const go = mk('button', 'dpa-b dpa-full', L.name_go); go.type = 'button'; go.style.marginTop = '12px';
+      const msg = mk('p', 'dpa-msg', ''); msg.hidden = true;
+      void lab;
+      s.append(l.row, l.tip, name, hint, chk, ack.tip, go, msg);
+      stage.append(s);
+      const submit = async () => {
+        const v = name.value.normalize('NFC').trim().replace(/\s+/g, ' ');
+        if (v.length < NAME_MIN || v.length > NAME_MAX) { say(msg, L.name_bad, true); name.focus(); return; }
+        if (!cb.checked) { say(msg, L.need_ack, true); return; }
+        go.disabled = true; say(msg, '');
+        try { await call('/signup', { token, display_name: v, public_name_ack: true }); finish(); }
+        catch (e) { say(msg, errText(e), true); go.disabled = false; }
+      };
+      go.addEventListener('click', submit);
+      name.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); submit(); } });
+      setTimeout(() => { try { name.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ } }, 0);
+    }
+
+    // ---- Đóng, bẫy tiêu điểm ----
+    function close(done) {
+      if (!current) return;
+      clearInterval(resendTimer);
+      document.removeEventListener('keydown', onKey, true);
+      ov.remove(); document.body.style.overflow = bodyOverflow;
+      current = null;
+      if (!done && typeof opts.onCancel === 'function') { try { opts.onCancel(); } catch (e) { /* bỏ qua */ } }
+      try { if (prevFocus && prevFocus.focus) prevFocus.focus(); } catch (e) { /* bỏ qua */ }
+    }
+    function onKey(ev) {
+      if (ev.key === 'Escape') {
+        const on = tips.filter((b) => b.classList.contains('on'));
+        if (on.length) { on.forEach((b) => b._unpin && b._unpin()); ev.stopPropagation(); return; }
+        ev.preventDefault(); ev.stopPropagation(); close(false); return;
+      }
+      if (ev.key !== 'Tab') return;
+      const f = Array.from(dlg.querySelectorAll('button:not([disabled]),input:not([disabled]),summary,iframe,[tabindex]:not([tabindex="-1"])')).filter((e) => { const d = e.closest('details:not([open])'); return !(d && e.tagName !== 'SUMMARY') && (e.offsetParent !== null || e === document.activeElement); });   // nội dung của khung gập kín không nhận tiêu điểm
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (!dlg.contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
+      else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+    x.addEventListener('click', () => close(false));
+    ov.addEventListener('mousedown', (ev) => { if (ev.target === ov) close(false); });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(ov);
+
+    const api = { close: () => close(false), element: dlg };
+    current = { api };
+    stage.append(mk('p', 'dpa-note', L.loading));
+    call('/me').then((m) => {
+      if (!current) return;
+      me = m;
+      if (m.user) { finish(); return; }   // đã đăng nhập rồi: không hỏi lại
+      viewMain();
+    }).catch((e) => { if (!current) return; stage.textContent = ''; stage.append(mk('p', 'dpa-msg bad', errText(e))); });
+    return api;
+  }
+
+  root.dptAuth = { open, isOpen: () => !!current };
+})(window);
