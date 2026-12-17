@@ -204,8 +204,11 @@
 
     // ---- Khung ----
     const x = mk('button', 'dpa-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.close);
-    const h = mk('h3', 'dpa-h'); h.id = hid; h.append(mk('span', '', L.title));
-    const hi = info(L.tip.title); h.append(hi.b); tips.push(hi.b);
+    const h = mk('h3', 'dpa-h'); h.id = hid;
+    const hi = info(L.tip.title); tips.push(hi.b);
+    // Chữ cuối của tiêu đề và nút (i) nằm chung một khối không xuống dòng, để (i) luôn bám sát sau chữ cuối
+    const tw = L.title.split(' '), last = mk('span', 'dpa-nw', tw.pop()); last.append(hi.b);
+    h.append(tw.join(' ') + ' ', last);
     const sub = mk('p', 'dpa-sub', L.sub);
     const stage = mk('div', 'dpa-stage');
     dlg.append(x, h, hi.tip, sub, stage);

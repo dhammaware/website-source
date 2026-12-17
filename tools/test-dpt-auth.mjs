@@ -232,6 +232,8 @@ for (const lang of ['vi', 'en']) for (const skin of ['light', 'dark']) for (cons
   await measure('chính ' + tag); await shot('1-chinh');
   { const bh = await t.p.evaluate(() => { const e = [...document.querySelectorAll('.dpa-b')].find((x) => /Send code|Gửi mã/.test(x.textContent)); const r = e.getBoundingClientRect(); return { h: r.height, lh: parseFloat(getComputedStyle(e).lineHeight) || 20 }; }); assert.ok(bh.h < 60, `nút gửi mã cao ${bh.h} (rớt dòng) ở ${tag}`); }
   assert.equal(await t.p.evaluate(() => window.__gopt.theme), skin === 'dark' ? 'filled_black' : 'outline', 'nút Google theo nền');
+  { const hb = await t.p.evaluate(() => { const i = document.querySelector('.dpa-h .dpa-i').getBoundingClientRect(), nw = document.querySelector('.dpa-nw').getBoundingClientRect(); return { iTop: i.top, iBottom: i.bottom, nwTop: nw.top, nwBottom: nw.bottom }; });
+    assert.ok(hb.iTop >= hb.nwTop - 6 && hb.iBottom <= hb.nwBottom + 6, `(i) tiêu đề rơi khỏi dòng của chữ cuối ở ${tag} ${JSON.stringify(hb)}`); }
   if (w === 320) assert.equal(await t.p.evaluate(() => window.__tsopt.size), 'compact', 'Turnstile gọn ở 320px');
   await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = true; }));
   await t.p.waitForTimeout(60); await t.p.click('.dpa-b:not(.dpa-b2)');

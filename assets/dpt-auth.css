@@ -12,6 +12,7 @@
 .dpa-x:hover,.dpa-x:focus-visible{background:var(--soft,#DDF4FF);color:var(--ink,#1F2328);outline:none}
 .dpa-h{padding-right:44px}
 .dpa-h .dpa-i{display:inline-grid;margin-left:6px;vertical-align:middle}
+.dpa-nw{white-space:nowrap}
 .dpa-sub{margin:0 0 14px;color:var(--muted,#59636E);font-size:.9rem}
 .dpa-sec{margin:0 0 14px}
 .dpa-sec>.dpa-l{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:600 .88rem var(--ui,Inter,system-ui,sans-serif)}
