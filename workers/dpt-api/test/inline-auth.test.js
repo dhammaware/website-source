@@ -280,7 +280,27 @@ async function task(sutta, label, row_no, over = {}) {
   return (await db.prepare('INSERT INTO tasks (sutta, row_no, row_label, kind, pali, vi, status, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
     .bind(sutta, row_no, label, t.kind, 'evaṁ me sutaṁ', 'như vầy', t.status, NOW()).first()).id;
 }
+test('cổng ngày: ngày sai lịch ra NaN thì cổng vẫn khoá, không tự mở', async () => {
+  for (const bad of ['2026-13-45', '2026-02-30x', 'mai', '2026-1-1']) {
+    assert.equal((await call('/otp/send', { email: newEmail() }, { env: E({ INLINE_AUTH_FROM: bad }) })).status, 404, bad);
+  }
+});
+
+test('gõ sai định dạng email không tốn lượt Turnstile (kiểm email trước)', async () => {
+  const r = await call('/otp/send', { email: 'khong-phai-email' }, { env: E({ DEV_MODE: '0', TURNSTILE_SECRET: 'x' }) });
+  assert.equal(r.status, 400); assert.equal(r.json.error, 'email_invalid');
+});
+
 const claim = (u, sutta, row_label, extra = {}) => call('/tasks/claim-row', { sutta, row_label, ...extra }, { cookie: u.cookie });
+
+test('nhận đúng hàng cũng đi qua cổng ngày: chưa tới ngày thì 404 dù đã đăng nhập, không giữ chỗ', async () => {
+  const u = await volunteer(); const id = await task('dn8', '1.1', 1);
+  for (const env of [E({ INLINE_AUTH_FROM: '' }), E({ INLINE_AUTH_FROM: '2999-01-01' }), E({ INLINE_AUTH_FROM: '2026-13-45' })]) {
+    const r = await call('/tasks/claim-row', { sutta: 'dn8', row_label: '1.1' }, { cookie: u.cookie, env });
+    assert.equal(r.status, 404); assert.equal(r.json.error, 'not_available');
+  }
+  assert.equal((await db.prepare('SELECT status FROM tasks WHERE id = ?').bind(id).first()).status, 'open');
+});
 
 test('nhận đúng hàng: giữ 30 phút, nhận lại thì gia hạn, nhả hàng khác đang giữ', async () => {
   const u = await volunteer();

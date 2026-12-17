@@ -11,9 +11,11 @@ import { startSession, newStartToken, isBlockedEmail } from './session.js';
 
 export function inlineAuthFromMs(env) {
   const v = String(env.INLINE_AUTH_FROM || '');
-  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? Date.parse(v + 'T00:00:00+07:00') : null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const t = Date.parse(v + 'T00:00:00+07:00');
+  return Number.isFinite(t) ? t : null;   // ngày sai lịch (2026-13-45) ra NaN: coi như chưa đặt, cổng vẫn khoá
 }
-function requireOpen(env, now) {
+export function requireOpen(env, now) {
   const from = inlineAuthFromMs(env);
   if (from == null || now < from) throw new HttpError(404, 'not_available');
 }
@@ -55,9 +57,9 @@ function otpMail(env, code) {
 export async function otpSend(request, env, body, now, phase) {
   requireOpen(env, now);
   const ip = clientIp(request);
-  await verifyTurnstile(env, body.turnstile, ip);
-  const e = checkEmail(body.email);
+  const e = checkEmail(body.email);   // kiểm định dạng trước, để gõ nhầm email không mất oan một lượt Turnstile
   if (!e.ok) return fail(400, e.code);
+  await verifyTurnstile(env, body.turnstile, ip);
   const eh = await emailKey(env, e.email), ih = await ipKey(env, ip);
   await rateLimit(env, 'otp:ip:h:' + ih, LIMITS.otpMailsPerHourIp, 3600000, now);
   await rateLimit(env, 'otp:ip:d:' + ih, LIMITS.otpMailsPerDayIp, DAY_MS, now);

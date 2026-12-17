@@ -19,7 +19,7 @@ import { countAndPass, deviceSummary } from './dem-may.js';
 import { myHistory } from './viec.js';
 import { notifyDaily, unsubscribeRoute } from './notify.js';
 import { startSession, newStartToken, blockKey, isBlockedEmail } from './session.js';
-import { otpSend, otpVerify, gisNonce, gisToken } from './inline-auth.js';
+import { otpSend, otpVerify, gisNonce, gisToken, requireOpen } from './inline-auth.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
 import { REVIEWED_SQL } from './reviewed.js';
@@ -761,6 +761,7 @@ async function nextTask(env, me, now, skipRaw) {
 // 30 phút, trần hàng chờ của người mới và trần việc mỗi ngày như /tasks/next; chỉ hàng loại chinh_ta có trong tasks.
 // Mã lỗi rõ để trang báo nhẹ: row_not_found, row_ambiguous, row_taken, row_done, row_flagged, already_submitted.
 async function claimRow(env, me, body, now) {
+  requireOpen(env, now);   // cùng cổng INLINE_AUTH_FROM với /otp/* và /gis/*: chưa tới ngày thì 404, chưa ai gọi được
   const sutta = typeof body.sutta === 'string' ? body.sutta : '';
   const label = typeof body.row_label === 'string' ? body.row_label.normalize('NFC').trim() : '';
   if (!SUTTA_ID.test(sutta) || !label || label.length > 40) return fail(400, 'bad_row');
@@ -780,7 +781,7 @@ async function claimRow(env, me, body, now) {
   }
   const got = await env.DB.prepare(
     `UPDATE tasks SET status = 'claimed', claimed_by = ?, claim_expires = ?, updated_at = ?
-      WHERE id = ? AND (status = 'open' OR (status = 'claimed' AND (claim_expires < ? OR claimed_by = ?))) RETURNING *`)
+      WHERE id = ? AND (status = 'open' OR (status = 'claimed' AND (claim_expires <= ? OR claimed_by = ?))) RETURNING *`)
     .bind(me.id, now + LIMITS.claimTtlMs, now, t.id, now, me.id).first();
   if (!got) return fail(409, 'row_taken');
   // Mỗi người giữ một hàng tại một lúc (như /tasks/next): nhả hàng khác đang giữ.
