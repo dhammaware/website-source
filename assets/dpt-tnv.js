@@ -464,9 +464,11 @@
     }
     if (/^\/reviews\/\d+$/.test(path)) { D.reviewed = true; return ok({}); }
     if (path === '/admin/overview') return ok({
-      stats: { volunteers_active: 2, new_this_week: 1, accepted_week: 29, returned_week: 1, pending_reviews: 6, tasks_done: 45, tasks_open: 261 }, eligible: [], flags: [], volunteers: [
+      stats: { volunteers_active: 2, new_this_week: 1, accepted_week: 29, returned_week: 1, pending_reviews: 6, tasks_done: 45, tasks_open: 14589, tu_dien_cho: 3 }, eligible: [], flags: [], volunteers: [
         { id: 3, display_name: 'Thiện hữu 4821', role: 'ra_soat', status: 'active', can_invite: 1, newcomer: 1, newc: { kept: 6, seen: 8 }, k16: { kept: 6, decided: 8, accuracy: 0.75 } },
-        { id: 1, display_name: 'Tịnh Minh', role: 'ra_soat', status: 'active', can_invite: 1, newcomer: 0, k16: { kept: 20, decided: 22, accuracy: 0.91 } }],
+        { id: 1, display_name: 'Tịnh Minh', role: 'ra_soat', status: 'active', can_invite: 1, newcomer: 0, k16: { kept: 20, decided: 22, accuracy: 0.91 } },
+        { id: 4, display_name: 'Diệu Hạnh', role: 'ra_soat', status: 'active', can_invite: 1, newcomer: 0, k16: { kept: 0, decided: 0, accuracy: 0 } },
+        { id: 5, display_name: 'Thiện hữu 2290', role: 'ra_soat', status: 'active', can_invite: 1, newcomer: 0, k16: { kept: 5, decided: 10, accuracy: 0.5 } }],
       progress: { people: [{ id: 1, name: 'Tịnh Minh', focus: D.focus, sent: 22, kept: 20, last_at: now - H, last_sutta: 'mn10', last_row: '7.3' },
         { id: 2, name: 'Diệu Hạnh', focus: null, sent: 9, kept: 9, last_at: now - 48 * H, last_sutta: 'dn1', last_row: '1.12' }],
       suttas: [{ sutta: 'mn10', total: DEMO_TOTAL.mn10, done: 31, pending: 6 }, { sutta: 'dn1', total: DEMO_TOTAL.dn1, done: 14, pending: 0 }] },
@@ -1708,11 +1710,19 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gop-y-cho-may.csv'; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+  // Số có dấu phân cách hàng nghìn theo ngôn ngữ trang (14.589 hoặc 14,589); chuỗi như "75%" hay "—" giữ nguyên.
+  function fmtNum(n) { return typeof n === 'number' && isFinite(n) ? n.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB') : String(n); }
   async function loadAdmin() {
     let d;
     try { d = await api('/admin/overview', {}); } catch (e) { say(errText(e.message), true); return; }
     const st = $('adm-stats'); st.replaceChildren();
-    for (const [k, label] of Object.entries(L().st)) { const li = document.createElement('li'); setText(li, `${label}: ${d.stats[k]}`); st.append(li); }
+    // Ô số tổng quan: số có dấu phân cách hàng nghìn, màu dịu theo ý nghĩa (chỉ là CSS; dữ liệu giữ nguyên).
+    const TONE = { pending_reviews: 'warn', tu_dien_cho: 'warn', accepted_week: 'good', tasks_done: 'good', returned_week: 'bad' };
+    for (const [k, label] of Object.entries(L().st)) {
+      const v = d.stats[k], li = document.createElement('li');
+      li.className = 'nv-tile ' + (v == null || Number(v) === 0 ? 'nv-mute' : (TONE[k] ? 'nv-' + TONE[k] : ''));
+      li.append(mk('span', 'nv-n', v == null ? '—' : fmtNum(v)), mk('span', 'nv-l', label)); st.append(li);
+    }
     renderDevices(d.devices);
     setText($('cnt-vol'), d.stats && d.stats.volunteers_active != null ? String(d.stats.volunteers_active) : '');
     setText($('cnt-dev'), d.devices ? String((d.devices.may_7_ngay || []).reduce((x, r) => x + (r.n || 0), 0)) : '');
@@ -1736,19 +1746,23 @@
       fl.append(li);
     }
     const P = d.progress || { people: [], suttas: [] }, cell = (tr, v) => { const td = document.createElement('td'); setText(td, v); tr.append(td); };
+    // Ô số có nền dịu theo ý nghĩa (nv-warn, nv-good, nv-bad, nv-mute); số thẳng hàng nhờ tabular-nums ở CSS.
+    const cellTone = (tr, v, tone) => { const td = document.createElement('td'); td.append(mk('span', 'nv-pill nv-' + tone, fmtNum(v))); tr.append(td); };
     const pp = $('adm-prog-p'); pp.replaceChildren();
     for (const x of P.people) {
       const tr = document.createElement('tr');
       cell(tr, x.name); cell(tr, x.focus ? code(x.focus) : L().ap_auto); cell(tr, x.last_sutta ? `${code(x.last_sutta)} · ${x.last_row}` : '—');
-      cell(tr, x.last_at ? dayText(x.last_at) : '—'); cell(tr, `${x.sent} / ${x.kept}`); pp.append(tr);
+      cell(tr, x.last_at ? dayText(x.last_at) : '—'); cell(tr, `${fmtNum(x.sent)} / ${fmtNum(x.kept)}`); pp.append(tr);
     }
     const ps = $('adm-prog-s'); ps.replaceChildren();
-    for (const x of P.suttas) { const tr = document.createElement('tr'); cell(tr, code(x.sutta)); cell(tr, `${x.done} / ${x.total}`); cell(tr, x.pending); ps.append(tr); }
+    for (const x of P.suttas) { const tr = document.createElement('tr'); cell(tr, code(x.sutta)); cell(tr, `${fmtNum(x.done)} / ${fmtNum(x.total)}`); cellTone(tr, x.pending, x.pending > 0 ? 'warn' : 'mute'); ps.append(tr); }
     const tb = $('adm-vols'); tb.replaceChildren();
     for (const v of d.volunteers) {
       const tr = document.createElement('tr');
-      const cells = [v.display_name, L().roles[v.role], L().states[v.status] + (v.can_invite ? '' : ' · ✕✉'), v.k16.kept, v.k16.decided ? Math.round(v.k16.accuracy * 100) + '%' : '—'];
-      for (const c of cells) { const td = document.createElement('td'); setText(td, c); tr.append(td); }
+      const pct = v.k16.decided ? Math.round(v.k16.accuracy * 100) : null;
+      for (const c of [v.display_name, L().roles[v.role], L().states[v.status] + (v.can_invite ? '' : ' · ✕✉')]) { const td = document.createElement('td'); setText(td, c); tr.append(td); }
+      cellTone(tr, v.k16.kept, v.k16.kept > 0 ? '' : 'mute');
+      cellTone(tr, pct == null ? '—' : pct + '%', pct == null ? 'mute' : (pct >= 80 ? 'good' : (pct < 60 ? 'bad' : '')));
       if (v.newc) {   // đang ở giai đoạn mới
         const sp = mk('span', 'tnv-newc', L().newc(v.newc.kept, v.newc.seen));
         tr.children[2].append(' ', sp, infoBtn('newc'));

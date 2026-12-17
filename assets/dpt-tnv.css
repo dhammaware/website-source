@@ -544,3 +544,23 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .tnv-nb-v{color:var(--muted)}
 .tnv-nb-row.cur{background:var(--soft);border-left:3px solid var(--brand);padding-left:9px;border-radius:0 6px 6px 0}
 #rc-body{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain}
+
+/* Trang Quản trị: ô số tổng quan và số có màu dịu theo ý nghĩa (Sư dặn 17/12/2026). Màu dùng lại biến vàng, xanh, đỏ có sẵn
+   (đủ tương phản ở cả Sáng và Tối); số 0 và dấu "—" xám mờ. Chỉ CSS và định dạng số, dữ liệu không đổi. */
+#adm-stats{list-style:none;margin:8px 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:720px){#adm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nv-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg,transparent);min-width:0}
+.nv-tile .nv-n{font:600 1.45rem/1.2 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.nv-tile .nv-l{font:400 .8rem/1.35 var(--ui);color:var(--muted);overflow-wrap:anywhere}
+.nv-tile.nv-warn{background:var(--yel-bg);border-color:var(--yel-bd)}.nv-tile.nv-warn .nv-n,.nv-tile.nv-warn .nv-l{color:var(--yel-tx)}
+.nv-tile.nv-good{background:var(--grn-bg);border-color:var(--grn-bd)}.nv-tile.nv-good .nv-n,.nv-tile.nv-good .nv-l{color:var(--grn-tx)}
+.nv-tile.nv-bad{background:var(--red-bg);border-color:var(--red-bd)}.nv-tile.nv-bad .nv-n,.nv-tile.nv-bad .nv-l{color:var(--red-tx)}
+.nv-tile.nv-mute .nv-n{color:var(--muted);font-weight:400}
+.nv-pill{display:inline-block;min-width:2.2em;padding:0 8px;border-radius:999px;text-align:center;font-variant-numeric:tabular-nums}
+.nv-pill.nv-warn{background:var(--yel-bg);color:var(--yel-tx);font-weight:600}
+.nv-pill.nv-good{background:var(--grn-bg);color:var(--grn-tx);font-weight:600}
+.nv-pill.nv-bad{background:var(--red-bg);color:var(--red-tx);font-weight:600}
+.nv-pill.nv-mute{color:var(--muted)}
+/* Số thẳng hàng dọc trong các bảng Quản trị */
+#adm-prog-p td,#adm-prog-s td,#adm-vols td,#adm-vols td .nv-pill{font-variant-numeric:tabular-nums}
+#adm-prog-s td:nth-child(n+2),#adm-vols td:nth-child(n+4){white-space:nowrap}
