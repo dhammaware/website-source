@@ -26,7 +26,9 @@
       nd_h: 'Ghi chú và nghi ngờ (tuỳ chọn)', nd_text: 'Vài chữ (tuỳ chọn)', doubt: 'Ghi nghi ngờ', doubted: 'Đã ghi vào khung ghi chú của hàng.',
       save: 'Lưu cho hàng này', saving: 'Đang lưu…', sent: 'Đã gửi · chờ kiểm', thanks: 'Đã gửi. Người kiểm sẽ xem lại hàng này.',
       newc_wait: 'Quý vị đã gửi 10 hàng đầu tiên. Người kiểm sẽ xem qua để cùng giữ nhịp rà soát rồi máy mở tiếp hàng mới; xin cảm ơn quý vị đã dành thời gian.',
+      other: 'Gõ khác…', more: 'Thêm ghi chú…', done: 'Đã chọn xong cho hàng này.', step: (i, n) => `Chữ ${i}/${n}`,
       tip: {
+        tray: 'Chạm một chữ gợi ý để chọn ngay; máy lấy gợi ý từ câu Pāli của hàng. “Giữ như cũ” nghĩa là chữ đã đúng. “Gõ khác…” mở ô nhập khi gợi ý chưa đúng. Lời dịch không bị sửa ở đây; chỉ chữ nước ngoài này. Ghi chú và lý do nằm ở “Thêm ghi chú”.',
         word: 'Máy nghi chữ này vì nó khác với chữ trong câu Pāli của hàng. Quý vị chọn chữ gợi ý, gõ chữ khác, hoặc giữ như cũ. Lời dịch không bị sửa ở đây; chỉ chữ nước ngoài này.',
         pali: 'Chữ tô vàng trong câu là chỗ máy cho là tương ứng. Máy không chắc thì không tô.',
         pick: 'Mỗi chữ gợi ý lấy từ chính câu Pāli của hàng; bên cạnh là dạng trong câu mà chữ ấy xuất phát. Máy không đoán chữ ngoài câu.',
@@ -62,7 +64,9 @@
       nd_h: 'Notes and doubts (optional)', nd_text: 'A few words (optional)', doubt: 'Note a doubt', doubted: 'Added to the note box of this row.',
       save: 'Save for this row', saving: 'Saving…', sent: 'Sent · awaiting check', thanks: 'Sent. A checker will look at this row.',
       newc_wait: 'You have sent your first 10 rows. A checker will look them over to keep the pace together, then the machine opens more rows; thank you for your time.',
+      other: 'Type another…', more: 'Add a note…', done: 'All chosen for this row.', step: (i, n) => `Word ${i}/${n}`,
       tip: {
+        tray: 'Tap a suggested word to choose it at once; suggestions come from the row’s Pāli sentence. “Keep as it was” means the word is already right. “Type another…” opens a box when no suggestion fits. The translation is not edited here; only this foreign word. Reason and notes are under “Add a note”.',
         word: 'The machine doubts this word because it differs from the Pāli sentence of the row. Choose a suggestion, type another word, or keep it. The translation is not edited here; only this foreign word.',
         pali: 'The word in yellow is where the machine thinks it matches. If it is not sure, nothing is highlighted.',
         pick: 'Each suggestion comes from the Pāli sentence of this row; beside it is the form in the sentence it comes from. The machine does not guess words outside the sentence.',
@@ -129,104 +133,102 @@
     let st = prev;
     if (!st) { st = { key, edits: new Map(), seen: new Set(), reason: null, note: null, doubts: [], card: null, sel: 0, busy: false }; open.set(key, st); }
     st.sel = Math.max(0, Math.min(words.length - 1, o.nth || 0));
-    if (st.card) st.card.remove();
+    if (st.card && st.close) st.close();
     const paliText = F ? Array.from(o.pali.querySelectorAll('.sg')).map((x) => x.textContent).join(' ') || o.pali.textContent : o.pali.textContent;
-    const card = mk('section', 'dpf'); card.setAttribute('role', 'region'); st.card = card;
+    // Khay nổi nhỏ sát chữ đang xem (không đẩy hàng kinh xuống)
+    const card = mk('section', 'dpp'); card.setAttribute('role', 'dialog'); st.card = card;
     card.setAttribute('aria-label', L.head(words[st.sel].text));
+    document.body.append(card);
     const tipsBtns = [];
     const withTip = (host, text) => { const i = info(L, text); tipsBtns.push(i.b); host.append(i.b); return i.tip; };
+    const pendingNow = () => F.pendingDoubts(words.map((x) => ({ n: x.n, text: x.text, marked: true })), st.edits, st.seen);
+    const nextIndex = () => { const p = pendingNow(); return words.findIndex((x) => p.includes(x.n)); };
+
+    // Chữ neo: chữ cùng thứ tự trong đoạn đang hiển thị (cột người đọc bấm), vì cột 3 có thể đang ẩn
+    const ownFq = Array.from((o.el.closest('.para') || o.c3).querySelectorAll('.fq'));
+    const anchor = (i) => ownFq[i] || words[i].el;
+    // Đặt khay ngay dưới chữ; thiếu chỗ thì lật lên trên. Màn hẹp: gần kín bề ngang.
+    function place() {
+      const a = anchor(st.sel).getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      const w = Math.min(320, vw - 16); card.style.width = w + 'px';
+      let left = a.left + window.scrollX; left = Math.max(window.scrollX + 8, Math.min(left, window.scrollX + vw - w - 8)); card.style.left = left + 'px';
+      const h = card.offsetHeight, below = vh - a.bottom, above = a.top;
+      let top = a.bottom + window.scrollY + 6;
+      if (below < h + 12 && above > below) top = a.top + window.scrollY - h - 6;
+      card.style.top = Math.max(window.scrollY + 4, top) + 'px';
+    }
 
     function render() {
-      const w = words[st.sel], base = w.text;
-      F.clearHighlight(o.pali);
-      card.textContent = '';
-      const hd = mk('div', 'dpf-h'), x = mk('button', 'dpf-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.close);
-      hd.append(mk('b', '', L.head(base))); const t1 = withTip(hd, L.tip.word); hd.append(x); card.append(hd, t1);
-      x.addEventListener('click', () => { closeCard(); });
-      // Nhiều chữ nghi: thanh chọn chữ, ✓ là đã xem
-      if (words.length > 1) {
-        const row = mk('div', 'dpf-words'); row.append(mk('span', 'dpf-l', L.words_l));
-        const tw = withTip(row, L.tip.words);
-        words.forEach((ww, i) => {
-          const b = mk('button', 'dpf-chip', ww.text + (st.seen.has(ww.n) || st.edits.has(ww.n) ? ' ✓' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(i === st.sel));
-          b.addEventListener('click', () => { st.sel = i; render(); });
-          row.append(b);
-        });
-        card.append(row, tw);
-      }
-      // Câu Pāli của hàng: tô chữ tương ứng; ở màn hẹp cột 1 có thể ẩn, nên luôn có đoạn trích ngay trong thẻ
-      const px = mk('div', 'dpf-pali'); px.append(mk('span', 'dpf-l', L.pali_l)); const tp = withTip(px, L.tip.pali);
-      const ex = mk('p', 'dpf-ex'); ex.lang = 'pi'; F.excerptInto(ex, paliText, base, 150); F.highlight(o.pali, base);
-      card.append(px, tp, ex);
-      if (w.tip) card.append(mk('p', 'dpf-ev', L.ev_l + ': ' + w.tip));
-      const foreign = W.isForeign(base);
-      if (!foreign) card.append(mk('p', 'dpf-lock', L.lock));
-      let pick = st.edits.has(w.n) ? st.edits.get(w.n) : null, typed = null;
-      const use = mk('button', 'dpf-b', L.use), keep = mk('button', 'dpf-b dpf-b2', L.keep), state = mk('p', 'dpf-state'); use.type = keep.type = 'button';
-      const paintState = () => { state.textContent = st.edits.has(w.n) ? L.now(st.edits.get(w.n)) : st.seen.has(w.n) ? L.kept : ''; state.hidden = !state.textContent; };
-      const sync = () => { const v = typed || pick; use.disabled = !v; card.querySelectorAll('.dpf-cand').forEach((b) => b.setAttribute('aria-pressed', !typed && b.dataset.v === pick ? 'true' : 'false')); };
+      const w = words[st.sel], base = w.text, foreign = W.isForeign(base);
+      F.clearHighlight(o.pali); F.highlight(o.pali, base);
+      document.querySelectorAll('.fq-hit.cur').forEach((e) => e.classList.remove('cur')); anchor(st.sel).classList.add('cur');
+      card.textContent = ''; card.setAttribute('aria-label', L.head(base));
+      let pick = null, typed = null;
+      const hd = mk('div', 'dpp-h'), x = mk('button', 'dpp-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.close);
+      hd.append(mk('b', '', base)); if (words.length > 1) hd.append(mk('span', 'dpp-step', L.step(st.sel + 1, words.length)));
+      const tTray = withTip(hd, L.tip.tray); hd.append(x); card.append(hd, tTray);
+      x.addEventListener('click', () => closeCard());
+      const msg = mk('p', 'dpf-msg'); msg.hidden = true; msg.setAttribute('role', 'status');
+      const say = (t, bad) => { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('bad', !!bad); place(); };
+      // Xong một chữ thì sang chữ nghi kế tiếp chưa xem; hết thì giữ khay để bấm Lưu
+      const advance = () => { const i = nextIndex(); if (i >= 0) { st.sel = i; render(); } else render(); };
+      const choose = (v) => { st.edits.set(w.n, v); st.seen.add(w.n); if (!st.reason) st.reason = 'pali_form'; advance(); };
+      const keepIt = () => { st.edits.delete(w.n); st.seen.add(w.n); advance(); };
+      const cur = st.edits.has(w.n) ? st.edits.get(w.n) : null;
       if (foreign) {
         const cands = W.candidates(base, paliText, true);
-        const lab = mk('div', 'dpf-l2'); lab.append(mk('span', '', cands.length ? L.pick : L.none)); const tk = withTip(lab, L.tip.pick); card.append(lab, tk);
         if (cands.length) {
-          const cr = mk('div', 'dpf-cands');
+          const ul = mk('ul', 'dpp-list'); ul.setAttribute('role', 'listbox');
           for (const c of cands) {
-            const b = mk('button', 'dpf-cand'); b.type = 'button'; b.lang = 'pi'; b.dataset.v = c.word;
-            b.append(mk('span', 'dpf-cw', c.word), mk('span', 'dpf-small', L.ev(c.evidence.join(', '))));
-            b.addEventListener('click', () => { pick = c.word; typed = null; ow.clear(); sync(); });
-            cr.append(b);
+            const li = mk('li'), b = mk('button', 'dpp-opt', c.word); b.type = 'button'; b.lang = 'pi'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(c.word === cur));
+            b.addEventListener('click', () => choose(c.word)); li.append(b); ul.append(li);
           }
-          card.append(cr);
-        }
+          card.append(ul);
+        } else card.append(mk('p', 'dpp-none', L.none));
+        const row = mk('div', 'dpp-row'), kb = mk('button', 'dpp-lnk', L.keep), ob = mk('button', 'dpp-lnk', L.other); kb.type = ob.type = 'button';
+        kb.addEventListener('click', keepIt); row.append(kb, ob); card.append(row);
+        const box = mk('div', 'dpp-own'); box.hidden = true;
         const C = { ed_type: L.ed_type, ed_one: L.ed_one, ed_noev: L.ed_noev, ed_typed_ok: L.ed_typed_ok, ed_nocase: L.ed_nocase };
-        const ow = F.ownWord({ C, base, pali: paliText, onEnter: () => { if (!use.disabled) use.click(); }, onChange: (t, has) => { typed = t; if (has) pick = null; sync(); } });
-        const typeTip = withTip(ow.row, L.tip.type);
-        card.append(ow.row, typeTip, ow.verdict);
-        const act = mk('div', 'dpf-act'); act.append(use); const tu = withTip(act, L.tip.use); act.append(keep); const tkp = withTip(act, L.tip.keep);
-        card.append(act, tu, tkp, state);
-        use.addEventListener('click', () => { const v = typed || pick; if (!v) return; st.edits.set(w.n, v); st.seen.add(w.n); render(); });
+        const use = mk('button', 'dpf-b', L.use); use.type = 'button'; use.disabled = true;
+        const ow = F.ownWord({ C, base, pali: paliText, onEnter: () => { if (!use.disabled) use.click(); }, onChange: (t) => { typed = t; use.disabled = !t; } });
+        box.append(ow.row, ow.verdict, use); card.append(box);
+        ob.addEventListener('click', () => { box.hidden = !box.hidden; place(); if (!box.hidden) { const i = ow.row.querySelector('input'); if (i) i.focus(); } });
+        use.addEventListener('click', () => { if (typed) choose(typed); });
       } else {
-        const act = mk('div', 'dpf-act'); act.append(keep); const tkp = withTip(act, L.tip.keep); card.append(act, tkp, state);
+        card.append(mk('p', 'dpp-none', L.lock));
+        const row = mk('div', 'dpp-row'), kb = mk('button', 'dpp-lnk', L.keep); kb.type = 'button'; kb.addEventListener('click', keepIt); row.append(kb); card.append(row);
       }
-      keep.addEventListener('click', () => { st.edits.delete(w.n); st.seen.add(w.n); render(); });
-      paintState(); sync();
-      // Ghi chú, nhóm lý do (chỉ khi có chữ đổi), nghi ngờ
-      const marks = words.map((x) => ({ n: x.n, text: x.text, marked: true }));
-      const pending = F.pendingDoubts(marks, st.edits, st.seen);
+      if (cur) card.append(mk('p', 'dpf-state', L.now(cur)));
+      // Phần nặng (lý do, ghi chú, nghi ngờ) gập kín
+      const pending = pendingNow();
       const nb = F.noteBox({ C: { nd_h: L.nd_h, nd_text: L.nd_text, rsn_h: L.why_h },
         groups: st.edits.size ? Object.keys(L.why).map((k) => ({ key: k, label: L.why[k] })) : null, max: 600 });
       const ta = nb.el.querySelector('textarea'); if (st.note) ta.value = st.note; ta.addEventListener('input', () => { st.note = ta.value; });
-      if (nb.chips) { if (st.reason) { const b = nb.chips.el.querySelector(`[data-k="${st.reason}"]`); if (b) { b.click(); } } nb.chips.onChange((v) => { st.reason = v; sync2(); }); }
-      const nsum = nb.el.querySelector('summary'); nsum.append(' '); const tn = withTip(nsum, L.tip.note);
-      card.append(nb.el, tn);
-      if (st.edits.size) {
-        nb.el.open = true;
-        const wl = mk('div', 'dpf-l2'); wl.append(mk('span', '', L.why_h)); const twy = withTip(wl, L.tip.why);
-        nb.chips.el.before(wl, twy);
-      }
-      const drow = mk('div', 'dpf-act'); let doubtTip = null;
-      drow.append(...F.doubtButton({ C: { ed_doubt: L.doubt, ed_doubted: L.doubted }, record: () => { if (!st.doubts.includes(base)) st.doubts.push(base); return true; },
-        info: () => { const i = info(L, L.tip.doubt); tipsBtns.push(i.b); doubtTip = i.tip; return i.b; } }));
-      card.append(drow); if (doubtTip) card.append(doubtTip);
-      // Lưu cả hàng
-      const msg = mk('p', 'dpf-msg'); msg.hidden = true; msg.setAttribute('role', 'status');
+      if (nb.chips) { if (st.reason) { const b = nb.chips.el.querySelector(`[data-k="${st.reason}"]`); if (b) b.click(); } nb.chips.onChange((v) => { st.reason = v; sync2(); }); }
+      const nsum = nb.el.querySelector('summary'); nsum.textContent = L.more;
+      if (st.edits.size) { const wl = mk('div', 'dpf-l2'); wl.append(mk('span', '', L.why_h)); nb.chips.el.before(wl); }
+      const drow = mk('div', 'dpf-act');
+      drow.append(...F.doubtButton({ C: { ed_doubt: L.doubt, ed_doubted: L.doubted }, record: () => { if (!st.doubts.includes(base)) st.doubts.push(base); return true; }, info: null }));
+      nb.el.append(drow); card.append(nb.el);
+      // Lưu cả hàng: chỉ hiện khi mọi chữ nghi đã xem
       const save = mk('button', 'dpf-b dpf-save', L.save); save.type = 'button';
-      const srow = mk('div', 'dpf-act'); srow.append(save); const ts = withTip(srow, L.tip.save); card.append(srow, ts, msg);
-      function sync2() {
-        const need = pending.length > 0, noWhy = st.edits.size > 0 && !st.reason;
-        save.disabled = st.busy || need || noWhy;
-        if (need) say(L.rest(pending.length), false); else if (noWhy) say(L.why_need, false); else say('', false);
-      }
-      function say(t, bad) { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('bad', !!bad); }
+      const srow = mk('div', 'dpp-save'); srow.hidden = pending.length > 0;
+      if (!srow.hidden) { srow.append(mk('span', 'dpp-done', L.done), save); const ts = withTip(srow, L.tip.save); card.append(srow, ts); }
+      card.append(msg);
+      function sync2() { save.disabled = st.busy || (st.edits.size > 0 && !st.reason); }
       sync2();
       save.addEventListener('click', () => doSave(st, o, words, L, say, () => sync2(), () => { st.busy = true; sync2(); }, () => { st.busy = false; sync2(); }, paliText));
       card.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const on = tipsBtns.filter((b) => b.classList.contains('on')); if (on.length) { on.forEach((b) => b._unpin && b._unpin()); ev.stopPropagation(); } else { ev.stopPropagation(); closeCard(); } } });
+      place();
     }
-    function closeCard() { F.clearHighlight(o.pali); if (st.card) { st.card.remove(); st.card = null; } try { o.el.focus(); } catch (e) { /* bỏ qua */ } }
+    function closeCard() { F.clearHighlight(o.pali); document.removeEventListener('mousedown', outside, true); window.removeEventListener('resize', onResize); if (st.card) { st.card.remove(); st.card = null; } try { o.el.focus(); } catch (e) { /* bỏ qua */ } }
+    const outside = (ev) => { if (!st.card || st.busy) return; if (card.contains(ev.target) || (ev.target.closest && ev.target.closest('.fq-hit'))) return; closeCard(); };
+    const onResize = () => { if (st.card) place(); };
     st.close = closeCard;
-    o.c3.insertAdjacentElement('afterend', card);
+    document.addEventListener('mousedown', outside, true); window.addEventListener('resize', onResize);
     render();
-    try { card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* bỏ qua */ }
+    requestAnimationFrame(() => { if (st.card) place(); }); setTimeout(() => { if (st.card) place(); }, 300);   // bố cục có thể xê dịch khi tệp kiểu dáng vừa nạp xong
+    const first = card.querySelector('.dpp-opt, .dpp-lnk'); if (first) { try { first.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ } }
   }
 
   function errText(L, e) {

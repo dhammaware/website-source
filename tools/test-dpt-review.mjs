@@ -50,100 +50,111 @@ assert.equal(await t.p.evaluate(() => !!window.dptReview), false);
 ok('cổng đóng: không bật chạm-sửa, không tải mã thẻ');
 await t.p.close();
 
-// 2. Cổng mở: chạm chữ nghi mở thẻ, tô Pāli, chưa gọi claim-row
-t = await open({ user: { id: 1, display_name: 'Thử' } }, { width: 1000, height: 900 });
-await t.p.waitForSelector('.fq-hit');
-const first = t.p.locator('.cols .para[lang=vi] .fq-hit').first();
-await first.click();
-await t.p.waitForSelector('.dpf');
-assert.ok(await t.p.locator('.dpf-ex').count());
-assert.equal(t.calls.filter((c) => c.a === '/tasks/claim-row').length, 0);
-ok('chạm chữ nghi mở thẻ, chưa nhận hàng');
-if (shots) await t.p.locator('.dpf').screenshot({ path: shots + '/b5-card.png' });
+const ME = { user: { id: 1, display_name: 'Thử' } };
+const fq1 = (p) => p.locator('.cols .para[lang=vi] .fq-hit').first();
+// Đi qua mọi chữ nghi của hàng: chữ đầu chọn gợi ý đầu (nếu có) khi pickFirst, còn lại giữ như cũ, cho tới khi hiện nút Lưu
+async function walk(p, pickFirst) {
+  for (let i = 0; i < 14; i++) {
+    if (await p.locator('.dpp-save .dpf-save').count()) return;
+    if (pickFirst && i === 0 && await p.locator('.dpp-opt').count()) await p.locator('.dpp-opt').first().click();
+    else await p.locator('.dpp-lnk').first().click();
+  }
+}
 
-// 3. Lưu: giữ như cũ rồi lưu thì gọi claim-row và submit đúng một lần
-await t.p.locator('.dpf-b2').first().click();
-const save = t.p.locator('.dpf-save');
-for (let i = 0; i < 12 && await save.isDisabled(); i++) {
-  const chips = t.p.locator('.dpf-chip'); const k = await chips.count(); if (!k) break;
-  await chips.nth(Math.min(i + 1, k - 1)).click(); await t.p.locator('.dpf-b2').first().click();
+// 2. Cổng mở: chạm chữ nghi mở khay nổi sát chữ, chưa gọi claim-row, không đẩy hàng kinh
+t = await open(ME, { width: 1000, height: 900 });
+await t.p.waitForSelector('.fq-hit');
+const before = await t.p.evaluate(() => document.querySelector('.cols').scrollHeight);
+await fq1(t.p).click();
+await t.p.waitForSelector('.dpp'); await t.p.waitForTimeout(450);
+assert.equal(await t.p.evaluate(() => document.querySelector('.cols').scrollHeight), before);
+assert.equal(await t.p.locator('.dpf-ex, .dpf-chip').count(), 0);
+const geo = await t.p.evaluate(() => { const w = document.querySelector('.fq-hit.cur').getBoundingClientRect(), c = document.querySelector('.dpp').getBoundingClientRect(); return { dx: Math.abs(c.left - w.left), dy: Math.min(Math.abs(c.top - w.bottom), Math.abs(w.top - c.bottom)) }; });
+assert.ok(geo.dy < 20, 'khay sát chữ: ' + JSON.stringify(geo));
+assert.equal(t.calls.filter((c) => c.a === '/tasks/claim-row').length, 0);
+ok('chạm chữ nghi mở khay nổi sát chữ, không đẩy hàng, chưa nhận hàng');
+if (shots) {
+  await t.p.screenshot({ path: shots + '/b5-popover-1000.png' });
+  await t.p.evaluate(() => { const ul = document.querySelector('.dpp-list'); for (let i = 0; i < 14; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.className = 'dpp-opt dpp-fake'; b.lang = 'pi'; b.textContent = 'Gợi ý dài ' + (i + 1); li.append(b); ul.append(li); } });
+  await t.p.screenshot({ path: shots + '/b5-popover-1000-long.png' });
+  await t.p.evaluate(() => document.querySelectorAll('.dpp-fake').forEach((b) => b.closest('li').remove()));
 }
-await t.p.waitForTimeout(100);
-if (await save.isDisabled()) { console.log('thẻ chưa cho lưu: còn chữ nghi chưa xem'); }
-else {
-  await save.click();
-  await t.p.waitForSelector('.dpf-ok', { timeout: 4000 });
-  assert.equal(t.calls.filter((c) => c.a === '/tasks/claim-row').length, 1);
-  assert.equal(t.calls.filter((c) => c.a === '/tasks/77/submit').length, 1);
-  assert.equal(t.calls.find((c) => c.a === '/tasks/77/submit').body.decision, 'keep');
-  ok('lưu một lượt: claim-row rồi submit (keep)');
-  await t.p.waitForSelector('.para.c3.st-sent', { state: 'attached' });
-  ok('hàng chuyển “Đã gửi · chờ kiểm”');
-}
+
+// 3. Giữ như cũ cho mọi chữ rồi Lưu: claim-row và submit đúng một lần
+await walk(t.p, false);
+await t.p.locator('.dpp-save .dpf-save').click();
+await t.p.waitForSelector('.dpf-ok', { timeout: 4000 });
+assert.equal(t.calls.filter((c) => c.a === '/tasks/claim-row').length, 1);
+assert.equal(t.calls.filter((c) => c.a === '/tasks/77/submit').length, 1);
+assert.equal(t.calls.find((c) => c.a === '/tasks/77/submit').body.decision, 'keep');
+ok('lưu một lượt: claim-row rồi submit (keep)');
+await t.p.waitForSelector('.para.c3.st-sent', { state: 'attached' });
+ok('hàng chuyển “Đã gửi · chờ kiểm”');
 assert.deepEqual(t.errs, []);
 await t.p.close();
 
-// 4. Ẩn dấu nghi: công tắc ẩn chữ nghi ở tab Chỉ Việt, chạm không mở thẻ
-t = await open({ user: { id: 1, display_name: 'Thử' } }, { width: 1000, height: 900 }, () => { localStorage.setItem('dpt-hide-doubt', '1'); localStorage.setItem('dpt-mode', 'read'); });
+// 4. Ẩn dấu nghi
+t = await open(ME, { width: 1000, height: 900 }, () => { localStorage.setItem('dpt-hide-doubt', '1'); localStorage.setItem('dpt-mode', 'read'); });
 await t.p.waitForSelector('.fq-hit');
 assert.equal(await t.p.evaluate(() => document.documentElement.hasAttribute('data-hide-doubt')), true);
-const decor = await t.p.evaluate(() => getComputedStyle(document.querySelector('.cols .para[lang=vi] .fq')).textDecorationLine);
-assert.equal(decor, 'none');
-await t.p.locator('.cols .para[lang=vi] .fq-hit').first().click({ force: true });
+assert.equal(await t.p.evaluate(() => getComputedStyle(document.querySelector('.cols .para[lang=vi] .fq')).textDecorationLine), 'none');
+await fq1(t.p).click({ force: true });
 await t.p.waitForTimeout(300);
-assert.equal(await t.p.locator('.dpf').count(), 0);
-ok('ẩn dấu nghi (tab Chỉ Việt): không gạch sóng, chạm không mở thẻ');
+assert.equal(await t.p.locator('.dpp').count(), 0);
+ok('ẩn dấu nghi (tab Chỉ Việt): không gạch sóng, chạm không mở khay');
 await t.p.locator('[role=tab][data-v=rv]').click();
 assert.notEqual(await t.p.evaluate(() => getComputedStyle(document.querySelector('.cols .para.c3 .fq')).textDecorationLine), 'none');
 ok('tab Rà soát: cột 3 vẫn gạch sóng dù đã ẩn');
 await t.p.close();
 
-// 5. 320px không tràn ngang khi thẻ mở
-t = await open({ user: { id: 1, display_name: 'Thử' } }, { width: 320, height: 700 });
+// 5. 320px: khay không tràn ngang, danh sách dọc cuộn trong khay
+t = await open(ME, { width: 320, height: 700 });
 await t.p.waitForSelector('.fq-hit');
-await t.p.locator('.cols .para[lang=vi] .fq-hit').first().click();
-await t.p.waitForSelector('.dpf');
+await fq1(t.p).click();
+await t.p.waitForSelector('.dpp');
 assert.ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= 320));
-ok('320px không tràn ngang');
-if (shots) await t.p.locator('.dpf').screenshot({ path: shots + '/b5-card-320.png' });
+const r = await t.p.evaluate(() => { const c = document.querySelector('.dpp').getBoundingClientRect(); return { l: c.left, r: c.right }; });
+assert.ok(r.l >= 0 && r.r <= 320, JSON.stringify(r));
+ok('320px: khay nằm gọn trong màn hình, không tràn ngang');
+if (shots) await t.p.screenshot({ path: shots + '/b5-popover-320.png' });
+// danh sách dài: thêm nhiều mục giả để kiểm cuộn trong khay
+const scrolls = await t.p.evaluate(() => { const ul = document.querySelector('.dpp-list'); if (!ul) return null; for (let i = 0; i < 14; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.className = 'dpp-opt'; b.textContent = 'Gợi-ý-dài-' + i; li.append(b); ul.append(li); } return { sh: ul.scrollHeight, ch: ul.clientHeight, ov: getComputedStyle(ul).overflowY }; });
+if (scrolls) { assert.ok(scrolls.sh > scrolls.ch && scrolls.ov === 'auto'); assert.ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= 320)); ok('danh sách dài cuộn dọc trong khay'); if (shots) await t.p.screenshot({ path: shots + '/b5-popover-320-long.png' }); }
 await t.p.close();
 
-// 6. Chưa đăng nhập: bấm Lưu mở hộp xác nhận (dpt-auth)
+// 6. Chưa đăng nhập: Lưu mở hộp xác nhận
 t = await open({ user: null }, { width: 1000, height: 900 });
 await t.p.waitForSelector('.fq-hit');
-await t.p.locator('.cols .para[lang=vi] .fq-hit').first().click();
-await t.p.waitForSelector('.dpf');
-await t.p.locator('.dpf-b2').first().click();
-const s2 = t.p.locator('.dpf-save');
-for (let i = 0; i < 12 && await s2.isDisabled(); i++) {
-  const chips = t.p.locator('.dpf-chip'); const k = await chips.count(); if (!k) break;
-  await chips.nth(Math.min(i + 1, k - 1)).click(); await t.p.locator('.dpf-b2').first().click();
-}
-assert.equal(await s2.isDisabled(), false);
-await s2.click(); await t.p.waitForSelector('.dpa-dlg', { timeout: 3000 });
+await fq1(t.p).click(); await t.p.waitForSelector('.dpp');
+await walk(t.p, false);
+await t.p.locator('.dpp-save .dpf-save').click(); await t.p.waitForSelector('.dpa-dlg', { timeout: 3000 });
 assert.equal(t.calls.filter((c) => c.a === '/tasks/claim-row').length, 0);
 ok('chưa đăng nhập: Lưu mở hộp xác nhận, chưa nhận hàng');
 await t.p.close();
 
-// 7. Đổi một chữ: chọn gợi ý, chọn lý do, lưu gửi decision=change kèm proposal
-t = await open({ user: { id: 1, display_name: 'Thử' } }, { width: 1000, height: 900 });
+// 7. Chọn một gợi ý: tự có lý do mặc định, submit change kèm proposal
+t = await open(ME, { width: 1000, height: 900 });
 await t.p.waitForSelector('.fq-hit');
-await t.p.locator('.cols .para[lang=vi] .fq-hit').first().click();
-await t.p.waitForSelector('.dpf');
-if (await t.p.locator('.dpf-cand').count()) {
-  await t.p.locator('.dpf-cand').first().click();
-  await t.p.locator('.dpf-b:not(.dpf-b2):not(.dpf-save)').first().click();
-  await t.p.locator('.dpt-fix-reasons button').first().click();
-  const chips = t.p.locator('.dpf-chip'); const k = await chips.count();
-  for (let i = 1; i < k; i++) { await chips.nth(i).click(); await t.p.locator('.dpf-b2').first().click(); }
-  const sv = t.p.locator('.dpf-save');
-  if (!(await sv.isDisabled())) {
-    await sv.click(); await t.p.waitForSelector('.dpf-ok, .dpf-msg.bad', { timeout: 4000 });
-    const sub = t.calls.find((c) => /submit$/.test(c.a));
-    assert.ok(sub, 'có gọi submit'); assert.equal(sub.body.decision, 'change'); assert.ok(sub.body.proposal && sub.body.reason);
-    ok('đổi một chữ: submit decision=change có proposal và lý do');
-  } else console.log('mục 7: nút lưu chưa sáng (kiểm lại thủ công)');
+await fq1(t.p).click(); await t.p.waitForSelector('.dpp');
+if (await t.p.locator('.dpp-opt').count()) {
+  await walk(t.p, true);
+  await t.p.locator('.dpp-save .dpf-save').click(); await t.p.waitForSelector('.dpf-ok, .dpf-msg.bad', { timeout: 4000 });
+  const sub = t.calls.find((c) => /submit$/.test(c.a));
+  assert.ok(sub, 'có gọi submit'); assert.equal(sub.body.decision, 'change'); assert.ok(sub.body.proposal && sub.body.reason);
+  ok('chọn một gợi ý: submit decision=change có proposal và lý do mặc định');
 } else console.log('mục 7 bỏ qua: chữ nghi đầu không có gợi ý');
+await t.p.close();
+
+// 8. "Gõ khác…" chỉ bung ô nhập khi chạm
+t = await open(ME, { width: 1000, height: 900 });
+await t.p.waitForSelector('.fq-hit');
+await fq1(t.p).click(); await t.p.waitForSelector('.dpp');
+assert.equal(await t.p.locator('.dpp-own input').isVisible(), false);
+await t.p.locator('.dpp-lnk').nth(1).click();
+assert.equal(await t.p.locator('.dpp-own input').isVisible(), true);
+ok('“Gõ khác…” mặc định gập, chạm mới bung ô nhập');
+assert.equal(await t.p.locator('.dpt-fix-note').evaluate((e) => e.open), false);
+ok('lý do, ghi chú, nghi ngờ mặc định gập');
 await t.p.close();
 
 await b.close();
