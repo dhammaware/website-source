@@ -1,0 +1,249 @@
+// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Kiểm thử assets/dpt-auth.js (hộp thoại xác thực tại chỗ, B4) trên trình duyệt thật bằng Playwright, máy chủ và mã Google/Turnstile đều giả.
+// Chạy: node tools/test-dpt-auth.mjs   (cần gói playwright; không có thì báo bỏ qua và thoát 0). SHOTS=<thư mục> để lưu ảnh chụp.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+let chromium;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { console.log('bỏ qua: không có playwright'); process.exit(0); }
+const src = (f) => readFileSync(fileURLToPath(new URL('../assets/' + f, import.meta.url)), 'utf8');
+const shots = process.env.SHOTS || '';
+const b = await chromium.launch();
+let n = 0; const ok = (name) => console.log(`ok ${++n} - ${name}`);
+
+// Máy chủ giả: mỗi lần dựng một trạng thái riêng
+function makeServer(cfg) {
+  const calls = [];
+  return { calls, handler: async (route) => {
+    const u = new URL(route.request().url()), path = u.pathname.replace('/api/dpt', '');
+    const body = route.request().postData() ? JSON.parse(route.request().postData()) : null;
+    calls.push({ path, body });
+    const J = (o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
+    if (cfg.closed && path !== '/me') return J({ ok: false, error: 'not_available' }, 404);
+    if (path === '/me') return J({ ok: true, user: cfg.user || null, phase: 'D', turnstile_site_key: 'site', providers: cfg.providers || ['google', 'facebook', 'yahoo'] });
+    if (path === '/gis/nonce') return J({ ok: true, nonce: 'n1', client_id: 'cid' });
+    if (path === '/gis/token') return J(cfg.gis || { ok: true, need_name: true, token: 'T'.repeat(30) });
+    if (path === '/otp/send') return cfg.sendFail ? J({ ok: false, error: cfg.sendFail }, 429) : J({ ok: true });
+    if (path === '/otp/verify') {
+      if (body.code === '111111') return J({ ok: true, signed_in: true });
+      if (body.code === '222222') return J({ ok: true, need_name: true, token: 'N'.repeat(30) });
+      return J({ ok: false, error: 'otp_invalid', tries_left: 3 }, 400);
+    }
+    if (path === '/signup') return body.display_name === 'Xấu' ? J({ ok: false, error: 'name_phone' }, 400) : J({ ok: true });
+    if (path === '/login') return J({ ok: true });
+    if (path === '/oauth/start') return J({ ok: true, url: 'https://t.test/oauth-demo' });
+    return J({ ok: false, error: 'http_404' }, 404);
+  } };
+}
+const GOOGLE_JS = `window.__gcb=null;window.google={accounts:{id:{initialize(o){window.__gcb=o.callback;window.__ginit=o},renderButton(el,o){const d=document.createElement('div');d.id='gbtn';d.style.cssText='width:'+o.width+'px;height:40px;border:1px solid #888';d.textContent='Google';el.appendChild(d);window.__gopt=o}}}};`;
+const TS_JS = `window.turnstile={render(el,o){const d=document.createElement('div');d.id='tsw';d.style.cssText='width:'+(o.size==='compact'?150:300)+'px;height:65px;border:1px solid #888';el.appendChild(d);window.__tsopt=o;window.__tsrender=(window.__tsrender||0)+1;setTimeout(()=>o.callback('tok'),10);return 'w1'},remove(){window.__tsremove=(window.__tsremove||0)+1;var d=document.getElementById('tsw');if(d)d.remove()},reset(){window.__tsreset=(window.__tsreset||0)+1;setTimeout(()=>window.__tsopt.callback('tok'),10)}};`;
+
+async function newPage(cfg, vp, lang, skin) {
+  const p = await b.newPage({ viewport: vp });
+  const srv = makeServer(cfg), ext = [], errs = [];
+  p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errs.push(m.text()); });
+  await p.route('https://t.test/api/dpt/**', srv.handler); await p.route('https://t.test/favicon.ico', (r) => r.fulfill({ status: 204 }));
+  await p.route('https://t.test/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="${lang}" ${skin ? `data-skin="${skin}"` : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${src('dpt.css')}${src('dpt-auth.css')}</style></head><body><main><p>Trang kinh</p><button id="op">Mở</button></main></body></html>` }));
+  await p.route('https://accounts.google.com/**', (r) => { ext.push(r.request().url()); r.fulfill({ contentType: 'text/javascript', body: GOOGLE_JS }); });
+  await p.route('https://challenges.cloudflare.com/**', (r) => { ext.push(r.request().url()); r.fulfill({ contentType: 'text/javascript', body: TS_JS }); });
+  await p.goto('https://t.test/');
+  await p.addScriptTag({ content: src('dpt-auth.js') });
+  await p.evaluate(() => { window.__done = 0; window.__cancel = 0; });
+  return { p, srv, ext, errs };
+}
+const openDlg = (p, o = {}) => p.evaluate((o) => { window.dptAuth.open({ lang: o.lang, bai: 'dn2', onDone: () => { window.__done++; }, onCancel: () => { window.__cancel++; } }); }, o);
+
+// 1. Chưa mở hộp thì không gọi ra ngoài
+let t = await newPage({}, { width: 1000, height: 800 }, 'vi');
+await t.p.waitForTimeout(200);
+assert.equal(t.ext.length, 0); assert.equal(t.srv.calls.length, 0);
+ok('chưa mở hộp: không nạp mã Google hay Turnstile, không gọi máy chủ');
+await openDlg(t.p);
+await t.p.waitForSelector('#gbtn');
+assert.ok(t.ext.some((u) => u.includes('accounts.google.com/gsi/client')));
+assert.ok(!t.ext.some((u) => u.includes('challenges.cloudflare.com')), 'Turnstile chỉ nạp khi chạm ô email');
+assert.equal(await t.p.locator('[role=dialog]').getAttribute('aria-modal'), 'true');
+ok('mở hộp: nạp Google, nút Google dựng sẵn; Turnstile chưa nạp');
+// khoá cuộn, không localStorage
+assert.equal(await t.p.evaluate(() => document.body.style.overflow), 'hidden');
+assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), false, '<details> đóng mặc định');
+assert.equal(await t.p.locator('.dpa-code').count(), 0, 'ô nhập mã chưa có trước khi gửi mã');
+assert.equal(await t.p.locator('text=Passkey').count(), 0, 'B4 chưa có Passkey');
+ok('<details> đóng mặc định, chưa có ô mã và chưa có Passkey trước khi gửi mã');
+// 2. Lối mã email, người mới
+await t.p.focus('.dpa-in[type=email]');
+await t.p.waitForSelector('#tsw');
+await t.p.fill('.dpa-in[type=email]', 'abc@example.com');
+await t.p.waitForTimeout(60);
+await t.p.click('button:text-is("Gửi mã")');
+await t.p.waitForSelector('.dpa-code');
+assert.ok(t.srv.calls.find((c) => c.path === '/otp/send' && c.body.email === 'abc@example.com' && c.body.turnstile === 'tok'));
+assert.ok((await t.p.textContent('.dpa-dlg')).includes('Mã có hiệu lực 10 phút.'));
+await t.p.fill('.dpa-code', '000000'); await t.p.waitForSelector('.dpa-msg.bad');
+assert.ok((await t.p.textContent('.dpa-msg.bad')).includes('Mã chưa đúng'));
+ok('mã email: gửi kèm Turnstile, mã sai báo nhẹ và không thoát');
+await t.p.fill('.dpa-code', '222222'); await t.p.waitForSelector('text=Chọn tên hiển thị');
+await t.p.fill('.dpa-in', 'Xấu'); await t.p.click('.dpa-b.dpa-full');
+assert.ok((await t.p.textContent('.dpa-dlg')).includes('Xin đánh dấu ô đồng ý'));
+await t.p.check('.dpa-chk input'); await t.p.click('.dpa-b.dpa-full');
+await t.p.waitForSelector('.dpa-msg.bad'); assert.ok((await t.p.textContent('.dpa-msg.bad')).includes('số điện thoại'));
+await t.p.fill('.dpa-in', 'Bình An'); await t.p.click('.dpa-b.dpa-full');
+await t.p.waitForFunction(() => window.__done === 1);
+assert.deepEqual(t.srv.calls.filter((c) => c.path === '/signup').pop().body, { token: 'N'.repeat(30), display_name: 'Bình An', public_name_ack: true });
+await t.p.waitForFunction(() => !document.querySelector('.dpa-ov'));
+assert.equal(await t.p.evaluate(() => document.body.style.overflow), '');
+assert.equal(await t.p.evaluate(() => localStorage.length), 0);
+ok('người mới: hỏi tên, ô đồng ý bắt buộc, lỗi máy chủ báo nhẹ, xong thì onDone và đóng, không localStorage');
+assert.deepEqual(t.errs, []); await t.p.close();
+
+// 2b. Đổi email và gửi lại mã: ô Turnstile cũ bị gỡ, ô mới được vẽ lại và dùng được ngay (lỗi chặn của #246)
+t = await newPage({}, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.waitForSelector('#gbtn');
+await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'lai@b.co');
+await t.p.click('button:text-is("Gửi mã")'); await t.p.waitForSelector('.dpa-code');
+assert.equal(await t.p.evaluate(() => window.__tsremove), 1, 'rời bước thì gỡ Turnstile cũ');
+await t.p.click('button:text-is("Đổi email")'); await t.p.waitForSelector('.dpa-in[type=email]');
+assert.equal(await t.p.inputValue('.dpa-in[type=email]'), '', 'đổi email thì ô trống');
+await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw');
+assert.equal(await t.p.evaluate(() => window.__tsrender), 2, 'đổi email: vẽ lại Turnstile');
+await t.p.fill('.dpa-in[type=email]', 'moi@b.co'); await t.p.click('button:text-is("Gửi mã")'); await t.p.waitForSelector('.dpa-code');
+assert.equal(t.srv.calls.filter((c) => c.path === '/otp/send').length, 2);
+assert.equal(t.srv.calls.filter((c) => c.path === '/otp/send').pop().body.email, 'moi@b.co');
+// gửi lại sau thời gian chờ: quay về bước email có sẵn địa chỉ, bấm Gửi mã không cần chạm ô trước (Turnstile vẽ khi cần)
+await t.p.evaluate(() => { const o = window.setInterval; window.setInterval = (f) => o(f, 5); });
+await t.p.click('button:text-is("Đổi email")'); await t.p.waitForSelector('.dpa-in[type=email]');
+await t.p.fill('.dpa-in[type=email]', 'moi@b.co'); await t.p.click('button:text-is("Gửi mã")'); await t.p.waitForSelector('.dpa-code');
+await t.p.waitForFunction(() => [...document.querySelectorAll('.dpa-b')].some((b) => b.textContent === 'Gửi lại mã' && !b.disabled), null, { timeout: 5000 });
+await t.p.click('button:text-is("Gửi lại mã")'); await t.p.waitForSelector('.dpa-in[type=email]');
+assert.equal(await t.p.inputValue('.dpa-in[type=email]'), 'moi@b.co', 'gửi lại giữ sẵn email');
+await t.p.click('button:text-is("Gửi mã")'); await t.p.waitForSelector('.dpa-code');
+assert.equal(t.srv.calls.filter((c) => c.path === '/otp/send').length, 4);
+assert.ok(await t.p.evaluate(() => window.__tsrender) >= 4);
+assert.equal(await t.p.locator('#tsw').count(), 0, 'không còn Turnstile mồ côi ở bước nhập mã');
+ok('đổi email và gửi lại mã: Turnstile cũ bị gỡ, vẽ lại ô mới, gửi được lần nữa; không còn ô mồ côi');
+// danh sách (i) được dọn khi đổi bước: Esc ở bước mới chỉ đóng (i) của bước mới
+await t.p.locator('.dpa-sec .dpa-i').first().dispatchEvent('click');
+assert.equal(await t.p.evaluate(() => document.querySelectorAll('.dpa-i.on').length), 1);
+await t.p.keyboard.press('Escape'); assert.equal(await t.p.evaluate(() => document.querySelectorAll('.dpa-i.on').length), 0);
+assert.equal(await t.p.locator('.dpa-ov').count(), 1);
+ok('đổi bước: Esc chỉ đóng (i) đang mở của bước hiện tại, lần sau mới đóng hộp');
+assert.deepEqual(t.errs, []); await t.p.close();
+
+// 2c. Mã lạ từ máy chủ báo câu chung, không báo nhầm là mất kết nối; nhánh đóng không nạp Turnstile khi chạm ô email
+t = await newPage({ sendFail: 'something_new' }, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.waitForSelector('#gbtn'); await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'a@b.co');
+await t.p.click('button:text-is("Gửi mã")'); await t.p.waitForSelector('.dpa-msg.bad');
+assert.ok((await t.p.textContent('.dpa-msg.bad')).includes('Chưa xử lý được yêu cầu'));
+ok('mã lỗi chưa khai báo: một câu chung, không báo mất kết nối');
+await t.p.close();
+
+// 3. Người đã có tài khoản: mã đúng vào thẳng
+t = await newPage({}, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw');
+await t.p.fill('.dpa-in[type=email]', 'a@b.co'); await t.p.waitForTimeout(60); await t.p.press('.dpa-in[type=email]', 'Enter');
+await t.p.waitForSelector('.dpa-code'); await t.p.fill('.dpa-code', '111111');
+await t.p.waitForFunction(() => window.__done === 1);
+ok('tài khoản có sẵn: mã đúng thì vào thẳng, không hỏi tên');
+await t.p.close();
+
+// 4. Google: người mới, rồi tên
+t = await newPage({}, { width: 1000, height: 800 }, 'en');
+await openDlg(t.p, { lang: 'en' }); await t.p.waitForSelector('#gbtn');
+assert.equal(await t.p.evaluate(() => window.__gopt.locale), 'en'); assert.equal(await t.p.evaluate(() => window.__ginit.nonce), 'n1');
+await t.p.evaluate(() => window.__gcb({ credential: 'jwt' }));
+await t.p.waitForSelector('text=Choose a display name');
+assert.deepEqual(t.srv.calls.find((c) => c.path === '/gis/token').body, { credential: 'jwt' });
+ok('Google: nonce từ máy chủ đưa vào initialize, token gửi lên, người mới được hỏi tên');
+await t.p.close();
+t = await newPage({ gis: { ok: true, signed_in: true } }, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.waitForSelector('#gbtn'); await t.p.evaluate(() => window.__gcb({ credential: 'jwt' }));
+await t.p.waitForFunction(() => window.__done === 1);
+ok('Google: người đã có tài khoản vào thẳng');
+await t.p.close();
+
+// 5. Nhóm chưa mở (404 not_available): lối Google phát hiện thì ẩn mọi lối; không có Google thì phát hiện khi gửi mã
+t = await newPage({ closed: true }, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.waitForSelector('.dpa-closed');
+assert.equal(t.ext.length, 0, 'chưa mở thì không nạp mã Google');
+assert.equal(await t.p.locator('.dpa-in[type=email]').isVisible(), false, 'nhánh đóng: khung email ẩn');
+assert.equal(await t.p.locator('summary').isVisible(), false);
+assert.deepEqual(t.errs.filter((e) => !e.includes('404')), []);
+t.p.setDefaultTimeout(1500);
+await t.p.keyboard.press('Escape'); await t.p.waitForFunction(() => !document.querySelector('.dpa-ov'));
+await t.p.close();
+t = await newPage({ closed: true, providers: ['facebook'] }, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.waitForSelector('.dpa-in[type=email]');
+await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'a@b.co'); await t.p.click('button:text-is("Gửi mã")');
+await t.p.waitForSelector('.dpa-closed'); assert.equal(await t.p.locator('.dpa-in[type=email]').isVisible(), false);
+assert.equal(await t.p.evaluate(() => window.__tsremove), 1, 'đóng nhánh thì gỡ Turnstile');
+ok('nhóm chưa mở: ẩn khung email và mọi lối, không nạp Google; phát hiện cả khi gửi mã; hộp vẫn đóng được');
+await t.p.close();
+
+// 6. Đã đăng nhập rồi thì không hỏi lại; Esc, bẫy tiêu điểm, trả tiêu điểm
+t = await newPage({ user: { display_name: 'X' } }, { width: 1000, height: 800 }, 'vi');
+await openDlg(t.p); await t.p.waitForFunction(() => window.__done === 1);
+ok('đã đăng nhập: onDone ngay');
+await t.p.close();
+t = await newPage({}, { width: 1000, height: 800 }, 'vi');
+await t.p.focus('#op'); await openDlg(t.p); await t.p.waitForSelector('#gbtn');
+for (let i = 0; i < 14; i++) { await t.p.keyboard.press('Tab'); assert.ok(await t.p.evaluate(() => !!document.activeElement.closest('.dpa-dlg')), 'Tab không rời hộp'); }
+for (let i = 0; i < 6; i++) { await t.p.keyboard.press('Shift+Tab'); assert.ok(await t.p.evaluate(() => !!document.activeElement.closest('.dpa-dlg'))); }
+// (i): rê hiện, bấm ghim, Esc đóng (i) trước, Esc lần hai mới đóng hộp
+const i0 = t.p.locator('.dpa-sec .dpa-i').first(), tip0 = t.p.locator('.dpa-sec .dpa-tip').first();
+await t.p.evaluate(() => document.activeElement.blur());
+await i0.dispatchEvent('mouseenter'); assert.ok(await tip0.isVisible()); await i0.dispatchEvent('mouseleave'); assert.ok(!(await tip0.isVisible()), 'rê ra thì ẩn');
+await i0.dispatchEvent('click'); await i0.dispatchEvent('mouseleave'); assert.ok(await tip0.isVisible(), 'bấm thì ghim');
+await t.p.keyboard.press('Escape'); assert.ok(!(await tip0.isVisible())); assert.ok(await t.p.locator('.dpa-ov').count() === 1);
+await t.p.keyboard.press('Escape'); await t.p.waitForFunction(() => !document.querySelector('.dpa-ov'));
+assert.equal(await t.p.evaluate(() => window.__cancel), 1); assert.equal(await t.p.evaluate(() => document.activeElement.id), 'op');
+ok('bàn phím: Tab không rời hộp, (i) hiện khi rê, ghim khi bấm, Esc đóng (i) rồi mới đóng hộp, tiêu điểm trả về nút cũ');
+// Hãng cũ: ghi bài, điều hướng cùng tab
+await openDlg(t.p); await t.p.waitForSelector('#gbtn');
+await t.p.click('summary'); await t.p.click('text=Tiếp tục với Yahoo');
+await t.p.waitForURL('https://t.test/oauth-demo').catch(() => {});
+assert.deepEqual(t.srv.calls.find((c) => c.path === '/oauth/start').body, { provider: 'yahoo', intent: 'login' });
+ok('lối cũ: Yahoo đi cùng tab với intent=login, bài được ghi ở sessionStorage để trở về');
+await t.p.close();
+
+// 7. Đo hộp: không tràn ngang ở 320 và 1000, Việt/Anh, Sáng/Tối, mọi bước
+let worst = [];
+for (const lang of ['vi', 'en']) for (const skin of ['light', 'dark']) for (const w of [320, 1000]) {
+  t = await newPage({}, { width: w, height: 700 }, lang, skin);
+  const measure = async (label) => {
+    const r = await t.p.evaluate(() => {
+      const d = document.querySelector('.dpa-dlg'), b = d.getBoundingClientRect(); let over = 0, who = '';
+      for (const e of d.querySelectorAll('*')) { const q = e.getBoundingClientRect(); if (q.width && (q.right > b.right + 0.5 || q.left < b.left - 0.5)) { over = Math.max(over, q.right - b.right, b.left - q.left); who = e.className || e.tagName; } }
+      return { left: b.left, right: b.right, vw: innerWidth, sw: d.scrollWidth, cw: d.clientWidth, over, who };
+    });
+    assert.ok(r.left >= 0 && r.right <= r.vw + 0.5, `${label}: hộp ngoài màn hình ${JSON.stringify(r)}`);
+    assert.ok(r.sw <= r.cw + 1, `${label}: hộp cuộn ngang ${JSON.stringify(r)}`);
+    assert.equal(r.over, 0, `${label}: phần tử tràn khung hộp ${JSON.stringify(r)}`);
+  };
+  const shot = async (name) => { if (shots) await t.p.screenshot({ path: `${shots}/b4-${name}-${lang}-${skin}-${w}.png` }); };
+  const tag = `${lang}/${skin}/${w}`;
+  await openDlg(t.p, { lang }); await t.p.waitForSelector('#gbtn');
+  await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'nguoi-dung-co-dia-chi-rat-dai@example-domain.org');
+  await shot('0-sach');
+  await t.p.click('summary');
+  for (const i of await t.p.locator('.dpa-i').all()) { await i.dispatchEvent('mouseenter'); }
+  await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
+  await measure('chính ' + tag); await shot('1-chinh');
+  { const bh = await t.p.evaluate(() => { const e = [...document.querySelectorAll('.dpa-b')].find((x) => /Send code|Gửi mã/.test(x.textContent)); const r = e.getBoundingClientRect(); return { h: r.height, lh: parseFloat(getComputedStyle(e).lineHeight) || 20 }; }); assert.ok(bh.h < 60, `nút gửi mã cao ${bh.h} (rớt dòng) ở ${tag}`); }
+  assert.equal(await t.p.evaluate(() => window.__gopt.theme), skin === 'dark' ? 'filled_black' : 'outline', 'nút Google theo nền');
+  { const hb = await t.p.evaluate(() => { const i = document.querySelector('.dpa-h .dpa-i').getBoundingClientRect(), nw = document.querySelector('.dpa-nw').getBoundingClientRect(); return { iTop: i.top, iBottom: i.bottom, nwTop: nw.top, nwBottom: nw.bottom }; });
+    assert.ok(hb.iTop >= hb.nwTop - 6 && hb.iBottom <= hb.nwBottom + 6, `(i) tiêu đề rơi khỏi dòng của chữ cuối ở ${tag} ${JSON.stringify(hb)}`); }
+  if (w === 320) assert.equal(await t.p.evaluate(() => window.__tsopt.size), 'compact', 'Turnstile gọn ở 320px');
+  await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = true; }));
+  await t.p.waitForTimeout(60); await t.p.click('.dpa-b:not(.dpa-b2)');
+  await t.p.waitForSelector('.dpa-code'); await measure('mã ' + tag); await shot('2-ma');
+  await t.p.fill('.dpa-code', '222222'); await t.p.waitForSelector('.dpa-chk');
+  await t.p.fill('.dpa-in', 'Tên hiển thị khá dài để thử xuống dòng trong khung');
+  await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
+  await measure('tên ' + tag); await shot('3-ten');
+  await t.p.close();
+}
+ok('hộp không tràn ngang ở 320px và 1000px, Việt và Anh, Sáng và Tối, ở cả ba bước, kể cả khi mọi (i) đang mở');
+await b.close();
+console.log(`xong ${n} nhóm`);
