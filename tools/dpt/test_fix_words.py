@@ -166,5 +166,18 @@ class ChayLai(unittest.TestCase):
         b, _ = F.process(a, glex, [], "thu")
         self.assertEqual(a, b)
 
+class GhiChuNoteFx(unittest.TestCase):
+    """Trang mới không còn .note-nigg: dòng ghi chú "Chữ đã rà" vẫn phải được giữ và chạy lại không đổi gì."""
+    def test_giu_ghi_chu_khi_khong_co_note_nigg(self):
+        pali, vi = "Saṅghāṭi", "Sanghati"
+        base = page(pali, vi).replace('<p class="note-nigg">x</p>\n', '</details>\n\n<h1 class="title" lang="pi">T</h1>\n')
+        glex = F.Lex(F.WORD.findall(pali))
+        out, st = F.process(base, glex, [], "thu")
+        self.assertEqual(out.count('class="note-fx"'), 1)
+        self.assertLess(out.index('class="note-fx"'), out.index('<h1 class="title"'))
+        out2, _ = F.process(out, glex, [], "thu")
+        self.assertEqual(out, out2)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
