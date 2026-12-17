@@ -113,6 +113,12 @@
   }
 
   let current = null;
+  // Nền tối (Tối, Măng cụt, hay Tự động khi máy để tối): nút Google dùng bản nền đen
+  function darkSkin() {
+    const k = document.documentElement.getAttribute('data-skin');
+    if (k) return k === 'dark' || k === 'mangosteen';
+    return !!(root.matchMedia && root.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
 
   function open(opts) {
     opts = opts || {};
@@ -265,7 +271,7 @@
           }
         });
         const w = Math.max(200, Math.min(320, (gbox.clientWidth || 280)));
-        g.renderButton(gbox, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: w, locale: lang });
+        g.renderButton(gbox, { type: 'standard', theme: darkSkin() ? 'filled_black' : 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: w, locale: lang });
       } catch (e) {
         if (e.message === 'not_available') { closedLane = true; hideLane(); closedNote(); }
         else say(gmsg, L.g_fail, true);

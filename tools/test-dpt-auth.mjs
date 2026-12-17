@@ -68,6 +68,10 @@ assert.equal(await t.p.locator('[role=dialog]').getAttribute('aria-modal'), 'tru
 ok('mở hộp: nạp Google, nút Google dựng sẵn; Turnstile chưa nạp');
 // khoá cuộn, không localStorage
 assert.equal(await t.p.evaluate(() => document.body.style.overflow), 'hidden');
+assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), false, '<details> đóng mặc định');
+assert.equal(await t.p.locator('.dpa-code').count(), 0, 'ô nhập mã chưa có trước khi gửi mã');
+assert.equal(await t.p.locator('text=Passkey').count(), 0, 'B4 chưa có Passkey');
+ok('<details> đóng mặc định, chưa có ô mã và chưa có Passkey trước khi gửi mã');
 // 2. Lối mã email, người mới
 await t.p.focus('.dpa-in[type=email]');
 await t.p.waitForSelector('#tsw');
@@ -173,10 +177,13 @@ for (const lang of ['vi', 'en']) for (const skin of ['light', 'dark']) for (cons
   const tag = `${lang}/${skin}/${w}`;
   await openDlg(t.p, { lang }); await t.p.waitForSelector('#gbtn');
   await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'nguoi-dung-co-dia-chi-rat-dai@example-domain.org');
+  await shot('0-sach');
   await t.p.click('summary');
   for (const i of await t.p.locator('.dpa-i').all()) { await i.dispatchEvent('mouseenter'); }
   await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
   await measure('chính ' + tag); await shot('1-chinh');
+  { const bh = await t.p.evaluate(() => { const e = [...document.querySelectorAll('.dpa-b')].find((x) => /Send code|Gửi mã/.test(x.textContent)); const r = e.getBoundingClientRect(); return { h: r.height, lh: parseFloat(getComputedStyle(e).lineHeight) || 20 }; }); assert.ok(bh.h < 60, `nút gửi mã cao ${bh.h} (rớt dòng) ở ${tag}`); }
+  assert.equal(await t.p.evaluate(() => window.__gopt.theme), skin === 'dark' ? 'filled_black' : 'outline', 'nút Google theo nền');
   if (w === 320) assert.equal(await t.p.evaluate(() => window.__tsopt.size), 'compact', 'Turnstile gọn ở 320px');
   await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = true; }));
   await t.p.waitForTimeout(60); await t.p.click('.dpa-b:not(.dpa-b2)');
