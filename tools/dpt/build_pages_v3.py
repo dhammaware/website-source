@@ -315,7 +315,7 @@ def coll_page(k):
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
 # Thư mời đang tạm ẩn (11/12/2026): muốn bật lại, thêm <a href="/dpt/invitation/">Đọc thư mời ›</a> vào dải này. Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
-INVITE_BAR = '<p class="invite-bar"><span>DhammaPāṭha cần người cùng rà soát.</span><a href="/dpt/origins/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
+INVITE_BAR = '<p class="invite-bar"><span>Giới thiệu về DhammaPāṭha.</span><a href="/dpt/origins/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
 
 def main_index():
     """Mục lục /dpt/ (PR-4, Sư và Gemini duyệt mẫu 16/12/2026): năm hàng <details>; phần thân do index_sets.render dựng.

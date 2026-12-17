@@ -75,7 +75,7 @@ test('gửi mã rồi nhập đúng: email mới nhận thẻ để hỏi tên, 
   const su = await call('/signup', { token: v.json.token, display_name: 'Người thử', public_name_ack: true });
   assert.equal(su.status, 200); assert.ok(hasSession(su));
   const me = await db.prepare('SELECT display_name, status FROM volunteers WHERE email = ?').bind(email).first();
-  assert.equal(me.display_name, 'Người thử'); assert.equal(me.status, 'trial');
+  assert.equal(me.display_name, 'Người thử'); assert.equal(me.status, 'active');   // cổng mở: vào thẳng, không còn ba hàng mẫu (B5)
   // lần sau cùng email: vào thẳng
   const s2 = await call('/otp/send', { email });
   const v2 = await call('/otp/verify', { email, code: s2.json.dev.code });
@@ -385,4 +385,37 @@ test('nhận đúng hàng: người mới đủ trần hàng chờ thì bị ch�
   const [p, q] = [await volunteer(), await volunteer()];
   const res = await Promise.all([claim(p, 'sn9', 'z1'), claim(q, 'sn9', 'z1')]);
   assert.deepEqual(res.map((x) => x.status).sort(), [200, 409]);
+});
+
+// ---------- B5: người mới vào thẳng 'active' khi cổng mở; cổng đóng thì giữ 'trial' như cũ ----------
+async function signupVia(env) {
+  const email = newEmail();
+  const s = await call('/otp/send', { email }, { env });
+  const code = s.json.dev && s.json.dev.code;
+  if (!code) return null;
+  const v = await call('/otp/verify', { email, code }, { env });
+  const su = await call('/signup', { token: v.json.token, display_name: 'Tên thử ' + seq, public_name_ack: true }, { env });
+  assert.equal(su.status, 200);
+  return db.prepare('SELECT status, newcomer, activated_at FROM volunteers WHERE email = ?').bind(email).first();
+}
+test('/signup khi cổng đã mở: vào thẳng active, newcomer = 1, có ngày kích hoạt (không còn ba hàng mẫu)', async () => {
+  const v = await signupVia(E());
+  assert.equal(v.status, 'active'); assert.equal(v.newcomer, 1); assert.ok(v.activated_at > 0);
+});
+test('/signup khi cổng chưa tới ngày: giữ trial như cũ, newcomer = 0', async () => {
+  // Đường cũ (/register) vẫn chạy khi cổng đóng; dùng thẻ bắt đầu cũ: /login gửi thẻ vào việc cho email chưa có tài khoản.
+  const email = newEmail(), env = E({ INLINE_AUTH_FROM: '2999-01-01' });
+  const tok = 'T'.repeat(40);
+  await db.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at) VALUES (?, ?, NULL, ?, ?)')
+    .bind(await sha256(tok), email, NOW(), NOW() + 3600000).run();
+  const su = await call('/signup', { token: tok, display_name: 'Cổng đóng', public_name_ack: true }, { env });
+  assert.equal(su.status, 200);
+  const v = await db.prepare('SELECT status, newcomer, activated_at FROM volunteers WHERE email = ?').bind(email).first();
+  assert.equal(v.status, 'trial'); assert.equal(v.newcomer, 0); assert.equal(v.activated_at, null);
+});
+test('/me báo inline_open theo cổng', async () => {
+  const get = async (env) => (await (await worker.fetch(new Request('https://dhammaware.org/api/dpt/me', { headers: { Origin: 'https://dhammaware.org' } }), env, {})).json()).inline_open;
+  assert.equal(await get(E()), true);
+  assert.equal(await get(E({ INLINE_AUTH_FROM: '' })), false);
+  assert.equal(await get(E({ INLINE_AUTH_FROM: '2999-01-01' })), false);
 });

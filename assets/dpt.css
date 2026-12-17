@@ -590,3 +590,11 @@ html:not([data-ui="en"]) .idx [lang="en"]{display:none}
 .idx-open a{color:var(--brand)}
 .idx .src{margin-top:18px}
 @media (prefers-reduced-motion:reduce){.idx-set>summary::before{transition:none}}
+/* Chạm-sửa tại chỗ và ẩn dấu nghi lỗi (B5): nằm ở đây vì phải có hiệu lực trước khi mã thẻ được nạp */
+.fq-hit{cursor:pointer;padding:6px 0;margin:-6px 0;border-radius:3px}
+.fq-hit:hover,.fq-hit:focus-visible{background:var(--soft);outline:none}
+.fq-hit.cur{outline:2px solid var(--mauve,#0969DA);outline-offset:1px;background:var(--soft)}
+html[data-hide-doubt] main.read>div[data-view=read] .para .fq,html[data-hide-doubt] main.read>div[data-view=pv] .para .fq{text-decoration:none;cursor:auto;background:none}
+/* Thẻ Rà soát: cột 2 giữ chữ gốc, không gạch sóng (đã có ở cột 3) */
+main.read>div[data-view=rv] .para[lang=vi] .fq{text-decoration:none;cursor:auto;background:none;padding:0;margin:0}
+.st-sent .fq{text-decoration:none;cursor:auto}

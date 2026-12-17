@@ -19,6 +19,11 @@ export function requireOpen(env, now) {
   const from = inlineAuthFromMs(env);
   if (from == null || now < from) throw new HttpError(404, 'not_available');
 }
+// Cổng đã mở chưa (không ném lỗi): dùng cho /me để trang biết có bật chạm-sửa tại chỗ hay không, và cho /signup.
+export function inlineOpen(env, now) {
+  const from = inlineAuthFromMs(env);
+  return from != null && now >= from;
+}
 export function otpDailyCap(env) {
   const n = parseInt(env.OTP_DAILY_CAP, 10);
   return Number.isFinite(n) && n >= 0 ? n : LIMITS.otpDailyCap;
