@@ -44,7 +44,7 @@
 
   // ---- Tô sáng chéo cột 1 ----
   const SKIP = '.n, .tnv-num, .ph, script, style';
-  const WORD_RE = /[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu;
+  const WORD_RE = new RegExp(W.WORD.source, 'gu');   // dùng chung biểu thức tách chữ với dpt-word.js
   function textNodes(el) {
     const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n);
@@ -92,7 +92,7 @@
   }
   // Câu đề xuất của cả hàng: parts là kết quả W.split(bản máy); chữ ở vị trí lẻ.
   function rowProposal(parts, words, edits) {
-    return parts.map((x, i) => { if (i % 2 === 0) return x; const n = (i - 1) / 2; return edits.has(n) ? edits.get(n) : words[n].text; }).join('');
+    return parts.map((x, i) => { if (i % 2 === 0) return x; const n = (i - 1) / 2; return edits && edits.has(n) ? edits.get(n) : words[n].text; }).join('');
   }
 
   // ---- Hộp gập ghi chú / nghi ngờ kèm nhóm lý do ngắn ----

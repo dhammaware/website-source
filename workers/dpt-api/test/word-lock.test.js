@@ -121,3 +121,20 @@ test('excerpt: giữ trọn chữ khớp, cắt ở ranh giới chữ, vị trí
   assert.deepEqual(W.excerpt('ngắn thôi', [], 80), { text: 'ngắn thôi', matches: [] });
   const e2 = W.excerpt(p, [], 30); assert.ok(e2.text.startsWith('evaṁ') && e2.text.endsWith(' …'));
 });
+
+test('excerpt: chữ khớp là phần đầu của chữ ghép dài hơn giới hạn vẫn được giữ trọn và tô', () => {
+  const long = 'saṅghāṭipattacīvaradhāraṇasampajānakārī';   // 39 ký tự, một chữ ghép liền
+  const p = 'atha kho bhagavā bhikkhū āmantesi ' + long + ' hoti ca puna';
+  const m = W.matchesIn('Saṅghāṭi', p);
+  assert.equal(m.length, 1);
+  for (const max of [20, 30, 40]) {
+    const e = W.excerpt(p, m, max);
+    assert.ok(e.text.includes(long), `max ${max}: ${e.text}`);
+    assert.equal(e.matches.length, 1, `max ${max}`);
+    assert.equal(e.text.slice(e.matches[0].start, e.matches[0].end), 'saṅghāṭi');
+  }
+  // chữ khớp ở cuối câu dài
+  const q = long + ' ' + 'x'.repeat(5) + ' hoti '.repeat(20);
+  const e2 = W.excerpt(q, W.matchesIn('Saṅghāṭi', q), 40);
+  assert.ok(e2.text.startsWith(long) && e2.matches.length === 1);
+});

@@ -248,6 +248,9 @@
     // lùi về ranh giới chữ (khoảng trắng); không cắt vào chữ khớp
     if (a > 0) { const sp = raw.indexOf(' ', a); if (sp !== -1 && sp < b) a = sp + 1; }
     if (b < raw.length) { const sp = raw.lastIndexOf(' ', b); if (sp > a) b = sp; }
+    // Giữ trọn chữ chứa chỗ khớp đầu tiên (kể cả chữ ghép dài hơn giới hạn): ranh giới khoảng trắng ở trên không được làm rơi nó.
+    const first = matches && matches[0] && pos[matches[0].index];
+    if (first) { a = Math.min(a, first[0]); b = Math.max(b, first[1]); }
     for (const [x, y] of spans) { if (x < a && y > a) a = x; if (x < b && y > b) b = y; }
     const lead = a > 0 ? '… ' : '', tail = b < raw.length ? ' …' : '';
     return { text: lead + raw.slice(a, b) + tail, matches: spans.filter(([x, y]) => x >= a && y <= b).map(([x, y]) => ({ start: x - a + lead.length, end: y - a + lead.length })) };
@@ -264,5 +267,5 @@
     return out;
   }
 
-  root.dptWord = { MAX_PROPOSAL, clean, split, words, key, isVariant, isOneWord, checkProposal, isForeign, suggest, candidates, wordChange, checkTyped, applyCase, looksOff, evidenceFor, matchesIn, excerpt, rangeLabel, neighborRows };
+  root.dptWord = { WORD, MAX_PROPOSAL, clean, split, words, key, isVariant, isOneWord, checkProposal, isForeign, suggest, candidates, wordChange, checkTyped, applyCase, looksOff, evidenceFor, matchesIn, excerpt, rangeLabel, neighborRows };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
