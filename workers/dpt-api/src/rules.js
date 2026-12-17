@@ -29,6 +29,12 @@ export const LIMITS = {
   sameIpSignupsPerDay: 3,           // từ 3 tài khoản mới cùng một IP trong một ngày thì báo
   lockedInviteesPause: 2,           // người mời có từ 2 người được mời bị khoá thì tạm dừng
   loginMailsPerHourEmail: 5, loginMailsPerHourIp: 20, registerPerHourIp: 10,
+  otpTtlMs: 10 * 60000,          // mã 6 số: 10 phút, dùng một lần
+  otpMaxAttempts: 5,             // nhập sai 5 lần thì khoá mã
+  otpMailsPerHourEmail: 3, otpMailsPerDayEmail: 8, otpMailsPerHourIp: 10, otpMailsPerDayIp: 30,
+  otpDailyCap: 100,              // trần cứng số thư mã mỗi 24 giờ (giữ hạn mức Brevo cho thư khác); đặt lại bằng OTP_DAILY_CAP
+  otpVerifyPerHourIp: 60,        // số lần nhập mã mỗi giờ cho mỗi mạng
+  gisPerHourIp: 30,              // mở hộp thoại Google, đổi mã Google
   oauthStartsPerHourIp: 30,      // bấm nút đăng nhập bằng Google/Microsoft/Yahoo
 };
 

@@ -94,3 +94,11 @@ Chế độ thử (`DEV_MODE=1`) không gửi thư, không gọi Turnstile; link
 - Trước khi gộp: Sư chạy migration `0022_notify_mail.sql` trên D1 thật, rồi mới đẩy Worker. Đặt địa chỉ nhận thư vận hành bằng Secret: `npx wrangler secret put NOTIFY_TO` (một hay nhiều địa chỉ, cách nhau dấu phẩy). Không ghi địa chỉ ấy vào `wrangler.jsonc`.
 - Trần `NOTIFY_DAILY_CAP` (mặc định 100 thư mỗi ngày) chỉ tính thư thông báo; thư đăng nhập không qua bộ đếm này. Gói Brevo miễn phí ghi 300 thư mỗi ngày (kiểm lại ở bảng điều khiển Brevo trước khi bật).
 - Liên kết tắt: `GET /api/dpt/notify/off?t=…` chỉ hiện trang một nút; `POST` cùng địa chỉ mới tắt (cũng là đích của `List-Unsubscribe-Post`).
+
+## Xác thực tại chỗ và nhận đúng hàng (B2, 17/12/2026)
+- Mã ở `src/inline-auth.js`, `src/session.js`; migration `0023_inline_auth.sql` (bảng `otp_codes`, chỉ bản băm, tự xoá sau 2 ngày).
+- Cổng: biến `INLINE_AUTH_FROM` (ngày, giờ Việt Nam). Để trống thì `/otp/*` và `/gis/*` trả 404 `not_available`: gộp mã không đổi gì cho người dùng. Không có giao diện nào gọi chúng cho tới B4.
+- `POST /otp/send` (Turnstile bắt buộc), `POST /otp/verify`: mã 6 số, hạn 10 phút, khoá sau 5 lần sai (mỗi lần nhập tính trước khi so), gửi mã mới huỷ mã cũ; giới hạn theo email (3 mỗi giờ, 8 mỗi ngày), theo mạng (10 và 30) và trần cứng `OTP_DAILY_CAP` (mặc định 100 mỗi 24 giờ) để giữ hạn mức Brevo; KHÔNG dùng `mail_counter` của thư thông báo. Người mới nhận thẻ `token`, trang hỏi tên hiển thị rồi gọi `/signup`.
+- `POST /gis/nonce`, `POST /gis/token`: Google một chạm. Nonce mới mỗi lần, gắn cookie `__Host-dpt-gis` (10 phút), dùng một lần; `verifyIdToken` kiểm chữ ký, iss, aud, hạn, nonce. Không lấy tên từ Google. Cần thêm `https://dhammaware.org` vào "Authorized JavaScript origins" của OAuth client Google (cùng client ID với nút đăng nhập hiện có).
+- `POST /tasks/claim-row` {sutta, row_label, row_no?}: nhận đúng hàng, dùng lại giữ chỗ 30 phút, trần người mới, trần mỗi ngày; lỗi `row_not_found`, `row_ambiguous`, `row_taken`, `row_done`, `row_flagged`, `already_submitted`.
+- Trước khi gộp vào `main`: gộp là tự áp migration 0023 và đẩy Worker. Chỉ gộp khi Chính sách đã có hiệu lực và Sư sẵn sàng; route vẫn đóng cho tới khi Sư đặt `INLINE_AUTH_FROM`.

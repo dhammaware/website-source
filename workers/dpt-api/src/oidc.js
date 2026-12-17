@@ -218,3 +218,38 @@ async function graphMe(p, accessToken) {
   if (!r.ok || typeof d.id !== 'string' || !/^[0-9]{1,40}$/.test(d.id)) throw new HttpError(400, 'bad_sub');
   return { sub: d.id };   // không có email: không nối với tài khoản email cũ
 }
+
+// ---------- Google một chạm tại chỗ (Google Identity Services, B2) ----------
+// Hộp thoại xác nhận ngay trên trang kinh nhận từ Google một ID token (credential). Máy chủ: (1) cấp nonce mới cho mỗi lần
+// mở hộp thoại, gắn với cookie tạm của chính trình duyệt đó; (2) nhận credential, kiểm chữ ký, iss, aud, hạn, nonce bằng
+// verifyIdToken; nonce dùng một lần. Tái dùng bảng oauth_states (provider 'google_gis'), nên không cần bảng mới.
+// Chỉ giữ mã định danh (băm) như luồng chuyển hướng; không lấy tên, ảnh của Google; email chỉ dùng tạm để nối tài khoản cũ.
+export const GIS_PROVIDER = 'google_gis';
+
+export async function startGis(env, now) {
+  const p = providerConfig(env, 'google');
+  if (!p) throw new HttpError(400, 'provider_unavailable');
+  const nonce = randomToken(), bind = randomToken();
+  await env.DB.prepare(
+    `INSERT INTO oauth_states (state_hash, provider, nonce, verifier, intent, created_at, expires_at, bind_hash)
+     VALUES (?, ?, ?, '-', 'login', ?, ?, ?)`)
+    .bind(await sha256(randomToken()), GIS_PROVIDER, nonce, now, now + STATE_TTL_MS, await sha256(bind)).run();
+  return { nonce, bind, clientId: p.clientId };
+}
+
+export async function finishGis(env, credential, bind, now) {
+  const p = providerConfig(env, 'google');
+  if (!p) throw new HttpError(400, 'provider_unavailable');
+  if (typeof credential !== 'string' || credential.length < 20 || credential.length > 4096) throw new HttpError(400, 'bad_id_token');
+  if (typeof bind !== 'string' || !bind || bind.length > 100) throw new HttpError(400, 'state_mismatch');
+  // Dùng một lần: dòng bị xoá dù credential sau đó đúng hay sai.
+  const st = await env.DB.prepare(
+    'DELETE FROM oauth_states WHERE bind_hash = ? AND provider = ? AND expires_at > ? RETURNING nonce')
+    .bind(await sha256(bind), GIS_PROVIDER, now).first();
+  if (!st) throw new HttpError(400, 'state_expired');
+  const claims = await verifyIdToken(p, credential, st.nonce, now);
+  const idHash = await hmac(env.RATE_PEPPER, `oidc|google|${claims.sub}`);   // cùng khoá với luồng chuyển hướng: một người, một tài khoản
+  const email = claims.email_verified === true || claims.email_verified === 'true'
+    ? String(claims.email || '').trim().toLowerCase() : '';
+  return { idHash, email };
+}
