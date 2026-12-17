@@ -2,7 +2,6 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
    DhammaPāṭha · khay nổi chạm-sửa tại chỗ trên trang kinh (B5). Dùng biến màu của dpt.css. */
-mark.dpt-hl{background:var(--hl,#FFF1B8);color:inherit;border-radius:3px;padding:0 2px}
 .dpp *{box-sizing:border-box;min-width:0}
 .dpf-l,.dpf-l2{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font:600 .85rem var(--ui);color:var(--muted)}
 .dpp .tnv-ed-row{margin:8px 0}

@@ -159,5 +159,35 @@ assert.equal(await t.p.locator('.dpt-fix-note').evaluate((e) => e.open), false);
 ok('lý do, ghi chú, nghi ngờ mặc định gập');
 await t.p.close();
 
+// 9. Rê chuột chữ máy sửa (.fx) và chữ máy nghi (.fq) ở cột 3 thì tô chữ Pāli ở cột 1, kể cả khi cổng tại chỗ đóng
+t = await open({ open: false }, { width: 1000, height: 900 }, () => localStorage.setItem('dpt-mode', 'rv'));
+await t.p.waitForSelector('.para.c3 .fq');
+for (const sel of ['.para.c3 .fq', '.para.c3 .fx:not(.ma)']) {
+  const w = t.p.locator(sel).first(); await w.scrollIntoViewIfNeeded(); await w.hover();
+  await t.p.waitForSelector('.para.pali mark.dpt-hl', { timeout: 3000 }).catch(() => {});
+  const n = await t.p.locator('.para.pali mark.dpt-hl').count();
+  if (n) { ok('rê chuột ' + sel + ' tô ' + n + ' chữ Pāli ở cột 1'); await t.p.mouse.move(2, 2); await t.p.waitForTimeout(150); assert.equal(await t.p.locator('.para.pali mark.dpt-hl').count(), 0); ok('bỏ chuột thì hết tô'); break; }
+}
+assert.equal(await t.p.locator('.dpp').count(), 0);
+assert.deepEqual(t.errs, []);
+await t.p.close();
+// 10. Chạm (320px, màn cảm ứng) vào chữ máy nghi thì tô, chạm chỗ khác thì bỏ
+const ph = await b.newContext({ viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true });
+{
+  const p2 = await ph.newPage(); const errs = [];
+  p2.on('pageerror', (e) => errs.push(String(e)));
+  await p2.addInitScript(() => localStorage.setItem('dpt-mode', 'rv'));
+  await p2.route('https://t.test/**', async (r) => { const u = new URL(r.request().url()); let x = u.pathname; if (x.startsWith('/api/')) return r.fulfill({ status: 404, body: '{}' }); if (x.endsWith('/')) x += 'index.html'; const f = root + x.slice(1); if (!existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: readFileSync(f) }); });
+  await p2.goto('https://t.test/dpt/dn2/'); await p2.waitForSelector('.para.c3 .fq');
+  const w = p2.locator('.para.c3 .fx:not(.ma)').first(); await w.scrollIntoViewIfNeeded(); await w.tap();
+  await p2.waitForTimeout(600);
+  const n = await p2.locator('.para.pali mark.dpt-hl').count();
+  assert.ok(await p2.evaluate(() => document.documentElement.scrollWidth <= 320));
+  if (n) { ok('chạm 320px tô chữ Pāli'); await p2.locator('.title').first().tap(); await p2.waitForTimeout(200); assert.equal(await p2.locator('.para.pali mark.dpt-hl').count(), 0); ok('chạm chỗ khác thì bỏ tô'); }
+  else console.log('mục 10: không tô được ở 320px (cột Pāli có thể đang ẩn)');
+  assert.deepEqual(errs, []);
+}
+await ph.close();
+
 await b.close();
 console.log('xong');

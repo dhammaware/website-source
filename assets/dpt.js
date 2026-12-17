@@ -194,7 +194,7 @@
 
     // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
     // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
-    var RV = "20261217f", reviewLoad = null, reviewOn = false;
+    var RV = "20261217g", reviewLoad = null, reviewOn = false;
     function loadReview(cb) {
       if (window.dptReview) return cb();
       if (reviewLoad) { reviewLoad.push(cb); return; }
@@ -229,6 +229,35 @@
       var w = e.target.closest && e.target.closest(".fq-hit"); if (!w || !reviewOn || hideOn()) return;
       e.preventDefault(); openFix(w);
     });
+    // Rê chuột (hoặc chạm) vào chữ máy sửa (.fx) hay chữ máy nghi (.fq) thì cột Pāli tô sáng chữ tương ứng (lõi tô sáng của dpt-fix.js).
+    // Không cần đăng nhập hay cổng tại chỗ: chỉ nạp dpt-word.js và dpt-fix.js lúc rê lần đầu. Cột Pāli đang ẩn thì bỏ qua.
+    var coreLoad = null, hovPali = null;
+    function loadCore(cb) {
+      if (window.dptFix) return cb();
+      if (coreLoad) { coreLoad.push(cb); return; }
+      coreLoad = [cb]; var q = ["dpt-word.js", "dpt-fix.js"], i = 0;
+      (function next() {
+        if (i >= q.length) { var w = coreLoad; coreLoad = null; w.forEach(function (f) { f(); }); return; }
+        var sc = el("script"); sc.src = "/assets/" + q[i++] + "?v=" + RV; sc.onload = next; sc.onerror = function () { coreLoad = null; };
+        document.head.appendChild(sc);
+      })();
+    }
+    function paliOf(w) {
+      var own = w.closest(".para"); if (!own) return null;
+      var p = own.getAttribute("lang") === "vi" ? own.previousElementSibling : (own.classList.contains("c3") && own.previousElementSibling ? own.previousElementSibling.previousElementSibling : null);
+      return p && p.classList.contains("pali") ? p : null;
+    }
+    function hoverOn(w) {
+      var p = paliOf(w); if (!p || !p.offsetParent) return;
+      loadCore(function () { if (hovPali && hovPali !== p) window.dptFix.clearHighlight(hovPali); hovPali = p; window.dptFix.highlight(p, (w.textContent || "").trim()); });
+    }
+    function hoverOff() {
+      if (document.querySelector(".dpp")) return;   // khay sửa đang mở tự giữ phần tô của nó
+      if (hovPali && window.dptFix) window.dptFix.clearHighlight(hovPali); hovPali = null;
+    }
+    cols.addEventListener("mouseover", function (e) { var w = e.target.closest && e.target.closest(".fx, .fq"); if (w) hoverOn(w); });
+    cols.addEventListener("mouseout", function (e) { var w = e.target.closest && e.target.closest(".fx, .fq"); if (w && !(e.relatedTarget && w.contains(e.relatedTarget))) hoverOff(); });
+    document.addEventListener("click", function (e) { var w = e.target.closest && e.target.closest(".fx, .fq"); if (w && cols.contains(w)) hoverOn(w); else hoverOff(); });   // điện thoại: chạm chữ thì tô, chạm chỗ khác thì bỏ
     function enableFix() {
       if (!window.fetch) return;
       fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
