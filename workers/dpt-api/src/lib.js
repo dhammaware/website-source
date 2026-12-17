@@ -39,7 +39,7 @@ const BASE_HEADERS = {
 export function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...BASE_HEADERS, ...extra } });
 }
-export function fail(status, code) { return json({ ok: false, error: code }, status); }
+export function fail(status, code, extra = {}) { return json({ ok: false, error: code }, status, extra); }
 
 export async function readJson(request) {
   const ct = request.headers.get('Content-Type') || '';
@@ -73,6 +73,11 @@ export const OAUTH_BIND_COOKIE = '__Host-dpt-oauth';
 export const OAUTH_BIND_TTL_SEC = 600;
 export function oauthBindCookie(value, maxAgeSec = OAUTH_BIND_TTL_SEC) {
   return `${OAUTH_BIND_COOKIE}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`;
+}
+// Cookie tạm gắn nonce của hộp thoại Google (đăng nhập tại chỗ) với đúng trình duyệt đã mở hộp thoại; 10 phút, dùng một lần.
+export const GIS_COOKIE = '__Host-dpt-gis';
+export function gisCookie(value, maxAgeSec = OAUTH_BIND_TTL_SEC) {
+  return `${GIS_COOKIE}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`;
 }
 export function sessionCookie(value, maxAgeSec) {
   return `${COOKIE}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`;

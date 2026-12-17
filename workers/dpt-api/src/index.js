@@ -18,6 +18,8 @@ import { enabledProviders, startAuth, finishAuth } from './oidc.js';
 import { countAndPass, deviceSummary } from './dem-may.js';
 import { myHistory } from './viec.js';
 import { notifyDaily, unsubscribeRoute } from './notify.js';
+import { startSession, newStartToken, blockKey, isBlockedEmail } from './session.js';
+import { otpSend, otpVerify, gisNonce, gisToken } from './inline-auth.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
 import { REVIEWED_SQL } from './reviewed.js';
@@ -103,6 +105,11 @@ async function route(request, env) {
     case '/email-check': return emailCheck(request, env, body, now);
     case '/register': return register(request, env, body, now, phase);
     case '/oauth/start': return oauthStart(request, env, body, now, phase);
+    // Xác thực tại chỗ (B2): chỉ mở khi tới ngày INLINE_AUTH_FROM (src/inline-auth.js).
+    case '/otp/send': return otpSend(request, env, body, now, phase);
+    case '/otp/verify': return otpVerify(request, env, body, now, phase);
+    case '/gis/nonce': return gisNonce(request, env, now);
+    case '/gis/token': return gisToken(request, env, body, now, phase);
   }
 
   const me = await currentUser(request, env, now);
@@ -118,6 +125,7 @@ async function route(request, env) {
   if (path === '/invites') return createInvite(env, me, now, phase);
   if (path === '/invites/list') return listInvites(env, me, now);
   if (path === '/tasks/next') return nextTask(env, me, now, body.skip);
+  if (path === '/tasks/claim-row') return claimRow(env, me, body, now);
   let m;
   if ((m = path.match(/^\/tasks\/(\d+)\/submit$/))) return submitTask(env, me, Number(m[1]), body, now);
   if ((m = path.match(/^\/tasks\/(\d+)\/release$/))) return releaseTask(env, me, Number(m[1]), now);
@@ -356,19 +364,6 @@ async function emailCheck(request, env, body, now) {
 }
 
 // ---------- Thẻ "vào việc" cho email chưa có tài khoản (migration 0009) ----------
-async function newStartToken(env, email, name, now, ttl) {
-  const token = randomToken();
-  await env.DB.prepare('INSERT INTO signup_tokens (token_hash, email, display_name, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(await sha256(token), email, name || null, now, now + ttl).run();
-  return token;
-}
-
-// Email bị chặn đăng ký lại (migration 0011): so bằng mã băm HMAC.
-const blockKey = (env, email) => hmac(env.RATE_PEPPER, 'block|' + email);
-async function isBlockedEmail(env, email) {
-  return !!(await env.DB.prepare('SELECT 1 AS x FROM blocked_emails WHERE email_hash = ?').bind(await blockKey(env, email)).first());
-}
-
 async function sendStartLink(env, email, name, now) {
   if (await isBlockedEmail(env, email)) return null;   // không gửi thư; nơi gọi trả lời như thường để không ai dò được
   if (!name) {   // đã ghi tên ở khung Liên hệ thì điền sẵn
@@ -531,13 +526,6 @@ function backToPage(env, err, cookie) {
     'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
   if (cookie) headers['Set-Cookie'] = cookie;
   return new Response(null, { status: 303, headers });
-}
-
-async function startSession(env, volunteerId, now) {
-  const sid = randomToken();
-  await env.DB.prepare('INSERT INTO sessions (id_hash, volunteer_id, created_at, expires_at, refreshed_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(await sha256(sid), volunteerId, now, now + LIMITS.sessionTtlMs, now).run();
-  return sessionCookie(sid, Math.floor(LIMITS.sessionTtlMs / 1000));
 }
 
 // Đây là trang trình duyệt mở thẳng (không phải lời gọi từ mã), nên lỗi nào cũng đưa về trang /dpt/contribute/
@@ -766,6 +754,39 @@ async function nextTask(env, me, now, skipRaw) {
     }
   }
   return fail(409, 'busy');
+}
+
+
+// Nhận đúng một hàng theo (bài, số đoạn) khi người dùng bắt đầu sửa trên trang kinh (B2). Dùng lại nguyên cơ chế giữ chỗ
+// 30 phút, trần hàng chờ của người mới và trần việc mỗi ngày như /tasks/next; chỉ hàng loại chinh_ta có trong tasks.
+// Mã lỗi rõ để trang báo nhẹ: row_not_found, row_ambiguous, row_taken, row_done, row_flagged, already_submitted.
+async function claimRow(env, me, body, now) {
+  const sutta = typeof body.sutta === 'string' ? body.sutta : '';
+  const label = typeof body.row_label === 'string' ? body.row_label.normalize('NFC').trim() : '';
+  if (!SUTTA_ID.test(sutta) || !label || label.length > 40) return fail(400, 'bad_row');
+  let rows = (await env.DB.prepare("SELECT * FROM tasks WHERE sutta = ? AND row_label = ? AND kind = 'chinh_ta' ORDER BY row_no").bind(sutta, label).all()).results;
+  if (rows.length > 1 && Number.isInteger(body.row_no)) rows = rows.filter(r => r.row_no === body.row_no);
+  if (!rows.length) return fail(404, 'row_not_found');
+  if (rows.length > 1) return fail(409, 'row_ambiguous');
+  const t = rows[0];
+  if (await env.DB.prepare('SELECT 1 AS x FROM submissions WHERE task_id = ? AND volunteer_id = ?').bind(t.id, me.id).first()) return fail(409, 'already_submitted');
+  if (await env.DB.prepare("SELECT 1 AS x FROM ghep_loi WHERE task_id = ? AND trang_thai IN ('cho','nhan')").bind(t.id).first()) return fail(409, 'row_flagged');
+  if (t.status === 'submitted' || t.status === 'done') return fail(409, 'row_done');
+  const live = t.status === 'claimed' && t.claim_expires > now;
+  if (live && t.claimed_by !== me.id) return fail(409, 'row_taken');
+  if (!live || t.claimed_by !== me.id) {   // hàng này chưa phải của mình: áp trần như khi xin hàng mới
+    if (await newcomerFull(env, me)) return newcomerWaitFail(env, me);
+    if (await todayCount(env, me.id, now) >= dailyCap(await keptCount(env, me.id))) return fail(429, 'daily_cap');
+  }
+  const got = await env.DB.prepare(
+    `UPDATE tasks SET status = 'claimed', claimed_by = ?, claim_expires = ?, updated_at = ?
+      WHERE id = ? AND (status = 'open' OR (status = 'claimed' AND (claim_expires < ? OR claimed_by = ?))) RETURNING *`)
+    .bind(me.id, now + LIMITS.claimTtlMs, now, t.id, now, me.id).first();
+  if (!got) return fail(409, 'row_taken');
+  // Mỗi người giữ một hàng tại một lúc (như /tasks/next): nhả hàng khác đang giữ.
+  await env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE claimed_by = ? AND status = 'claimed' AND id != ?")
+    .bind(now, me.id, t.id).run();
+  return json({ ok: true, task: taskView(got) });
 }
 
 // ---------- Bài đang làm và tiến độ (Sư chọn 02/12/2026, 07:44) ----------
@@ -1268,6 +1289,7 @@ async function housekeeping(env, now) {
     env.DB.prepare('DELETE FROM signup_tokens WHERE expires_at < ?').bind(now - DAY_MS),
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM oauth_states WHERE expires_at < ?').bind(now),
+    env.DB.prepare('DELETE FROM otp_codes WHERE expires_at < ?').bind(now - 2 * DAY_MS),   // bản băm mã tạm: xoá sau 2 ngày
     env.DB.prepare('DELETE FROM lien_he WHERE created_at < ?').bind(now - 90 * DAY_MS),
     env.DB.prepare('DELETE FROM algo_feedback WHERE created_at < ?').bind(now - 365 * DAY_MS),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE status = 'claimed' AND claim_expires < ?").bind(now, now),
