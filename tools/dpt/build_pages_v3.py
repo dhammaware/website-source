@@ -13,7 +13,7 @@
 # Chạy: DPT_SRC=<dữ liệu> python3 build_pages_v3.py <kho website> <thư mục kết quả ghép> <sources.json> <số ?v=>
 import html, json, os, re, sys, glob
 from load import index, pli, vi_title, translator, SRC
-from seo_meta import meta as seo_meta   # thẻ cho máy tìm kiếm (Sư mở công khai 01/12/2026)
+from seo_meta import meta as seo_meta, short_title   # thẻ cho máy tìm kiếm (Sư mở công khai 01/12/2026); tiêu đề ngắn dưới 70 ký tự
 
 WEB, ALN, SRCMAN = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8"))
 # Số ?v= bắt buộc: không có số mặc định, vì một số cũ ghi đè lên trang đang chạy sẽ làm trình duyệt dùng lại tệp cũ.
@@ -156,7 +156,7 @@ def head(title, canon):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+<title>{esc(short_title(title))}</title>
 <link rel="canonical" href="https://dhammaware.org{esc(canon)}">
 {seo_meta(title, canon)}
 <meta name="theme-color" content="#4B1E3F">
