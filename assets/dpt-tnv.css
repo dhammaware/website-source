@@ -542,3 +542,5 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 .tnv-nb-row{border-top:1px solid var(--line2,var(--line));padding:8px 0}
 .tnv-nb-p,.tnv-nb-v{margin:2px 0;font:400 .95rem/1.5 var(--font);overflow-wrap:anywhere}
 .tnv-nb-v{color:var(--muted)}
+.tnv-nb-row.cur{background:var(--soft);border-left:3px solid var(--brand);padding-left:9px;border-radius:0 6px 6px 0}
+#rc-body{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain}
