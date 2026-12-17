@@ -259,6 +259,38 @@ test('Google: tài khoản bị khoá không vào được; tự đăng ký đó
   assert.equal(r2.json.error, 'invite_required');
 });
 
+test('Google: khoá vì làm hỏng giữ lại danh tính hãng, nên không đăng nhập hay đăng ký lại được bằng cùng tài khoản Google', async () => {
+  const g = await openGis(); const c = await credential({ nonce: g.nonce, email: 'pha@vi-du.org', email_verified: true });
+  const r = await call('/gis/token', { credential: c.jwt }, { cookie: g.cookie });
+  const su = await call('/signup', { token: r.json.token, display_name: 'Sẽ bị khoá', public_name_ack: true });
+  assert.ok(hasSession(su));
+  const idHash = await hmac('pepper', 'oidc|google|' + c.claims.sub);
+  const vid = (await db.prepare('SELECT volunteer_id v FROM identities WHERE id_hash = ?').bind(idHash).first()).v;
+  // Quản trị khoá bằng đường thật (lockVolunteer, lý do pha_hoai): email xoá, danh tính hãng giữ nguyên
+  const admin = await volunteer(); await db.prepare("UPDATE volunteers SET role = 'quan_tri' WHERE id = ?").bind(admin.id).run();
+  assert.equal((await call('/admin/volunteers/' + vid, { action: 'lock', reason: 'pha_hoai' }, { cookie: admin.cookie })).status, 200);
+  assert.equal((await db.prepare('SELECT COUNT(*) n FROM identities WHERE id_hash = ?').bind(idHash).first()).n, 1, 'danh tính hãng còn giữ');
+  for (const withEmail of [true, false]) {   // có hay không có email Google đi kèm
+    const g2 = await openGis(); const c2 = await credential({ nonce: g2.nonce, sub: c.claims.sub, ...(withEmail ? { email: 'pha@vi-du.org', email_verified: true } : {}) });
+    const r2 = await call('/gis/token', { credential: c2.jwt }, { cookie: g2.cookie });
+    assert.equal(r2.status, 403); assert.equal(r2.json.error, 'locked'); assert.ok(!hasSession(r2));
+  }
+});
+
+test('mã 6 số: tài khoản đăng ký bằng email bị khoá vì làm hỏng thì email không nhận được mã nữa (mã băm email trong blocked_emails)', async () => {
+  const email = newEmail();
+  const code = (await call('/otp/send', { email })).json.dev.code;
+  const v = await call('/otp/verify', { email, code });
+  assert.ok(hasSession(await call('/signup', { token: v.json.token, display_name: 'Email sẽ bị chặn', public_name_ack: true })));
+  const vid = (await db.prepare('SELECT id FROM volunteers WHERE email = ?').bind(email).first()).id;
+  const admin = await volunteer(); await db.prepare("UPDATE volunteers SET role = 'quan_tri' WHERE id = ?").bind(admin.id).run();
+  assert.equal((await call('/admin/volunteers/' + vid, { action: 'lock', reason: 'pha_hoai' }, { cookie: admin.cookie })).status, 200);
+  assert.equal((await db.prepare('SELECT email FROM volunteers WHERE id = ?').bind(vid).first()).email, null);
+  await db.prepare('DELETE FROM rate_events').run();
+  const again = await call('/otp/send', { email });
+  assert.equal(again.status, 200); assert.equal(again.json.dev, undefined, 'không gửi mã cho email đã bị chặn');
+});
+
 test('dọn hằng ngày xoá mã tạm cũ hơn 2 ngày, giữ mã còn mới', async () => {
   await db.prepare("INSERT OR REPLACE INTO otp_codes (email_hash, code_hash, created_at, expires_at) VALUES ('cu', 'x', 0, ?), ('moi', 'x', 0, ?)")
     .bind(NOW() - 3 * 86400000, NOW() - 3600000).run();

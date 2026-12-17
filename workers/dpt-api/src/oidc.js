@@ -225,7 +225,6 @@ async function graphMe(p, accessToken) {
 // verifyIdToken; nonce dùng một lần. Tái dùng bảng oauth_states (provider 'google_gis'), nên không cần bảng mới.
 // Chỉ giữ mã định danh (băm) như luồng chuyển hướng; không lấy tên, ảnh của Google; email chỉ dùng tạm để nối tài khoản cũ.
 export const GIS_PROVIDER = 'google_gis';
-export function googleClientId(env) { const c = providerConfig(env, 'google'); return c ? c.clientId : null; }
 
 export async function startGis(env, now) {
   const p = providerConfig(env, 'google');
