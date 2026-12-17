@@ -1,0 +1,56 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaPāṭha · thẻ chạm-sửa tại chỗ trên trang kinh (B5). Dùng biến màu của dpt.css. */
+.fq-hit{cursor:pointer;padding:6px 0;margin:-6px 0;border-radius:3px}
+.fq-hit:hover,.fq-hit:focus-visible{background:var(--soft);outline:none}
+.fq-hit.cur{outline:2px solid var(--mauve,#0969DA);outline-offset:1px;background:var(--soft)}
+html[data-hide-doubt] main.read>div[data-view=read] .fq,html[data-hide-doubt] main.read>div[data-view=pv] .fq{text-decoration:none;cursor:auto;background:none}
+/* Thẻ Rà soát: cột 2 giữ chữ gốc, không gạch sóng (đã có ở cột 3) */
+main.read>div[data-view=rv] .para[lang=vi] .fq{text-decoration:none;cursor:auto;background:none;padding:0;margin:0}
+mark.dpt-hl{background:var(--hl,#FFF1B8);color:inherit;border-radius:3px;padding:0 2px}
+.st-sent .fq{text-decoration:none;cursor:auto}
+.dpf{grid-column:1/-1;box-sizing:border-box;max-width:100%;margin:6px 0 14px;padding:14px 16px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--mauve,#0969DA);border-radius:8px;font:400 .95rem/1.55 var(--ui)}
+.dpf *{box-sizing:border-box;min-width:0}
+.dpf-h{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:600 1rem/1.3 var(--ui)}
+.dpf-h b{flex:1 1 auto;overflow-wrap:anywhere}
+.dpf-x{flex:none;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted);font:400 20px/1 var(--ui);cursor:pointer}
+.dpf-x:hover,.dpf-x:focus-visible{background:var(--soft);color:var(--ink);outline:none}
+.dpf-l,.dpf-l2{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font:600 .85rem var(--ui);color:var(--muted)}
+.dpf-words{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.dpf-words .dpf-l{margin:0}
+.dpf-chip{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .88rem var(--ui);cursor:pointer}
+.dpf-chip[aria-pressed=true]{border-color:var(--mauve,#0969DA);background:var(--soft)}
+.dpf-ex{margin:2px 0 6px;font:400 1rem/1.6 var(--font);overflow-wrap:anywhere}
+.dpf-ev{margin:6px 0;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.dpf-lock{margin:8px 0;padding:8px 10px;border-radius:6px;background:var(--canvas);font-size:.88rem}
+.dpf-cands{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.dpf-cand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left;max-width:100%}
+.dpf-cand[aria-pressed=true]{border-color:var(--mauve,#0969DA);background:var(--soft)}
+.dpf-cw{font:600 1rem var(--font);overflow-wrap:anywhere}
+.dpf-small{font:400 .78rem var(--ui);color:var(--muted);overflow-wrap:anywhere}
+.dpf .tnv-ed-row{margin:8px 0}
+.dpf .tnv-ed-own{display:block;font:600 .85rem var(--ui);color:var(--muted)}
+.dpf .tnv-ed-own input{display:block;width:100%;min-height:40px;margin-top:4px;padding:8px 10px;font:400 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.dpf .tnv-ed-own input:focus{outline:2px solid var(--mauve,#0969DA);outline-offset:1px}
+.dpf .tnv-ed-err{margin:4px 0;font-size:.85rem;color:var(--warn)}.dpf .tnv-ed-err.ok{color:var(--ok)}
+.dpf-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+.dpf-b{min-height:40px;padding:8px 14px;font:600 .9rem var(--ui);color:var(--pri-ink,#fff);background:var(--pri,#1F883D);border:1px solid var(--pri-bd,#1A7F37);border-radius:6px;cursor:pointer}
+.dpf-b2,.dpf .btn-2{color:var(--ink);background:var(--surface);border-color:var(--line)}
+.dpf .btn{min-height:40px;padding:8px 14px;font:600 .9rem var(--ui);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.dpf .tnv-small{font-size:.84rem;color:var(--muted)}
+.dpf-b[disabled]{opacity:.5;cursor:default}
+.dpf-state{margin:4px 0 0;font-size:.85rem;color:var(--ok)}
+.dpf-msg{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--soft);font-size:.88rem;overflow-wrap:anywhere}
+.dpf-msg.bad{background:var(--warn-bg);border-left:3px solid var(--warn)}
+.dpf-ok{margin:4px 0;font-weight:600;color:var(--ok)}
+.dpf .dpt-fix-note{margin:10px 0 0}.dpf .dpt-fix-note>summary{cursor:pointer;font:600 .85rem var(--ui);color:var(--muted);min-height:32px}
+.dpf .dpt-fix-note textarea{width:100%;margin-top:6px;padding:8px 10px;font:400 .95rem var(--ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.dpf .dpt-fix-reasons{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.dpf .dpt-fix-reasons button{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .85rem var(--ui);cursor:pointer}
+.dpf .dpt-fix-reasons button[aria-pressed=true]{border-color:var(--mauve,#0969DA);background:var(--soft)}
+.dpf-i{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid var(--muted);background:transparent;color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help}
+.dpf-i:hover,.dpf-i.on,.dpf-i:focus-visible{border-color:var(--mauve,#0969DA);color:var(--mauve,#0969DA);background:var(--soft);outline:none}
+.dpf-tip{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);font:400 .84rem/1.5 var(--ui);overflow-wrap:anywhere}
+.st-sent .ph{color:var(--ok)}
+@media (max-width:520px){.dpf{padding:12px 12px}.dpf-act .dpf-b{flex:1 1 100%}}

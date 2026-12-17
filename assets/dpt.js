@@ -46,31 +46,8 @@
 (function () {
   var main = document.querySelector("main.read > div");
   if (!main) return;
-  // Tham gia từ trang kinh (13/12/2026, phương án A): nút dẫn thẳng tới /dpt/contribute/ kèm ?bai=, không mở khung tại
-  // chỗ nữa. dpt-lien-he.js/.css vẫn nạp lúc rảnh, chỉ để gắn biểu tượng (i) cạnh nút.
-  var joinReady = false, joinWho = null, joinBtns = [], JV = "20261213j";
   function suttaId() { var m = location.pathname.match(/^\/dpt\/([^\/]+)\/$/); return m ? m[1] : ""; }
-  function joinLoad(cb) {
-    if (joinReady) return cb();
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/dpt-lien-he.css?v=" + JV; document.head.appendChild(l);
-    var sc = document.createElement("script"); sc.src = "/assets/dpt-lien-he.js?v=" + JV; sc.onload = function () { joinReady = true; cb(); };
-    document.head.appendChild(sc);
-  }
-  // Người mới làm quen ba hàng mẫu (không chấm điểm) rồi rà hàng thật (Sư duyệt 13/12/2026).
-  function joinSet(b) { b.textContent = joinWho ? b.dataset.ta : b.dataset.tq; }
-  function joinWhoLoad(cb) {
-    if (joinWho !== null) return cb();
-    fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); })
-      .then(function (d) { joinWho = !!(d && d.user && d.user.status === "active"); }, function () { joinWho = false; })
-      .then(function () { joinBtns.forEach(joinSet); cb(); });
-  }
   function joinHref() { return "/dpt/contribute/" + (suttaId() ? "?bai=" + encodeURIComponent(suttaId()) : ""); }
-  function joinBtn(cls, txtActive, txtQuiz, tip) {
-    var b = el("a", cls, txtQuiz); b.dataset.ta = txtActive; b.dataset.tq = txtQuiz; joinBtns.push(b); b.href = joinHref(); b.setAttribute("data-lh-tip", tip);
-    return b;
-  }
-  // Đăng nhập hay đăng xuất ở thẻ khác: hỏi lại máy chủ để nút góp sức đổi theo (không tải lại trang đang đọc).
-  window.addEventListener("storage", function (ev) { if (ev.key === "dpt-auth" && joinWho !== null) { joinWho = null; joinWhoLoad(function () {}); } });
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function guideLink(cls, txt) { var a = el("a", cls || null, txt); a.href = "/dpt/guide/"; a.title = "Từng bước: đăng ký, làm quen, rà một hàng"; return a; }
   // Chữ hai ngôn ngữ: hai <span lang> cạnh nhau, CSS chỉ hiện một theo html[data-ui] (cùng khoá dw-lang với cả trang).
@@ -137,17 +114,13 @@
         else if (w.classList.contains("fx")) {
           var sp = el("span", "orig", o); sp.title = "Bản dịch viết \u201c" + o + "\u201d; cột 3 máy đã sửa thành \u201c" + w.textContent + "\u201d.";
           w.parentNode.replaceChild(sp, w);
-        } else w.parentNode.replaceChild(document.createTextNode(o), w);
+        }   // chữ máy nghi (.fq): GIỮ nguyên ở cột 2 để chạm sửa tại chỗ (B5); thẻ Rà soát tắt gạch sóng cột 2 bằng CSS, đã có chữ gốc
       }
       var ok = /^Đã/.test(t), flag = !ok && t && t !== "Chưa rà soát";
       if (!ok && !flag && chip) {
         if (nfq) { flag = true; chip.textContent = "Máy nghi " + nfq + " chữ, chưa sửa: cần xem"; }
         else if (nfx) chip.textContent = "Máy đã sửa " + nfx + " chỗ: chờ người góp sức";
         else chip.textContent = "Chờ người góp sức";
-      }
-      if (flag) {   // đoạn cần xem: mời rà ngay tại chỗ
-        var jr = el("div", "join-row");
-        jr.appendChild(joinBtn("join-mini", "Tôi muốn rà đoạn này", "Tôi muốn rà đoạn này", "row")); c3.appendChild(jr);
       }
       c3.classList.add(ok ? "st-ok" : flag ? "st-flag" : "st-n");
       if (ok || flag) [pis[j], vi].forEach(function (p) { p.classList.add(ok ? "st-k-row" : "st-w-row"); });
@@ -198,16 +171,13 @@
     });
     bar.appendChild(numsWrap);
     var tools = el("div", "bar-links");
-    var join = bi("a", "homebtn", "Góp sức rà soát", "Help review"); join.href = joinHref(); tools.appendChild(join);
     var gd = bi("a", "homebtn", "Hướng dẫn", "Guide"); gd.href = "/dpt/guide/"; tools.appendChild(gd);
     bar.appendChild(tools);
-    // Đuôi trang (PR-6, mẫu Sư duyệt 16/12/2026): một cặp Trước/Sau, một dòng nguồn, MỘT dòng mời tham gia (thay khung mời và hai nút).
-    var endc = bi("p", "join-one", "Muốn góp sức rà soát? ", "Would you like to help review? "); endc.id = "tham-gia";
-    var jl = bi("a", null, "Vào làm quen", "Get started"); jl.href = joinHref(); endc.appendChild(jl);
-    endc.appendChild(bi("span", null, ": ba hàng mẫu, không mật khẩu.", ": three practice rows, no password."));
+    // Đuôi trang (B5, Sư duyệt 17/12/2026): bỏ khung mời; chỉ còn một liên kết chữ nhỏ tới "Việc của quý vị".
+    var endc = bi("p", "join-one", "", ""); endc.id = "tham-gia";
+    var jl = bi("a", null, "Việc của quý vị", "Your reviews"); jl.href = joinHref(); endc.appendChild(jl);
     var srcEl = main.querySelector("p.src");
     if (srcEl) srcEl.insertAdjacentElement("afterend", endc); else cols.insertAdjacentElement("afterend", endc);
-    if (window.requestIdleCallback) requestIdleCallback(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }); else setTimeout(function () { joinLoad(function () {}); joinWhoLoad(function () {}); }, 1500);
     // Chú giải màu chỉ hiện một lần, ở thẻ Rà soát.
     var lg = el("div", "legend legend-once");
     [["k", "đã rà", "reviewed"], ["w", "cần xem", "needs a look"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(bi("span", null, x[1], x[2])); lg.appendChild(s); });
@@ -221,6 +191,75 @@
     cols.parentNode.insertBefore(bar, cols);
     cols.classList.add("three");
     setMode(mode);
+
+    // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
+    // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
+    var RV = "20261217c", reviewLoad = null, reviewOn = false;
+    function loadReview(cb) {
+      if (window.dptReview) return cb();
+      if (reviewLoad) { reviewLoad.push(cb); return; }
+      reviewLoad = [cb];
+      ["dpt-review.css", "dpt-auth.css"].forEach(function (f) { var l = el("link"); l.rel = "stylesheet"; l.href = "/assets/" + f + "?v=" + RV; document.head.appendChild(l); });
+      var list = ["dpt-word.js", "dpt-fix.js", "dpt-auth.js", "dpt-review.js"], q = 0;
+      (function next() {
+        if (q >= list.length) { var w = reviewLoad; reviewLoad = null; w.forEach(function (f) { f(); }); return; }
+        var sc = el("script"); sc.src = "/assets/" + list[q++] + "?v=" + RV; sc.onload = next; sc.onerror = function () { reviewLoad = null; };
+        document.head.appendChild(sc);
+      })();
+    }
+    function hideOn() { return document.documentElement.hasAttribute("data-hide-doubt") && main.getAttribute("data-view") !== "rv"; }
+    function openFix(w) {
+      var own = w.closest(".para"); if (!own) return;
+      var viEl, c3El, paliEl;
+      if (own.getAttribute("lang") === "vi") { viEl = own; c3El = own.nextElementSibling; paliEl = own.previousElementSibling; }
+      else { c3El = own; viEl = own.previousElementSibling; paliEl = viEl && viEl.previousElementSibling; }
+      var j = Array.prototype.indexOf.call(pis, paliEl);
+      if (j < 0 || !c3El || !c3El.classList.contains("c3")) return;
+      var nEl = paliEl.querySelector(".n"), nth = Array.prototype.indexOf.call(own.querySelectorAll(".fq"), w);
+      Array.prototype.forEach.call(cols.querySelectorAll(".fq-hit.cur"), function (x) { x.classList.remove("cur"); });
+      w.classList.add("cur");
+      loadReview(function () { window.dptReview.open({ el: w, pali: paliEl, vi: viEl, c3: c3El, sutta: sid || suttaId(), label: nEl ? nEl.textContent.trim() : "", no: j + 1, nth: Math.max(0, nth) }); });
+    }
+    cols.addEventListener("click", function (e) {
+      var w = e.target.closest && e.target.closest(".fq-hit"); if (!w || !reviewOn || hideOn()) return;
+      e.preventDefault(); openFix(w);
+    });
+    cols.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var w = e.target.closest && e.target.closest(".fq-hit"); if (!w || !reviewOn || hideOn()) return;
+      e.preventDefault(); openFix(w);
+    });
+    function enableFix() {
+      if (!window.fetch) return;
+      fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.inline_open) return;
+        reviewOn = true;
+        Array.prototype.forEach.call(cols.querySelectorAll(".fq"), function (x) {
+          x.classList.add("fq-hit"); x.setAttribute("tabindex", "0"); x.setAttribute("role", "button");
+          x.setAttribute("aria-label", (x.textContent || "") + " — chữ máy nghi, bấm để xem / doubted word, press to look");
+        });
+        sentFromStorage();
+      }).catch(function () {});
+    }
+    // "Đã gửi · chờ kiểm": đồng bộ giữa các thẻ trong cùng trang (dptfix:sent) và sau khi tải lại trong cùng tab (sessionStorage dpt-fix-sent)
+    function rowByLabel(label) {
+      for (var k = 0; k < pis.length; k++) { var n = pis[k].querySelector(".n"); if (n && n.textContent.trim() === label) return k; }
+      return -1;
+    }
+    function markSent(label) {
+      var k = rowByLabel(label); if (k < 0) return;
+      var v = pis[k].nextElementSibling, c = v && v.nextElementSibling; if (!c) return;
+      [pis[k], v, c].forEach(function (p) { p.classList.add("st-sent"); });
+      var ph = c.querySelector(".ph"); if (ph) ph.textContent = "Đã gửi · chờ kiểm";
+      Array.prototype.forEach.call([v, c].concat([]), function (p) { Array.prototype.forEach.call(p.querySelectorAll(".fq-hit"), function (x) { x.classList.remove("fq-hit", "cur"); x.removeAttribute("tabindex"); x.removeAttribute("role"); x.removeAttribute("aria-label"); }); });
+    }
+    function sentFromStorage() {
+      var a = []; try { a = JSON.parse(sessionStorage.getItem("dpt-fix-sent") || "[]"); } catch (e) {}
+      var me2 = sid || suttaId();
+      (Array.isArray(a) ? a : []).forEach(function (x) { var i = String(x).indexOf("|"); if (i > 0 && String(x).slice(0, i) === me2) markSent(String(x).slice(i + 1)); });
+    }
+    document.addEventListener("dptfix:sent", function (ev) { var d = ev.detail || {}; if (d.sutta === (sid || suttaId())) markSent(d.row); });
+    if (window.requestIdleCallback) requestIdleCallback(enableFix); else setTimeout(enableFix, 1200);
 
     // Tính năng 2 (Sư và Gemini duyệt thiết kế 16/12/2026): áp đính chính đã chấp nhận lên cột 3 và nút "Lưu PDF".
     // Chạy hoàn toàn trên trình duyệt: chỉ đọc hai tệp tĩnh (dpt/reviewed.json, dpt/corrections/<bài>.json), không gửi gì đi,

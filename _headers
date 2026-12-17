@@ -25,6 +25,9 @@
   Cache-Control: no-cache
 /assets/dpt.css
   Cache-Control: no-cache
+# skin.js (nút Aa và bảng màu) có công tắc "Ẩn dấu nghi lỗi khi đọc" (B5); 3.400 trang kinh gọi nó kèm ?v= cũ, nên cũng luôn hỏi lại bằng ETag.
+/assets/skin.js
+  Cache-Control: no-cache
 
 # Tệp cài đặt theo phiên bản: không bao giờ thay đổi, cho trình duyệt tải về
 /download/*

@@ -19,7 +19,7 @@ import { countAndPass, deviceSummary } from './dem-may.js';
 import { myHistory } from './viec.js';
 import { notifyDaily, unsubscribeRoute } from './notify.js';
 import { startSession, newStartToken, blockKey, isBlockedEmail } from './session.js';
-import { otpSend, otpVerify, gisNonce, gisToken, requireOpen } from './inline-auth.js';
+import { otpSend, otpVerify, gisNonce, gisToken, requireOpen, inlineOpen } from './inline-auth.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
 import { REVIEWED_SQL } from './reviewed.js';
@@ -78,7 +78,7 @@ async function route(request, env) {
   if (method === 'GET' && path === '/me') {
     const me = await currentUser(request, env, now);
     return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
-      turnstile_site_key: env.TURNSTILE_SITE_KEY || '', providers: enabledProviders(env) });
+      turnstile_site_key: env.TURNSTILE_SITE_KEY || '', providers: enabledProviders(env), inline_open: inlineOpen(env, now) });
   }
   // Hãng (Google, Microsoft, Yahoo) gửi người dùng quay về đây sau khi đăng nhập ở trang của hãng.
   let cb;
@@ -601,13 +601,15 @@ async function createVolunteer(env, { name, email, invite, ip, now, extra = [] }
   const dayKey = 'regday:' + await hmac(env.RATE_PEPPER, vnDayKey(now) + '|' + ip);
   const sameIp = await env.DB.prepare('SELECT COUNT(*) AS n FROM rate_events WHERE key = ?').bind(dayKey).first();
   const tooMany = (sameIp?.n || 0) + 1 >= LIMITS.sameIpSignupsPerDay;
-  // Ai mới cũng làm quen ba hàng trước, kể cả người được mời (Sư chốt 13/12/2026).
-  const status = tooMany ? 'paused' : 'trial';
+  // Ai mới cũng làm quen ba hàng trước, kể cả người được mời (Sư chốt 13/12/2026). Khi cổng rà soát tại chỗ đã mở
+  // (INLINE_AUTH_FROM, B5 17/12/2026) thì không còn ba hàng mẫu: người mới vào thẳng 'active' với newcomer = 1 và làm trên hàng thật.
+  const direct = !tooMany && inlineOpen(env, now);
+  const status = tooMany ? 'paused' : direct ? 'active' : 'trial';
 
   const v = await env.DB.prepare(
-    `INSERT INTO volunteers (display_name, email, role, status, invited_by, status_note, created_at, activated_at)
-     VALUES (?, ?, 'ra_soat', ?, ?, ?, ?, NULL) RETURNING id`)
-    .bind(name, email, status, invite ? invite.created_by : null, tooMany ? 'nhieu_tai_khoan_cung_ip' : null, now).first();
+    `INSERT INTO volunteers (display_name, email, role, status, invited_by, status_note, created_at, activated_at, newcomer)
+     VALUES (?, ?, 'ra_soat', ?, ?, ?, ?, ?, ?) RETURNING id`)
+    .bind(name, email, status, invite ? invite.created_by : null, tooMany ? 'nhieu_tai_khoan_cung_ip' : null, now, direct ? now : null, direct ? 1 : 0).first();
   const stmts = [env.DB.prepare('INSERT INTO rate_events (key, at) VALUES (?, ?)').bind(dayKey, now)];
   if (invite) {
     stmts.push(env.DB.prepare('UPDATE invites SET used_by = ?, used_at = ? WHERE code_hash = ? AND used_by IS NULL')

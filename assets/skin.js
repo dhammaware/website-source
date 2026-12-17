@@ -33,12 +33,12 @@
   var Z = [1, 1.12, 1.25, 1.4], SK = ["auto", "light", "dark", "mangosteen", "classic"], DARK = { light: "light", dark: "dark", mangosteen: "dark", classic: "light" };
   var SW = { auto: "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", light: "#F8F4EE", dark: "#1A1A1B", mangosteen: "#4B1E3F", classic: "#E3CF9F" };
   var T = {
-    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "Măng cụt", "Cổ kính"], read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hs: "Chọn màu nền. Máy này nhớ lựa chọn của quý vị.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của quý vị." },
-    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "Mangosteen", "Classic"], read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hs: "Choose the colours. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
+    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "Măng cụt", "Cổ kính"], read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hd: "Ẩn dấu nghi lỗi khi đọc", hh: "Chỉ ẩn gạch sóng ở thẻ Chỉ Việt và Pāli – Việt; thẻ Rà soát vẫn hiện đủ. Máy này nhớ lựa chọn của quý vị.", hs: "Chọn màu nền. Máy này nhớ lựa chọn của quý vị.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của quý vị." },
+    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "Mangosteen", "Classic"], read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hd: "Hide doubt marks while reading", hh: "Only hides the wavy lines in the Vietnamese and Pāli – Vietnamese tabs; the Review tab still shows everything. This device remembers your choice.", hs: "Choose the colours. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
   };
   function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var skin = get("dw-skin", "auto"), zi = Math.min(3, Math.max(0, +get("dw-zoom", "0") || 0)), font = get("dw-font", "serif");
+  var skin = get("dw-skin", "auto"), zi = Math.min(3, Math.max(0, +get("dw-zoom", "0") || 0)), font = get("dw-font", "serif"), hideDoubt = get("dpt-hide-doubt", "") === "1";
   if (SK.indexOf(skin) < 0) skin = "auto";
   var css = document.createElement("style");
   css.textContent = ".top-in .tools .dwv{margin-left:0}.dwv{display:flex;gap:6px;margin-left:auto;position:relative;flex:none}.top-in>.dwv~*{margin-left:0}" +
@@ -49,6 +49,7 @@
   function apply() {
     var r = document.documentElement;
     if (skin === "auto") { r.removeAttribute("data-skin"); r.removeAttribute("data-mode"); } else { r.setAttribute("data-skin", skin); r.setAttribute("data-mode", DARK[skin]); }
+    if (hideDoubt) r.setAttribute("data-hide-doubt", ""); else r.removeAttribute("data-hide-doubt");   // công tắc "Ẩn dấu nghi lỗi khi đọc" (B5): chỉ trang kinh dùng thuộc tính này
     r.style.setProperty("--z", Z[zi]); r.setAttribute("data-font", font);
   }
   var zoomCss = "@media (max-width:520px){.top-in{gap:4px!important;padding-left:8px!important;padding-right:8px!important}.top-in .homebtn{width:34px;height:34px;padding:0;justify-content:center;flex:none}.top-in .homebtn .hb-txt{display:none}.top-in a>img.only-light,.top-in a>img.only-dark{height:22px!important;width:auto}.dwv{gap:4px!important}.dwv>button{width:32px!important;height:32px!important}.top-in .tools{gap:4px}.top-in .tool[disabled]{display:none}.top-in .tnv-link{padding:0;font-size:.8rem}}" + "main,footer{zoom:var(--z,1)}html[data-font=sans][data-font] body{--font:Inter,system-ui,sans-serif;font-family:var(--font)}html[data-font=system][data-font] body{--font:system-ui,sans-serif;--ui:system-ui,sans-serif;font-family:var(--font)}";
@@ -88,6 +89,10 @@
       less.disabled = zi === 0; more.disabled = zi === 3; rm.appendChild(row); rm.appendChild(el("p", null, C.font));
       Object.keys(C.fonts).forEach(function (k) { item(rm, C.fonts[k], k === font, function () { font = k; put("dw-font", k); }); });
       rm.appendChild(el("p", "h", C.hr));
+      if (document.querySelector("main.read .cols, main.read .para")) {   // chỉ trang kinh: công tắc ẩn dấu nghi lỗi (khoá dpt-hide-doubt, giá trị 1)
+        item(rm, C.hd, hideDoubt, function () { hideDoubt = !hideDoubt; if (hideDoubt) put("dpt-hide-doubt", "1"); else try { localStorage.removeItem("dpt-hide-doubt"); } catch (e) {} });
+        rm.appendChild(el("p", "h", C.hh));
+      }
     }
     function open(m) { [rm, sm].forEach(function (x) { x.hidden = x === m ? !x.hidden : true; }); rb.setAttribute("aria-expanded", String(!rm.hidden)); sb.setAttribute("aria-expanded", String(!sm.hidden)); paint(); }
     rb.addEventListener("click", function (ev) { ev.stopPropagation(); open(rm); });
