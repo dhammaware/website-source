@@ -48,3 +48,4 @@ mark.dpt-hl{background:var(--hl,#FFF1B8);color:inherit;border-radius:3px;padding
 .dpp-own{margin:4px 0 0}
 .dpp-save{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 .dpp-done{flex:1 1 100%;font-size:.86rem;color:var(--ok)}
+@media (max-width:520px){.dpp-list{max-height:min(30vh,160px)}}

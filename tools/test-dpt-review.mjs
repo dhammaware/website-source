@@ -119,7 +119,9 @@ ok('320px: khay nằm gọn trong màn hình, không tràn ngang');
 if (shots) await t.p.screenshot({ path: shots + '/b5-popover-320.png' });
 // danh sách dài: thêm nhiều mục giả để kiểm cuộn trong khay
 const scrolls = await t.p.evaluate(() => { const ul = document.querySelector('.dpp-list'); if (!ul) return null; for (let i = 0; i < 14; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.className = 'dpp-opt'; b.textContent = 'Gợi-ý-dài-' + i; li.append(b); ul.append(li); } return { sh: ul.scrollHeight, ch: ul.clientHeight, ov: getComputedStyle(ul).overflowY }; });
-if (scrolls) { assert.ok(scrolls.sh > scrolls.ch && scrolls.ov === 'auto'); assert.ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= 320)); ok('danh sách dài cuộn dọc trong khay'); if (shots) await t.p.screenshot({ path: shots + '/b5-popover-320-long.png' }); }
+if (scrolls) { assert.ok(scrolls.sh > scrolls.ch && scrolls.ov === 'auto'); assert.ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= 320)); const vis = await t.p.evaluate(() => { const c = document.querySelector('.dpp'), k = [...document.querySelectorAll('.dpp-lnk')].map((e) => e.getBoundingClientRect().bottom), cr = c.getBoundingClientRect(); return { kb: Math.max(...k), cb: cr.bottom, vh: innerHeight, lh: document.querySelector('.dpp-list').clientHeight }; });
+  assert.ok(vis.lh <= 170 && vis.kb <= vis.vh, JSON.stringify(vis));
+  ok('danh sách dài cuộn dọc trong khay, “Giữ như cũ” và “Gõ khác…” vẫn nằm trong màn hình'); if (shots) await t.p.screenshot({ path: shots + '/b5-popover-320-long.png' }); }
 await t.p.close();
 
 // 6. Chưa đăng nhập: Lưu mở hộp xác nhận
