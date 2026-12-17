@@ -7,7 +7,14 @@
 name: sadda-daily
 on:
   schedule:
-    - cron: "5 17 * * *"   # 17:05 UTC = 00:05 giờ Việt Nam
+    # 00:05 giờ Việt Nam = 17:05 UTC. GitHub hay trễ lịch chạy (17/12/2026: trễ hơn 6 giờ), nên đặt thêm các mốc nhắc lại
+    # sau đó. Việc dựng chạy lại được: đã có trang thì "Không có thay đổi", không commit, không ghi thêm gì.
+    - cron: "3 17 * * *"
+    - cron: "23 17 * * *"
+    - cron: "43 17 * * *"
+    - cron: "13 18 * * *"
+    - cron: "43 18 * * *"
+    - cron: "13 19 * * *"
   workflow_dispatch:
   push:
     branches: [main]
