@@ -201,6 +201,61 @@
   function evidenceFor(to, pali) { const ev = poolOf(pali, true).get(nn(to).toLowerCase()); return ev ? [...ev].slice(0, 3) : []; }
   const looksOff = (word, pali, marked) => candidates(word, pali, marked).length > 0;
 
+
+  // ---- Tô sáng chéo cột 1 (B3, Sư chốt 17/12/2026) ----
+  // Những chỗ trong câu Pāli `pali` mà chữ `to` (chữ người rà chọn hoặc gõ) có thể là gốc của: chính dạng đó, dạng chia cách
+  // (kimbilo → Kimbila), từng phần của chữ ghép (saṅghāṭi-patta) hoặc phần đầu chữ ghép (saṅghāṭipattacīvara…). Dùng đúng bộ so khớp
+  // của gợi ý (`poolOf`), nên chữ nào máy dám gợi ý thì mới được tô; không chắc thì trả mảng rỗng, không tô.
+  // Thuần túy, không đụng DOM: trả [{ index (số thứ tự chữ trong words(pali)), form (chữ như trong câu), start, end (vị trí trong chữ) }].
+  function matchesIn(to, pali) {
+    const t = nn(clean(to));
+    if (!isOneWord(t) || letters(t).length < 4) return [];
+    const lt = t.toLowerCase(), ev = poolOf(pali, true).get(lt);
+    if (!ev) return [];
+    const out = [];
+    words(pali).forEach((f, index) => {
+      const lf = nn(f.toLowerCase());
+      if (!ev.has(lf)) return;
+      let start = 0, end = f.length;
+      if (lf !== lt && !stemsAll(lf, true).some((x) => nn(x) === lt)) {
+        // chữ ghép: tô đúng phần khớp (một phần giữa gạch nối, hoặc phần đầu), không thì cả chữ
+        const parts = f.split('-');
+        let at = 0, hit = null;
+        for (const q of parts) {
+          const lq = nn(q.toLowerCase());
+          if (lq === lt || stemsAll(lq, true).some((x) => nn(x) === lt)) { hit = [at, at + q.length]; break; }
+          at += q.length + 1;
+        }
+        if (hit) [start, end] = hit;
+        else if (lf.startsWith(lt) && lt.length < lf.length) end = lt.length;
+      }
+      out.push({ index, form: f, start, end });
+    });
+    return out;
+  }
+
+  // Đoạn trích câu Pāli ngắn quanh chỗ khớp, cho màn hẹp (320px): giữ trọn chữ khớp, cắt ở ranh giới chữ, thêm … hai đầu khi cắt.
+  // Trả { text, matches: [{ start, end }] theo vị trí trong `text` }. Không có chỗ khớp thì lấy phần đầu câu.
+  function excerpt(pali, matches, max) {
+    const raw = clean(pali), limit = Math.max(20, max || 80);
+    // vị trí (trong raw) của từng chữ
+    const pos = []; { const re = new RegExp(WORD.source, 'gu'); let m; while ((m = re.exec(raw))) pos.push([m.index, m.index + m[0].length]); }
+    const spans = (matches || []).filter((x) => pos[x.index]).map((x) => [pos[x.index][0] + x.start, pos[x.index][0] + x.end]);
+    if (raw.length <= limit) return { text: raw, matches: spans.map(([a, b]) => ({ start: a, end: b })) };
+    const center = spans.length ? Math.floor((spans[0][0] + spans[0][1]) / 2) : 0;
+    let a = Math.max(0, center - Math.floor(limit / 2)), b = Math.min(raw.length, a + limit);
+    a = Math.max(0, b - limit);
+    // lùi về ranh giới chữ (khoảng trắng); không cắt vào chữ khớp
+    if (a > 0) { const sp = raw.indexOf(' ', a); if (sp !== -1 && sp < b) a = sp + 1; }
+    if (b < raw.length) { const sp = raw.lastIndexOf(' ', b); if (sp > a) b = sp; }
+    // Giữ trọn chữ chứa chỗ khớp đầu tiên (kể cả chữ ghép dài hơn giới hạn): ranh giới khoảng trắng ở trên không được làm rơi nó.
+    const first = matches && matches[0] && pos[matches[0].index];
+    if (first) { a = Math.min(a, first[0]); b = Math.max(b, first[1]); }
+    for (const [x, y] of spans) { if (x < a && y > a) a = x; if (x < b && y > b) b = y; }
+    const lead = a > 0 ? '… ' : '', tail = b < raw.length ? ' …' : '';
+    return { text: lead + raw.slice(a, b) + tail, matches: spans.filter(([x, y]) => x >= a && y <= b).map(([x, y]) => ({ start: x - a + lead.length, end: y - a + lead.length })) };
+  }
+
   // ---- Số câu theo bản Pāli ----
   const rangeLabel = (ids) => !ids.length ? '' : ids.length === 1 ? ids[0] : ids[0] + '–' + ids[ids.length - 1];
   // Hàng trước, hàng này, hàng sau. Hàng liền kề không có câu Việt (tiêu đề, kệ tóm tắt) thì lấy thêm một hàng nữa.
@@ -212,5 +267,5 @@
     return out;
   }
 
-  root.dptWord = { MAX_PROPOSAL, clean, split, words, key, isVariant, isOneWord, checkProposal, isForeign, suggest, candidates, wordChange, checkTyped, applyCase, looksOff, evidenceFor, rangeLabel, neighborRows };
+  root.dptWord = { WORD, MAX_PROPOSAL, clean, split, words, key, isVariant, isOneWord, checkProposal, isForeign, suggest, candidates, wordChange, checkTyped, applyCase, looksOff, evidenceFor, matchesIn, excerpt, rangeLabel, neighborRows };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
