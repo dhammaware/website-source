@@ -949,11 +949,7 @@
       box.append(h);
       const rev = mk('button', 'btn btn-2 btn-s', C.ed_revert); rev.type = 'button';
       rev.addEventListener('click', () => { if (!marked(w)) { m.open.delete(w.n); m.sel = null; } set(w.n, null); });
-      const doubtBtn = (txt) => {
-        const b = mk('button', 'btn btn-2 btn-s', C.ed_doubt), done = mk('span', 'tnv-small'); b.type = 'button'; done.hidden = true;
-        b.addEventListener('click', () => { if (noteDoubt(txt)) { setText(done, C.ed_doubted); done.hidden = false; } });
-        return [b, infoBtn('ed_doubt'), done];
-      };
+      const doubtBtn = (txt) => dptFix.doubtButton({ C, record: () => noteDoubt(txt), info: () => infoBtn('ed_doubt') });   // lõi dùng chung: assets/dpt-fix.js
       // Chữ Việt thường: không có chỗ đổi (Sư duyệt mẫu 08/12/2026), chỉ ghi nghi ngờ.
       if (!W.isForeign(base)) {
         const lock = mk('p', 'tnv-ed-err tnv-ed-lock', C.ed_lock), r = mk('div', 'tnv-ed-row');
@@ -989,26 +985,12 @@
         }
         box.append(row);
       }
-      // Gõ chữ khác: máy kiểm ngay với Pāli của hàng; hoa, thường theo bản dịch.
-      const own = mk('div', 'tnv-ed-row'), label = mk('label', 'tnv-ed-own'), input = mk('input'), verdict = mk('p', 'tnv-ed-err');
-      input.type = 'text'; input.maxLength = 60; input.autocomplete = 'off'; input.lang = 'pi'; input.spellcheck = false;
-      label.append(mk('span', '', C.ed_type), input);
-      verdict.hidden = true; verdict.setAttribute('role', 'status');
+      // Gõ chữ khác: máy kiểm ngay với Pāli của hàng; hoa, thường theo bản dịch (assets/dpt-fix.js).
+      const ow = dptFix.ownWord({ C, base, pali: m.pali, onEnter: () => { if (!use.disabled) use.click(); },
+        onChange: (t, has) => { typed = t; if (has) pick = null; sync(); } });   // đang gõ thì chữ gõ thay chữ đã chọn: nút chỉ sáng khi chữ gõ khớp cột 1
+      const own = ow.row, input = ow.input, verdict = ow.verdict;
       const doubtRow = mk('div', 'tnv-ed-row'); doubtRow.append(...doubtBtn(base));
-      const check = () => {
-        const v = input.value.normalize('NFC').trim(); typed = null; verdict.hidden = !v;
-        if (v) pick = null;   // đang gõ thì chữ gõ thay chữ đã chọn: nút chỉ sáng khi chữ gõ khớp cột 1
-        if (v) {
-          const r = W.checkTyped(base, v, m.pali);
-          verdict.classList.toggle('ok', !r.code);
-          if (r.code) setText(verdict, r.code === 'word_one' ? C.ed_one : C.ed_noev);
-          else { typed = r.word; setText(verdict, C.ed_typed_ok(r.word) + (r.word !== v ? ' · ' + C.ed_nocase + ' ' + r.word : '')); }
-        }
-        sync();
-      };
-      input.addEventListener('input', check);
-      input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); if (!use.disabled) use.click(); } });
-      own.append(label, infoBtn('ed_type'));
+      own.append(infoBtn('ed_type'));
       use.addEventListener('click', () => { const v = typed || pick; if (v) set(w.n, v); });
       const act = mk('div', 'tnv-ed-row'); act.append(use, rev, infoBtn('ed_own'));
       const keepNote = mk('p', 'tnv-small tnv-ed-keep', fixed ? C.ed_keep_fx(w.text) : C.ed_keep_tr(w.text));

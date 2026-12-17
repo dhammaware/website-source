@@ -89,3 +89,35 @@ test('người kiểm thấy dạng Pāli làm chứng cứ', () => {
   assert.deepEqual(W.evidenceFor('Saṅghāṭi', 'saṅghāṭiyā'), ['saṅghāṭiyā']);
   assert.deepEqual(W.evidenceFor('Xyz', 'saṅghāṭiyā'), []);
 });
+
+// ---- Tô sáng chéo cột 1 (B3): matchesIn và excerpt thuần túy; không chắc thì không tô ----
+test('matchesIn: dạng chia cách, chữ ghép; không chắc thì rỗng', () => {
+  const p = 'atha kho bhagavā kimbilo ca saṅghāṭi-patta ca saṅghāṭipattacīvaradhāraṇe sampajānakārī';
+  const m = W.matchesIn('Kimbila', p);
+  assert.deepEqual(m, [{ index: 3, form: 'kimbilo', start: 0, end: 7 }]);                          // dạng chia cách: tô cả chữ
+  const g = W.matchesIn('Saṅghāṭi', p);
+  assert.deepEqual(g.map((x) => [x.index, x.form, x.start, x.end]), [[5, 'saṅghāṭi-patta', 0, 8], [7, 'saṅghāṭipattacīvaradhāraṇe', 0, 8]]);
+  assert.deepEqual(W.matchesIn('Patta', p).map((x) => [x.form, x.start, x.end]), [['saṅghāṭi-patta', 9, 14]]);   // phần giữa gạch nối
+  assert.deepEqual(W.matchesIn('Bhagavā', p).map((x) => x.form), ['bhagavā']);
+  assert.deepEqual(W.matchesIn('Sariputta', p), []);                                              // không có trong câu
+  assert.deepEqual(W.matchesIn('Kim', p), []);                                                   // quá ngắn
+  assert.deepEqual(W.matchesIn('hai chữ', p), []);                                                // không phải một chữ
+  assert.deepEqual(W.matchesIn('Kimbila', ''), []);
+  assert.deepEqual(W.matchesIn('Kimbila', 'kimbilassa kimbilā'), [{ index: 0, form: 'kimbilassa', start: 0, end: 10 }, { index: 1, form: 'kimbilā', start: 0, end: 7 }]);
+});
+
+test('matchesIn không phân biệt ṃ/ṁ và hoa thường; vị trí không lệch khi câu có dấu câu', () => {
+  const p = 'Saṅghāṭiṃ, catugguṇaṃ paññāpetvā;';
+  assert.deepEqual(W.matchesIn('Saṅghāṭiṁ', p).map((x) => [x.index, x.form]), [[0, 'Saṅghāṭiṃ']]);
+  assert.deepEqual(W.matchesIn('catugguṇaṁ', p).map((x) => x.index), [1]);
+});
+
+test('excerpt: giữ trọn chữ khớp, cắt ở ranh giới chữ, vị trí tô sáng đúng trong đoạn trích', () => {
+  const p = 'evaṁ me sutaṁ ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo tatra kho bhagavā bhikkhū āmantesi';
+  const m = W.matchesIn('Kammāsadhamma', p), e = W.excerpt(p, m, 40);
+  assert.ok(e.text.length <= 40 + 6, e.text);
+  assert.ok(e.text.startsWith('… ') && e.text.endsWith(' …'));
+  assert.deepEqual(e.matches.map((x) => e.text.slice(x.start, x.end)), ['kammāsadhammaṁ']);
+  assert.deepEqual(W.excerpt('ngắn thôi', [], 80), { text: 'ngắn thôi', matches: [] });
+  const e2 = W.excerpt(p, [], 30); assert.ok(e2.text.startsWith('evaṁ') && e2.text.endsWith(' …'));
+});
