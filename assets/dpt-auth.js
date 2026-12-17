@@ -30,12 +30,12 @@
       name_bad: 'Tên hiển thị cần từ 2 đến 40 chữ.', need_ack: 'Xin đánh dấu ô đồng ý về tên hiển thị.', net: 'Chưa kết nối được. Xin thử lại.',
       tip: {
         title: 'Máy chủ cần biết đây là một người thật trước khi lưu chữ sửa. Chỉ làm một lần trên mỗi trình duyệt; mật khẩu không có ở đây.',
-        google: 'Dùng tài khoản Google đang đăng nhập trên máy. DhammaPāṭha chỉ nhận xác nhận từ Google, không nhận email, tên hay ảnh của quý vị.',
-        mail: 'Quý vị nhập email, nhận một mã 6 chữ số, rồi nhập mã vào đây. Mã chỉ dùng một lần và hết hạn sau 10 phút.',
-        code: 'Nhập đủ 6 chữ số trong thư. Nhập sai quá 5 lần thì mã bị khoá, quý vị cần xin mã mới.',
-        other: 'Các cách cũ vẫn dùng được: Facebook, Yahoo, hoặc một liên kết gửi qua email (bấm liên kết là vào, trang sẽ mở lại ở chỗ này).',
-        fb: 'Mở trang đăng nhập của Facebook ngay trong tab này. DhammaPāṭha chỉ nhận xác nhận, không nhận email hay tên từ Facebook.',
-        yh: 'Mở trang đăng nhập của Yahoo ngay trong tab này. DhammaPāṭha chỉ nhận xác nhận, không nhận email hay tên từ Yahoo.',
+        google: 'Dùng tài khoản Google đang đăng nhập trên máy. Khi quý vị bấm nút này, Google nhận thông tin theo chính sách của Google. DhammaPāṭha chỉ giữ bản băm của mã định danh do Google trả về, không lưu email, tên hay ảnh.',
+        mail: 'Quý vị nhập email, nhận một mã 6 chữ số, rồi nhập mã vào đây. Mã chỉ dùng một lần và hết hạn sau 10 phút. Email chỉ dùng để gửi mã, liên kết đăng nhập và thư thông báo (nếu quý vị không tắt).',
+        code: 'Nhập đủ 6 chữ số trong thư. Nhập sai 5 lần thì mã bị khoá, quý vị cần xin mã mới.',
+        other: 'Các cách cũ vẫn dùng được: Facebook, Yahoo, hoặc một liên kết gửi qua email (bấm liên kết trong thư là vào).',
+        fb: 'Mở trang đăng nhập của Facebook ngay trong tab này. DhammaPāṭha chỉ giữ bản băm của mã định danh do Facebook trả về, không lưu email, tên hay ảnh.',
+        yh: 'Mở trang đăng nhập của Yahoo ngay trong tab này. DhammaPāṭha chỉ giữ bản băm của mã định danh do Yahoo trả về, không lưu email, tên hay ảnh.',
         link: 'Gửi tới email một liên kết đăng nhập. Bấm liên kết trong thư là vào, không cần nhập mã.',
         name: 'Tên này hiện công khai cạnh các đính chính đã được chấp nhận. Quý vị có thể chọn biệt danh; không dùng email hay số điện thoại.',
         ack: 'Tên hiển thị là thông tin công khai duy nhất của quý vị trên DhammaPāṭha. Quý vị đánh dấu để xác nhận đã biết điều này.'
@@ -48,7 +48,10 @@
         invite_required: 'Hiện chỉ nhận người góp sức qua lời mời.', token_expired: 'Phiên đã hết hạn. Xin xác nhận lại từ đầu.',
         state_expired: 'Phiên Google đã hết hạn. Xin bấm lại nút Google.', state_mismatch: 'Lượt này không bắt đầu từ trình duyệt đang dùng. Xin bấm lại; nếu trình duyệt chặn cookie, xin cho phép cookie với dhammaware.org.',
         name_phone: 'Tên hiển thị trông như số điện thoại. Xin chọn tên khác.', ack_required: 'Xin đánh dấu ô đồng ý về tên hiển thị.',
-        provider_unavailable: 'Cách này chưa sẵn sàng.', not_available: 'Cách xác nhận này chưa mở. Xin quý vị thử lại sau.'
+        provider_unavailable: 'Cách này chưa sẵn sàng.', not_available: 'Cách xác nhận này chưa mở. Xin quý vị thử lại sau.',
+        email_required: 'Xin nhập địa chỉ email.', name_required: 'Xin nhập tên hiển thị.', name_short: 'Tên hiển thị cần từ 2 đến 40 chữ.', name_long: 'Tên hiển thị cần từ 2 đến 40 chữ.',
+        name_chars: 'Tên hiển thị có ký tự chưa dùng được. Xin chọn tên khác.', name_email: 'Tên hiển thị không nên là địa chỉ email. Xin chọn tên khác.', name_link: 'Tên hiển thị không nên có đường dẫn. Xin chọn tên khác.',
+        google: 'Google chưa xác nhận được lần này. Xin bấm lại nút Google.', mail: 'Chưa gửi được thư. Xin thử lại sau ít phút.', generic: 'Chưa xử lý được yêu cầu. Xin thử lại sau ít phút.'
       }
     },
     en: {
@@ -66,12 +69,12 @@
       name_bad: 'The display name needs 2 to 40 characters.', need_ack: 'Please tick the box about the display name.', net: 'Could not connect. Please try again.',
       tip: {
         title: 'The server needs to know you are a real person before saving your edit. You do this once per browser; there is no password here.',
-        google: 'Use the Google account already signed in on this device. DhammaPāṭha only receives a confirmation from Google, never your email, name or photo.',
-        mail: 'Enter your email, receive a 6-digit code, then type it here. The code works once and expires after 10 minutes.',
+        google: 'Use the Google account already signed in on this device. When you press this button, Google receives information under Google’s own policy. DhammaPāṭha keeps only a hash of the identifier Google returns, and stores no email, name or picture.',
+        mail: 'Enter your email, receive a 6-digit code, then type it here. The code works once and expires after 10 minutes. The email is used only to send the code, the sign-in link and notification mail (unless you turn it off).',
         code: 'Enter all 6 digits from the message. After 5 wrong tries the code is locked and you need a new one.',
-        other: 'The older ways still work: Facebook, Yahoo, or a link sent by email (opening the link signs you in; the page reopens here).',
-        fb: 'Opens Facebook sign-in in this tab. DhammaPāṭha only receives a confirmation, never your email or name from Facebook.',
-        yh: 'Opens Yahoo sign-in in this tab. DhammaPāṭha only receives a confirmation, never your email or name from Yahoo.',
+        other: 'The older ways still work: Facebook, Yahoo, or a link sent by email (opening the link in the message signs you in).',
+        fb: 'Opens Facebook sign-in in this tab. DhammaPāṭha keeps only a hash of the identifier Facebook returns, and stores no email, name or picture.',
+        yh: 'Opens Yahoo sign-in in this tab. DhammaPāṭha keeps only a hash of the identifier Yahoo returns, and stores no email, name or picture.',
         link: 'Sends a sign-in link to your email. Opening the link signs you in; no code to type.',
         name: 'This name is shown publicly next to your accepted corrections. A nickname is fine; please do not use an email or phone number.',
         ack: 'The display name is the only public detail about you on DhammaPāṭha. Tick the box to confirm you know this.'
@@ -84,7 +87,10 @@
         invite_required: 'Contributors are currently accepted by invitation only.', token_expired: 'The session expired. Please confirm again from the start.',
         state_expired: 'The Google session expired. Please press the Google button again.', state_mismatch: 'This attempt did not start in the browser you are using. Please try again; if the browser blocks cookies, please allow them for dhammaware.org.',
         name_phone: 'The display name looks like a phone number. Please choose another.', ack_required: 'Please tick the box about the display name.',
-        provider_unavailable: 'This way is not ready yet.', not_available: 'This way of confirming is not open yet. Please try again later.'
+        provider_unavailable: 'This way is not ready yet.', not_available: 'This way of confirming is not open yet. Please try again later.',
+        email_required: 'Please enter an email address.', name_required: 'Please enter a display name.', name_short: 'The display name needs 2 to 40 characters.', name_long: 'The display name needs 2 to 40 characters.',
+        name_chars: 'The display name has characters that cannot be used. Please choose another.', name_email: 'The display name should not be an email address. Please choose another.', name_link: 'The display name should not contain a link. Please choose another.',
+        google: 'Google could not confirm this time. Please press the Google button again.', mail: 'The message could not be sent. Please try again in a few minutes.', generic: 'The request could not be completed. Please try again in a few minutes.'
       }
     }
   };
@@ -126,6 +132,7 @@
     const lang = (opts.lang || document.documentElement.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi';
     const L = T[lang];
     const prevFocus = document.activeElement;
+    const bai = opts.bai || ((location.pathname.match(/^\/dpt\/([^\/]+)\/$/) || [])[1] || '');   // bài đang đọc, để quay về đúng bài sau khi đi vòng qua hãng
     const ov = mk('div', 'dpa-ov'), dlg = mk('div', 'dpa-dlg');
     const hid = 'dpa-h-' + Math.random().toString(36).slice(2, 8);
     dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', hid);
@@ -134,7 +141,7 @@
     const bodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    let finished = false, tsId = null, tsToken = '', tsReady = null, resendTimer = 0, mailCooling = 0, closedLane = false;
+    let finished = false, tsId = null, tsToken = '', tsReady = null, resendTimer = 0, mailCooling = 0, laneClosed = false;
     let me = null;
 
     // ---- (i): rê chuột hoặc tiêu điểm thì hiện, bấm thì ghim, Esc đóng ----
@@ -150,14 +157,19 @@
       b._unpin = () => { pinned = false; tip.hidden = true; b.classList.remove('on'); };
       return { b, tip };
     }
-    const tips = [];
+    const tips = [];   // các nút (i) đang có mặt; đổi bước thì dọn, để Esc ở bước mới không đụng (i) của bước cũ
     function labelRow(text, tipText) { const w = mk('div', 'dpa-l'), i = info(tipText); w.append(mk('span', '', text), i.b); tips.push(i.b); return { row: w, tip: i.tip }; }
 
     function say(box, text, bad) { box.textContent = text || ''; box.hidden = !text; box.classList.toggle('bad', !!bad); }
+    const GOOGLE_ERR = /^(bad_audience|bad_iat|bad_id_token|bad_id_token_alg|bad_issuer|bad_nonce|bad_signature|bad_sub|id_token_expired|jwks_unavailable|token_exchange_failed)$/;
     function errText(e) {
       const c = e && e.message;
-      if (c === 'not_available') closedLane = true;
-      return L.err[c] || (c === 'network' || c === 'timeout' ? L.net : L.net);
+      if (c === 'network' || c === 'timeout') return L.net;
+      if (L.err[c]) return L.err[c];
+      if (c === 'bad_token' || c === 'bad_state') return L.err.token_expired;
+      if (GOOGLE_ERR.test(c || '')) return L.err.google;
+      if (c === 'mail_failed' || c === 'mail_not_configured') return L.err.mail;
+      return L.err.generic;   // mã chưa khai báo (500, bad_origin…): một câu chung, không báo nhầm là mất kết nối
     }
 
     // ---- Turnstile: nạp khi quý vị chạm vào ô email ----
@@ -174,6 +186,21 @@
       return tsReady;
     }
     function resetTurnstile() { tsToken = ''; try { if (tsId != null && root.turnstile) root.turnstile.reset(tsId); } catch (e) { /* bỏ qua */ } }
+    // Rời bước: gỡ ô Turnstile cũ (khung chứa sắp bị xoá), để bước sau vẽ ô mới; dừng đồng hồ gửi lại; dọn danh sách (i)
+    function dropTurnstile() {
+      try { if (tsId != null && root.turnstile) root.turnstile.remove(tsId); } catch (e) { /* bỏ qua */ }
+      tsId = null; tsReady = null; tsToken = '';
+    }
+    function clearStage() {
+      clearInterval(resendTimer); dropTurnstile();
+      tips.length = 0; tips.push(hi.b);
+      stage.textContent = '';
+    }
+    // Turnstile cấp mã không tức thì: chờ tối đa vài giây thay vì bắt quý vị bấm lần nữa
+    async function waitToken(ms) {
+      for (let t = 0; !tsToken && t < ms; t += 100) await new Promise((r) => setTimeout(r, 100));
+      return tsToken;
+    }
 
     // ---- Khung ----
     const x = mk('button', 'dpa-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.close);
@@ -185,7 +212,7 @@
 
     function finish() {
       if (finished) return; finished = true;
-      stage.textContent = ''; sub.hidden = true;
+      clearStage(); sub.hidden = true;
       stage.append(mk('p', 'dpa-msg', L.done));
       if (typeof opts.onDone === 'function') { try { opts.onDone(); } catch (e) { /* bỏ qua */ } }
       setTimeout(() => close(true), 700);
@@ -193,7 +220,7 @@
 
     // ---- Bước chính ----
     function viewMain(prefill) {
-      stage.textContent = ''; sub.hidden = false;
+      clearStage(); sub.hidden = false;
       const provs = me && me.providers ? (Array.isArray(me.providers) ? me.providers : Object.keys(me.providers)) : [];
       const has = (p) => provs.indexOf(p) >= 0;
 
@@ -222,69 +249,72 @@
         const v = email.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(msg, L.email_bad, true); email.focus(); return; }
         try { await ensureTurnstile(tsBox); } catch (e) { say(msg, L.ts_fail, true); return; }
-        if (!tsToken) { say(msg, L.err.turnstile_required, true); return; }
+        if (!(await waitToken(8000))) { say(msg, L.err.turnstile_required, true); return; }
         try { await call('/login', { email: v, turnstile: tsToken }); say(msg, L.link_sent(v), false); } catch (e) { say(msg, errText(e), true); } finally { resetTurnstile(); }
       }));
       stage.append(det);
 
-      email.addEventListener('focus', () => { ensureTurnstile(tsBox).catch(() => { say(msg, L.ts_fail, true); }); }, { once: true });
+      email.addEventListener('focus', () => { if (!laneClosed) ensureTurnstile(tsBox).catch(() => { say(msg, L.ts_fail, true); }); }, { once: true });
       const doSend = async () => {
         const v = email.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(msg, L.email_bad, true); email.focus(); return; }
         try { await ensureTurnstile(tsBox); } catch (e) { say(msg, L.ts_fail, true); return; }
-        if (!tsToken) { say(msg, L.err.turnstile_required, true); return; }
+        if (!(await waitToken(8000))) { say(msg, L.err.turnstile_required, true); return; }
         send.disabled = true; send.textContent = L.sending; say(msg, '');
         try { await call('/otp/send', { email: v, turnstile: tsToken }); viewCode(v); }
-        catch (e) { say(msg, errText(e), true); }
+        catch (e) { if (e.message === 'not_available') { showClosed(); } else say(msg, errText(e), true); }
         finally { send.disabled = false; send.textContent = L.send; resetTurnstile(); }
       };
       send.addEventListener('click', doSend);
       email.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); doSend(); } });
 
-      if (has('google')) startGoogle(gbox, gmsg, gs, stage);
-      if (!provs.length && !has('google')) { /* chỉ còn lối email */ }
+      // Nhóm chưa mở (404 not_available): ẩn mọi lối, chỉ còn một câu báo nhẹ; không nạp Google hay Turnstile nữa
+      function showClosed() {
+        laneClosed = true; dropTurnstile();
+        gs.hidden = ms.hidden = det.hidden = true; stage.querySelectorAll('.dpa-or').forEach((e) => { e.hidden = true; });
+        if (!stage.querySelector('.dpa-closed')) stage.prepend(mk('p', 'dpa-msg dpa-closed', L.closed));
+      }
+      if (laneClosed) showClosed(); else if (has('google')) startGoogle(gbox, gmsg, showClosed);
       // Không tự đưa tiêu điểm vào ô email: bước chống máy chỉ nạp khi quý vị chạm vào ô ấy
       setTimeout(() => { try { if (!dlg.contains(document.activeElement)) dlg.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ } }, 0);
     }
 
     // Quay lại đúng bài sau khi đi vòng qua hãng (B5 dùng khoá này để trở về đúng hàng)
-    function markReturn() { try { if (opts.bai) sessionStorage.setItem('dpt-bai', String(opts.bai).slice(0, 20)); } catch (e) { /* bỏ qua */ } }
+    function markReturn() { try { if (bai) sessionStorage.setItem('dpt-bai', String(bai).slice(0, 20)); } catch (e) { /* bỏ qua */ } }
 
     // ---- Google một chạm ----
-    async function startGoogle(gbox, gmsg, gsec, host) {
-      const hideLane = () => { gsec.hidden = true; const orl = host.querySelector('.dpa-or'); if (orl) orl.hidden = true; };
+    async function startGoogle(gbox, gmsg, onClosed) {
       try {
         const n = await call('/gis/nonce', {});
         await loadScript(GIS_SRC);
+        if (!current || !gbox.isConnected) return;   // quý vị đã sang bước khác hoặc đóng hộp trong lúc chờ
         const g = root.google && root.google.accounts && root.google.accounts.id;
         if (!g) throw new Error('script');
         g.initialize({
           client_id: n.client_id, nonce: n.nonce, auto_select: false, cancel_on_tap_outside: false, ux_mode: 'popup',
           callback: async (resp) => {
+            if (!current || !gbox.isConnected) return;
             try {
               const r = await call('/gis/token', { credential: resp.credential });
               if (r.signed_in) finish(); else if (r.need_name) viewName(r.token);
             } catch (e) {
+              if (!gbox.isConnected) return;
               say(gmsg, errText(e), true);
-              if (e.message === 'state_expired' || e.message === 'state_mismatch') { gbox.textContent = ''; startGoogle(gbox, gmsg, gsec, host); }
+              if (e.message === 'state_expired' || e.message === 'state_mismatch') { gbox.textContent = ''; startGoogle(gbox, gmsg, onClosed); }
             }
           }
         });
         const w = Math.max(200, Math.min(320, (gbox.clientWidth || 280)));
         g.renderButton(gbox, { type: 'standard', theme: darkSkin() ? 'filled_black' : 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: w, locale: lang });
       } catch (e) {
-        if (e.message === 'not_available') { closedLane = true; hideLane(); closedNote(); }
-        else say(gmsg, L.g_fail, true);
+        if (!gbox.isConnected) return;
+        if (e.message === 'not_available') onClosed(); else say(gmsg, L.g_fail, true);
       }
-    }
-    function closedNote() {
-      if (stage.querySelector('.dpa-closed')) return;
-      const p = mk('p', 'dpa-msg dpa-closed', L.closed); stage.prepend(p);
     }
 
     // ---- Nhập mã ----
     function viewCode(addr) {
-      stage.textContent = ''; sub.hidden = false;
+      clearStage(); sub.hidden = false;
       const s = mk('div', 'dpa-sec'), l = labelRow(L.code, L.tip.code);
       const row = mk('div', 'dpa-row'), code = mk('input', 'dpa-in dpa-code'), ok = mk('button', 'dpa-b', L.verify);
       code.type = 'text'; code.inputMode = 'numeric'; code.autocomplete = 'one-time-code'; code.maxLength = 6; code.pattern = '[0-9]{6}'; code.setAttribute('aria-label', L.code); code.placeholder = '······';
@@ -295,7 +325,7 @@
       bar.style.marginTop = '10px';
       s.append(l.row, l.tip, row, msg, note, bar);
       stage.append(s);
-      clearInterval(resendTimer); mailCooling = 30;
+      mailCooling = 30;
       const tick = () => { if (mailCooling > 0) { rs.disabled = true; rs.textContent = L.resend_in(mailCooling); mailCooling--; } else { rs.disabled = false; rs.textContent = L.resend; clearInterval(resendTimer); } };
       tick(); resendTimer = setInterval(tick, 1000);
       code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 6); if (code.value.length === 6) go(); });
@@ -309,10 +339,8 @@
           const r = await call('/otp/verify', { email: addr, code: code.value });
           if (r.signed_in) finish(); else if (r.need_name) viewName(r.token);
         } catch (e) {
-          const d = e.data || {};
           say(msg, errText(e), true);
           if (e.message === 'otp_invalid') { code.value = ''; code.focus(); }
-          void d;
         } finally { busy = false; ok.disabled = false; }
       }
       ok.addEventListener('click', go);
@@ -326,15 +354,14 @@
 
     // ---- Hỏi tên hiển thị (người mới) ----
     function viewName(token) {
-      stage.textContent = ''; sub.hidden = true;
+      clearStage(); sub.hidden = true;
       const s = mk('div', 'dpa-sec'), l = labelRow(L.name_h, L.tip.name);
-      const lab = mk('label', 'dpa-l'), name = mk('input', 'dpa-in'), hint = mk('p', 'dpa-note', L.name_hint);
+      const name = mk('input', 'dpa-in'), hint = mk('p', 'dpa-note', L.name_hint);
       name.type = 'text'; name.maxLength = NAME_MAX + 10; name.autocomplete = 'nickname'; name.setAttribute('aria-label', L.name_l); name.placeholder = L.name_l;
       const chk = mk('label', 'dpa-chk'), cb = mk('input'), ack = info(L.tip.ack); cb.type = 'checkbox'; tips.push(ack.b);
       chk.append(cb, mk('span', '', L.name_ack), ack.b);
       const go = mk('button', 'dpa-b dpa-full', L.name_go); go.type = 'button'; go.style.marginTop = '12px';
       const msg = mk('p', 'dpa-msg', ''); msg.hidden = true;
-      void lab;
       s.append(l.row, l.tip, name, hint, chk, ack.tip, go, msg);
       stage.append(s);
       const submit = async () => {
@@ -353,7 +380,7 @@
     // ---- Đóng, bẫy tiêu điểm ----
     function close(done) {
       if (!current) return;
-      clearInterval(resendTimer);
+      clearInterval(resendTimer); dropTurnstile();
       document.removeEventListener('keydown', onKey, true);
       ov.remove(); document.body.style.overflow = bodyOverflow;
       current = null;
@@ -387,7 +414,7 @@
       me = m;
       if (m.user) { finish(); return; }   // đã đăng nhập rồi: không hỏi lại
       viewMain();
-    }).catch((e) => { if (!current) return; stage.textContent = ''; stage.append(mk('p', 'dpa-msg bad', errText(e))); });
+    }).catch((e) => { if (!current) return; clearStage(); stage.append(mk('p', 'dpa-msg bad', errText(e))); });
     return api;
   }
 
