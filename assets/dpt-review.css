@@ -2,14 +2,7 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
    DhammaPāṭha · thẻ chạm-sửa tại chỗ trên trang kinh (B5). Dùng biến màu của dpt.css. */
-.fq-hit{cursor:pointer;padding:6px 0;margin:-6px 0;border-radius:3px}
-.fq-hit:hover,.fq-hit:focus-visible{background:var(--soft);outline:none}
-.fq-hit.cur{outline:2px solid var(--mauve,#0969DA);outline-offset:1px;background:var(--soft)}
-html[data-hide-doubt] main.read>div[data-view=read] .fq,html[data-hide-doubt] main.read>div[data-view=pv] .fq{text-decoration:none;cursor:auto;background:none}
-/* Thẻ Rà soát: cột 2 giữ chữ gốc, không gạch sóng (đã có ở cột 3) */
-main.read>div[data-view=rv] .para[lang=vi] .fq{text-decoration:none;cursor:auto;background:none;padding:0;margin:0}
 mark.dpt-hl{background:var(--hl,#FFF1B8);color:inherit;border-radius:3px;padding:0 2px}
-.st-sent .fq{text-decoration:none;cursor:auto}
 .dpf{grid-column:1/-1;box-sizing:border-box;max-width:100%;margin:6px 0 14px;padding:14px 16px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--mauve,#0969DA);border-radius:8px;font:400 .95rem/1.55 var(--ui)}
 .dpf *{box-sizing:border-box;min-width:0}
 .dpf-h{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:600 1rem/1.3 var(--ui)}
