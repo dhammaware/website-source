@@ -133,6 +133,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/khuppipasa/"/>
   </url>
   <url>
+    <loc>https://dhammaware.org/sadda/makkha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/makkha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/makkha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/makkha/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/makkha/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/makkha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/makkha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/makkha/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/nimitta/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/nimitta/"/>
@@ -388,14 +402,14 @@
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
     <loc>https://dhammaware.org/faq/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
