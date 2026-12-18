@@ -1,0 +1,16 @@
+{
+ "app": "sampajanna",
+ "files": [
+  {
+   "path": "Sampajanna.exe",
+   "sha256": "b19a548ae0b434cdbff54aee26124d184f1de4369c06959de157acc2eff62ade",
+   "size": 1259008
+  }
+ ],
+ "from": "0.1.0",
+ "issued": "2026-12-09T02:09:08Z",
+ "notes": "THU: ban thu de kiem quy trinh ky, khong phat hanh",
+ "notes_en": "TEST: trial patch for the signing procedure, not a release",
+ "platform": "sampajanna-win-x64",
+ "to": "0.1.1"
+}
