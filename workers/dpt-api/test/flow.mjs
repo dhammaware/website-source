@@ -8,6 +8,7 @@ import http from 'node:http';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { parsePage } from '../src/rules.js';
+import { encodeCBOR } from '@levischuck/tiny-cbor';
 import { generateKeyPairSync, createSign, createHash, createHmac, randomBytes } from 'node:crypto';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8787';
@@ -178,6 +179,39 @@ async function fbFlow(startBody, id) {
   return { status: r.status, location: r.headers.get('Location') || '', cookie: pickCookie(r.headers, '__Host-dpt') };
 }
 
+// Passkey chạy trong workerd thật (không phải Node): đăng ký, đăng nhập, danh sách, xoá (thiết bị giả ES256, attestation "none").
+async function passkeySmoke(cookie) {
+  const b64u = (b) => Buffer.from(b).toString('base64url');
+  const sh = (x) => createHash('sha256').update(x).digest();
+  const { publicKey, privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+  const jwk = publicKey.export({ format: 'jwk' });
+  const credId = randomBytes(32), id = b64u(credId);
+  const cose = encodeCBOR(new Map([[1, 2], [3, -7], [-1, 1], [-2, new Uint8Array(Buffer.from(jwk.x, 'base64url'))], [-3, new Uint8Array(Buffer.from(jwk.y, 'base64url'))]]));
+  const cd = (type, challenge) => Buffer.from(JSON.stringify({ type, challenge, origin: ORIGIN, crossOrigin: false }));
+  const o = await call('/passkey/register/options', { cookie });
+  assert.equal(o.status, 200, JSON.stringify(o.data));
+  const authData = Buffer.concat([sh('dhammaware.org'), Buffer.from([0x45, 0, 0, 0, 0]), Buffer.alloc(16), Buffer.from([0, 32]), credId, Buffer.from(cose)]);
+  const att = encodeCBOR(new Map([['fmt', 'none'], ['attStmt', new Map()], ['authData', new Uint8Array(authData)]]));
+  const reg = await call('/passkey/register/verify', { cookie, body: { response: { id, rawId: id, type: 'public-key', clientExtensionResults: {},
+    response: { clientDataJSON: b64u(cd('webauthn.create', o.data.options.challenge)), attestationObject: b64u(att), transports: ['internal'] } } } });
+  assert.equal(reg.status, 200, JSON.stringify(reg.data));
+  const lo = await call('/passkey/login/options');
+  assert.equal(lo.status, 200);
+  const clientData = cd('webauthn.get', lo.data.options.challenge);
+  const ad = Buffer.concat([sh('dhammaware.org'), Buffer.from([0x05, 0, 0, 0, 0])]);
+  const sig = createSign('SHA256').update(Buffer.concat([ad, sh(clientData)])).sign(privateKey);   // đã là DER
+  const lv = await call('/passkey/login/verify', { body: { response: { id, rawId: id, type: 'public-key', clientExtensionResults: {},
+    response: { clientDataJSON: b64u(clientData), authenticatorData: b64u(ad), signature: b64u(sig) } } } });
+  assert.equal(lv.status, 200, JSON.stringify(lv.data)); assert.ok(lv.cookie);
+  const again = await call('/passkey/login/verify', { body: { response: { id, rawId: id, type: 'public-key', clientExtensionResults: {},
+    response: { clientDataJSON: b64u(clientData), authenticatorData: b64u(ad), signature: b64u(sig) } } } });
+  assert.equal(again.status, 400);   // mã thử đã dùng
+  const list = await call('/passkey/list', { cookie });
+  assert.equal(list.data.passkeys.length, 1);
+  assert.equal((await call('/passkey/remove', { cookie, body: { id: list.data.passkeys[0].id } })).status, 200);
+  ok('Passkey trong workerd: đăng ký, đăng nhập, dùng lại mã thử bị chặn, danh sách và xoá');
+}
+
 async function oidcTests(admin) {
   const me0 = await call('/me', { method: 'GET' });
   assert.ok(me0.data.providers.includes('dev')); ok('đăng nhập bằng hãng: /me báo các hãng đang bật');
@@ -270,6 +304,7 @@ async function phaseA() {
   const admin2 = await signIn('qt2@vi-du.org');
 
   await oidcTests(admin);
+  await passkeySmoke(admin);
 
   const self = await call('/register', { body: { display_name: 'Người lạ', email: 'la@vi-du.org', turnstile: 'x', public_name_ack: true } });
   assert.equal(self.data.error, 'invite_required'); ok('giai đoạn A: không tự đăng ký được');

@@ -11,7 +11,7 @@ python3 ../../tools/dpt_tasks.py --only dn1,dn2 --all-kinds | sed "s/'ra_soat'/'
 npx wrangler d1 execute dpt --local --persist-to "$DIR" --file "$DIR/tasks.sql" >/dev/null
 PAGE_PORT=$((PORT + 2000))
 python3 -m http.server $PAGE_PORT --bind 127.0.0.1 --directory "$(cd ../.. && pwd)" >/dev/null 2>&1 & PAGE_PID=$!
-npx wrangler dev --var PAGE_ORIGIN:http://127.0.0.1:$PAGE_PORT --local --persist-to "$DIR" --port $PORT --var DEV_MODE:1 --var PHASE:$PHASE --var 'TU_DIEN_DEV:Brahmadatta|Brahmadatta|duyet|may' --var OIDC_DEV_BASE:http://127.0.0.1:$OIDC_PORT --test-scheduled >"$DIR/dev.log" 2>&1 &
+npx wrangler dev --var PAGE_ORIGIN:http://127.0.0.1:$PAGE_PORT --local --persist-to "$DIR" --port $PORT --var DEV_MODE:1 --var PHASE:$PHASE --var PASSKEY_FROM:2026-01-01 --var 'TU_DIEN_DEV:Brahmadatta|Brahmadatta|duyet|may' --var OIDC_DEV_BASE:http://127.0.0.1:$OIDC_PORT --test-scheduled >"$DIR/dev.log" 2>&1 &
 PID=$!; trap 'kill $PID $PAGE_PID 2>/dev/null || true; pkill -f "$DIR" 2>/dev/null || true' EXIT
 for i in $(seq 1 60); do curl -s "http://127.0.0.1:$PORT/api/dpt/health" >/dev/null && break; sleep 1; done
 DB_DIR="$DIR" PHASE=$PHASE OIDC_PORT=$OIDC_PORT BASE="http://127.0.0.1:$PORT" node test/flow.mjs

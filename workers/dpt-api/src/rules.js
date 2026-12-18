@@ -36,6 +36,10 @@ export const LIMITS = {
   otpVerifyPerHourIp: 60,        // số lần nhập mã mỗi giờ cho mỗi mạng
   gisPerHourIp: 30,              // mở hộp thoại Google, đổi mã Google
   oauthStartsPerHourIp: 30,      // bấm nút đăng nhập bằng Google/Microsoft/Yahoo
+  passkeyChallengeTtlMs: 5 * 60000,  // mã thử Passkey: 5 phút, dùng một lần
+  passkeyOptionsPerHourIp: 30,       // xin mã thử (đăng ký hoặc đăng nhập) mỗi giờ cho mỗi mạng
+  passkeyVerifyPerHourIp: 30,        // nộp kết quả mỗi giờ cho mỗi mạng (đếm cả lần sai)
+  passkeyMaxPerAccount: 10,          // số Passkey tối đa của một tài khoản
 };
 
 // Trần số việc mỗi ngày theo số việc đã được giữ (mục 4 của kế hoạch).
