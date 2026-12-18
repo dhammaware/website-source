@@ -471,3 +471,48 @@
   if (!document.querySelector(".para.pali")) return;
   var sc = document.createElement("script"); sc.src = "/assets/dpt-sadda.js?v=20261209b"; sc.defer = true; document.head.appendChild(sc);
 })();
+
+/* Mục lục thu gọn sát mép (Sư duyệt mẫu 18/12/2026): từ 641px dải mảnh 40px, rê chuột (trễ 200ms) mở lớp phủ không đẩy ba cột; "Ghim" nhớ ở dpt-toc-pin. ≤640px dùng ngăn kéo. Dựng bằng JavaScript nên 3.400 trang HTML không đổi. */
+(function () {
+  var sh = document.querySelector(".shell"), sd = sh && sh.querySelector(":scope > aside.side");
+  if (!sd || !sh.querySelector(":scope > main")) return;
+  var small = matchMedia("(max-width:640px)"), t = null;
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; }
+  var BI = function (vi, en) { return '<span lang="vi">' + vi + '</span><span lang="en">' + en + "</span>"; };
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+  var oldH = sd.querySelector(":scope > h2");
+  var panel = el("div", "panel");
+  while (sd.firstChild) { if (sd.firstChild === oldH) { sd.removeChild(oldH); continue; } panel.appendChild(sd.firstChild); }
+  var head = el("div", "panel-head");
+  head.appendChild(el("h2", "", BI("Mục lục", "Contents")));
+  head.appendChild(el("span", "dpt-i", 'i<span class="dpt-tip">' +
+    BI("Rê chuột vào dải bên trái để mở Mục lục; rời ra thì tự thu lại. Bấm Ghim để giữ Mục lục luôn mở (nhớ trong trình duyệt này). Trên điện thoại, bấm nút Mục lục để mở ngăn kéo.",
+       "Hover the strip on the left to open the contents; move away and it closes. Press Pin to keep it open (remembered in this browser). On a phone, tap the Contents button to open the drawer.") + "</span>"));
+  head.lastChild.setAttribute("tabindex", "0"); head.lastChild.setAttribute("role", "button"); head.lastChild.setAttribute("aria-label", "Giải thích / Help");
+  var pin = el("button", "pin-btn", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7 4 3v2H6v-2l4-3z"/><path d="M12 15v6"/></svg>' + BI("Ghim", "Pin"));
+  pin.type = "button"; pin.setAttribute("aria-pressed", "false");
+  head.appendChild(pin); panel.insertBefore(head, panel.firstChild);
+  var rail = el("button", "rail", '<span class="rail-ico">' + ICON + "</span>" + '<span class="rail-txt">' + BI("Mục lục", "Contents") + "</span>");
+  rail.type = "button"; rail.setAttribute("aria-label", "Mục lục / Contents");
+  sd.appendChild(rail); sd.appendChild(panel);
+  var bd = el("div", "toc-backdrop"); bd.hidden = true;
+  var fab = el("button", "toc-fab", ICON + BI("Mục lục", "Contents")); fab.type = "button";
+  document.body.appendChild(bd); document.body.appendChild(fab);
+  sh.classList.add("toc-rail"); document.documentElement.classList.add("toc-on");
+  function open(v) { sd.classList.toggle("open", v); bd.hidden = !(v && small.matches); }
+  function setPin(v, save) {
+    sh.classList.toggle("is-pinned", v); pin.setAttribute("aria-pressed", v ? "true" : "false"); if (v) open(false);
+    if (save) try { localStorage.setItem("dpt-toc-pin", v ? "1" : "0"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("dpt-toc-pin") === "1" && !small.matches) setPin(true, false); } catch (e) {}
+  pin.addEventListener("click", function () { setPin(!sh.classList.contains("is-pinned"), true); });
+  rail.addEventListener("mouseenter", function () { if (small.matches) return; clearTimeout(t); t = setTimeout(function () { open(true); }, 200); });
+  rail.addEventListener("click", function () { open(true); });
+  sd.addEventListener("mouseenter", function () { clearTimeout(t); });
+  sd.addEventListener("mouseleave", function () { if (small.matches || sh.classList.contains("is-pinned")) return; clearTimeout(t); t = setTimeout(function () { open(false); }, 250); });
+  fab.addEventListener("click", function () { open(true); });
+  bd.addEventListener("click", function () { open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+  var ch = small.addEventListener ? "addEventListener" : "addListener";
+  small[ch]("change", function () { open(false); });
+})();

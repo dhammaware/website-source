@@ -600,3 +600,50 @@ main.read>div[data-view=rv] .para[lang=vi] .fq{text-decoration:none;cursor:auto;
 .st-sent .fq{text-decoration:none;cursor:auto}
 /* Chữ Pāli được tô khi rê chuột vào chữ máy sửa hoặc chữ máy nghi (dpt.js, dpt-fix.js) */
 mark.dpt-hl{background:#FFC83D;color:#1F2328;box-shadow:0 0 0 2px #FFC83D;border-radius:3px;padding:0 2px;font-weight:600}   /* đậm hơn nền vàng nhạt của cả câu (.s.hl) để chữ tương ứng nổi ở mọi giao diện */
+
+/* Mục lục thu gọn sát mép (Sư duyệt mẫu 18/12/2026). Chỉ áp khi dpt.js gắn lớp .toc-rail; không có JavaScript thì mục lục vẫn xuống dưới như cũ. */
+@media (min-width:641px){
+ .shell.toc-rail{grid-template-columns:40px minmax(0,1fr);position:relative}
+ .shell.toc-rail.is-pinned{grid-template-columns:360px minmax(0,1fr)}
+ .shell.toc-rail>main{order:0}
+ .shell.toc-rail>aside.side{order:0;border-top:0;position:sticky;top:61px;height:calc(100vh - 61px);width:40px;padding:0;overflow:visible;border-right:1px solid var(--line);background:var(--bg);z-index:30}
+ .shell.toc-rail.is-pinned>aside.side{width:360px}
+ .toc-rail .rail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;height:100%;cursor:pointer;background:none;border:0;width:100%;font:inherit}
+ .toc-rail.is-pinned .rail{display:none}
+ .toc-rail .rail-txt{writing-mode:vertical-rl;transform:rotate(180deg);font:600 .8rem var(--ui);letter-spacing:.04em;color:var(--muted)}
+ .toc-rail .rail:hover .rail-ico,.toc-rail .rail:focus-visible .rail-ico{border-color:var(--mauve);color:var(--mauve)}
+ .toc-rail .panel{position:absolute;top:0;left:0;width:360px;height:100%;background:var(--bg);border-right:1px solid var(--line);box-shadow:6px 0 18px rgba(0,0,0,.18);padding:14px 12px 28px;overflow:auto;transform:translateX(-102%);transition:transform .22s ease;visibility:hidden}
+ .toc-rail>aside.side.open .panel{transform:none;visibility:visible}
+ .toc-rail.is-pinned .panel{position:static;transform:none;visibility:visible;box-shadow:none;border-right:0;height:100%}
+ .toc-fab,.toc-backdrop{display:none!important}
+}
+.toc-rail .rail-ico{width:28px;height:28px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);background:var(--canvas)}
+.toc-rail .rail-ico svg,.toc-fab svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.toc-rail .panel-head{display:flex;align-items:center;gap:8px;margin:0 6px 8px}
+.toc-rail .panel-head h2{margin:0;flex:1}
+.toc-rail .panel-head .dpt-i{margin:0}
+.toc-rail .panel-head .dpt-tip{left:auto;right:0;transform:none}
+.pin-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);color:var(--muted);font:600 .78rem var(--ui);cursor:pointer}
+.pin-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pin-btn[aria-pressed=true]{border-color:var(--mauve);color:var(--mauve);background:var(--soft)}
+html:not([data-ui="en"]) .toc-rail [lang="en"],html:not([data-ui="en"]) .toc-fab [lang="en"]{display:none}
+html[data-ui="en"] .toc-rail [lang="vi"],html[data-ui="en"] .toc-fab [lang="vi"]{display:none}
+@media (max-width:640px){
+ .toc-rail .rail,.toc-rail .pin-btn{display:none}
+ .shell.toc-rail>aside.side{position:fixed;z-index:60;left:0;top:0;bottom:0;height:auto;width:min(88vw,360px);padding:14px 12px;overflow:auto;background:var(--bg);border:0;border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.3);transform:translateX(-104%);transition:transform .22s ease;visibility:hidden}
+ .shell.toc-rail>aside.side.open{transform:none;visibility:visible}
+ .toc-rail .panel{padding:0}
+ /* Ngăn kéo hẹp: bớt thụt lề giữa các cấp, tên dài xuống dòng gọn, không chạm mép phải */
+ .toc-rail .tree ul{margin-left:6px;padding-left:12px}
+ .toc-rail .tree ul>li::before{left:-12px;width:12px}
+ .toc-rail .tree summary,.toc-rail .tree .leaf{overflow-wrap:anywhere}
+ .toc-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+ .toc-backdrop[hidden]{display:none}
+ .toc-fab{position:fixed;left:12px;bottom:14px;z-index:50;height:42px;padding:0 14px 0 12px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 .85rem var(--ui);box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+ /* Chừa chỗ cho nút nổi để không che dòng cuối khi cuộn hết bài */
+ html.toc-on footer.foot{padding-bottom:72px}
+}
+.toc-fab,.toc-backdrop{display:none}
+@media (max-width:640px){.toc-fab{display:inline-flex}}
+/* Nút ngôn ngữ luôn một hàng (Sư dặn 18/12/2026, kiểm ở 1000px) */
+.langs-switch button{white-space:nowrap;flex:none}
