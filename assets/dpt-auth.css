@@ -36,7 +36,7 @@
 .dpa-more>summary{cursor:pointer;font:600 .88rem var(--ui,Inter,system-ui,sans-serif);color:var(--muted,#59636E);padding:6px 0}
 .dpa-more>summary:hover,.dpa-more>summary:focus-visible{color:var(--ink,#1F2328);outline:none}
 .dpa-more .dpa-opt{display:flex;align-items:center;gap:6px;margin:6px 0}
-.dpa-more .dpa-opt .dpa-b{flex:1 1 0}
+.dpa-more .dpa-opt .dpa-b{flex:1 1 0;min-width:0;white-space:normal;line-height:1.25;overflow-wrap:anywhere}   /* chữ dài ("Gửi liên kết đăng nhập qua email") xuống dòng gọn, không chạm mép */
 .dpa-chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.88rem}
 .dpa-chk input{margin-top:3px;flex:none}
 .dpa-back{margin:12px 0 0;padding:0;border:0;background:none;color:var(--muted,#59636E);font:600 .85rem var(--ui,Inter,system-ui,sans-serif);cursor:pointer;text-decoration:underline}
@@ -45,4 +45,4 @@
 .dpa-i::after{content:"";position:absolute;inset:-11px}   /* vùng chạm 40×40px quanh nút 18px */
 .dpa-i:hover,.dpa-i.on,.dpa-i:focus-visible{border-color:var(--mauve,#0969DA);color:var(--mauve,#0969DA);background:var(--soft,#DDF4FF);outline:none}
 .dpa-tip{margin:6px 0 0;padding:8px 10px;border:1px solid var(--line,#D1D9E0);border-radius:8px;background:var(--canvas,#F6F8FA);color:var(--ink,#1F2328);font:400 .84rem/1.5 var(--ui,Inter,system-ui,sans-serif);font-style:normal;overflow-wrap:anywhere}
-@media (max-width:360px){.dpa-dlg{padding:16px 14px 14px}.dpa-row{flex-wrap:wrap}.dpa-row .dpa-b{flex:1 1 100%}}
+@media (max-width:360px){.dpa-dlg{padding:16px 14px 14px}.dpa-more .dpa-opt .dpa-b{padding:8px 10px;font-size:.88rem}.dpa-row{flex-wrap:wrap}.dpa-row .dpa-b{flex:1 1 100%}}
