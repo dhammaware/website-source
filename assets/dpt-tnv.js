@@ -417,8 +417,13 @@
     if (path === '/me') {
       const users = { trial: { name: 'Maggadassana', status: 'trial', role: 'ra_soat' }, cho: { name: 'Maggadassana', status: 'active', role: 'ra_soat' },
         tnv: { name: 'Tịnh Minh', status: 'active', role: 'ra_soat' }, quantri: { name: 'Quản trị', status: 'active', role: 'quan_tri', can_review: true, can_invite: true } };
-      return ok({ user: users[D.who] || null, phase: 'D', signup_open: true, providers: D.who === 'khach' ? ['google', 'yahoo', 'facebook'] : [] });
+      return ok({ user: users[D.who] || null, phase: 'D', passkey_open: true, signup_open: true, providers: D.who === 'khach' ? ['google', 'yahoo', 'facebook'] : [] });
     }
+    if (path === '/passkey/list') {
+      D.pk = D.pk || (new URLSearchParams(location.search).get('pk') === '0' ? [] : [{ id: 1, transports: ['internal'], created_at: now - 9 * 24 * H, last_used_at: now - 2 * H }, { id: 2, transports: ['usb'], created_at: now - 3 * 24 * H, last_used_at: null }]);
+      return ok({ passkeys: D.pk });
+    }
+    if (path === '/passkey/remove') { D.pk = (D.pk || []).filter((x) => x.id !== b.id); return ok({}); }
     if (path === '/welcome/done') { D.who = 'tnv'; return ok({}); }
     if (path === '/email-check') return ok({ nhan_thu: !/khong-co|\.invalid$/.test(b.domain) });
     if (path === '/stats') return ok({ today: D.sent, cap: 20, kept: 12, pending: 2 });
@@ -551,7 +556,7 @@
   if (loginToken || startToken || inviteCode || backErr) history.replaceState(null, '', location.pathname + (hash.has('admin') || hash.has('quan-tri') ? '#admin' : ''));
 
   let pendingStart = null;   // { token, name } khi thẻ vào việc còn chờ chọn tên
-  let me = null, phase = 'A', signupOpen = false, current = null, currentReview = null, providers = [];
+  let me = null, phase = 'A', passkeyOpen = false, signupOpen = false, current = null, currentReview = null, providers = [];
   const skipped = [];
 
   // Nhiều thẻ cùng mở (Sư dặn 05/12/2026): đăng nhập hay đăng xuất ở một thẻ thì các thẻ khác cập nhật theo.
@@ -601,7 +606,7 @@
         waitStart = null;
       }
       const info = await api('/me', undefined, BOOT_LIMIT);
-      me = info.user; phase = info.phase; signupOpen = info.signup_open; siteKey = info.turnstile_site_key || '';
+      me = info.user; phase = info.phase; passkeyOpen = !!info.passkey_open; signupOpen = info.signup_open; siteKey = info.turnstile_site_key || '';
       providers = (info.providers || []).filter((p) => PROVIDER_NAMES[p]);
       if (me) pendingStart = null;
       try { if (sessionStorage.getItem('dpt-out')) { sessionStorage.removeItem('dpt-out'); if (!me) say(L().signed_out); } } catch (e) {}
@@ -740,7 +745,7 @@
     try {
       await api('/signup', { token: pendingStart.token, display_name: f.display_name.value, public_name_ack: true });
       pendingStart = null; say(L().logged_start);
-      const i = await api('/me'); me = i.user; markAuth(me); await render();
+      const i = await api('/me'); me = i.user; passkeyOpen = !!i.passkey_open; markAuth(me); await render();
     } catch (e) {
       // Thẻ tạm hết hạn (30 phút với nút hãng): quay về cửa vào, nói rõ việc cần làm.
       if (e.message === 'token_expired') { pendingStart = null; await render(); say(L().name_expired, true); }
@@ -1788,7 +1793,7 @@
   }
 
   // Cho assets/dpt-tu-dien.js (góp và duyệt từ điển) dùng chung máy gọi, người đăng nhập, hàng đang làm, ngôn ngữ.
-  window.dptTnv = { api, demo: DEMO, code, title: suttaTitle, me: () => me, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin(),
+  window.dptTnv = { api, demo: DEMO, code, title: suttaTitle, me: () => me, passkeyOpen: () => passkeyOpen, current: () => current, lang: () => lang, say, errText, reloadAdmin: () => loadAdmin(),
     info: (key) => infoBtn(key), addTips: (vi, en) => { Object.assign(T.vi.tips, vi); Object.assign(T.en.tips, en); } };
 
   // ---- Biểu tượng (i): rê chuột hoặc chạm thì hiện hướng dẫn (Sư dặn 02/12/2026); chữ đưa vào bằng textContent ----

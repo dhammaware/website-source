@@ -1,0 +1,14 @@
+/* SPDX-FileCopyrightText: 2026 Ujudhammo
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+/* Khung Passkey ở "Việc cần làm" (B6 - P4): không tràn ngang ở 320px */
+.pk-card{margin:22px 0 0}
+.pk-card h3{margin:0 0 6px}
+.pk-list{margin:10px 0 4px}
+.pk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.pk-row:first-child{border-top:0}
+.pk-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px;overflow-wrap:anywhere}
+.pk-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pk-ask{font:600 .88rem var(--ui)}
+.pk-note.bad{color:#CF222E}
+@media (max-width:420px){.pk-act{width:100%}}
