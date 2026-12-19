@@ -109,3 +109,5 @@ Chế độ thử (`DEV_MODE=1`) không gửi thư, không gọi Turnstile; link
 - Cổng: biến `PASSKEY_FROM` (ngày, giờ Việt Nam). Để trống thì mọi route trả 404 `not_available`; `/me` có `passkey_open`. Chưa có giao diện nào gọi (P3).
 - Lỗi trước khi kiểm chữ ký đều trả cùng `passkey_failed`; `locked` chỉ báo sau khi chữ ký đúng.
 - Trước khi gộp vào `main`: không có migration mới (0024 đã áp ở P1), nhưng gộp là đẩy Worker. Route vẫn đóng cho tới khi Sư đặt `PASSKEY_FROM`.
+- Tài khoản khoá: không xoá dòng `volunteers`, nên dòng `passkeys` (và `cred_id` duy nhất) còn nguyên và không ai đăng ký lại cùng khoá (409 `passkey_exists`). Tài khoản khoá không có phiên hợp lệ (401), nên không xem hay xoá được Passkey; chỉ tài khoản `active` xoá được (Chính sách mục 4 ghi đúng như vậy).
+- Cho giao diện (P3): khi cổng rà soát tại chỗ đã mở, tài khoản mới vào thẳng `active`, nên đăng ký Passkey chạy ngay sau lần xác nhận đầu. Ngoại lệ: tài khoản `paused` (từ tài khoản thứ ba cùng mạng trong ngày) và `trial` (lập trước khi cổng mở) nhận 403; giao diện coi là "chưa lưu được" và không thử lại.

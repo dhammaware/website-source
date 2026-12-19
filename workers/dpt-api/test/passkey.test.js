@@ -203,6 +203,20 @@ test('đăng ký trùng khoá: báo đã có; khoá đã có thì bị loại kh
   assert.equal(v.status, 409);
 });
 
+test('khoá tài khoản A: B đăng ký đúng khoá của A bị từ chối 409, dòng Passkey của A còn nguyên', async () => {
+  const a = await newUser(), b = await newUser(), d = await device(); await register(a, d);
+  await db.prepare("UPDATE volunteers SET status = 'locked' WHERE id = ?").bind(a.id).run();
+  const r = await register(b, d);
+  assert.equal(r.v.status, 409); assert.equal(r.v.json.error, 'passkey_exists');
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM passkeys WHERE volunteer_id = ?').bind(a.id).first()).n, 1);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM passkeys WHERE volunteer_id = ?').bind(b.id).first()).n, 0);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM volunteers WHERE id = ?').bind(a.id).first()).n, 1);   // khoá không xoá dòng volunteers
+  // Tài khoản khoá không còn phiên hợp lệ: không xoá được Passkey, không xem được danh sách (401).
+  const id = (await db.prepare('SELECT id FROM passkeys WHERE volunteer_id = ?').bind(a.id).first()).id;
+  assert.equal((await call('/passkey/remove', { id }, { cookie: a.cookie })).status, 401);
+  assert.equal((await call('/passkey/list', {}, { cookie: a.cookie })).status, 401);
+});
+
 test('danh sách và xoá chỉ của chính mình; xoá rồi không đăng nhập được nữa', async () => {
   const a = await newUser(), b = await newUser(), da = await device(); await register(a, da);
   const id = (await db.prepare('SELECT id FROM passkeys WHERE volunteer_id = ?').bind(a.id).first()).id;
