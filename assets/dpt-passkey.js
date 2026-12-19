@@ -15,7 +15,7 @@
   const T = {
     vi: {
       h: 'Đăng nhập bằng Passkey',
-      intro: 'Passkey cho phép quý vị vào bằng vân tay, khuôn mặt hoặc khoá màn hình của thiết bị. Quý vị có thể xoá bất cứ lúc nào.',
+      intro: 'Passkey cho phép quý vị vào bằng vân tay, khuôn mặt hoặc khoá màn hình của thiết bị. Khi tài khoản đang hoạt động, quý vị có thể xoá bất cứ lúc nào.',
       email: 'Đăng nhập bằng mã gửi qua email vẫn luôn dùng được.',
       none: 'Chưa có Passkey nào được lưu.', loading: 'Đang tải danh sách…',
       item: (n) => `Passkey ${n}`, made: (d) => `tạo ngày ${d}`, used: (d) => `dùng gần nhất ngày ${d}`, never: 'chưa dùng lần nào',
@@ -30,7 +30,7 @@
     },
     en: {
       h: 'Signing in with a passkey',
-      intro: 'A passkey lets you sign in with your fingerprint, face or screen lock. You can remove it at any time.',
+      intro: 'A passkey lets you sign in with your fingerprint, face or screen lock. While your account is active, you can remove it at any time.',
       email: 'Signing in with a code sent by email is always available.',
       none: 'No passkey has been saved.', loading: 'Loading the list…',
       item: (n) => `Passkey ${n}`, made: (d) => `created ${d}`, used: (d) => `last used ${d}`, never: 'never used',
