@@ -4,7 +4,8 @@
    DhammaPāṭha · hộp thoại xác thực tại chỗ (B4, Sư duyệt mẫu 17/12/2026). MÔ-ĐUN RIÊNG: chưa nối vào chạm sửa chữ trên trang kinh
    (việc của B5). Gọi: window.dptAuth.open({ lang, onDone(), onCancel(), bai }).
    Ba lối: Google một chạm, mã 6 chữ số qua email (kèm Turnstile, hỏi tên hiển thị khi người mới), và lối cũ (Facebook, Yahoo,
-   liên kết qua email). Không Passkey (B6). Không localStorage. Mã của Google và Turnstile CHỈ được nạp khi hộp mở (trang kinh
+   liên kết qua email). Passkey (B6 - P3): nút "Tiếp tục với Passkey" ở đầu "Chọn cách khác" và lời mời lưu sau lần xác nhận đầu
+   (ẩn lặng khi cổng chưa mở, máy không hỗ trợ hay đang trong ứng dụng Zalo, Facebook, Messenger). Không localStorage. Mã của Google và Turnstile CHỈ được nạp khi hộp mở (trang kinh
    chưa mở hộp thì không gọi ra ngoài). Mọi chữ vào trang bằng textContent. Máy chủ: /otp/*, /gis/*, /signup (B2); cả nhóm đóng
    (404 not_available) cho tới khi đặt INLINE_AUTH_FROM, khi ấy hộp báo nhẹ và không nạp gì thêm. */
 (function (root) {
@@ -28,7 +29,17 @@
       g_fail: 'Chưa nạp được nút Google. Quý vị có thể dùng mã qua email.', ts_fail: 'Chưa nạp được bước chống máy. Xin tải lại trang rồi thử lại.',
       email_bad: 'Địa chỉ email chưa đúng dạng, xin quý vị xem lại giúp.', code_bad: 'Xin nhập đủ 6 chữ số.',
       name_bad: 'Tên hiển thị cần từ 2 đến 40 chữ.', need_ack: 'Xin đánh dấu ô đồng ý về tên hiển thị.', net: 'Chưa kết nối được. Xin thử lại.',
+      pk: 'Tiếp tục với Passkey', inv_h: 'Lưu Passkey cho lần sau',
+      inv_p: 'Lần sau quý vị có thể vào bằng vân tay, khuôn mặt hoặc mã mở khoá của máy, không cần chờ mã qua email.',
+      inv_save: 'Lưu Passkey', inv_later: 'Để sau', saving: 'Đang lưu…',
+      pk_saved: 'Đã lưu Passkey. Lần sau quý vị có thể vào bằng vân tay hoặc khuôn mặt.',
+      pk_cancel: 'Chưa lưu Passkey. Quý vị có thể thử lại ở lần vào sau.',
+      pk_nosave: 'Máy này chưa lưu được Passkey. Quý vị vẫn vào được bằng mã gửi qua email.',
+      pk_fail: 'Chưa vào được bằng Passkey. Xin thử lại, hoặc nhận mã qua email.',
       tip: {
+        pk: 'Dùng vân tay, khuôn mặt hoặc mã mở khoá của máy; không cần nhập email. Dành cho quý vị đã lưu Passkey ở một lần vào trước. Máy giữ khoá riêng; DhammaPāṭha chỉ giữ khoá công khai.',
+        other_pk: 'Các cách khác vẫn dùng được: Passkey (nếu quý vị đã lưu), Facebook, Yahoo, hoặc một liên kết gửi qua email (bấm liên kết trong thư là vào).',
+        inv: 'Máy của quý vị giữ khoá riêng. Vân tay, khuôn mặt và khoá riêng không rời khỏi máy; DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá và lần dùng gần nhất, không lưu tên máy. Khi tài khoản đang hoạt động, quý vị có thể xoá Passkey bất cứ lúc nào; đăng nhập bằng mã gửi qua email vẫn luôn dùng được.',
         title: 'Máy chủ cần biết đây là một người thật trước khi lưu chữ sửa. Chỉ làm một lần trên mỗi trình duyệt; mật khẩu không có ở đây.',
         google: 'Dùng tài khoản Google đang đăng nhập trên máy. Khi quý vị bấm nút này, Google nhận thông tin theo chính sách của Google. DhammaPāṭha chỉ giữ bản băm của mã định danh do Google trả về, không lưu email, tên hay ảnh.',
         mail: 'Quý vị nhập email, nhận một mã 6 chữ số, rồi nhập mã vào đây. Mã chỉ dùng một lần và hết hạn sau 10 phút. Email chỉ dùng để gửi mã, liên kết đăng nhập và thư thông báo (nếu quý vị không tắt).',
@@ -67,7 +78,17 @@
       g_fail: 'The Google button could not load. You can use a code by email instead.', ts_fail: 'The anti-bot step could not load. Please reload the page and try again.',
       email_bad: 'The email address does not look right; kindly check it.', code_bad: 'Please enter all 6 digits.',
       name_bad: 'The display name needs 2 to 40 characters.', need_ack: 'Please tick the box about the display name.', net: 'Could not connect. Please try again.',
+      pk: 'Continue with a passkey', inv_h: 'Save a passkey for next time',
+      inv_p: 'Next time you can sign in with your device’s fingerprint, face or unlock code, without waiting for an emailed code.',
+      inv_save: 'Save passkey', inv_later: 'Not now', saving: 'Saving…',
+      pk_saved: 'Passkey saved. Next time you can sign in with your fingerprint or face.',
+      pk_cancel: 'No passkey was saved. You can try again on your next visit.',
+      pk_nosave: 'This device could not save a passkey. You can still sign in with an emailed code.',
+      pk_fail: 'Could not sign in with a passkey. Please try again, or get a code by email.',
       tip: {
+        pk: 'Use your device’s fingerprint, face or unlock code; there is no email to type. This is for those who saved a passkey on an earlier visit. Your device keeps the private key; DhammaPāṭha keeps only the public key.',
+        other_pk: 'Other ways also work: a passkey (if you have saved one), Facebook, Yahoo, or a link sent by email (opening the link in the message signs you in).',
+        inv: 'Your device keeps the private key. Your fingerprint, face and private key never leave it; DhammaPāṭha keeps only the public key, its identifier and the time it was last used, and no device name. While your account is active you can remove a passkey at any time; signing in with an emailed code always remains available.',
         title: 'The server needs to know you are a real person before saving your edit. You do this once per browser; there is no password here.',
         google: 'Use the Google account already signed in on this device. When you press this button, Google receives information under Google’s own policy. DhammaPāṭha keeps only a hash of the identifier Google returns, and stores no email, name or picture.',
         mail: 'Enter your email, receive a 6-digit code, then type it here. The code works once and expires after 10 minutes. The email is used only to send the code, the sign-in link and notification mail (unless you turn it off).',
@@ -105,6 +126,46 @@
     const d = await r.json().catch(() => ({ ok: false, error: 'http_' + r.status }));
     if (!r.ok || d.ok === false) { const er = new Error(d.error || 'http_' + r.status); er.data = d; throw er; }
     return d;
+  }
+
+  // ---- Passkey (B6 - P3) ----
+  // Trình duyệt trong ứng dụng (Zalo, Facebook, Messenger…) thường không hỗ trợ Passkey: ẩn lặng, không nhắc. Thà ẩn thừa hơn hiện thừa.
+  function inApp() {
+    const ua = (root.navigator && navigator.userAgent) || '';
+    return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+  }
+  const pkSupported = () => !!(root.PublicKeyCredential && navigator.credentials && !inApp());
+  const b64 = {
+    to: (buf) => { let s = ''; new Uint8Array(buf).forEach((x) => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+    from: (t) => { const x = String(t).replace(/-/g, '+').replace(/_/g, '/'); return Uint8Array.from(atob(x + '='.repeat((4 - x.length % 4) % 4)), (c) => c.charCodeAt(0)).buffer; },
+  };
+  const credList = (a) => (a || []).map((c) => Object.assign({}, c, { id: b64.from(c.id) }));
+  // Lấy Passkey đã lưu để vào: máy chủ không cần email (khoá tự cho biết là của ai)
+  async function pkLogin() {
+    const o = (await call('/passkey/login/options', {})).options;
+    const pub = Object.assign({}, o, { challenge: b64.from(o.challenge), allowCredentials: credList(o.allowCredentials) });
+    const c = await navigator.credentials.get({ publicKey: pub });
+    const r = c.response;
+    await call('/passkey/login/verify', { response: { id: c.id, rawId: b64.to(c.rawId), type: c.type, clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {},
+      response: { clientDataJSON: b64.to(r.clientDataJSON), authenticatorData: b64.to(r.authenticatorData), signature: b64.to(r.signature), userHandle: r.userHandle ? b64.to(r.userHandle) : null } } });
+  }
+  // Lưu Passkey mới (cần đang đăng nhập và tài khoản đang hoạt động)
+  async function pkRegister() {
+    const o = (await call('/passkey/register/options', {})).options;
+    const pub = Object.assign({}, o, { challenge: b64.from(o.challenge), user: Object.assign({}, o.user, { id: b64.from(o.user.id) }), excludeCredentials: credList(o.excludeCredentials) });
+    const c = await navigator.credentials.create({ publicKey: pub });
+    const r = c.response;
+    await call('/passkey/register/verify', { response: { id: c.id, rawId: b64.to(c.rawId), type: c.type, clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {},
+      response: { clientDataJSON: b64.to(r.clientDataJSON), attestationObject: b64.to(r.attestationObject), transports: r.getTransports ? r.getTransports() : [] } } });
+  }
+  // Có nên mời lưu Passkey: máy có xác thực tại máy, và tài khoản chưa có Passkey nào. Lỗi hay quá hạn thì không mời.
+  async function pkInviteOk() {
+    try {
+      if (!pkSupported() || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return false;
+      if (!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())) return false;
+      const l = await call('/passkey/list', {});
+      return Array.isArray(l.passkeys) && l.passkeys.length === 0;
+    } catch (e) { return false; }
   }
 
   const loaded = {};
@@ -213,12 +274,33 @@
     const stage = mk('div', 'dpa-stage');
     dlg.append(x, h, hi.tip, sub, stage);
 
-    function finish() {
+    // fresh = vừa xác nhận bằng một cách khác (mã email, Google, đặt tên): đủ điều kiện thì mời lưu Passkey, chữ sửa vẫn đang được lưu
+    function finish(fresh) {
       if (finished) return; finished = true;
       clearStage(); sub.hidden = true;
       stage.append(mk('p', 'dpa-msg', L.done));
       if (typeof opts.onDone === 'function') { try { opts.onDone(); } catch (e) { /* bỏ qua */ } }
-      setTimeout(() => close(true), 700);
+      const wait = fresh && me && me.passkey_open ? Promise.race([pkInviteOk(), new Promise((r) => setTimeout(() => r(false), 2500))]) : Promise.resolve(false);
+      wait.then((yes) => { if (yes && current) viewInvite(); else setTimeout(() => close(true), 700); });
+    }
+    // Lời mời lưu Passkey: "Để sau" không nhớ gì (không localStorage)
+    function viewInvite() {
+      const sec = mk('div', 'dpa-sec'), lr = labelRow(L.inv_h, L.tip.inv), p = mk('p', 'dpa-note', L.inv_p), msg = mk('p', 'dpa-msg', ''); msg.hidden = true;
+      const row = mk('div', 'dpa-row'), save = mk('button', 'dpa-b', L.inv_save), later = mk('button', 'dpa-b dpa-b2', L.inv_later);
+      save.type = later.type = 'button'; row.append(save, later); sec.append(lr.row, lr.tip, p, row, msg); sec.style.marginTop = '14px'; stage.append(sec);
+      later.addEventListener('click', () => close(true));
+      save.addEventListener('click', async () => {
+        save.disabled = later.disabled = true; save.textContent = L.saving; say(msg, '');
+        let text = L.pk_saved, bad = false;
+        try { await pkRegister(); }
+        catch (e) {
+          bad = true;
+          if (e && e.name === 'NotAllowedError') text = L.pk_cancel;   // quý vị huỷ hoặc hết giờ ở hộp của máy
+          else if (e && e.message === 'network') text = L.net;
+          else text = L.pk_nosave;   // 403 (tài khoản chưa hoạt động), 409, lỗi máy: báo nhẹ, không thử lại
+        }
+        row.hidden = true; say(msg, text, bad); setTimeout(() => close(true), bad ? 2600 : 2000);
+      });
     }
 
     // ---- Bước chính ----
@@ -244,8 +326,14 @@
       const det = mk('details', 'dpa-more'), sm = mk('summary', '', L.other);
       const mkOpt = (label, tipText, fn) => { const r = mk('div', 'dpa-opt'), b = mk('button', 'dpa-b dpa-b2', label), i = info(tipText); b.type = 'button'; r.append(b, i.b); tips.push(i.b); b.addEventListener('click', fn); return [r, i.tip]; };
       det.append(sm);
-      const oi = info(L.tip.other); tips.push(oi.b); det.append(oi.b, oi.tip);
+      const showPk = !!(me && me.passkey_open) && pkSupported();   // ẩn lặng khi cổng đóng, trình duyệt không hỗ trợ hay đang trong ứng dụng
+      const oi = info(showPk ? L.tip.other_pk : L.tip.other); tips.push(oi.b); det.append(oi.b, oi.tip);
       const oauth = async (p) => { try { const r = await call('/oauth/start', { provider: p, intent: 'login' }); markReturn(); location.assign(r.url); } catch (e) { say(msg, errText(e), true); } };
+      if (showPk) det.append(...mkOpt(L.pk, L.tip.pk, async () => {
+        say(msg, '');
+        try { await pkLogin(); finish(false); }
+        catch (e) { say(msg, e && e.message === 'network' ? L.net : L.pk_fail, true); }   // huỷ, khoá không khớp, hết giờ: một câu, mời thử lại hoặc nhận mã
+      }));
       if (has('facebook')) det.append(...mkOpt(L.fb, L.tip.fb, () => oauth('facebook')));
       if (has('yahoo')) det.append(...mkOpt(L.yh, L.tip.yh, () => oauth('yahoo')));
       det.append(...mkOpt(L.link, L.tip.link, async () => {
@@ -299,7 +387,7 @@
             if (!current || !gbox.isConnected) return;
             try {
               const r = await call('/gis/token', { credential: resp.credential });
-              if (r.signed_in) finish(); else if (r.need_name) viewName(r.token);
+              if (r.signed_in) finish(true); else if (r.need_name) viewName(r.token);
             } catch (e) {
               if (!gbox.isConnected) return;
               say(gmsg, errText(e), true);
@@ -340,7 +428,7 @@
         busy = true; ok.disabled = true; say(msg, '');
         try {
           const r = await call('/otp/verify', { email: addr, code: code.value });
-          if (r.signed_in) finish(); else if (r.need_name) viewName(r.token);
+          if (r.signed_in) finish(true); else if (r.need_name) viewName(r.token);
         } catch (e) {
           say(msg, errText(e), true);
           if (e.message === 'otp_invalid') { code.value = ''; code.focus(); }
@@ -372,7 +460,7 @@
         if (v.length < NAME_MIN || v.length > NAME_MAX) { say(msg, L.name_bad, true); name.focus(); return; }
         if (!cb.checked) { say(msg, L.need_ack, true); return; }
         go.disabled = true; say(msg, '');
-        try { await call('/signup', { token, display_name: v, public_name_ack: true }); finish(); }
+        try { await call('/signup', { token, display_name: v, public_name_ack: true }); finish(true); }
         catch (e) { say(msg, errText(e), true); go.disabled = false; }
       };
       go.addEventListener('click', submit);
