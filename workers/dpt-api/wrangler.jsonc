@@ -44,6 +44,8 @@
     // Xác thực tại chỗ (B2: mã 6 số, Google một chạm): để trống thì các route trả 404. Chỉ Sư đặt ngày (YYYY-MM-DD, giờ Việt Nam)
     // sau khi Chính sách đã có hiệu lực và hộp thoại (B4) đã sẵn sàng. OTP_DAILY_CAP: trần thư mã mỗi 24 giờ (mặc định 100).
     "INLINE_AUTH_FROM": "",
+    // Passkey (B6 P2): để trống thì các route /passkey/* trả 404. Chỉ Sư đặt ngày (YYYY-MM-DD, giờ Việt Nam) khi giao diện (P3) đã sẵn sàng.
+    "PASSKEY_FROM": "",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGYjCSv3a4nunI8U",
     "DEV_MODE": "0",
     "GOOGLE_CLIENT_ID": "77034294929-2i4683v8hkic97hha85cq0uj26ogpbsu.apps.googleusercontent.com",

@@ -102,3 +102,12 @@ Chế độ thử (`DEV_MODE=1`) không gửi thư, không gọi Turnstile; link
 - `POST /gis/nonce`, `POST /gis/token`: Google một chạm. Nonce mới mỗi lần, gắn cookie `__Host-dpt-gis` (10 phút), dùng một lần; `verifyIdToken` kiểm chữ ký, iss, aud, hạn, nonce. Không lấy tên từ Google. Cần thêm `https://dhammaware.org` vào "Authorized JavaScript origins" của OAuth client Google (cùng client ID với nút đăng nhập hiện có).
 - `POST /tasks/claim-row` {sutta, row_label, row_no?}: nhận đúng hàng, dùng lại giữ chỗ 30 phút, trần người mới, trần mỗi ngày; lỗi `row_not_found`, `row_ambiguous`, `row_taken`, `row_done`, `row_flagged`, `already_submitted`.
 - Trước khi gộp vào `main`: gộp là tự áp migration 0023 và đẩy Worker. Chỉ gộp khi Chính sách đã có hiệu lực và Sư sẵn sàng; route vẫn đóng cho tới khi Sư đặt `INLINE_AUTH_FROM`.
+
+## Passkey (B6 P2)
+- Mã ở `src/passkey.js`, dùng `@simplewebauthn/server` (ghim đúng một phiên bản trong `package.json`). `rpID` = `dhammaware.org` (đổi được bằng `PASSKEY_RP_ID`, chỉ để thử), attestation "none", chấp nhận signCount 0 (chỉ ghi lại, không dùng để từ chối).
+- Route: `POST /passkey/register/options|verify` (đang đăng nhập), `/passkey/login/options|verify` (không cần email), `/passkey/list`, `/passkey/remove`. Mã thử lưu bản băm ở `webauthn_challenges`, dùng một lần, hạn 5 phút; dọn mỗi ngày.
+- Cổng: biến `PASSKEY_FROM` (ngày, giờ Việt Nam). Để trống thì mọi route trả 404 `not_available`; `/me` có `passkey_open`. Chưa có giao diện nào gọi (P3).
+- Lỗi trước khi kiểm chữ ký đều trả cùng `passkey_failed`; `locked` chỉ báo sau khi chữ ký đúng.
+- Trước khi gộp vào `main`: không có migration mới (0024 đã áp ở P1), nhưng gộp là đẩy Worker. Route vẫn đóng cho tới khi Sư đặt `PASSKEY_FROM`.
+- Tài khoản khoá: không xoá dòng `volunteers`, nên dòng `passkeys` (và `cred_id` duy nhất) còn nguyên và không ai đăng ký lại cùng khoá (409 `passkey_exists`). Tài khoản khoá không có phiên hợp lệ (401), nên không xem hay xoá được Passkey; chỉ tài khoản `active` xoá được (Chính sách mục 4 ghi đúng như vậy).
+- Cho giao diện (P3): khi cổng rà soát tại chỗ đã mở, tài khoản mới vào thẳng `active`, nên đăng ký Passkey chạy ngay sau lần xác nhận đầu. Ngoại lệ: tài khoản `paused` (từ tài khoản thứ ba cùng mạng trong ngày) và `trial` (lập trước khi cổng mở) nhận 403; giao diện coi là "chưa lưu được" và không thử lại.

@@ -20,6 +20,7 @@ import { myHistory } from './viec.js';
 import { notifyDaily, unsubscribeRoute } from './notify.js';
 import { startSession, newStartToken, blockKey, isBlockedEmail } from './session.js';
 import { otpSend, otpVerify, gisNonce, gisToken, requireOpen, inlineOpen } from './inline-auth.js';
+import { registerOptions, registerVerify, loginOptions, loginVerify, listPasskeys, removePasskey, passkeyOpen } from './passkey.js';
 import { gop, cuaToi, hangCho, xet, daNhan, canReviewDict } from './tu-dien.js';
 import KHO from './kho-kinh.json' with { type: 'json' };
 import { REVIEWED_SQL } from './reviewed.js';
@@ -78,7 +79,7 @@ async function route(request, env) {
   if (method === 'GET' && path === '/me') {
     const me = await currentUser(request, env, now);
     return json({ ok: true, user: me ? publicMe(me, phase) : null, phase, signup_open: selfSignupOpen(phase),
-      turnstile_site_key: env.TURNSTILE_SITE_KEY || '', providers: enabledProviders(env), inline_open: inlineOpen(env, now) });
+      turnstile_site_key: env.TURNSTILE_SITE_KEY || '', providers: enabledProviders(env), inline_open: inlineOpen(env, now), passkey_open: passkeyOpen(env, now) });
   }
   // Hãng (Google, Microsoft, Yahoo) gửi người dùng quay về đây sau khi đăng nhập ở trang của hãng.
   let cb;
@@ -110,6 +111,9 @@ async function route(request, env) {
     case '/otp/verify': return otpVerify(request, env, body, now, phase);
     case '/gis/nonce': return gisNonce(request, env, now);
     case '/gis/token': return gisToken(request, env, body, now, phase);
+    // Passkey (B6 P2): chỉ mở khi tới ngày PASSKEY_FROM (src/passkey.js).
+    case '/passkey/login/options': return loginOptions(request, env, now);
+    case '/passkey/login/verify': return loginVerify(request, env, body, now);
   }
 
   const me = await currentUser(request, env, now);
@@ -118,6 +122,10 @@ async function route(request, env) {
   if (path === '/welcome/done') return welcomeDone(env, me, now);
   if (me.status !== 'active') return fail(403, me.status === 'trial' ? 'welcome_required' : 'paused');
 
+  if (path === '/passkey/register/options') return registerOptions(request, env, me, now);
+  if (path === '/passkey/register/verify') return registerVerify(request, env, me, body, now);
+  if (path === '/passkey/list') return listPasskeys(env, me, now);
+  if (path === '/passkey/remove') return removePasskey(env, me, body, now);
   if (path === '/stats') return myStats(env, me, now);
   if (path === '/progress') return myProgress(env, me);
   if (path === '/history') return myHistory(env, me, body, now);
@@ -1293,6 +1301,7 @@ async function housekeeping(env, now) {
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM oauth_states WHERE expires_at < ?').bind(now),
     env.DB.prepare('DELETE FROM otp_codes WHERE expires_at < ?').bind(now - 2 * DAY_MS),   // bản băm mã tạm: xoá sau 2 ngày
+    env.DB.prepare('DELETE FROM webauthn_challenges WHERE expires_at < ?').bind(now - DAY_MS),   // mã thử Passkey: dùng một lần, quá hạn thì xoá
     env.DB.prepare('DELETE FROM lien_he WHERE created_at < ?').bind(now - 90 * DAY_MS),
     env.DB.prepare('DELETE FROM algo_feedback WHERE created_at < ?').bind(now - 365 * DAY_MS),
     env.DB.prepare("UPDATE tasks SET status = 'open', claimed_by = NULL, claim_expires = NULL, updated_at = ? WHERE status = 'claimed' AND claim_expires < ?").bind(now, now),
