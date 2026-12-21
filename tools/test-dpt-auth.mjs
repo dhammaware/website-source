@@ -22,7 +22,7 @@ function makeServer(cfg) {
     calls.push({ path, body });
     const J = (o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
     if (cfg.closed && path !== '/me') return J({ ok: false, error: 'not_available' }, 404);
-    if (path === '/me') return J({ ok: true, user: cfg.user || null, phase: 'D', turnstile_site_key: 'site', providers: cfg.providers || ['google', 'facebook', 'yahoo'] });
+    if (path === '/me') return J({ ok: true, user: cfg.user || null, phase: 'D', turnstile_site_key: 'site', providers: cfg.providers || ['google', 'facebook', 'yahoo'], passkey_open: !!cfg.pkOpen });
     if (path === '/gis/nonce') return J({ ok: true, nonce: 'n1', client_id: 'cid' });
     if (path === '/gis/token') return J(cfg.gis || { ok: true, need_name: true, token: 'T'.repeat(30) });
     if (path === '/otp/send') return cfg.sendFail ? J({ ok: false, error: cfg.sendFail }, 429) : J({ ok: true });
@@ -33,6 +33,12 @@ function makeServer(cfg) {
     }
     if (path === '/signup') return body.display_name === 'Xấu' ? J({ ok: false, error: 'name_phone' }, 400) : J({ ok: true });
     if (path === '/login') return J({ ok: true });
+    // Passkey (B6 - P3)
+    const PKO = { challenge: 'Y2hhbGw', rp: { id: 't.test', name: 'x' }, user: { id: 'dXNlcg', name: 'u', displayName: 'u' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }], excludeCredentials: [], allowCredentials: [] };
+    if (path === '/passkey/list') return cfg.listFail ? J({ ok: false, error: 'paused' }, 403) : J({ ok: true, passkeys: cfg.pkList || [] });
+    if (path === '/passkey/register/options' || path === '/passkey/login/options') return J({ ok: true, options: PKO });
+    if (path === '/passkey/register/verify') return cfg.regFail ? J({ ok: false, error: cfg.regFail.error }, cfg.regFail.status) : J({ ok: true });
+    if (path === '/passkey/login/verify') return cfg.loginFail ? J({ ok: false, error: 'passkey_failed' }, 400) : J({ ok: true, signed_in: true });
     if (path === '/oauth/start') return J({ ok: true, url: 'https://t.test/oauth-demo' });
     return J({ ok: false, error: 'http_404' }, 404);
   } };
@@ -41,7 +47,7 @@ const GOOGLE_JS = `window.__gcb=null;window.google={accounts:{id:{initialize(o){
 const TS_JS = `window.turnstile={render(el,o){const d=document.createElement('div');d.id='tsw';d.style.cssText='width:'+(o.size==='compact'?150:300)+'px;height:65px;border:1px solid #888';el.appendChild(d);window.__tsopt=o;window.__tsrender=(window.__tsrender||0)+1;setTimeout(()=>o.callback('tok'),10);return 'w1'},remove(){window.__tsremove=(window.__tsremove||0)+1;var d=document.getElementById('tsw');if(d)d.remove()},reset(){window.__tsreset=(window.__tsreset||0)+1;setTimeout(()=>window.__tsopt.callback('tok'),10)}};`;
 
 async function newPage(cfg, vp, lang, skin) {
-  const p = await b.newPage({ viewport: vp });
+  const p = await b.newPage({ viewport: vp, userAgent: cfg.ua });
   const srv = makeServer(cfg), ext = [], errs = [];
   p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errs.push(m.text()); });
   await p.route('https://t.test/api/dpt/**', srv.handler); await p.route('https://t.test/favicon.ico', (r) => r.fulfill({ status: 204 }));
@@ -70,8 +76,8 @@ ok('mở hộp: nạp Google, nút Google dựng sẵn; Turnstile chưa nạp');
 assert.equal(await t.p.evaluate(() => document.body.style.overflow), 'hidden');
 assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), false, '<details> đóng mặc định');
 assert.equal(await t.p.locator('.dpa-code').count(), 0, 'ô nhập mã chưa có trước khi gửi mã');
-assert.equal(await t.p.locator('text=Passkey').count(), 0, 'B4 chưa có Passkey');
-ok('<details> đóng mặc định, chưa có ô mã và chưa có Passkey trước khi gửi mã');
+assert.equal(await t.p.locator('text=Passkey').count(), 0, 'cổng Passkey đóng thì không có chữ Passkey');
+ok('<details> đóng mặc định, chưa có ô mã; cổng Passkey đóng thì không có Passkey');
 // 2. Lối mã email, người mới
 await t.p.focus('.dpa-in[type=email]');
 await t.p.waitForSelector('#tsw');
@@ -245,5 +251,84 @@ for (const lang of ['vi', 'en']) for (const skin of ['light', 'dark']) for (cons
   await t.p.close();
 }
 ok('hộp không tràn ngang ở 320px và 1000px, Việt và Anh, Sáng và Tối, ở cả ba bước, kể cả khi mọi (i) đang mở');
+// ---- Passkey (B6 - P3) ----
+const stubCreds = (p, o = {}) => p.evaluate((o) => {
+  const buf = (s) => new TextEncoder().encode(s).buffer, fail = (n) => { const e = new Error(n); e.name = n; throw e; };
+  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable = async () => o.uvpaa !== false;
+  navigator.credentials.get = async () => { window.__get = (window.__get || 0) + 1; if (o.cancel) fail('NotAllowedError');
+    return { id: 'cid', rawId: buf('cid'), type: 'public-key', response: { clientDataJSON: buf('c'), authenticatorData: buf('a'), signature: buf('s'), userHandle: null }, getClientExtensionResults: () => ({}) }; };
+  navigator.credentials.create = async () => { window.__create = (window.__create || 0) + 1; if (o.cancel) fail('NotAllowedError');
+    return { id: 'cid', rawId: buf('cid'), type: 'public-key', response: { clientDataJSON: buf('c'), attestationObject: buf('o'), getTransports: () => ['internal'] }, getClientExtensionResults: () => ({}) }; };
+}, o);
+const pkPage = async (cfg, o) => { const t = await newPage(Object.assign({ pkOpen: true }, cfg), { width: 1000, height: 800 }, 'vi'); await stubCreds(t.p, o); await openDlg(t.p); await t.p.waitForSelector('.dpa-more'); return t; };
+const optTexts = (p) => p.locator('.dpa-more .dpa-opt .dpa-b').allTextContents();
+const viaCode = async (t) => {   // vào bằng mã email (111111: người đã có tài khoản)
+  await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'abc@example.com'); await t.p.waitForTimeout(60);
+  await t.p.click('button:text-is("Gửi mã")'); await t.p.waitForSelector('.dpa-code'); await t.p.fill('.dpa-code', '111111');
+};
+// 1. Nút Passkey đứng đầu "Chọn cách khác"; (i) có biến thể Passkey
+t = await pkPage({}, {});
+assert.equal((await optTexts(t.p))[0], 'Tiếp tục với Passkey');
+await t.p.locator('.dpa-more > summary').click(); await t.p.locator('.dpa-more > .dpa-i').click();
+assert.ok((await t.p.textContent('.dpa-more > .dpa-tip')).includes('Passkey (nếu quý vị đã lưu)'));
+ok('Passkey: nút đứng đầu "Chọn cách khác", (i) của mục nói đến Passkey'); await t.p.close();
+// 2. Ẩn lặng: cổng đóng, trình duyệt không có PublicKeyCredential, trình duyệt trong ứng dụng
+t = await newPage({ pkOpen: false }, { width: 1000, height: 800 }, 'vi'); await stubCreds(t.p); await openDlg(t.p); await t.p.waitForSelector('.dpa-more');
+assert.ok(!(await optTexts(t.p)).some((x) => x.includes('Passkey'))); await t.p.close();
+t = await newPage({ pkOpen: true }, { width: 1000, height: 800 }, 'vi'); await t.p.evaluate(() => { delete window.PublicKeyCredential; }); await openDlg(t.p); await t.p.waitForSelector('.dpa-more');
+assert.ok(!(await optTexts(t.p)).some((x) => x.includes('Passkey'))); await t.p.close();
+for (const ua of ['Mozilla/5.0 (Linux; Android 13; wv) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 Zalo', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 [FBAN/FBIOS;FBAV/430.0]', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148']) {
+  t = await newPage({ pkOpen: true, ua }, { width: 1000, height: 800 }, 'vi'); await stubCreds(t.p); await openDlg(t.p); await t.p.waitForSelector('.dpa-more');
+  assert.ok(!(await optTexts(t.p)).some((x) => x.includes('Passkey')), ua); assert.equal(await t.p.locator('.dpa-more .dpa-opt').count(), 3);
+  assert.ok(!(await t.p.textContent('.dpa-dlg')).includes('Passkey')); await t.p.close();   // không thêm dòng nhắc nào
+}
+ok('Passkey: ẩn lặng khi cổng đóng, khi máy không hỗ trợ, trong Zalo, Facebook và WebView iOS');
+// 3. Vào bằng Passkey: gọi hai đường login, xong là xong (không mời lưu)
+t = await pkPage({}, {}); await t.p.locator('.dpa-more > summary').click(); await t.p.click('.dpa-more button:text-is("Tiếp tục với Passkey")');
+await t.p.waitForFunction(() => window.__done === 1);
+assert.ok(t.srv.calls.some((c) => c.path === '/passkey/login/options') && t.srv.calls.some((c) => c.path === '/passkey/login/verify' && c.body.response.id === 'cid' && c.body.response.response.signature));
+await t.p.waitForTimeout(900); assert.ok(!t.srv.calls.some((c) => c.path === '/passkey/list'), 'vào bằng Passkey thì không mời lưu'); await t.p.close();
+// 4. Huỷ hoặc không khớp: một câu, mời thử lại hoặc nhận mã; hộp vẫn mở
+t = await pkPage({}, { cancel: true }); await t.p.locator('.dpa-more > summary').click(); await t.p.click('.dpa-more button:text-is("Tiếp tục với Passkey")');
+await t.p.waitForSelector('.dpa-msg.bad'); assert.ok((await t.p.textContent('.dpa-msg.bad')).includes('Chưa vào được bằng Passkey')); assert.equal(await t.p.evaluate(() => window.__done), 0); await t.p.close();
+t = await pkPage({ loginFail: true }, {}); await t.p.locator('.dpa-more > summary').click(); await t.p.click('.dpa-more button:text-is("Tiếp tục với Passkey")');
+await t.p.waitForSelector('.dpa-msg.bad'); assert.ok((await t.p.textContent('.dpa-msg.bad')).includes('nhận mã qua email')); await t.p.close();
+ok('Passkey: vào được thì xong; huỷ hoặc khoá không khớp thì báo một câu và hộp vẫn mở');
+// 5. Lời mời sau lần vào đầu bằng mã email: "Để sau" không nhớ gì
+t = await pkPage({}, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau');
+assert.equal(await t.p.evaluate(() => window.__done), 1, 'chữ sửa vẫn được lưu trong lúc mời');
+await t.p.locator('.dpa-sec:has-text("Lưu Passkey cho lần sau") .dpa-i').click();
+assert.ok((await t.p.textContent('.dpa-dlg')).includes('Khi tài khoản đang hoạt động, quý vị có thể xoá Passkey bất cứ lúc nào'));
+{ const bb = await t.p.locator('button:text-is("Để sau")').boundingBox(); await t.p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); }   // chuột thật: Playwright báo "không ổn định" sau khi ghim (i), người dùng thật bấm được
+await t.p.waitForFunction(() => !document.querySelector('.dpa-dlg'));
+assert.ok(!t.srv.calls.some((c) => c.path.startsWith('/passkey/register')));
+assert.equal(await t.p.evaluate(() => localStorage.length + sessionStorage.length), 0, 'không lưu gì vào trình duyệt'); await t.p.close();
+// 6. Lưu Passkey: thành công, huỷ, tài khoản chưa hoạt động (403), khoá đã có (409)
+t = await pkPage({}, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau'); await t.p.click('button:text-is("Lưu Passkey")');
+await t.p.waitForSelector('text=Đã lưu Passkey'); assert.ok(t.srv.calls.some((c) => c.path === '/passkey/register/verify' && c.body.response.response.attestationObject && c.body.response.response.transports[0] === 'internal'));
+await t.p.waitForFunction(() => !document.querySelector('.dpa-dlg')); await t.p.close();
+t = await pkPage({}, { cancel: true }); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau'); await t.p.click('button:text-is("Lưu Passkey")');
+await t.p.waitForSelector('text=Chưa lưu Passkey. Quý vị có thể thử lại ở lần vào sau.'); await t.p.close();
+for (const f of [{ status: 403, error: 'paused' }, { status: 409, error: 'passkey_exists' }]) {
+  t = await pkPage({ regFail: f }, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau'); await t.p.click('button:text-is("Lưu Passkey")');
+  await t.p.waitForSelector('text=Máy này chưa lưu được Passkey. Quý vị vẫn vào được bằng mã gửi qua email.');
+  assert.equal(t.srv.calls.filter((c) => c.path === '/passkey/register/verify').length, 1, 'không thử lại'); await t.p.close();
+}
+ok('Passkey: lưu xong thì báo và đóng; huỷ, 403, 409 báo nhẹ một lần, không thử lại');
+// 7. Không mời khi: đã có Passkey, máy không có xác thực tại máy, tài khoản chưa hoạt động (list 403), cổng đóng
+for (const [cfg, o] of [[{ pkList: [{ id: 1 }] }, {}], [{}, { uvpaa: false }], [{ listFail: true }, {}], [{ pkOpen: false }, {}]]) {
+  t = await pkPage(cfg, o); await viaCode(t); await t.p.waitForFunction(() => !document.querySelector('.dpa-dlg'));
+  assert.ok(!t.srv.calls.some((c) => c.path.startsWith('/passkey/register')) && (await t.p.evaluate(() => window.__done)) === 1); await t.p.close();
+}
+ok('Passkey: không mời khi đã có Passkey, máy không hỗ trợ xác thực tại máy, tài khoản chưa hoạt động hoặc cổng đóng');
+// 8. Không tràn ngang: nút Passkey và lời mời ở 320px, Việt và Anh, Sáng và Tối
+for (const lang of ['vi', 'en']) for (const skin of ['', 'dark']) {
+  t = await newPage({ pkOpen: true }, { width: 320, height: 700 }, lang, skin); await stubCreds(t.p); await openDlg(t.p, { lang }); await t.p.waitForSelector('.dpa-more');
+  await t.p.locator('.dpa-more > summary').click(); await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
+  assert.ok(!(await t.p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth || document.querySelector('.dpa-dlg').scrollWidth > document.querySelector('.dpa-dlg').clientWidth)), 'nút Passkey ' + lang + skin);
+  if (process.env.SHOTS) await t.p.screenshot({ path: `${process.env.SHOTS}/pk-more-${lang}-${skin || 'sang'}.png` });
+  await t.p.close();
+}
+ok('Passkey: không tràn ngang ở 320px (Việt, Anh, Sáng, Tối)');
 await b.close();
 console.log(`xong ${n} nhóm`);

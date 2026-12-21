@@ -194,7 +194,7 @@
 
     // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
     // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
-    var RV = "20261217h", reviewLoad = null, reviewOn = false;
+    var RV = "20261219b", reviewLoad = null, reviewOn = false;
     function loadReview(cb) {
       if (window.dptReview) return cb();
       if (reviewLoad) { reviewLoad.push(cb); return; }
