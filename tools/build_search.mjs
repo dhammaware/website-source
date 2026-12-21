@@ -46,6 +46,7 @@ for (const l of ["vi", "en"]) {
     const body = blocks.map(b => Array.isArray(b) ? b.join(" ") : (typeof b === "string" ? b : JSON.stringify(b))).join(" ");
     add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `${l === "en" ? "/?lang=en" : "/"}#privacy`);
   });
+  if (t.tk) add(l, "policy", `${t.legalShort}: ${t.tk.h}`, txt([t.tk.sub, t.tk.intro, ...t.tk.items.map(x => x.join(" "))].join(" ")), `${l === "en" ? "/?lang=en" : "/"}#privacy`);
 }
 // Thành viên ở trang Tải về: Sampajañña (giới thiệu) và hướng dẫn cách dùng DhammaKey
 for (const l of ["vi", "en"]) {

@@ -600,3 +600,11 @@ h3.sh{margin-top:22px}
 .sw-list .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;padding:6px 12px;font-size:.9rem}
 .sw-list .btn.ghost:hover{border-color:var(--brand)}
 .sw-back{margin-top:26px}
+
+/* Khung giới thiệu Tàng kinh các trong trang Chính sách (viền mảnh, nền phụ; logo bấm được) */
+.terms .tk-feature{margin:8px 0 28px;padding:18px 18px 12px;border:1px solid var(--line);border-radius:8px;background:var(--canvas)}
+.terms .tk-feature .tk-logo{display:inline-block;max-width:100%;margin-bottom:6px}
+.terms .tk-feature .tk-logo img{max-width:100%;height:auto}
+.terms .tk-feature h2{margin:6px 0 10px;font-size:1.3rem;line-height:1.35}
+.terms .tk-feature .tk-sub{display:block;margin-top:2px;font-size:.95rem;font-weight:500;color:var(--muted)}
+.terms .tk-feature .tk-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
