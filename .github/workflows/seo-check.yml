@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Kiểm SEO tĩnh, không chạy JavaScript (Sư giao TK2 22/12/2026): title, description, canonical, một h1, sitemap.xml khớp trang thật.
+# Chỉ đọc và báo, không sửa tệp, không commit.
+name: seo-check
+on:
+  pull_request:
+    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", ".github/workflows/seo-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Kiểm SEO tĩnh
+        run: node tools/test-seo-static.mjs
