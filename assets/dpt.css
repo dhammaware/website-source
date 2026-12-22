@@ -440,7 +440,7 @@ html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
   header.top .top-in a > img.only-light,header.top .top-in a > img.only-dark{height:18px !important;width:auto}
   header.top .top-in .tool,header.top .top-in button.dws-btn{width:28px}
   header.top .top-in .tools{gap:4px}
-  header.top .top-in .langs-switch button{padding:0 6px;gap:4px}
+  header.top .top-in .langs-switch button{padding:0 4px;gap:4px}   /* chừa đủ lề phải cho nút bảng màu (22/12/2026) */
 }
 /* ===== Trang đọc ba thẻ (PR-5, Sư và Gemini duyệt mẫu 16/12/2026) =====
    Chỉ Việt (mặc định) | Pāli – Việt | Rà soát. Cả ba cùng một địa chỉ; chữ Pāli và Việt luôn nằm đủ trong HTML,

@@ -546,3 +546,12 @@ body.hv-on .tnv-in>*:not(#v-hist):not(h1):not(#msg){display:none!important}
 /* Số thẳng hàng dọc trong các bảng Quản trị */
 #adm-prog-p td,#adm-prog-s td,#adm-vols td,#adm-vols td .nv-pill{font-variant-numeric:tabular-nums}
 #adm-prog-s td:nth-child(n+2),#adm-vols td:nth-child(n+4){white-space:nowrap}
+
+/* Đầu trang ở điện thoại hẹp (22/12/2026): nút ngôn ngữ chỉ còn VI hoặc EN, để nút người đăng nhập và nút bảng màu không bị cắt mép phải; trình đọc màn hình vẫn đọc đủ chữ. */
+@media (max-width:360px){
+  header.top .top-in #lang{font-size:0;min-width:28px;padding:0 4px;margin-left:auto;text-align:center}
+  header.top .top-in .tnv-sp{display:none}
+  header.top .top-in .tnv-userbtn{padding:5px 4px}
+  header.top .top-in #lang::after{content:"EN";font:600 .85rem/32px var(--ui)}
+  html[lang="en"] header.top .top-in #lang::after{content:"VI"}
+}
