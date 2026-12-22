@@ -200,7 +200,7 @@ NOTICE = ('<div class="notice"><strong>Bản đọc thử.</strong> Bản Pāli 
 # ---------- hàng (cùng luật với build_pages_v2.py) ----------
 from luat_ghep import chac_theo_luat, manh_pali_ngan
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reading_intro import INTRO, INDEX_INTRO, apply_intro, apply_index_intro  # lời dẫn đầu trang đọc (Sư duyệt 07/12/2026)
+from reading_intro import INTRO, apply_intro  # lời dẫn đầu trang đọc (Sư duyệt 07/12/2026)
 TH, CUT = 0.5, 0.6
 def ishead(k):
     k = k.split(':')[1]; return k.startswith('0.') or k.endswith('.0') or '.0.' in k
@@ -304,7 +304,7 @@ def toc_list(n, depth=0):
     return (f'<h3 class="toc-h3" id="{esc(uid)}">{esc(label(uid))}</h3>\n' if depth else '') + inner
 
 def coll_page(k):
-    """Mục lục một bộ (PR-4b, Sư và Gemini duyệt 16/12/2026): đầu trang do index_sets.sub_head dựng, không còn INDEX_INTRO."""
+    """Mục lục một bộ (PR-4b, Sư và Gemini duyệt 16/12/2026): đầu trang do index_sets.sub_head dựng."""
     import index_sets
     _, _, cvi, cpl, cab, _ = coll_of(k); n = len(ORDER[k])
     trs = ", ".join(sorted({SRCMAN[u]["translator_vi"] for u in ORDER[k]}))
@@ -314,12 +314,8 @@ def coll_page(k):
     os.makedirs(os.path.join(WEB, "dpt", k), exist_ok=True)
     open(os.path.join(WEB, "dpt", k, "index.html"), "w", encoding="utf-8").write(body)
 
-# Thư mời đang tạm ẩn (11/12/2026): muốn bật lại, thêm <a href="/dpt/invitation/">Đọc thư mời ›</a> vào dải này. Dải thư mời trên mục lục (Sư đồng ý 02/12/2026); hết thời gian kêu gọi thì đặt INVITE_BAR = "".
-INVITE_BAR = '<p class="invite-bar"><span>Giới thiệu về DhammaPāṭha.</span><a href="/dpt/origins/">Khởi nguyên của DhammaPāṭha ›</a></p>\n'
-
 def main_index():
-    """Mục lục /dpt/ (PR-4, Sư và Gemini duyệt mẫu 16/12/2026): năm hàng <details>; phần thân do index_sets.render dựng.
-    Dải thư mời (INVITE_BAR) và khung lời dẫn (INDEX_INTRO) không còn ở trang này; hai trang mục lục từng bộ vẫn giữ INDEX_INTRO."""
+    """Mục lục /dpt/ (PR-4, Sư và Gemini duyệt mẫu 16/12/2026): năm hàng <details>; phần thân do index_sets.render dựng."""
     import index_sets
     counts = {k: len(ORDER[k]) for k, *_ in COLL}
     dn = toc_list(TREES["dn"]) if ORDER["dn"] else ""

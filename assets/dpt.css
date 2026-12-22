@@ -153,8 +153,6 @@ footer.foot .sep{margin:0 8px}
 /* Rà chữ (30/11/2026): chữ máy đã sửa gạch chân xanh; chỗ máy nghi nhưng chưa sửa gạch sóng đỏ; chạm để xem chữ gốc và bằng chứng */
 .fx{text-decoration:underline solid var(--ok);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
 .fq{text-decoration:underline wavy #d9534f;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
-.note-fx{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
-.note-fx strong{color:var(--ok)}
 .fx-tip{position:absolute;z-index:50;max-width:min(360px,90vw);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .88rem/1.5 var(--ui);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .fx.ma{text-decoration:none}
 /* Điện thoại (30/11/2026): đầu trang gọn, không tràn; lời kinh lên trước, mục lục xuống sau */
@@ -309,11 +307,6 @@ footer.foot{font-size:.82rem}
   .cols.vi-c3{grid-template-columns:minmax(0,1fr)}
   .toc a{grid-template-columns:64px minmax(0,1fr)}
 }
-/* Dải "Thư mời cùng làm với DhammaPāṭha" trên mục lục /dpt/ (Sư đồng ý 02/12/2026; chỉ trong thời gian kêu gọi) */
-.invite-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:6px;background:var(--soft);font:15px/1.5 var(--ui)}
-.invite-bar a{color:var(--brand);font-weight:600;text-decoration:none}
-.invite-bar a:hover{text-decoration:underline}
-
 /* Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút nhỏ ở đoạn cần xem và khung cuối bài. Khung mở ngay tại chỗ. */
 .join-row{margin-top:8px}
 .join-mini{display:inline-block;padding:4px 12px;border-radius:999px;font:600 .82rem var(--ui);text-decoration:none;background:var(--pri,var(--brand));border:1px solid var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink,#fff));cursor:pointer}

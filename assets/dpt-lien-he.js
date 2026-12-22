@@ -1,8 +1,8 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
-   Khung "Góp sức rà soát" gửi thẳng trên trang (Sư duyệt mẫu 04/12/2026, 06:43), dùng ở /dpt/invitation/ và
-   /dpt/contribute/. Nút là liên kết mailto (còn dùng được khi tắt JavaScript); bấm thì mở khung ngay trong hộp
+   Khung "Góp sức rà soát" gửi thẳng trên trang (Sư duyệt mẫu 04/12/2026, 06:43), dùng ở /dpt/invitation/.
+   Nút là liên kết mailto (còn dùng được khi tắt JavaScript); bấm thì mở khung ngay trong hộp
    chứa nó (phần tử có [data-lien-he-box]), không bật ứng dụng thư. Máy chủ: POST /api/dpt/lien-he.
    Bản xem thử (*.pages.dev hoặc ?thu) không có máy chủ: giả gửi thành công, không gọi đi đâu. */
 (() => {
@@ -18,11 +18,6 @@
       tips: {
         join: 'Mở trang Việc cần làm: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Người mới làm quen ba hàng mẫu rồi rà hàng thật.',
         ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; người gửi nhận ngay một thư có nút vào làm quen (7 ngày).',
-        open: 'Mở khung ngay trên trang này để ghi tên hiển thị và email. Không mở ứng dụng thư, không cần thiết lập gì. Quản trị sẽ gửi lời mời về email ấy.',
-        row: 'Xin mời sang trang Người rà soát: đăng nhập bằng Google, Yahoo, Facebook hoặc email, người mới làm quen ba hàng mẫu, không chấm điểm, rồi rà hàng thật. Người đã tham gia được đưa tới bài này.',
-        end: 'Xin mời sang trang Người rà soát để đăng nhập. Người mới làm quen ba hàng mẫu, không chấm điểm, rồi rà hàng thật. Người đã tham gia được đưa tới bài này.',
-        work: 'Trang làm việc của người góp sức. Đã có liên kết mời hoặc đã tham gia thì vào thẳng đây để đăng nhập và làm tiếp.',
-        letter: 'Thư mời cùng làm: DhammaPāṭha là gì, ai có thể tham gia và cách tham gia.',
         name: 'Tên sẽ hiện cạnh những chỗ sửa được chấp nhận. Dùng pháp danh hoặc biệt danh, 2 đến 40 chữ. Không dùng email, số điện thoại hay đường dẫn.',
         email: 'Thư trả lời và liên kết vào việc được gửi về địa chỉ này. Email không công khai.',
         note: 'Không bắt buộc. Có thể ghi biết Pāli tới đâu, muốn rà bộ kinh nào, thường rảnh lúc nào.',
@@ -47,11 +42,6 @@
       tips: {
         join: 'Opens the work page: sign in with Google, Yahoo, Facebook or an email link, no password. If you are new, three sample rows come first, then real rows.',
         ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; you also get a message with a start button right away (7 days).',
-        open: 'Opens a form right on this page for your display name and email. No mail app opens and nothing needs setting up. An admin will send the invitation to that email.',
-        row: 'You are welcome to go to the reviewers page: sign in with Google, Yahoo, Facebook or email, and if you are new, try three sample rows, with no score, before real rows. If you have joined, it takes you to this sutta.',
-        end: 'You are welcome to go to the reviewers page to sign in. If you are new, three sample rows come first, with no score, then real rows. If you have joined, it takes you to this sutta.',
-        work: 'The contributors\' work page. If you already have an invitation link or have joined, go straight there to sign in and continue.',
-        letter: 'The invitation letter: what DhammaPāṭha is, who can take part and how.',
         name: 'Shown next to your accepted corrections. Use a Dhamma name or nickname, 2 to 40 characters. No email, phone number or link.',
         email: 'The reply and the link to start are sent to this address. The email is never public.',
         note: 'Optional. You might say how much Pāli you know, which collection you would like to review, or when you are usually free.',
