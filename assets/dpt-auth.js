@@ -37,9 +37,9 @@
       pk_nosave: 'Máy này chưa lưu được Passkey. Quý vị vẫn vào được bằng mã gửi qua email.',
       pk_fail: 'Chưa vào được bằng Passkey. Xin thử lại, hoặc nhận mã qua email.',
       tip: {
-        pk: 'Dùng vân tay, khuôn mặt hoặc mã mở khoá của máy; không cần nhập email. Dành cho quý vị đã lưu Passkey ở một lần vào trước. Máy giữ khoá riêng; DhammaPāṭha chỉ giữ khoá công khai.',
+        pk: 'Dùng vân tay, khuôn mặt hoặc mã mở khoá của máy; không cần nhập email. Dành cho quý vị đã lưu Passkey ở một lần vào trước. Máy giữ khoá riêng. DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không lưu tên máy.',
         other_pk: 'Các cách khác vẫn dùng được: Passkey (nếu quý vị đã lưu), Facebook, Yahoo, hoặc một liên kết gửi qua email (bấm liên kết trong thư là vào).',
-        inv: 'Máy của quý vị giữ khoá riêng. Vân tay, khuôn mặt và khoá riêng không rời khỏi máy; DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá và lần dùng gần nhất, không lưu tên máy. Khi tài khoản đang hoạt động, quý vị có thể xoá Passkey bất cứ lúc nào; đăng nhập bằng mã gửi qua email vẫn luôn dùng được.',
+        inv: 'Máy của quý vị giữ khoá riêng. Vân tay, khuôn mặt và khoá riêng không rời khỏi máy. DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không lưu tên máy. Khi tài khoản đang hoạt động, quý vị có thể xoá Passkey bất cứ lúc nào; đăng nhập bằng mã gửi qua email vẫn luôn dùng được.',
         title: 'Máy chủ cần biết đây là một người thật trước khi lưu chữ sửa. Chỉ làm một lần trên mỗi trình duyệt; mật khẩu không có ở đây.',
         google: 'Dùng tài khoản Google đang đăng nhập trên máy. Khi quý vị bấm nút này, Google nhận thông tin theo chính sách của Google. DhammaPāṭha chỉ giữ bản băm của mã định danh do Google trả về, không lưu email, tên hay ảnh.',
         mail: 'Quý vị nhập email, nhận một mã 6 chữ số, rồi nhập mã vào đây. Mã chỉ dùng một lần và hết hạn sau 10 phút. Email chỉ dùng để gửi mã, liên kết đăng nhập và thư thông báo (nếu quý vị không tắt).',
@@ -86,9 +86,9 @@
       pk_nosave: 'This device could not save a passkey. You can still sign in with an emailed code.',
       pk_fail: 'Could not sign in with a passkey. Please try again, or get a code by email.',
       tip: {
-        pk: 'Use your device’s fingerprint, face or unlock code; there is no email to type. This is for those who saved a passkey on an earlier visit. Your device keeps the private key; DhammaPāṭha keeps only the public key.',
+        pk: 'Use your device’s fingerprint, face or unlock code; there is no email to type. This is for those who saved a passkey on an earlier visit. Your device keeps the private key. DhammaPāṭha keeps only the public key, its identifier, the date it was created, the time it was last used and the kind of connection the browser suggests; it stores no device name.',
         other_pk: 'Other ways also work: a passkey (if you have saved one), Facebook, Yahoo, or a link sent by email (opening the link in the message signs you in).',
-        inv: 'Your device keeps the private key. Your fingerprint, face and private key never leave it; DhammaPāṭha keeps only the public key, its identifier and the time it was last used, and no device name. While your account is active you can remove a passkey at any time; signing in with an emailed code always remains available.',
+        inv: 'Your device keeps the private key. Your fingerprint, face and private key never leave it. DhammaPāṭha keeps only the public key, its identifier, the date it was created, the time it was last used and the kind of connection the browser suggests; it stores no device name. While your account is active you can remove a passkey at any time; signing in with an emailed code always remains available.',
         title: 'The server needs to know you are a real person before saving your edit. You do this once per browser; there is no password here.',
         google: 'Use the Google account already signed in on this device. When you press this button, Google receives information under Google’s own policy. DhammaPāṭha keeps only a hash of the identifier Google returns, and stores no email, name or picture.',
         mail: 'Enter your email, receive a 6-digit code, then type it here. The code works once and expires after 10 minutes. The email is used only to send the code, the sign-in link and notification mail (unless you turn it off).',
@@ -206,16 +206,26 @@
     let me = null;
 
     // ---- (i): rê chuột hoặc tiêu điểm thì hiện, bấm thì ghim, Esc đóng ----
+    // Hộp canh giữa nên mở lời giải thì hộp cao lên và nút trượt khỏi con trỏ, lời giải chớp tắt: giữ yên mép trên khi còn lời giải mở.
+    function holdTop() {
+      if (dlg.style.marginTop) return;
+      const top = Math.max(12, dlg.getBoundingClientRect().top);
+      dlg.style.marginTop = (top - 12) + 'px'; dlg.style.marginBottom = 'auto'; dlg.style.maxHeight = 'calc(100vh - ' + (top + 12) + 'px)'; ov.style.alignItems = 'flex-start';
+    }
+    function freeTop() {
+      if (dlg.querySelector('.dpa-i.on')) return;
+      dlg.style.marginTop = dlg.style.marginBottom = dlg.style.maxHeight = ov.style.alignItems = '';
+    }
     function info(text) {
       const b = mk('button', 'dpa-i', 'i'), tip = mk('p', 'dpa-tip', text);
       b.type = 'button'; b.setAttribute('aria-label', lang === 'en' ? 'Explain' : 'Giải thích'); tip.hidden = true;
       let pinned = false;
-      const show = () => { tip.hidden = false; b.classList.add('on'); };
-      const hide = () => { if (!pinned) { tip.hidden = true; b.classList.remove('on'); } };
+      const show = () => { holdTop(); tip.hidden = false; b.classList.add('on'); };
+      const hide = () => { if (!pinned) { tip.hidden = true; b.classList.remove('on'); freeTop(); } };
       b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide);
       b.addEventListener('focus', show); b.addEventListener('blur', hide);
-      b.addEventListener('click', (ev) => { ev.preventDefault(); pinned = !pinned; if (pinned) show(); else { tip.hidden = true; b.classList.remove('on'); } });
-      b._unpin = () => { pinned = false; tip.hidden = true; b.classList.remove('on'); };
+      b.addEventListener('click', (ev) => { ev.preventDefault(); pinned = !pinned; if (pinned) show(); else { tip.hidden = true; b.classList.remove('on'); freeTop(); } });
+      b._unpin = () => { pinned = false; tip.hidden = true; b.classList.remove('on'); freeTop(); };
       return { b, tip };
     }
     const tips = [];   // các nút (i) đang có mặt; đổi bước thì dọn, để Esc ở bước mới không đụng (i) của bước cũ
@@ -255,7 +265,7 @@
     function clearStage() {
       clearInterval(resendTimer); dropTurnstile();
       tips.length = 0; tips.push(hi.b);
-      stage.textContent = '';
+      stage.textContent = ''; freeTop();
     }
     // Turnstile cấp mã không tức thì: chờ tối đa vài giây thay vì bắt quý vị bấm lần nữa
     async function waitToken(ms) {
@@ -323,11 +333,13 @@
       ms.append(ml.row, ml.tip, erow, tsBox, msg);
       stage.append(ms);
       // Cách khác
-      const det = mk('details', 'dpa-more'), sm = mk('summary', '', L.other);
+      const det = mk('details', 'dpa-more'), sm = mk('summary');
       const mkOpt = (label, tipText, fn) => { const r = mk('div', 'dpa-opt'), b = mk('button', 'dpa-b dpa-b2', label), i = info(tipText); b.type = 'button'; r.append(b, i.b); tips.push(i.b); b.addEventListener('click', fn); return [r, i.tip]; };
       det.append(sm);
       const showPk = !!(me && me.passkey_open) && pkSupported();   // ẩn lặng khi cổng đóng, trình duyệt không hỗ trợ hay đang trong ứng dụng
-      const oi = info(showPk ? L.tip.other_pk : L.tip.other); tips.push(oi.b); det.append(oi.b, oi.tip);
+      const oi = info(showPk ? L.tip.other_pk : L.tip.other); tips.push(oi.b);
+      // (i) nằm cùng dòng với chữ; lời giải đứng ngoài khung khi khung đóng (để vẫn đọc được), sát dưới dòng chữ khi khung mở
+      sm.append(mk('span', '', L.other), oi.b); det.addEventListener('toggle', () => { if (det.open) sm.after(oi.tip); else det.after(oi.tip); });
       const oauth = async (p) => { try { const r = await call('/oauth/start', { provider: p, intent: 'login' }); markReturn(); location.assign(r.url); } catch (e) { say(msg, errText(e), true); } };
       if (showPk) det.append(...mkOpt(L.pk, L.tip.pk, async () => {
         say(msg, '');
@@ -343,7 +355,7 @@
         if (!(await waitToken(8000))) { say(msg, L.err.turnstile_required, true); return; }
         try { await call('/login', { email: v, turnstile: tsToken }); say(msg, L.link_sent(v), false); } catch (e) { say(msg, errText(e), true); } finally { resetTurnstile(); }
       }));
-      stage.append(det);
+      stage.append(det, oi.tip);
 
       email.addEventListener('focus', () => { if (!laneClosed) ensureTurnstile(tsBox).catch(() => { say(msg, L.ts_fail, true); }); }, { once: true });
       const doSend = async () => {
