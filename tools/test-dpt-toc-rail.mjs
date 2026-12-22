@@ -12,6 +12,7 @@ async function run(w, h, scheme, lang, url) {
   await p.goto(base + url, { waitUntil: "load" });
   const tag = `${w}-${scheme}-${lang}`;
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tag} không tràn ngang`);
+  ok(await p.evaluate(() => [...document.querySelectorAll('.cols>.para[lang=vi]')].every(x => getComputedStyle(x).display !== 'none')), `${tag} bản dịch Việt hiện đủ`);
   const langBtns = await p.evaluate(() => { const r = [...document.querySelectorAll(".langs-switch button")].map(x => x.getBoundingClientRect()); return r.length && r.every(x => x.top === r[0].top); });
   ok(langBtns, `${tag} nút ngôn ngữ cùng một hàng`);
   if (w > 640) {

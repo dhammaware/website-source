@@ -1,24 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://dhammaware.org/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/"/>
-  </url>
-  <url>
-    <loc>https://dhammaware.org/?lang=vi</loc>
-    <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/?lang=en"/>
-  </url>
-  <url>
-    <loc>https://dhammaware.org/?lang=en</loc>
-    <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/?lang=en"/>
-  </url>
   <!-- sadda:begin (tools/build_sadda.py tự sinh, đừng sửa tay) -->
   <url>
     <loc>https://dhammaware.org/sadda/arati/</loc>
@@ -131,6 +112,20 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/kamacchanda/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/kamacchanda/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/kamacchanda/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/sadda/kammatthana/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/kammatthana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/kammatthana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/kammatthana/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/kammatthana/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/kammatthana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/kammatthana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/kammatthana/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/sadda/khuppipasa/</loc>
@@ -429,15 +424,19 @@
   <!-- sadda:end -->
   <!-- dw:begin (tools/build_dw_pages.mjs tự sinh, đừng sửa tay) -->
   <url>
+    <loc>https://dhammaware.org/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://dhammaware.org/faq/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>

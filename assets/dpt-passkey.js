@@ -23,7 +23,7 @@
       rm: 'Xoá', ask: 'Xoá Passkey này?', yes: 'Xoá', no: 'Giữ lại', done: 'Đã xoá Passkey.',
       errList: 'Chưa tải được danh sách Passkey. Xin thử lại sau.', errRm: 'Chưa xoá được Passkey này. Xin thử lại sau.',
       tips: {
-        pk_h: 'Passkey là một khoá nằm trên thiết bị của quý vị. Máy chủ chỉ giữ khoá công khai, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không giữ tên máy, vân tay hay khuôn mặt.',
+        pk_h: 'Passkey là một khoá nằm trên thiết bị của quý vị. DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không lưu tên máy. Vân tay, khuôn mặt và khoá riêng không rời khỏi máy.',
         pk_remove: 'Bấm để xoá Passkey này khỏi DhammaPāṭha. Thiết bị của quý vị có thể còn giữ bản của nó; quý vị xoá thêm ở phần Passkey trong cài đặt thiết bị nếu muốn.',
         pk_email: 'Mã gửi qua email vẫn dùng được dù quý vị có hay không có Passkey.'
       }
@@ -38,7 +38,7 @@
       rm: 'Remove', ask: 'Remove this passkey?', yes: 'Remove', no: 'Keep', done: 'The passkey has been removed.',
       errList: 'The list of passkeys could not be loaded. Please try again later.', errRm: 'This passkey could not be removed. Please try again later.',
       tips: {
-        pk_h: 'A passkey is a key that stays on your device. The server keeps only the public key, the date it was created, when it was last used and the kind of connection the browser suggests; no device name, fingerprint or face.',
+        pk_h: 'A passkey is a key that stays on your device. DhammaPāṭha keeps only the public key, its identifier, the date it was created, the time it was last used and the kind of connection the browser suggests; it stores no device name. Your fingerprint, face and private key never leave your device.',
         pk_remove: 'Press to remove this passkey from DhammaPāṭha. Your device may still hold its own copy; you can remove that in the passkey settings of the device.',
         pk_email: 'A code sent by email works whether or not you have a passkey.'
       }

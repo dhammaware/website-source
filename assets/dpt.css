@@ -153,8 +153,6 @@ footer.foot .sep{margin:0 8px}
 /* Rà chữ (30/11/2026): chữ máy đã sửa gạch chân xanh; chỗ máy nghi nhưng chưa sửa gạch sóng đỏ; chạm để xem chữ gốc và bằng chứng */
 .fx{text-decoration:underline solid var(--ok);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
 .fq{text-decoration:underline wavy #d9534f;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
-.note-fx{margin:-6px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);font:400 .92rem/1.6 var(--ui);color:var(--ink)}
-.note-fx strong{color:var(--ok)}
 .fx-tip{position:absolute;z-index:50;max-width:min(360px,90vw);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .88rem/1.5 var(--ui);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .fx.ma{text-decoration:none}
 /* Điện thoại (30/11/2026): đầu trang gọn, không tràn; lời kinh lên trước, mục lục xuống sau */
@@ -309,11 +307,6 @@ footer.foot{font-size:.82rem}
   .cols.vi-c3{grid-template-columns:minmax(0,1fr)}
   .toc a{grid-template-columns:64px minmax(0,1fr)}
 }
-/* Dải "Thư mời cùng làm với DhammaPāṭha" trên mục lục /dpt/ (Sư đồng ý 02/12/2026; chỉ trong thời gian kêu gọi) */
-.invite-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:6px;background:var(--soft);font:15px/1.5 var(--ui)}
-.invite-bar a{color:var(--brand);font-weight:600;text-decoration:none}
-.invite-bar a:hover{text-decoration:underline}
-
 /* Tham gia ngay trên trang kinh (Sư duyệt mẫu 04/12/2026): nút nhỏ ở đoạn cần xem và khung cuối bài. Khung mở ngay tại chỗ. */
 .join-row{margin-top:8px}
 .join-mini{display:inline-block;padding:4px 12px;border-radius:999px;font:600 .82rem var(--ui);text-decoration:none;background:var(--pri,var(--brand));border:1px solid var(--pri-bd,var(--brand));color:var(--pri-ink,var(--brand-ink,#fff));cursor:pointer}
@@ -447,7 +440,7 @@ html[data-ui="en"] .intro:not([open])>summary::after{content:"Expand"}
   header.top .top-in a > img.only-light,header.top .top-in a > img.only-dark{height:18px !important;width:auto}
   header.top .top-in .tool,header.top .top-in button.dws-btn{width:28px}
   header.top .top-in .tools{gap:4px}
-  header.top .top-in .langs-switch button{padding:0 6px;gap:4px}
+  header.top .top-in .langs-switch button{padding:0 4px;gap:4px}   /* chừa đủ lề phải cho nút bảng màu (22/12/2026) */
 }
 /* ===== Trang đọc ba thẻ (PR-5, Sư và Gemini duyệt mẫu 16/12/2026) =====
    Chỉ Việt (mặc định) | Pāli – Việt | Rà soát. Cả ba cùng một địa chỉ; chữ Pāli và Việt luôn nằm đủ trong HTML,
@@ -626,8 +619,9 @@ mark.dpt-hl{background:#FFC83D;color:#1F2328;box-shadow:0 0 0 2px #FFC83D;border
 .pin-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);color:var(--muted);font:600 .78rem var(--ui);cursor:pointer}
 .pin-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pin-btn[aria-pressed=true]{border-color:var(--mauve);color:var(--mauve);background:var(--soft)}
-html:not([data-ui="en"]) .toc-rail [lang="en"],html:not([data-ui="en"]) .toc-fab [lang="en"]{display:none}
-html[data-ui="en"] .toc-rail [lang="vi"],html[data-ui="en"] .toc-fab [lang="vi"]{display:none}
+/* Chỉ nhãn của dải và ngăn mục lục: .toc-rail bọc cả lời kinh, đặt rộng hơn thì ẩn luôn bản dịch (lang="vi") khi giao diện tiếng Anh */
+html:not([data-ui="en"]) .toc-rail .rail [lang="en"],html:not([data-ui="en"]) .toc-rail .panel-head [lang="en"],html:not([data-ui="en"]) .toc-fab [lang="en"]{display:none}
+html[data-ui="en"] .toc-rail .rail [lang="vi"],html[data-ui="en"] .toc-rail .panel-head [lang="vi"],html[data-ui="en"] .toc-fab [lang="vi"]{display:none}
 @media (max-width:640px){
  .toc-rail .rail,.toc-rail .pin-btn{display:none}
  .shell.toc-rail>aside.side{position:fixed;z-index:60;left:0;top:0;bottom:0;height:auto;width:min(88vw,360px);padding:14px 12px;overflow:auto;background:var(--bg);border:0;border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.3);transform:translateX(-104%);transition:transform .22s ease;visibility:hidden}

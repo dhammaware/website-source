@@ -207,7 +207,7 @@ assert.equal(await t.p.evaluate(() => window.__cancel), 1); assert.equal(await t
 ok('bàn phím: Tab không rời hộp, (i) hiện khi rê, ghim khi bấm, Esc đóng (i) rồi mới đóng hộp, tiêu điểm trả về nút cũ');
 // Hãng cũ: ghi bài, điều hướng cùng tab
 await openDlg(t.p); await t.p.waitForSelector('#gbtn');
-await t.p.click('summary'); await t.p.click('text=Tiếp tục với Yahoo');
+await t.p.click('summary span'); await t.p.click('text=Tiếp tục với Yahoo');
 await t.p.waitForURL('https://t.test/oauth-demo').catch(() => {});
 assert.deepEqual(t.srv.calls.find((c) => c.path === '/oauth/start').body, { provider: 'yahoo', intent: 'login' });
 ok('lối cũ: Yahoo đi cùng tab với intent=login, bài được ghi ở sessionStorage để trở về');
@@ -232,7 +232,7 @@ for (const lang of ['vi', 'en']) for (const skin of ['light', 'dark']) for (cons
   await openDlg(t.p, { lang }); await t.p.waitForSelector('#gbtn');
   await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'nguoi-dung-co-dia-chi-rat-dai@example-domain.org');
   await shot('0-sach');
-  await t.p.click('summary');
+  await t.p.click('summary span');
   for (const i of await t.p.locator('.dpa-i').all()) { await i.dispatchEvent('mouseenter'); }
   await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
   await measure('chính ' + tag); await shot('1-chinh');
@@ -269,8 +269,9 @@ const viaCode = async (t) => {   // vào bằng mã email (111111: người đã
 // 1. Nút Passkey đứng đầu "Chọn cách khác"; (i) có biến thể Passkey
 t = await pkPage({}, {});
 assert.equal((await optTexts(t.p))[0], 'Tiếp tục với Passkey');
-await t.p.locator('.dpa-more > summary').click(); await t.p.locator('.dpa-more > .dpa-i').click();
-assert.ok((await t.p.textContent('.dpa-more > .dpa-tip')).includes('Passkey (nếu quý vị đã lưu)'));
+await t.p.locator('.dpa-more > summary').click(); await t.p.locator('.dpa-more > summary .dpa-i').click();
+assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), true, 'bấm (i) không đóng khung');
+assert.ok((await t.p.textContent('.dpa-more > summary + .dpa-tip')).includes('Passkey (nếu quý vị đã lưu)'));
 ok('Passkey: nút đứng đầu "Chọn cách khác", (i) của mục nói đến Passkey'); await t.p.close();
 // 2. Ẩn lặng: cổng đóng, trình duyệt không có PublicKeyCredential, trình duyệt trong ứng dụng
 t = await newPage({ pkOpen: false }, { width: 1000, height: 800 }, 'vi'); await stubCreds(t.p); await openDlg(t.p); await t.p.waitForSelector('.dpa-more');
@@ -330,5 +331,31 @@ for (const lang of ['vi', 'en']) for (const skin of ['', 'dark']) {
   await t.p.close();
 }
 ok('Passkey: không tràn ngang ở 320px (Việt, Anh, Sáng, Tối)');
+// 9. (i) của "Chọn cách khác" cùng dòng với chữ, đọc được cả khi khung đóng
+for (const w of [320, 1000]) for (const lang of ['vi', 'en']) {
+  t = await newPage({ pkOpen: true }, { width: w, height: 800 }, lang, ''); await openDlg(t.p, { lang }); await t.p.waitForSelector('.dpa-more');
+  const row = () => t.p.evaluate(() => { const c = (e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; }; const s = document.querySelector('.dpa-more > summary'); return Math.abs(c(s.querySelector('span')) - c(s.querySelector('.dpa-i'))); });
+  assert.ok(await row() < 4, `(i) lệch dòng khi đóng ${w} ${lang}`);
+  await t.p.locator('.dpa-more > summary .dpa-i').click();
+  assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), false, 'bấm (i) không mở khung');
+  assert.ok(await t.p.locator('.dpa-more + .dpa-tip').isVisible(), 'khung đóng vẫn đọc được lời giải');
+  await t.p.keyboard.press('Escape'); assert.equal(await t.p.locator('.dpa-ov').count(), 1);
+  await t.p.locator('.dpa-more > summary span').click(); assert.ok(await row() < 4, `(i) lệch dòng khi mở ${w} ${lang}`);
+  await t.p.close();
+}
+{ // rê chuột thật lên từng (i): lời giải hiện và đứng yên, nút không trượt khỏi con trỏ
+  t = await newPage({ pkOpen: true }, { width: 1000, height: 800 }, 'vi', ''); await openDlg(t.p, { lang: 'vi' }); await t.p.waitForSelector('#gbtn'); await t.p.locator('.dpa-more > summary span').click();
+  for (const i of await t.p.locator('.dpa-dlg .dpa-i').all()) {
+    await t.p.mouse.move(2, 2); await t.p.waitForTimeout(60); const a = await i.boundingBox(); await t.p.mouse.move(a.x + 9, a.y + 9);
+    for (let k = 0; k < 4; k++) { await t.p.waitForTimeout(40); const c = await i.boundingBox(); assert.ok(Math.abs(c.y - a.y) < 1 && await i.evaluate((e) => e.classList.contains('on')), 'rê (i) thì lời giải đứng yên'); }
+  }
+  await t.p.close();
+}
+ok('(i) của "Chọn cách khác" nằm cùng dòng với chữ ở 320px và 1000px, bấm không đóng mở khung; rê (i) thì hộp đứng yên');
+// 10. Ba lời (i) Passkey dùng chung một câu về những gì được lưu
+const KEEP = ['DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không lưu tên máy.',
+  'DhammaPāṭha keeps only the public key, its identifier, the date it was created, the time it was last used and the kind of connection the browser suggests; it stores no device name.'];
+for (const k of KEEP) { assert.equal(src('dpt-auth.js').split(k).length - 1, 2); assert.equal(src('dpt-passkey.js').split(k).length - 1, 1); }
+ok('ba lời (i) Passkey nói giống nhau, Việt và Anh');
 await b.close();
 console.log(`xong ${n} nhóm`);

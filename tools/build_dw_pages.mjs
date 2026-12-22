@@ -9,6 +9,7 @@
 // rồi chạy lại công cụ này. Dùng: node tools/build_dw_pages.mjs [gốc kho]
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const ROOT = path.resolve(process.argv[2] || ".");
 const SITE = "https://dhammaware.org";
@@ -90,7 +91,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261212a">
-<link rel="stylesheet" href="/assets/dw-page.css?v=20261212w">
+<link rel="stylesheet" href="/assets/dw-page.css?v=20261222a">
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
 <script src="/assets/dw-search.js?v=20261212w" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>
@@ -279,7 +280,33 @@ let sm = fs.readFileSync(smFile, "utf8");
 const oldLast = Object.fromEntries([...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const lm = (u, isNew) => (isNew || !oldLast[u]) ? TODAY : oldLast[u];
 
-const dwUrls = ["faq", "about", "sampajanna"].flatMap(k => ["vi", "en"].map(l => {
+// lastmod theo nội dung thật (Sư giao TK2 22/12/2026, gói kỹ thuật SEO): trước đây trang /dpt/ giữ ngày cũ mãi dù chữ đã đổi.
+// Mỗi trang ghi mã băm nội dung (đã bỏ số ?v= của tệp tĩnh, vì đổi số bản không phải đổi nội dung) ở data/sitemap-hash.json;
+// mã băm đổi thì lastmod là hôm nay, không đổi thì giữ ngày cũ. Trang chưa có mã băm: ghi mã hiện tại, giữ ngày đang có.
+const hashFile = path.join(ROOT, "data", "sitemap-hash.json");
+const hashes = fs.existsSync(hashFile) ? JSON.parse(fs.readFileSync(hashFile, "utf8")) : {};
+const hashOf = f => crypto.createHash("sha1").update(fs.readFileSync(f, "utf8").replace(/\?v=[\w.-]+/g, "")).digest("hex").slice(0, 12);
+const seen = {};
+function lastmodOf(rel, file) {
+  const u = SITE + rel, h = hashOf(file);
+  seen[rel] = h;
+  if (!hashes[rel]) return oldLast[u] || TODAY;       // lần đầu thấy trang: giữ ngày cũ (nếu có)
+  return hashes[rel].h === h ? hashes[rel].d : TODAY; // đổi nội dung: hôm nay
+}
+const dateOf = (rel, file) => {
+  const d = lastmodOf(rel, file);
+  hashes[rel] = { h: seen[rel], d };
+  return d;
+};
+
+// Trang chủ: MỘT địa chỉ `/` (canonical của trang). `?lang=vi|en` chỉ đổi ngôn ngữ bằng JavaScript, cùng canonical, nên KHÔNG đưa vào sơ đồ trang
+// và không dùng làm hreflang (hai địa chỉ ấy không phải trang riêng).
+const rootUrl = `  <url>
+    <loc>${SITE}/</loc>
+    <lastmod>${dateOf("/", path.join(ROOT, "index.html"))}</lastmod>
+  </url>`;
+
+const dwUrls = [rootUrl, ...["faq", "about", "sampajanna"].flatMap(k => ["vi", "en"].map(l => {
   const u = SITE + PATHS[l][k];
   return `  <url>
     <loc>${u}</loc>
@@ -288,7 +315,7 @@ const dwUrls = ["faq", "about", "sampajanna"].flatMap(k => ["vi", "en"].map(l =>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE + PATHS.en[k]}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + PATHS.vi[k]}"/>
   </url>`;
-}));
+}))];
 
 // Trang đọc DhammaPāṭha: mọi /dpt/<…>/index.html đã mở cho máy tìm kiếm (không có noindex), trừ trang người góp sức.
 const dptDir = path.join(ROOT, "dpt");
@@ -306,7 +333,7 @@ const nat = (x, y) => x.localeCompare(y, "en", { numeric: true });
 dptUrls.sort(nat);
 const dptXml = dptUrls.map(r => `  <url>
     <loc>${SITE + r}</loc>
-    <lastmod>${oldLast[SITE + r] || TODAY}</lastmod>
+    <lastmod>${dateOf(r, path.join(ROOT, r.slice(1), "index.html"))}</lastmod>
   </url>`);
 
 function block(name, items, note) {
@@ -318,4 +345,8 @@ function block(name, items, note) {
 block("dw", dwUrls, "tools/build_dw_pages.mjs tự sinh, đừng sửa tay");
 block("dpt", dptXml, "tools/build_dw_pages.mjs tự sinh từ các trang /dpt/, đừng sửa tay");
 fs.writeFileSync(smFile, sm);
+// Giữ mã băm của đúng các trang đang có trong sơ đồ (trang gỡ đi thì bỏ mục), thứ tự cố định để diff gọn.
+const keep = Object.fromEntries(Object.keys(seen).sort(nat).map(k => [k, hashes[k]]));
+fs.mkdirSync(path.dirname(hashFile), { recursive: true });
+fs.writeFileSync(hashFile, JSON.stringify(keep, null, 0).replace(/\},/g, "},\n") + "\n");
 console.log("sitemap:", dwUrls.length, "trang chung,", dptUrls.length, "trang DhammaPāṭha");
