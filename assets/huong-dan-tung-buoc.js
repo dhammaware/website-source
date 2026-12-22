@@ -2,7 +2,7 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
 /* Hướng dẫn từng bước làm nổi (Sư duyệt mẫu 05/12/2026): mỗi lúc một chỗ sáng, phần còn lại chìm.
-   Đổi giao diện "Việc cần làm" thì chụp lại hai ảnh và sửa toạ độ boxes (đơn vị theo bề ngang w).
+   Đổi giao diện "Việc của quý vị" thì chụp lại hai ảnh và sửa toạ độ boxes (đơn vị theo bề ngang w).
    Hai bản: điện thoại (gốc) và máy tính (dk); tự chọn theo bề ngang màn hình, đổi được. */
 (function () {
   var D = [
