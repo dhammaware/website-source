@@ -12,7 +12,7 @@
 .tb-st img{display:block;width:100%;height:auto}
 .tb-hole{position:absolute;border:3px solid var(--brand);border-radius:10px;box-shadow:0 0 0 9999px rgba(10,14,20,.68);transition:left .45s,top .45s,width .45s,height .45s;box-sizing:content-box;animation:tb-p 1.6s infinite;cursor:pointer}
 @keyframes tb-p{50%{border-color:#54aeff}}
-.tb-num{position:absolute;left:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 .9rem var(--ui)}
+.tb-num{position:absolute;left:-4px;top:-24px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 .9rem var(--ui)}
 .tb-bar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .tb-bar>div{max-width:440px;margin:0 auto}
 .tb-bar b{display:block;font:600 1.02rem var(--ui);color:var(--ink)}
