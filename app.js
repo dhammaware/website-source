@@ -487,7 +487,7 @@ vi:{
     h:"Tàng kinh các Trưởng lão bộ", sub:"Theravāda Pāli Tipiṭaka", alt:"Tipiṭaka · DhammaWare",
     intro:"Tàng kinh các Trưởng lão bộ (Theravāda Pāli Tipiṭaka) là thư viện Tam tạng Pāli của truyền thống Theravāda, đặt tại tipitaka.dhammaware.org. Trang đang được chuẩn bị.",
     items:[
-      ["Tách biệt với DhammaPāṭha:", "Tàng kinh các không nằm trong phạm vi rà soát của DhammaPāṭha. Văn bản đăng ở đó được giữ nguyên văn như người dịch đã viết."],
+      ["Tách biệt với DhammaPāṭha:", "Tàng kinh các không nằm trong phạm vi rà soát của DhammaPāṭha. Văn bản đăng ở đó được giữ nguyên văn như người dịch đã viết; chỉ những lỗi kỹ thuật hiển nhiên mới được sửa khi người dịch đã đồng ý, và mỗi chỗ sửa đều được ghi sổ."],
       ["Ghi nguồn và người dịch:", "Mỗi văn bản ghi rõ ấn bản, nguồn và tên người dịch; bản quyền thuộc về các nguồn và người dịch ấy. Bản dịch chỉ được đăng khi người dịch đã đồng ý."],
       ["Hiện đang đăng:", "Bản dịch tiếng Việt Phân Tích Giới Tỳ Khưu và Tỳ Khưu Ni (tập 1–3 Tạng Luật) của Tỳ khưu Indacanda, lấy từ www.tamtangpaliviet.net. Ngài đã đồng ý (ngày 19/12/2026) cho sử dụng, với điều kiện giữ nguyên văn bản, không tùy tiện sửa đổi và ghi rõ nguồn."],
       ["Chính sách riêng:", "Tàng kinh các có Chính sách & Điều khoản riêng, áp dụng cho trang ấy. Giấy phép nội dung ở mục 6 của văn bản này không áp dụng cho văn bản kinh và bản dịch tại đó."]
@@ -979,7 +979,7 @@ en:{
     h:"Theravāda Pāli Tipiṭaka", sub:"Tàng kinh các Trưởng lão bộ", alt:"Tipiṭaka · DhammaWare",
     intro:"Tàng kinh các (Trưởng lão bộ), the Theravāda Pāli Tipiṭaka library, holds the Pāli Canon of the Theravāda tradition, at tipitaka.dhammaware.org. The site is being prepared.",
     items:[
-      ["Separate from DhammaPāṭha:", "The library is not within the scope of DhammaPāṭha's proofreading. Texts published there are kept exactly as the translators wrote them."],
+      ["Separate from DhammaPāṭha:", "The library is not within the scope of DhammaPāṭha's proofreading. Texts published there are kept exactly as the translators wrote them; only obvious technical errors are corrected, once the translator has agreed, and every correction is recorded in a log."],
       ["Sources and translators:", "Each text states its edition, source and translator; copyright belongs to those sources and translators. A translation is published only when its translator has agreed."],
       ["Currently published:", "The Vietnamese translation of the Bhikkhu and Bhikkhunī Vibhaṅga (volumes 1–3 of the Vinaya Piṭaka) by Bhikkhu Indacanda, taken from www.tamtangpaliviet.net. He agreed (19 December 2026) to its use on condition that the text is kept intact, not altered at will, and the source is clearly stated."],
       ["Its own policy:", "The library has its own Privacy Policy & Terms, which apply to that site. The content licence in section 6 of this document does not apply to the scriptures and translations published there."]
