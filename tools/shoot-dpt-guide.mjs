@@ -95,7 +95,10 @@ const jobs = {
     }
     for (const [w, tag] of [[400, 'tung-buoc-mot-hang'], [1060, 'tung-buoc-mot-hang-may-tinh']]) {
       const p = await work('tnv', w); await p.addStyleTag({ content: 'main.tnv,.tnv-in{padding:0!important;margin:0!important;max-width:none!important}' }); await p.waitForTimeout(300);
-      await shot(p, '#task', tag); report[tag + ' boxes'] = await boxes(p, '#task', ['.tnv-pair .c3', '.tnv-pair .c1', '#editors', '#t-send']);
+      // Chọn sẵn một chữ và lý do: nút gửi sáng, đúng với lời "Bấm gửi" ở bước cuối
+      await p.locator('#editors .tnv-cand').first().click(); await p.locator('#editors .tnv-use').first().click(); await p.locator('.tnv-chip:has([value="diacritic"])').click();
+      await p.evaluate(() => document.activeElement.blur()); await p.mouse.move(0, 0); await p.waitForTimeout(300);
+      await shot(p, '#task', tag); report[tag + ' boxes'] = await boxes(p, '#task', ['.tnv-pair .c3', '.tnv-pair .c1', '#editors', '#why-wrap', '#t-send']);
     }
   },
 };
