@@ -51,14 +51,15 @@
  {
   "id": "mot-hang",
   "title": "Rà một hàng",
-  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261222a",
+  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261222b",
   "w": 400,
-  "h": 2350.9,
+  "h": 2462.5,
   "boxes": [
-   [9, 581.8, 382, 466.3],
+   [9, 581.8, 382, 435],
    [9, 172.2, 382, 397.6],
-   [19, 1111.3, 362, 483.8],
-   [19, 2123.9, 362, 36]
+   [19, 1080, 362, 483.8],
+   [19, 2005, 362, 131],
+   [19, 2235.5, 362, 36]
   ],
   "steps": [
    [
@@ -71,7 +72,11 @@
    ],
    [
     "Đổi chữ nếu còn lỗi",
-    "Bấm một chữ máy gợi ý từ cột 1 (hoặc gõ vào ô 'Gõ chữ khác'), bấm 'Dùng chữ này', rồi chọn một lý do ngắn."
+    "Bấm một chữ máy gợi ý từ cột 1 (hoặc gõ vào ô 'Gõ chữ khác'), rồi bấm 'Dùng chữ này'."
+   ],
+   [
+    "Chọn một lý do ngắn",
+    "Chọn xong thì nút gửi mới sáng. Chỉ người kiểm thấy lý do này."
    ],
    [
     "Bấm gửi, rồi bấm lần nữa",
@@ -79,14 +84,15 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261222a",
+   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261222b",
   "w": 1060,
-  "h": 1623,
+  "h": 1719,
   "boxes": [
    [367.7, 92.2, 673.3, 460.3],
    [19, 92.2, 336.7, 460.3],
    [19, 615.8, 1022, 443.5],
-   [19, 1494, 180.5, 36]
+   [19, 1406.5, 1022, 84],
+   [19, 1590, 180.5, 36]
   ]
   }
  }
