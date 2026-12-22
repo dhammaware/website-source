@@ -93,6 +93,16 @@ if (fs.existsSync(hf)) {
   if (stale) warns.push(`${stale} trang đổi nội dung sau lần chạy build_dw_pages.mjs gần nhất (lastmod sẽ cập nhật ở lần chạy sau)`);
 }
 
+// Workflow nào chạy build_dw_pages.mjs rồi commit sitemap.xml thì phải commit cả mã băm: thiếu thì lastmod của trang đã đổi
+// nhảy sang ngày mới ở mỗi lần chạy, và hai tệp lệch nhau.
+const wfDir = path.join(ROOT, ".github", "workflows");
+for (const n of fs.existsSync(wfDir) ? fs.readdirSync(wfDir) : []) {
+  const y = fs.readFileSync(path.join(wfDir, n), "utf8");
+  if (!/^[^#\n]*node tools\/build_dw_pages\.mjs/m.test(y)) continue;
+  for (const line of y.match(/^\s*git add .*$/gm) || [])
+    if (/\bsitemap\.xml\b/.test(line) && !line.includes("data/sitemap-hash.json")) bad(n, "commit sitemap.xml mà thiếu data/sitemap-hash.json");
+}
+
 for (const w of warns) console.warn("CẢNH BÁO", w);
 console.log(`Đã kiểm ${info.size} trang cho máy tìm kiếm và ${entries.length} địa chỉ trong sitemap.xml.`);
 if (errors.length) { console.error(`${errors.length} lỗi:`); for (const e of errors.slice(0, 60)) console.error(" -", e); process.exit(1); }

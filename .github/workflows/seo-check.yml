@@ -6,7 +6,7 @@
 name: seo-check
 on:
   pull_request:
-    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", ".github/workflows/seo-check.yml"]
+    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
   workflow_dispatch:
 permissions:
   contents: read
