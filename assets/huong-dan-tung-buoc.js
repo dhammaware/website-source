@@ -2,21 +2,21 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
 /* Hướng dẫn từng bước làm nổi (Sư duyệt mẫu 05/12/2026): mỗi lúc một chỗ sáng, phần còn lại chìm.
-   Đổi giao diện "Việc của quý vị" thì chụp lại hai ảnh và sửa toạ độ boxes (đơn vị theo bề ngang w).
+   Đổi giao diện "Việc của quý vị" thì chạy tools/shoot-dpt-guide.mjs rồi chép toạ độ boxes nó in ra (đơn vị theo bề ngang w).
    Hai bản: điện thoại (gốc) và máy tính (dk); tự chọn theo bề ngang màn hình, đổi được. */
 (function () {
   var D = [
  {
   "id": "tham-gia",
   "title": "Tham gia",
-  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261213f",
+  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261222a",
   "w": 400,
-  "h": 793,
+  "h": 778.5,
   "boxes": [
-   [58, 132.5, 260, 132],
-   [31, 341.5, 338, 59.2],
-   [31, 548.5, 338, 42],
-   [88, 655.5, 200, 44]
+   [33, 130.5, 334, 132],
+   [33, 332.5, 334, 66.2],
+   [23, 538.5, 354, 42],
+   [88, 645.5, 200, 44]
   ],
   "steps": [
    [
@@ -37,48 +37,28 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261213f",
-   "w": 460,
-   "h": 747,
-   "boxes": [
-    [88, 108.2, 260, 132],
-    [31, 317.2, 398, 37.6],
-    [31, 502.6, 398, 42],
-    [118, 609.6, 200, 44]
-   ]
+   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261222a",
+  "w": 460,
+  "h": 736.6,
+  "boxes": [
+   [33, 106.2, 394, 132],
+   [33, 308.2, 394, 44.6],
+   [33, 494.6, 394, 42],
+   [118, 601.6, 200, 44]
+  ]
   }
  },
  {
   "id": "mot-hang",
   "title": "Rà một hàng",
-  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261213h",
+  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261222a",
   "w": 400,
-  "h": 2147,
+  "h": 2350.9,
   "boxes": [
-   [
-    9,
-    581.8,
-    382,
-    466.3
-   ],
-   [
-    9,
-    172.2,
-    382,
-    397.6
-   ],
-   [
-    19,
-    1078.1,
-    362,
-    325.2
-   ],
-   [
-    19,
-    2036,
-    362,
-    36
-   ]
+   [9, 581.8, 382, 466.3],
+   [9, 172.2, 382, 397.6],
+   [19, 1111.3, 362, 483.8],
+   [19, 2123.9, 362, 36]
   ],
   "steps": [
    [
@@ -91,7 +71,7 @@
    ],
    [
     "Đổi chữ nếu còn lỗi",
-    "Bấm một chữ máy gợi ý từ cột 1 (hoặc gõ vào ô 'Gõ chữ khác'), rồi bấm 'Dùng chữ này'."
+    "Bấm một chữ máy gợi ý từ cột 1 (hoặc gõ vào ô 'Gõ chữ khác'), bấm 'Dùng chữ này', rồi chọn một lý do ngắn."
    ],
    [
     "Bấm gửi, rồi bấm lần nữa",
@@ -99,35 +79,15 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261213h",
-   "w": 1060,
-   "h": 1459.40625,
-   "boxes": [
-    [
-     367.7,
-     92.2,
-     673.3,
-     460.3
-    ],
-    [
-     19,
-     92.2,
-     336.7,
-     460.3
-    ],
-    [
-     19,
-     582.5,
-     1022,
-     325.2
-    ],
-    [
-     19,
-     1410.4,
-     180.5,
-     36
-    ]
-   ]
+   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261222a",
+  "w": 1060,
+  "h": 1623,
+  "boxes": [
+   [367.7, 92.2, 673.3, 460.3],
+   [19, 92.2, 336.7, 460.3],
+   [19, 615.8, 1022, 443.5],
+   [19, 1494, 180.5, 36]
+  ]
   }
  }
 ];
