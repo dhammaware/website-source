@@ -28,14 +28,13 @@
       "migrations_dir": "migrations"
     }
   ],
-  "triggers": { "crons": ["15 1 * * 1", "20 18 * * *", "5 * * * *"] },
+  "triggers": { "crons": ["15 1 * * 1", "20 18 * * *"] },
   "vars": {
     "PHASE": "D",
     "SITE_ORIGIN": "https://dhammaware.org",
     "ALLOWED_ORIGINS": "https://dhammaware.org,https://www.dhammaware.org",
     "MAIL_FROM": "noreply@dhammaware.org",
     "DIGEST_CRON": "15 1 * * 1",
-    "MOI_CRON": "5 * * * *",
     // Thư thông báo (Chính sách mục 4, áp dụng từ 20/12/2026): ngày bắt đầu, lịch chạy, trần thư mỗi ngày (không tính thư đăng nhập).
     // Địa chỉ nhận thư vận hành NOTIFY_TO là bí mật: chỉ đặt bằng `npx wrangler secret put NOTIFY_TO`, KHÔNG ghi ở đây.
     "NOTIFY_FROM": "2026-12-20",

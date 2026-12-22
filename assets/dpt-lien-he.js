@@ -12,14 +12,14 @@
     vi: {
       h: 'Góp sức rà soát', name: 'Tên hiển thị muốn dùng', nameS: '(pháp danh hoặc biệt danh)',
       email: 'Email', note: 'Đôi lời', noteS: '(không bắt buộc)', send: 'Gửi', sending: 'Đang gửi…', cancel: 'Huỷ',
-      priv: 'Email chỉ dùng để trả lời và gửi liên kết vào việc, không công khai. Hoặc gửi thư về ',
-      okFail: 'Lời nhắn đã tới, nhưng thư có nút "Vào làm quen" chưa gửi đi được. Máy sẽ tự thử lại trong vòng một giờ; xin quý vị xem giúp hộp thư và mục thư rác sau đó.', okH: 'Đã gửi.', okP: 'Một thư có nút "Vào làm quen" vừa được gửi về email ấy. Bấm nút để làm quen ba hàng mẫu, không chấm điểm, rồi đến hàng thật. Liên kết dùng được trong 7 ngày; nếu chưa thấy thư, xin quý vị xem giúp mục thư rác.',
+      priv: 'Email chỉ dùng để trả lời, không công khai. Hoặc gửi thư về ',
+      okH: 'Đã gửi.', okP: 'Lời nhắn đã được chuyển tới DhammaWare; thư trả lời, nếu có, sẽ về email ấy. Muốn tham gia rà soát, xin mời vào trang “Việc của quý vị”.',
       demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
       tips: {
         join: 'Mở trang “Việc của quý vị”: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Người mới làm quen ba hàng mẫu rồi rà hàng thật.',
-        ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; người gửi nhận ngay một thư có nút vào làm quen (7 ngày).',
+        ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; không có thư tự động nào gửi lại.',
         name: 'Tên sẽ hiện cạnh những chỗ sửa được chấp nhận. Dùng pháp danh hoặc biệt danh, 2 đến 40 chữ. Không dùng email, số điện thoại hay đường dẫn.',
-        email: 'Thư trả lời và liên kết vào việc được gửi về địa chỉ này. Email không công khai.',
+        email: 'Thư trả lời được gửi về địa chỉ này. Email không công khai.',
         note: 'Không bắt buộc. Có thể ghi biết Pāli tới đâu, muốn rà bộ kinh nào, thường rảnh lúc nào.',
         send: 'Gửi: chuyển thư tới contact@dhammaware.org, có bước kiểm tra chống máy. Huỷ: đóng khung, không gửi gì.',
       },
@@ -36,14 +36,14 @@
     en: {
       h: 'Help with the review', name: 'Display name you would like', nameS: '(Dhamma name or nickname)',
       email: 'Email', note: 'A few words', noteS: '(optional)', send: 'Send', sending: 'Sending…', cancel: 'Cancel',
-      priv: 'The email is only used to reply and send the link to start, and is never shown publicly. Or write to ',
-      okFail: 'Your note arrived, but the message with the "Get started" button could not be sent yet. It will be retried automatically within an hour; kindly check your inbox and spam folder later.', okH: 'Sent.', okP: 'A message with a "Get started" button has just been sent to that email. Press it to try three sample rows, with no score, and real rows follow. The link is valid for 7 days; if the message is not there, kindly check the spam folder.',
+      priv: 'The email is only used to reply, and is never shown publicly. Or write to ',
+      okH: 'Sent.', okP: 'Your note has been passed on to DhammaWare; any reply will go to that email. To take part in the review, you are welcome to open the “Your reviews” page.',
       demo: 'Preview build: nothing is sent.', info: 'Help',
       tips: {
         join: 'Opens the “Your reviews” page: sign in with Google, Yahoo, Facebook or an email link, no password. If you are new, three sample rows come first, then real rows.',
-        ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; you also get a message with a start button right away (7 days).',
+        ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; no automatic message is sent back.',
         name: 'Shown next to your accepted corrections. Use a Dhamma name or nickname, 2 to 40 characters. No email, phone number or link.',
-        email: 'The reply and the link to start are sent to this address. The email is never public.',
+        email: 'The reply is sent to this address. The email is never public.',
         note: 'Optional. You might say how much Pāli you know, which collection you would like to review, or when you are usually free.',
         send: 'Send: passes the message to contact@dhammaware.org, with an anti-bot check. Cancel: closes the form without sending anything.',
       },
@@ -172,7 +172,6 @@
       err.hidden = true;
       send.disabled = true; send.textContent = t.sending;
       const body = { display_name: nameIn.value, email: mailIn.value, note: noteIn.value, lang: L() === T.en ? 'en' : 'vi', turnstile: token };
-      let okFail = false;
       try {
         // Kiểm sơ bộ như máy chủ (rules.js), để báo ngay; máy chủ vẫn kiểm lại đầy đủ.
         const nm = nameIn.value.replace(/\s+/g, ' ').trim();
@@ -189,12 +188,11 @@
           } catch (e) { throw new Error('network'); }
           const d = await r.json().catch(() => ({ ok: false, error: '_' }));
           if (!r.ok || d.ok === false) throw new Error(d.error || '_');
-          if (d.invite_failed) okFail = true;
         }
         tipHide(); f.remove();
         const ok = el('div', { class: 'lh-ok', role: 'status' });
         ok.appendChild(el('span', { class: 'c', 'aria-hidden': 'true' }));
-        const txt = el('div'); txt.appendChild(el('b', null, t.okH)); txt.appendChild(document.createTextNode(okFail ? t.okFail : t.okP));
+        const txt = el('div'); txt.appendChild(el('b', null, t.okH)); txt.appendChild(document.createTextNode(t.okP));
         ok.appendChild(txt); box.appendChild(ok);
       } catch (e) {
         err.textContent = t.err[e.message] || t.err._; err.hidden = false;

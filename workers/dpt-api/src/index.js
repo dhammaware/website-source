@@ -44,10 +44,7 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const now = Date.now();
-    // Mỗi giờ: gửi thư "Mời vào việc" cho người đã gửi khung Liên hệ mà chưa có tài khoản (chỉ khi mở tự đăng ký).
-    if (event.cron === env.MOI_CRON) return moiVaoViec(env, now);
     await housekeeping(env, now);
-    await moiVaoViec(env, now);
     if (event.cron === env.DIGEST_CRON) await weeklyDigest(env, now);
     // Thư thông báo hằng ngày (Chính sách mục 4): lỗi ở đây không được làm hỏng việc định kỳ khác.
     if (event.cron === env.NOTIFY_CRON) { try { await notifyDaily(env, now); } catch (e) { logError(e); } }
@@ -94,7 +91,7 @@ async function route(request, env) {
 
   // Nút "Có giúp ích không?" (bài kinh, mục từ): ai cũng bấm được, không cần đăng nhập, chỉ cộng số đếm.
   if (path === '/helpful') return helpful(request, env, body, now);
-  // Khung "Liên hệ để tham gia" (thư mời, Việc cần làm): ai cũng gửi được, có Turnstile và giới hạn số lần.
+  // Khung "Liên hệ để tham gia" (trang thư mời): ai cũng gửi được, có Turnstile và giới hạn số lần.
   if (path === '/lien-he') return lienHe(request, env, body, now);
 
   switch (path) {
@@ -194,61 +191,9 @@ export async function lienHe(request, env, body, now) {
     console.log('lien_he_mail_failed', err && err.code);   // thư không tới vẫn còn bản lưu; không ghi email
   }
   if (mailed) await env.DB.prepare('UPDATE lien_he SET mailed = 1 WHERE id = ?').bind(row.id).run();
-  // Mở tự đăng ký (PHASE "D"): gửi ngay thư mời vào việc cho chính người này, không chờ ai duyệt.
-  // Thư không gửi được thì nói thật với người bấm (cron mỗi giờ sẽ thử lại), không báo "đã gửi" suông.
-  let dev = null, invFailed = false;
-  if (selfSignupOpen((env.PHASE || 'A').toUpperCase())) { const m = await moiVaoViec(env, now, e.email); dev = m.dev; invFailed = m.failed > 0; }
-  return json({ ok: true, ...(invFailed ? { invite_failed: true } : {}), ...(dev ? { dev } : {}) });
-}
-
-// Thư "Mời vào việc" (Sư dặn 04/12/2026: "những người đã gửi đăng ký rồi thì tự động có hiệu lực"; "vào việc ngay
-// sau quy trình kiểm tra thử và vượt qua bài kiểm"). Chỉ khi mở tự đăng ký. Mỗi email MỘT thư: bỏ qua email đã có
-// tài khoản; gửi xong ghi invited_at cho mọi dòng của email ấy. Người vừa gửi khung Liên hệ (onlyEmail) thì luôn nhận
-// thư ngay, kể cả đã có tài khoản (Sư dặn 04/12/2026: gửi email xong phải nhận lại liên kết, hiệu lực 7 ngày). Nút trong thư là thẻ vào
-// việc (signup_tokens): bấm thì chọn tên rồi vào làm quen; KHÔNG phải mã mời (mã mời gắn người giới thiệu). Mỗi lần chạy tối đa 50 thư. Không ghi email ra nhật ký.
-export async function moiVaoViec(env, now, onlyEmail) {
-  if (!selfSignupOpen((env.PHASE || 'A').toUpperCase())) return { sent: 0 };
-  let dev = null;   // chạy thử cục bộ: trả lại liên kết để kiểm thử
-  const rows = (await env.DB.prepare(
-    `SELECT l.email, MAX(l.display_name) AS display_name, MAX(l.lang) AS lang FROM lien_he l
-      WHERE ${onlyEmail ? 'l.email = ?' : `l.invited_at IS NULL
-        AND NOT EXISTS (SELECT 1 FROM volunteers v WHERE v.email = l.email)`}
-      GROUP BY l.email ORDER BY MIN(l.created_at) LIMIT 50`).bind(...(onlyEmail ? [onlyEmail] : [])).all()).results;
-  let sent = 0, failed = 0;
-  for (const r of rows) {
-    // Nút trong thư mở thẳng bước chọn tên rồi vào làm quen, không phải đăng nhập lại (7 ngày, dùng một lần).
-    const token = await newStartToken(env, r.email, r.display_name, now, LIMITS.moiTokenTtlMs);
-    const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
-    const text = [
-      `Kính gửi ${r.display_name},`, '',
-      'Cảm ơn quý vị đã muốn cùng rà soát DhammaPāṭha. Bước đầu là làm quen ba hàng mẫu, không chấm điểm; chỗ nào bấm chưa đúng thì trang nhắc nhẹ để bấm lại. Xong ba hàng là đến hàng kinh thật, không phải chờ ai duyệt đơn.', '',
-      `Khi thuận tiện, xin mở liên kết này để vào làm quen: ${link}`,
-      `Tên hiển thị quý vị đã ghi (${r.display_name}) được điền sẵn, đổi được. Mười hàng kinh đầu tiên được người kiểm xem kỹ, để cùng giữ nhịp rà soát.`,
-      'Liên kết dùng một lần, trong 7 ngày.', '',
-      'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/',
-      'Có điều cần hỏi, xin trả lời thư này.', '',
-      '---', '',
-      `The first step is three practice rows, with nothing scored: open ${link} when it suits you (single use, 7 days). After that come real sutta rows.`,
-    ].join('\n');
-    const html = mailHtml({
-      title: 'Làm quen để cùng rà soát kinh',
-      paras: [`Kính gửi ${r.display_name},`, 'Cảm ơn quý vị đã muốn cùng rà soát DhammaPāṭha. Bước đầu là làm quen ba hàng mẫu, không chấm điểm; xong là đến hàng kinh thật. Khi thuận tiện, xin bấm nút dưới đây.'],
-      button: { href: link, label: 'Vào làm quen' },
-      after: [`Tên hiển thị quý vị đã ghi (${r.display_name}) được điền sẵn, đổi được.`, 'Liên kết dùng một lần, trong 7 ngày. Có điều cần hỏi, xin trả lời thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
-      foot: 'The first step is three practice rows, with nothing scored; then come real sutta rows. Single use, 7 days.',
-    });
-    try {
-      const m = await sendMail(env, r.email, 'DhammaPāṭha: vào làm quen / getting started', text, env.CONTACT_TO || 'contact@dhammaware.org', html);
-      if (m.dev) dev = { link };
-    } catch (err) {
-      console.log('moi_vao_viec_failed', err && err.code);   // để lần sau; không ghi email
-      failed++;
-      continue;
-    }
-    await env.DB.prepare('UPDATE lien_he SET invited_at = ? WHERE email = ? AND invited_at IS NULL').bind(now, r.email).run();
-    sent++;
-  }
-  return { sent, failed, dev };
+  // Không tự gửi thư "Vào làm quen" cho người gửi khung này (22/12/2026): thư vào việc chỉ gửi khi chính người ấy
+  // gõ email ở ô đăng nhập (sendStartLink). Tên đã ghi ở đây vẫn được điền sẵn lúc ấy.
+  return json({ ok: true });
 }
 
 // ---------- Nút "Có giúp ích không?" ----------
@@ -1194,7 +1139,6 @@ async function overview(env, now) {
     lien_he_week: await q('SELECT COUNT(*) AS n FROM lien_he WHERE created_at > ?', week),
     lien_he_unmailed: await q('SELECT COUNT(*) AS n FROM lien_he WHERE mailed = 0'),
     tu_dien_cho: await q("SELECT COUNT(*) AS n FROM tu_dien_de_xuat WHERE status = 'cho'"),
-    lien_he_invited: await q('SELECT COUNT(DISTINCT email) AS n FROM lien_he WHERE invited_at IS NOT NULL'),
   };
   const flags = (await env.DB.prepare(
     `SELECT f.id, f.kind, f.detail, f.created_at, v.display_name FROM flags f LEFT JOIN volunteers v ON v.id = f.volunteer_id
