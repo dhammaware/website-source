@@ -97,7 +97,7 @@ export function queueMail(o) {
   return {
     subject: 'DhammaPāṭha: có hàng mới chờ xem',
     text: [intro, '', ...lines.map((x) => '- ' + x), '', `Xem ở: ${link}`, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro, ...lines], button: { href: link, label: 'Mở trang làm việc' }, foot }),
+    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro, ...lines], button: { href: link, label: 'Mở trang Việc của quý vị' }, foot }),
   };
 }
 
