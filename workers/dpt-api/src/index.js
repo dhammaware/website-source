@@ -43,6 +43,8 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
+    // Chỉ nhận hai lịch đang dùng: lượt của một lịch đã gỡ (Cloudflare có thể còn gọi ít phút sau khi đổi) thì bỏ qua.
+    if (event.cron !== env.DIGEST_CRON && event.cron !== env.NOTIFY_CRON) return;
     const now = Date.now();
     await housekeeping(env, now);
     if (event.cron === env.DIGEST_CRON) await weeklyDigest(env, now);

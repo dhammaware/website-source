@@ -294,9 +294,12 @@ test('mã 6 số: tài khoản đăng ký bằng email bị khoá vì làm hỏn
 test('dọn hằng ngày xoá mã tạm cũ hơn 2 ngày, giữ mã còn mới', async () => {
   await db.prepare("INSERT OR REPLACE INTO otp_codes (email_hash, code_hash, created_at, expires_at) VALUES ('cu', 'x', 0, ?), ('moi', 'x', 0, ?)")
     .bind(NOW() - 3 * 86400000, NOW() - 3600000).run();
-  await worker.scheduled({ cron: '0 0 1 1 *' }, E(), { waitUntil() {} });
-  const left = (await db.prepare("SELECT email_hash h FROM otp_codes WHERE email_hash IN ('cu','moi')").all()).results.map((x) => x.h);
-  assert.deepEqual(left, ['moi']);
+  const left = async () => (await db.prepare("SELECT email_hash h FROM otp_codes WHERE email_hash IN ('cu','moi') ORDER BY h").all()).results.map((x) => x.h);
+  const crons = { DIGEST_CRON: '15 1 * * 1', NOTIFY_CRON: '20 18 * * *', NOTIFY_FROM: '' };
+  await worker.scheduled({ cron: '5 * * * *' }, E(crons), { waitUntil() {} });
+  assert.deepEqual(await left(), ['cu', 'moi'], 'lịch đã gỡ không chạy việc hằng ngày');
+  await worker.scheduled({ cron: crons.NOTIFY_CRON }, E(crons), { waitUntil() {} });
+  assert.deepEqual(await left(), ['moi']);
 });
 
 // ---------- Nhận đúng hàng ----------
