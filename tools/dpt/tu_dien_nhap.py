@@ -65,7 +65,7 @@ def apply(rows, items):
     return done, skipped
 
 def summary(done, skipped):
-    L = ["Các mục từ điển tên riêng do người góp sức góp, đã được duyệt trên trang Việc của bạn (không ghi tên người góp).", "",
+    L = ["Các mục từ điển tên riêng do người góp sức góp, đã được duyệt trên trang Việc của quý vị (không ghi tên người góp).", "",
          "| Số | Chữ Việt | Pāli | Trạng thái | Người duyệt |", "|---|---|---|---|---|"]
     for it, old in done:
         st = f"{old.get('trang_thai')} → {it['trang_thai']}" if old else f"mới · {it['trang_thai']}"

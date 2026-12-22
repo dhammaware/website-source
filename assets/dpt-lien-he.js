@@ -16,7 +16,7 @@
       okFail: 'Lời nhắn đã tới, nhưng thư có nút "Vào làm quen" chưa gửi đi được. Máy sẽ tự thử lại trong vòng một giờ; xin quý vị xem giúp hộp thư và mục thư rác sau đó.', okH: 'Đã gửi.', okP: 'Một thư có nút "Vào làm quen" vừa được gửi về email ấy. Bấm nút để làm quen ba hàng mẫu, không chấm điểm, rồi đến hàng thật. Liên kết dùng được trong 7 ngày; nếu chưa thấy thư, xin quý vị xem giúp mục thư rác.',
       demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
       tips: {
-        join: 'Mở trang Việc cần làm: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Người mới làm quen ba hàng mẫu rồi rà hàng thật.',
+        join: 'Mở trang “Việc của quý vị”: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Người mới làm quen ba hàng mẫu rồi rà hàng thật.',
         ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; người gửi nhận ngay một thư có nút vào làm quen (7 ngày).',
         name: 'Tên sẽ hiện cạnh những chỗ sửa được chấp nhận. Dùng pháp danh hoặc biệt danh, 2 đến 40 chữ. Không dùng email, số điện thoại hay đường dẫn.',
         email: 'Thư trả lời và liên kết vào việc được gửi về địa chỉ này. Email không công khai.',
@@ -40,7 +40,7 @@
       okFail: 'Your note arrived, but the message with the "Get started" button could not be sent yet. It will be retried automatically within an hour; kindly check your inbox and spam folder later.', okH: 'Sent.', okP: 'A message with a "Get started" button has just been sent to that email. Press it to try three sample rows, with no score, and real rows follow. The link is valid for 7 days; if the message is not there, kindly check the spam folder.',
       demo: 'Preview build: nothing is sent.', info: 'Help',
       tips: {
-        join: 'Opens the work page: sign in with Google, Yahoo, Facebook or an email link, no password. If you are new, three sample rows come first, then real rows.',
+        join: 'Opens the “Your reviews” page: sign in with Google, Yahoo, Facebook or an email link, no password. If you are new, three sample rows come first, then real rows.',
         ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; you also get a message with a start button right away (7 days).',
         name: 'Shown next to your accepted corrections. Use a Dhamma name or nickname, 2 to 40 characters. No email, phone number or link.',
         email: 'The reply and the link to start are sent to this address. The email is never public.',
@@ -67,7 +67,7 @@
   };
 
   // ---- Biểu tượng (i) (Sư dặn 04/12/2026: chỗ nào người dùng can thiệp được đều có (i), rê chuột là hiểu).
-  // Cùng cách với .tnv-i của trang Việc cần làm: rê chuột hiện, chạm hoặc bấm thì ghim, chạm chỗ khác hoặc Esc thì đóng.
+  // Cùng cách với .tnv-i của trang "Việc của quý vị": rê chuột hiện, chạm hoặc bấm thì ghim, chạm chỗ khác hoặc Esc thì đóng.
   // Lớp riêng (.lh-i) để không lẫn với chữ hướng dẫn của dpt-tnv.js. Chữ đưa vào bằng textContent.
   const infoBtn = (key) => { const b = el('button', { type: 'button', class: 'lh-i', 'data-lh-i': key, 'aria-label': L().info }, 'i'); return b; };
   let tipEl = null, tipFor = null, tipPinned = false;
