@@ -626,8 +626,9 @@ mark.dpt-hl{background:#FFC83D;color:#1F2328;box-shadow:0 0 0 2px #FFC83D;border
 .pin-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);color:var(--muted);font:600 .78rem var(--ui);cursor:pointer}
 .pin-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pin-btn[aria-pressed=true]{border-color:var(--mauve);color:var(--mauve);background:var(--soft)}
-html:not([data-ui="en"]) .toc-rail [lang="en"],html:not([data-ui="en"]) .toc-fab [lang="en"]{display:none}
-html[data-ui="en"] .toc-rail [lang="vi"],html[data-ui="en"] .toc-fab [lang="vi"]{display:none}
+/* Chỉ nhãn của dải và ngăn mục lục: .toc-rail bọc cả lời kinh, đặt rộng hơn thì ẩn luôn bản dịch (lang="vi") khi giao diện tiếng Anh */
+html:not([data-ui="en"]) .toc-rail .rail [lang="en"],html:not([data-ui="en"]) .toc-rail .panel-head [lang="en"],html:not([data-ui="en"]) .toc-fab [lang="en"]{display:none}
+html[data-ui="en"] .toc-rail .rail [lang="vi"],html[data-ui="en"] .toc-rail .panel-head [lang="vi"],html[data-ui="en"] .toc-fab [lang="vi"]{display:none}
 @media (max-width:640px){
  .toc-rail .rail,.toc-rail .pin-btn{display:none}
  .shell.toc-rail>aside.side{position:fixed;z-index:60;left:0;top:0;bottom:0;height:auto;width:min(88vw,360px);padding:14px 12px;overflow:auto;background:var(--bg);border:0;border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.3);transform:translateX(-104%);transition:transform .22s ease;visibility:hidden}
