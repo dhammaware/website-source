@@ -246,13 +246,31 @@ def render_formation_parts(eid, lang, t):
     items = "".join(f'<li><b lang="pi">{keep_endings(p["text"])}</b> <small>{lab[p["role"]]}</small>: {keep_endings(p["gloss"][lang])}</li>' for p in f["parts"])
     comp = f'<p class="fcomp"><small>{esc(t["fcomp"])}: <span lang="pi">{keep_endings(f["compound"][lang])}</span></small></p>' if f.get("compound") else ""
     return (f'<h3 class="fh">{esc(t["fparts_h"])} {tip_i(t["tip_fparts"], t["tip_label"])}</h3>'
-            f'<ul class="fparts">{items}</ul>{comp}<p class="fx">{keep_endings(f["explain"][lang])}</p>')
+            f'<ul class="fparts">{items}</ul>{comp}<p class="fx">{soft_breaks(keep_endings(f["explain"][lang]))}</p>')
 
 def keep_endings(text):
     """Giữ dấu gạch liền với đuôi chữ (-uyo, -assa) khi xuống dòng: bọc bằng span không ngắt dòng, chữ giữ nguyên nên sao chép vẫn đúng.
     Chỉ nhận dấu gạch đứng đầu chữ (kể cả ngay sau dấu ngoặc), không đụng dấu gạch nằm giữa hai chữ.
     Dùng ở mọi lời giải: quy luật biến cách, cấu tạo, ngữ pháp, chú câu kinh."""
     return re.sub(r"(?<![\w-])-\w+", lambda m: f'<span class="nb">{m.group(0)}</span>', esc(text))
+
+PALI_SYLLABLE = re.compile(r"(?<=[aāiīuūeoṃṁ])(?=(?:[kgcjṭḍtdpb]h|[^\W\d_aāiīuūeoṃṁ])[aāiīuūeo])|"      # một phụ âm đứng trước nguyên âm: ca-ra
+                           r"(?<=[^\W\d_aāiīuūeoṃṁ])(?=(?:[kgcjṭḍtdpb]h|[^\W\d_aāiīuūeohṃṁ])[aāiīuūeo])", re.I)  # hai phụ âm: ngắt ở giữa, pac-cu, paṭ-ṭhā
+LONG_WORD = 14   # dài từ ngần này chữ mới có thể rộng hơn khung ở màn 320px, cỡ chữ Rất lớn
+
+def soft_breaks(markup, pali=False, long=LONG_WORD):
+    """Chữ Pāli rất dài: khi rộng hơn cả khung thì xuống dòng ở ranh giới âm tiết và hiện dấu gạch nối (tadavacchādana-/paccupaṭṭhāno).
+    Dấu gạch do CSS vẽ (.sy::before), không nằm trong chữ, nên sao chép và tìm vẫn ra chữ nguyên. pali=False: chỉ nhận chữ có dấu Pāli.
+    long: số chữ cái tối thiểu; tên mục từ cỡ chữ lớn nên lấy 9."""
+    def word(m):
+        w = m.group(0)
+        if not pali and not re.search("[āīūṅñṭḍṇḷṃṁ]", w, re.I): return w
+        cuts = [c.start() for c in PALI_SYLLABLE.finditer(w) if 3 <= c.start() <= len(w) - 3]
+        return "".join(w[i:j] + ('<i class="sy"></i>' if j < len(w) else "") for i, j in zip([0] + cuts, cuts + [len(w)]))
+    def token(m):
+        t = re.sub(r"[^\W\d_]{%d,}" % long, word, m.group(0))
+        return f'<span class="lw">{t}</span>' if t != m.group(0) else t
+    return "".join(x if x.startswith("<") else re.sub(r"[^\s-]+-?", token, x) for x in re.split(r"(<[^>]+>)", markup))
 
 def render_pattern(tb, lang, t):
     """Ghi chú quy luật của nhóm danh từ (data/declension-patterns.json) dưới bảng; không có mẫu thì bỏ trống."""
@@ -426,13 +444,13 @@ def page(e, lang, draft):
             out += f'<h3>{t[lab]}</h3>'
             for x in xs:
                 gn = e["grammar"]["ex_notes"][e["examples"].index(x)][lang]
-                out += f'<blockquote id="ex{e["examples"].index(x)+1}" lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{keep_endings(gn)}</p>'
+                out += f'<blockquote id="ex{e["examples"].index(x)+1}" lang="pi"><p>{soft_breaks(linkify(x["pali"], e["id"], lang, used_links), pali=True)}</p><footer>{soft_breaks(esc(x["ref_vi"] if lang=="vi" else x["ref_en"]), pali=True)}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{soft_breaks(esc(x["vi"] if lang=="vi" else x["en"]))}<span class="src">{exsrc(x)}</span></p><p class="gnote">{soft_breaks(keep_endings(gn))}</p>'
         if t["exnote"]: out += f'<p class="exnote">{t["exnote"]}</p>'
         return out
     rel = render_related(e, lang)
     g = e["grammar"]
     gtable = lambda tb: render_decl(tb, lang, t, fold=True, ex_forms=example_forms(e["examples"]))
-    gram_html = "<ul class=\"gram\">" + "".join(f"<li>{keep_endings(x)}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
+    gram_html = "<ul class=\"gram\">" + "".join(f"<li>{soft_breaks(keep_endings(x))}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
     cites = []
     for x in e["examples"]:
         c = re.split(r",? ?VRI/CST4|; (?:trang )?PTS", x["ref_en"])[0].strip()
@@ -488,7 +506,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223d">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223e">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -502,11 +520,11 @@ def page(e, lang, draft):
 </div></header>
 <main><div class="wrap"><article>
 {banner}
-<h1 lang="pi">{esc(w)}</h1>
+<h1 lang="pi">{soft_breaks(esc(w), pali=True, long=9)}</h1>
 {tier_nav}
 {tier(1, t["h_t1"], t["tip_t1"], f'<span class="pos">{esc(e["pos"][lang])}</span>' + save_block(e["id"], lang, t))}
 {tier(2, t["h_t2"], t["tip_t2"], ipa_html)}
-{tier(3, t["h_t3"], t["tip_t3"], (f'<p>{keep_endings(formation)}</p>' + render_formation_parts(e["id"], lang, t)) if formation else '')}
+{tier(3, t["h_t3"], t["tip_t3"], (f'<p>{soft_breaks(keep_endings(formation))}</p>' + render_formation_parts(e["id"], lang, t)) if formation else '')}
 {tier(4, t["h_t4"], t["tip_t4"], f'<ol class="mean">{mean}</ol>')}
 {tier(5, t["ex"], t["tip_t5"], exblock())}
 {tier(6, t["h_t6"], t["tip_t6"], f'<ul class="chips">{rel}</ul>')}
@@ -563,7 +581,7 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223d">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223e">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>

@@ -71,6 +71,17 @@ class Patterns(unittest.TestCase):
             for part in re.findall(r'<(?:p class="gnote"|p class="fx"|ul class="gram"|ul class="fparts")>.*?</(?:p|ul)>', h, re.S):
                 self.assertNotRegex(plain(re.sub(r'<span class="nb">-\w+</span>', "", part)), r"(?<![\w-])-\w", f)
 
+    def test_soft_breaks(self):
+        """Chữ rất dài ngắt ở ranh giới âm tiết; chữ hiển thị giữ nguyên, không thêm ký tự nào."""
+        cut = lambda w: re.sub(r"<[^>]+>", "", b.soft_breaks(w, pali=True).replace('<i class="sy"></i>', "·"))
+        self.assertEqual(cut("tadavacchādanapaccupaṭṭhāno."), "tada·vac·chā·da·na·pac·cu·paṭ·ṭhāno.")
+        self.assertEqual(cut("abhiniropanalakkhaṇo"), "abhi·ni·ro·pa·na·lak·khaṇo")
+        self.assertEqual(cut("makkho thambho"), "makkho thambho")                      # chữ ngắn không đụng
+        self.assertEqual(b.soft_breaks("characteristics"), "characteristics")          # chữ Anh không ngắt theo âm tiết Pāli
+        h = b.soft_breaks('<a class="xl" href="/sadda/uddhacca-kukkucca/">Uddhaccakukkuccaṃ</a> (Sumaṅgalavilāsinī),', pali=True)
+        self.assertEqual(plain(h), "Uddhaccakukkuccaṃ (Sumaṅgalavilāsinī),")
+        self.assertIn('href="/sadda/uddhacca-kukkucca/"', h)
+
     def test_text_complete_and_clean(self):
         for m, p in PAT.items():
             for lang in ("vi", "en"):
