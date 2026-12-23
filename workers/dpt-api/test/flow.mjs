@@ -57,7 +57,7 @@ async function join(code, name, email) {
   await welcome(a.cookie);
   return a.cookie;
 }
-// Làm quen xong (ba hàng tập nằm trên trang, không gửi về máy chủ): chỉ báo đã xong.
+// Tài khoản 'trial' (đường cũ): trang tự báo để mở, không còn ba hàng mẫu.
 async function welcome(cookie) {
   assert.equal((await call('/tasks/next', { cookie })).data.error, 'welcome_required');
   assert.equal((await call('/welcome/done', { cookie })).status, 200);
@@ -642,6 +642,7 @@ async function phaseD() {
   assert.equal(me.data.user.status, 'trial'); ok('giai đoạn D: tự đăng ký thì chờ làm quen');
   await welcome(a.cookie);
   assert.equal((await call('/welcome/done', { cookie: a.cookie })).status, 200);   // báo lại không sao
+  assert.equal((await call('/me', { method: 'GET', cookie: a.cookie })).data.user.newcomer, true);   // trang mở sẵn "Cách làm" cho người mới
   assert.equal((await call('/quiz/start', { cookie: a.cookie })).data.error, 'admin_only');   // đường bài thử đã bỏ
   ok('làm quen xong là vào việc; không còn bài thử');
 

@@ -205,7 +205,7 @@
 
   // ================= Người góp: khung nhỏ ngay tại chữ =================
   let pop = null, selBtn = null;
-  const canGop = () => { const me = H().me(), cur = H().current(); return !!(me && me.status === 'active' && !me.gop_paused && cur && !cur.practice); };
+  const canGop = () => { const me = H().me(), cur = H().current(); return !!(me && me.status === 'active' && !me.gop_paused && cur); };
 
   function closePop() { if (pop) pop.remove(); pop = null; document.querySelectorAll('#t-c3 .td-on').forEach((x) => x.classList.remove('td-on')); }
   function hideSelBtn() { if (selBtn) selBtn.remove(); selBtn = null; }

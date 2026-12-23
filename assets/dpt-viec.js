@@ -115,7 +115,7 @@
     $('v-work').parentNode.insertBefore(s, $('v-work').nextSibling);
     const head = document.querySelector('#v-work .tnv-head');
     const b = mk('button', 'btn btn-2 btn-s'); b.type = 'button'; b.id = 'hv-open'; b.addEventListener('click', () => open());
-    head.insertBefore(b, head.querySelector('#practice-again'));
+    head.append(b);
   }
   function setOn(on) { document.body.classList.toggle('hv-on', on); $('v-hist').hidden = !on; if (on) window.scrollTo(0, 0); }
   function open() { mode = 'list'; setOn(true); load(); }

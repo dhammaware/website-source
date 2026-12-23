@@ -254,7 +254,7 @@ async function currentUser(request, env, now) {
 }
 
 function publicMe(me, phase) {
-  return { id: me.id, name: me.display_name, role: me.role, status: me.status,
+  return { id: me.id, name: me.display_name, role: me.role, status: me.status, newcomer: !!me.newcomer,
     can_invite: !!me.can_invite && !me.newcomer && canInvite(me.role, phase), can_review: canReview(me.role, me.newcomer),
     can_dict: canReviewDict(me), gop_paused: !!me.gop_tam_dung };
 }
@@ -289,10 +289,10 @@ async function sendLoginLink(env, volunteerId, email, now) {
   const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
   const subject = start ? 'DhammaPāṭha: vào làm quen / getting started' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
   const vi = start
-    ? ['Xin quý vị bấm liên kết dưới đây để vào làm quen ba hàng mẫu.', 'Phần làm quen không chấm điểm; xong là đến hàng kinh thật.']
+    ? ['Xin quý vị bấm liên kết dưới đây để vào làm quen ngay trên hàng kinh thật.', 'Không chấm điểm; mỗi hàng gửi đi đều có người kiểm xem lại.']
     : ['Xin quý vị bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
   const en = start
-    ? 'Open the link to try three practice rows. Nothing is scored, and real sutta rows come next.'
+    ? 'Open the link to start on real sutta rows. Nothing is scored, and a reviewer looks over each row you send.'
     : 'Open the link to sign in and continue.';
   const text = [
     ...vi, '', link, '',
@@ -327,8 +327,8 @@ async function sendStartLink(env, email, name, now) {
   }
   const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
   const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
-  const vi = ['Xin quý vị bấm liên kết dưới đây để chọn tên hiển thị và làm quen ba hàng mẫu.', 'Phần làm quen không chấm điểm; xong là đến hàng kinh thật.'];
-  const en = 'Open the link to choose a display name and try three practice rows. Nothing is scored, and real sutta rows come next.';
+  const vi = ['Xin quý vị bấm liên kết dưới đây để chọn tên hiển thị và làm quen ngay trên hàng kinh thật.', 'Không chấm điểm; mỗi hàng gửi đi đều có người kiểm xem lại.'];
+  const en = 'Open the link to choose a display name and start on real sutta rows. Nothing is scored, and a reviewer looks over each row you send.';
   const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '', '---', '', en, '', link, '',
     'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
   const html = mailHtml({
@@ -606,7 +606,7 @@ async function listInvites(env, me, now) {
 }
 
 // ---------- Làm quen (thay bài thử, Sư chốt 13/12/2026) ----------
-// Ba hàng làm quen nằm ngay trên trang và không gửi gì về máy chủ; trang chỉ báo đã xong. Không có đậu rớt: chất lượng
+// Ba hàng mẫu đã bỏ (23/12/2026): trang tự gọi đường này cho tài khoản cũ còn 'trial', người dùng không phải làm gì. Không có đậu rớt: chất lượng
 // giữ ở đầu ra (mọi hàng đều có người kiểm; người mới tối đa 10 hàng chờ; xem rules.js).
 async function welcomeDone(env, me, now) {
   if (me.status === 'active') return json({ ok: true });

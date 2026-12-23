@@ -27,7 +27,7 @@ async function open(path, width, init = {}) {
   await p.addStyleTag({ content: '.tnv-demo,[id^="pk-"],.pk-card{display:none!important}header.top{position:static!important}*{caret-color:transparent!important;animation:none!important;transition:none!important}' });
   return p;
 }
-const work = (who, w, done = true) => open('/dpt/contribute/?thu&xem=' + who, w, done ? { 'dpt-practice': 'done' } : {});
+const work = (who, w) => open('/dpt/contribute/?thu&xem=' + who, w);
 async function shot(p, sel, name, from) {
   const l = p.locator(sel).first(), r = await l.boundingBox(), y0 = await p.evaluate(() => scrollY);
   const clip = { x: r.x, y: r.y + y0, width: r.width, height: r.height };
@@ -44,11 +44,6 @@ const jobs = {
   async entry() {
     const p = await work('khach', 380); await shot(p, '#v-login', '01-tham-gia');
     const q = await open('/dpt/contribute/?thu&xem=khach&buoc=ten#s=xem-thu', 380); await shot(q, '#v-name', '02-dang-ky');
-  },
-  async practice() {
-    const p = await work('thu', 800, false); await shot(p, '#task', '04-practice-row');
-    await p.click('#t-agree'); await p.click('#t-send'); await p.waitForTimeout(500); await shot(p, '#task', '05-hang-tap');
-    await p.click('#t-agree'); await p.waitForTimeout(200); await shot(p, '#task', '06-nhan-xet');
   },
   async task() {
     const p = await work('tnv', 800); await shot(p, '#cur', '07-bai-dang-lam'); await shot(p, '#task', '08-ba-cot');

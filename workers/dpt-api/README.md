@@ -78,7 +78,7 @@ Biến `PHASE` trong `wrangler.jsonc`:
 - `A`: nội bộ.
 - `B`: Sư mời.
 - `C`: người kiểm duyệt mời tiếp.
-- `D`: mở tự đăng ký (làm quen 3 hàng rồi vào việc; 10 hàng thật đầu được xem kỹ).
+- `D`: mở tự đăng ký (làm quen ngay trên hàng thật; 10 hàng đầu được xem kỹ).
 
 Ở A và B, chỉ Quản trị tạo được lời mời. Đổi giai đoạn bằng một commit, theo cổng số liệu trong kế hoạch.
 

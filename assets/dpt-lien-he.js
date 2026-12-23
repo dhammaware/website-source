@@ -16,7 +16,7 @@
       okH: 'Đã gửi.', okP: 'Lời nhắn đã được chuyển tới DhammaWare; thư trả lời, nếu có, sẽ về email ấy. Muốn tham gia rà soát, xin mời vào trang “Việc của quý vị”.',
       demo: 'Bản xem thử: không gửi đi đâu.', info: 'Hướng dẫn',
       tips: {
-        join: 'Mở trang “Việc của quý vị”: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Người mới làm quen ba hàng mẫu rồi rà hàng thật.',
+        join: 'Mở trang “Việc của quý vị”: đăng nhập bằng Google, Yahoo, Facebook hoặc liên kết gửi qua email, không mật khẩu. Người mới làm quen ngay trên hàng kinh thật.',
         ask: 'Mở khung hỏi ngay trên trang này, không mở ứng dụng thư. Thư chuyển tới contact@dhammaware.org; không có thư tự động nào gửi lại.',
         name: 'Tên sẽ hiện cạnh những chỗ sửa được chấp nhận. Dùng pháp danh hoặc biệt danh, 2 đến 40 chữ. Không dùng email, số điện thoại hay đường dẫn.',
         email: 'Thư trả lời được gửi về địa chỉ này. Email không công khai.',
@@ -40,7 +40,7 @@
       okH: 'Sent.', okP: 'Your note has been passed on to DhammaWare; any reply will go to that email. To take part in the review, you are welcome to open the “Your reviews” page.',
       demo: 'Preview build: nothing is sent.', info: 'Help',
       tips: {
-        join: 'Opens the “Your reviews” page: sign in with Google, Yahoo, Facebook or an email link, no password. If you are new, three sample rows come first, then real rows.',
+        join: 'Opens the “Your reviews” page: sign in with Google, Yahoo, Facebook or an email link, no password. If you are new, you start right on real sutta rows.',
         ask: 'Opens a form right on this page, no mail app. The message goes to contact@dhammaware.org; no automatic message is sent back.',
         name: 'Shown next to your accepted corrections. Use a Dhamma name or nickname, 2 to 40 characters. No email, phone number or link.',
         email: 'The reply is sent to this address. The email is never public.',
