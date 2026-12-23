@@ -1830,7 +1830,7 @@ function legalParts(){
 }
 function vLegal(){
   return `
-  <section class="terms">
+  <section class="terms legal">
     <h1>${esc(t.legalT)}</h1>
     <div class="legal-meta"><p>${esc(t.legalScope)}</p><p>${esc(t.legalFrom)}</p></div>
     ${legalParts().join("")}
