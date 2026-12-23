@@ -632,3 +632,16 @@ h3.sh{margin-top:22px}
 .terms .tk-feature h2{margin:6px 0 10px;font-size:1.3rem;line-height:1.35}
 .terms .tk-feature .tk-sub{display:block;margin-top:2px;font-size:.95rem;font-weight:500;color:var(--muted)}
 .terms .tk-feature .tk-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
+
+/* ===== Viền sáng ngã tư của lưới thẻ + phản hồi chạm (Sư duyệt 23/12/2026; mã ở assets/edge-glow.js) ===== */
+html{--edge:#7A5236}
+@media (prefers-color-scheme:dark){html:not([data-mode]){--edge:#D9C49A}}
+html[data-skin="dark"][data-skin]{--edge:#D9C49A}
+html[data-skin="oled"][data-skin]{--edge:#8FBFF5}
+html[data-skin="dusk"][data-skin]{--edge:#B9C6F5}
+html[data-skin="mangosteen"][data-skin]{--edge:#E3C3D6}
+html[data-skin="classic"][data-skin]{--edge:#7A5236}
+.grid>.card{position:relative;transition:transform .12s}
+.grid>.card::after{content:"";position:absolute;inset:-1px;border:1px solid var(--edge);border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;-webkit-mask-image:radial-gradient(circle 90px at var(--mx,-200px) var(--my,-200px),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:radial-gradient(circle 90px at var(--mx,-200px) var(--my,-200px),#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
+.glow-on>.card::after{opacity:1}
+.grid>a.card:active{transform:scale(.985);background:var(--soft)}

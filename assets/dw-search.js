@@ -6,7 +6,7 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261223d", box, inp, list, stat, help, ready = false;
+  var V = "20261223g", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
   function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
   var S = {
@@ -208,6 +208,7 @@
     box.querySelector(".dws-extx").textContent = tn.exact; box.querySelector(".dws-i").setAttribute("aria-label", tn.tipLabel);
   }
   function open(q) {
+    if (inl && inl.wrap.isConnected && !inl.wrap.closest('[hidden]') && inl.input.offsetParent) { useInline(); if (typeof q === 'string') inl.input.value = q; inl.input.focus(); inl.input.select(); if (inl.input.value.trim().length >= 2) { inl.pop.hidden = false; inlFit(); run(); } return; }
     if (!ready) build(); lastFocus = document.activeElement; paint(); box.hidden = false; document.documentElement.classList.add("dws-lock");
     if (typeof q === "string") inp.value = q; inp.focus(); inp.select(); if (inp.value.trim().length >= 2) run(); else { list.textContent = ""; stat.textContent = t().hint; }
   }
@@ -270,6 +271,52 @@
   var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/dw-search.css?v=" + V;
   function reveal() { guard.remove(); }
   l.onload = l.onerror = reveal; setTimeout(reveal, 5000); document.head.appendChild(l);
+
+  // Ô tìm gõ tại chỗ ở Trang chủ (Sư duyệt 23/12/2026): dùng chung lõi run() ở trên, chỉ đổi nơi vẽ kết quả.
+  // Khung kết quả nằm tuyệt đối dưới mép ô nên không đẩy nội dung xuống; chỉ mở khi bắt đầu gõ. Esc đóng và giữ chữ.
+  var inl = null;
+  function useInline() { if (!inl) return; inp = inl.input; list = inl.list; stat = inl.stat; }
+  function inlClose() { if (inl) { inl.pop.hidden = true; inl.input.setAttribute("aria-expanded", "false"); seq++; } }
+  function inlFit() {
+    if (!inl || inl.pop.hidden) return;
+    var vv = window.visualViewport, vh = vv ? vv.height : innerHeight, top = inl.input.getBoundingClientRect().bottom - (vv ? -vv.offsetTop : 0);
+    inl.pop.style.maxHeight = Math.max(160, Math.min(vh - top - 16, 520)) + "px";   // chừa chỗ cho bàn phím ảo
+  }
+  function mountInline() {
+    var hs = document.querySelector(".hsearch"), btn = hs && hs.querySelector("button[data-dw-search]");
+    if (!btn || hs.querySelector(".dws-in")) return;
+    var tn = t(), w = el("div", "dws-in"), ns = "http://www.w3.org/2000/svg", ic = document.createElementNS(ns, "svg");
+    ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("class", "dws-in-ic"); ic.setAttribute("width", "20"); ic.setAttribute("height", "20"); ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+    var i = el("input"); i.type = "search"; i.autocomplete = "off"; i.spellcheck = false; i.placeholder = btn.textContent.trim(); i.setAttribute("aria-label", tn.btn); i.setAttribute("role", "combobox"); i.setAttribute("aria-expanded", "false");
+    var k = el("kbd", "dws-in-k", "/"); k.setAttribute("aria-hidden", "true");
+    var pop = el("div", "dws-pop"); pop.hidden = true;
+    var st = el("p", "dws-stat"); st.setAttribute("aria-live", "polite"); var ls = el("div", "dws-list"); ls.setAttribute("role", "listbox");
+    pop.appendChild(st); pop.appendChild(ls); w.appendChild(ic); w.appendChild(i); w.appendChild(k); w.appendChild(pop);
+    inl = { input: i, list: ls, stat: st, pop: pop, wrap: w };
+    btn.replaceWith(w);
+    i.addEventListener("input", function () {
+      useInline(); clearTimeout(timer);
+      if (!i.value.trim()) { inlClose(); return; }
+      pop.hidden = false; i.setAttribute("aria-expanded", "true"); inlFit(); timer = setTimeout(function () { useInline(); run(); }, 180);
+    });
+    i.addEventListener("focus", function () { useInline(); if (i.value.trim().length >= 2 && pop.hidden) { pop.hidden = false; i.setAttribute("aria-expanded", "true"); inlFit(); run(); } });
+    i.addEventListener("keydown", function (e) {
+      useInline();
+      if (e.key === "Escape") { if (!pop.hidden) { e.preventDefault(); e.stopPropagation(); inlClose(); } }   // đóng khung, giữ chữ đã gõ
+      else if (e.key === "ArrowDown") { e.preventDefault(); setSel(sel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setSel(sel - 1); }
+      else if (e.key === "Enter") { var it = items(); if (it[sel]) { e.preventDefault(); it[sel].click(); } }
+    });
+    ls.addEventListener("click", function () { setTimeout(inlClose, 0); });
+    document.addEventListener("pointerdown", function (e) { if (inl && inl.wrap.isConnected && !inl.wrap.contains(e.target)) inlClose(); });
+    window.addEventListener("resize", inlFit); if (window.visualViewport) window.visualViewport.addEventListener("resize", inlFit);
+  }
+  // Trang chủ do app.js vẽ lại khi đổi ngôn ngữ; theo dõi vùng nội dung để gắn lại ô tìm
+  function watchHome() {
+    var app = document.getElementById("app"); if (!app) return;
+    mountInline(); new MutationObserver(function () { if (!app.querySelector(".dws-in")) { inl = null; mountInline(); } }).observe(app, { childList: true, subtree: true });
+  }
   window.dwSearch = { open: open, close: close };
-  if (document.readyState !== "loading") bind(); else document.addEventListener("DOMContentLoaded", bind);
+  if (document.readyState !== "loading") { bind(); watchHome(); } else document.addEventListener("DOMContentLoaded", function () { bind(); watchHome(); });
 })();
