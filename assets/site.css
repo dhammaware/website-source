@@ -626,12 +626,6 @@ h3.sh{margin-top:22px}
 .sw-back{margin-top:26px}
 
 /* Khung giới thiệu Tàng kinh các trong trang Chính sách (viền mảnh, nền phụ; logo bấm được) */
-.terms .tk-feature{margin:8px 0 28px;padding:18px 18px 12px;border:1px solid var(--line);border-radius:8px;background:var(--canvas)}
-.terms .tk-feature .tk-logo{display:inline-block;max-width:100%;margin-bottom:6px}
-.terms .tk-feature .tk-logo img{max-width:100%;height:auto}
-.terms .tk-feature h2{margin:6px 0 10px;font-size:1.3rem;line-height:1.35}
-.terms .tk-feature .tk-sub{display:block;margin-top:2px;font-size:.95rem;font-weight:500;color:var(--muted)}
-.terms .tk-feature .tk-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
 
 /* ===== Viền sáng ngã tư của lưới thẻ + phản hồi chạm (Sư duyệt 23/12/2026; mã ở assets/edge-glow.js) ===== */
 html{--edge:#7A5236}
