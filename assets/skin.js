@@ -150,7 +150,7 @@
       if (box && box.parentNode) box.parentNode.insertBefore(b, box); else host.appendChild(b);
     }
     b.setAttribute("data-dw-search", "");
-    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261223d"; document.head.appendChild(sc); }
+    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261223g"; document.head.appendChild(sc); }
   }
   function init() { build(); searchBtn(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
