@@ -32,7 +32,9 @@
         tip.style.display = "none";
         return tip.querySelector(':scope > [lang="' + (en ? "en" : "vi") + '"]') || tip;
       }]);
-    var s = document.createElement("script"); s.src = "/assets/info-tip.js"; document.head.appendChild(s);
+    // Lời giải kiểu cũ hiện ngay trong dòng (đẩy chữ bên dưới) chỉ còn cho trang tắt JavaScript; ở đây khoá hẳn, trừ khi không tải được info-tip.js
+    var old = document.createElement("style"); old.textContent = ".sd-tip,.dpt-tip{display:none!important}"; document.head.appendChild(old);
+    var s = document.createElement("script"); s.src = "/assets/info-tip.js"; s.onerror = function () { old.remove(); }; document.head.appendChild(s);
   } catch (e) {}
 })();
 /* Chân trang dùng chung (Bước 1B, 14/12/2026): thay nội dung footer.foot tĩnh bằng chân trang chung; HTML tĩnh là dự phòng khi tắt JavaScript. */
