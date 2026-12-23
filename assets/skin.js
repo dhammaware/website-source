@@ -5,7 +5,7 @@
    Đặt đầu <head>, chạy đồng bộ để trang không nháy màu. Tự động = theo hệ thống (không đặt gì). */
 (function () {
   try {
-    var s = localStorage.getItem("dw-skin"), m = { light: "light", dark: "dark", mangosteen: "dark", classic: "light" };
+    var s = localStorage.getItem("dw-skin"), m = { light: "light", dark: "dark", oled: "dark", dusk: "dark", mangosteen: "dark", classic: "light" };
     if (s && m[s]) { var r = document.documentElement; r.setAttribute("data-skin", s); r.setAttribute("data-mode", m[s]); }
   } catch (e) {}
 })();
@@ -30,11 +30,11 @@
    Dùng chung khoá dw-zoom, dw-font, dw-skin với trang chủ; trang chủ có nút riêng trong app.js. */
 (function () {
   if (location.pathname === "/") return;
-  var Z = [1, 1.12, 1.25, 1.4], SK = ["auto", "light", "dark", "mangosteen", "classic"], DARK = { light: "light", dark: "dark", mangosteen: "dark", classic: "light" };
-  var SW = { auto: "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", light: "#F8F4EE", dark: "#1A1A1B", mangosteen: "#4B1E3F", classic: "#E3CF9F" };
+  var Z = [1, 1.12, 1.25, 1.4], SK = ["auto", "light", "dark", "oled", "dusk", "mangosteen", "classic"], DARK = { light: "light", dark: "dark", oled: "dark", dusk: "dark", mangosteen: "dark", classic: "light" };
+  var SW = { auto: "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", light: "#F8F4EE", dark: "#1A1A1B", oled: "#000000", dusk: "#1A1C30", mangosteen: "#4B1E3F", classic: "#E3CF9F" };
   var T = {
-    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "Măng cụt", "Cổ kính"], read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hd: "Ẩn dấu nghi lỗi khi đọc", hh: "Chỉ ẩn gạch sóng ở thẻ Chỉ Việt và Pāli – Việt; thẻ Rà soát vẫn hiện đủ. Máy này nhớ lựa chọn của quý vị.", hs: "Chọn màu nền. Máy này nhớ lựa chọn của quý vị.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của quý vị." },
-    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "Mangosteen", "Classic"], read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hd: "Hide doubt marks while reading", hh: "Only hides the wavy lines in the Vietnamese and Pāli – Vietnamese tabs; the Review tab still shows everything. This device remembers your choice.", hs: "Choose the colours. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
+    vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "OLED", "Chạng vạng", "Măng cụt", "Cổ kính"], si: "Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt của quý vị.", sl: "Giải thích các giao diện", read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hd: "Ẩn dấu nghi lỗi khi đọc", hh: "Chỉ ẩn gạch sóng ở thẻ Chỉ Việt và Pāli – Việt; thẻ Rà soát vẫn hiện đủ. Máy này nhớ lựa chọn của quý vị.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn của quý vị." },
+    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "OLED", "Dusk", "Mangosteen", "Classic"], si: "Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", sl: "About these appearances", read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hd: "Hide doubt marks while reading", hh: "Only hides the wavy lines in the Vietnamese and Pāli – Vietnamese tabs; the Review tab still shows everything. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
   };
   function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -45,7 +45,9 @@
     ".dwv>button{width:36px;height:36px;display:inline-flex;gap:3px;align-items:center;justify-content:center;border:1px solid var(--line,#8886);border-radius:8px;background:transparent;color:var(--muted,inherit);cursor:pointer;padding:0;font:600 17px Georgia,serif}.dwv>button small{font:400 12px system-ui}.dwv svg{width:20px;height:20px}" +
     ".dwv-m{position:absolute;right:0;top:46px;width:230px;max-width:90vw;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#8886);border-radius:10px;padding:8px;z-index:30;box-shadow:0 8px 24px #0003;font:400 14px/1.4 system-ui}.dwv-m[hidden]{display:none}" +
     ".dwv-m p{margin:4px 6px 6px;font-weight:600}.dwv-m p.h{font-weight:400;font-size:12px;opacity:.75}.dwv-m button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;font:inherit;padding:7px 8px;border-radius:6px;cursor:pointer;text-align:left}" +
-    ".dwv-m button[aria-pressed=true]{background:var(--soft,#8883);font-weight:600}.dwv-m i{width:16px;height:16px;border-radius:50%;border:1px solid #8888;flex:none}.dwv-s{display:flex;align-items:center;gap:4px}.dwv-s button{justify-content:center;width:56px;border:1px solid var(--line,#8886)}.dwv-s span{flex:1;text-align:center}.dwv-s button:disabled{opacity:.35}";
+    ".dwv-m button[aria-pressed=true]{background:var(--soft,#8883);font-weight:600}.dwv-m i{width:16px;height:16px;border-radius:50%;border:1px solid #8888;flex:none}.dwv-s{display:flex;align-items:center;gap:4px}.dwv-s button{justify-content:center;width:56px;border:1px solid var(--line,#8886)}.dwv-s span{flex:1;text-align:center}.dwv-s button:disabled{opacity:.35}" +
+    ".dwv-m .dwv-h{display:flex;align-items:center;gap:8px;margin:4px 6px 6px}.dwv-m .dwv-h p{margin:0}.dwv-m .dwv-h button{width:22px;height:22px;flex:none;justify-content:center;padding:0;border:1px solid var(--muted,#888);border-radius:50%;color:var(--muted,inherit);font:italic 600 12px/1 Georgia,serif}.dwv-m .dwv-h button:hover,.dwv-m .dwv-h button:focus-visible,.dwv-m .dwv-h button.on{color:var(--brand,inherit);border-color:var(--brand,#888)}" +
+    ".dwv-m .dwv-t{display:none;position:absolute;left:8px;right:8px;top:38px;z-index:1;padding:9px 11px;border:1px solid var(--line,#8886);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#111);box-shadow:0 6px 18px #0004;font-size:13px;line-height:1.5}.dwv-h button:hover~.dwv-t,.dwv-h button:focus-visible~.dwv-t,.dwv-h button.on~.dwv-t{display:block}";
   function apply() {
     var r = document.documentElement;
     if (skin === "auto") { r.removeAttribute("data-skin"); r.removeAttribute("data-mode"); } else { r.setAttribute("data-skin", skin); r.setAttribute("data-mode", DARK[skin]); }
@@ -70,7 +72,8 @@
       var n = document.createElementNS(NS, s[0]); for (var k in s[1]) n.setAttribute(k, s[1][k]); svg.appendChild(n);
     });
     sb.appendChild(svg);
-    function L() { return T[document.documentElement.lang === "en" ? "en" : "vi"]; }
+    // Trang kinh giữ lang="vi" (lời kinh là tiếng Việt) và ghi ngôn ngữ giao diện ở data-ui, nên xét cả hai; đổi ngôn ngữ thì viết lại bảng
+    function L() { var r = document.documentElement; return T[r.lang === "en" || r.getAttribute("data-ui") === "en" ? "en" : "vi"]; }
     function item(menu, label, on, fn, sw) {
       var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(on));
       if (sw) { var i = el("i"); i.style.background = sw; b.appendChild(i); }
@@ -79,9 +82,13 @@
     function paint() {
       var C = L();
       rb.title = C.read; rb.setAttribute("aria-label", C.read); sb.title = C.skin; sb.setAttribute("aria-label", C.skin);
-      sm.textContent = ""; sm.appendChild(el("p", null, C.skin));
+      sm.textContent = "";
+      // Nút (i) cạnh nhãn (Sư duyệt 23/12/2026): rê chuột hiện, bấm thì ghim; lời giải nổi trên danh sách nên các dòng không nhảy chỗ
+      var hd = el("div", "dwv-h"), ib = el("button", null, "i"), tip = el("span", "dwv-t", C.si);
+      ib.type = "button"; ib.setAttribute("aria-label", C.sl); ib.setAttribute("aria-expanded", "false"); ib.setAttribute("aria-describedby", "dwv-skin-tip"); tip.id = "dwv-skin-tip"; tip.setAttribute("role", "tooltip");
+      ib.addEventListener("click", function (ev) { ev.stopPropagation(); ib.setAttribute("aria-expanded", String(ib.classList.toggle("on"))); });
+      hd.appendChild(el("p", null, C.skin)); hd.appendChild(ib); hd.appendChild(tip); sm.appendChild(hd);
       SK.forEach(function (k, i) { item(sm, C.skins[i], k === skin, function () { skin = k; put("dw-skin", k); }, SW[k]); });
-      sm.appendChild(el("p", "h", C.hs));
       rm.textContent = ""; rm.appendChild(el("p", null, C.size));
       var row = el("div", "dwv-s");
       var less = item(row, "A−", false, function () { zi = Math.max(0, zi - 1); put("dw-zoom", zi); }); row.appendChild(el("span", null, C.sizes[zi]));
@@ -99,8 +106,10 @@
     sb.addEventListener("click", function (ev) { ev.stopPropagation(); open(sm); });
     document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) rm.hidden = sm.hidden = true; });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") rm.hidden = sm.hidden = true; });
+    sm.addEventListener("click", function (ev) { var o = sm.querySelector(".dwv-h .on"); if (o && ev.target !== o) { o.classList.remove("on"); o.setAttribute("aria-expanded", "false"); } });
     [rb, sb, rm, sm].forEach(function (x) { box.appendChild(x); });
     var tools = host.querySelector(".tools"); if (tools) tools.appendChild(box); else host.appendChild(box); paint();
+    if (window.MutationObserver) new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-ui"] });
   }
   // Nút Tìm kiếm trên mọi trang tĩnh (Sư dặn 06/12/2026: "Bất cứ tab nào cũng cho phép tìm kiếm"). Chỉ thêm nút ở đầu trang
   // và nạp hộp tìm; KHÔNG sửa nội dung trang. Trang kinh đã có nút "đang phát triển" thì bật nút ấy lên.
@@ -124,7 +133,7 @@
       if (box && box.parentNode) box.parentNode.insertBefore(b, box); else host.appendChild(b);
     }
     b.setAttribute("data-dw-search", "");
-    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261212w"; document.head.appendChild(sc); }
+    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261223a"; document.head.appendChild(sc); }
   }
   function init() { build(); searchBtn(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
