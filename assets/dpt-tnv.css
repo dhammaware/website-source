@@ -118,7 +118,7 @@ main.tnv{padding:24px 20px 48px}
   .tnv-act .btn{flex:1}
 }
 
-/* Hướng dẫn người mới: hàng tập (B) + chú thích thu gọn (C), Sư chọn 02/12/2026 */
+/* Khung "Cách làm": chú thích thu gọn, Sư chọn 02/12/2026 */
 .tnv-guide{background:var(--bg);border-color:var(--line);padding:0}
 .tnv-guide>summary{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;cursor:pointer;padding:12px 18px;font:600 .95rem var(--ui);list-style:none}
 .tnv-guide>summary::-webkit-details-marker{display:none}
@@ -126,18 +126,6 @@ main.tnv{padding:24px 20px 48px}
 .tnv-guide[open]>summary::before{transform:rotate(45deg)}
 .tnv-guide>summary .tnv-small{font-weight:400;margin:0}
 .tnv-guide>.tnv-steps,.tnv-guide>p{margin:0 18px 14px}
-.tnv-practice{border:1px dashed var(--mauve);background:var(--soft);border-radius:8px;padding:12px 16px;margin:0 0 12px;font:400 .88rem/1.5 var(--ui)}
-.tnv-practice-h b{color:var(--mauve)}
-.tnv-practice-h span{color:var(--muted)}
-.tnv-pr-steps{display:flex;gap:6px;list-style:none;margin:10px 0 8px;padding:0}
-.tnv-pr-steps li{flex:1;text-align:center;font-size:.8rem;padding:4px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
-.tnv-pr-steps li.on{border-color:var(--mauve);color:var(--mauve);font-weight:600}
-.tnv-pr-steps li.done{color:var(--ok)}
-.tnv-practice>p{margin:0;color:var(--ink);font-weight:500}
-.tnv-fb{border-radius:8px;padding:10px 14px;margin:12px 0 0;font:400 .92rem/1.5 var(--ui)}
-.tnv-fb.ok{background:var(--ok-bg);color:var(--ink);border:1px solid var(--ok)}
-.tnv-fb.no{background:var(--warn-bg);color:var(--ink);border:1px solid var(--warn)}
-@media (max-width:640px){.tnv-pr-steps{flex-direction:column}}
 /* Điện thoại hẹp: đầu trang không tràn khi đã đăng nhập (nút Mục lục chỉ còn mũi tên; logo giữ nguyên) */
 @media (max-width:420px){.top .homebtn [data-t="back"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.top .tnv-link{padding:6px 4px}}
 /* Ba cột (Sư dặn 02/12/2026): cột 1 Pāli đối chiếu, cột 2 bản dịch gốc, cột 3 bản máy đã rà soát (việc của người góp sức) */
@@ -222,7 +210,6 @@ main.tnv{padding:24px 20px 48px}
 
 /* Bài thử rà soát (Sư duyệt mẫu 04/12/2026) */
 /* Hàng làm quen: viền chữ cần xem khi bấm nhầm */
-.tnv-text .tnv-w.hint{outline:2px solid var(--warn);outline-offset:2px;background:var(--warn-bg)}
 #v-work.waiting #cur-go{display:none}
 #task-wait{margin:0 0 14px}
 .tnv-newc{font:500 .8rem var(--ui);color:var(--muted);white-space:nowrap}

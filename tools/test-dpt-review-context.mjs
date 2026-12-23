@@ -33,8 +33,8 @@ for (const [vp, skin, lang] of [[{ width: 1000, height: 900 }, 'light', 'vi'], [
   await t.p.waitForSelector('#rev:not([hidden])', { timeout: 8000 });
   const d = t.p.locator('#rc-wrap');
   assert.equal(await d.evaluate((e) => e.open), false); assert.equal(await t.p.locator('#rc-body > *').count(), 0);
-  assert.equal(t.reqs.filter((x) => x === '/dpt/mn10/').length, 0, 'chưa mở thì chưa nạp trang kinh');
-  ok(`${vp.width}px ${skin} ${lang}: mặc định gập, chưa nạp gì`);
+  // Không đếm lượt nạp /dpt/mn10/ nữa: từ khi bỏ ba hàng mẫu, hàng việc của chính người xem cũng nạp trang ấy; #rc-body trống là đủ biết khung chưa dựng
+  ok(`${vp.width}px ${skin} ${lang}: mặc định gập, chưa dựng gì`);
   await d.locator('summary > span').click();
   await t.p.waitForSelector('#rc-body .tnv-nb-row.cur', { timeout: 6000 });
   const rows = await t.p.locator('#rc-body .tnv-nb-row').count();
@@ -49,5 +49,14 @@ for (const [vp, skin, lang] of [[{ width: 1000, height: 900 }, 'light', 'vi'], [
   if (shots) { await d.scrollIntoViewIfNeeded(); await t.p.screenshot({ path: `${shots}/rc-${vp.width}-${skin}-${lang}.png` }); }
   assert.deepEqual(t.errs, []);
   await t.p.close();
+}
+// Người mới (từ 23/12/2026): không còn hàng mẫu, vào là hàng thật, "Cách làm" mở sẵn; người đang làm thì thu gọn
+for (const [who, guide] of [['thu', true], ['tnv', false]]) {
+  const p = await b.newPage({ viewport: { width: 320, height: 700 } }), errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+  await p.route('https://t.test/**', (r) => { let x = new URL(r.request().url()).pathname; if (x.endsWith('/')) x += 'index.html'; const f = root + x.slice(1); if (x.startsWith('/api/') || !existsSync(f)) return r.fulfill({ status: 404, body: '{}' }); r.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: readFileSync(f) }); });
+  await p.goto('https://t.test/dpt/contribute/?thu&xem=' + who); await p.waitForSelector('#task:not([hidden])');
+  assert.equal(await p.locator('#guide').evaluate((e) => e.open), guide); assert.equal(await p.locator('#practice, #practice-again, #pr-fb').count(), 0);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.deepEqual(errs, []);
+  ok(`${who}: vào thẳng hàng thật, "Cách làm" ${guide ? 'mở sẵn' : 'thu gọn'}`); await p.close();
 }
 await b.close(); console.log('xong');
