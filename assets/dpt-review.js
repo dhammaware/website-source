@@ -32,7 +32,7 @@
         word: 'Máy nghi chữ này vì nó khác với chữ trong câu Pāli của hàng. Quý vị chọn chữ gợi ý, gõ chữ khác, hoặc giữ như cũ. Lời dịch không bị sửa ở đây; chỉ chữ nước ngoài này.',
         pali: 'Chữ tô vàng trong câu là chỗ máy cho là tương ứng. Máy không chắc thì không tô.',
         pick: 'Mỗi chữ gợi ý lấy từ chính câu Pāli của hàng; bên cạnh là dạng trong câu mà chữ ấy xuất phát. Máy không đoán chữ ngoài câu.',
-        type: 'Chỉ dùng khi máy chưa gợi ý đúng. Chữ gõ phải có trong câu Pāli của hàng và không quá xa chữ đang mở; máy kiểm ngay khi gõ. Hoa, thường tự theo bản dịch.',
+        type: 'Chỉ dùng khi máy chưa gợi ý đúng. Nên gõ thân từ, không kèm đuôi biến cách (câu Pāli có “sañcayo”, “sañcayaṁ” thì gõ “Sañcaya”). Chữ gõ phải có trong câu Pāli của hàng và không quá xa chữ đang mở; máy kiểm ngay khi gõ. Hoa, thường tự theo bản dịch.',
         use: 'Ghi chữ đã chọn cho chỗ này. Chưa gửi gì cho đến khi quý vị bấm “Lưu cho hàng này”.',
         keep: 'Quý vị thấy chữ này đã đúng. Chữ được giữ nguyên, và máy tính là quý vị đã xem chữ này.',
         why: 'Chọn một nhóm cho lý do đổi chữ. Chỉ người kiểm thấy, để tổng hợp; không công khai.',
@@ -70,7 +70,7 @@
         word: 'The machine doubts this word because it differs from the Pāli sentence of the row. Choose a suggestion, type another word, or keep it. The translation is not edited here; only this foreign word.',
         pali: 'The word in yellow is where the machine thinks it matches. If it is not sure, nothing is highlighted.',
         pick: 'Each suggestion comes from the Pāli sentence of this row; beside it is the form in the sentence it comes from. The machine does not guess words outside the sentence.',
-        type: 'Only when no suggestion is right. The typed word must be in the Pāli sentence of the row and not too far from the open word; the machine checks as you type. Capitals follow the translation.',
+        type: 'Only when no suggestion is right. The stem, without its case ending, is preferred (for “sañcayo”, “sañcayaṁ” type “Sañcaya”). The typed word must be in the Pāli sentence of the row and not too far from the open word; the machine checks as you type. Capitals follow the translation.',
         use: 'Records the chosen word for this place. Nothing is sent until you press “Save for this row”.',
         keep: 'You find this word already right. It stays as it is, and counts as looked at.',
         why: 'Pick one group for the reason. Only checkers see it, for totals; it is not public.',
@@ -160,7 +160,7 @@
 
     function render() {
       const w = words[st.sel], base = w.text, foreign = W.isForeign(base);
-      F.clearHighlight(o.pali); F.highlight(o.pali, base);
+      F.highlightFor(o.pali, words[st.sel].el);
       document.querySelectorAll('.fq-hit.cur').forEach((e) => e.classList.remove('cur')); anchor(st.sel).classList.add('cur');
       card.textContent = ''; card.setAttribute('aria-label', L.head(base));
       let pick = null, typed = null;

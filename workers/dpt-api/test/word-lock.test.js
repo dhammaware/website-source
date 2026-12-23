@@ -138,3 +138,19 @@ test('excerpt: chữ khớp là phần đầu của chữ ghép dài hơn giới
   const e2 = W.excerpt(q, W.matchesIn('Saṅghāṭi', q), 40);
   assert.ok(e2.text.startsWith(long) && e2.matches.length === 1);
 });
+
+// Sư báo 23/12/2026 (DN 2, 6.1–6.5): tên riêng trong bản dịch viết ở thân từ, không kèm đuôi -o, -aṁ của câu Pāli.
+const DN2_6 = 'ayaṁ, deva, sañcayo belaṭṭhaputto saṅghī ceva gaṇī ca. Taṁ devo sañcayaṁ belaṭṭhaputtaṁ payirupāsatu. Appeva nāma devassa sañcayaṁ belaṭṭhaputtaṁ payirupāsato cittaṁ pasīdeyyā”ti.';
+test('thân từ -aya: gợi ý "Sañcaya" thay cho "Sañcayo", "Sañcayaṁ"; tự gõ cũng được nhận, máy chủ nhận', () => {
+  assert.deepEqual(W.candidates('Sanjaya', DN2_6, true).map((c) => c.word), ['Sañcaya']);
+  assert.deepEqual(W.checkTyped('Sanjaya', 'sañcaya', DN2_6), { word: 'Sañcaya', code: null });
+  const r = W.checkProposal('Mong Đại vương đến chiêm bái Sanjaya này.', 'Mong Đại vương đến chiêm bái Sañcaya này.', DN2_6);
+  assert.equal(r.ok, true); assert.deepEqual(r.changes.map((c) => c.to), ['Sañcaya']);
+  assert.equal(W.matchesIn('Sañcaya', DN2_6).length, 3);
+});
+test('thân từ: vẫn nhận dạng có trong câu, vẫn chặn chữ không có trong Pāli của hàng', () => {
+  assert.equal(W.checkTyped('Sanjaya', 'Sañcayo', DN2_6).code, null);
+  assert.equal(W.checkTyped('Sanjaya', 'Sañjaya', DN2_6).code, 'word_no_evidence');
+  assert.deepEqual(W.candidates('nàya', 'ariyo cassa ñāyo paññāya sudiṭṭho hoti', true).map((c) => c.word), ['ñāya']);
+  assert.ok(!W.candidates('Kannà', 'tā kaññāyo passati', true).some((c) => c.word === 'Kaññāya'), 'giống cái -āyo không ra gốc -āya');
+});

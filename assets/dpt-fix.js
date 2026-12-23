@@ -51,8 +51,10 @@
     return out;
   }
   function paliTextOf(el) { return textNodes(el).map((n) => n.nodeValue).join(' '); }
+  function unmark(m) { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }
   function clearHighlight(el) {
-    el.querySelectorAll('mark.dpt-hl').forEach((m) => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    el.querySelectorAll('mark.dpt-hl').forEach(unmark);
+    el.querySelectorAll('.sg-only, .sg-at').forEach((x) => x.classList.remove('sg-only', 'sg-at'));
   }
   // Tô các chỗ trong cột Pāli `el` ứng với chữ `to`. Trả số chỗ đã tô (0 khi máy không chắc: không tô gì).
   function highlight(el, to) {
@@ -71,6 +73,42 @@
       }
     }
     return done;
+  }
+  // ---- Tô đúng chỗ khi một đoạn có nhiều chữ giống nhau (Sư báo 23/12/2026: ba chữ "Sanjaya" ở DN 2, 6.1–6.5) ----
+  // Chữ để tô: chính chữ ấy nếu có trong Pāli của hàng; chữ máy nghi viết sai thì dùng gợi ý của máy, chỉ khi có đúng một gợi ý,
+  // hoặc gợi ý đầu là cách viết khác của chính chữ ấy. Không chắc thì trả '' (không tô).
+  function targetOf(word, pali, marked) {
+    if (W.matchesIn(word, pali).length) return word;
+    const c = marked ? W.candidates(word, pali, true) : [];
+    return c.length === 1 || (c.length && W.isVariant(c[0].word, word)) ? c[0].word : '';
+  }
+  // Chữ `wordEl` là chữ thứ mấy trong số các chữ giống nó ở phần `scope`: { at (từ 0), total }.
+  function ordinal(scope, wordEl) {
+    const w = wordEl.textContent.trim(), num = scope.querySelector('.n'), r = document.createRange();
+    if (num) r.setStartAfter(num); else r.setStart(scope, 0);
+    const count = (s) => W.words(s).filter((x) => W.isVariant(x, w)).length;
+    r.setEndBefore(wordEl); const at = count(r.toString());
+    r.setEnd(scope, scope.childNodes.length);
+    return { at, total: count(r.toString()) };
+  }
+  // Tô trong cột Pāli `el` chỗ ứng với đúng chữ `wordEl` của bản dịch. Xét trong cùng nhóm câu (data-b) trước, không có thì xét cả hàng.
+  // Số chữ giống nhau hai bên bằng nhau thì ghép chữ thứ k với chỗ thứ k; không bằng thì không đoán: tô mọi chỗ của nhóm.
+  // Nhóm gồm nhiều câu mà chỉ còn một câu có chỗ tô thì nền sáng thu về câu ấy (.sg-at). Trả số chỗ đã tô.
+  function highlightFor(el, wordEl) {
+    clearHighlight(el);
+    const word = wordEl.textContent.trim(), to = targetOf(word, paliTextOf(el), wordEl.classList.contains('fq'));
+    if (!to || !highlight(el, to)) return 0;
+    const all = Array.from(el.querySelectorAll('mark.dpt-hl')), group = wordEl.closest('.s[data-b]');
+    const b = group && group.getAttribute('data-b'), inGroup = b ? all.filter((m) => { const s = m.closest('.s[data-b]'); return s && s.getAttribute('data-b') === b; }) : [];
+    let keep = inGroup.length ? inGroup : all;
+    const o = ordinal(inGroup.length ? group : wordEl.closest('.c3t') || wordEl.closest('.para') || wordEl.parentNode, wordEl);
+    if (o.total === keep.length && keep[o.at]) keep = [keep[o.at]];
+    all.forEach((m) => { if (!keep.includes(m)) unmark(m); });
+    if (inGroup.length) {
+      const s = keep[0].closest('.s'), sgs = new Set(keep.map((m) => m.closest('.sg')));
+      if (sgs.size === 1 && !sgs.has(null) && s.querySelectorAll('.sg').length > 1) { s.classList.add('sg-only'); [...sgs][0].classList.add('sg-at'); }
+    }
+    return keep.length;
   }
   // Đoạn trích câu Pāli ngắn (cho màn 320px) có chỗ khớp được tô; trả số chỗ tô.
   function excerptInto(el, pali, to, max) {
@@ -139,5 +177,5 @@
     _reset() { mem = null; },
   };
 
-  root.dptFix = { ownWord, doubtButton, highlight, clearHighlight, excerptInto, pendingDoubts, rowProposal, reasonChips, noteBox, sent };
+  root.dptFix = { ownWord, doubtButton, highlight, highlightFor, clearHighlight, excerptInto, pendingDoubts, rowProposal, reasonChips, noteBox, sent };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

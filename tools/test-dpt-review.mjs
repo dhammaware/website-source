@@ -189,5 +189,34 @@ const ph = await b.newContext({ viewport: { width: 320, height: 700 }, hasTouch:
 }
 await ph.close();
 
+// 11. Một đoạn nhiều chữ giống nhau (DN 2, 6.1–6.5, ba chữ "Sanjaya"): mỗi chữ chỉ tô đúng chỗ của nó ở cột 1, khi rê và khi mở khay
+for (const [open_, how] of [[false, 'rê chuột'], [true, 'mở khay']]) {
+  t = await open(open_ ? ME : { open: false }, { width: 1000, height: 900 }, () => localStorage.setItem('dpt-mode', 'rv'));
+  await t.p.waitForSelector(open_ ? '.para.c3 .fq-hit' : '.para.c3 .fq');
+  const row = t.p.locator('.para.c3').filter({ hasText: '6.1–6.5' }).first(), w = row.locator('.fq', { hasText: 'Sanjaya' });
+  assert.equal(await w.count(), 3);
+  const got = [];
+  for (let i = 0; i < 3; i++) {
+    await w.nth(i).scrollIntoViewIfNeeded(); await w.nth(i).hover();
+    if (open_) { await w.nth(i).click(); await t.p.waitForSelector('.dpp'); assert.deepEqual(await t.p.locator('.dpp-opt').allTextContents(), ['Sañcaya']); }
+    await t.p.waitForSelector('.para.pali mark.dpt-hl');
+    await t.p.waitForTimeout(250);   // chờ màu nền chuyển xong
+    got.push(await t.p.evaluate(() => [...document.querySelectorAll('.para.pali mark.dpt-hl')].map((m) => {
+      const sg = m.closest('.sg'), s = m.closest('.s'), lit = [...s.querySelectorAll('.sg')].filter((x) => getComputedStyle(x.classList.contains('sg-at') ? x : s).backgroundColor !== 'rgba(0, 0, 0, 0)');
+      return sg.dataset.id + ' ' + m.textContent + ' | sáng ' + lit.map((x) => x.dataset.id).join(',');
+    })));
+    if (shots) await t.p.screenshot({ path: `${shots}/dn2-${open_ ? 'khay' : 're'}-${i + 1}.png` });
+    if (open_) await t.p.keyboard.press('Escape');
+  }
+  assert.deepEqual(got, [['6.2 sañcayo | sáng 6.2'], ['6.3 sañcayaṁ | sáng 6.3'], ['6.4 sañcayaṁ | sáng 6.4']]);
+  if (open_) {
+    await w.nth(2).click(); await t.p.locator('.dpp-lnk').nth(1).click(); await t.p.locator('.dpp-own input').fill('Sañcaya');
+    assert.equal(await t.p.locator('.dpp-own .dpf-b').isEnabled(), true);
+  }
+  assert.deepEqual(t.errs, []);
+  ok('DN 2, 6.1–6.5 (' + how + '): ba chữ giống nhau, mỗi chữ sáng đúng câu 6.2, 6.3, 6.4' + (open_ ? '; gõ "Sañcaya" được nhận' : ''));
+  await t.p.close();
+}
+
 await b.close();
 console.log('xong');

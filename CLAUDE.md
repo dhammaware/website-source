@@ -223,6 +223,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 
 ## DhammaPāṭha: khoá câu cột 3 (Sư yêu cầu và xác nhận 05/12/2026)
 - Người rà không gõ cả câu. Chỉ chữ máy nghi (`.fq`) mở sẵn; chữ máy bỏ sót thì bấm vào chữ ấy. Chữ đề xuất là MỘT chữ, cách viết khác của chính chữ ấy (khoá so: bỏ dấu, bỏ h, gộp chữ lặp); có "Giữ như cũ". Gợi ý lấy từ cột 1 của chính hàng, đã bỏ đuôi biến cách; không chắc thì không gợi ý; không AI.
+- Tên riêng trong bản dịch viết ở THÂN TỪ (Sư dặn 23/12/2026): gợi ý là "Sañcaya", không phải "Sañcayo", "Sañcayaṁ"; tự gõ thân từ thì máy và máy chủ đều nhận. Một đoạn có nhiều chữ giống nhau thì cột 1 chỉ sáng chỗ ứng với đúng chữ đang xem (`highlightFor` ở `assets/dpt-fix.js`: chữ thứ k ghép chỗ thứ k khi hai bên bằng số; không bằng thì tô mọi chỗ của nhóm câu).
 - Câu lệch chỗ: không ô gõ, chỉ bấm số câu Pāli (hàng trước, này, sau; hàng liền kề không có câu Việt thì lấy thêm một hàng) hoặc "thiếu câu". Số câu đúng theo `span.sg[data-id]`, không tự đánh số.
 - Quy tắc dùng chung trang và máy chủ ở `assets/dpt-word.js` (Worker import tệp này); máy chủ kiểm lại mọi giới hạn. Cột mới `ghep_loi.vi_ids`, `pali_ids` (migration 0012).
 
