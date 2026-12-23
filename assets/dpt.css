@@ -594,6 +594,9 @@ html[data-hide-doubt] main.read>div[data-view=read] .para .fq,html[data-hide-dou
 main.read>div[data-view=rv] .para[lang=vi] .fq{text-decoration:none;cursor:auto;background:none;padding:0;margin:0}
 .st-sent .fq{text-decoration:none;cursor:auto}
 /* Chữ Pāli được tô khi rê chuột vào chữ máy sửa hoặc chữ máy nghi (dpt.js, dpt-fix.js) */
+/* Nhóm nhiều câu mà chữ đang xem chỉ ứng với một câu: nền sáng thu về đúng câu ấy (dpt-fix.js, highlightFor) */
+.para .s.hl.sg-only{background:none;box-shadow:none}
+.para .s.hl.sg-only .sg-at{background:var(--hl);box-shadow:0 0 0 2px var(--hl)}
 mark.dpt-hl{background:#FFC83D;color:#1F2328;box-shadow:0 0 0 2px #FFC83D;border-radius:3px;padding:0 2px;font-weight:600}   /* đậm hơn nền vàng nhạt của cả câu (.s.hl) để chữ tương ứng nổi ở mọi giao diện */
 
 /* Mục lục thu gọn sát mép (Sư duyệt mẫu 18/12/2026). Chỉ áp khi dpt.js gắn lớp .toc-rail; không có JavaScript thì mục lục vẫn xuống dưới như cũ. */

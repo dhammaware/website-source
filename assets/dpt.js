@@ -194,7 +194,7 @@
 
     // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
     // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
-    var RV = "20261223a", reviewLoad = null, reviewOn = false;
+    var RV = "20261223b", reviewLoad = null, reviewOn = false;
     function loadReview(cb) {
       if (window.dptReview) return cb();
       if (reviewLoad) { reviewLoad.push(cb); return; }
@@ -249,7 +249,7 @@
     }
     function hoverOn(w) {
       var p = paliOf(w); if (!p || !p.offsetParent) return;
-      loadCore(function () { if (hovPali && hovPali !== p) window.dptFix.clearHighlight(hovPali); hovPali = p; window.dptFix.highlight(p, (w.textContent || "").trim()); });
+      loadCore(function () { if (hovPali && hovPali !== p) window.dptFix.clearHighlight(hovPali); hovPali = p; window.dptFix.highlightFor(p, w); });
     }
     function hoverOff() {
       if (document.querySelector(".dpp")) return;   // khay sửa đang mở tự giữ phần tô của nó

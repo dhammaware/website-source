@@ -63,7 +63,7 @@
     ['anto', 'A'], ['antam', 'A'], ['antassa', 'A'], ['antanam', 'A'], ['antena', 'A']];
   const PRIMARY = INFL.findIndex((x) => x[0] === 'issa');   // từ đây là đuôi phụ
   const END = { a: 'a', A: 'ā', i: 'i', I: 'ī', u: 'u' };
-  function stemsOf(form, sec) {
+  function stemsOf(form, sec, wide) {
     const sk = bare(form), out = [];
     INFL.forEach(([e, cls0], idx) => {
       let cls = cls0;
@@ -71,13 +71,16 @@
       if (!sk.endsWith(e) || sk.length - e.length < 3) return;
       if (e === 'i' && form.endsWith('ī')) cls = 'I';
       if (e === 'a' && form.endsWith('ā')) out.push(form.slice(0, -1) + 'ā');
-      if (cls === 'a' && sk.slice(0, sk.length - e.length).endsWith('ay')) return;
+      // "-āyo", "-āyaṁ" thường là đuôi giống cái (kaññāyo ← kaññā), nên không gợi ý gốc "-āya"; "-ayo", "-ayaṁ" (a ngắn) thì gốc là "-aya"
+      // (sañcayo ← sañcaya). Người rà tự gõ (wide) thì nhận cả gốc "-āya"; chữ quá ngắn để là đuôi giống cái (ñāyo ← ñāya) cũng vậy.
+      const rest = sk.length - e.length;
+      if (cls === 'a' && !wide && rest >= 5 && /āy$/.test(form.slice(0, rest))) return;
       out.push(form.slice(0, form.length - e.length) + END[cls]);
     });
     return out;
   }
   // Gốc chữ của một dạng: đuôi chính trước; chỉ khi không ra gốc nào thì mới xét đuôi phụ.
-  const stemsAll = (form, wide) => { const a = stemsOf(form, false); return wide ? a.concat(stemsOf(form, true)) : a.length ? a : stemsOf(form, true); };
+  const stemsAll = (form, wide) => { const a = stemsOf(form, false, wide); return wide ? a.concat(stemsOf(form, true)) : a.some((x) => x !== form) ? a : a.concat(stemsOf(form, true)); };
   const marks = (w) => (w.toLowerCase().match(/[āīūṁṃṅñṇṭḍḷàìù]/g) || []).length;
   const same = (a, b) => a.toLowerCase().replace(/ṃ/g, 'ṁ') === b.toLowerCase().replace(/ṃ/g, 'ṁ');
   // → { word: gốc chữ, evidence: [dạng trong câu] } hoặc null khi không chắc.
@@ -150,7 +153,7 @@
         if (/[aāiīuū]$/.test(q) && f[n] !== 'h' && !/^[aāiīuūeo]/.test(f.slice(n))) add(q, f);
       }
     }
-    pool.forms = new Set(forms);
+    pool.forms = new Set(forms.concat(bases));
     return pool;
   }
   const maxDist = (bw) => bw.length <= 5 ? 1 : 2;
@@ -166,13 +169,15 @@
       if (marks(c) < marks(w)) continue;                                    // không bỏ bớt dấu đang có
       if (Math.abs(letters(c).length - bw.length) > 1) continue;           // không cắt cụt hay kéo dài quá một chữ
       const d = lev(bw, letters(c));
+      if (d > 1 && /aya$/.test(c) && !pool.forms.has(c)) continue;        // "samayaṁ", "samaye" có ở khắp nơi: không gợi "Samaya" cho "Sanjaya"
       if (d <= maxDist(bw) || key(c) === key(w)) out.push({ word: applyCase(w, c), evidence: [...ev].slice(0, 3), d, n: ev.size });
     }
     // Dạng đã chia đuôi (kimbilo) bị bỏ khi đã có gốc (kimbila) từ cùng dạng ấy: bản dịch viết tên ở gốc.
     const lower = (x) => nn(x.word.toLowerCase());
     for (let i = out.length - 1; i >= 0; i--) {
       const c = lower(out[i]);
-      if (pool.forms.has(c) && out.some((o, j) => j !== i && !pool.forms.has(lower(o)) && pool.get(lower(o)).has(c))) out.splice(i, 1);
+      const inflected = /(?:o|[aiu]ṁ)$/.test(c);   // chủ cách, đối cách không bao giờ là gốc: bỏ cả khi gốc cũng có sẵn trong câu
+      if (pool.forms.has(c) && out.some((o, j) => j !== i && (inflected ? stemsAll(c, true).some((x) => nn(x) === lower(o)) : !pool.forms.has(lower(o)) && pool.get(lower(o)).has(c)))) out.splice(i, 1);
     }
     out.sort((x, y) => x.d - y.d || y.n - x.n || (x.word < y.word ? -1 : 1));
     return out.slice(0, 4).map(({ word: x, evidence }) => ({ word: x, evidence }));
