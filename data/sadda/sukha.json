@@ -3,6 +3,8 @@
  "lemma": "sukha",
  "status": "approved",
  "approved_date": "2026-11-24",
+ "version": 2,
+ "revised_date": "2026-12-23",
  "publish_date": "2026-12-08",
  "ipa": "/s̪ukʰə/",
  "hint_vi": "",
@@ -78,11 +80,11 @@
  "grammar": {
   "points": {
    "vi": [
-    "Danh từ giống trung (bảng dưới) và cũng là tính từ; biến cách như “citta” (DPD).",
+    "Danh từ giống trung (bảng dưới) và cũng là tính từ; biến cách như “sukhadukkha” (DPD).",
     "Là chi thiền thứ tư (sukha) của sơ thiền, nhị thiền, tam thiền."
    ],
    "en": [
-    "Neuter noun (table below) and also an adjective; declined like “citta” (DPD).",
+    "Neuter noun (table below) and also an adjective; declined like “sukhadukkha” (DPD).",
     "The fourth jhāna factor, present in the first three jhānas."
    ]
   },
