@@ -67,7 +67,7 @@ async function run(name, lang, w, sk) {
   assert.ok(await over(p) <= 1, tag + ': tràn ngang ' + await over(p));
   if (name === 'viec' && shots) { await p.locator('#task').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollTo(0, document.querySelector('#task').getBoundingClientRect().top + scrollY - 12)); await shot(p, tag + '-khung-viec'); await p.evaluate(() => scrollTo(0, 0)); }
   await shot(p, tag);
-  const home = name === 'home', M = home ? '#skin-menu' : '.dwv-m:not([hidden])', I = home ? '#skin-menu .pj-i' : '.dwv-m:not([hidden]) .dwv-h button', T = home ? '#skin-tip' : '#dwv-skin-tip';
+  const home = name === 'home', M = home ? '#skin-menu' : '.dwv-m:not([hidden])', I = home ? '#skin-menu .pj-i' : '.dwv-m:not([hidden]) .dwv-h button', T = '.info-tip';
   const bt = home ? p.locator('#skin-btn') : p.locator('.dwv > button').nth(1);
   await bt.click(); const items = home ? p.locator('#skin-menu [data-skin]') : p.locator(M + ' > button');
   assert.deepEqual((await items.allTextContents()).map((s) => s.trim()), staticNames[lang === 'en' ? 1 : 0], tag + ': tên nền');
@@ -77,10 +77,10 @@ async function run(name, lang, w, sk) {
   const y0 = (await items.nth(3).boundingBox()).y;
   await p.locator(I).hover(); assert.equal(await p.locator(T).isVisible(), true, tag + ': rê chuột hiện (i)');
   assert.equal((await items.nth(3).boundingBox()).y, y0, tag + ': các dòng không nhảy chỗ');
-  await p.locator(I).click(); await p.mouse.move(2, 750); await p.locator(I).evaluate((e) => e.blur()); assert.equal(await p.locator(T).isVisible(), true, tag + ': bấm thì ghim');
+  await p.locator(I).click(); await p.mouse.move(2, 750); await p.locator(I).evaluate((e) => e.blur()); await p.waitForTimeout(260); assert.equal(await p.locator(T).isVisible(), true, tag + ': bấm thì ghim');
   assert.equal(await p.locator(T).textContent(), staticInfo[lang === 'en' ? 1 : 0]); assert.ok(await inside(T), tag + ': lời (i) nằm trọn màn hình'); assert.ok(await over(p) <= 1);
   await shot(p, tag + '-bang-chon-i');
-  await p.locator(I).click(); await p.locator(I).evaluate((e) => e.blur()); await p.mouse.move(2, 750); assert.equal(await p.locator(T).isVisible(), false, tag + ': bấm lại thì bỏ ghim');
+  await p.locator(I).click(); await p.locator(I).evaluate((e) => e.blur()); await p.mouse.move(2, 750); await p.waitForTimeout(260); assert.equal(await p.locator(T).isVisible(), false, tag + ': bấm lại thì bỏ ghim');
   await p.keyboard.press('Escape'); assert.equal(await p.locator(home ? M : '.dwv-m').last().isVisible(), false, tag + ': Esc đóng');
   const other = sk === 'oled' ? 'dusk' : 'oled'; await bt.click(); await items.nth(ORDER.indexOf(other)).click();
   assert.equal(await p.evaluate(() => localStorage.getItem('dw-skin')), other); await p.reload();

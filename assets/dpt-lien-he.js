@@ -67,38 +67,9 @@
   };
 
   // ---- Biểu tượng (i) (Sư dặn 04/12/2026: chỗ nào người dùng can thiệp được đều có (i), rê chuột là hiểu).
-  // Cùng cách với .tnv-i của trang "Việc của quý vị": rê chuột hiện, chạm hoặc bấm thì ghim, chạm chỗ khác hoặc Esc thì đóng.
   // Lớp riêng (.lh-i) để không lẫn với chữ hướng dẫn của dpt-tnv.js. Chữ đưa vào bằng textContent.
   const infoBtn = (key) => { const b = el('button', { type: 'button', class: 'lh-i', 'data-lh-i': key, 'aria-label': L().info }, 'i'); return b; };
-  let tipEl = null, tipFor = null, tipPinned = false;
-  function tipHide() { if (tipEl) tipEl.remove(); if (tipFor) tipFor.classList.remove('on'); tipEl = tipFor = null; tipPinned = false; }
-  function tipShow(btn) {
-    const txt = L().tips[btn.getAttribute('data-lh-i')]; if (!txt) return;
-    tipHide(); tipFor = btn; btn.classList.add('on');
-    tipEl = el('div', { class: 'lh-tip', role: 'tooltip' }, txt);
-    document.body.appendChild(tipEl);
-    const r = btn.getBoundingClientRect(), w = tipEl.offsetWidth, vw = document.documentElement.clientWidth;
-    tipEl.style.left = Math.max(8, Math.min(window.scrollX + r.left - 12, window.scrollX + vw - w - 8)) + 'px';
-    const below = r.bottom + 8 + tipEl.offsetHeight <= document.documentElement.clientHeight;
-    tipEl.style.top = (window.scrollY + (below ? r.bottom + 8 : r.top - tipEl.offsetHeight - 8)) + 'px';
-  }
-  document.addEventListener('click', (ev) => {
-    const b = ev.target.closest && ev.target.closest('.lh-i[data-lh-i]');
-    if (!b) { if (!(ev.target.closest && ev.target.closest('.lh-tip'))) tipHide(); return; }
-    ev.preventDefault(); ev.stopPropagation();
-    if (tipFor === b && tipPinned) return tipHide();
-    tipShow(b); tipPinned = true;
-  }, true);
-  document.addEventListener('mouseover', (ev) => {
-    const b = ev.target.closest && ev.target.closest('.lh-i[data-lh-i]');
-    if (b && b !== tipFor && !tipPinned) tipShow(b);
-  });
-  document.addEventListener('mouseout', (ev) => {
-    const b = ev.target.closest && ev.target.closest('.lh-i[data-lh-i]');
-    if (b && b === tipFor && !tipPinned) tipHide();
-  });
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') tipHide(); });
-  window.addEventListener('scroll', () => { if (!tipPinned) tipHide(); }, { passive: true });
+  (window.infoTips = window.infoTips || []).push(['.lh-i', (b) => L().tips[b.getAttribute('data-lh-i')]]);   // hộp nổi: assets/info-tip.js
   // Nút có sẵn trên trang: phần tử có data-lh-tip="<khoá>" được gắn (i) ngay sau nó.
   function markStatic() {
     // Nút và (i) bọc chung một khối để (i) không bị rớt xuống dòng riêng.
@@ -165,7 +136,7 @@
       });
     }).catch(() => {});
 
-    const close = () => { tipHide(); f.remove(); keep.forEach(c => { c.hidden = false; }); btn.focus(); };
+    const close = () => { if (window.infoTip) infoTip.close(); f.remove(); keep.forEach(c => { c.hidden = false; }); btn.focus(); };
     cancel.addEventListener('click', close);
     f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
@@ -189,7 +160,7 @@
           const d = await r.json().catch(() => ({ ok: false, error: '_' }));
           if (!r.ok || d.ok === false) throw new Error(d.error || '_');
         }
-        tipHide(); f.remove();
+        if (window.infoTip) infoTip.close(); f.remove();
         const ok = el('div', { class: 'lh-ok', role: 'status' });
         ok.appendChild(el('span', { class: 'c', 'aria-hidden': 'true' }));
         const txt = el('div'); txt.appendChild(el('b', null, t.okH)); txt.appendChild(document.createTextNode(t.okP));

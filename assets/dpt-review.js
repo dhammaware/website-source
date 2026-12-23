@@ -10,6 +10,7 @@
   'use strict';
   const W = root.dptWord, F = root.dptFix;
   const API = '/api/dpt';
+  (root.infoTips = root.infoTips || []).push(['.dpf-i', (b) => b._tip]);
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
   const uiLang = () => (document.documentElement.getAttribute('data-ui') === 'en' ? 'en' : 'vi');
 
@@ -108,11 +109,7 @@
   function info(L, text) {
     const b = mk('button', 'dpf-i', 'i'), tip = mk('p', 'dpf-tip', text); b.type = 'button'; tip.hidden = true;
     b.setAttribute('aria-label', uiLang() === 'en' ? 'Explain' : 'Giải thích');
-    let pinned = false;
-    const show = () => { tip.hidden = false; b.classList.add('on'); }, hide = () => { if (!pinned) { tip.hidden = true; b.classList.remove('on'); } };
-    b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide); b.addEventListener('focus', show); b.addEventListener('blur', hide);
-    b.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); pinned = !pinned; if (pinned) show(); else { tip.hidden = true; b.classList.remove('on'); } });
-    b._unpin = () => { pinned = false; tip.hidden = true; b.classList.remove('on'); };
+    b._tip = tip;   // hộp nổi: assets/info-tip.js
     return { b, tip };
   }
 
@@ -139,8 +136,7 @@
     const card = mk('section', 'dpp'); card.setAttribute('role', 'dialog'); st.card = card;
     card.setAttribute('aria-label', L.head(words[st.sel].text));
     document.body.append(card);
-    const tipsBtns = [];
-    const withTip = (host, text) => { const i = info(L, text); tipsBtns.push(i.b); host.append(i.b); return i.tip; };
+    const withTip = (host, text) => { const i = info(L, text); host.append(i.b); return i.tip; };
     const pendingNow = () => F.pendingDoubts(words.map((x) => ({ n: x.n, text: x.text, marked: true })), st.edits, st.seen);
     const nextIndex = () => { const p = pendingNow(); return words.findIndex((x) => p.includes(x.n)); };
 
@@ -218,11 +214,11 @@
       function sync2() { save.disabled = st.busy || (st.edits.size > 0 && !st.reason); }
       sync2();
       save.addEventListener('click', () => doSave(st, o, words, L, say, () => sync2(), () => { st.busy = true; sync2(); }, () => { st.busy = false; sync2(); }, paliText));
-      card.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const on = tipsBtns.filter((b) => b.classList.contains('on')); if (on.length) { on.forEach((b) => b._unpin && b._unpin()); ev.stopPropagation(); } else { ev.stopPropagation(); closeCard(); } } });
+      card.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); closeCard(); } });
       place();
     }
     function closeCard() { F.clearHighlight(o.pali); document.removeEventListener('mousedown', outside, true); window.removeEventListener('resize', onResize); if (st.card) { st.card.remove(); st.card = null; } try { o.el.focus(); } catch (e) { /* bỏ qua */ } }
-    const outside = (ev) => { if (!st.card || st.busy) return; if (card.contains(ev.target) || (ev.target.closest && ev.target.closest('.fq-hit'))) return; closeCard(); };
+    const outside = (ev) => { if (!st.card || st.busy) return; if (card.contains(ev.target) || (ev.target.closest && ev.target.closest('.fq-hit,.info-tip'))) return; closeCard(); };
     const onResize = () => { if (st.card) place(); };
     st.close = closeCard;
     document.addEventListener('mousedown', outside, true); window.addEventListener('resize', onResize);

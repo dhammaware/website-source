@@ -71,9 +71,9 @@
     function el(tag, txt) { var x = document.createElement(tag); if (txt) x.textContent = txt; return x; }
     box = el("div"); box.className = "xoay";
     var info = el("button", "i"), close = el("button", "×"), tip = el("p", t.i);
-    info.type = close.type = "button"; info.title = t.i; info.setAttribute("aria-label", t.i); info.setAttribute("aria-expanded", "false");
+    info.type = close.type = "button"; info.className = "xoay-i"; info.setAttribute("aria-label", t.i); info.setAttribute("aria-expanded", "false");
     close.title = t.off; close.setAttribute("aria-label", t.off); tip.hidden = true;
-    info.onclick = function () { tip.hidden = !tip.hidden; info.setAttribute("aria-expanded", String(!tip.hidden)); fit(); };
+    (window.infoTips = window.infoTips || []).push([".xoay-i", function () { return t.i; }]);   // hộp nổi: assets/info-tip.js
     close.onclick = function () { off = true; box.classList.remove("hien"); fit(); };
     var NS = "http://www.w3.org/2000/svg", ico = document.createElementNS(NS, "svg"), ph = document.createElementNS(NS, "path");
     ico.setAttribute("viewBox", "0 0 24 24"); ico.setAttribute("aria-hidden", "true");

@@ -1081,8 +1081,8 @@ function renderSkinMenu(){
   if(!btn) return;
   btn.innerHTML = MI.palette;
   btn.title = t.skinT; btn.setAttribute("aria-label", t.skinT);
-  // (i) cạnh nhãn: dùng chung mã .pj-i (rê chuột hiện, bấm thì ghim, Esc hay bấm chỗ khác thì đóng)
-  menu.innerHTML = `<div class="lbl skin-lbl">${esc(t.skinT)}<button type="button" class="pj-i" aria-label="${esc(t.skinInfoL)}" aria-describedby="skin-tip" aria-expanded="false">i</button><span class="pj-tip" id="skin-tip" role="tooltip">${esc(t.skinInfo)}</span></div>` + SKINS.map(([k,sw]) =>
+  // (i) cạnh nhãn: dùng chung mã .pj-i (assets/info-tip.js)
+  menu.innerHTML = `<div class="lbl skin-lbl">${esc(t.skinT)}<button type="button" class="pj-i" aria-label="${esc(t.skinInfoL)}" aria-expanded="false">i</button><span class="pj-tip" id="skin-tip" role="tooltip">${esc(t.skinInfo)}</span></div>` + SKINS.map(([k,sw]) =>
     `<button type="button" role="menuitemradio" data-skin="${k}" aria-checked="${k===skin}"><span class="sw" style="background:${sw}"></span>${esc(t.skins[k])}<span class="ck">${MI.check}</span></button>`).join("");
 }
 function toggleSkinMenu(open){
@@ -1969,14 +1969,8 @@ async function showJoin(){
   if(st === "active"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
   else if(st === "trial"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
 }
-(function joinTip(){
-  document.addEventListener("click", e => {
-    const b = e.target.closest && e.target.closest(".pj-i");
-    document.querySelectorAll(".pj-i.on").forEach(x => { if(x !== b){ x.classList.remove("on"); x.setAttribute("aria-expanded","false"); } });
-    if(b){ const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on ? "true" : "false"); }
-  });
-  document.addEventListener("keydown", e => { if(e.key === "Escape") document.querySelectorAll(".pj-i.on").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-expanded","false"); }); });
-})();
+// (i) trên trang chủ: assets/info-tip.js (rê chuột hiện, bấm thì ghim)
+(window.infoTips = window.infoTips || []).push([".pj-i", b => b.parentNode.querySelector(".pj-tip")]);
 async function dptStats(){
   showJoin();
   if(!document.getElementById("hstat")) return;

@@ -55,6 +55,7 @@ async function newPage(cfg, vp, lang, skin) {
   await p.route('https://accounts.google.com/**', (r) => { ext.push(r.request().url()); r.fulfill({ contentType: 'text/javascript', body: GOOGLE_JS }); });
   await p.route('https://challenges.cloudflare.com/**', (r) => { ext.push(r.request().url()); r.fulfill({ contentType: 'text/javascript', body: TS_JS }); });
   await p.goto('https://t.test/');
+  await p.addStyleTag({ content: src('info-tip.css') }); await p.addScriptTag({ content: src('info-tip.js') });
   await p.addScriptTag({ content: src('dpt-auth.js') });
   await p.evaluate(() => { window.__done = 0; window.__cancel = 0; });
   return { p, srv, ext, errs };
@@ -197,10 +198,10 @@ await t.p.focus('#op'); await openDlg(t.p); await t.p.waitForSelector('#gbtn');
 for (let i = 0; i < 14; i++) { await t.p.keyboard.press('Tab'); assert.ok(await t.p.evaluate(() => !!document.activeElement.closest('.dpa-dlg')), 'Tab không rời hộp'); }
 for (let i = 0; i < 6; i++) { await t.p.keyboard.press('Shift+Tab'); assert.ok(await t.p.evaluate(() => !!document.activeElement.closest('.dpa-dlg'))); }
 // (i): rê hiện, bấm ghim, Esc đóng (i) trước, Esc lần hai mới đóng hộp
-const i0 = t.p.locator('.dpa-sec .dpa-i').first(), tip0 = t.p.locator('.dpa-sec .dpa-tip').first();
+const i0 = t.p.locator('.dpa-sec .dpa-i').first(), tip0 = t.p.locator('.info-tip'), away = async () => { await t.p.mouse.move(2, 2); await t.p.waitForTimeout(260); };
 await t.p.evaluate(() => document.activeElement.blur());
-await i0.dispatchEvent('mouseenter'); assert.ok(await tip0.isVisible()); await i0.dispatchEvent('mouseleave'); assert.ok(!(await tip0.isVisible()), 'rê ra thì ẩn');
-await i0.dispatchEvent('click'); await i0.dispatchEvent('mouseleave'); assert.ok(await tip0.isVisible(), 'bấm thì ghim');
+await i0.hover(); assert.ok(await tip0.isVisible()); await away(); assert.ok(!(await tip0.isVisible()), 'rê ra thì ẩn');
+await i0.click(); await away(); assert.ok(await tip0.isVisible(), 'bấm thì ghim');
 await t.p.keyboard.press('Escape'); assert.ok(!(await tip0.isVisible())); assert.ok(await t.p.locator('.dpa-ov').count() === 1);
 await t.p.keyboard.press('Escape'); await t.p.waitForFunction(() => !document.querySelector('.dpa-ov'));
 assert.equal(await t.p.evaluate(() => window.__cancel), 1); assert.equal(await t.p.evaluate(() => document.activeElement.id), 'op');
@@ -233,20 +234,22 @@ for (const lang of ['vi', 'en']) for (const skin of ['light', 'dark']) for (cons
   await t.p.focus('.dpa-in[type=email]'); await t.p.waitForSelector('#tsw'); await t.p.fill('.dpa-in[type=email]', 'nguoi-dung-co-dia-chi-rat-dai@example-domain.org');
   await shot('0-sach');
   await t.p.click('summary span');
-  for (const i of await t.p.locator('.dpa-i').all()) { await i.dispatchEvent('mouseenter'); }
-  await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
+  for (const i of await t.p.locator('.dpa-dlg .dpa-i:visible').all()) {   // hộp nổi của từng (i) nằm trọn trong màn hình và ở trên hộp thoại
+    await t.p.mouse.move(2, 2); await t.p.waitForTimeout(220); await i.hover();
+    const q = await t.p.evaluate(() => { const e = document.querySelector('.info-tip'); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return { l: r.left, r: innerWidth - r.right, t: r.top, b: innerHeight - r.bottom, top: !!document.elementFromPoint(r.left + 20, r.top + 12)?.closest('.info-tip') }; });
+    assert.ok(q && q.top && Math.min(q.l, q.r, q.t, q.b) >= 0, `hộp (i) ${tag} ${JSON.stringify(q)}`);
+  }
+  await t.p.mouse.move(2, 2); await t.p.waitForTimeout(260);
   await measure('chính ' + tag); await shot('1-chinh');
   { const bh = await t.p.evaluate(() => { const e = [...document.querySelectorAll('.dpa-b')].find((x) => /Send code|Gửi mã/.test(x.textContent)); const r = e.getBoundingClientRect(); return { h: r.height, lh: parseFloat(getComputedStyle(e).lineHeight) || 20 }; }); assert.ok(bh.h < 60, `nút gửi mã cao ${bh.h} (rớt dòng) ở ${tag}`); }
   assert.equal(await t.p.evaluate(() => window.__gopt.theme), skin === 'dark' ? 'filled_black' : 'outline', 'nút Google theo nền');
   { const hb = await t.p.evaluate(() => { const i = document.querySelector('.dpa-h .dpa-i').getBoundingClientRect(), nw = document.querySelector('.dpa-nw').getBoundingClientRect(); return { iTop: i.top, iBottom: i.bottom, nwTop: nw.top, nwBottom: nw.bottom }; });
     assert.ok(hb.iTop >= hb.nwTop - 6 && hb.iBottom <= hb.nwBottom + 6, `(i) tiêu đề rơi khỏi dòng của chữ cuối ở ${tag} ${JSON.stringify(hb)}`); }
   if (w === 320) assert.equal(await t.p.evaluate(() => window.__tsopt.size), 'compact', 'Turnstile gọn ở 320px');
-  await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = true; }));
   await t.p.waitForTimeout(60); await t.p.click('.dpa-b:not(.dpa-b2)');
   await t.p.waitForSelector('.dpa-code'); await measure('mã ' + tag); await shot('2-ma');
   await t.p.fill('.dpa-code', '222222'); await t.p.waitForSelector('.dpa-chk');
   await t.p.fill('.dpa-in', 'Tên hiển thị khá dài để thử xuống dòng trong khung');
-  await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
   await measure('tên ' + tag); await shot('3-ten');
   await t.p.close();
 }
@@ -271,7 +274,7 @@ t = await pkPage({}, {});
 assert.equal((await optTexts(t.p))[0], 'Tiếp tục với Passkey');
 await t.p.locator('.dpa-more > summary').click(); await t.p.locator('.dpa-more > summary .dpa-i').click();
 assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), true, 'bấm (i) không đóng khung');
-assert.ok((await t.p.textContent('.dpa-more > summary + .dpa-tip')).includes('Passkey (nếu quý vị đã lưu)'));
+assert.ok((await t.p.textContent('.info-tip')).includes('Passkey (nếu quý vị đã lưu)'));
 ok('Passkey: nút đứng đầu "Chọn cách khác", (i) của mục nói đến Passkey'); await t.p.close();
 // 2. Ẩn lặng: cổng đóng, trình duyệt không có PublicKeyCredential, trình duyệt trong ứng dụng
 t = await newPage({ pkOpen: false }, { width: 1000, height: 800 }, 'vi'); await stubCreds(t.p); await openDlg(t.p); await t.p.waitForSelector('.dpa-more');
@@ -300,6 +303,7 @@ t = await pkPage({}, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu
 assert.equal(await t.p.evaluate(() => window.__done), 1, 'chữ sửa vẫn được lưu trong lúc mời');
 await t.p.locator('.dpa-sec:has-text("Lưu Passkey cho lần sau") .dpa-i').click();
 assert.ok((await t.p.textContent('.dpa-dlg')).includes('Khi tài khoản đang hoạt động, quý vị có thể xoá Passkey bất cứ lúc nào'));
+await t.p.keyboard.press('Escape');   // hộp (i) đang ghim đè lên nút: Esc đóng hộp ấy trước
 { const bb = await t.p.locator('button:text-is("Để sau")').boundingBox(); await t.p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); }   // chuột thật: Playwright báo "không ổn định" sau khi ghim (i), người dùng thật bấm được
 await t.p.waitForFunction(() => !document.querySelector('.dpa-dlg'));
 assert.ok(!t.srv.calls.some((c) => c.path.startsWith('/passkey/register')));
@@ -325,7 +329,7 @@ ok('Passkey: không mời khi đã có Passkey, máy không hỗ trợ xác th�
 // 8. Không tràn ngang: nút Passkey và lời mời ở 320px, Việt và Anh, Sáng và Tối
 for (const lang of ['vi', 'en']) for (const skin of ['', 'dark']) {
   t = await newPage({ pkOpen: true }, { width: 320, height: 700 }, lang, skin); await stubCreds(t.p); await openDlg(t.p, { lang }); await t.p.waitForSelector('.dpa-more');
-  await t.p.locator('.dpa-more > summary').click(); await t.p.evaluate(() => document.querySelectorAll('.dpa-tip').forEach((e) => { e.hidden = false; }));
+  await t.p.locator('.dpa-more > summary').click();
   assert.ok(!(await t.p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth || document.querySelector('.dpa-dlg').scrollWidth > document.querySelector('.dpa-dlg').clientWidth)), 'nút Passkey ' + lang + skin);
   if (process.env.SHOTS) await t.p.screenshot({ path: `${process.env.SHOTS}/pk-more-${lang}-${skin || 'sang'}.png` });
   await t.p.close();
@@ -338,7 +342,7 @@ for (const w of [320, 1000]) for (const lang of ['vi', 'en']) {
   assert.ok(await row() < 4, `(i) lệch dòng khi đóng ${w} ${lang}`);
   await t.p.locator('.dpa-more > summary .dpa-i').click();
   assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), false, 'bấm (i) không mở khung');
-  assert.ok(await t.p.locator('.dpa-more + .dpa-tip').isVisible(), 'khung đóng vẫn đọc được lời giải');
+  assert.ok(await t.p.locator('.info-tip').isVisible(), 'khung đóng vẫn đọc được lời giải');
   await t.p.keyboard.press('Escape'); assert.equal(await t.p.locator('.dpa-ov').count(), 1);
   await t.p.locator('.dpa-more > summary span').click(); assert.ok(await row() < 4, `(i) lệch dòng khi mở ${w} ${lang}`);
   await t.p.close();
@@ -346,7 +350,7 @@ for (const w of [320, 1000]) for (const lang of ['vi', 'en']) {
 { // rê chuột thật lên từng (i): lời giải hiện và đứng yên, nút không trượt khỏi con trỏ
   t = await newPage({ pkOpen: true }, { width: 1000, height: 800 }, 'vi', ''); await openDlg(t.p, { lang: 'vi' }); await t.p.waitForSelector('#gbtn'); await t.p.locator('.dpa-more > summary span').click();
   for (const i of await t.p.locator('.dpa-dlg .dpa-i').all()) {
-    await t.p.mouse.move(2, 2); await t.p.waitForTimeout(60); const a = await i.boundingBox(); await t.p.mouse.move(a.x + 9, a.y + 9);
+    await t.p.mouse.move(2, 2); await t.p.waitForTimeout(260); const a = await i.boundingBox(); await t.p.mouse.move(a.x + 9, a.y + 9);
     for (let k = 0; k < 4; k++) { await t.p.waitForTimeout(40); const c = await i.boundingBox(); assert.ok(Math.abs(c.y - a.y) < 1 && await i.evaluate((e) => e.classList.contains('on')), 'rê (i) thì lời giải đứng yên'); }
   }
   await t.p.close();

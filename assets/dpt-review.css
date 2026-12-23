@@ -26,7 +26,7 @@
 .dpp .dpt-fix-reasons button[aria-pressed=true]{border-color:var(--mauve,#0969DA);background:var(--soft)}
 .dpf-i{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid var(--muted);background:transparent;color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help}
 .dpf-i:hover,.dpf-i.on,.dpf-i:focus-visible{border-color:var(--mauve,#0969DA);color:var(--mauve,#0969DA);background:var(--soft);outline:none}
-.dpf-tip{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);font:400 .84rem/1.5 var(--ui);overflow-wrap:anywhere}
+.dpf-tip{display:none}
 .st-sent .ph{color:var(--ok)}
 
 .dpp{position:absolute;z-index:60;box-sizing:border-box;padding:10px 12px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(31,35,40,.18);font:400 .92rem/1.5 var(--ui)}
