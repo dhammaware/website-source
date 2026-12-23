@@ -6,7 +6,7 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261223g", box, inp, list, stat, help, ready = false;
+  var V = "20261223m", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
   function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
   var S = {
@@ -258,7 +258,11 @@
       return count;
     }
     var q = fold(raw);
-    if (!run([q])) run(terms(q).filter(function (k) { return k.length > 1; }));
+    // Cột Pāli có dấu ngắt âm tiết chen giữa chữ: gỡ trước khi tô, đặt lại sau
+    var pls = document.querySelectorAll(".para.pali"), S = window.paliShy;
+    if (S) for (var si = 0; si < pls.length; si++) S.strip(pls[si]);
+    try { if (!run([q])) run(terms(q).filter(function (k) { return k.length > 1; })); }
+    finally { if (S) for (var sj = 0; sj < pls.length; sj++) S.apply(pls[sj]); }
     var target = (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))) || null;
     var go = first || target; if (go) go.scrollIntoView({ block: "center" });
     if (target && target.classList) { target.classList.add("dws-row"); setTimeout(function () { target.classList.remove("dws-row"); }, 4000); }

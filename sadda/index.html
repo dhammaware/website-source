@@ -26,12 +26,13 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223l">
-<link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223m">
+<link rel="stylesheet" href="/assets/sadda-search.css?v=20261223m">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
-<script src="/assets/sadda-search.js?v=20261215a" defer></script>
+<script src="/assets/sadda-search.js?v=20261223m" defer></script>
+<script src="/assets/edge-glow.js?v=20261223m" defer></script>
 <script src="/assets/sadda-list.js?v=20261215b" defer></script>
 <script src="/assets/sadda-backup.js?v=20261216a" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "DhammaSadda · Từ vựng Pāli", "url": "https://dhammaware.org/sadda/", "inLanguage": "vi", "description": "DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DhammaWare", "item": "https://dhammaware.org/"}, {"@type": "ListItem", "position": 2, "name": "DhammaSadda", "item": "https://dhammaware.org/sadda/"}]}]}</script>
@@ -47,19 +48,21 @@
 <h1 class="sd-h1"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda" height="56"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda" height="56"></h1>
 <p class="lead sd-sub">Mỗi ngày một từ</p>
 <section class="sd-search" aria-label="Tìm một từ Pāli" data-none="Chưa thấy từ nào khớp trong các từ đã đăng." data-err="Chưa tải được dữ liệu tìm kiếm; quý vị vẫn có thể chọn từ trong danh sách bên dưới." data-count="{n} từ khớp">
-<label class="sd-slabel" for="sd-q">Tìm một từ Pāli <span class="sd-i"><span class="sd-b" tabindex="0" role="button" aria-label="Giải thích">i</span><span class="sd-tip" role="tooltip">Gõ chữ Pāli có dấu hay không dấu đều được, kể cả các dạng biến cách. Việc tìm diễn ra ngay trên máy của quý vị, không có gì được gửi đi.</span></span></label>
-<input id="sd-q" class="sd-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ: panna hoặc paññā">
-<p class="sd-status sd-note" role="status" aria-live="polite"></p>
-<ul class="sd-results"></ul>
+<label class="sd-slabel" for="sd-q">Tìm một từ Pāli</label>
+<div class="sd-field"><svg class="sd-mag" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+<input id="sd-q" class="sd-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tìm từ Pāli — gõ không dấu cũng được, vd: panna hay paññā" data-ph-short="Tìm từ Pāli, vd: panna" aria-keyshortcuts="/">
+<kbd class="sd-k" aria-hidden="true">/</kbd>
+<div class="sd-pop"><p class="sd-status sd-note" role="status" aria-live="polite"></p>
+<ul class="sd-results"></ul></div></div>
 </section>
 <section class="sd-wod" aria-labelledby="wod-h">
-<p class="sd-cap" id="wod-h">Từ của ngày <span class="sd-i"><span class="sd-b" tabindex="0" role="button" aria-label="Giải thích">i</span><span class="sd-tip" role="tooltip">Mỗi ngày trang hiển thị một từ Pāli. Quý vị có thể mở chi tiết để xem cấu tạo, biến cách và các từ liên quan.</span></span></p>
+<p class="sd-cap" id="wod-h">Từ của ngày</p>
 <p class="sd-lemma"><a href="/sadda/kasina/" lang="pi">kasiṇa</a> <span class="sd-ipa">/kəs̪ɪɳə/</span> <span class="pos">danh từ, giống trung (còn là tính từ)</span></p>
 <p class="sd-mean">đề mục kasiṇa; đĩa dùng làm đối tượng của định.</p><p class="sd-mean2" lang="en">kasina meditation; disc-like object of concentration</p>
 <p class="sd-row"><a class="xl dptl" href="/dpt/dn34/#2.3.37">Đọc câu này trong bài kinh (DhammaPāṭha)</a> <span class="sd-i"><span class="sd-b" tabindex="0" role="button" aria-label="Giải thích">i</span><span class="sd-tip" role="tooltip">Liên kết chỉ hiện khi tìm được đúng câu kinh trong DhammaPāṭha; nếu chưa chắc, trang chỉ ghi chú và không nối đoán.</span></span></p>
 <p class="sd-row"><a class="sd-full" href="/sadda/kasina/">Xem mục từ đầy đủ ›</a></p>
 <div class="sv sv-sm" data-sv="kasina" data-t-off="Lưu từ này" data-t-on="Đã lưu" data-tip-off="Từ quý vị lưu được giữ ngay trong trình duyệt này, không gửi đi đâu và không ai khác thấy. Quý vị có thể xuất danh sách thành tệp để tự giữ." data-tip-on="Bấm lại để bỏ lưu. Từ bỏ lưu chỉ mất khỏi danh sách trong trình duyệt này." role="group" aria-label="Danh sách từ riêng"><button class="sv-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="sv-lbl">Lưu từ này</span></button><p class="sv-msg sd-note" role="status" hidden>Trình duyệt này đang không cho lưu dữ liệu của trang, nên danh sách chỉ giữ được đến khi quý vị đóng trang. Quý vị có thể xuất tệp để giữ lại.</p></div>
-<div class="sd-morewrap"><span class="sd-i sd-r"><span class="sd-b" tabindex="0" role="button" aria-label="Giải thích">i</span><span class="sd-tip" role="tooltip">Bấm để mở hoặc thu gọn phần cấu tạo, phát âm, biến cách và từ liên quan. Không có gì được gửi đi khi quý vị bấm.</span></span><details class="sd-more">
+<div class="sd-morewrap"><details class="sd-more">
 <summary><span class="sd-o">Mở chi tiết và các từ liên quan</span><span class="sd-c">Thu gọn chi tiết</span></summary>
 <h3>Cấu tạo và phát âm</h3>
 <ul class="sd-facts"><li>Cấu tạo: DPD: không có phân tích cấu tạo (từ gốc chưa chắc); nghĩa “toàn thể”.</li><li>IPA: /kəs̪ɪɳə/ · Âm tiết: ka·si·ṇa</li></ul>
