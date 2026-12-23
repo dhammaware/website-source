@@ -311,3 +311,6 @@ blockquote[id^="ex"]{scroll-margin-top:12px}
 main{overflow-wrap:break-word}
 @media (max-width:370px){section.tier{padding-left:12px;padding-right:12px} blockquote{padding-left:8px} blockquote p{font-size:.92em}}
 @media (max-width:340px){blockquote p{font-size:.86em}}
+/* Chữ rất dài: cả chữ xuống dòng trước; vẫn rộng hơn khung thì mới ngắt ở ranh giới âm tiết, có dấu gạch nối (dấu do CSS vẽ, không vào chữ khi sao chép) */
+.lw{display:inline-block;max-width:100%;hyphens:manual}
+.sy::before{content:"\00AD"}
