@@ -62,6 +62,14 @@ class Patterns(unittest.TestCase):
                     self.assertEqual(plain(h), b.esc(t))
                     self.assertNotRegex(re.sub(r'<span class="nb">-\w+</span>', "", h), r"(?<!\w)-\w")
         self.assertEqual(b.keep_endings("i-stem"), "i-stem")
+        self.assertEqual(b.keep_endings("(-āya form)"), '(<span class="nb">-āya</span> form)')
+
+    def test_entry_pages_keep_endings(self):
+        """Trang mục từ đã dựng: đuôi chữ ở cấu tạo, ngữ pháp, chú câu kinh đều nằm trong span không ngắt dòng."""
+        for f in sorted((b.ROOT / "sadda").glob("*/index.html")) + sorted((b.ROOT / "en" / "sadda").glob("*/index.html")):
+            h = f.read_text(encoding="utf-8")
+            for part in re.findall(r'<(?:p class="gnote"|p class="fx"|ul class="gram"|ul class="fparts")>.*?</(?:p|ul)>', h, re.S):
+                self.assertNotRegex(plain(re.sub(r'<span class="nb">-\w+</span>', "", part)), r"(?<![\w-])-\w", f)
 
     def test_text_complete_and_clean(self):
         for m, p in PAT.items():

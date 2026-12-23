@@ -243,15 +243,16 @@ def render_formation_parts(eid, lang, t):
     f = FORMATION["entries"].get(eid)
     if not f: return ""
     lab = ROLE_LABEL[lang]
-    items = "".join(f'<li><b lang="pi">{esc(p["text"])}</b> <small>{lab[p["role"]]}</small>: {esc(p["gloss"][lang])}</li>' for p in f["parts"])
-    comp = f'<p class="fcomp"><small>{esc(t["fcomp"])}: <span lang="pi">{esc(f["compound"][lang])}</span></small></p>' if f.get("compound") else ""
+    items = "".join(f'<li><b lang="pi">{keep_endings(p["text"])}</b> <small>{lab[p["role"]]}</small>: {keep_endings(p["gloss"][lang])}</li>' for p in f["parts"])
+    comp = f'<p class="fcomp"><small>{esc(t["fcomp"])}: <span lang="pi">{keep_endings(f["compound"][lang])}</span></small></p>' if f.get("compound") else ""
     return (f'<h3 class="fh">{esc(t["fparts_h"])} {tip_i(t["tip_fparts"], t["tip_label"])}</h3>'
-            f'<ul class="fparts">{items}</ul>{comp}<p class="fx">{esc(f["explain"][lang])}</p>')
+            f'<ul class="fparts">{items}</ul>{comp}<p class="fx">{keep_endings(f["explain"][lang])}</p>')
 
 def keep_endings(text):
     """Giữ dấu gạch liền với đuôi chữ (-uyo, -assa) khi xuống dòng: bọc bằng span không ngắt dòng, chữ giữ nguyên nên sao chép vẫn đúng.
-    Chỉ nhận dấu gạch đứng đầu chữ, không đụng dấu gạch nằm giữa hai chữ."""
-    return re.sub(r"(?<!\S)-\w+", lambda m: f'<span class="nb">{m.group(0)}</span>', esc(text))
+    Chỉ nhận dấu gạch đứng đầu chữ (kể cả ngay sau dấu ngoặc), không đụng dấu gạch nằm giữa hai chữ.
+    Dùng ở mọi lời giải: quy luật biến cách, cấu tạo, ngữ pháp, chú câu kinh."""
+    return re.sub(r"(?<![\w-])-\w+", lambda m: f'<span class="nb">{m.group(0)}</span>', esc(text))
 
 def render_pattern(tb, lang, t):
     """Ghi chú quy luật của nhóm danh từ (data/declension-patterns.json) dưới bảng; không có mẫu thì bỏ trống."""
@@ -425,13 +426,13 @@ def page(e, lang, draft):
             out += f'<h3>{t[lab]}</h3>'
             for x in xs:
                 gn = e["grammar"]["ex_notes"][e["examples"].index(x)][lang]
-                out += f'<blockquote id="ex{e["examples"].index(x)+1}" lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{esc(gn)}</p>'
+                out += f'<blockquote id="ex{e["examples"].index(x)+1}" lang="pi"><p>{linkify(x["pali"], e["id"], lang, used_links)}</p><footer>{esc(x["ref_vi"] if lang=="vi" else x["ref_en"])}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{esc(x["vi"] if lang=="vi" else x["en"])}<span class="src">{exsrc(x)}</span></p><p class="gnote">{keep_endings(gn)}</p>'
         if t["exnote"]: out += f'<p class="exnote">{t["exnote"]}</p>'
         return out
     rel = render_related(e, lang)
     g = e["grammar"]
     gtable = lambda tb: render_decl(tb, lang, t, fold=True, ex_forms=example_forms(e["examples"]))
-    gram_html = "<ul class=\"gram\">" + "".join(f"<li>{esc(x)}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
+    gram_html = "<ul class=\"gram\">" + "".join(f"<li>{keep_endings(x)}</li>" for x in g["points"][lang]) + "</ul>" + "".join(gtable(tb) for tb in g["tables"]) + f'<p class="gsrc">{t["gsrc"]}</p>'
     cites = []
     for x in e["examples"]:
         c = re.split(r",? ?VRI/CST4|; (?:trang )?PTS", x["ref_en"])[0].strip()
@@ -487,7 +488,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223b">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223d">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -505,7 +506,7 @@ def page(e, lang, draft):
 {tier_nav}
 {tier(1, t["h_t1"], t["tip_t1"], f'<span class="pos">{esc(e["pos"][lang])}</span>' + save_block(e["id"], lang, t))}
 {tier(2, t["h_t2"], t["tip_t2"], ipa_html)}
-{tier(3, t["h_t3"], t["tip_t3"], (f'<p>{esc(formation)}</p>' + render_formation_parts(e["id"], lang, t)) if formation else '')}
+{tier(3, t["h_t3"], t["tip_t3"], (f'<p>{keep_endings(formation)}</p>' + render_formation_parts(e["id"], lang, t)) if formation else '')}
 {tier(4, t["h_t4"], t["tip_t4"], f'<ol class="mean">{mean}</ol>')}
 {tier(5, t["ex"], t["tip_t5"], exblock())}
 {tier(6, t["h_t6"], t["tip_t6"], f'<ul class="chips">{rel}</ul>')}
@@ -562,7 +563,7 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223b">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223d">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
