@@ -1060,9 +1060,9 @@ const PLATS = [["Windows",""],["macOS","2"],["Linux","2"],["iOS","5"],["Android"
 
 /* ============ GIAO DIỆN (SKIN) ============ */
 const SKINS = [
-  ["auto", "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", ""],
-  ["light", "#F8F4EE", "light"],
-  ["dark", "#1A1A1B", "dark"],
+  ["auto", "linear-gradient(135deg,#F1E9D9 50%,#0B0A09 50%)", ""],
+  ["light", "#F1E9D9", "light"],
+  ["dark", "#0B0A09", "dark"],
   ["oled", "#000000", "dark"],
   ["dusk", "#1A1C30", "dark"],
   ["mangosteen", "#4B1E3F", "dark"],

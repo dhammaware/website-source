@@ -91,10 +91,10 @@ const jobs = []; for (const name of Object.keys(PAGES)) for (const lang of ['vi'
 const total = jobs.length; await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await run(...jobs.shift()); }));
 ok(`${total} lượt trên 5 trang (Việt, Anh; 320, 1000px; OLED, Chạng vạng): bảng chọn, (i), nhớ lựa chọn, không tràn ngang, không lỗi JavaScript`);
 // các nền cũ và Tự động không đổi màu
-for (const [sk, scheme, want] of [['light', 'light', 'rgb(255, 255, 255)'], ['dark', 'light', 'rgb(13, 17, 23)'], ['mangosteen', 'light', 'rgb(42, 15, 36)'], ['classic', 'light', 'rgb(239, 228, 201)'], ['', 'light', 'rgb(255, 255, 255)'], ['', 'dark', 'rgb(13, 17, 23)'], ['khong-co', 'dark', 'rgb(13, 17, 23)']])
+for (const [sk, scheme, want] of [['light', 'light', 'rgb(241, 233, 217)'], ['dark', 'light', 'rgb(11, 10, 9)'], ['mangosteen', 'light', 'rgb(42, 15, 36)'], ['classic', 'light', 'rgb(239, 228, 201)'], ['', 'light', 'rgb(241, 233, 217)'], ['', 'dark', 'rgb(11, 10, 9)'], ['khong-co', 'dark', 'rgb(11, 10, 9)']])
   for (const path of ['/', '/dpt/dn2/', '/sadda/jhana/']) { const t = await page({ width: 1000, height: 700 }, 'vi', sk, path, { scheme }); assert.equal(await t.p.evaluate(() => getComputedStyle(document.body).backgroundColor), want, `${path} ${sk || 'tự động'} ${scheme}`); assert.deepEqual(t.errs, []); await t.c.close(); }
 ok('nền cũ, Tự động (sáng, tối) và khoá lạ giữ đúng màu như trước');
 for (const path of ['/', '/about/', '/dpt/dn2/', '/sadda/jhana/', '/dpt/contribute/']) for (const w of [320, 1000]) { const t = await page({ width: w, height: 700 }, 'vi', '', path, { noJs: true, scheme: 'dark' });
-  assert.ok(await t.p.locator('h1').count() >= 1, path + ': có h1'); assert.equal(await t.p.locator('.dwv').count(), 0); const r = await t.p.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor); assert.equal(r, 'rgb(13, 17, 23)'); await shot(t.p, `tat-js-${path.replace(/\W+/g, '') || 'home'}-${w}`); await t.c.close(); }
+  assert.ok(await t.p.locator('h1').count() >= 1, path + ': có h1'); assert.equal(await t.p.locator('.dwv').count(), 0); const r = await t.p.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor); assert.equal(r, 'rgb(11, 10, 9)'); await shot(t.p, `tat-js-${path.replace(/\W+/g, '') || 'home'}-${w}`); await t.c.close(); }
 ok('tắt JavaScript: trang theo nền của máy, không có bảng chọn, vẫn đọc được');
 await b.close();

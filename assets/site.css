@@ -26,15 +26,15 @@
 /* Bộ nhận diện DhammaWare 1.3 — Măng cụt, Vỏ sẫm, Tím nhạt, Cơm trắng; phông Inter.
    Layout: tối giản kiểu Windows 11, một cột rộng tối đa 1120px, nhiều khoảng trắng, góc bo nhẹ. */
 :root{
-  --bg:#FFFFFF;          /* Giao diện 2.0 (02/12/2026): nền trắng kiểu GitHub */
+  --bg:#F1E9D9;          /* Giao diện 2.0 (02/12/2026): nền trắng kiểu GitHub */
   --surface:#FFFFFF;
-  --canvas:#F6F8FA; --line2:#E6EAEF;
-  --ink:#1F2328;
-  --muted:#59636E;
-  --line:#D1D9E0;
+  --canvas:#F7F1E5; --line2:#EBE1CF;
+  --ink:#2B2119;
+  --muted:#6A5B49;
+  --line:#DFD2BA;
   /* Giao diện sáng theo GitHub (Sư dặn 02/12/2026: đồng bộ với tông tối): Măng cụt chỉ còn ở logo */
-  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF;
-  --pri:#1A7F37; --pri-ink:#FFFFFF; --pri-bd:#14682B; --head:#1F2328; --topline:#D1D9E0;
+  --brand:#8A3214; --brand-ink:#FFFFFF; --mauve:#8A3214; --soft:#F5E4D8;
+  --pri:#8A3214; --pri-ink:#FFFFFF; --pri-bd:#6E2710; --head:#7E2C12; --topline:#8A3214;
   --ok:#2E7D4F; --dev:#8A5A00;
   --font:"Inter","Noto Sans","Nirmala UI","Noto Sans Devanagari","Myanmar Text","Noto Sans Myanmar","Leelawadee UI","Noto Sans Thai","Iskoola Pota","Noto Sans Sinhala","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Malgun Gothic","Yu Gothic",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -47,8 +47,8 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-mode]){
-    --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
-    --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#2B7A3D; --pri-ink:#FFFFFF; --pri-bd:#348A49; --head:#F0F6FC; --topline:#3D444D;
+    --bg:#0B0A09; --surface:#1A1714; --canvas:#0B0A09; --line2:#28221A; --ink:#F2ECE1; --muted:#9E9689; --line:#352D22;
+    --brand:#EAB052; --brand-ink:#0B0A09; --mauve:#EAB052; --soft:#1F1B16; --pri:#EAB052; --pri-ink:#0B0A09; --pri-bd:#EAB052; --head:#EAB052; --topline:#352D22;
     --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
   }
   :root:not([data-mode]) .only-light{display:none!important}
@@ -295,7 +295,17 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
   .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .subnav a{white-space:nowrap;flex:none}
 }
-.langs-switch .short{display:none}
+/* Đồng bộ Tipiṭaka (Sư duyệt 23/12/2026): nút ngôn ngữ gọn VI | EN, không cờ, đầu trang một hàng */
+.langs-switch .flag,.langs-switch .full{display:none!important}
+.langs-switch .short{display:inline!important}
+.langs-switch{border-radius:8px;height:34px}
+.langs-switch button{padding:0 10px;font-weight:600;font-size:.9rem;border-radius:6px}
+@media (min-width:701px){
+  .bar{flex-wrap:nowrap;min-height:56px;gap:10px}
+  nav.main{flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:0}
+  nav.main a,nav.main button{padding:0 9px;font-size:.95rem}
+}
+header{background:var(--surface)}
 @media (max-width:480px){
   .langs-switch .full{display:none}
   .langs-switch .short{display:inline}
@@ -311,13 +321,13 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
 
 /* ===== SKIN do người xem chọn (ghi đè theo hệ thống) ===== */
 html[data-skin="light"][data-skin]{
-  --bg:#FFFFFF; --surface:#FFFFFF; --canvas:#F6F8FA; --line2:#E6EAEF; --ink:#1F2328; --muted:#59636E; --line:#D1D9E0;
-  --brand:#0969DA; --brand-ink:#FFFFFF; --mauve:#0969DA; --soft:#DDF4FF; --pri:#1A7F37; --pri-ink:#FFFFFF; --pri-bd:#14682B; --head:#1F2328; --topline:#D1D9E0;
+  --bg:#F1E9D9; --surface:#FFFFFF; --canvas:#F7F1E5; --line2:#EBE1CF; --ink:#2B2119; --muted:#6A5B49; --line:#DFD2BA;
+  --brand:#8A3214; --brand-ink:#FFFFFF; --mauve:#8A3214; --soft:#F5E4D8; --pri:#8A3214; --pri-ink:#FFFFFF; --pri-bd:#6E2710; --head:#7E2C12; --topline:#8A3214;
   --ok:#2E7D4F; --dev:#8A5A00; --sheen:rgba(255,255,255,.95); --slogan:#8C5A7C; color-scheme:light;
 }
 html[data-skin="dark"][data-skin]{
-  --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
-  --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#2B7A3D; --pri-ink:#FFFFFF; --pri-bd:#348A49; --head:#F0F6FC; --topline:#3D444D;
+  --bg:#0B0A09; --surface:#1A1714; --canvas:#0B0A09; --line2:#28221A; --ink:#F2ECE1; --muted:#9E9689; --line:#352D22;
+  --brand:#EAB052; --brand-ink:#0B0A09; --mauve:#EAB052; --soft:#1F1B16; --pri:#EAB052; --pri-ink:#0B0A09; --pri-bd:#EAB052; --head:#EAB052; --topline:#352D22;
   --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="oled"][data-skin]{
