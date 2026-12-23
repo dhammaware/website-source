@@ -103,6 +103,10 @@ L = {
 # Trang chủ theo ngôn ngữ: trang Anh phải tới ?lang=en, nếu không máy để tiếng Việt sẽ mở bản Việt
 def home(lang): return "/?lang=en" if lang == "en" else "/"
 def idx(lang): return "/sadda/" if lang=="vi" else "/en/sadda/"
+def lang_pair(lang, other, href):
+    # Nút ngôn ngữ gọn VI | EN (Sư duyệt 23/12/2026): ngôn ngữ đang xem là chữ đứng yên, ngôn ngữ kia là liên kết
+    cells = {lang: f'<span class="lp-cur" aria-current="true" lang="{lang}">{lang.upper()}</span>', other: f'<a class="lang" href="{href}" hreflang="{other}" lang="{other}">{other.upper()}</a>'}
+    return f'<span class="lang-pair" role="group">{cells["vi"]}{cells["en"]}</span>'
 def url(lang, eid): return f"/sadda/{eid}/" if lang=="vi" else f"/en/sadda/{eid}/"
 
 
@@ -506,7 +510,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223l">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -516,7 +520,7 @@ def page(e, lang, draft):
 <a class="homebtn ic" href="{home(lang)}" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
 <nav class="crumb" aria-label="Breadcrumb"><a href="{home(lang)}">DhammaWare</a><span>›</span><a href="{idx(lang)}">{t["home"]}</a><span>›</span>{esc(w)}</nav>
-<a class="lang" href="{url(other, e["id"])}" hreflang="{other}" lang="{other}">{t["other"]}</a>
+{lang_pair(lang, other, url(other, e["id"]))}
 </div></header>
 <main><div class="wrap"><article>
 {banner}
@@ -581,7 +585,7 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223l">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
@@ -596,7 +600,7 @@ def index_page(entries, lang, wod=None):
 <a class="homebtn ic" href="{home(lang)}" aria-label="{t["back"]}" title="{t["back"]}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 <a href="{idx(lang)}" aria-label="DhammaSadda"><img class="only-light" src="/assets/dhammasadda-wordmark-static.svg" alt="DhammaSadda"><img class="only-dark" src="/assets/dhammasadda-wordmark-dark-static.svg" alt="DhammaSadda"></a>
 <nav class="crumb" aria-label="Breadcrumb"><a href="{home(lang)}">DhammaWare</a><span>›</span>{t["home"]}</nav>
-<a class="lang" href="{idx(other)}" hreflang="{other}" lang="{other}">{t["other"]}</a>
+{lang_pair(lang, other, idx(other))}
 </div></header>
 <main><div class="wrap"><article>
 <h1 class="sd-h1"><img class="only-light" src="/assets/dhammasadda-logo-static.svg" alt="DhammaSadda" height="56"><img class="only-dark" src="/assets/dhammasadda-logo-dark-static.svg" alt="DhammaSadda" height="56"></h1>

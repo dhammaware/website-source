@@ -90,7 +90,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223f">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223l">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261222a">
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
 <script src="/assets/dw-search.js?v=20261223d" defer></script>
@@ -103,7 +103,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 ${key === "sampajanna" ? `<a href="${PATHS[l].sampajanna}" aria-label="Sampajañña"><img class="only-light" src="/assets/sampajanna-wordmark.svg" alt="Sampajañña"><img class="only-dark" src="/assets/sampajanna-wordmark-dark.svg" alt="Sampajañña"></a>` : `<a href="${PATHS[l].home}" aria-label="DhammaWare"><img class="only-light" src="/assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></a>`}
 <nav class="crumb" aria-label="${t.crumb}"><a href="${PATHS[l].home}">DhammaWare</a><span>›</span>${esc(h1)}</nav>
 <button type="button" class="lang dws-btn" data-dw-search aria-label="${l === "en" ? "Search" : "Tìm kiếm"}" title="${l === "en" ? "Search ( / )" : "Tìm kiếm ( / )"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> ${l === "en" ? "Search" : "Tìm kiếm"}</button>
-<a class="lang" href="${other}" hreflang="${t.otherLang}" lang="${t.otherLang}">${esc(t.other)}</a>
+<span class="lang-pair" role="group">${l === "vi" ? `<span class="lp-cur" aria-current="true" lang="vi">VI</span><a class="lang" href="${other}" hreflang="en" lang="en">EN</a>` : `<a class="lang" href="${other}" hreflang="vi" lang="vi">VI</a><span class="lp-cur" aria-current="true" lang="en">EN</span>`}</span>
 </div></header>
 <main class="dwp">
 ${body}

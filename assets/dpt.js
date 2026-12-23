@@ -194,7 +194,7 @@
 
     // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
     // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
-    var RV = "20261223d", reviewLoad = null, reviewOn = false;
+    var RV = "20261223g", reviewLoad = null, reviewOn = false;
     function loadReview(cb) {
       if (window.dptReview) return cb();
       if (reviewLoad) { reviewLoad.push(cb); return; }
@@ -442,6 +442,13 @@
       if (!a.hasAttribute("data-vi")) a.setAttribute("data-vi", a.textContent);
       var vi = a.getAttribute("data-vi"); a.textContent = ui === "en" && CRUMB_EN[vi] ? CRUMB_EN[vi] : vi;
     });
+    // Dòng phụ dưới tiêu đề ("Kinh Sa-môn Quả · Trường Bộ 2 (DN 2)"): bản Anh bỏ tên Việt, chỉ giữ bộ và số bài
+    var sub = document.querySelector(".title-sub");
+    if (sub) {
+      if (!sub.hasAttribute("data-vi")) sub.setAttribute("data-vi", sub.textContent);
+      var vi = sub.getAttribute("data-vi"), m = vi.match(/·\s*(Trường Bộ|Trung Bộ|Tương Ưng Bộ|Tăng Chi Bộ|Tiểu Bộ|Tiểu Tụng|Kinh Tập)\s*(.*)$/);
+      sub.textContent = ui === "en" && m ? CRUMB_EN[m[1]] + " " + m[2] : vi;
+    }
     var nav = document.querySelector("nav.crumb"); if (nav) nav.setAttribute("aria-label", ui === "en" ? "Breadcrumb" : "Vị trí hiện tại");
     document.querySelectorAll("header.top button.tool").forEach(function (b) {
       if (!/^(Tìm kiếm|Search)/.test(b.getAttribute("aria-label") || "")) return;
@@ -515,6 +522,14 @@
   sd.addEventListener("mouseenter", function () { clearTimeout(t); });
   sd.addEventListener("mouseleave", function () { if (small.matches || sh.classList.contains("is-pinned")) return; clearTimeout(t); t = setTimeout(function () { open(false); }, 250); });
   fab.addEventListener("click", function () { open(true); });
+  // Điện thoại: nút Mục lục lùi xuống khi cuộn xuống để khỏi che chữ, hiện lại khi cuộn lên hoặc chạm đáy trang (không phụ thuộc giảm chuyển động)
+  var lastY = window.pageYOffset || 0;
+  window.addEventListener("scroll", function () {
+    var y = window.pageYOffset || 0, atEnd = innerHeight + y >= document.documentElement.scrollHeight - 8;
+    fab.classList.toggle("away", y > lastY + 6 && y > 120 && !atEnd && !sd.classList.contains("open"));
+    if (y < lastY - 6 || atEnd) fab.classList.remove("away");
+    lastY = y;
+  }, { passive: true });
   bd.addEventListener("click", function () { open(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
   var ch = small.addEventListener ? "addEventListener" : "addListener";

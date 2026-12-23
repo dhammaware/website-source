@@ -217,11 +217,13 @@
       card.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); closeCard(); } });
       place();
     }
-    function closeCard() { F.clearHighlight(o.pali); document.removeEventListener('mousedown', outside, true); window.removeEventListener('resize', onResize); if (st.card) { st.card.remove(); st.card = null; } try { o.el.focus(); } catch (e) { /* bỏ qua */ } }
+    function closeCard() { F.clearHighlight(o.pali); document.removeEventListener('mousedown', outside, true); document.removeEventListener('keydown', onEsc); window.removeEventListener('resize', onResize); if (st.card) { st.card.remove(); st.card = null; } try { o.el.focus(); } catch (e) { /* bỏ qua */ } }
     const outside = (ev) => { if (!st.card || st.busy) return; if (card.contains(ev.target) || (ev.target.closest && ev.target.closest('.fq-hit,.info-tip'))) return; closeCard(); };
     const onResize = () => { if (st.card) place(); };
+    // Esc lần hai: sau khi bấm chuột trong hộp (i), tiêu điểm rời khỏi khay nên khay không nghe được phím; nghe thêm ở tài liệu (hộp (i) đang mở thì tự nuốt Esc trước)
+    const onEsc = (ev) => { if (ev.key === 'Escape' && st.card && !st.busy) closeCard(); };
     st.close = closeCard;
-    document.addEventListener('mousedown', outside, true); window.addEventListener('resize', onResize);
+    document.addEventListener('mousedown', outside, true); document.addEventListener('keydown', onEsc); window.addEventListener('resize', onResize);
     render();
     requestAnimationFrame(() => { if (st.card) place(); }); setTimeout(() => { if (st.card) place(); }, 300);   // bố cục có thể xê dịch khi tệp kiểu dáng vừa nạp xong
     const first = card.querySelector('.dpp-opt, .dpp-lnk'); if (first) { try { first.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ } }
