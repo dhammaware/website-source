@@ -13,6 +13,13 @@
   var input = box.querySelector(".sd-q");
   var list = box.querySelector(".sd-results");
   var status = box.querySelector(".sd-status");
+  var pop = box.querySelector(".sd-pop");
+  // Đóng hay mở hộp kết quả nổi; hộp chỉ hiện khi có chữ để báo
+  function showPop(on) { pop.classList.toggle("open", !!on); }
+  // Màn hẹp: gợi ý ngắn hơn cho vừa ô
+  var phLong = input.getAttribute("placeholder"), phShort = input.getAttribute("data-ph-short");
+  function fitPh() { if (phShort) input.setAttribute("placeholder", window.matchMedia("(max-width:480px)").matches ? phShort : phLong); }
+  fitPh(); window.addEventListener("resize", fitPh);
   
   // Danh sách từ đã đăng ngay trên trang: mã mục, chữ Pāli, nghĩa ngắn.
   var words = {};
@@ -69,25 +76,39 @@
       a.appendChild(l); a.appendChild(m); li.appendChild(a); list.appendChild(li);
     });
     status.textContent = ids.length ? box.getAttribute("data-count").replace("{n}", ids.length) : box.getAttribute("data-none");
+    showPop(true);
   }
 
   function run() {
     var q = fold(input.value);
-    if (!q) { list.textContent = ""; status.textContent = ""; return; }
+    if (!q) { list.textContent = ""; status.textContent = ""; showPop(false); return; }
     load().then(function () { if (fold(input.value) === q) render(search(q)); }, function () {
-      list.textContent = ""; status.textContent = box.getAttribute("data-err");
+      list.textContent = ""; status.textContent = box.getAttribute("data-err"); showPop(true);
     });
   }
 
   input.addEventListener("focus", function () { load().catch(function () {}); });
   input.addEventListener("input", run);
+  // Chạm ra ngoài thì đóng hộp (chữ đã gõ vẫn giữ); quay lại ô thì mở lại nếu còn chữ
+  document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) showPop(false); });
+  input.addEventListener("focus", function () { if (fold(input.value)) run(); });
+  // Phím "/" đưa con trỏ vào ô (chặn hộp tìm cả trang ở trang này)
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    e.preventDefault(); e.stopPropagation(); input.focus();
+  }, true);
   // Mũi tên xuống vào danh sách kết quả, mũi tên lên xuống đi giữa các dòng; Esc về ô gõ (lần hai thì xoá).
   box.addEventListener("keydown", function (e) {
     var links = Array.prototype.slice.call(list.querySelectorAll("a")), i = links.indexOf(document.activeElement);
     if (e.key === "ArrowDown" && links.length) { e.preventDefault(); links[Math.min(i + 1, links.length - 1)].focus(); }
     else if (e.key === "ArrowUp" && i >= 0) { e.preventDefault(); (i === 0 ? input : links[i - 1]).focus(); }
     else if (e.key === "Escape") {
-      if (document.activeElement === input && input.value) { input.value = ""; run(); } else input.focus();
+      e.preventDefault(); // chặn ô tìm tự xoá chữ khi bấm Esc; lần một chỉ đóng hộp
+      if (document.activeElement === input && input.value && !pop.classList.contains("open")) { input.value = ""; run(); }
+      else if (pop.classList.contains("open")) { showPop(false); input.focus(); }
+      else input.focus();
     }
   });
 })();

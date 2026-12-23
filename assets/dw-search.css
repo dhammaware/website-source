@@ -32,9 +32,10 @@ html.dws-lock{overflow:hidden}
 .dws-line{display:block;margin-top:3px}
 .dws-line em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted,#59636E);border:1px solid var(--line,#D1D9E0);border-radius:4px;padding:0 5px;margin-right:6px}
 .dws-more{display:block;font-size:12px;color:var(--muted,#59636E);margin-top:2px}
-.dws mark{background:#FFF1A8;color:#1F2328;border-radius:3px;padding:0 1px}
-html[data-skin=dark] .dws mark,html[data-skin=oled] .dws mark,html[data-skin=dusk] .dws mark,html[data-theme=dark] .dws mark{background:#6B5A00;color:#fff}
-@media (prefers-color-scheme:dark){html[data-skin=auto] .dws mark,html:not([data-skin]) .dws mark{background:#6B5A00;color:#fff}}
+/* Từ khoá trùng khớp: nền cát ấm theo tông Tipiṭaka thay vàng chói; chữ giữ tương phản ≥ 7:1 ở mọi nền */
+.dws mark,.dws-pop mark{background:#F0DDB5;color:#2B2119;border-radius:3px;padding:0 1px}
+html[data-skin=dark] :is(.dws,.dws-pop) mark,html[data-skin=oled] :is(.dws,.dws-pop) mark,html[data-skin=dusk] :is(.dws,.dws-pop) mark,html[data-skin=mangosteen] :is(.dws,.dws-pop) mark,html[data-theme=dark] :is(.dws,.dws-pop) mark{background:#5A4318;color:#F7EBD2}
+@media (prefers-color-scheme:dark){html[data-skin=auto] :is(.dws,.dws-pop) mark,html:not([data-skin]) :is(.dws,.dws-pop) mark{background:#5A4318;color:#F7EBD2}}
 .nav-search{cursor:pointer}
 @media (max-width:640px){.dws{padding-top:0}.dws-card{max-height:100vh;border-radius:0;height:100%}}
 
@@ -51,3 +52,5 @@ mark.dws-hit{background:rgba(250,204,21,.5);color:inherit;border-radius:3px;padd
 @media (max-width:700px){.dws-in-k{display:none}}
 .dws-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;overflow:auto;background:var(--surface,#fff);border:1px solid var(--line,#D1D9E0);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);text-align:left}
 .dws-pop[hidden]{display:none}
+
+.dws-in input{text-overflow:ellipsis}
