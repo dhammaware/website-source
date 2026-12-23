@@ -434,9 +434,21 @@
 /* Một ngôn ngữ mỗi lần: theo nút Tiếng Việt / English của site (.langs-switch), khoá dw-lang dùng chung. */
 (function () {
   var root = document.documentElement;
+  // Thanh vị trí và nút tìm trên 3.400 trang kinh là chữ Việt cố định trong HTML; bản Anh đổi bằng bảng này (không dựng lại trang)
+  var CRUMB_EN = { "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
   function setUi(ui) {
     root.setAttribute("data-ui", ui);
-    document.querySelectorAll(".langs-switch button[data-lang]").forEach(function (b) {
+    document.querySelectorAll("nav.crumb a").forEach(function (a) {
+      if (!a.hasAttribute("data-vi")) a.setAttribute("data-vi", a.textContent);
+      var vi = a.getAttribute("data-vi"); a.textContent = ui === "en" && CRUMB_EN[vi] ? CRUMB_EN[vi] : vi;
+    });
+    var nav = document.querySelector("nav.crumb"); if (nav) nav.setAttribute("aria-label", ui === "en" ? "Breadcrumb" : "Vị trí hiện tại");
+    document.querySelectorAll("header.top button.tool").forEach(function (b) {
+      if (!/^(Tìm kiếm|Search)/.test(b.getAttribute("aria-label") || "")) return;
+      var l = ui === "en" ? "Search" : "Tìm kiếm", x = b.querySelector(".tool-txt");
+      if (!b.disabled) { b.setAttribute("aria-label", l); b.title = l + " ( / )"; }
+      if (x) x.textContent = l;
+    });    document.querySelectorAll(".langs-switch button[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === ui ? "true" : "false");
     });
   }
