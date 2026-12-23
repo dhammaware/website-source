@@ -1677,35 +1677,7 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tnv-i'; b.dataset.i = key; b.textContent = 'i';
     b.setAttribute('aria-label', L().info); return b;
   }
-  let tipEl = null, tipFor = null, tipPinned = false;
-  function tipHide() { if (tipEl) tipEl.remove(); if (tipFor) tipFor.classList.remove('on'); tipEl = tipFor = null; tipPinned = false; }
-  function tipShow(btn) {
-    const txt = (L().tips || {})[btn.dataset.i]; if (!txt) return;
-    tipHide(); tipFor = btn; btn.classList.add('on');
-    tipEl = document.createElement('div'); tipEl.className = 'tnv-tip'; tipEl.setAttribute('role', 'tooltip'); tipEl.textContent = txt;
-    document.body.append(tipEl);
-    const r = btn.getBoundingClientRect(), w = tipEl.offsetWidth, vw = document.documentElement.clientWidth;
-    tipEl.style.left = Math.max(8, Math.min(window.scrollX + r.left - 12, window.scrollX + vw - w - 8)) + 'px';
-    const below = r.bottom + 8 + tipEl.offsetHeight <= document.documentElement.clientHeight;
-    tipEl.style.top = (window.scrollY + (below ? r.bottom + 8 : r.top - tipEl.offsetHeight - 8)) + 'px';
-  }
-  document.addEventListener('click', (ev) => {
-    const b = ev.target.closest && ev.target.closest('.tnv-i[data-i]');
-    if (!b) { if (!(ev.target.closest && ev.target.closest('.tnv-tip'))) tipHide(); return; }
-    ev.preventDefault(); ev.stopPropagation();
-    if (tipFor === b && tipPinned) return tipHide();
-    tipShow(b); tipPinned = true;
-  }, true);
-  document.addEventListener('mouseover', (ev) => {
-    const b = ev.target.closest && ev.target.closest('.tnv-i[data-i]');
-    if (b && b !== tipFor && !tipPinned) tipShow(b);
-  });
-  document.addEventListener('mouseout', (ev) => {
-    const b = ev.target.closest && ev.target.closest('.tnv-i[data-i]');
-    if (b && b === tipFor && !tipPinned) tipHide();
-  });
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') tipHide(); });
-  window.addEventListener('scroll', () => { if (!tipPinned) tipHide(); }, { passive: true });
+  (window.infoTips = window.infoTips || []).push(['.tnv-i', (b) => (L().tips || {})[b.dataset.i]]);   // hộp nổi: assets/info-tip.js
 
   // Dải báo bản xem thử: số liệu giả, đổi vai để xem từng màn hình.
   if (DEMO) {

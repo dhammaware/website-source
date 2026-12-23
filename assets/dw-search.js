@@ -6,7 +6,7 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261223a", box, inp, list, stat, help, ready = false;
+  var V = "20261223d", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
   function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
   var S = {
@@ -167,7 +167,7 @@
     [["all", "all"], ["pages", "pages"], ["sutta", "sutta"]].forEach(function (p) { var b = el("button", "dws-chip", ""); b.type = "button"; b.dataset.sc = p[0]; b.addEventListener("click", function () { scope = p[0]; paint(); run(); inp.focus(); }); chips.appendChild(b); });
     bar.appendChild(chips);
     var lab = el("label", "dws-ex"); var cb = el("input"); cb.type = "checkbox"; cb.addEventListener("change", function () { exact = cb.checked; run(); }); lab.appendChild(cb); lab.appendChild(el("span", "dws-extx", "")); bar.appendChild(lab);
-    var ib = el("button", "dws-i", "i"); ib.type = "button"; ib.setAttribute("aria-expanded", "false"); ib.addEventListener("click", function () { help.hidden = !help.hidden; ib.setAttribute("aria-expanded", String(!help.hidden)); }); bar.appendChild(ib);
+    var ib = el("button", "dws-i", "i"); ib.type = "button"; ib.setAttribute("aria-expanded", "false"); (window.infoTips = window.infoTips || []).push([".dws-i", function () { return help; }]); bar.appendChild(ib);
     card.appendChild(bar);
     help = el("p", "dws-help"); help.hidden = true; card.appendChild(help);
     stat = el("p", "dws-stat"); stat.setAttribute("aria-live", "polite"); card.appendChild(stat);
@@ -205,7 +205,7 @@
   function paint() {
     var tn = t(); inp.placeholder = tn.ph; help.textContent = tn.tip;
     box.querySelectorAll(".dws-chip").forEach(function (b) { b.textContent = tn[b.dataset.sc === "pages" ? "pages" : b.dataset.sc]; b.setAttribute("aria-pressed", String(b.dataset.sc === scope)); });
-    box.querySelector(".dws-extx").textContent = tn.exact; box.querySelector(".dws-i").setAttribute("aria-label", tn.tipLabel); box.querySelector(".dws-i").title = tn.tipLabel;
+    box.querySelector(".dws-extx").textContent = tn.exact; box.querySelector(".dws-i").setAttribute("aria-label", tn.tipLabel);
   }
   function open(q) {
     if (!ready) build(); lastFocus = document.activeElement; paint(); box.hidden = false; document.documentElement.classList.add("dws-lock");

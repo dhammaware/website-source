@@ -56,7 +56,7 @@
     e.appendChild(el("span", null, vi)).setAttribute("lang", "vi"); e.appendChild(el("span", null, en)).setAttribute("lang", "en");
     return e;
   }
-  // Biểu tượng (i): rê chuột hiện, chạm hoặc bấm thì ghim (mã chung ở khối ".dpt-i" bên dưới).
+  // Biểu tượng (i): rê chuột hiện, chạm hoặc bấm thì ghim (assets/info-tip.js, nạp từ skin.js).
   function info(vi, en) {
     var i = el("span", "dpt-i bi", "i"); i.tabindex = 0; i.setAttribute("tabindex", "0"); i.setAttribute("role", "button");
     i.setAttribute("aria-label", "Giải thích / Help");
@@ -194,7 +194,7 @@
 
     // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
     // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
-    var RV = "20261223c", reviewLoad = null, reviewOn = false;
+    var RV = "20261223d", reviewLoad = null, reviewOn = false;
     function loadReview(cb) {
       if (window.dptReview) return cb();
       if (reviewLoad) { reviewLoad.push(cb); return; }
@@ -378,20 +378,12 @@
   // 3. (Đã bỏ ở PR-4, 16/12/2026) Thẻ năm bộ và liên kết Hướng dẫn dựng bằng JavaScript ở các trang mục lục: mục lục nay là HTML tĩnh gọn (index_sets.py).
 })();
 /* Xoay ngang điện thoại (05/12/2026): nạp sau khi ba cột đã dựng, không phải dựng lại trang kinh. */
-(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261213c"; document.body.appendChild(s); })();
+(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261223d"; document.body.appendChild(s); })();
 
-/* Lời dẫn đầu trang đọc (Sư duyệt mẫu 07/12/2026): biểu tượng (i) bấm để ghim, Esc hoặc chạm chỗ khác thì đóng;
+/* Lời dẫn đầu trang đọc (Sư duyệt mẫu 07/12/2026): biểu tượng (i) do info-tip.js lo;
    trình duyệt nhớ người đọc có thu gọn lời dẫn hay không (localStorage dpt-intro). */
 (function () {
   var KEY = "dpt-intro";
-  document.addEventListener("click", function (e) {
-    var i = e.target.closest && e.target.closest(".dpt-i");
-    document.querySelectorAll(".dpt-i.on").forEach(function (x) { if (x !== i) x.classList.remove("on"); });
-    if (i) { e.preventDefault(); e.stopPropagation(); i.classList.toggle("on"); }
-  }, true);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") document.querySelectorAll(".dpt-i.on").forEach(function (x) { x.classList.remove("on"); });
-  });
   var box = document.getElementById("gioi-thieu-trang");
   if (!box) return;
   // Tên ba cột trong lời dẫn tĩnh khớp với tiêu đề cột mới (không cần dựng lại trang).

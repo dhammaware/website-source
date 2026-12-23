@@ -18,6 +18,25 @@
     document.head.appendChild(s);
   } catch (e) {}
 })();
+/* Nút giải thích (i) dùng chung (Sư dặn 23/12/2026): rê chuột là hiện hộp nổi. Mã ở info-tip.js, y hệt bản của tipitaka-source; hai tệp info-tip.* không gắn ?v= (xem _headers).
+   .sd-b (DhammaSadda) và .dpt-i (trang kinh) có sẵn lời giải trong HTML; các loại khác tự khai trong tệp của mình. */
+(function () {
+  try {
+    if (location.pathname === "/") return;
+    (window.infoTips = window.infoTips || []).push(
+      [".sd-b", function (b) { return b.parentNode.querySelector(".sd-tip"); }],
+      [".dwv-h button", function () { return document.getElementById("dwv-skin-tip"); }],
+      [".dpt-i", function (b) {
+        var tip = b.querySelector(".dpt-tip"), en = document.documentElement.getAttribute("data-ui") === "en";
+        if (!tip) return null;
+        tip.style.display = "none";
+        return tip.querySelector(':scope > [lang="' + (en ? "en" : "vi") + '"]') || tip;
+      }]);
+    // Lời giải kiểu cũ hiện ngay trong dòng (đẩy chữ bên dưới) chỉ còn cho trang tắt JavaScript; ở đây khoá hẳn, trừ khi không tải được info-tip.js
+    var old = document.createElement("style"); old.textContent = ".sd-tip,.dpt-tip{display:none!important}"; document.head.appendChild(old);
+    var s = document.createElement("script"); s.src = "/assets/info-tip.js"; s.onerror = function () { old.remove(); }; document.head.appendChild(s);
+  } catch (e) {}
+})();
 /* Chân trang dùng chung (Bước 1B, 14/12/2026): thay nội dung footer.foot tĩnh bằng chân trang chung; HTML tĩnh là dự phòng khi tắt JavaScript. */
 (function () {
   try {
@@ -47,7 +66,7 @@
     ".dwv-m p{margin:4px 6px 6px;font-weight:600}.dwv-m p.h{font-weight:400;font-size:12px;opacity:.75}.dwv-m button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;font:inherit;padding:7px 8px;border-radius:6px;cursor:pointer;text-align:left}" +
     ".dwv-m button[aria-pressed=true]{background:var(--soft,#8883);font-weight:600}.dwv-m i{width:16px;height:16px;border-radius:50%;border:1px solid #8888;flex:none}.dwv-s{display:flex;align-items:center;gap:4px}.dwv-s button{justify-content:center;width:56px;border:1px solid var(--line,#8886)}.dwv-s span{flex:1;text-align:center}.dwv-s button:disabled{opacity:.35}" +
     ".dwv-m .dwv-h{display:flex;align-items:center;gap:8px;margin:4px 6px 6px}.dwv-m .dwv-h p{margin:0}.dwv-m .dwv-h button{width:22px;height:22px;flex:none;justify-content:center;padding:0;border:1px solid var(--muted,#888);border-radius:50%;color:var(--muted,inherit);font:italic 600 12px/1 Georgia,serif}.dwv-m .dwv-h button:hover,.dwv-m .dwv-h button:focus-visible,.dwv-m .dwv-h button.on{color:var(--brand,inherit);border-color:var(--brand,#888)}" +
-    ".dwv-m .dwv-t{display:none;position:absolute;left:8px;right:8px;top:38px;z-index:1;padding:9px 11px;border:1px solid var(--line,#8886);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#111);box-shadow:0 6px 18px #0004;font-size:13px;line-height:1.5}.dwv-h button:hover~.dwv-t,.dwv-h button:focus-visible~.dwv-t,.dwv-h button.on~.dwv-t{display:block}";
+    ".dwv-m .dwv-t{display:none;}";
   function apply() {
     var r = document.documentElement;
     if (skin === "auto") { r.removeAttribute("data-skin"); r.removeAttribute("data-mode"); } else { r.setAttribute("data-skin", skin); r.setAttribute("data-mode", DARK[skin]); }
@@ -85,8 +104,7 @@
       sm.textContent = "";
       // Nút (i) cạnh nhãn (Sư duyệt 23/12/2026): rê chuột hiện, bấm thì ghim; lời giải nổi trên danh sách nên các dòng không nhảy chỗ
       var hd = el("div", "dwv-h"), ib = el("button", null, "i"), tip = el("span", "dwv-t", C.si);
-      ib.type = "button"; ib.setAttribute("aria-label", C.sl); ib.setAttribute("aria-expanded", "false"); ib.setAttribute("aria-describedby", "dwv-skin-tip"); tip.id = "dwv-skin-tip"; tip.setAttribute("role", "tooltip");
-      ib.addEventListener("click", function (ev) { ev.stopPropagation(); ib.setAttribute("aria-expanded", String(ib.classList.toggle("on"))); });
+      ib.type = "button"; ib.setAttribute("aria-label", C.sl); ib.setAttribute("aria-expanded", "false"); tip.id = "dwv-skin-tip"; tip.setAttribute("role", "tooltip");
       hd.appendChild(el("p", null, C.skin)); hd.appendChild(ib); hd.appendChild(tip); sm.appendChild(hd);
       SK.forEach(function (k, i) { item(sm, C.skins[i], k === skin, function () { skin = k; put("dw-skin", k); }, SW[k]); });
       rm.textContent = ""; rm.appendChild(el("p", null, C.size));
@@ -106,7 +124,6 @@
     sb.addEventListener("click", function (ev) { ev.stopPropagation(); open(sm); });
     document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) rm.hidden = sm.hidden = true; });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") rm.hidden = sm.hidden = true; });
-    sm.addEventListener("click", function (ev) { var o = sm.querySelector(".dwv-h .on"); if (o && ev.target !== o) { o.classList.remove("on"); o.setAttribute("aria-expanded", "false"); } });
     [rb, sb, rm, sm].forEach(function (x) { box.appendChild(x); });
     var tools = host.querySelector(".tools"); if (tools) tools.appendChild(box); else host.appendChild(box); paint();
     if (window.MutationObserver) new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-ui"] });
@@ -133,7 +150,7 @@
       if (box && box.parentNode) box.parentNode.insertBefore(b, box); else host.appendChild(b);
     }
     b.setAttribute("data-dw-search", "");
-    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261223a"; document.head.appendChild(sc); }
+    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261223d"; document.head.appendChild(sc); }
   }
   function init() { build(); searchBtn(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

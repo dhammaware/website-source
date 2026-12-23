@@ -11,6 +11,7 @@
 (function (root) {
   'use strict';
   const API = '/api/dpt';
+  (root.infoTips = root.infoTips || []).push(['.dpa-i', (b) => b._tip]);
   const GIS_SRC = 'https://accounts.google.com/gsi/client';
   const TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   const NAME_MIN = 2, NAME_MAX = 40;
@@ -205,31 +206,13 @@
     let finished = false, tsId = null, tsToken = '', tsReady = null, resendTimer = 0, mailCooling = 0, laneClosed = false;
     let me = null;
 
-    // ---- (i): rê chuột hoặc tiêu điểm thì hiện, bấm thì ghim, Esc đóng ----
-    // Hộp canh giữa nên mở lời giải thì hộp cao lên và nút trượt khỏi con trỏ, lời giải chớp tắt: giữ yên mép trên khi còn lời giải mở.
-    function holdTop() {
-      if (dlg.style.marginTop) return;
-      const top = Math.max(12, dlg.getBoundingClientRect().top);
-      dlg.style.marginTop = (top - 12) + 'px'; dlg.style.marginBottom = 'auto'; dlg.style.maxHeight = 'calc(100vh - ' + (top + 12) + 'px)'; ov.style.alignItems = 'flex-start';
-    }
-    function freeTop() {
-      if (dlg.querySelector('.dpa-i.on')) return;
-      dlg.style.marginTop = dlg.style.marginBottom = dlg.style.maxHeight = ov.style.alignItems = '';
-    }
+    // ---- (i): hộp nổi do assets/info-tip.js lo; lời giải nằm ở phần tử ẩn .dpa-tip ----
     function info(text) {
       const b = mk('button', 'dpa-i', 'i'), tip = mk('p', 'dpa-tip', text);
-      b.type = 'button'; b.setAttribute('aria-label', lang === 'en' ? 'Explain' : 'Giải thích'); tip.hidden = true;
-      let pinned = false;
-      const show = () => { holdTop(); tip.hidden = false; b.classList.add('on'); };
-      const hide = () => { if (!pinned) { tip.hidden = true; b.classList.remove('on'); freeTop(); } };
-      b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide);
-      b.addEventListener('focus', show); b.addEventListener('blur', hide);
-      b.addEventListener('click', (ev) => { ev.preventDefault(); pinned = !pinned; if (pinned) show(); else { tip.hidden = true; b.classList.remove('on'); freeTop(); } });
-      b._unpin = () => { pinned = false; tip.hidden = true; b.classList.remove('on'); freeTop(); };
+      b.type = 'button'; b.setAttribute('aria-label', lang === 'en' ? 'Explain' : 'Giải thích'); tip.hidden = true; b._tip = tip;
       return { b, tip };
     }
-    const tips = [];   // các nút (i) đang có mặt; đổi bước thì dọn, để Esc ở bước mới không đụng (i) của bước cũ
-    function labelRow(text, tipText) { const w = mk('div', 'dpa-l'), i = info(tipText); w.append(mk('span', '', text), i.b); tips.push(i.b); return { row: w, tip: i.tip }; }
+    function labelRow(text, tipText) { const w = mk('div', 'dpa-l'), i = info(tipText); w.append(mk('span', '', text), i.b); return { row: w, tip: i.tip }; }
 
     function say(box, text, bad) { box.textContent = text || ''; box.hidden = !text; box.classList.toggle('bad', !!bad); }
     const GOOGLE_ERR = /^(bad_audience|bad_iat|bad_id_token|bad_id_token_alg|bad_issuer|bad_nonce|bad_signature|bad_sub|id_token_expired|jwks_unavailable|token_exchange_failed)$/;
@@ -264,8 +247,7 @@
     }
     function clearStage() {
       clearInterval(resendTimer); dropTurnstile();
-      tips.length = 0; tips.push(hi.b);
-      stage.textContent = ''; freeTop();
+      stage.textContent = '';
     }
     // Turnstile cấp mã không tức thì: chờ tối đa vài giây thay vì bắt quý vị bấm lần nữa
     async function waitToken(ms) {
@@ -276,7 +258,7 @@
     // ---- Khung ----
     const x = mk('button', 'dpa-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.close);
     const h = mk('h3', 'dpa-h'); h.id = hid;
-    const hi = info(L.tip.title); tips.push(hi.b);
+    const hi = info(L.tip.title);
     // Chữ cuối của tiêu đề và nút (i) nằm chung một khối không xuống dòng, để (i) luôn bám sát sau chữ cuối
     const tw = L.title.split(' '), last = mk('span', 'dpa-nw', tw.pop()); last.append(hi.b);
     h.append(tw.join(' ') + ' ', last);
@@ -334,10 +316,10 @@
       stage.append(ms);
       // Cách khác
       const det = mk('details', 'dpa-more'), sm = mk('summary');
-      const mkOpt = (label, tipText, fn) => { const r = mk('div', 'dpa-opt'), b = mk('button', 'dpa-b dpa-b2', label), i = info(tipText); b.type = 'button'; r.append(b, i.b); tips.push(i.b); b.addEventListener('click', fn); return [r, i.tip]; };
+      const mkOpt = (label, tipText, fn) => { const r = mk('div', 'dpa-opt'), b = mk('button', 'dpa-b dpa-b2', label), i = info(tipText); b.type = 'button'; r.append(b, i.b); b.addEventListener('click', fn); return [r, i.tip]; };
       det.append(sm);
       const showPk = !!(me && me.passkey_open) && pkSupported();   // ẩn lặng khi cổng đóng, trình duyệt không hỗ trợ hay đang trong ứng dụng
-      const oi = info(showPk ? L.tip.other_pk : L.tip.other); tips.push(oi.b);
+      const oi = info(showPk ? L.tip.other_pk : L.tip.other);
       // (i) nằm cùng dòng với chữ; lời giải đứng ngoài khung khi khung đóng (để vẫn đọc được), sát dưới dòng chữ khi khung mở
       sm.append(mk('span', '', L.other), oi.b); det.addEventListener('toggle', () => { if (det.open) sm.after(oi.tip); else det.after(oi.tip); });
       const oauth = async (p) => { try { const r = await call('/oauth/start', { provider: p, intent: 'login' }); markReturn(); location.assign(r.url); } catch (e) { say(msg, errText(e), true); } };
@@ -461,7 +443,7 @@
       const s = mk('div', 'dpa-sec'), l = labelRow(L.name_h, L.tip.name);
       const name = mk('input', 'dpa-in'), hint = mk('p', 'dpa-note', L.name_hint);
       name.type = 'text'; name.maxLength = NAME_MAX + 10; name.autocomplete = 'nickname'; name.setAttribute('aria-label', L.name_l); name.placeholder = L.name_l;
-      const chk = mk('label', 'dpa-chk'), cb = mk('input'), ack = info(L.tip.ack); cb.type = 'checkbox'; tips.push(ack.b);
+      const chk = mk('label', 'dpa-chk'), cb = mk('input'), ack = info(L.tip.ack); cb.type = 'checkbox';
       chk.append(cb, mk('span', '', L.name_ack), ack.b);
       const go = mk('button', 'dpa-b dpa-full', L.name_go); go.type = 'button'; go.style.marginTop = '12px';
       const msg = mk('p', 'dpa-msg', ''); msg.hidden = true;
@@ -492,8 +474,6 @@
     }
     function onKey(ev) {
       if (ev.key === 'Escape') {
-        const on = tips.filter((b) => b.classList.contains('on'));
-        if (on.length) { on.forEach((b) => b._unpin && b._unpin()); ev.stopPropagation(); return; }
         ev.preventDefault(); ev.stopPropagation(); close(false); return;
       }
       if (ev.key !== 'Tab') return;

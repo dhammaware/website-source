@@ -29,6 +29,5 @@ html[data-mode="dark"] .lh-err{color:#F85149}
 .lh-i{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--muted);background:transparent;color:var(--muted);font:italic 600 11px/1 Georgia,serif;cursor:help;vertical-align:middle;text-transform:none}
 .lh-i:hover,.lh-i.on,.lh-i:focus-visible{border-color:var(--mauve,var(--brand));color:var(--mauve,var(--brand));background:var(--soft,var(--surface));outline:none}
 .lh-row .lh-i{align-self:center}
-.lh-tip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .86rem/1.5 var(--ui);box-shadow:0 6px 18px rgba(0,0,0,.14)}
 .lh-wrap{display:inline-flex;align-items:center;white-space:nowrap}
 .lh-wrap>.lh-i{margin-left:6px}
