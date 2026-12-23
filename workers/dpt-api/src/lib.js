@@ -154,7 +154,7 @@ ${bodyHtml}
 
 export function mailButton(href, label) {
   return `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0"><tr><td class="mb" style="border-radius:8px;background:${MAIL.accent};border:1px solid ${MAIL.accentBd}">
-<a href="${escHtml(href)}" style="display:inline-block;padding:15px 32px;font-size:18px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px"><span class="mb" style="color:#FFFFFF">${escHtml(label)}</span></a></td></tr></table>`;
+<a href="${escHtml(href)}" style="display:inline-block;padding:15px 32px;text-align:center;font-size:18px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px"><span class="mb" style="color:#FFFFFF">${escHtml(label)}</span></a></td></tr></table>`;
 }
 
 // paras: các đoạn chữ thường (sẽ được thoát HTML); button: { href, label }; foot: dòng nhỏ cuối thư.
