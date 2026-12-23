@@ -36,6 +36,9 @@
   function link(data) {
     var forms = data.forms || {}, words = data.words || {}, used = {};
     var roots = document.querySelectorAll(".para.pali");
+    // Cột Pāli có dấu ngắt âm tiết (i.sy) chen giữa chữ: gỡ trước khi nối chữ, đặt lại sau
+    var S = window.paliShy;
+    if (S) for (var sr = 0; sr < roots.length; sr++) S.strip(roots[sr]);
     for (var r = 0; r < roots.length; r++) {
       var walker = document.createTreeWalker(roots[r], NodeFilter.SHOW_TEXT, null), nodes = [], n;
       while ((n = walker.nextNode())) { if (!n.parentNode.closest("a")) nodes.push(n); }
@@ -56,6 +59,7 @@
         if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag, node); }
       }
     }
+    if (S) for (var sa = 0; sa < roots.length; sa++) S.apply(roots[sa]);
   }
 
   // ---- 2) chiều ngược: chữ Việt -> mục từ, chỉ khi câu Pāli cùng cặp có chữ của mục ấy ----

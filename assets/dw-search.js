@@ -258,7 +258,11 @@
       return count;
     }
     var q = fold(raw);
-    if (!run([q])) run(terms(q).filter(function (k) { return k.length > 1; }));
+    // Cột Pāli có dấu ngắt âm tiết chen giữa chữ: gỡ trước khi tô, đặt lại sau
+    var pls = document.querySelectorAll(".para.pali"), S = window.paliShy;
+    if (S) for (var si = 0; si < pls.length; si++) S.strip(pls[si]);
+    try { if (!run([q])) run(terms(q).filter(function (k) { return k.length > 1; })); }
+    finally { if (S) for (var sj = 0; sj < pls.length; sj++) S.apply(pls[sj]); }
     var target = (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))) || null;
     var go = first || target; if (go) go.scrollIntoView({ block: "center" });
     if (target && target.classList) { target.classList.add("dws-row"); setTimeout(function () { target.classList.remove("dws-row"); }, 4000); }
