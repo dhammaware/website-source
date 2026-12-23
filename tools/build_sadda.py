@@ -450,7 +450,7 @@ def page(e, lang, draft):
             out += f'<h3>{t[lab]}</h3>'
             for x in xs:
                 gn = e["grammar"]["ex_notes"][e["examples"].index(x)][lang]
-                out += f'<blockquote id="ex{e["examples"].index(x)+1}" lang="pi"><p>{soft_breaks(linkify(x["pali"], e["id"], lang, used_links), pali=True)}</p><footer>{soft_breaks(esc(x["ref_vi"] if lang=="vi" else x["ref_en"]), pali=True)}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{soft_breaks(esc(x["vi"] if lang=="vi" else x["en"]))}<span class="src">{exsrc(x)}</span></p><p class="gnote">{soft_breaks(keep_endings(gn))}</p>'
+                out += f'<blockquote id="ex{e["examples"].index(x)+1}" lang="pi"><p>{soft_breaks(linkify(x["pali"], e["id"], lang, used_links), pali=True, long=9)}</p><footer>{soft_breaks(esc(x["ref_vi"] if lang=="vi" else x["ref_en"]), pali=True)}{dptref(x, t)}</footer></blockquote><p class="vi tipx" tabindex="0">{soft_breaks(esc(x["vi"] if lang=="vi" else x["en"]))}<span class="src">{exsrc(x)}</span></p><p class="gnote">{soft_breaks(keep_endings(gn))}</p>'
         if t["exnote"]: out += f'<p class="exnote">{t["exnote"]}</p>'
         return out
     rel = render_related(e, lang)

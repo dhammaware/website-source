@@ -177,5 +177,10 @@
     _reset() { mem = null; },
   };
 
-  root.dptFix = { ownWord, doubtButton, highlight, highlightFor, clearHighlight, excerptInto, pendingDoubts, rowProposal, reasonChips, noteBox, sent };
+  // Cột 1 có dấu ngắt âm tiết (i.sy) chen giữa chữ; gỡ trước khi tìm chữ theo từng nút văn bản, đặt lại sau (assets/dpt.js: paliShy)
+  const shy = (fn) => function (el, ...rest) {
+    const S = root.paliShy; if (S) S.strip(el);
+    try { return fn(el, ...rest); } finally { if (S) S.apply(el); }
+  };
+  root.dptFix = { ownWord, doubtButton, highlight: shy(highlight), highlightFor: shy(highlightFor), clearHighlight: shy(clearHighlight), excerptInto, pendingDoubts, rowProposal, reasonChips, noteBox, sent };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

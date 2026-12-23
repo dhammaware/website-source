@@ -651,3 +651,7 @@ html[data-ui="en"] .toc-rail .rail [lang="vi"],html[data-ui="en"] .toc-rail .pan
 /* Nút Mục lục ở điện thoại lùi xuống khi cuộn xuống (Sư dặn 23/12/2026: đừng che chữ ở 320px) */
 .toc-fab{transition:transform .2s ease,opacity .2s ease}
 .toc-fab.away{transform:translateY(90px);opacity:0;pointer-events:none}
+
+/* Ngắt âm tiết chữ Pāli dài ở cột 1 (assets/dpt.js: paliShy): dấu gạch do CSS vẽ nên không nằm trong chữ khi sao chép */
+.para.pali i.sy{font-style:normal}
+.para.pali i.sy::before{content:"\00AD"}

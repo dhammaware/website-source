@@ -1,6 +1,65 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+/* Ngắt âm tiết chữ Pāli dài ở cột 1 (Sư giao 24/12/2026, theo Tipiṭaka): chữ dài xuống dòng ở ranh giới âm tiết và hiện dấu "-".
+   Dấu gạch do CSS vẽ (i.sy::before), không nằm trong chữ, nên sao chép ra chữ nguyên. Mã khác đọc chữ theo từng nút văn bản
+   (tô sáng chéo cột 1, liên kết DhammaSadda, tô chữ tìm) gọi paliShy.strip(gốc) trước và paliShy.apply(gốc) sau, để chữ không bị cắt vụn. */
+(function () {
+  "use strict";
+  var MIN = 9, EDGE = 3;   // chữ từ 9 chữ cái trở lên; mỗi đầu giữ ít nhất 3 chữ cái
+  var UNIT = /(?:[kgcjṭḍtdpbmnṇñlvry]h|\p{L})/giu, VOW = /^[aāiīuūeo]$/i, NIGG = /^[ṃṁ]$/i;
+  function cuts(word) {
+    if (word !== word.normalize("NFC")) return [];
+    var units = [], m, pos = [];
+    UNIT.lastIndex = 0;
+    while ((m = UNIT.exec(word))) { units.push(m[0]); pos.push(m.index); }
+    pos.push(word.length);
+    var out = [], prev = -1;
+    for (var i = 0; i < units.length; i++) {
+      if (!VOW.test(units[i])) continue;
+      if (prev >= 0) {
+        var k = prev + 1; if (k < i && NIGG.test(units[k])) k++;   // ṃ đứng cuối âm tiết trước
+        var c = i - k;
+        if (c === 1) out.push(pos[k]); else if (c >= 2) out.push(pos[k + 1]);
+      }
+      prev = i;
+    }
+    return out.filter(function (x) { return x >= EDGE && x <= word.length - EDGE; });
+  }
+  function skip(n) { var p = n.parentElement; return !p || p.closest(".n, .ph, script, style"); }
+  function textNodes(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), a = [], n;
+    while ((n = w.nextNode())) if (!skip(n)) a.push(n);
+    return a;
+  }
+  function strip(root) {
+    if (!root) return;
+    var els = root.querySelectorAll("i.sy");
+    for (var i = 0; i < els.length; i++) els[i].remove();
+    if (els.length) root.normalize();
+  }
+  function apply(root) {
+    if (!root) return;
+    strip(root);
+    textNodes(root).forEach(function (node) {
+      var text = node.nodeValue, re = /[\p{L}\p{M}]{9,}/gu, m, at = 0, frag = null;
+      while ((m = re.exec(text))) {
+        var cs = cuts(m[0]); if (!cs.length) continue;
+        if (!frag) frag = document.createDocumentFragment();
+        var from = m.index;
+        cs.forEach(function (c) {
+          frag.appendChild(document.createTextNode(text.slice(at, m.index + c)));
+          var i = document.createElement("i"); i.className = "sy"; i.setAttribute("aria-hidden", "true"); frag.appendChild(i); at = m.index + c;
+        });
+      }
+      if (frag) { frag.appendChild(document.createTextNode(text.slice(at))); node.parentNode.replaceChild(frag, node); }
+    });
+  }
+  window.paliShy = { apply: apply, strip: strip, cuts: cuts };
+  function all() { var ps = document.querySelectorAll(".para.pali"); for (var i = 0; i < ps.length; i++) apply(ps[i]); }
+  function start() { if (window.requestIdleCallback) requestIdleCallback(all, { timeout: 1500 }); else setTimeout(all, 300); }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
 /* DhammaPāṭha: rê chuột (hoặc chạm) vào một câu bên này thì câu tương ứng bên kia sáng lên. */
 (function () {
   var cur = null;
@@ -100,7 +159,7 @@
     for (var j = 0; j < pis.length; j++) {
       var vi = pis[j].nextElementSibling, c3 = vi && vi.nextElementSibling;
       if (!vi || vi.getAttribute("lang") !== "vi" || !c3 || c3.hasAttribute("lang")) continue;
-      var chip = c3.querySelector(".ph"), t = chip ? chip.textContent.trim() : "";
+      var chip = c3.querySelector(".ph"), t = chip ? (chip.getAttribute("data-vi") || chip.textContent).trim() : "";   // data-vi: chữ Việt gốc khi nhãn đã được đổi sang bản Anh
       // Cột 3: chép câu Việt (đã có chữ máy sửa .fx, chữ máy nghi .fq) lên trên nhãn trạng thái
       var body = el("span", "c3t"), cl = vi.cloneNode(true);
       while (cl.firstChild) body.appendChild(cl.firstChild);
@@ -126,6 +185,7 @@
       if (ok || flag) [pis[j], vi].forEach(function (p) { p.classList.add(ok ? "st-k-row" : "st-w-row"); });
       if (ok) nK++; else if (flag) nW++;
     }
+    if (window.dptChipsUi) window.dptChipsUi();
     var stats = el("p", "dpt-stats");
     [[pis.length, "đoạn"], [nK, "đã rà soát"], [nW, "cần xem"]].forEach(function (x) {
       var s = el("span"); s.appendChild(el("b", null, x[0].toLocaleString("vi-VN"))); s.appendChild(document.createTextNode(x[1])); stats.appendChild(s);
@@ -194,7 +254,7 @@
 
     // Chạm-sửa tại chỗ (B5, Sư duyệt 17/12/2026): chỉ bật khi máy chủ báo inline_open. Chạm một chữ máy nghi (.fq) mở thẻ nhỏ ngay dưới hàng;
     // mã thẻ (dpt-review.js) và hộp xác nhận (dpt-auth.js) chỉ nạp lúc chạm lần đầu, nên đọc kinh không gọi ra ngoài.
-    var RV = "20261223g", reviewLoad = null, reviewOn = false;
+    var RV = "20261224a", reviewLoad = null, reviewOn = false;
     function loadReview(cb) {
       if (window.dptReview) return cb();
       if (reviewLoad) { reviewLoad.push(cb); return; }
@@ -279,7 +339,7 @@
       var k = rowByLabel(label); if (k < 0) return;
       var v = pis[k].nextElementSibling, c = v && v.nextElementSibling; if (!c) return;
       [pis[k], v, c].forEach(function (p) { p.classList.add("st-sent"); });
-      var ph = c.querySelector(".ph"); if (ph) ph.textContent = "Đã gửi · chờ kiểm";
+      var ph = c.querySelector(".ph"); if (ph) { ph.textContent = "Đã gửi · chờ kiểm"; if (window.dptChipsUi) window.dptChipsUi(); }
       Array.prototype.forEach.call([v, c].concat([]), function (p) { Array.prototype.forEach.call(p.querySelectorAll(".fq-hit"), function (x) { x.classList.remove("fq-hit", "cur"); x.removeAttribute("tabindex"); x.removeAttribute("role"); x.removeAttribute("aria-label"); }); });
     }
     function sentFromStorage() {
@@ -302,7 +362,7 @@
         var tb = cc.querySelector(".c3t"); if (!tb) continue;
         var nn = tb.querySelector(".n"); tb.textContent = ""; if (nn) tb.appendChild(nn); tb.appendChild(document.createTextNode(rows[key].text)); tb.classList.add("acc");   // giữ số đoạn
         var jr2 = cc.querySelector(".join-row"); if (jr2) jr2.parentNode.removeChild(jr2);
-        var ph = cc.querySelector(".ph"); if (ph) ph.textContent = "Đã rà soát: chữ đã được chấp nhận";
+        var ph = cc.querySelector(".ph"); if (ph) { ph.textContent = "Đã rà soát: chữ đã được chấp nhận"; if (window.dptChipsUi) window.dptChipsUi(); }
         cc.classList.remove("st-n", "st-flag"); cc.classList.add("st-ok");
       }
     }
@@ -436,6 +496,30 @@
   var root = document.documentElement;
   // Thanh vị trí và nút tìm trên 3.400 trang kinh là chữ Việt cố định trong HTML; bản Anh đổi bằng bảng này (không dựng lại trang)
   var CRUMB_EN = { "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
+  // Nhãn trạng thái ở cột 3 (.ph): mã dựng bằng tiếng Việt; bản Anh đổi sang tiếng Anh, giữ chữ Việt gốc ở data-vi (Sư giao 24/12/2026)
+  function chipEn(vi) {
+    var m;
+    if (vi === "Chưa rà soát") return "Not yet reviewed";
+    if (vi === "Chờ người góp sức") return "Waiting for a volunteer";
+    if (vi === "Đã gửi · chờ kiểm") return "Sent · waiting for a check";
+    if (vi === "Đã rà soát: chữ đã được chấp nhận") return "Reviewed: the word was accepted";
+    if ((m = vi.match(/^Máy đã sửa (\d+) chỗ: chờ người góp sức$/))) return "Machine fixed " + m[1] + (m[1] === "1" ? " place" : " places") + ": waiting for a volunteer";
+    if ((m = vi.match(/^Máy nghi (\d+) chữ, chưa sửa: cần xem$/))) return "Machine unsure of " + m[1] + (m[1] === "1" ? " word" : " words") + ", not fixed: needs a look";
+    if (vi === "Máy nghi ngờ ghép đoạn: cần xem") return "Machine unsure of the paragraph split: needs a look";
+    if (vi === "Câu Việt chưa có đoạn Pāli tương ứng: cần xem") return "Vietnamese sentence with no matching Pāli paragraph: needs a look";
+    if (vi === "Pāli chưa có câu Việt tương ứng: cần xem") return "Pāli with no matching Vietnamese sentence: needs a look";
+    if (/^Đã rà soát/.test(vi)) return vi.replace(/^Đã rà soát/, "Reviewed");
+    return vi;
+  }
+  window.dptChipsUi = function () {
+    var en = document.documentElement.getAttribute("data-ui") === "en";
+    document.querySelectorAll(".para .ph").forEach(function (ph) {
+      var cur = ph.textContent;
+      if (ph.getAttribute("data-shown") !== cur) ph.setAttribute("data-vi", cur);   // chữ mới do mã vừa ghi (tiếng Việt)
+      var out = en ? chipEn(ph.getAttribute("data-vi")) : ph.getAttribute("data-vi");
+      ph.textContent = out; ph.setAttribute("data-shown", out);
+    });
+  };
   function setUi(ui) {
     root.setAttribute("data-ui", ui);
     document.querySelectorAll("nav.crumb a").forEach(function (a) {
@@ -449,6 +533,7 @@
       var vi = sub.getAttribute("data-vi"), m = vi.match(/·\s*(Trường Bộ|Trung Bộ|Tương Ưng Bộ|Tăng Chi Bộ|Tiểu Bộ|Tiểu Tụng|Kinh Tập)\s*(.*)$/);
       sub.textContent = ui === "en" && m ? CRUMB_EN[m[1]] + " " + m[2] : vi;
     }
+    window.dptChipsUi();
     var nav = document.querySelector("nav.crumb"); if (nav) nav.setAttribute("aria-label", ui === "en" ? "Breadcrumb" : "Vị trí hiện tại");
     document.querySelectorAll("header.top button.tool").forEach(function (b) {
       if (!/^(Tìm kiếm|Search)/.test(b.getAttribute("aria-label") || "")) return;
@@ -480,7 +565,7 @@
 /* Liên kết hai chiều DhammaPāṭha ↔ DhammaSadda (Sư cho phép 09/12/2026): nạp nhẹ, chỉ trên trang kinh. */
 (function () {
   if (!document.querySelector(".para.pali")) return;
-  var sc = document.createElement("script"); sc.src = "/assets/dpt-sadda.js?v=20261209b"; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement("script"); sc.src = "/assets/dpt-sadda.js?v=20261224a"; sc.defer = true; document.head.appendChild(sc);
 })();
 
 /* Mục lục thu gọn sát mép (Sư duyệt mẫu 18/12/2026): từ 641px dải mảnh 40px, rê chuột (trễ 200ms) mở lớp phủ không đẩy ba cột; "Ghim" nhớ ở dpt-toc-pin. ≤640px dùng ngăn kéo. Dựng bằng JavaScript nên 3.400 trang HTML không đổi. */
