@@ -16,6 +16,10 @@ def tables():
         for tb in d["grammar"]["tables"]:
             yield d["id"], tb
 
+def plain(html):
+    """Chữ người đọc thấy: bỏ thẻ để so nguyên văn (đuôi chữ nằm trong span không ngắt dòng)."""
+    return re.sub(r"<[^>]+>", "", html)
+
 def forms(row, col):
     return {x.strip() for x in row[col].split(",") if x.strip()}
 
@@ -47,7 +51,17 @@ class Patterns(unittest.TestCase):
             self.assertEqual(b.pattern_of(tb), m)
             for lang in ("vi", "en"):
                 h = b.render_decl(tb, lang, b.L[lang], fold=True)
-                for note in PAT[m]["notes"]: self.assertIn(note[lang], h)
+                for note in PAT[m]["notes"]: self.assertIn(note[lang], plain(h))
+
+    def test_endings_stay_with_hyphen(self):
+        """Mọi đuôi chữ có dấu gạch trong lời G2 nằm trong span không ngắt dòng; dấu gạch giữa chữ thì không đụng; lời không đổi."""
+        for p in PAT.values():
+            for lang in ("vi", "en"):
+                for t in [p["title"][lang]] + [n[lang] for n in p["notes"]]:
+                    h = b.keep_endings(t)
+                    self.assertEqual(plain(h), b.esc(t))
+                    self.assertNotRegex(re.sub(r'<span class="nb">-\w+</span>', "", h), r"(?<!\w)-\w")
+        self.assertEqual(b.keep_endings("i-stem"), "i-stem")
 
     def test_text_complete_and_clean(self):
         for m, p in PAT.items():
@@ -65,7 +79,7 @@ class Patterns(unittest.TestCase):
         for lang in ("vi", "en"):
             h = b.render_decl(tb, lang, b.L[lang], fold=True)
             self.assertIn('class="gpat"', h)
-            self.assertIn(PAT["āpatti"]["title"][lang], h)
+            self.assertIn(PAT["āpatti"]["title"][lang], plain(h))
             self.assertNotIn('class="gpat"', b.render_decl(tb, lang, b.L[lang]))  # trang chỉ mục không đổi
 
 if __name__ == "__main__": unittest.main()

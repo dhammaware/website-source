@@ -248,12 +248,17 @@ def render_formation_parts(eid, lang, t):
     return (f'<h3 class="fh">{esc(t["fparts_h"])} {tip_i(t["tip_fparts"], t["tip_label"])}</h3>'
             f'<ul class="fparts">{items}</ul>{comp}<p class="fx">{esc(f["explain"][lang])}</p>')
 
+def keep_endings(text):
+    """Giữ dấu gạch liền với đuôi chữ (-uyo, -assa) khi xuống dòng: bọc bằng span không ngắt dòng, chữ giữ nguyên nên sao chép vẫn đúng.
+    Chỉ nhận dấu gạch đứng đầu chữ, không đụng dấu gạch nằm giữa hai chữ."""
+    return re.sub(r"(?<!\S)-\w+", lambda m: f'<span class="nb">{m.group(0)}</span>', esc(text))
+
 def render_pattern(tb, lang, t):
     """Ghi chú quy luật của nhóm danh từ (data/declension-patterns.json) dưới bảng; không có mẫu thì bỏ trống."""
     p = PATTERNS.get(pattern_of(tb))
     if not p: return ""
-    items = "".join(f"<li>{esc(n[lang])}</li>" for n in p["notes"])
-    return (f'<div class="gpat"><p class="gpat-h">{esc(p["title"][lang])} {tip_i(t["tip_gpat"], t["tip_label"])}</p><ul>{items}</ul></div>')
+    items = "".join(f"<li>{keep_endings(n[lang])}</li>" for n in p["notes"])
+    return (f'<div class="gpat"><p class="gpat-h">{keep_endings(p["title"][lang])} {tip_i(t["tip_gpat"], t["tip_label"])}</p><ul>{items}</ul></div>')
 
 def mark_forms(cell, ex_forms, t):
     """Một ô của bảng: dạng nào có mặt trong câu kinh minh hoạ thì tô sáng và nối tới câu ấy; không có thì chữ thường."""
@@ -482,7 +487,7 @@ def page(e, lang, draft):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223b">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -557,7 +562,7 @@ def index_page(entries, lang, wod=None):
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223a">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223b">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261215a">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
