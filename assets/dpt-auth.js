@@ -180,10 +180,10 @@
   }
 
   let current = null;
-  // Nền tối (Tối, Măng cụt, hay Tự động khi máy để tối): nút Google dùng bản nền đen
+  // Nền tối (Tối, OLED, Chạng vạng, Măng cụt, hay Tự động khi máy để tối): nút Google dùng bản nền đen
   function darkSkin() {
     const k = document.documentElement.getAttribute('data-skin');
-    if (k) return k === 'dark' || k === 'mangosteen';
+    if (k) return k === 'dark' || k === 'oled' || k === 'dusk' || k === 'mangosteen';
     return !!(root.matchMedia && root.matchMedia('(prefers-color-scheme: dark)').matches);
   }
 

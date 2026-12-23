@@ -2,7 +2,7 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
    Trang "Thư mời cùng làm với DhammaPāṭha" (/dpt/invitation/): trình bày kiểu thư Tây (Sư duyệt mẫu 02/12/2026).
-   Dùng biến màu của dpt.css nên theo năm giao diện. */
+   Dùng biến màu của dpt.css nên theo các giao diện. */
 .letter-wrap{background:var(--canvas);padding:40px 16px 64px}
 /* Tờ giấy xếp một góc (Sư dặn 02/12/2026, 13:10) */
 .letter-wrap{--paper:#FFFDF8;--fold:#DDD4C3;--fold2:#F1EBDF;--pshadow:rgba(31,35,40,.10)}

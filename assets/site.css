@@ -275,6 +275,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;colo
 .skin-menu button{font:inherit;font-size:.97rem;width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
 .skin-menu button:hover{background:var(--soft)}
 .skin-menu .sw{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+/* .sw còn là khung phần mềm ở trang Tải về (có lề và viền riêng): đặt lại để chấm màu nằm giữa dòng */
+.skin-menu .sw{margin:0;padding:0;border:0}
+.skin-menu .skin-lbl{position:relative;display:flex;align-items:center;gap:8px}
+.skin-menu .skin-lbl .pj-i{width:22px;height:22px;justify-content:center;padding:0;border:1px solid var(--muted);border-radius:50%;color:var(--muted);font:italic 600 .75rem/1 Georgia,serif}
+.skin-menu .skin-lbl .pj-i:hover,.skin-menu .skin-lbl .pj-i:focus-visible,.skin-menu .skin-lbl .pj-i.on{color:var(--brand);border-color:var(--brand)}
+.skin-menu .skin-lbl .pj-tip{position:absolute;left:4px;right:4px;top:100%;z-index:1;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .skin-menu .ck{margin-left:auto;color:var(--mauve);visibility:hidden}
 .skin-menu button[aria-checked="true"] .ck{visibility:visible}
 @media (max-width:700px){
@@ -313,6 +319,16 @@ html[data-skin="light"][data-skin]{
 html[data-skin="dark"][data-skin]{
   --bg:#0D1117; --surface:#151B23; --canvas:#151B23; --line2:#262C36; --ink:#F0F6FC; --muted:#9198A1; --line:#3D444D;
   --brand:#4493F8; --brand-ink:#0D1117; --mauve:#4493F8; --soft:#121D2F; --pri:#2B7A3D; --pri-ink:#FFFFFF; --pri-bd:#348A49; --head:#F0F6FC; --topline:#3D444D;
+  --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
+}
+html[data-skin="oled"][data-skin]{
+  --bg:#000000; --surface:#0A0A0A; --canvas:#0A0A0A; --line2:#1A1A1A; --ink:#F2F2F2; --muted:#A0A0A0; --line:#3A3A3A;
+  --brand:#58A6FF; --brand-ink:#000000; --mauve:#58A6FF; --soft:#0B1626; --pri:#2B7A3D; --pri-ink:#FFFFFF; --pri-bd:#348A49; --head:#F2F2F2; --topline:#2A2A2A;
+  --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
+}
+html[data-skin="dusk"][data-skin]{
+  --bg:#1A1C30; --surface:#20233B; --canvas:#22253F; --line2:#2E3253; --ink:#E8EAF6; --muted:#A9AECB; --line:#3A3E63;
+  --brand:#9DB4FF; --brand-ink:#1A1C30; --mauve:#9DB4FF; --soft:#2A2F52; --pri:#2B7A3D; --pri-ink:#FFFFFF; --pri-bd:#348A49; --head:#E8EAF6; --topline:#3A3E63;
   --ok:#7CC79A; --dev:#E2B44F; --sheen:rgba(242,163,133,.95); --slogan:#D9C3D2; --hi:rgba(255,255,255,.07); --hi-in:rgba(255,255,255,.06); --hi-img:rgba(255,255,255,.05); --led-txt:#2fb344; --beta-txt:#e07b39; --pen-txt:#c4861a; --don-txt:#2f9e44; color-scheme:dark;
 }
 html[data-skin="mangosteen"][data-skin]{

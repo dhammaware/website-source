@@ -63,7 +63,7 @@ const ICON = {
 const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
-  skinT:"Giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", mangosteen:"Măng cụt", classic:"Cổ kính"},
+  skinT:"Giao diện", skinInfo:"Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt của quý vị.", skinInfoL:"Giải thích các giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", oled:"OLED", dusk:"Chạng vạng", mangosteen:"Măng cụt", classic:"Cổ kính"},
   nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Điều khoản"},
   contribLogin:"Người góp sức đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm quen", dptJoinTip:"Bấm để đăng nhập rồi rà soát ngay trên trang kinh. Không cần mật khẩu.", dptJoinTipGo:"Bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập. Mời quý vị vào việc rà soát ngay trên trang kinh.", dptJoinInfo:"Giải thích nút",
   pt:{
@@ -565,7 +565,7 @@ vi:{
 
 en:{
   skipT:"Skip to content",
-  skinT:"Appearance", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", mangosteen:"Mangosteen", classic:"Classic"},
+  skinT:"Appearance", skinInfo:"Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", skinInfoL:"About these appearances", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", oled:"OLED", dusk:"Dusk", mangosteen:"Mangosteen", classic:"Classic"},
   nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Terms"},
   contribLogin:"Contributor sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Get started", dptJoinTip:"Press to sign in and review right on the reading page. No password needed.", dptJoinTipGo:"Press to go straight to the review work.", dptJoinTipTest:"You are signed in. You can start reviewing right on the reading page.", dptJoinInfo:"What this button does",
   pt:{
@@ -1063,6 +1063,8 @@ const SKINS = [
   ["auto", "linear-gradient(135deg,#F8F4EE 50%,#2A0F24 50%)", ""],
   ["light", "#F8F4EE", "light"],
   ["dark", "#1A1A1B", "dark"],
+  ["oled", "#000000", "dark"],
+  ["dusk", "#1A1C30", "dark"],
   ["mangosteen", "#4B1E3F", "dark"],
   ["classic", "#E3CF9F", "light"]
 ];
@@ -1079,7 +1081,8 @@ function renderSkinMenu(){
   if(!btn) return;
   btn.innerHTML = MI.palette;
   btn.title = t.skinT; btn.setAttribute("aria-label", t.skinT);
-  menu.innerHTML = `<div class="lbl">${esc(t.skinT)}</div>` + SKINS.map(([k,sw]) =>
+  // (i) cạnh nhãn: dùng chung mã .pj-i (rê chuột hiện, bấm thì ghim, Esc hay bấm chỗ khác thì đóng)
+  menu.innerHTML = `<div class="lbl skin-lbl">${esc(t.skinT)}<button type="button" class="pj-i" aria-label="${esc(t.skinInfoL)}" aria-describedby="skin-tip" aria-expanded="false">i</button><span class="pj-tip" id="skin-tip" role="tooltip">${esc(t.skinInfo)}</span></div>` + SKINS.map(([k,sw]) =>
     `<button type="button" role="menuitemradio" data-skin="${k}" aria-checked="${k===skin}"><span class="sw" style="background:${sw}"></span>${esc(t.skins[k])}<span class="ck">${MI.check}</span></button>`).join("");
 }
 function toggleSkinMenu(open){
