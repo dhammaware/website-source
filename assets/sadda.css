@@ -293,6 +293,7 @@ details.gdecl>.gtip{margin:2px 0 8px;font:400 .85rem Inter,system-ui,sans-serif;
 .gpat-h{margin:0 0 6px;font:600 .9rem/1.4 Inter,system-ui,sans-serif;color:var(--head)}
 .gpat ul{margin:0;padding-left:1.2em;font:400 .9rem/1.55 Inter,system-ui,sans-serif}
 .gpat li{margin:0 0 4px}
+.gpat .nb{white-space:nowrap}  /* đuôi chữ như -uyo không tách khỏi dấu gạch khi xuống dòng */
 /* Các phần của chữ (G3). */
 h3.fh{margin:14px 0 6px;font:600 .95rem/1.4 Inter,system-ui,sans-serif;color:var(--head)}
 ul.fparts{margin:0 0 8px;padding-left:1.2em;font:400 .95rem/1.55 Inter,system-ui,sans-serif}
