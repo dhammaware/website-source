@@ -653,3 +653,12 @@ html[data-skin="classic"][data-skin]{--edge:#7A5236}
 @media (max-width:640px){.terms.legal{margin:12px 0 28px;padding:20px 16px 16px;border-radius:6px}.terms.legal h2{margin-top:28px;padding-top:16px;font-size:1.25rem}}
 .terms.legal .legal-meta p{margin:0}
 .terms.legal .legal-meta p+p{margin-top:4px}
+
+/* ===== Chính sách Phiên bản 3 (Sư duyệt 24/12/2026): đầu trang gọn, tiêu đề phụ, lịch sử gập ===== */
+.terms.legal .legal-meta{padding:0;border:0;background:none;font-style:normal;font-size:.86rem;line-height:1.55;margin:0 0 22px}
+.terms.legal .legal-meta p{color:var(--muted)}
+.terms.legal h3{font:600 1.08rem/1.35 "Source Serif 4",Georgia,serif;margin:26px 0 10px;color:var(--head,var(--ink))}
+.terms.legal h2+h3{margin-top:14px}
+.terms.legal .legal-history{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.terms.legal .legal-history summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 0}
+.terms.legal .legal-history ul{margin:10px 0 0;padding-left:20px;line-height:1.6;color:var(--muted)}
