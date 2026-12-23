@@ -69,7 +69,7 @@ vi:{
   pt:{
     lead:"Các ứng dụng nhỏ cho người học tiếng Pāli và kinh điển Phật giáo. Mọi nội dung đều ghi rõ nguồn.",
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
-    searchBtn:"Tìm trong kinh và mục từ", searchTip:"Mở hộp tìm kiếm. Tìm ngay trên máy quý vị, không gửi chữ gõ đi đâu. Phím tắt: / hoặc Ctrl+K.",
+    searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli từng đoạn. Người góp sức rà soát chữ Pāli và tên riêng trong bản Việt.",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
@@ -571,7 +571,7 @@ en:{
   pt:{
     lead:"Small apps for people studying Pāli and the Buddhist texts. Every text names its source.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
-    searchBtn:"Search suttas and entries", searchTip:"Opens the search box. It searches on your own device and sends what you type nowhere. Shortcut: / or Ctrl+K.",
+    searchBtn:"Search suttas and entries, diacritics optional",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
@@ -1276,7 +1276,7 @@ function vPortal(){
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
     <p class="plead">${esc(p.lead)}</p>
     <p class="hstat" id="hstat"></p>
-    <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></button>${infoBtn(p.searchTip)}</div>
+    <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
 
     <section class="hsec" id="s-dpt">
       <h2>${appLogo("dpt")}</h2>

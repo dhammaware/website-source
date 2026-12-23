@@ -90,10 +90,10 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <script src="/assets/skin.js?v=20261212s"></script>
-<link rel="stylesheet" href="/assets/sadda.css?v=20261223l">
+<link rel="stylesheet" href="/assets/sadda.css?v=20261223m">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261222a">
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
-<script src="/assets/dw-search.js?v=20261223d" defer></script>
+<script src="/assets/dw-search.js?v=20261223m" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>
 <script type="application/ld+json">${json}</script>
 </head>
