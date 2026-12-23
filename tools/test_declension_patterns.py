@@ -9,7 +9,6 @@ import build_sadda as b
 ROOT = pathlib.Path(__file__).parent.parent
 PAT = json.loads((ROOT / "data/declension-patterns.json").read_text("utf-8"))["patterns"]
 COL = {"sg": 3, "pl": 4}
-RARE = {"vāyodhātu", "sukhadukkha"}  # mẫu chỉ có một bảng, chưa viết ghi chú
 
 def tables():
     for f in sorted(glob.glob(str(ROOT / "data/sadda/*.json"))):
@@ -21,16 +20,15 @@ def forms(row, col):
     return {x.strip() for x in row[col].split(",") if x.strip()}
 
 class Patterns(unittest.TestCase):
-    def test_every_table_pattern_known_or_rare(self):
+    def test_every_table_pattern_has_notes(self):
         for i, tb in tables():
             m = b.pattern_of(tb)
-            self.assertTrue(m in PAT or m in RARE, f"{i}: mẫu {m!r} chưa có ghi chú")
+            self.assertTrue(m in PAT, f"{i}: mẫu {m!r} chưa có ghi chú")
 
     def test_claims_hold_on_every_table(self):
         n = 0
         for i, tb in tables():
             m = b.pattern_of(tb)
-            if m not in PAT: continue
             by_case = {r[0]: r for r in tb["rows"]}
             for note in PAT[m]["notes"]:
                 for c in note["claims"]:
@@ -41,6 +39,15 @@ class Patterns(unittest.TestCase):
                         self.assertTrue(any(s.endswith(e) for s in shared), f"{i} {m}: không có đuôi -{e} trong {sorted(shared)}")
                     n += 1
         self.assertGreater(n, 50)
+
+    def test_single_table_patterns_present(self):
+        """Hai mẫu chỉ có một bảng (bhiru, sukha) cũng phải có ghi chú và hiện trên trang Việt, Anh."""
+        for eid, m in (("bhiru", "vāyodhātu"), ("sukha", "sukhadukkha")):
+            tb = next(t for i, t in tables() if i == eid)
+            self.assertEqual(b.pattern_of(tb), m)
+            for lang in ("vi", "en"):
+                h = b.render_decl(tb, lang, b.L[lang], fold=True)
+                for note in PAT[m]["notes"]: self.assertIn(note[lang], h)
 
     def test_text_complete_and_clean(self):
         for m, p in PAT.items():
