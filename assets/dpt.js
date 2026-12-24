@@ -127,15 +127,30 @@
   if (h1 && !main.classList.contains("idx")) h1.appendChild(info("Trang đặt bản Pāli cạnh bản dịch của Hòa thượng Thích Minh Châu. Máy rà chữ trước, người góp sức xem lại. Lời dịch được giữ nguyên.",
     "This page sets the Pāli beside Venerable Thích Minh Châu's Vietnamese translation. A machine checks the spelling first, then volunteers review it. The translation itself is kept as it is."));
 
+  function wordNoteEn() {
+    var p = el("p", "note-fx"); p.setAttribute("lang", "en");
+    [["strong", null, "Checked words."], " Words with a ", ["span", "fx", "green underline"], " were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Encoding errors (Ð in place of Đ) were corrected too, but are not underlined, to keep the page calm. Words with a ",
+      ["span", "fq", "red wavy underline"], " are places the machine doubts but has too little evidence to correct. Hover over a word, or tap it, to see the original and the evidence."].forEach(function (x) {
+      p.appendChild(typeof x === "string" ? document.createTextNode(x) : el(x[0], x[1], x[2]));
+    });
+    return p;
+  }
+
   // 1. Ghi chú đầu trang
   var notes = main.querySelectorAll(":scope > .notice, :scope > .note-nigg, :scope > .note-fx");
   if (notes.length) {
     var flash = el("div", "flash"), det = el("details"), sm = el("summary");
-    flash.appendChild(el("span", "badge beta", "Bản đọc thử"));
-    sm.appendChild(document.createTextNode("Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong."));
-    sm.appendChild(el("u", null, "Cách đọc trang"));
+    flash.appendChild(bi("span", "badge beta", "Bản đọc thử", "Trial edition"));
+    sm.appendChild(bi("span", null, "Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong.",
+      "The Pāli and the Vietnamese translation were paired paragraph by paragraph by a machine; the review is not finished yet."));
+    sm.appendChild(bi("u", null, "Cách đọc trang", "How to read this page"));
     det.appendChild(sm);
-    for (var i = 0; i < notes.length; i++) det.appendChild(notes[i]);
+    for (var i = 0; i < notes.length; i++) {
+      // Ghi chú "Chữ đã rà" là chữ Việt cố định trong ~3.400 trang; bản Anh đặt cạnh ở đây để không phải dựng lại trang
+      if (notes[i].classList.contains("note-fx")) {
+        var pair = el("div", "bi"); pair.appendChild(notes[i]).setAttribute("lang", "vi"); pair.appendChild(wordNoteEn()); det.appendChild(pair);
+      } else det.appendChild(notes[i]);
+    }
     flash.appendChild(det);
     if (sub) sub.insertAdjacentElement("afterend", flash); else main.insertBefore(flash, main.firstChild);
     sub = flash;
@@ -187,8 +202,8 @@
     }
     if (window.dptChipsUi) window.dptChipsUi();
     var stats = el("p", "dpt-stats");
-    [[pis.length, "đoạn"], [nK, "đã rà soát"], [nW, "cần xem"]].forEach(function (x) {
-      var s = el("span"); s.appendChild(el("b", null, x[0].toLocaleString("vi-VN"))); s.appendChild(document.createTextNode(x[1])); stats.appendChild(s);
+    [[pis.length, "đoạn", pis.length === 1 ? "paragraph" : "paragraphs"], [nK, "đã rà soát", "reviewed"], [nW, "cần xem", nW === 1 ? "needs a look" : "need a look"]].forEach(function (x) {
+      var s = el("span"); s.appendChild(bi("b", null, x[0].toLocaleString("vi-VN"), x[0].toLocaleString("en-US"))); s.appendChild(bi("span", null, x[1], x[2])); stats.appendChild(s);
     });
     // Ba thẻ cách đọc (Sư và Gemini duyệt mẫu 16/12/2026): Chỉ Việt (mặc định), Pāli – Việt, Rà soát. Cả ba cùng một địa chỉ,
     // chữ Pāli và Việt vẫn nằm đủ trong HTML; thẻ chỉ ẩn hiện bằng CSS. Nhớ lựa chọn ở dpt-mode (read | pv | rv).
