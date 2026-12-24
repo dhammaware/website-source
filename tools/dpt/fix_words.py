@@ -460,6 +460,8 @@ def decide(tok, lex, glex):
     if len(tok) < 3 or ROMAN.match(tok): return None
     td = td_decide(tok, lex)
     if td and td[0] == "giu": return None
+    row = TD.get(td_key(tok), {})
+    if td and row.get("nguon") == "su" and row.get("trang_thai") == "duyet": return td   # Sư đã chốt từng chữ: đứng trên bằng chứng máy tìm
     res = decide0(tok, lex, glex)
     if res and res[0] == "sua": return res               # bằng chứng ngay trong bản Pāli: giữ như cũ
     if td: return td                                     # từ điển: sửa (duyet/may) hoặc gợi ý (cho/di-ban)
