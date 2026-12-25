@@ -510,7 +510,7 @@
 (function () {
   var root = document.documentElement;
   // Thanh vị trí và nút tìm trên 3.400 trang kinh là chữ Việt cố định trong HTML; bản Anh đổi bằng bảng này (không dựng lại trang)
-  var CRUMB_EN = { "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
+  var CRUMB_EN = { "Mục lục": "Contents", "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
   // Nhãn trạng thái ở cột 3 (.ph): mã dựng bằng tiếng Việt; bản Anh đổi sang tiếng Anh, giữ chữ Việt gốc ở data-vi (Sư giao 24/12/2026)
   function chipEn(vi) {
     var m;
@@ -535,15 +535,37 @@
       ph.textContent = out; ph.setAttribute("data-shown", out);
     });
   };
+  // Dòng nguồn và thanh bài trước/sau là chữ Việt cố định trong ~3.400 trang; bản Anh đổi bằng bảng này (chữ lạ giữ nguyên)
+  var STATIC_EN = [
+    ["Nguồn Pāli: ", "Pāli source: "], [". Nguồn Việt: ", ". Vietnamese source: "],
+    ["SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana)", "SuttaCentral, Mahāsaṅgīti edition (from the Chaṭṭha Saṅgāyana)"],
+    ["SuttaCentral, bản dịch Hòa thượng Thích Minh Châu", "SuttaCentral, translation by Venerable Thích Minh Châu"],
+    [". Cả hai được máy lấy tự động từ kho dữ liệu của nguồn; mã bài và mã đoạn theo SuttaCentral.", ". Both were fetched automatically from the source's data store; sutta and paragraph codes follow SuttaCentral."],
+    ["Bài trước", "Previous"], ["Bài sau", "Next"]
+  ];
+  function staticEn(ui) {
+    document.querySelectorAll("p.src, nav.pager").forEach(function (box) {
+      var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) {
+        if (n.__vi === undefined) n.__vi = n.nodeValue;
+        var out = n.__vi;
+        if (ui === "en") STATIC_EN.forEach(function (r) { if (out.trim() === r[0].trim() || out === r[0]) out = r[1]; });
+        n.nodeValue = out;
+      }
+    });
+    var pg = document.querySelector("nav.pager");
+    if (pg) pg.setAttribute("aria-label", ui === "en" ? "Previous and next sutta" : "Bài trước và bài sau");
+  }
   function setUi(ui) {
     root.setAttribute("data-ui", ui);
-    document.querySelectorAll("nav.crumb a").forEach(function (a) {
+    staticEn(ui);
+    document.querySelectorAll("nav.crumb a, nav.crumb > span:not([aria-hidden])").forEach(function (a) {
       if (!a.hasAttribute("data-vi")) a.setAttribute("data-vi", a.textContent);
       var vi = a.getAttribute("data-vi"); a.textContent = ui === "en" && CRUMB_EN[vi] ? CRUMB_EN[vi] : vi;
     });
     // Dòng phụ dưới tiêu đề ("Kinh Sa-môn Quả · Trường Bộ 2 (DN 2)"): bản Anh bỏ tên Việt, chỉ giữ bộ và số bài
     var sub = document.querySelector(".title-sub");
-    if (sub) {
+    if (sub && !sub.querySelector("[lang]")) {   // trang mục lục /dpt/ và /dpt/<bộ>/ đã có sẵn hai thứ tiếng và dấu (i); không ghi đè bằng textContent
       if (!sub.hasAttribute("data-vi")) sub.setAttribute("data-vi", sub.textContent);
       var vi = sub.getAttribute("data-vi"), m = vi.match(/·\s*(Trường Bộ|Trung Bộ|Tương Ưng Bộ|Tăng Chi Bộ|Tiểu Bộ|Tiểu Tụng|Kinh Tập)\s*(.*)$/);
       sub.textContent = ui === "en" && m ? CRUMB_EN[m[1]] + " " + m[2] : vi;
@@ -558,6 +580,7 @@
     });    document.querySelectorAll(".langs-switch button[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === ui ? "true" : "false");
     });
+    document.dispatchEvent(new CustomEvent("dw-ui", { detail: { ui: ui } }));   // chân trang và nút "Có giúp ích không?" dựng lại theo ngôn ngữ
   }
   var ui = "vi";
   try {

@@ -655,3 +655,6 @@ html[data-ui="en"] .toc-rail .rail [lang="vi"],html[data-ui="en"] .toc-rail .pan
 /* Ngắt âm tiết chữ Pāli dài ở cột 1 (assets/dpt.js: paliShy): dấu gạch do CSS vẽ nên không nằm trong chữ khi sao chép */
 .para.pali i.sy{font-style:normal}
 .para.pali i.sy::before{content:"\00AD"}
+
+/* Chú giải màu bản Anh: đoạn tiếng Anh bên dưới đã nói đủ; bỏ các nhãn màu chữ Việt (câu, chữ, vàng, xanh) còn sót */
+html[data-ui="en"] .intro-legend{display:none}
