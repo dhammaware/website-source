@@ -18,7 +18,7 @@ esc = lambda s: html.escape(s, quote=True)
 L = {
  "vi": {"lang":"vi","wod_cap":"Từ của ngày","srch_label":"Tìm một từ Pāli","srch_ph":"Tìm từ Pāli — gõ không dấu cũng được, vd: panna hay paññā","srch_ph_s":"Tìm từ Pāli, vd: panna","srch_none":"Chưa thấy từ nào khớp trong các từ đã đăng.","srch_err":"Chưa tải được dữ liệu tìm kiếm; quý vị vẫn có thể chọn từ trong danh sách bên dưới.","srch_n":"{n} từ khớp","wod_sub":"Mỗi ngày một từ","wod_full":"Xem mục từ đầy đủ","wod_none":"Câu kinh của từ này chưa nối được tới một đoạn cụ thể trên DhammaPāṭha; quý vị có thể đọc câu kinh trong mục từ đầy đủ.","wod_more":"Mở chi tiết và các từ liên quan","wod_less":"Thu gọn chi tiết","wod_h1":"Cấu tạo và phát âm","wod_h2":"Biến cách","wod_h3":"Các từ liên quan","wod_ipa":"IPA","wod_root":"Cấu tạo","tip_kinh":"Liên kết chỉ hiện khi tìm được đúng câu kinh trong DhammaPāṭha; nếu chưa chắc, trang chỉ ghi chú và không nối đoán.","tip_label":"Giải thích","tip_all":"Các từ đã đăng","home":"DhammaSadda","back":"Trang chủ","index":"Từ vựng","pos":"Loại từ","syl":"Âm tiết","read":"Đọc gợi ý",
   "mean":"Nghĩa",
-  "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng",
+  "idx_title":"DhammaSadda · Từ vựng Pāli","idx_desc":"DhammaSadda, ứng dụng web về từ vựng Pāli, mỗi ngày một từ, có nghĩa, ngữ pháp và câu kinh, ghi rõ nguồn. Không cần tài khoản.","idx_lead":"Mỗi từ Pāli một trang: nghĩa có nguồn, ngữ pháp và câu kinh.","idx_h":"Các từ đã đăng","idx_count":"mục từ","tp_all":"Tất cả","tp_note":"Số trên thẻ là số mục từ đã đăng; một từ có thể thuộc nhiều cụm.","az_label":"Nhảy tới chữ cái",
   "form":"Ngữ pháp","tn_nav":"Sáu phần của mục từ","tn1":"Chữ và từ loại","tn2":"Phát âm","tn3":"Cấu tạo","tn4":"Nghĩa","tn5":"Câu kinh","tn6":"Liên quan","h_t1":"Chữ Pāli và từ loại","h_t2":"Phát âm","h_t3":"Cấu tạo","h_t4":"Nét nghĩa","h_t6":"Từ đồng căn và từ liên quan","tip_t1":"Chữ Pāli chính của mục từ, loại từ và giống.","tip_t2":"Phiên âm IPA, gợi ý đọc theo chuẩn Pāli Sri Lanka và âm tiết. Không có gì được gửi đi khi quý vị xem.","tip_t3":"Nguồn gốc của từ: căn từ, tiền tố, hậu tố hoặc các phần của từ ghép.","tip_t4":"Mỗi nét nghĩa đều ghi rõ nguồn tham khảo.","tip_t5":"Câu kinh và chú giải có ghi nguồn. Liên kết sang DhammaPāṭha chỉ hiện khi tìm đúng câu; chưa chắc thì chỉ ghi chú, không nối đoán.","tip_t6":"Các từ Pāli có liên hệ về gốc hay về nghĩa; từ đã đăng thì có liên kết.","gcase":"Cách (Kaccāyana)","gfunc":"Chức năng","gsg":"Số ít","gpl":"Số nhiều","tip_gpat":"Những cách nào dùng chung một dạng chữ trong nhóm danh từ này, để khi đọc câu kinh quý vị không nhầm cách. Đối chiếu từ chính các bảng biến cách của mục từ (nguồn DPD).","fparts_h":"Các phần của chữ","fcomp":"Loại từ ghép","tip_fparts":"Chữ Pāli thường được ghép từ các phần: căn từ là gốc mang nghĩa chính, tiền tố đứng trước căn từ, hậu tố đứng sau để tạo loại từ, và từ ghép là hai chữ hay nhiều chữ nối lại. Bảng này tách chuỗi cấu tạo của DPD thành từng phần để quý vị dễ đọc.","gx_to":"Tới câu kinh số","gx_note":"Dạng được tô sáng có mặt trong câu kinh minh hoạ; số nhỏ bên cạnh nối tới câu ấy.","tip_gx":"Chỉ là chữ có mặt trong câu. Một dạng dùng chung cho nhiều cách thì chưa nói được câu ấy đang dùng ở cách nào; xin xem ghi chú dưới câu kinh.","tip_gtab":"Mỗi hàng là một cách. Cột Chức năng nói cách ấy thường dùng để làm gì trong câu; bảng gồm bảy cách chính và Hô cách (ālapana). Tên cách theo Kaccāyana.","tip_gcase":"Tên cách theo Kaccāyana, tên tiếng Việt, số thứ tự và viết tắt quen dùng (nom., acc., …).","tip_gfunc":"Cách ấy thường dùng để làm gì. Lời giải ngắn cho người mới, kèm câu sūtra của Kaccāyana.","gnote":"Có chỗ hình thái trùng nhau giữa các cách. Mỗi cách vẫn giữ một dòng riêng, vì chức năng khác nhau.","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách, câu sūtra và lời giải chức năng: Kaccāyana-vyākaraṇa, Kārakakappa; số sūtra (bản VRI/CST4, tipitaka.org) chỉ hiện khi mục có dữ liệu.","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","hintnote_at":"Nhấn ở âm “{s}” theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
@@ -59,7 +59,7 @@ L = {
   "ev":{"under_review":"đang đối chiếu","verified":"đã kiểm"},"srcname":{"dpd":"DPD"}},
  "en": {"lang":"en","wod_cap":"Word of the day","srch_label":"Find a Pāli word","srch_ph":"Find a Pāli word — diacritics optional, e.g. panna or paññā","srch_ph_s":"Find a Pāli word, e.g. panna","srch_none":"No published word matches.","srch_err":"The search data could not be loaded; you can still pick a word from the list below.","srch_n":"Matches: {n}","wod_sub":"One Pāli word a day","wod_full":"Open the full entry","wod_none":"This word's passage is not yet linked to a specific place in DhammaPāṭha; you can read the passage in the full entry.","wod_more":"Open details and related words","wod_less":"Collapse details","wod_h1":"Formation and pronunciation","wod_h2":"Declension","wod_h3":"Related words","wod_ipa":"IPA","wod_root":"Formation","tip_kinh":"The link appears only when the exact passage is found in DhammaPāṭha; when unsure, the page only adds a note and does not guess a link.","tip_label":"Explanation","tip_all":"Published words","home":"DhammaSadda","back":"Home","index":"Vocabulary","pos":"Part of speech","syl":"Syllables","read":"Reading hint",
   "mean":"Meaning",
-  "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published words",
+  "idx_title":"DhammaSadda · Pāli vocabulary","idx_desc":"One page per Pāli word: sourced meanings, grammar and passages.","idx_lead":"One page per Pāli word: sourced meanings, grammar and passages.","idx_h":"Published entries","idx_count":"words","tp_all":"All","tp_note":"Each number counts published entries; a word may belong to more than one group.","az_label":"Jump to letter",
   "form":"Grammar","tn_nav":"The six parts of the entry","tn1":"Word","tn2":"Sound","tn3":"Formation","tn4":"Meanings","tn5":"Passages","tn6":"Related","h_t1":"Pāli word and part of speech","h_t2":"Pronunciation","h_t3":"Formation","h_t4":"Meanings","h_t6":"Cognates and related words","tip_t1":"The main Pāli word of the entry, its part of speech and gender.","tip_t2":"IPA, a reading hint following Sri Lankan Pāli, and the syllables. Nothing is sent anywhere while you read.","tip_t3":"Where the word comes from: root, prefix, suffix or parts of a compound.","tip_t4":"Each meaning cites its source.","tip_t5":"Passages from the canon and commentary with sources. The DhammaPāṭha link appears only when the exact passage is found; otherwise only a note is shown.","tip_t6":"Pāli words related by root or meaning; published ones are linked.","gcase":"Case (Kaccāyana)","gfunc":"Function","gsg":"Singular","gpl":"Plural","tip_gpat":"Which cases share one written form in this group of nouns, so you do not confuse the case when reading a passage. Compiled from the entry's own declension tables (source: DPD).","fparts_h":"Parts of the word","fcomp":"Compound type","tip_fparts":"A Pāli word is often built from parts: the root carries the core meaning, a prefix stands before the root, a suffix stands after it to form a type of word, and a compound joins two or more words. This list splits the DPD construction string into its parts for easier reading.","gx_to":"Go to passage number","gx_note":"A highlighted form occurs in an illustrative passage; the small number beside it links to that passage.","tip_gx":"This only shows that the word occurs in the passage. A form shared by several cases does not tell which case the passage uses; please see the note under the passage.","tip_gtab":"Each row is one case. The Function column says what that case is usually used for in a sentence; the table has the seven main cases and the vocative (ālapana). Case names follow Kaccāyana.","tip_gcase":"Case name after Kaccāyana, its number and the usual abbreviation (nom., acc., …).","tip_gfunc":"What the case is usually used for. A short line for newcomers, with the Kaccāyana sūtra.","gnote":"In places the forms of different cases coincide. Each case still keeps its own row, because its function differs.","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names, sūtra text and function lines: Kaccāyana-vyākaraṇa, Kārakakappa; sūtra numbers (VRI/CST4 edition, tipitaka.org) appear only where an entry has them.","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","hintnote_at":"Stress on the syllable “{s}” follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
@@ -371,6 +371,42 @@ def build_clusters_json(ents, topics):
         if es: out.append({"id": c["id"], "title": {"vi": c["title"]["vi"], "en": c["title"]["en"]}, "entries": es})
     return {"version": 1, "clusters": out}
 
+# Khu "Các từ đã đăng" (Sư duyệt mẫu 1.1, 25/12/2026). Lọc theo cụm bằng CSS nên số cụm có giới hạn:
+# assets/sadda-index.css chỉ viết sẵn dòng cho .wf1 đến .wf20.
+MAX_TOPIC_CHIPS = 20
+MIN_TOPIC_ENTRIES = 3   # cụm có từ 3 từ đã đăng mới hiện thẻ
+
+def check_topic_limit(topics):
+    """Dừng trước khi ghi tệp nào nếu số cụm vượt số dòng CSS: cụm thứ 21 sẽ hiện thẻ nhưng bấm vào không lọc."""
+    n = len(topics.get("clusters", []))
+    if n > MAX_TOPIC_CHIPS:
+        raise SystemExit(f"LỖI: data/topic-clusters.json có {n} cụm, vượt giới hạn {MAX_TOPIC_CHIPS} của assets/sadda-index.css. "
+                         "Viết thêm dòng .wf trong tệp CSS ấy rồi tăng MAX_TOPIC_CHIPS.")
+
+def word_index(entries, lang, t, topics=None):
+    """Tiêu đề kèm số mục, hàng thẻ cụm, hàng chữ cái và lưới từ. Chạy không cần JavaScript."""
+    from search_normalize import fold_key
+    shown = [c for c in build_clusters_json(entries, topics or {})["clusters"] if len(c["entries"]) >= MIN_TOPIC_ENTRIES]
+    chips = [("all", t["tp_all"], len(entries))] + [(c["id"], c["title"][lang], len(c["entries"])) for c in shown]
+    radios = "".join(f'<input class="wf wf{n}" type="radio" name="topic" id="topic-{cid}" autocomplete="off"{" checked" if n == 0 else ""}>'
+                     for n, (cid, _, _) in enumerate(chips))
+    labels = "".join(f'<label for="topic-{cid}">{esc(title)} <b>{count}</b></label>' for cid, title, count in chips)
+    items = ""; letters = []
+    for e in entries:
+        letter = fold_key(e["lemma"])[0]; anchor = ""
+        if letter not in letters: letters.append(letter); anchor = f' id="{letter}"'
+        cls = " ".join(f"c{n}" for n, c in enumerate(shown, 1) if e["id"] in c["entries"])
+        cls_attr = f' class="{cls}"' if cls else ""
+        items += (f'<li{anchor}{cls_attr} data-ipa="{esc(e.get("ipa", ""))}">'
+                  f'<a href="{url(lang, e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span>{esc(e["meanings"][0][lang])}</span></li>')
+    az = "".join(f'<a href="#{x}">{x.upper()}</a>' for x in sorted(letters))
+    return f'''<h2 id="words">{t["idx_h"]} <span class="wcount">· {len(entries)} {t["idx_count"]}</span></h2>
+<div class="windex" role="group" aria-labelledby="words">{radios}
+<div class="wchips">{labels}</div>
+<p class="wnote">{t["tp_note"]}</p>
+<nav class="waz" aria-label="{t["az_label"]}">{az}</nav>
+<ul class="wordlist">{items}</ul></div>'''
+
 def word_of_day(e, lang, t):
     """Khung 'Từ của ngày' ở trang chỉ mục (S1e-1): từ, phiên âm, nghĩa chính, liên kết sang DhammaPāṭha khi khớp rõ, chi tiết thu gọn."""
     vi = lang == "vi"; m0 = e["meanings"][0]
@@ -569,10 +605,9 @@ def page(e, lang, draft):
 </html>
 '''
 
-def index_page(entries, lang, wod=None):
+def index_page(entries, lang, wod=None, topics=None):
     t = L[lang]; other = "en" if lang=="vi" else "vi"
     canon = SITE+idx(lang)
-    items = "".join(f'<li data-ipa="{esc(e.get("ipa", ""))}"><a href="{url(lang,e["id"])}" lang="pi">{esc(e["lemma"])}</a> <span>{esc(e["meanings"][0]["vi" if lang=="vi" else "en"])}</span></li>' for e in entries)
     jsonld = {"@context":"https://schema.org","@graph":[
       {"@type":"CollectionPage","name":t["idx_title"],"url":canon,"inLanguage":lang,"description":t["idx_desc"]},
       {"@type":"BreadcrumbList","itemListElement":[
@@ -608,6 +643,7 @@ def index_page(entries, lang, wod=None):
 <script src="/assets/skin.js?v=20261212s"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261223m">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261223m">
+<link rel="stylesheet" href="/assets/sadda-index.css?v=20261225a">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
 <script src="/assets/search-normalize.js?v=20261215a" defer></script>
@@ -632,8 +668,7 @@ def index_page(entries, lang, wod=None):
 {saved_list_shell(lang, t) if wod else ""}
 {backup_shell(lang, t) if wod else ""}
 <p class="lead">{t["idx_lead"]}</p>
-<h2>{t["idx_h"]}</h2>
-<ul class="wordlist">{items}</ul>
+{word_index(entries, lang, t, topics)}
 </article></div></main>
 <footer class="foot"><div class="wrap">
 <p><a href="{home(lang)}">DhammaWare</a><span class="sep">•</span><a href="{home(lang)}#privacy">{t["legal"]}</a></p>
@@ -661,6 +696,9 @@ def main():
     src = pathlib.Path(sys.argv[1]); draft = "--draft" in sys.argv
     today = (sys.argv[sys.argv.index("--today")+1] if "--today" in sys.argv
              else datetime.datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d"))
+    tc = ROOT/"data"/"topic-clusters.json"
+    topics = json.loads(tc.read_text("utf-8")) if tc.exists() else {}
+    check_topic_limit(topics)
     made = []; ents = []; upcoming = []
     for f in sorted(src.glob("*.json")):
         e = json.loads(f.read_text("utf-8"))
@@ -680,7 +718,7 @@ def main():
         by_date = sorted(ents, key=lambda e: ((e.get("publish_date") or e["approved_date"]), e["id"]))
         wod = next((e for e in by_date if (e.get("publish_date") or e["approved_date"]) == today), by_date[-1])
         for lang in ("vi","en"):
-            d = ROOT / idx(lang).strip("/"); (d/"index.html").write_text(index_page(ents, lang, wod), "utf-8"); made.append(str(d/"index.html"))
+            d = ROOT / idx(lang).strip("/"); (d/"index.html").write_text(index_page(ents, lang, wod, topics), "utf-8"); made.append(str(d/"index.html"))
         words = sorted(({"id":e["id"],"lemma":e["lemma"],"ipa":e.get("ipa",""),"date":e.get("publish_date") or e["approved_date"]} for e in ents), key=lambda w:(w["date"],w["id"]))
         (ROOT/"sadda"/"words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/words.json")
         # Bảng chữ -> mục từ cho trang kinh DhammaPāṭha (assets/dpt-sadda.js): chỉ mục đã đăng, dạng chữ nào thuộc hai mục thì bỏ (như build_links)
@@ -700,9 +738,8 @@ def main():
         lem_idx, frm_idx = build_search_indexes(ents)
         for name, data in (("index-lemma.json", lem_idx), ("index-forms.json", frm_idx)):
             (ROOT/"sadda"/name).write_text(json.dumps(data, ensure_ascii=False, separators=(",",":"))+"\n", "utf-8"); made.append("sadda/"+name)
-        tc = ROOT/"data"/"topic-clusters.json"
-        if tc.exists():
-            (ROOT/"sadda"/"clusters.json").write_text(json.dumps(build_clusters_json(ents, json.loads(tc.read_text("utf-8"))), ensure_ascii=False, separators=(",",":"))+"\n", "utf-8"); made.append("sadda/clusters.json")
+        if topics:
+            (ROOT/"sadda"/"clusters.json").write_text(json.dumps(build_clusters_json(ents, topics), ensure_ascii=False, separators=(",",":"))+"\n", "utf-8"); made.append("sadda/clusters.json")
         nxt = sorted(upcoming, key=lambda w:(w["date"],w["lemma"]))[:7]
         (ROOT/"sadda"/"next.json").write_text(json.dumps(nxt, ensure_ascii=False, indent=1)+"\n", "utf-8"); made.append("sadda/next.json")
         sm = ROOT/"sitemap.xml"; x = sm.read_text("utf-8")
