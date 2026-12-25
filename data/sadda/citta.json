@@ -1,0 +1,171 @@
+{
+ "id": "citta",
+ "lemma": "citta",
+ "status": "draft",
+ "approved_date": "2026-12-25",
+ "ipa": "/t͡ʃɪt̪t̪ə/",
+ "hint_vi": "",
+ "syllables": "cit·ta",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "tâm.",
+   "en": "mind; heart",
+   "src": "dpd",
+   "tag": "citta 1.1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "ý nghĩ; ý định.",
+   "en": "thought; intention; idea",
+   "src": "dpd",
+   "tag": "citta 1.2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √cit + ta (suy nghĩ, chủ ý). Căn từ √cit, hậu tố ta; từ động từ ceteti.",
+  "en": "DPD: √cit + ta (to think, to intend). Root √cit, suffix ta; from the verb ceteti."
+ },
+ "related": [
+  {
+   "pali": "cetasika",
+   "vi": "tâm sở",
+   "en": "mental factor"
+  },
+  {
+   "pali": "cittānupassanā",
+   "vi": "quán tâm trên tâm",
+   "en": "observation of mind"
+  },
+  {
+   "pali": "mano",
+   "vi": "ý",
+   "en": "mind"
+  },
+  {
+   "pali": "viññāṇa",
+   "vi": "thức",
+   "en": "consciousness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idha, bhikkhave, bhikkhu sarāgaṃ vā cittaṃ ‘sarāgaṃ citta’nti pajānāti, vītarāgaṃ vā cittaṃ ‘vītarāgaṃ citta’nti pajānāti …",
+   "vi": "Này các tỳ khưu, ở đây vị tỳ khưu khi tâm có tham thì biết rõ “tâm có tham”, khi tâm không tham thì biết rõ “tâm không tham” …",
+   "ref_vi": "Majjhimanikāya, Satipaṭṭhānasutta (MN 10) (SuttaCentral: MN 10), bản VRI/CST4; trang PTS: tập 1, tr. 59",
+   "ref_en": "Majjhimanikāya, Satipaṭṭhānasutta (MN 10) (SuttaCentral MN 10), VRI/CST4 edition; PTS page: vol. 1, p. 59",
+   "en": "It’s when a mendicant understands mind with greed as ‘mind with greed,’ and mind without greed as ‘mind without greed.’ …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Cittanti ārammaṇaṃ cintetīti cittaṃ; vijānātīti attho.",
+   "vi": "“Citta”: suy nghĩ về đối tượng nên gọi là tâm; nghĩa là biết rõ.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Kāmāvacarakusalapadabhājanīyaṃ, bản VRI/CST4; trang PTS: tr. 63",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Kāmāvacarakusalapadabhājanīyaṃ, VRI/CST4 edition; PTS page: p. 63",
+   "en": "“Citta”: it thinks of an object, so it is called mind; the meaning is that it cognizes.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a; DPD lấy chính từ này làm mẫu biến cách.",
+    "DPD ghi riêng một chữ “citta” khác, từ căn √citt: “được trang hoàng; nhiều vẻ; bức vẽ”. Mục này chỉ nói về nghĩa “tâm”."
+   ],
+   "en": [
+    "Neuter a-stem noun; DPD uses this very word as the declension pattern.",
+    "DPD lists separately another “citta”, from the root √citt: “decorated; varied; picture”. This entry covers only the sense “mind”."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, mẫu “citta”",
+    "en": "Neuter, the pattern “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "cittaṃ",
+      "cittā, cittāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "cittaṃ",
+      "cittāni, citte",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "cittā, cittena",
+      "cittebhi, cittehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "cittassa, cittāya",
+      "cittānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "cittato, cittamhā, cittasmā, cittā",
+      "cittebhi, cittehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "cittassa",
+      "cittāna, cittānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "cittamhi, cittasmiṃ, citte",
+      "cittesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "citta, cittaṃ, cittā",
+      "cittā, cittāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "cittaṃ: cách 2, số ít, giống trung, đối tượng của “pajānāti”; “sarāgaṃ” (có tham) và “vītarāgaṃ” (đã lìa tham) là tính từ đi theo.",
+    "en": "cittaṃ: accusative singular neuter, object of “pajānāti”; “sarāgaṃ” (with greed) and “vītarāgaṃ” (free of greed) are adjectives agreeing with it."
+   },
+   {
+    "vi": "cittaṃ: cách 1, số ít, giống trung; “cintetī” là động từ cùng gốc nghĩa “suy nghĩ”.",
+    "en": "cittaṃ: nominative singular neuter; “cintetī” is a related verb, “thinks”."
+   }
+  ]
+ }
+}

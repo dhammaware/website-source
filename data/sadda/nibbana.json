@@ -1,0 +1,171 @@
+{
+ "id": "nibbana",
+ "lemma": "nibbāna",
+ "status": "draft",
+ "approved_date": "2026-12-25",
+ "ipa": "/n̪ɪbbɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "nib·bā·na",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "(phiền não) sự dập tắt hoàn toàn; sự giải thoát trọn vẹn; Niết-bàn.",
+   "en": "(of mental defilement) complete quenching; total emancipation; complete cooling",
+   "src": "dpd",
+   "tag": "nibbāna 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(lửa) sự tắt.",
+   "en": "(of fire) extinguishing; quenching; going out",
+   "src": "dpd",
+   "tag": "nibbāna 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: nī + √vā > bā + ana; nghĩa đen “thổi tắt đi”. Tiền tố nī (ra, lìa), căn từ √vā (thổi), hậu tố ana; từ động từ nibbāti.",
+  "en": "DPD: nī + √vā > bā + ana; literally “blowing away”. Prefix nī (out, away), root √vā (to blow), suffix ana; from the verb nibbāti."
+ },
+ "related": [
+  {
+   "pali": "parinibbāna",
+   "vi": "sự tịch diệt hoàn toàn, Bát-niết-bàn",
+   "en": "complete extinguishment"
+  },
+  {
+   "pali": "nibbuta",
+   "vi": "đã nguội tắt, đã an tịnh",
+   "en": "quenched"
+  },
+  {
+   "pali": "nirodha",
+   "vi": "sự diệt",
+   "en": "cessation"
+  },
+  {
+   "pali": "taṇhākkhaya",
+   "vi": "sự đoạn tận ái",
+   "en": "ending of craving"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Etaṃ santaṃ etaṃ paṇītaṃ yadidaṃ sabbasaṅkhārasamatho sabbūpadhipaṭinissaggo taṇhākkhayo virāgo nirodho nibbāna’nti.",
+   "vi": "“Đây là an tịnh, đây là thù thắng, tức là sự lắng yên của mọi hành, sự từ bỏ mọi sanh y, sự đoạn tận ái, sự ly tham, sự diệt, Niết-bàn.”",
+   "ref_vi": "Majjhimanikāya, Mahāmālukyasutta (MN 64) (SuttaCentral: MN 64), bản VRI/CST4; trang PTS: tập 1, tr. 436",
+   "ref_en": "Majjhimanikāya, Mahāmālukyasutta (MN 64) (SuttaCentral MN 64), VRI/CST4 edition; PTS page: vol. 1, p. 436",
+   "en": "‘This is peaceful; this is sublime—that is, the stilling of all activities, the letting go of all attachments, the ending of craving, fading away, cessation, extinguishment.’",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Nibbānassa sacchikiriyāyāti taṇhāvānavirahitattā nibbānanti laddhanāmassa amatassa sacchikiriyāya, attapaccakkhatāyāti vuttaṃ hoti.",
+   "vi": "“Để chứng ngộ Niết-bàn”: để chứng ngộ pháp bất tử, được gọi là Niết-bàn vì vắng “vāna” là ái; nghĩa là để tự mình thấy rõ.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 751",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 751",
+   "en": "“To realize Nibbāna”: to realize the deathless, which is named Nibbāna because it is free of the “vāna” that is craving; that is, to see it directly for oneself.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Hai cách giải thích gốc chữ cùng được ghi ở mục này: DPD theo căn √vā (thổi), Chú giải theo ý “vắng vāna”, tức vắng ái."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "Two explanations of the word are recorded in this entry: DPD derives it from the root √vā (to blow); the commentary explains it as “free of vāna”, that is, free of craving."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "nibbānaṃ",
+      "nibbānā, nibbānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "nibbānaṃ",
+      "nibbānāni, nibbāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "nibbānā, nibbānena",
+      "nibbānebhi, nibbānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "nibbānassa, nibbānāya",
+      "nibbānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "nibbānato, nibbānamhā, nibbānasmā, nibbānā",
+      "nibbānebhi, nibbānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "nibbānassa",
+      "nibbānāna, nibbānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "nibbānamhi, nibbānasmiṃ, nibbāne",
+      "nibbānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "nibbāna, nibbānaṃ, nibbānā",
+      "nibbānā, nibbānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "nibbānaṃ: cách 1, số ít, giống trung (viết “nibbāna’nti” khi đi với “ti”).",
+    "en": "nibbānaṃ: nominative singular neuter (written “nibbāna’nti” before “ti”)."
+   },
+   {
+    "vi": "nibbānassa: cách 6, số ít, giống trung; “sacchikiriyāya” cách 4, “để chứng ngộ”.",
+    "en": "nibbānassa: genitive singular neuter; “sacchikiriyāya” is dative, “for the realization”."
+   }
+  ]
+ }
+}

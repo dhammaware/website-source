@@ -1,0 +1,178 @@
+{
+ "id": "sanna",
+ "lemma": "saññā",
+ "status": "draft",
+ "approved_date": "2026-12-25",
+ "ipa": "/s̪əɲɲɑː/",
+ "hint_vi": "",
+ "syllables": "sañ·ñā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "tưởng; sự nhận ra, ghi nhận; uẩn thứ ba trong năm uẩn.",
+   "en": "perception; conception; recognition; third of the five aggregates",
+   "src": "dpd",
+   "tag": "saññā 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "tên gọi; khái niệm; ý niệm.",
+   "en": "name; label; concept; notion",
+   "src": "dpd",
+   "tag": "saññā 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự có ý thức, có hay biết.",
+   "en": "consciousness; awareness",
+   "src": "dpd",
+   "tag": "saññā 4",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + √ñā + ā; nghĩa đen “biết gộp lại”. Tiền tố saṃ (cùng nhau), căn từ √ñā (biết), hậu tố ā; từ động từ sañjānāti.",
+  "en": "DPD: saṃ + √ñā + ā; literally “knowing together”. Prefix saṃ (together), root √ñā (to know), suffix ā; from the verb sañjānāti."
+ },
+ "related": [
+  {
+   "pali": "viññāṇa",
+   "vi": "thức",
+   "en": "consciousness"
+  },
+  {
+   "pali": "paññā",
+   "vi": "tuệ",
+   "en": "wisdom"
+  },
+  {
+   "pali": "aniccasaññā",
+   "vi": "tưởng về vô thường",
+   "en": "perception of impermanence"
+  },
+  {
+   "pali": "ālokasaññā",
+   "vi": "tưởng ánh sáng",
+   "en": "perception of light"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Sañjānāti sañjānātī’ti kho, āvuso, tasmā saññāti vuccati. Kiñca sañjānāti? Nīlakampi sañjānāti, pītakampi sañjānāti, lohitakampi sañjānāti, odātampi sañjānāti.",
+   "vi": "Này hiền giả, vì “nhận ra, nhận ra” nên gọi là tưởng. Nhận ra điều gì? Nhận ra màu xanh, nhận ra màu vàng, nhận ra màu đỏ, nhận ra màu trắng.",
+   "ref_vi": "Majjhimanikāya, Mahāvedallasutta (MN 43) (SuttaCentral: MN 43), bản VRI/CST4; trang PTS: tập 1, tr. 293",
+   "ref_en": "Majjhimanikāya, Mahāvedallasutta (MN 43) (SuttaCentral MN 43), VRI/CST4 edition; PTS page: vol. 1, p. 293",
+   "en": "It’s called perception because it perceives. And what does it perceive? It perceives blue, yellow, red, and white.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Saññāya sañjānanalakkhaṇaṃ.",
+   "vi": "Tưởng có đặc tướng là sự nhận ra.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "Perception has the characteristic of recognizing.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Ba chữ saññā, viññāṇa, paññā cùng căn √ñā (biết), khác nhau ở tiền tố: saṃ-, vi-, pa-."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The three words saññā, viññāṇa and paññā share the root √ñā (to know) and differ in their prefix: saṃ-, vi-, pa-."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "saññā",
+      "saññā, saññāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "saññaṃ",
+      "saññā, saññāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "saññā, saññāya",
+      "saññābhi, saññāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "saññāya",
+      "saññānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "saññato, saññāto, saññāya",
+      "saññābhi, saññāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "saññāya",
+      "saññānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "saññāya, saññāyaṃ",
+      "saññāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sañña, saññe",
+      "saññā, saññāyo, saññe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "saññā: cách 1, số ít, giống cái; “ti” đánh dấu chữ được trích lại. “sañjānāti” là động từ cùng căn.",
+    "en": "saññā: nominative singular feminine; “ti” marks the quoted word. “sañjānāti” is the verb from the same root."
+   },
+   {
+    "vi": "saññāya: cách 6, số ít, giống cái.",
+    "en": "saññāya: genitive singular feminine."
+   }
+  ]
+ }
+}
