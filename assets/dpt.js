@@ -541,12 +541,19 @@
     ["SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana)", "SuttaCentral, Mahāsaṅgīti edition (from the Chaṭṭha Saṅgāyana)"],
     ["SuttaCentral, bản dịch Hòa thượng Thích Minh Châu", "SuttaCentral, translation by Venerable Thích Minh Châu"],
     [". Cả hai được máy lấy tự động từ kho dữ liệu của nguồn; mã bài và mã đoạn theo SuttaCentral.", ". Both were fetched automatically from the source's data store; sutta and paragraph codes follow SuttaCentral."],
-    ["Bài trước", "Previous"], ["Bài sau", "Next"]
+    ["Bài trước", "Previous"], ["Bài sau", "Next"],
+    ["Kinh tạng · Sutta", "Sutta Piṭaka"], ["Tiểu Tụng · Khuddakapāṭha", "Khuddakapāṭha"], ["Kinh Tập · Suttanipāta", "Suttanipāta"],
+    ["Cây mục lục và mã bài theo SuttaCentral (dn1, mn10, sn12.2…), xếp tự động theo cấu trúc kho.", "Contents tree and sutta codes follow SuttaCentral (dn1, mn10, sn12.2…), arranged automatically from the source's structure."]
   ];
+  // Khay mục lục bên trái: "Trường Bộ · DN" và "Mục lục Trường Bộ" lấy tên bộ từ CRUMB_EN
+  [["Trường Bộ", "DN"], ["Trung Bộ", "MN"], ["Tương Ưng Bộ", "SN"], ["Tăng Chi Bộ", "AN"], ["Tiểu Bộ", "KN"]].forEach(function (b) {
+    STATIC_EN.push([b[0] + " · " + b[1], CRUMB_EN[b[0]] + " · " + b[1]], ["Mục lục " + b[0], CRUMB_EN[b[0]] + " contents"]);
+  });
   function staticEn(ui) {
-    document.querySelectorAll("p.src, nav.pager").forEach(function (box) {
+    document.querySelectorAll("p.src, nav.pager, aside.side").forEach(function (box) {
       var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n;
       while ((n = w.nextNode())) {
+        if (n.parentNode.closest("aside [lang]")) continue;   // đầu khay do mã dựng, đã có sẵn hai thứ tiếng
         if (n.__vi === undefined) n.__vi = n.nodeValue;
         var out = n.__vi;
         if (ui === "en") STATIC_EN.forEach(function (r) { if (out.trim() === r[0].trim() || out === r[0]) out = r[1]; });
@@ -555,6 +562,9 @@
     });
     var pg = document.querySelector("nav.pager");
     if (pg) pg.setAttribute("aria-label", ui === "en" ? "Previous and next sutta" : "Bài trước và bài sau");
+    var sd = document.querySelector("aside.side"), tr = sd && sd.querySelector("nav");
+    if (sd) sd.setAttribute("aria-label", ui === "en" ? "Sutta Piṭaka contents" : "Mục lục Kinh tạng");
+    if (tr) tr.setAttribute("aria-label", ui === "en" ? "Sutta Piṭaka tree" : "Cây Kinh tạng");
   }
   function setUi(ui) {
     root.setAttribute("data-ui", ui);
