@@ -10,15 +10,27 @@
   "use strict";
   var d = document, w = window;
 
-  var en = (d.documentElement.getAttribute("lang") || "vi").toLowerCase().indexOf("en") === 0;
-  try { if (location.pathname === "/" && localStorage.getItem("dw-lang") === "en") en = true; } catch (e) {}
-  var T = en ? {
-    q: "Was this page helpful?",
-    y: "Yes", n: "No", thanks: "Thank you. Only a count is kept; nothing about you."
-  } : {
-    q: "Trang này có giúp ích không?",
-    y: "Có", n: "Không", thanks: "Cảm ơn. Chỉ một con số được ghi lại, không ghi gì về người bấm."
+  /* Ngôn ngữ: lang="en" như cũ; trang chủ theo dw-lang; riêng /dpt/ (lang="vi" cố định) theo data-ui do dpt.js đặt, hoặc ?lang=, dw-lang, ngôn ngữ trình duyệt */
+  function isEn() {
+    var en = (d.documentElement.getAttribute("lang") || "vi").toLowerCase().indexOf("en") === 0;
+    try {
+      if (location.pathname === "/" && localStorage.getItem("dw-lang") === "en") en = true;
+      if (location.pathname.indexOf("/dpt/") === 0) {
+        var ui = d.documentElement.getAttribute("data-ui");
+        if (ui === "en" || ui === "vi") return ui === "en";
+        var q = new URLSearchParams(location.search).get("lang"), sv = localStorage.getItem("dw-lang");
+        if (q === "en" || q === "vi") return q === "en";
+        if (sv === "en" || sv === "vi") return sv === "en";
+        return (navigator.language || "vi").toLowerCase().indexOf("vi") !== 0;
+      }
+    } catch (e) {}
+    return en;
+  }
+  var TEXT = {
+    en: { q: "Was this page helpful?", y: "Yes", n: "No", thanks: "Thank you. Only a count is kept; nothing about you." },
+    vi: { q: "Trang này có giúp ích không?", y: "Có", n: "Không", thanks: "Cảm ơn. Chỉ một con số được ghi lại, không ghi gì về người bấm." }
   };
+  var T = TEXT[isEn() ? "en" : "vi"];
 
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -36,6 +48,8 @@
   function helpfulBox() {
     var path = location.pathname;
     if (!PAGE_RE.test(path) || /^\/dpt\/contribute\/$/.test(path)) return;
+    T = TEXT[isEn() ? "en" : "vi"];
+    var old = d.querySelector(".dw-hi"); if (old && old.parentNode) old.parentNode.removeChild(old);   // dựng lại khi đổi ngôn ngữ
     var host = d.querySelector("main article") || d.querySelector("main.read > div") || d.querySelector("main");
     if (!host) return;
     addCss();
@@ -56,6 +70,6 @@
     box.appendChild(y); box.appendChild(n); host.appendChild(box);
   }
 
-  function start() { helpfulBox(); }
+  function start() { helpfulBox(); d.addEventListener("dw-ui", helpfulBox); }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();
 })();

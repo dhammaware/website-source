@@ -50,6 +50,21 @@
       '<div class="f-fine">' + COPY + "</div>";
   }
   window.dwFooter = { html: html };
+  /* Ngôn ngữ của trang con: /en/ và lang="en" như cũ; riêng /dpt/ (lang="vi" cố định) theo ?lang=, khoá dw-lang, rồi ngôn ngữ trình duyệt, giống dpt.js */
+  function pageEn() {
+    var p = location.pathname;
+    if (p.indexOf("/en/") === 0 || document.documentElement.lang === "en") return true;
+    if (p.indexOf("/dpt/") !== 0) return false;
+    var ui = document.documentElement.getAttribute("data-ui");
+    if (ui === "en" || ui === "vi") return ui === "en";
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en" || q === "vi") return q === "en";
+      var s = localStorage.getItem("dw-lang");
+      if (s === "en" || s === "vi") return s === "en";
+      return (navigator.language || "vi").toLowerCase().indexOf("vi") !== 0;
+    } catch (e) { return false; }
+  }
 
   /* Trang con: kiểu đầy đủ cho các trang thông tin, gọn cho phần còn lại. */
   function apply() {
@@ -57,10 +72,11 @@
     if (p === "/" || p === "/index.html") return;
     var f = document.querySelector("footer.foot");
     if (!f) return;
-    var en = p.indexOf("/en/") === 0 || document.documentElement.lang === "en";
     var full = /^(\/en)?\/(faq|about|sampajanna)\//.test(p);
     var w = f.querySelector(".wrap") || f;
-    w.innerHTML = html(full ? "full" : "compact", en ? "en" : "vi", false);
+    w.innerHTML = html(full ? "full" : "compact", pageEn() ? "en" : "vi", false);
+    // Trang kinh /dpt/ đổi ngôn ngữ ngay trong trang (dpt.js phát sự kiện dw-ui): dựng lại chữ chân trang
+    document.addEventListener("dw-ui", function () { w.innerHTML = html(full ? "full" : "compact", pageEn() ? "en" : "vi", false); });
     var st = document.createElement("style");
     if (!full) {
       f.classList.add("f-compact");
