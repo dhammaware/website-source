@@ -1,0 +1,172 @@
+{
+ "id": "vedana",
+ "lemma": "vedanā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2026-12-30",
+ "ipa": "/ʋeːd̪ən̪ɑː/",
+ "hint_vi": "",
+ "syllables": "ve·da·nā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "thọ; cảm thọ dễ chịu, khó chịu hoặc trung tính; uẩn thứ hai trong năm uẩn.",
+   "en": "feeling; felt experience, pleasant, unpleasant or neutral; second of the five aggregates",
+   "src": "dpd",
+   "tag": "vedanā 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "cảm giác đau.",
+   "en": "pain",
+   "src": "dpd",
+   "tag": "vedanā 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √vid > ved + anā; nghĩa đen “làm cho biết”. Căn từ √vid (biết, cảm nhận), hậu tố anā; từ động từ vedeti.",
+  "en": "DPD: √vid > ved + anā; literally “causing to know”. Root √vid (to know, to feel), suffix anā; from the verb vedeti."
+ },
+ "related": [
+  {
+   "pali": "phassa",
+   "vi": "xúc",
+   "en": "contact"
+  },
+  {
+   "pali": "sukhā vedanā",
+   "vi": "thọ lạc",
+   "en": "pleasant feeling"
+  },
+  {
+   "pali": "vedanānupassanā",
+   "vi": "quán thọ trên các thọ",
+   "en": "observation of feelings"
+  },
+  {
+   "pali": "taṇhā",
+   "vi": "ái",
+   "en": "craving"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "“Tisso kho imā, āvuso visākha, vedanā – sukhā vedanā, dukkhā vedanā, adukkhamasukhā vedanā”ti.",
+   "vi": "Này hiền giả Visākha, có ba thọ này: thọ lạc, thọ khổ, thọ không khổ không lạc.",
+   "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 302",
+   "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 302",
+   "en": "There are three feelings: pleasant, painful, and neutral feeling.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Vedanāya vedayitalakkhaṇaṃ.",
+   "vi": "Thọ có đặc tướng là sự cảm nhận.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "Feeling has the characteristic of being felt.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā; DPD lấy chính từ này làm mẫu biến cách.",
+    "Kinh Bahuvedanīya (MN 59) cho biết thọ được kể theo nhiều cách: hai, ba, năm, sáu loại hoặc nhiều hơn."
+   ],
+   "en": [
+    "Feminine ā-stem noun; DPD uses this very word as the declension pattern.",
+    "The Bahuvedanīya Sutta (MN 59) notes that feelings are counted in several ways: two, three, five, six kinds, or more."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, mẫu “vedanā”",
+    "en": "Feminine, the pattern “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "vedanā",
+      "vedanā, vedanāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "vedanaṃ",
+      "vedanā, vedanāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "vedanā, vedanāya",
+      "vedanābhi, vedanāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "vedanāya",
+      "vedanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "vedanato, vedanāto, vedanāya",
+      "vedanābhi, vedanāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "vedanāya",
+      "vedanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "vedanāya, vedanāyaṃ",
+      "vedanāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "vedana, vedane",
+      "vedanā, vedanāyo, vedane",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "vedanā: cách 1, số nhiều ở lần đầu (đi với “tisso”, ba), số ít ở ba lần sau.",
+    "en": "vedanā: nominative, plural the first time (with “tisso”, three), singular the other three times."
+   },
+   {
+    "vi": "vedanāya: cách 6, số ít, giống cái.",
+    "en": "vedanāya: genitive singular feminine."
+   }
+  ]
+ }
+}

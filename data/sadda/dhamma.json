@@ -1,0 +1,186 @@
+{
+ "id": "dhamma",
+ "lemma": "dhamma",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2026-12-26",
+ "ipa": "/d̪ʰəmmə/",
+ "hint_vi": "",
+ "syllables": "dham·ma",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "lời dạy; bài giảng; giáo lý.",
+   "en": "teaching; discourse; doctrine",
+   "src": "dpd",
+   "tag": "dhamma 1.03",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự thật; thực tại; nguyên lý.",
+   "en": "truth; reality; principle",
+   "src": "dpd",
+   "tag": "dhamma 1.07",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự việc; hiện tượng; pháp.",
+   "en": "matter; thing; phenomenon",
+   "src": "dpd",
+   "tag": "dhamma 1.06",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "phẩm chất; đặc tính.",
+   "en": "quality; characteristic; trait",
+   "src": "dpd",
+   "tag": "dhamma 1.02",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √dhar + ma (gìn giữ, mang). Căn từ √dhar, hậu tố ma; từ động từ dharati.",
+  "en": "DPD: √dhar + ma (to hold, to carry). Root √dhar, suffix ma; from the verb dharati."
+ },
+ "related": [
+  {
+   "pali": "dhammavinaya",
+   "vi": "Pháp và Luật",
+   "en": "teaching and discipline"
+  },
+  {
+   "pali": "dhammānupassanā",
+   "vi": "quán pháp trên các pháp",
+   "en": "observation of dhammas"
+  },
+  {
+   "pali": "saddhamma",
+   "vi": "diệu pháp, pháp chân thật",
+   "en": "true teaching"
+  },
+  {
+   "pali": "adhamma",
+   "vi": "phi pháp",
+   "en": "what is not the Dhamma"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Svākkhāto bhagavatā dhammo sandiṭṭhiko akāliko ehipassiko opaneyyiko paccattaṃ veditabbo viññūhī’ti.",
+   "vi": "Pháp đã được Thế Tôn khéo giảng: thấy được ngay trong hiện tại, không đợi thời gian, mời đến để thấy, đưa người thực hành tiến tới, người trí tự mình biết lấy.",
+   "ref_vi": "Majjhimanikāya, Vatthasutta (MN 7) (SuttaCentral: MN 7), bản VRI/CST4; trang PTS: tập 1, tr. 37",
+   "ref_en": "Majjhimanikāya, Vatthasutta (MN 7) (SuttaCentral MN 7), VRI/CST4 edition; PTS page: vol. 1, p. 37",
+   "en": "The teaching is well explained by the Buddha—apparent in the present life, immediately effective, inviting inspection, relevant, so that sensible people can know it for themselves.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tattha dhammāti guṇe, desanāyaṃ, pariyattiyaṃ, nissatteti evamādīsu dhammasaddo vattati.",
+   "vi": "Ở đây, “dhammā”: từ dhamma được dùng theo các nghĩa như đức tính, lời dạy, kinh điển để học, và pháp không phải là chúng sanh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 99",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 99",
+   "en": "Here, “dhammā”: the word dhamma is used in such senses as good quality, teaching, scripture to be learnt, and what is not a living being.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a; DPD lấy chính từ này làm mẫu biến cách.",
+    "DPD ghi nhiều nghĩa hơn; mục này lấy bốn nghĩa hay gặp trong kinh. Muốn biết nghĩa nào thì xem câu văn: số ít thường là lời dạy, số nhiều (dhammā) thường là các pháp."
+   ],
+   "en": [
+    "Masculine a-stem noun; DPD uses this very word as the declension pattern.",
+    "DPD lists more senses; this entry gives four that are common in the suttas. The sentence decides which one is meant: the singular is often the teaching, the plural (dhammā) is often phenomena."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, mẫu “dhamma”",
+    "en": "Masculine, the pattern “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "dhammo",
+      "dhammā, dhammāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "dhammaṃ",
+      "dhamme",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "dhammā, dhammena",
+      "dhammebhi, dhammehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "dhammassa, dhammāya",
+      "dhammānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "dhammato, dhammamhā, dhammasmā, dhammā",
+      "dhammato, dhammebhi, dhammehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "dhammassa",
+      "dhammāna, dhammānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "dhammamhi, dhammasmiṃ, dhamme",
+      "dhammesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "dhamma, dhammā",
+      "dhammā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "dhammo: cách 1, số ít, giống đực, chủ ngữ của câu; “bhagavatā” cách 3 (bởi Thế Tôn).",
+    "en": "dhammo: nominative singular masculine, subject of the sentence; “bhagavatā” is instrumental (by the Blessed One)."
+   },
+   {
+    "vi": "dhammā: cách 1, số nhiều (trích lại); dhammasaddo: từ ghép, “từ dhamma”.",
+    "en": "dhammā: quoted nominative plural; dhammasaddo: compound, “the word dhamma”."
+   }
+  ]
+ }
+}

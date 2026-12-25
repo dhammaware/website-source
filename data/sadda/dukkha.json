@@ -1,0 +1,179 @@
+{
+ "id": "dukkha",
+ "lemma": "dukkha",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2026-12-28",
+ "ipa": "/d̪ukkʰə/",
+ "hint_vi": "",
+ "syllables": "duk·kha",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "khổ; sự không an ổn; điều không toại ý.",
+   "en": "suffering; discomfort; unease; something unsatisfactory",
+   "src": "dpd",
+   "tag": "dukkha 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự đau; sự khó chịu nơi thân.",
+   "en": "pain; physical discomfort",
+   "src": "dpd",
+   "tag": "dukkha 4",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) khó chịu; đau.",
+   "en": "(adjective) uncomfortable; unpleasant; painful",
+   "src": "dpd",
+   "tag": "dukkha 1, 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √dukkh + a (đau, khó chịu). Căn từ √dukkh, hậu tố a.",
+  "en": "DPD: √dukkh + a (to be painful). Root √dukkh, suffix a."
+ },
+ "related": [
+  {
+   "pali": "sukha",
+   "vi": "lạc (nghĩa ngược lại)",
+   "en": "pleasure (the opposite)"
+  },
+  {
+   "pali": "domanassa",
+   "vi": "ưu",
+   "en": "sadness"
+  },
+  {
+   "pali": "dukkhasamudaya",
+   "vi": "sự sanh khởi của khổ",
+   "en": "origin of suffering"
+  },
+  {
+   "pali": "dukkhanirodha",
+   "vi": "sự diệt khổ",
+   "en": "cessation of suffering"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Jātipi dukkhā, jarāpi dukkhā, maraṇampi dukkhaṃ, sokaparidevadukkhadomanassupāyāsāpi dukkhā, yampicchaṃ na labhati tampi dukkhaṃ; saṃkhittena pañcupādānakkhandhā dukkhā.",
+   "vi": "Sanh là khổ, già là khổ, chết là khổ; sầu, bi, khổ, ưu, não là khổ; mong muốn mà không được là khổ. Tóm lại, năm thủ uẩn là khổ.",
+   "ref_vi": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral: MN 141), bản VRI/CST4; trang PTS: tập 3, tr. 249",
+   "ref_en": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral MN 141), VRI/CST4 edition; PTS page: vol. 3, p. 249",
+   "en": "Rebirth is suffering; old age is suffering; death is suffering; sorrow, lamentation, pain, sadness, and distress are suffering; not getting what you wish for is suffering. In brief, the five grasping aggregates are suffering.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tattha antonijjhāyanalakkhaṇo soko, tannissitalālappanalakkhaṇo paridevo, kāyappaṭipīḷanalakkhaṇaṃ dukkhaṃ, manovighātalakkhaṇaṃ domanassaṃ, visādalakkhaṇo upāyāso …",
+   "vi": "Trong đó, sầu có đặc tướng là âm ỉ bên trong; bi có đặc tướng là than khóc nương theo sầu; khổ có đặc tướng là bức bách nơi thân; ưu có đặc tướng là tổn hại nơi ý; não có đặc tướng là nản lòng …",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 121",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 121",
+   "en": "Here sorrow has the characteristic of burning within; lamentation, of wailing that depends on sorrow; pain, of oppressing the body; sadness, of afflicting the mind; distress, of dejection …",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung (bảng dưới), biến cách như “sukhadukkha” (DPD).",
+    "Khi là tính từ, từ này đổi giống và số theo danh từ đi cùng: “jāti dukkhā” (giống cái), “maraṇaṃ dukkhaṃ” (giống trung)."
+   ],
+   "en": [
+    "Neuter noun (table below), declined like “sukhadukkha” (DPD).",
+    "As an adjective it takes the gender and number of its noun: “jāti dukkhā” (feminine), “maraṇaṃ dukkhaṃ” (neuter)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “sukhadukkha”",
+    "en": "Neuter, declined like “sukhadukkha”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "dukkhaṃ, dukkhe",
+      "dukkhā, dukkhāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "dukkhaṃ",
+      "dukkhāni, dukkhe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "dukkhena",
+      "dukkhebhi, dukkhehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "dukkhassa, dukkhāya",
+      "dukkhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "dukkhato, dukkhamhā, dukkhasmā, dukkhā",
+      "dukkhebhi, dukkhehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "dukkhassa",
+      "dukkhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "dukkhamhi, dukkhasmiṃ, dukkhe",
+      "dukkhesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "dukkha, dukkhaṃ, dukkhā, dukkhe",
+      "dukkhā, dukkhāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "dukkhā, dukkhaṃ: tính từ, cách 1, theo giống và số của từng chủ ngữ. Trong từ ghép “sokaparidevadukkha…”, dukkha là danh từ, chỉ cái đau nơi thân.",
+    "en": "dukkhā, dukkhaṃ: adjective, nominative, agreeing with each subject. Inside the compound “sokaparidevadukkha…”, dukkha is a noun, bodily pain."
+   },
+   {
+    "vi": "dukkhaṃ: cách 1, số ít, giống trung; “kāyappaṭipīḷanalakkhaṇaṃ” là từ ghép tính từ đi theo.",
+    "en": "dukkhaṃ: nominative singular neuter; “kāyappaṭipīḷanalakkhaṇaṃ” is a compound adjective agreeing with it."
+   }
+  ]
+ }
+}

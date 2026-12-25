@@ -1,0 +1,179 @@
+{
+ "id": "asava",
+ "lemma": "āsava",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-04",
+ "ipa": "/ɑːs̪əʋə/",
+ "hint_vi": "",
+ "syllables": "ā·sa·va",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "lậu hoặc; chất rỉ chảy; Chú giải hiểu là phiền não.",
+   "en": "outflow; discharge; effluent; in the commentaries, defilement",
+   "src": "dpd",
+   "tag": "āsava 1.2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(vết thương) chất rỉ ra.",
+   "en": "discharge from a sore",
+   "src": "dpd",
+   "tag": "āsava 1.1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "nước chiết; rượu.",
+   "en": "extract; liquor; spirit",
+   "src": "dpd",
+   "tag": "āsava 2.1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: ā + √su > sav + a (chảy). Tiền tố ā, căn từ √su, hậu tố a; từ động từ āsavati.",
+  "en": "DPD: ā + √su > sav + a (to flow). Prefix ā, root √su, suffix a; from the verb āsavati."
+ },
+ "related": [
+  {
+   "pali": "kāmāsava",
+   "vi": "dục lậu",
+   "en": "outflow of sensuality"
+  },
+  {
+   "pali": "bhavāsava",
+   "vi": "hữu lậu",
+   "en": "outflow of existence"
+  },
+  {
+   "pali": "avijjāsava",
+   "vi": "vô minh lậu",
+   "en": "outflow of ignorance"
+  },
+  {
+   "pali": "khīṇāsava",
+   "vi": "vị đã đoạn tận lậu hoặc",
+   "en": "one whose outflows are ended"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Jānato ahaṃ, bhikkhave, passato āsavānaṃ khayaṃ vadāmi, no ajānato no apassato.",
+   "vi": "Này các tỳ khưu, Ta nói sự đoạn tận các lậu hoặc là cho người biết, người thấy, không phải cho người không biết, không thấy.",
+   "ref_vi": "Majjhimanikāya, Sabbāsavasutta (MN 2) (SuttaCentral: MN 2), bản VRI/CST4; trang PTS: tập 1, tr. 7",
+   "ref_en": "Majjhimanikāya, Sabbāsavasutta (MN 2) (SuttaCentral MN 2), VRI/CST4 edition; PTS page: vol. 1, p. 7",
+   "en": "Mendicants, I say that the ending of defilements is for one who knows and sees, not for one who does not know or see.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tattha āsavantīti āsavā, cakkhutopi…pe… manatopi sandanti pavattantīti vuttaṃ hoti.",
+   "vi": "Ở đây, vì rỉ chảy nên gọi là lậu hoặc; nghĩa là chúng tuôn chảy, vận hành từ mắt … cho đến từ ý.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 61",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 61",
+   "en": "Here, they flow, so they are outflows; that is, they stream and proceed from the eye … and from the mind.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Trong kinh thường gặp ở số nhiều. Kinh Sammādiṭṭhi (MN 9) kể ba lậu hoặc: kāmāsava, bhavāsava, avijjāsava."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "In the suttas it is usually plural. The Sammādiṭṭhi Sutta (MN 9) lists three: kāmāsava, bhavāsava, avijjāsava."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "āsavo",
+      "āsavā, āsavāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "āsavaṃ",
+      "āsave",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "āsavā, āsavena",
+      "āsavebhi, āsavehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "āsavassa, āsavāya",
+      "āsavānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "āsavato, āsavamhā, āsavasmā, āsavā",
+      "āsavato, āsavebhi, āsavehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "āsavassa",
+      "āsavāna, āsavānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "āsavamhi, āsavasmiṃ, āsave",
+      "āsavesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "āsava, āsavā",
+      "āsavā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "āsavānaṃ: cách 6, số nhiều, giống đực, đi với “khayaṃ” (sự đoạn tận), cách 2, đối tượng của “vadāmi” (Ta nói).",
+    "en": "āsavānaṃ: genitive plural masculine, with “khayaṃ” (ending), accusative, object of “vadāmi” (I say)."
+   },
+   {
+    "vi": "āsavā: cách 1, số nhiều; “āsavanti” là động từ cùng gốc, “rỉ chảy”.",
+    "en": "āsavā: nominative plural; “āsavanti” is the related verb, “they flow”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "id": "rupa",
+ "lemma": "rūpa",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2026-12-29",
+ "ipa": "/ɾuːpə/",
+ "hint_vi": "",
+ "syllables": "rū·pa",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "sắc; vật chất; uẩn thứ nhất trong năm uẩn.",
+   "en": "matter; materiality; first of the five aggregates",
+   "src": "dpd",
+   "tag": "rūpa 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "thân thể; phần vật chất của thân.",
+   "en": "body; physical body",
+   "src": "dpd",
+   "tag": "rūpa 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "hình sắc; hình dáng; đối tượng của mắt.",
+   "en": "form; shape; sight; object of the eye",
+   "src": "dpd",
+   "tag": "rūpa 3",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √rūp + a (tạo hình). Căn từ √rūp, hậu tố a.",
+  "en": "DPD: √rūp + a (to form). Root √rūp, suffix a."
+ },
+ "related": [
+  {
+   "pali": "mahābhūta",
+   "vi": "đại chủng",
+   "en": "primary element"
+  },
+  {
+   "pali": "nāmarūpa",
+   "vi": "danh sắc",
+   "en": "name and form"
+  },
+  {
+   "pali": "arūpa",
+   "vi": "vô sắc",
+   "en": "formless"
+  },
+  {
+   "pali": "rūpakkhandha",
+   "vi": "sắc uẩn",
+   "en": "aggregate of form"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Cattāri ca mahābhūtāni, catunnañca mahābhūtānaṃ upādāya rūpaṃ.",
+   "vi": "Bốn đại chủng, và sắc nương theo bốn đại chủng.",
+   "ref_vi": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral: MN 28), bản VRI/CST4; trang PTS: tập 1, tr. 185",
+   "ref_en": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral MN 28), VRI/CST4 edition; PTS page: vol. 1, p. 185",
+   "en": "The four principal states, and form derived from the four principal states.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Rūpanti cattāro ca mahābhūtā catunnañca mahābhūtānaṃ upādāya rūpaṃ, taṃ sabbampi ruppanaṭṭhena rūpaṃ.",
+   "vi": "“Rūpa” là bốn đại chủng và sắc nương theo bốn đại chủng; tất cả đều gọi là sắc theo nghĩa bị biến hoại.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 978",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 978",
+   "en": "“Rūpa” is the four primary elements and the form dependent on them; all of it is called form in the sense of being afflicted by change.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Số nhiều “rūpā”, “rūpāni” thường chỉ các hình sắc mắt thấy; số ít “rūpaṃ” thường chỉ sắc uẩn hoặc vật chất nói chung."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The plural “rūpā”, “rūpāni” often means visible forms; the singular “rūpaṃ” often means the aggregate of form or matter in general."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "rūpaṃ",
+      "rūpā, rūpāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "rūpaṃ",
+      "rūpāni, rūpe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "rūpā, rūpena",
+      "rūpebhi, rūpehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "rūpassa, rūpāya",
+      "rūpānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "rūpato, rūpamhā, rūpasmā, rūpā",
+      "rūpebhi, rūpehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "rūpassa",
+      "rūpāna, rūpānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "rūpamhi, rūpasmiṃ, rūpe",
+      "rūpesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "rūpa, rūpaṃ, rūpā",
+      "rūpā, rūpāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "rūpaṃ: cách 1, số ít, giống trung; “mahābhūtānaṃ” cách 6, số nhiều, đi với “upādāya” (nương theo). Câu này trả lời câu hỏi “sắc thủ uẩn là gì?”.",
+    "en": "rūpaṃ: nominative singular neuter; “mahābhūtānaṃ” is genitive plural with “upādāya” (dependent on). The sentence answers the question “what is the grasping aggregate of form?”."
+   },
+   {
+    "vi": "rūpaṃ: cách 1, số ít, giống trung; “ruppanaṭṭhena” cách 3, “theo nghĩa bị biến hoại”.",
+    "en": "rūpaṃ: nominative singular neuter; “ruppanaṭṭhena” is instrumental, “in the sense of being afflicted”."
+   }
+  ]
+ }
+}

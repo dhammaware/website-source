@@ -1,0 +1,172 @@
+{
+ "id": "vinnana",
+ "lemma": "viññāṇa",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-01",
+ "ipa": "/ʋɪɲɲɑːɳə/",
+ "hint_vi": "",
+ "syllables": "viñ·ñā·ṇa",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "thức; sự nhận thức; uẩn thứ năm trong năm uẩn.",
+   "en": "consciousness; awareness; cognition; fifth of the five aggregates",
+   "src": "dpd",
+   "tag": "viññāṇa 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự biết; sự hiểu.",
+   "en": "knowing; understanding",
+   "src": "dpd",
+   "tag": "viññāṇa 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: vi + √ñā + aṇa; nghĩa đen “biết riêng từng thứ”. Tiền tố vi (phân ra), căn từ √ñā (biết), hậu tố aṇa; từ động từ vijānāti.",
+  "en": "DPD: vi + √ñā + aṇa; literally “knowing distinctly”. Prefix vi (apart), root √ñā (to know), suffix aṇa; from the verb vijānāti."
+ },
+ "related": [
+  {
+   "pali": "citta",
+   "vi": "tâm",
+   "en": "mind"
+  },
+  {
+   "pali": "mano",
+   "vi": "ý",
+   "en": "mind"
+  },
+  {
+   "pali": "cakkhuviññāṇa",
+   "vi": "nhãn thức",
+   "en": "eye consciousness"
+  },
+  {
+   "pali": "nāmarūpa",
+   "vi": "danh sắc",
+   "en": "name and form"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Anekapariyāyena hi vo, bhikkhave, paṭiccasamuppannaṃ viññāṇaṃ vuttaṃ mayā, aññatra paccayā natthi viññāṇassa sambhavoti.",
+   "vi": "Này các tỳ khưu, bằng nhiều cách Ta đã nói rằng thức do duyên mà sanh; không có duyên thì thức không sanh khởi.",
+   "ref_vi": "Majjhimanikāya, Mahātaṇhāsaṅkhayasutta (MN 38) (SuttaCentral: MN 38), bản VRI/CST4; trang PTS: tập 1, tr. 259",
+   "ref_en": "Majjhimanikāya, Mahātaṇhāsaṅkhayasutta (MN 38) (SuttaCentral MN 38), VRI/CST4 edition; PTS page: vol. 1, p. 259",
+   "en": "For in many ways I have told you that consciousness is dependently originated, that without a cause, consciousness does not come to be.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Viññāṇassa vijānanalakkhaṇaṃ.",
+   "vi": "Thức có đặc tướng là sự biết rõ đối tượng.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "Consciousness has the characteristic of cognizing.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Kinh kể sáu loại thức theo sáu căn: mắt, tai, mũi, lưỡi, thân, ý."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The suttas list six kinds of consciousness, one for each sense base: eye, ear, nose, tongue, body, mind."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "viññāṇaṃ",
+      "viññāṇā, viññāṇāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "viññāṇaṃ",
+      "viññāṇāni, viññāṇe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "viññāṇā, viññāṇena",
+      "viññāṇebhi, viññāṇehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "viññāṇassa, viññāṇāya",
+      "viññāṇānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "viññāṇato, viññāṇamhā, viññāṇasmā, viññāṇā",
+      "viññāṇebhi, viññāṇehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "viññāṇassa",
+      "viññāṇāna, viññāṇānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "viññāṇamhi, viññāṇasmiṃ, viññāṇe",
+      "viññāṇesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "viññāṇa, viññāṇaṃ, viññāṇā",
+      "viññāṇā, viññāṇāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "viññāṇaṃ: cách 1, số ít, giống trung; viññāṇassa: cách 6, số ít, đi với “sambhavo” (sự sanh khởi).",
+    "en": "viññāṇaṃ: nominative singular neuter; viññāṇassa: genitive singular, with “sambhavo” (arising)."
+   },
+   {
+    "vi": "viññāṇassa: cách 6, số ít, giống trung.",
+    "en": "viññāṇassa: genitive singular neuter."
+   }
+  ]
+ }
+}

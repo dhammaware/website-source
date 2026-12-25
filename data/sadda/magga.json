@@ -1,0 +1,172 @@
+{
+ "id": "magga",
+ "lemma": "magga",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-02",
+ "ipa": "/məggə/",
+ "hint_vi": "",
+ "syllables": "mag·ga",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "con đường; lối đi.",
+   "en": "road; path; track; way",
+   "src": "dpd",
+   "tag": "magga 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "cách thức; phương pháp.",
+   "en": "way; means; method",
+   "src": "dpd",
+   "tag": "magga 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √magg + a (tìm kiếm). Căn từ √magg, hậu tố a; từ động từ maggeti.",
+  "en": "DPD: √magg + a (to seek, to search). Root √magg, suffix a; from the verb maggeti."
+ },
+ "related": [
+  {
+   "pali": "ariyo aṭṭhaṅgiko maggo",
+   "vi": "Thánh đạo tám chi",
+   "en": "noble eightfold path"
+  },
+  {
+   "pali": "paṭipadā",
+   "vi": "đường thực hành",
+   "en": "way of practice"
+  },
+  {
+   "pali": "phala",
+   "vi": "quả",
+   "en": "fruit"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Ekāyano ayaṃ, bhikkhave, maggo sattānaṃ visuddhiyā, sokaparidevānaṃ samatikkamāya dukkhadomanassānaṃ atthaṅgamāya ñāyassa adhigamāya nibbānassa sacchikiriyāya, yadidaṃ cattāro satipaṭṭhānā.",
+   "vi": "Này các tỳ khưu, đây là con đường độc nhất để chúng sanh được thanh tịnh, vượt qua sầu bi, chấm dứt khổ ưu, đạt đến chánh lý, chứng ngộ Niết-bàn; đó là bốn niệm xứ.",
+   "ref_vi": "Dīghanikāya, Mahāsatipaṭṭhānasutta (DN 22) (SuttaCentral: DN 22), bản VRI/CST4; trang PTS: tập 2, tr. 290",
+   "ref_en": "Dīghanikāya, Mahāsatipaṭṭhānasutta (DN 22) (SuttaCentral DN 22), VRI/CST4 edition; PTS page: vol. 2, p. 290",
+   "en": "Mendicants, the four kinds of mindfulness meditation are the path to convergence. They are in order to purify sentient beings, to get past sorrow and crying, to make an end of pain and sadness, to discover the system, and to realize extinguishment.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Maggoti kenaṭṭhena maggo? Nibbānagamanaṭṭhena nibbānatthikehi magganīyaṭṭhena ca.",
+   "vi": "“Maggo”: theo nghĩa nào mà gọi là con đường? Theo nghĩa đi đến Niết-bàn, và theo nghĩa được người cầu Niết-bàn tìm kiếm.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 745",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 745",
+   "en": "“Maggo”: in what sense is it a path? In the sense of going to Nibbāna, and in the sense of being sought by those who aim at Nibbāna.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Từ này dùng cho cả đường đi thường ngày lẫn con đường tu tập; sự thật thứ tư trong bốn Thánh đế là con đường (magga) đưa đến diệt khổ."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The word is used both for an ordinary road and for the path of practice; the fourth of the four noble truths is the path (magga) leading to the end of suffering."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "maggo",
+      "maggā, maggāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "maggaṃ",
+      "magge",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "maggā, maggena",
+      "maggebhi, maggehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "maggassa, maggāya",
+      "maggānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "maggato, maggamhā, maggasmā, maggā",
+      "maggato, maggebhi, maggehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "maggassa",
+      "maggāna, maggānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "maggamhi, maggasmiṃ, magge",
+      "maggesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "magga, maggā",
+      "maggā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "maggo: cách 1, số ít, giống đực; “ekāyano” là tính từ đi theo, Chú giải nêu nhiều cách hiểu chữ này.",
+    "en": "maggo: nominative singular masculine; “ekāyano” agrees with it, and the commentary gives several explanations of that word."
+   },
+   {
+    "vi": "maggo: cách 1, số ít; “magganīya” (nên được tìm) cùng căn √magg.",
+    "en": "maggo: nominative singular; “magganīya” (to be sought) comes from the same root √magg."
+   }
+  ]
+ }
+}
