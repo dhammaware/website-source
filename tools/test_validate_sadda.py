@@ -122,6 +122,18 @@ class T(unittest.TestCase):
         self.assertEqual(e, [])
         self.assertTrue(any("IPA" in m for m in w))
 
+    def test_phonetics_module_symbols_are_accepted(self):
+        """Bốn ký hiệu do assets/pali-phonetics.js sinh ra: ŋ (ṅ), o, ɖ (ḍ), ɭ (ḷ): không cảnh báo; ký tự lạ đứng cạnh vẫn bị báo."""
+        samples = {"ŋ": "/s̪əŋkʰɑːɾə/", "o": "/moːɦə/", "ɖ": "/d̪əɳɖə/", "ɭ": "/muːɭɦə/"}  # saṅkhāra, moha, daṇḍa, mūḷha
+        for symbol, ipa in samples.items():
+            with self.subTest(symbol=symbol):
+                self.assertIn(symbol, ipa)
+                e, w, _ = mutate(lambda x: x.update(ipa=ipa))
+                self.assertEqual(e, [])
+                self.assertFalse(any("IPA" in m for m in w), w)
+                _e, w, _ = mutate(lambda x: x.update(ipa=ipa[:-1] + "☃/"))
+                self.assertTrue(any("ký tự lạ: ☃" in m for m in w), w)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

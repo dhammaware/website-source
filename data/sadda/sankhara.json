@@ -1,0 +1,186 @@
+{
+ "id": "sankhara",
+ "lemma": "saṅkhāra",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-05",
+ "ipa": "/s̪əŋkʰɑːɾə/",
+ "hint_vi": "",
+ "syllables": "saṅ·khā·ra",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "pháp hữu vi; vật do duyên tạo thành.",
+   "en": "conditioned thing; condition; construction",
+   "src": "dpd",
+   "tag": "saṅkhāra 4",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự chủ ý; sự tạo tác của ý muốn, tức nghiệp.",
+   "en": "intention; volitional formation; karmic activity",
+   "src": "dpd",
+   "tag": "saṅkhāra 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "hành; các tạo tác của tâm; uẩn thứ tư trong năm uẩn.",
+   "en": "mental formation; mental activity; fourth of the five aggregates",
+   "src": "dpd",
+   "tag": "saṅkhāra 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "hoạt động; tiến trình (của thân, lời, tâm).",
+   "en": "function; activity; process",
+   "src": "dpd",
+   "tag": "saṅkhāra 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + √kar > khār + a; nghĩa đen “làm cùng nhau”. Tiền tố saṃ (cùng nhau), căn từ √kar (làm), hậu tố a; từ động từ saṅkharoti.",
+  "en": "DPD: saṃ + √kar > khār + a; literally “making together”. Prefix saṃ (together), root √kar (to make), suffix a; from the verb saṅkharoti."
+ },
+ "related": [
+  {
+   "pali": "saṅkhata",
+   "vi": "hữu vi, được tạo thành",
+   "en": "conditioned"
+  },
+  {
+   "pali": "asaṅkhata",
+   "vi": "vô vi",
+   "en": "unconditioned"
+  },
+  {
+   "pali": "cetanā",
+   "vi": "tư, sự cố ý",
+   "en": "intention"
+  },
+  {
+   "pali": "kāyasaṅkhāra",
+   "vi": "thân hành",
+   "en": "bodily process"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "“Vayadhammā saṅkhārā appamādena sampādethā”ti. Ayaṃ tathāgatassa pacchimā vācā.",
+   "vi": "“Các hành có tính hoại diệt; hãy hoàn thành phận sự, đừng phóng dật.” Đây là lời cuối cùng của Như Lai.",
+   "ref_vi": "Dīghanikāya, Mahāparinibbānasutta (DN 16) (SuttaCentral: DN 16), bản VRI/CST4; trang PTS: tập 2, tr. 156",
+   "ref_en": "Dīghanikāya, Mahāparinibbānasutta (DN 16) (SuttaCentral DN 16), VRI/CST4 edition; PTS page: vol. 2, p. 156",
+   "en": "‘Conditions fall apart. Persist with diligence.’ These were the Realized One’s last words.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Saṅkhārānaṃ abhisaṅkharaṇalakkhaṇaṃ.",
+   "vi": "Các hành có đặc tướng là sự tạo tác.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 63",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 63",
+   "en": "Formations have the characteristic of forming.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Nghĩa rộng hẹp tùy chỗ: trong “sabbe saṅkhārā” là các pháp hữu vi; trong năm uẩn là uẩn thứ tư."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The scope depends on the context: in “sabbe saṅkhārā” it means conditioned things; among the five aggregates it is the fourth."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "saṅkhāro",
+      "saṅkhārā, saṅkhārāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "saṅkhāraṃ",
+      "saṅkhāre",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "saṅkhārā, saṅkhārena",
+      "saṅkhārebhi, saṅkhārehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "saṅkhārassa, saṅkhārāya",
+      "saṅkhārānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "saṅkhārato, saṅkhāramhā, saṅkhārasmā, saṅkhārā",
+      "saṅkhārato, saṅkhārebhi, saṅkhārehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "saṅkhārassa",
+      "saṅkhārāna, saṅkhārānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "saṅkhāramhi, saṅkhārasmiṃ, saṅkhāre",
+      "saṅkhāresu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "saṅkhāra, saṅkhārā",
+      "saṅkhārā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "saṅkhārā: cách 1, số nhiều, giống đực; “vayadhammā” là từ ghép tính từ, “có tính hoại diệt”.",
+    "en": "saṅkhārā: nominative plural masculine; “vayadhammā” is a compound adjective, “liable to vanish”."
+   },
+   {
+    "vi": "saṅkhārānaṃ: cách 6, số nhiều, giống đực.",
+    "en": "saṅkhārānaṃ: genitive plural masculine."
+   }
+  ]
+ }
+}

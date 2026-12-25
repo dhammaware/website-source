@@ -16,7 +16,7 @@ REQUIRED = ["id", "lemma", "status", "approved_date", "ipa", "pos", "meanings", 
 STATUS = {"approved", "draft"}
 TIERS = {"canon", "commentary"}
 # Ký tự IPA đang dùng trong các mục đã duyệt (kiểm bằng dữ liệu thật); ký tự ngoài tập này chỉ báo cảnh báo.
-IPA_OK = set("./abdegijklmnpstuɑəɦɪɲɳɾʃʈʋʒʰˈː̪̃͡ ·-ˌ")
+IPA_OK = set("./abdegijklmnopstuŋɖɭɑəɦɪɲɳɾʃʈʋʒʰˈː̪̃͡ ·-ˌ")
 BANNED = ["™", "®"]
 HTML_RAW = re.compile(r"<\s*/?\s*[a-zA-Z!]")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
