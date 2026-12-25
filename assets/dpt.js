@@ -510,7 +510,7 @@
 (function () {
   var root = document.documentElement;
   // Thanh vị trí và nút tìm trên 3.400 trang kinh là chữ Việt cố định trong HTML; bản Anh đổi bằng bảng này (không dựng lại trang)
-  var CRUMB_EN = { "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
+  var CRUMB_EN = { "Mục lục": "Contents", "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
   // Nhãn trạng thái ở cột 3 (.ph): mã dựng bằng tiếng Việt; bản Anh đổi sang tiếng Anh, giữ chữ Việt gốc ở data-vi (Sư giao 24/12/2026)
   function chipEn(vi) {
     var m;
@@ -559,13 +559,13 @@
   function setUi(ui) {
     root.setAttribute("data-ui", ui);
     staticEn(ui);
-    document.querySelectorAll("nav.crumb a").forEach(function (a) {
+    document.querySelectorAll("nav.crumb a, nav.crumb > span:not([aria-hidden])").forEach(function (a) {
       if (!a.hasAttribute("data-vi")) a.setAttribute("data-vi", a.textContent);
       var vi = a.getAttribute("data-vi"); a.textContent = ui === "en" && CRUMB_EN[vi] ? CRUMB_EN[vi] : vi;
     });
     // Dòng phụ dưới tiêu đề ("Kinh Sa-môn Quả · Trường Bộ 2 (DN 2)"): bản Anh bỏ tên Việt, chỉ giữ bộ và số bài
     var sub = document.querySelector(".title-sub");
-    if (sub) {
+    if (sub && !sub.querySelector("[lang]")) {   // trang mục lục /dpt/ và /dpt/<bộ>/ đã có sẵn hai thứ tiếng và dấu (i); không ghi đè bằng textContent
       if (!sub.hasAttribute("data-vi")) sub.setAttribute("data-vi", sub.textContent);
       var vi = sub.getAttribute("data-vi"), m = vi.match(/·\s*(Trường Bộ|Trung Bộ|Tương Ưng Bộ|Tăng Chi Bộ|Tiểu Bộ|Tiểu Tụng|Kinh Tập)\s*(.*)$/);
       sub.textContent = ui === "en" && m ? CRUMB_EN[m[1]] + " " + m[2] : vi;
