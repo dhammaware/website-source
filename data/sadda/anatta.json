@@ -1,0 +1,172 @@
+{
+ "id": "anatta",
+ "lemma": "anatta",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-11",
+ "ipa": "/ən̪ət̪t̪ə/",
+ "hint_vi": "",
+ "syllables": "a·nat·ta",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "vô ngã; cái không phải là ta.",
+   "en": "non-self; what is impersonal and not to be identified with",
+   "src": "dpd",
+   "tag": "anatta 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) không phải là tự ngã; không có cốt lõi là ta.",
+   "en": "(adjective) impersonal; not oneself; coreless; essenceless",
+   "src": "dpd",
+   "tag": "anatta 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: na > an + atta. Tiền tố an (không) đặt trước “atta” (tự ngã, ta).",
+  "en": "DPD: na > an + atta. The prefix an (not) stands before “atta” (self)."
+ },
+ "related": [
+  {
+   "pali": "atta",
+   "vi": "tự ngã",
+   "en": "self"
+  },
+  {
+   "pali": "anattasaññā",
+   "vi": "tưởng về vô ngã",
+   "en": "perception of not-self"
+  },
+  {
+   "pali": "anicca",
+   "vi": "vô thường",
+   "en": "impermanent"
+  },
+  {
+   "pali": "suññatā",
+   "vi": "tánh không",
+   "en": "emptiness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Sabbe saṅkhārā aniccā, sabbe dhammā anattā’ti.",
+   "vi": "Tất cả các hành là vô thường, tất cả các pháp là vô ngã.”",
+   "ref_vi": "Majjhimanikāya, Cūḷasaccakasutta (MN 35) (SuttaCentral: MN 35), bản VRI/CST4; trang PTS: tập 1, tr. 228",
+   "ref_en": "Majjhimanikāya, Cūḷasaccakasutta (MN 35) (SuttaCentral MN 35), VRI/CST4 edition; PTS page: vol. 1, p. 228",
+   "en": "All conditions are impermanent. All things are not-self.’",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Avasavattanato anattāti anattalakkhaṇaṃ āropeti.",
+   "vi": "Vị ấy áp dụng tướng vô ngã: “là vô ngã, vì không chiều theo ý muốn”.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 73",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 73",
+   "en": "One applies the characteristic of not-self: “it is not-self because it is not subject to one’s control”.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, biến cách như “atta” (DPD); chủ cách số ít là “anattā”, dạng hay gặp nhất trong kinh.",
+    "Là tướng thứ ba trong ba tướng: vô thường (anicca), khổ (dukkha), vô ngã (anatta)."
+   ],
+   "en": [
+    "Masculine noun, declined like “atta” (DPD); the nominative singular is “anattā”, the form met most often in the suttas.",
+    "It is the third of the three characteristics: impermanent (anicca), suffering (dukkha), not-self (anatta)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “atta”",
+    "en": "Masculine, declined like “atta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "anattā",
+      "anattāno",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "anattanaṃ, anattaṃ, anattānaṃ",
+      "anattāno",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "anattanā, anattena",
+      "anattanehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "anattano",
+      "anattānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "anattanā",
+      "anattanehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "anattano",
+      "anattānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "anattani",
+      "anattanesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "anatta, anattā",
+      "anattāno",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "anattā: có thể hiểu là tính từ, cách 1, số nhiều, theo “dhammā”, hoặc là danh từ làm vị ngữ, cách 1, số ít, như trong “rūpaṃ anattā”.",
+    "en": "anattā: it can be read as an adjective, nominative plural, agreeing with “dhammā”, or as a predicate noun, nominative singular, as in “rūpaṃ anattā”."
+   },
+   {
+    "vi": "anattā: cách 1, số ít; “avasavattanato” nghĩa là “vì không chiều theo ý muốn”.",
+    "en": "anattā: nominative singular; “avasavattanato” means “because of not being subject to control”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "karuna",
+ "lemma": "karuṇā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-15",
+ "ipa": "/kəɾuɳɑː/",
+ "hint_vi": "",
+ "syllables": "ka·ru·ṇā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "tâm bi; lòng thương xót trước nỗi khổ của người khác.",
+   "en": "compassion; sympathy; kindness towards those in misfortune",
+   "src": "dpd",
+   "tag": "karuṇā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD chưa ghi cấu tạo của chữ này, chỉ ghi nghĩa đen “hành động”.",
+  "en": "DPD does not yet give a construction for this word; it only notes the literal sense “action”."
+ },
+ "related": [
+  {
+   "pali": "mettā",
+   "vi": "từ",
+   "en": "goodwill"
+  },
+  {
+   "pali": "muditā",
+   "vi": "hỷ",
+   "en": "appreciative joy"
+  },
+  {
+   "pali": "vihesā",
+   "vi": "sự não hại",
+   "en": "cruelty"
+  },
+  {
+   "pali": "anukampā",
+   "vi": "lòng thương tưởng",
+   "en": "sympathy"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Karuṇaṃ, rāhula, bhāvanaṃ bhāvehi. Karuṇañhi te, rāhula, bhāvanaṃ bhāvayato yā vihesā sā pahīyissati.",
+   "vi": "Này Rāhula, hãy tu tập về tâm bi. Vì khi con tu tập về tâm bi, điều gì là não hại sẽ được đoạn trừ.",
+   "ref_vi": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral: MN 62), bản VRI/CST4; trang PTS: tập 1, tr. 424",
+   "ref_en": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral MN 62), VRI/CST4 edition; PTS page: vol. 1, p. 424",
+   "en": "Meditate on compassion. For when you meditate on compassion any cruelty will be given up.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Paradukkhe sati sādhūnaṃ hadayakampanaṃ karotīti karuṇā.",
+   "vi": "Khi người khác có khổ, nó làm lòng người thiện rung động, nên gọi là bi.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, bản VRI/CST4; trang PTS: tr. 192",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, VRI/CST4 edition; PTS page: p. 192",
+   "en": "When others suffer it moves the hearts of good people, so it is called compassion.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là tâm thứ hai trong bốn tâm vô lượng: từ (mettā), bi (karuṇā), hỷ (muditā), xả (upekkhā)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "It is the second of the four immeasurables: goodwill (mettā), compassion (karuṇā), appreciative joy (muditā), equanimity (upekkhā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "karuṇā",
+      "karuṇā, karuṇāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "karuṇaṃ",
+      "karuṇā, karuṇāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "karuṇā, karuṇāya",
+      "karuṇābhi, karuṇāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "karuṇāya",
+      "karuṇānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "karuṇato, karuṇāto, karuṇāya",
+      "karuṇābhi, karuṇāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "karuṇāya",
+      "karuṇānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "karuṇāya, karuṇāyaṃ",
+      "karuṇāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "karuṇa, karuṇe",
+      "karuṇā, karuṇāyo, karuṇe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "karuṇaṃ: cách 2, số ít, giống cái, đi với “bhāvanaṃ”. “Karuṇañhi” là “karuṇaṃ” + “hi” (vì).",
+    "en": "karuṇaṃ: accusative singular feminine, going with “bhāvanaṃ”. “Karuṇañhi” is “karuṇaṃ” + “hi” (for)."
+   },
+   {
+    "vi": "karuṇā: cách 1, số ít, giống cái.",
+    "en": "karuṇā: nominative singular feminine."
+   }
+  ]
+ }
+}

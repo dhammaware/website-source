@@ -1,0 +1,179 @@
+{
+ "id": "sila",
+ "lemma": "sīla",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-12",
+ "ipa": "/s̪iːlə/",
+ "hint_vi": "",
+ "syllables": "sī·la",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "giới; đức hạnh; nếp sống trong sạch.",
+   "en": "ethical conduct; virtue; moral integrity",
+   "src": "dpd",
+   "tag": "sīla 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "điều giới; điều học.",
+   "en": "precept; training rule",
+   "src": "dpd",
+   "tag": "sīla 5",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "thói quen; tánh nết.",
+   "en": "behaviour; habit",
+   "src": "dpd",
+   "tag": "sīla 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √sīl + a (giữ nếp hạnh). Căn từ √sīl, hậu tố a.",
+  "en": "DPD: √sīl + a (to conduct oneself). Root √sīl, suffix a."
+ },
+ "related": [
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "paññā",
+   "vi": "tuệ",
+   "en": "wisdom"
+  },
+  {
+   "pali": "sikkhāpada",
+   "vi": "điều học",
+   "en": "training rule"
+  },
+  {
+   "pali": "sīlavant",
+   "vi": "người có giới",
+   "en": "virtuous"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Iti sīlaṃ, iti samādhi, iti paññā. Sīlaparibhāvito samādhi mahapphalo hoti mahānisaṃso.",
+   "vi": "Đây là giới, đây là định, đây là tuệ. Định được giới nuôi dưỡng thì có quả lớn, lợi ích lớn.",
+   "ref_vi": "Dīghanikāya, Mahāparinibbānasutta (DN 16) (SuttaCentral: DN 16), bản VRI/CST4; trang PTS: tập 2, tr. 81",
+   "ref_en": "Dīghanikāya, Mahāparinibbānasutta (DN 16) (SuttaCentral DN 16), VRI/CST4 edition; PTS page: vol. 2, p. 81",
+   "en": "“Such is ethics, such is immersion, such is wisdom. When immersion is imbued with ethics it’s very fruitful and beneficial.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sīlanti kenaṭṭhena sīlaṃ? Sīlanaṭṭhena sīlaṃ.",
+   "vi": "“Sīla”: theo nghĩa nào mà gọi là giới? Theo nghĩa giữ gìn nếp hạnh (sīlana) mà gọi là giới.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Ākaṅkheyyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 154",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Ākaṅkheyyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 154",
+   "en": "“Sīla”: in what sense is it virtue? It is virtue in the sense of composing one’s conduct (sīlana).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Là phần đầu trong ba phần tu tập: giới (sīla), định (samādhi), tuệ (paññā)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "It is the first of the three parts of the training: virtue (sīla), concentration (samādhi), wisdom (paññā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sīlaṃ",
+      "sīlā, sīlāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sīlaṃ",
+      "sīlāni, sīle",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sīlā, sīlena",
+      "sīlebhi, sīlehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sīlassa, sīlāya",
+      "sīlānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sīlato, sīlamhā, sīlasmā, sīlā",
+      "sīlebhi, sīlehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sīlassa",
+      "sīlāna, sīlānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sīlamhi, sīlasmiṃ, sīle",
+      "sīlesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sīla, sīlaṃ, sīlā",
+      "sīlā, sīlāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sīlaṃ: cách 1, số ít, giống trung. “sīlaparibhāvito”: từ ghép tính từ, “được giới nuôi dưỡng”, theo “samādhi”.",
+    "en": "sīlaṃ: nominative singular neuter. “sīlaparibhāvito”: compound adjective, “developed by virtue”, agreeing with “samādhi”."
+   },
+   {
+    "vi": "sīlaṃ: cách 1, số ít; “sīlanaṭṭhena” cách 3, “theo nghĩa giữ gìn nếp hạnh”.",
+    "en": "sīlaṃ: nominative singular; “sīlanaṭṭhena” is instrumental, “in the sense of composing”."
+   }
+  ]
+ }
+}

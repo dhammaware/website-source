@@ -1,0 +1,165 @@
+{
+ "id": "upekkha",
+ "lemma": "upekkhā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-17",
+ "ipa": "/upekkʰɑː/",
+ "hint_vi": "",
+ "syllables": "u·pek·khā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "tâm xả; sự quân bình, không nghiêng về thương hay ghét.",
+   "en": "equanimity; mental balance; equipoise; non-reactivity",
+   "src": "dpd",
+   "tag": "upekkhā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: upa + √ikkh + ā; nghĩa đen “nhìn vào”. Tiền tố upa (gần, đến), căn từ √ikkh (thấy), hậu tố ā; từ động từ upekkhati.",
+  "en": "DPD: upa + √ikkh + ā; literally “looking upon”. Prefix upa (near, towards), root √ikkh (to see), suffix ā; from the verb upekkhati."
+ },
+ "related": [
+  {
+   "pali": "muditā",
+   "vi": "hỷ",
+   "en": "appreciative joy"
+  },
+  {
+   "pali": "adukkhamasukha",
+   "vi": "không khổ không lạc",
+   "en": "neither painful nor pleasant"
+  },
+  {
+   "pali": "paṭigha",
+   "vi": "sự đối kháng",
+   "en": "aversion"
+  },
+  {
+   "pali": "upekkhāsambojjhaṅga",
+   "vi": "xả giác chi",
+   "en": "awakening factor of equanimity"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Upekkhaṃ, rāhula, bhāvanaṃ bhāvehi. Upekkhañhi te, rāhula, bhāvanaṃ bhāvayato yo paṭigho so pahīyissati.",
+   "vi": "Này Rāhula, hãy tu tập về tâm xả. Vì khi con tu tập về tâm xả, điều gì là đối kháng sẽ được đoạn trừ.",
+   "ref_vi": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral: MN 62), bản VRI/CST4; trang PTS: tập 1, tr. 424",
+   "ref_en": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral MN 62), VRI/CST4 edition; PTS page: vol. 1, p. 424",
+   "en": "Meditate on equanimity. For when you meditate on equanimity any aversion will be given up.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "‘Averā hontū’tiādibyāpārappahānena majjhattabhāvūpagamanena ca upekkhatīti upekkhā.",
+   "vi": "Do bỏ việc khởi ý như “mong cho họ không oán thù” và do đi đến trạng thái quân bình mà nhìn, nên gọi là xả.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, bản VRI/CST4; trang PTS: tr. 193",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, VRI/CST4 edition; PTS page: p. 193",
+   "en": "It looks on by giving up such activity as “may they be free of enmity” and by arriving at a balanced state, so it is called equanimity.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là tâm thứ tư trong bốn tâm vô lượng; cũng là một trong bảy giác chi. Ở chỗ nói về thọ, “upekkhā” còn chỉ cảm thọ không khổ không lạc."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "It is the fourth of the four immeasurables and also one of the seven awakening factors. Where feelings are discussed, “upekkhā” can also mean neutral feeling."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "upekkhā",
+      "upekkhā, upekkhāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "upekkhaṃ",
+      "upekkhā, upekkhāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "upekkhā, upekkhāya",
+      "upekkhābhi, upekkhāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "upekkhāya",
+      "upekkhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "upekkhato, upekkhāto, upekkhāya",
+      "upekkhābhi, upekkhāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "upekkhāya",
+      "upekkhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "upekkhāya, upekkhāyaṃ",
+      "upekkhāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "upekkha, upekkhe",
+      "upekkhā, upekkhāyo, upekkhe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "upekkhaṃ: cách 2, số ít, giống cái, đi với “bhāvanaṃ”. “Upekkhañhi” là “upekkhaṃ” + “hi” (vì).",
+    "en": "upekkhaṃ: accusative singular feminine, going with “bhāvanaṃ”. “Upekkhañhi” is “upekkhaṃ” + “hi” (for)."
+   },
+   {
+    "vi": "upekkhā: cách 1, số ít, giống cái; “upekkhati” là động từ cùng gốc.",
+    "en": "upekkhā: nominative singular feminine; “upekkhati” is the verb it comes from."
+   }
+  ]
+ }
+}

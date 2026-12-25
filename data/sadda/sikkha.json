@@ -1,0 +1,179 @@
+{
+ "id": "sikkha",
+ "lemma": "sikkhā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-13",
+ "ipa": "/s̪ɪkkʰɑː/",
+ "hint_vi": "",
+ "syllables": "sik·khā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự học tập, rèn luyện; học pháp.",
+   "en": "training; practice",
+   "src": "dpd",
+   "tag": "sikkhā 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "điều học.",
+   "en": "precept; training rule",
+   "src": "dpd",
+   "tag": "sikkhā 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "nghề; môn học.",
+   "en": "art; science",
+   "src": "dpd",
+   "tag": "sikkhā 3",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √sikkh + ā (học, tập). Căn từ √sikkh, hậu tố ā; từ động từ sikkhati.",
+  "en": "DPD: √sikkh + ā (to learn, to train). Root √sikkh, suffix ā; from the verb sikkhati."
+ },
+ "related": [
+  {
+   "pali": "sikkhāpada",
+   "vi": "điều học",
+   "en": "training rule"
+  },
+  {
+   "pali": "sekha",
+   "vi": "bậc hữu học",
+   "en": "trainee"
+  },
+  {
+   "pali": "sīla",
+   "vi": "giới",
+   "en": "virtue"
+  },
+  {
+   "pali": "adhicitta",
+   "vi": "tâm tăng thượng",
+   "en": "higher mind"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Nāhaṃ, bhikkhave, ādikeneva aññārādhanaṃ vadāmi; api ca, bhikkhave, anupubbasikkhā anupubbakiriyā anupubbapaṭipadā aññārādhanā hoti.",
+   "vi": "Này các tỳ khưu, Ta không nói rằng chánh trí thành tựu ngay từ đầu; mà này các tỳ khưu, nhờ học tập tuần tự, thực hành tuần tự, tiến bước tuần tự mà chánh trí thành tựu.",
+   "ref_vi": "Majjhimanikāya, Kīṭāgirisutta (MN 70) (SuttaCentral: MN 70), bản VRI/CST4; trang PTS: tập 1, tr. 479",
+   "ref_en": "Majjhimanikāya, Kīṭāgirisutta (MN 70) (SuttaCentral MN 70), VRI/CST4 edition; PTS page: vol. 1, p. 479",
+   "en": "Mendicants, I don’t say that enlightenment is achieved right away. Rather, enlightenment is achieved by gradual training, progress, and practice.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Adhisīlasikkhādīsu adhisīlañca taṃ sikkhitabbato sikkhā cāti adhisīlasikkhā.",
+   "vi": "Trong nhóm bắt đầu bằng “adhisīlasikkhā”: đó là giới tăng thượng, và vì cần được học tập nên cũng là học pháp, do vậy gọi là “học pháp về giới tăng thượng”.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1003",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1003",
+   "en": "In the group beginning with “adhisīlasikkhā”: it is higher virtue, and because it is to be trained in it is a training; hence “the training in higher virtue”.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Kinh Saṅgīti (DN 33) kể ba học pháp: giới tăng thượng (adhisīlasikkhā), tâm tăng thượng (adhicittasikkhā), tuệ tăng thượng (adhipaññāsikkhā); ba phần ứng với giới, định, tuệ."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The Saṅgīti Sutta (DN 33) lists three trainings: in higher virtue (adhisīlasikkhā), higher mind (adhicittasikkhā) and higher wisdom (adhipaññāsikkhā); they correspond to virtue, concentration and wisdom."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sikkhā",
+      "sikkhā, sikkhāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sikkhaṃ",
+      "sikkhā, sikkhāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sikkhā, sikkhāya",
+      "sikkhābhi, sikkhāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sikkhāya",
+      "sikkhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sikkhato, sikkhāto, sikkhāya",
+      "sikkhābhi, sikkhāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sikkhāya",
+      "sikkhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sikkhāya, sikkhāyaṃ",
+      "sikkhāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sikkha, sikkhe",
+      "sikkhā, sikkhāyo, sikkhe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "anupubbasikkhā: từ ghép “anupubba” (tuần tự) + “sikkhā”; Chú giải hiểu là cách 1 dùng theo nghĩa cách 3: “nhờ học tập tuần tự”.",
+    "en": "anupubbasikkhā: compound “anupubba” (gradual) + “sikkhā”; the commentary takes it as a nominative used in the instrumental sense: “by gradual training”."
+   },
+   {
+    "vi": "sikkhā: cách 1, số ít, giống cái; “sikkhitabbato” nghĩa là “vì cần được học tập”, cùng căn √sikkh.",
+    "en": "sikkhā: nominative singular feminine; “sikkhitabbato” means “because it is to be trained in”, from the same root √sikkh."
+   }
+  ]
+ }
+}

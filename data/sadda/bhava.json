@@ -1,0 +1,183 @@
+{
+ "id": "bhava",
+ "lemma": "bhava",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-23",
+ "ipa": "/bʰəʋə/",
+ "hint_vi": "",
+ "syllables": "bha·va",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "hữu; sự hiện hữu, sự trở thành.",
+   "en": "being; becoming; existence",
+   "src": "dpd",
+   "tag": "bhava 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "cảnh giới hiện hữu; một hình thái của sự sống.",
+   "en": "state of existence; form of becoming",
+   "src": "dpd",
+   "tag": "bhava 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự hưng thịnh; sự phát đạt.",
+   "en": "well-being; prosperity; development",
+   "src": "dpd",
+   "tag": "bhava 5",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √bhū > bhav + a (là, trở thành). Căn từ √bhū, hậu tố a; từ động từ bhavati.",
+  "en": "DPD: √bhū > bhav + a (to be, to become). Root √bhū, suffix a; from the verb bhavati."
+ },
+ "related": [
+  {
+   "pali": "vibhava",
+   "vi": "phi hữu",
+   "en": "non-existence"
+  },
+  {
+   "pali": "bhavataṇhā",
+   "vi": "hữu ái",
+   "en": "craving for existence"
+  },
+  {
+   "pali": "upādāna",
+   "vi": "thủ",
+   "en": "grasping"
+  },
+  {
+   "pali": "jāti",
+   "vi": "sanh",
+   "en": "birth"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Upādānasamudayā bhavasamudayo, upādānanirodhā bhavanirodho …",
+   "vi": "Do thủ sanh khởi nên hữu sanh khởi; do thủ diệt nên hữu diệt …",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 50",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 50",
+   "en": "Continued existence originates from grasping. Continued existence ceases when grasping ceases. …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Upapattibhavo nāma tena kammena nibbattaṃ upādinnakhandhapañcakaṃ. Tañhi tattha bhavatīti katvā bhavoti vuttaṃ.",
+   "vi": "Sanh hữu là năm uẩn được chấp giữ, do nghiệp ấy sanh ra. Vì nó hiện hữu ở nơi ấy nên gọi là hữu.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 218",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 218",
+   "en": "Rebirth-existence is the five clung-to aggregates produced by that kamma. Because it comes to be there, it is called existence.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Kinh Sammādiṭṭhi (MN 9) kể ba hữu: dục hữu (kāmabhava), sắc hữu (rūpabhava), vô sắc hữu (arūpabhava).",
+    "Là chi thứ mười trong mười hai chi duyên khởi, sau thủ (upādāna) và trước sanh (jāti).",
+    "Chú giải phân hai mặt: nghiệp hữu (kammabhava), phần tạo nghiệp, và sanh hữu (upapattibhava), phần quả hiện hữu."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The Sammādiṭṭhi Sutta (MN 9) lists three kinds: existence in the sensual realm (kāmabhava), the form realm (rūpabhava) and the formless realm (arūpabhava).",
+    "It is the tenth of the twelve links of dependent origination, after grasping (upādāna) and before birth (jāti).",
+    "The commentary distinguishes two sides: kamma-existence (kammabhava), the acting side, and rebirth-existence (upapattibhava), the resulting existence."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "bhavo",
+      "bhavā, bhavāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "bhavaṃ",
+      "bhave",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "bhavā, bhavena",
+      "bhavebhi, bhavehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "bhavassa, bhavāya",
+      "bhavānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "bhavato, bhavamhā, bhavasmā, bhavā",
+      "bhavato, bhavebhi, bhavehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "bhavassa",
+      "bhavāna, bhavānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "bhavamhi, bhavasmiṃ, bhave",
+      "bhavesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "bhava, bhavā",
+      "bhavā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "bhavasamudayo, bhavanirodho: từ ghép với “samudaya” và “nirodha”, cách 1, số ít.",
+    "en": "bhavasamudayo, bhavanirodho: compounds with “samudaya” and “nirodha”, nominative singular."
+   },
+   {
+    "vi": "upapattibhavo: từ ghép, cách 1, số ít; “bhavati” là động từ cùng căn √bhū.",
+    "en": "upapattibhavo: compound, nominative singular; “bhavati” is the verb from the same root √bhū."
+   }
+  ]
+ }
+}

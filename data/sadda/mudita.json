@@ -1,0 +1,165 @@
+{
+ "id": "mudita",
+ "lemma": "muditā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-16",
+ "ipa": "/mud̪ɪt̪ɑː/",
+ "hint_vi": "",
+ "syllables": "mu·di·tā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "tâm hỷ; niềm vui trước điều lành của người khác.",
+   "en": "sympathetic joy; appreciation; happiness for others",
+   "src": "dpd",
+   "tag": "muditā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √mud + ita + ā. Căn từ √mud (vui), hậu tố ita, rồi ā; từ chữ “mudita” (vui mừng).",
+  "en": "DPD: √mud + ita + ā. Root √mud (to be happy), suffix ita, then ā; from the word “mudita” (glad)."
+ },
+ "related": [
+  {
+   "pali": "karuṇā",
+   "vi": "bi",
+   "en": "compassion"
+  },
+  {
+   "pali": "upekkhā",
+   "vi": "xả",
+   "en": "equanimity"
+  },
+  {
+   "pali": "arati",
+   "vi": "sự bất lạc",
+   "en": "discontent"
+  },
+  {
+   "pali": "pāmojja",
+   "vi": "sự hân hoan",
+   "en": "gladness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Muditaṃ, rāhula, bhāvanaṃ bhāvehi. Muditañhi te, rāhula, bhāvanaṃ bhāvayato yā arati sā pahīyissati.",
+   "vi": "Này Rāhula, hãy tu tập về tâm hỷ. Vì khi con tu tập về tâm hỷ, điều gì là bất lạc sẽ được đoạn trừ.",
+   "ref_vi": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral: MN 62), bản VRI/CST4; trang PTS: tập 1, tr. 424",
+   "ref_en": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral MN 62), VRI/CST4 edition; PTS page: vol. 1, p. 424",
+   "en": "Meditate on rejoicing. For when you meditate on rejoicing any discontent will be given up.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Modanti tāya taṃsamaṅgino, sayaṃ vā modati, modanamattameva vā tanti muditā.",
+   "vi": "Nhờ nó mà người có tâm ấy vui, hoặc tự nó vui, hoặc nó chỉ là sự vui, nên gọi là hỷ.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, bản VRI/CST4; trang PTS: tr. 193",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, VRI/CST4 edition; PTS page: p. 193",
+   "en": "Those who have it are glad by means of it, or it is itself glad, or it is simply gladness, so it is called appreciative joy.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là tâm thứ ba trong bốn tâm vô lượng. Tiếng Việt cũng gọi “pīti” là hỷ; “pīti” là niềm hân hoan, một chi thiền, còn “muditā” là vui theo điều lành của người khác."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "It is the third of the four immeasurables. Vietnamese also uses “hỷ” for “pīti”; “pīti” is rapture, a factor of jhāna, while “muditā” is gladness at the good of others."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "muditā",
+      "muditā, muditāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "muditaṃ",
+      "muditā, muditāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "muditā, muditāya",
+      "muditābhi, muditāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "muditāya",
+      "muditānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "muditato, muditāto, muditāya",
+      "muditābhi, muditāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "muditāya",
+      "muditānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "muditāya, muditāyaṃ",
+      "muditāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "mudita, mudite",
+      "muditā, muditāyo, mudite",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "muditaṃ: cách 2, số ít, giống cái, đi với “bhāvanaṃ”. “Muditañhi” là “muditaṃ” + “hi” (vì).",
+    "en": "muditaṃ: accusative singular feminine, going with “bhāvanaṃ”. “Muditañhi” is “muditaṃ” + “hi” (for)."
+   },
+   {
+    "vi": "muditā: cách 1, số ít, giống cái; “modanti”, “modati” là động từ cùng căn √mud.",
+    "en": "muditā: nominative singular feminine; “modanti” and “modati” are verbs from the same root √mud."
+   }
+  ]
+ }
+}
