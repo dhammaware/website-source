@@ -122,6 +122,14 @@ class T(unittest.TestCase):
         self.assertEqual(e, [])
         self.assertTrue(any("IPA" in m for m in w))
 
+    def test_velar_nasal_ipa_is_accepted(self):
+        """ŋ là âm của ṅ (saṅkhāra) do assets/pali-phonetics.js sinh ra: không cảnh báo; ký tự lạ đứng cạnh vẫn bị báo."""
+        e, w, _ = mutate(lambda x: x.update(ipa="/s̪əŋkʰɑːɾə/"))
+        self.assertEqual(e, [])
+        self.assertFalse(any("IPA" in m for m in w))
+        _e, w, _ = mutate(lambda x: x.update(ipa="/s̪əŋ☃/"))
+        self.assertTrue(any("ký tự lạ: ☃" in m for m in w))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
