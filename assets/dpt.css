@@ -658,3 +658,6 @@ html[data-ui="en"] .toc-rail .rail [lang="vi"],html[data-ui="en"] .toc-rail .pan
 
 /* Chú giải màu bản Anh: đoạn tiếng Anh bên dưới đã nói đủ; bỏ các nhãn màu chữ Việt (câu, chữ, vàng, xanh) còn sót */
 html[data-ui="en"] .intro-legend{display:none}
+
+/* Bài đầu và bài cuối mỗi bộ: không có bài liền kề thì HTML in chữ "Bài trước"/"Bài sau" không bấm được; ẩn đi, nút còn lại giữ nguyên */
+.pager>span{display:none}
