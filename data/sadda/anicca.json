@@ -1,0 +1,174 @@
+{
+ "id": "anicca",
+ "lemma": "anicca",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-10",
+ "ipa": "/ən̪ɪt͡ʃt͡ʃə/",
+ "hint_vi": "",
+ "syllables": "a·nic·ca",
+ "pos": {
+  "vi": "tính từ (còn là danh từ, giống trung)",
+  "en": "adjective (also a noun, neuter)"
+ },
+ "meanings": [
+  {
+   "vi": "(tính từ) vô thường; không bền; không chắc.",
+   "en": "(adjective) impermanent; not lasting; unstable; unreliable",
+   "src": "dpd",
+   "tag": "anicca 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(danh từ) tánh vô thường; sự không bền.",
+   "en": "(noun) impermanence; inconstancy; instability",
+   "src": "dpd",
+   "tag": "anicca 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: na > a + ni + tya. Tiền tố a (không) đặt trước “nicca” (thường, bền).",
+  "en": "DPD: na > a + ni + tya. The prefix a (not) stands before “nicca” (permanent, lasting)."
+ },
+ "related": [
+  {
+   "pali": "nicca",
+   "vi": "thường",
+   "en": "permanent"
+  },
+  {
+   "pali": "aniccasaññā",
+   "vi": "tưởng về vô thường",
+   "en": "perception of impermanence"
+  },
+  {
+   "pali": "aniccatā",
+   "vi": "tánh vô thường",
+   "en": "impermanence"
+  },
+  {
+   "pali": "dukkha",
+   "vi": "khổ",
+   "en": "suffering"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Rūpaṃ, bhikkhave, aniccaṃ, vedanā aniccā, saññā aniccā, saṅkhārā aniccā, viññāṇaṃ aniccaṃ.",
+   "vi": "“Này các tỳ khưu, sắc là vô thường, thọ là vô thường, tưởng là vô thường, các hành là vô thường, thức là vô thường.",
+   "ref_vi": "Majjhimanikāya, Cūḷasaccakasutta (MN 35) (SuttaCentral: MN 35), bản VRI/CST4; trang PTS: tập 1, tr. 228",
+   "ref_en": "Majjhimanikāya, Cūḷasaccakasutta (MN 35) (SuttaCentral MN 35), VRI/CST4 edition; PTS page: vol. 1, p. 228",
+   "en": "‘Form, feeling, perception, choices, and consciousness are impermanent.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tattha aniccāti hutvā abhāvaṭṭhena aniccā.",
+   "vi": "Ở đây, “vô thường”: gọi là vô thường theo nghĩa đã có rồi không còn.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Āneñjasappāyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 4, tr. 56",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Āneñjasappāyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 4, p. 56",
+   "en": "Here, “impermanent”: impermanent in the sense of having been and then no longer being.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Bảng dưới là danh từ giống trung, biến cách như “citta” (DPD).",
+    "Khi là tính từ, từ này đổi giống và số theo danh từ đi cùng: “rūpaṃ aniccaṃ” (giống trung), “vedanā aniccā” (giống cái).",
+    "Là tướng thứ nhất trong ba tướng: vô thường (anicca), khổ (dukkha), vô ngã (anatta)."
+   ],
+   "en": [
+    "The table below gives the neuter noun, declined like “citta” (DPD).",
+    "As an adjective it takes the gender and number of its noun: “rūpaṃ aniccaṃ” (neuter), “vedanā aniccā” (feminine).",
+    "It is the first of the three characteristics: impermanent (anicca), suffering (dukkha), not-self (anatta)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "aniccaṃ",
+      "aniccā, aniccāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "aniccaṃ",
+      "aniccāni, anicce",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "aniccā, aniccena",
+      "aniccebhi, aniccehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "aniccassa, aniccāya",
+      "aniccānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "aniccato, aniccamhā, aniccasmā, aniccā",
+      "aniccebhi, aniccehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "aniccassa",
+      "aniccāna, aniccānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "aniccamhi, aniccasmiṃ, anicce",
+      "aniccesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "anicca, aniccaṃ, aniccā",
+      "aniccā, aniccāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "Tính từ, cách 1, đổi theo từng chủ ngữ: aniccaṃ (giống trung, với “rūpaṃ”, “viññāṇaṃ”), aniccā (giống cái, với “vedanā”, “saññā”; giống đực số nhiều, với “saṅkhārā”).",
+    "en": "Adjective, nominative, changing with each subject: aniccaṃ (neuter, with “rūpaṃ”, “viññāṇaṃ”), aniccā (feminine, with “vedanā”, “saññā”; masculine plural, with “saṅkhārā”)."
+   },
+   {
+    "vi": "aniccā: tính từ, cách 1, số nhiều, giống đực, theo “kāmā” (các dục) trong câu kinh được giải thích.",
+    "en": "aniccā: adjective, nominative plural masculine, agreeing with “kāmā” (sensual pleasures) in the sutta passage being explained."
+   }
+  ]
+ }
+}

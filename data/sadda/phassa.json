@@ -1,0 +1,172 @@
+{
+ "id": "phassa",
+ "lemma": "phassa",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-21",
+ "ipa": "/pʰəs̪s̪ə/",
+ "hint_vi": "",
+ "syllables": "phas·sa",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "xúc; sự gặp nhau của căn, cảnh và thức.",
+   "en": "sense contact; sense impression",
+   "src": "dpd",
+   "tag": "phassa 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự chạm đến; sự trải qua.",
+   "en": "experience (of); coming into contact (with)",
+   "src": "dpd",
+   "tag": "phassa 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √phus > phass + a; nghĩa đen “chạm”. Căn từ √phus (chạm), hậu tố a; từ động từ phusati.",
+  "en": "DPD: √phus > phass + a; literally “touch”. Root √phus (to touch), suffix a; from the verb phusati."
+ },
+ "related": [
+  {
+   "pali": "samphassa",
+   "vi": "sự xúc chạm",
+   "en": "contact"
+  },
+  {
+   "pali": "vedanā",
+   "vi": "thọ",
+   "en": "feeling"
+  },
+  {
+   "pali": "saḷāyatana",
+   "vi": "sáu xứ",
+   "en": "six sense fields"
+  },
+  {
+   "pali": "cakkhusamphassa",
+   "vi": "nhãn xúc",
+   "en": "eye contact"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Cakkhuñcāvuso, paṭicca rūpe ca uppajjati cakkhuviññāṇaṃ, tiṇṇaṃ saṅgati phasso, phassapaccayā vedanā …",
+   "vi": "Này chư hiền, do duyên mắt và các sắc mà nhãn thức sanh; ba thứ ấy gặp nhau là xúc; do duyên xúc mà có thọ …",
+   "ref_vi": "Majjhimanikāya, Madhupiṇḍikasutta (MN 18) (SuttaCentral: MN 18), bản VRI/CST4; trang PTS: tập 1, tr. 111",
+   "ref_en": "Majjhimanikāya, Madhupiṇḍikasutta (MN 18) (SuttaCentral MN 18), VRI/CST4 edition; PTS page: vol. 1, p. 111",
+   "en": "Eye consciousness arises dependent on the eye and sights. The meeting of the three is contact. Contact is a requirement for feeling. …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Phassassa phusanalakkhaṇaṃ.",
+   "vi": "Xúc có đặc tướng là sự chạm.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 64",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 64",
+   "en": "Contact has the characteristic of touching.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là chi thứ sáu trong mười hai chi duyên khởi, sau sáu xứ (saḷāyatana) và trước thọ (vedanā)."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "It is the sixth of the twelve links of dependent origination, after the six sense fields (saḷāyatana) and before feeling (vedanā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "phasso",
+      "phassā, phassāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "phassaṃ",
+      "phasse",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "phassā, phassena",
+      "phassebhi, phassehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "phassassa, phassāya",
+      "phassānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "phassato, phassamhā, phassasmā, phassā",
+      "phassato, phassebhi, phassehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "phassassa",
+      "phassāna, phassānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "phassamhi, phassasmiṃ, phasse",
+      "phassesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "phassa, phassā",
+      "phassā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "phasso: cách 1, số ít, giống đực. “phassapaccayā”: từ ghép “phassa” + “paccaya”, cách 5, “do duyên xúc”.",
+    "en": "phasso: nominative singular masculine. “phassapaccayā”: compound “phassa” + “paccaya”, ablative, “with contact as condition”."
+   },
+   {
+    "vi": "phassassa: cách 6, số ít, giống đực; “phusana” (sự chạm) cùng căn √phus.",
+    "en": "phassassa: genitive singular masculine; “phusana” (touching) comes from the same root √phus."
+   }
+  ]
+ }
+}

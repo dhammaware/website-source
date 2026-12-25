@@ -1,0 +1,179 @@
+{
+ "id": "samudaya",
+ "lemma": "samudaya",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-07",
+ "ipa": "/s̪əmud̪əjə/",
+ "hint_vi": "",
+ "syllables": "sa·mu·da·ya",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "nguồn gốc; nhân sanh khởi; tập.",
+   "en": "source; origin; origination",
+   "src": "dpd",
+   "tag": "samudaya 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự sanh khởi; sự hiện ra.",
+   "en": "arising; appearance",
+   "src": "dpd",
+   "tag": "samudaya 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "nguồn thu; lợi tức.",
+   "en": "revenue; income",
+   "src": "dpd",
+   "tag": "samudaya 3",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + ud + √i > ay + a; nghĩa đen “cùng nhau đi lên”. Tiền tố saṃ (cùng nhau) và ud (lên), căn từ √i (đi), hậu tố a; từ động từ samudeti.",
+  "en": "DPD: saṃ + ud + √i > ay + a; literally “coming up together”. Prefixes saṃ (together) and ud (up), root √i (to go), suffix a; from the verb samudeti."
+ },
+ "related": [
+  {
+   "pali": "dukkhasamudaya",
+   "vi": "khổ tập",
+   "en": "origin of suffering"
+  },
+  {
+   "pali": "taṇhā",
+   "vi": "ái",
+   "en": "craving"
+  },
+  {
+   "pali": "nirodha",
+   "vi": "diệt",
+   "en": "cessation"
+  },
+  {
+   "pali": "paccaya",
+   "vi": "duyên",
+   "en": "condition"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yāyaṃ taṇhā ponobbhavikā nandīrāgasahagatā tatratatrābhinandinī, seyyathidaṃ, kāmataṇhā bhavataṇhā vibhavataṇhā – ayaṃ vuccatāvuso, dukkhasamudayo.",
+   "vi": "Chính là ái đưa đến tái sanh, đi cùng hỷ và tham, tìm vui thích chỗ này chỗ kia, tức là dục ái, hữu ái, phi hữu ái. Này chư hiền, đây gọi là khổ tập.",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 48",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 48",
+   "en": "It’s the craving that leads to future lives, mixed up with relishing and greed, taking pleasure there wherever it alights. That is, craving for sensual pleasures, craving for continued existence, and craving for nonexistence. This is called the origin of suffering.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Yasmā phalaṃ tato samudeti uppajjati, tañca paṭicca eti pavattati, tasmā samudayoti ca paccayoti ca vuccati.",
+   "vi": "Vì quả từ đó mà sanh khởi, hiện ra, và nương vào đó mà diễn tiến, nên gọi là tập (samudaya) và gọi là duyên (paccaya).",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahānidānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 498",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahānidānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 498",
+   "en": "Because the result arises and appears from it, and proceeds in dependence on it, it is called origin (samudaya) and condition (paccaya).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là sự thật thứ hai trong bốn Thánh đế. Trong lý duyên khởi, “samudaya” chỉ sự sanh khởi do duyên, đối lại với “nirodha”, sự diệt."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "It is the second of the four noble truths. In dependent origination “samudaya” means arising through conditions, the counterpart of “nirodha”, cessation."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "samudayo",
+      "samudayā, samudayāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "samudayaṃ",
+      "samudaye",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "samudayā, samudayena",
+      "samudayebhi, samudayehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "samudayassa, samudayāya",
+      "samudayānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "samudayato, samudayamhā, samudayasmā, samudayā",
+      "samudayato, samudayebhi, samudayehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "samudayassa",
+      "samudayāna, samudayānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "samudayamhi, samudayasmiṃ, samudaye",
+      "samudayesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "samudaya, samudayā",
+      "samudayā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "dukkhasamudayo: từ ghép, “sự sanh khởi của khổ”, cách 1, số ít, giống đực.",
+    "en": "dukkhasamudayo: compound, “origin of suffering”, nominative singular masculine."
+   },
+   {
+    "vi": "samudayo: cách 1, số ít; “ti” đánh dấu chữ được gọi tên. “samudeti” là động từ cùng gốc.",
+    "en": "samudayo: nominative singular; “ti” marks the word being named. “samudeti” is the verb it comes from."
+   }
+  ]
+ }
+}

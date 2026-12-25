@@ -87,6 +87,28 @@
      "en": "The ending -e occurs in both the singular (Nominative, Locative, Vocative) and the plural (Accusative); the ending -ā also occurs in both numbers. With these two endings, rely on the sentence to tell the number and the case.",
      "claims": [{"number": "sg", "cases": ["paṭhamā", "sattamī", "ālapana"], "endings": ["e"]}, {"number": "pl", "cases": ["dutiyā"], "endings": ["e"]}, {"number": "sg", "cases": ["pañcamī", "ālapana"], "endings": ["ā"]}, {"number": "pl", "cases": ["paṭhamā", "ālapana"], "endings": ["ā"]}]}
    ]
+  },
+  "jāti": {
+   "title": {"vi": "Danh từ giống cái jāti (gốc -i, bất quy tắc)", "en": "The feminine noun jāti (an -i stem, irregular)"},
+   "notes": [
+    {"vi": "Số ít: bốn cách Sử dụng, Chỉ định, Xuất xứ, Sở hữu chung hai dạng, jātiyā và dạng rút gọn jaccā. Định sở cách cũng có dạng jātiyā nhưng không có jaccā. Chủ cách và Hô cách cùng là jāti.",
+     "en": "Singular: four cases (Instrumental, Dative, Ablative, Genitive) share two forms, jātiyā and the contracted jaccā. The Locative also has jātiyā, but not jaccā. The Nominative and Vocative are both jāti.",
+     "claims": [{"number": "sg", "cases": ["tatiyā", "catutthī", "pañcamī", "chaṭṭhī"], "endings": ["jātiyā", "jaccā"], "min_shared": 2}, {"number": "sg", "cases": ["tatiyā", "catutthī", "pañcamī", "chaṭṭhī", "sattamī"], "endings": ["jātiyā"]}, {"number": "sg", "cases": ["paṭhamā", "ālapana"], "endings": ["jāti"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung dạng jātiyo. Sử dụng và Xuất xứ chung đuôi -īhi; Chỉ định và Sở hữu chung đuôi -īnaṃ.",
+     "en": "Plural: the Nominative, Accusative and Vocative share the form jātiyo. The Instrumental and Ablative share the ending -īhi; the Dative and Genitive share -īnaṃ.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["jātiyo"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["īhi"]}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["īnaṃ"]}]}
+   ]
+  },
+  "atta": {
+   "title": {"vi": "Danh từ giống đực theo mẫu atta", "en": "Masculine nouns of the pattern atta"},
+   "notes": [
+    {"vi": "Số ít: Chủ cách có đuôi -ā, không phải -o như mẫu dhamma. Chỉ định và Sở hữu chung đuôi -ano; Sử dụng và Xuất xứ chung đuôi -anā.",
+     "en": "Singular: the Nominative ends in -ā, not in -o as in the pattern dhamma. The Dative and Genitive share the ending -ano; the Instrumental and Ablative share -anā.",
+     "claims": [{"number": "sg", "cases": ["paṭhamā"], "endings": ["ā"]}, {"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ano"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["anā"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung đuôi -āno; Sử dụng và Xuất xứ chung đuôi -anehi; Chỉ định và Sở hữu chung đuôi -ānaṃ. Đuôi -ānaṃ cũng là một dạng của Đối cách số ít, nên phải dựa vào câu văn.",
+     "en": "Plural: the Nominative, Accusative and Vocative share the ending -āno; the Instrumental and Ablative share -anehi; the Dative and Genitive share -ānaṃ. The ending -ānaṃ is also one form of the Accusative singular, so the sentence decides.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["āno"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["anehi"]}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ānaṃ"]}]}
+   ]
   }
  }
 }

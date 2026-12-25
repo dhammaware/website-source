@@ -1,0 +1,165 @@
+{
+ "id": "salayatana",
+ "lemma": "saḷāyatana",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-20",
+ "ipa": "/s̪əɭɑːjət̪ən̪ə/",
+ "hint_vi": "",
+ "syllables": "sa·ḷā·ya·ta·na",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "sáu xứ: mắt, tai, mũi, lưỡi, thân, ý cùng đối tượng của chúng.",
+   "en": "six sense fields: eye, ear, nose, tongue, body and mind, with their objects",
+   "src": "dpd",
+   "tag": "saḷāyatana 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: cha + [ḷ] + āyatana; từ ghép có số đứng trước (digu): “cha” (sáu) và “āyatana” (xứ, chỗ).",
+  "en": "DPD: cha + [ḷ] + āyatana; a digu compound, with a number first: “cha” (six) and “āyatana” (field, sphere)."
+ },
+ "related": [
+  {
+   "pali": "āyatana",
+   "vi": "xứ",
+   "en": "sense field"
+  },
+  {
+   "pali": "nāmarūpa",
+   "vi": "danh sắc",
+   "en": "name and form"
+  },
+  {
+   "pali": "phassa",
+   "vi": "xúc",
+   "en": "contact"
+  },
+  {
+   "pali": "indriya",
+   "vi": "căn",
+   "en": "faculty"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Nāmarūpasamudayā saḷāyatanasamudayo, nāmarūpanirodhā saḷāyatananirodho …",
+   "vi": "Do danh sắc sanh khởi nên sáu xứ sanh khởi; do danh sắc diệt nên sáu xứ diệt …",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 52",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 52",
+   "en": "The six sense fields originate from name and form. The six sense fields cease when name and form cease. …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Saḷāyatanassa āyatanalakkhaṇaṃ.",
+   "vi": "Sáu xứ có đặc tướng là làm chỗ sanh khởi.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 64",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 64",
+   "en": "The six sense fields have the characteristic of being a field of arising.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Là chi thứ năm trong mười hai chi duyên khởi, sau danh sắc (nāmarūpa) và trước xúc (phassa)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "It is the fifth of the twelve links of dependent origination, after name and form (nāmarūpa) and before contact (phassa)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "saḷāyatanaṃ",
+      "saḷāyatanā, saḷāyatanāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "saḷāyatanaṃ",
+      "saḷāyatanāni, saḷāyatane",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "saḷāyatanā, saḷāyatanena",
+      "saḷāyatanebhi, saḷāyatanehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "saḷāyatanassa, saḷāyatanāya",
+      "saḷāyatanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "saḷāyatanato, saḷāyatanamhā, saḷāyatanasmā, saḷāyatanā",
+      "saḷāyatanebhi, saḷāyatanehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "saḷāyatanassa",
+      "saḷāyatanāna, saḷāyatanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "saḷāyatanamhi, saḷāyatanasmiṃ, saḷāyatane",
+      "saḷāyatanesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "saḷāyatana, saḷāyatanaṃ, saḷāyatanā",
+      "saḷāyatanā, saḷāyatanāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "saḷāyatanasamudayo, saḷāyatananirodho: từ ghép với “samudaya” và “nirodha”, cách 1, số ít.",
+    "en": "saḷāyatanasamudayo, saḷāyatananirodho: compounds with “samudaya” and “nirodha”, nominative singular."
+   },
+   {
+    "vi": "saḷāyatanassa: cách 6, số ít, giống trung.",
+    "en": "saḷāyatanassa: genitive singular neuter."
+   }
+  ]
+ }
+}

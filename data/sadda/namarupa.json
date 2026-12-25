@@ -1,0 +1,167 @@
+{
+ "id": "namarupa",
+ "lemma": "nāmarūpa",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-19",
+ "ipa": "/n̪ɑːməɾuːpə/",
+ "hint_vi": "",
+ "syllables": "nā·ma·rū·pa",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "danh sắc; phần tâm và phần vật chất.",
+   "en": "name and form; mental and physical phenomena",
+   "src": "dpd",
+   "tag": "nāmarūpa 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: nāma + rūpa; từ ghép đẳng lập (dvanda): “nāma” (danh) và “rūpa” (sắc).",
+  "en": "DPD: nāma + rūpa; a dvanda compound: “nāma” (name) and “rūpa” (form)."
+ },
+ "related": [
+  {
+   "pali": "rūpa",
+   "vi": "sắc",
+   "en": "form"
+  },
+  {
+   "pali": "viññāṇa",
+   "vi": "thức",
+   "en": "consciousness"
+  },
+  {
+   "pali": "saḷāyatana",
+   "vi": "sáu xứ",
+   "en": "six sense fields"
+  },
+  {
+   "pali": "nāmakāya",
+   "vi": "danh thân",
+   "en": "mental body"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Iti idañca nāmaṃ idañca rūpaṃ – idaṃ vuccatāvuso, nāmarūpaṃ.",
+   "vi": "Như vậy, đây là danh, đây là sắc: này chư hiền, đây gọi là danh sắc.",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 53",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 53",
+   "en": "Such is name and such is form. This is called name and form.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Nāmarūpavāre namanalakkhaṇaṃ nāmaṃ. Ruppanalakkhaṇaṃ rūpaṃ.",
+   "vi": "Trong đoạn về danh sắc: danh có đặc tướng là hướng đến; sắc có đặc tướng là bị biến hoại.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 221",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 221",
+   "en": "In the section on name and form: name has the characteristic of bending towards; form has the characteristic of being afflicted by change.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Theo kinh Sammādiṭṭhi (MN 9), “nāma” gồm thọ, tưởng, tư, xúc, tác ý; “rūpa” gồm bốn đại chủng và sắc nương theo bốn đại chủng.",
+    "Là chi thứ tư trong mười hai chi duyên khởi, sau thức (viññāṇa) và trước sáu xứ (saḷāyatana)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "According to the Sammādiṭṭhi Sutta (MN 9), “nāma” is feeling, perception, intention, contact and attention; “rūpa” is the four primary elements and the form dependent on them.",
+    "It is the fourth of the twelve links of dependent origination, after consciousness (viññāṇa) and before the six sense fields (saḷāyatana)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "nāmarūpaṃ",
+      "nāmarūpā, nāmarūpāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "nāmarūpaṃ",
+      "nāmarūpāni, nāmarūpe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "nāmarūpā, nāmarūpena",
+      "nāmarūpebhi, nāmarūpehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "nāmarūpassa, nāmarūpāya",
+      "nāmarūpānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "nāmarūpato, nāmarūpamhā, nāmarūpasmā, nāmarūpā",
+      "nāmarūpebhi, nāmarūpehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "nāmarūpassa",
+      "nāmarūpāna, nāmarūpānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "nāmarūpamhi, nāmarūpasmiṃ, nāmarūpe",
+      "nāmarūpesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "nāmarūpa, nāmarūpaṃ, nāmarūpā",
+      "nāmarūpā, nāmarūpāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "nāmarūpaṃ: từ ghép, cách 1, số ít, giống trung; “idaṃ” (đây) đi theo.",
+    "en": "nāmarūpaṃ: compound, nominative singular neuter; “idaṃ” (this) agrees with it."
+   },
+   {
+    "vi": "nāmarūpavāre: từ ghép, cách 7, số ít, “trong đoạn về danh sắc”; “nāmaṃ”, “rūpaṃ” cách 1, số ít.",
+    "en": "nāmarūpavāre: compound, locative singular, “in the section on name and form”; “nāmaṃ” and “rūpaṃ” are nominative singular."
+   }
+  ]
+ }
+}

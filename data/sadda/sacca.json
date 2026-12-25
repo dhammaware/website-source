@@ -1,0 +1,172 @@
+{
+ "id": "sacca",
+ "lemma": "sacca",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-06",
+ "ipa": "/s̪ət͡ʃt͡ʃə/",
+ "hint_vi": "",
+ "syllables": "sac·ca",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "sự thật; chân lý.",
+   "en": "truth",
+   "src": "dpd",
+   "tag": "sacca 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) đúng; thật; đáng tin.",
+   "en": "(adjective) true; correct; honest; reliable",
+   "src": "dpd",
+   "tag": "sacca 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sat + ya; “sat” rút từ “santa” (đang có, có thật), căn từ √as (là, có), hậu tố ya.",
+  "en": "DPD: sat + ya; “sat” is shortened from “santa” (being, real), root √as (to be), suffix ya."
+ },
+ "related": [
+  {
+   "pali": "ariyasacca",
+   "vi": "Thánh đế",
+   "en": "noble truth"
+  },
+  {
+   "pali": "saccavācā",
+   "vi": "lời nói thật",
+   "en": "truthful speech"
+  },
+  {
+   "pali": "dukkha",
+   "vi": "khổ",
+   "en": "suffering"
+  },
+  {
+   "pali": "magga",
+   "vi": "con đường",
+   "en": "path"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Catunnaṃ, bhikkhave, ariyasaccānaṃ ananubodhā appaṭivedhā evamidaṃ dīghamaddhānaṃ sandhāvitaṃ saṃsaritaṃ mamañceva tumhākañca.",
+   "vi": "Này các tỳ khưu, vì không giác ngộ, không thấu suốt bốn Thánh đế mà Ta và các vị đã phải rong ruổi, luân chuyển suốt một thời gian dài như vậy.",
+   "ref_vi": "Dīghanikāya, Mahāparinibbānasutta (DN 16) (SuttaCentral: DN 16), bản VRI/CST4; trang PTS: tập 2, tr. 90",
+   "ref_en": "Dīghanikāya, Mahāparinibbānasutta (DN 16) (SuttaCentral DN 16), VRI/CST4 edition; PTS page: vol. 2, p. 90",
+   "en": "Mendicants, due to not understanding and not penetrating four noble truths, both you and I have wandered and transmigrated for such a very long time.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Ariyasaccānanti ariyabhāvakarānaṃ saccānaṃ.",
+   "vi": "“Ariyasaccānaṃ”: của những sự thật làm nên phẩm vị bậc Thánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 542",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāparinibbānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 542",
+   "en": "“Ariyasaccānaṃ”: of the truths that make one noble.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Bốn Thánh đế là khổ (dukkha), tập (samudaya), diệt (nirodha) và con đường đưa đến diệt khổ (magga)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The four noble truths are suffering (dukkha), its origin (samudaya), its cessation (nirodha) and the path leading to its cessation (magga)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "saccaṃ",
+      "saccā, saccāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "saccaṃ",
+      "saccāni, sacce",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "saccā, saccena",
+      "saccebhi, saccehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "saccassa, saccāya",
+      "saccānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "saccato, saccamhā, saccasmā, saccā",
+      "saccebhi, saccehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "saccassa",
+      "saccāna, saccānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "saccamhi, saccasmiṃ, sacce",
+      "saccesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sacca, saccaṃ, saccā",
+      "saccā, saccāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "ariyasaccānaṃ: từ ghép “ariya” + “sacca”, cách 6, số nhiều; “catunnaṃ” (của bốn) đi theo.",
+    "en": "ariyasaccānaṃ: compound “ariya” + “sacca”, genitive plural; “catunnaṃ” (of four) agrees with it."
+   },
+   {
+    "vi": "saccānaṃ: cách 6, số nhiều, giống trung.",
+    "en": "saccānaṃ: genitive plural neuter."
+   }
+  ]
+ }
+}

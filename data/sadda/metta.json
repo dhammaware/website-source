@@ -1,0 +1,165 @@
+{
+ "id": "metta",
+ "lemma": "mettā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-14",
+ "ipa": "/met̪t̪ɑː/",
+ "hint_vi": "",
+ "syllables": "met·tā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "tâm từ; lòng thân ái, mong điều lành.",
+   "en": "goodwill; friendliness; benevolence",
+   "src": "dpd",
+   "tag": "mettā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √mitt > mett + ā; từ chữ “mitta” (bạn). Căn từ √mitt, hậu tố ā.",
+  "en": "DPD: √mitt > mett + ā; from the word “mitta” (friend). Root √mitt, suffix ā."
+ },
+ "related": [
+  {
+   "pali": "mitta",
+   "vi": "bạn",
+   "en": "friend"
+  },
+  {
+   "pali": "karuṇā",
+   "vi": "bi",
+   "en": "compassion"
+  },
+  {
+   "pali": "byāpāda",
+   "vi": "sân",
+   "en": "ill will"
+  },
+  {
+   "pali": "mettācetovimutti",
+   "vi": "tâm giải thoát bằng từ",
+   "en": "liberation of mind by goodwill"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Mettaṃ, rāhula, bhāvanaṃ bhāvehi. Mettañhi te, rāhula, bhāvanaṃ bhāvayato yo byāpādo so pahīyissati.",
+   "vi": "Này Rāhula, hãy tu tập về tâm từ. Vì khi con tu tập về tâm từ, điều gì là sân sẽ được đoạn trừ.",
+   "ref_vi": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral: MN 62), bản VRI/CST4; trang PTS: tập 1, tr. 424",
+   "ref_en": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral MN 62), VRI/CST4 edition; PTS page: vol. 1, p. 424",
+   "en": "Meditate on love. For when you meditate on love any ill will will be given up.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "… mejjatīti mettā, siniyhatīti attho.",
+   "vi": "… vì thương mến nên gọi là từ; nghĩa là có tình thân ái.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, bản VRI/CST4; trang PTS: tr. 192",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Brahmavihārakathā, VRI/CST4 edition; PTS page: p. 192",
+   "en": "… it is fond, so it is called goodwill; the meaning is that it has affection.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là tâm thứ nhất trong bốn tâm vô lượng: từ (mettā), bi (karuṇā), hỷ (muditā), xả (upekkhā)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "It is the first of the four immeasurables: goodwill (mettā), compassion (karuṇā), appreciative joy (muditā), equanimity (upekkhā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "mettā",
+      "mettā, mettāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "mettaṃ",
+      "mettā, mettāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "mettā, mettāya",
+      "mettābhi, mettāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "mettāya",
+      "mettānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "mettato, mettāto, mettāya",
+      "mettābhi, mettāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "mettāya",
+      "mettānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "mettāya, mettāyaṃ",
+      "mettāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "metta, mette",
+      "mettā, mettāyo, mette",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "mettaṃ: cách 2, số ít, giống cái, đi với “bhāvanaṃ” (sự tu tập). “Mettañhi” là “mettaṃ” + “hi” (vì).",
+    "en": "mettaṃ: accusative singular feminine, going with “bhāvanaṃ” (development). “Mettañhi” is “mettaṃ” + “hi” (for)."
+   },
+   {
+    "vi": "mettā: cách 1, số ít, giống cái; “mejjati” là động từ mà Chú giải dùng để giải thích chữ này.",
+    "en": "mettā: nominative singular feminine; “mejjati” is the verb the commentary uses to explain the word."
+   }
+  ]
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "id": "upadana",
+ "lemma": "upādāna",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-22",
+ "ipa": "/upɑːd̪ɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "u·pā·dā·na",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "thủ; sự nắm giữ, bám chặt.",
+   "en": "grasping; clinging; appropriating; taking possession",
+   "src": "dpd",
+   "tag": "upādāna 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "nhiên liệu; chất đốt nuôi lửa.",
+   "en": "fuel (for fire)",
+   "src": "dpd",
+   "tag": "upādāna 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: upa + √ādā + ana; nghĩa đen “lấy về gần”. Tiền tố upa (gần), căn từ √ādā (lấy), hậu tố ana; từ động từ upādiyati.",
+  "en": "DPD: upa + √ādā + ana; literally “taking near”. Prefix upa (near), root √ādā (to take), suffix ana; from the verb upādiyati."
+ },
+ "related": [
+  {
+   "pali": "taṇhā",
+   "vi": "ái",
+   "en": "craving"
+  },
+  {
+   "pali": "bhava",
+   "vi": "hữu",
+   "en": "existence"
+  },
+  {
+   "pali": "upādānakkhandha",
+   "vi": "thủ uẩn",
+   "en": "grasping aggregate"
+  },
+  {
+   "pali": "anupādāna",
+   "vi": "sự không chấp thủ",
+   "en": "not grasping"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yo kho, āvuso visākha, pañcasu upādānakkhandhesu chandarāgo taṃ tattha upādāna”nti.",
+   "vi": "Này hiền giả Visākha, dục và tham đối với năm thủ uẩn, đó là thủ ở nơi ấy.",
+   "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 300",
+   "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 300",
+   "en": "The desire and greed for the five grasping aggregates is the grasping there.”",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Upādānanti daḷhaggahaṇaṃ vuccati.",
+   "vi": "“Upādāna” chỉ sự nắm giữ chặt.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 218",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 218",
+   "en": "“Upādāna” means holding firmly.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Kinh Sammādiṭṭhi (MN 9) kể bốn thủ: dục thủ (kāmupādāna), kiến thủ (diṭṭhupādāna), giới cấm thủ (sīlabbatupādāna), ngã chấp thủ (attavādupādāna).",
+    "Là chi thứ chín trong mười hai chi duyên khởi, sau ái (taṇhā) và trước hữu (bhava)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The Sammādiṭṭhi Sutta (MN 9) lists four kinds: grasping at sensual pleasures (kāmupādāna), views (diṭṭhupādāna), precepts and observances (sīlabbatupādāna), and theories of a self (attavādupādāna).",
+    "It is the ninth of the twelve links of dependent origination, after craving (taṇhā) and before existence (bhava)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "upādānaṃ",
+      "upādānā, upādānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "upādānaṃ",
+      "upādānāni, upādāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "upādānā, upādānena",
+      "upādānebhi, upādānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "upādānassa, upādānāya",
+      "upādānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "upādānato, upādānamhā, upādānasmā, upādānā",
+      "upādānebhi, upādānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "upādānassa",
+      "upādānāna, upādānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "upādānamhi, upādānasmiṃ, upādāne",
+      "upādānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "upādāna, upādānaṃ, upādānā",
+      "upādānā, upādānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "upādānaṃ: cách 1, số ít, giống trung (viết “upādāna’nti” khi đi với “ti”); “upādānakkhandhesu” là từ ghép, cách 7, số nhiều.",
+    "en": "upādānaṃ: nominative singular neuter (written “upādāna’nti” before “ti”); “upādānakkhandhesu” is a compound, locative plural."
+   },
+   {
+    "vi": "upādānaṃ: cách 1, số ít; “daḷhaggahaṇaṃ” là từ ghép “daḷha” (chặt) + “gahaṇa” (sự nắm giữ).",
+    "en": "upādānaṃ: nominative singular; “daḷhaggahaṇaṃ” is a compound of “daḷha” (firm) + “gahaṇa” (holding)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "id": "khandha",
+ "lemma": "khandha",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-09",
+ "ipa": "/kʰən̪d̪ʰə/",
+ "hint_vi": "",
+ "syllables": "khan·dha",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "uẩn; nhóm hợp lại.",
+   "en": "aggregate; combination; bundle",
+   "src": "dpd",
+   "tag": "khandha 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "khối; đống; số lượng lớn.",
+   "en": "mass; heap; volume; aggregation",
+   "src": "dpd",
+   "tag": "khandha 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "vai; lưng trên.",
+   "en": "shoulder; back",
+   "src": "dpd",
+   "tag": "khandha 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "thân cây.",
+   "en": "trunk; stem (of a plant or tree)",
+   "src": "dpd",
+   "tag": "khandha 4",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √khandh + a (gom lại, chất chứa); nghĩa đen “sự tích tụ”. Căn từ √khandh, hậu tố a.",
+  "en": "DPD: √khandh + a (to collect, to accumulate); literally “accumulation”. Root √khandh, suffix a."
+ },
+ "related": [
+  {
+   "pali": "upādānakkhandha",
+   "vi": "thủ uẩn",
+   "en": "grasping aggregate"
+  },
+  {
+   "pali": "rūpa",
+   "vi": "sắc",
+   "en": "form"
+  },
+  {
+   "pali": "vedanā",
+   "vi": "thọ",
+   "en": "feeling"
+  },
+  {
+   "pali": "viññāṇa",
+   "vi": "thức",
+   "en": "consciousness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Pañca kho ime, āvuso visākha, upādānakkhandhā sakkāyo vutto bhagavatā, seyyathidaṃ – rūpupādānakkhandho, vedanupādānakkhandho, saññupādānakkhandho, saṅkhārupādānakkhandho, viññāṇupādānakkhandho.",
+   "vi": "Này hiền giả Visākha, năm thủ uẩn này được Thế Tôn gọi là hữu thân, tức là: sắc thủ uẩn, thọ thủ uẩn, tưởng thủ uẩn, hành thủ uẩn, thức thủ uẩn.",
+   "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 299",
+   "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 299",
+   "en": "“Visākha, the Buddha said that these five grasping aggregates are substantial reality. That is, the grasping aggregates of form, feeling, perception, choices, and consciousness.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "‘Upādānakkhandhā’ti ettha ca upādānagocarā khandhā upādānakkhandhāti evamattho daṭṭhabbo.",
+   "vi": "Ở đây, “upādānakkhandhā” nên hiểu là: những uẩn làm chỗ cho thủ bám vào thì gọi là thủ uẩn.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Khandhavibhaṅga, bản VRI/CST4; trang PTS: tr. 31",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Khandhavibhaṅga, VRI/CST4 edition; PTS page: p. 31",
+   "en": "Here “upādānakkhandhā” should be understood thus: the aggregates that are the range of grasping are the grasping aggregates.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Năm uẩn: sắc (rūpa), thọ (vedanā), tưởng (saññā), hành (saṅkhāra), thức (viññāṇa).",
+    "Chữ này còn chỉ một nhóm pháp, như “sīlakkhandha” (giới uẩn), và những vật dày khối như vai, thân cây."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The five aggregates: form (rūpa), feeling (vedanā), perception (saññā), formations (saṅkhāra), consciousness (viññāṇa).",
+    "The word is also used for a group of qualities, as in “sīlakkhandha” (the group of virtue), and for solid things such as a shoulder or a tree trunk."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "khandho",
+      "khandhā, khandhāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "khandhaṃ",
+      "khandhe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "khandhā, khandhena",
+      "khandhebhi, khandhehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "khandhassa, khandhāya",
+      "khandhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "khandhato, khandhamhā, khandhasmā, khandhā",
+      "khandhato, khandhebhi, khandhehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "khandhassa",
+      "khandhāna, khandhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "khandhamhi, khandhasmiṃ, khandhe",
+      "khandhesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "khandha, khandhā",
+      "khandhā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "upādānakkhandhā: từ ghép “upādāna” + “khandha”, cách 1, số nhiều; năm chữ sau đuôi -o là cách 1, số ít.",
+    "en": "upādānakkhandhā: compound “upādāna” + “khandha”, nominative plural; the five words ending in -o are nominative singular."
+   },
+   {
+    "vi": "khandhā: cách 1, số nhiều, giống đực; “upādānagocarā” là từ ghép tính từ đi theo.",
+    "en": "khandhā: nominative plural masculine; “upādānagocarā” is a compound adjective agreeing with it."
+   }
+  ]
+ }
+}

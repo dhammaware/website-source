@@ -1,0 +1,186 @@
+{
+ "id": "jati",
+ "lemma": "jāti",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-24",
+ "ipa": "/d͡ʒɑːt̪ɪ/",
+ "hint_vi": "",
+ "syllables": "jā·ti",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sanh; sự sanh ra; sự tái sanh.",
+   "en": "birth; rebirth; conception",
+   "src": "dpd",
+   "tag": "jāti 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "dòng dõi; giai cấp.",
+   "en": "class; caste; social status",
+   "src": "dpd",
+   "tag": "jāti 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "tuổi; số năm từ khi sanh.",
+   "en": "age; years",
+   "src": "dpd",
+   "tag": "jāti 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "loại; hạng.",
+   "en": "type; kind; category",
+   "src": "dpd",
+   "tag": "jāti 4",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √jan > jā + ti (sanh ra). Căn từ √jan, hậu tố ti; từ động từ jāyati.",
+  "en": "DPD: √jan > jā + ti (to be born). Root √jan, suffix ti; from the verb jāyati."
+ },
+ "related": [
+  {
+   "pali": "bhava",
+   "vi": "hữu",
+   "en": "existence"
+  },
+  {
+   "pali": "jarāmaraṇa",
+   "vi": "già chết",
+   "en": "old age and death"
+  },
+  {
+   "pali": "punabbhava",
+   "vi": "sự tái sanh",
+   "en": "renewed existence"
+  },
+  {
+   "pali": "jātimaraṇa",
+   "vi": "sanh tử",
+   "en": "birth and death"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yā tesaṃ tesaṃ sattānaṃ tamhi tamhi sattanikāye jāti sañjāti okkanti abhinibbatti khandhānaṃ pātubhāvo āyatanānaṃ paṭilābho, ayaṃ vuccati, bhikkhave, jāti.",
+   "vi": "Sự sanh, sanh ra, nhập vào, hiện khởi của các chúng sanh này hay khác trong các loài chúng sanh này hay khác; sự hiện ra của các uẩn, sự thành tựu các xứ: này các tỳ khưu, đây gọi là sanh.",
+   "ref_vi": "Dīghanikāya, Mahāsatipaṭṭhānasutta (DN 22) (SuttaCentral: DN 22), bản VRI/CST4; trang PTS: tập 2, tr. 305",
+   "ref_en": "Dīghanikāya, Mahāsatipaṭṭhānasutta (DN 22) (SuttaCentral DN 22), VRI/CST4 edition; PTS page: vol. 2, p. 305",
+   "en": "The rebirth, inception, conception, regeneration, manifestation of the aggregates, and acquisition of the sense fields of the various sentient beings in the various orders of sentient beings. This is called rebirth.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Jātivāre jāti sañjātītiādīsu jāyanaṭṭhena jāti, sā aparipuṇṇāyatanavasena yuttā.",
+   "vi": "Trong đoạn về sanh, ở các chữ “jāti sañjāti” v.v.: gọi là sanh theo nghĩa sanh ra; chữ này dùng cho trường hợp các xứ chưa đầy đủ.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 217",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 217",
+   "en": "In the section on birth, in “jāti sañjāti” and so on: it is birth in the sense of being born; this word fits the case where the sense fields are not yet complete.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i; DPD ghi là bất quy tắc: bên cạnh dạng “jātiyā” còn có dạng rút gọn “jaccā”.",
+    "Là chi thứ mười một trong mười hai chi duyên khởi, sau hữu (bhava) và trước già chết (jarāmaraṇa)."
+   ],
+   "en": [
+    "Feminine i-stem noun; DPD marks it as irregular: beside the form “jātiyā” there is a contracted form “jaccā”.",
+    "It is the eleventh of the twelve links of dependent origination, after existence (bhava) and before old age and death (jarāmaraṇa)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “jāti”",
+    "en": "Feminine, declined like “jāti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "jāti",
+      "jātiyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "jātiṃ",
+      "jātiyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "jaccā, jātiyā",
+      "jātīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "jaccā, jātiyā",
+      "jātīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "jaccā, jātito, jātiyā",
+      "jātīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "jaccā, jātiyā",
+      "jātīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "jātiyaṃ, jātiyā",
+      "jātisu, jātīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "jāti",
+      "jātiyo, jātī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "jāti: cách 1, số ít, giống cái; “sañjāti”, “okkanti”, “abhinibbatti” là các chữ gần nghĩa đi kèm.",
+    "en": "jāti: nominative singular feminine; “sañjāti”, “okkanti” and “abhinibbatti” are near-synonyms set beside it."
+   },
+   {
+    "vi": "jāti: cách 1, số ít; “jāyanaṭṭhena” cách 3, “theo nghĩa sanh ra”, cùng căn √jan.",
+    "en": "jāti: nominative singular; “jāyanaṭṭhena” is instrumental, “in the sense of being born”, from the same root √jan."
+   }
+  ]
+ }
+}

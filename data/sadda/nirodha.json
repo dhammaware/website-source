@@ -1,0 +1,165 @@
+{
+ "id": "nirodha",
+ "lemma": "nirodha",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-08",
+ "ipa": "/n̪ɪɾoːd̪ʰə/",
+ "hint_vi": "",
+ "syllables": "ni·ro·dha",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự diệt; sự chấm dứt; sự dừng hẳn.",
+   "en": "ending; cessation; termination",
+   "src": "dpd",
+   "tag": "nirodha",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: ni + √rudh > rodh + a; nghĩa đen “chặn xuống”. Tiền tố ni (xuống), căn từ √rudh (ngăn chặn), hậu tố a; từ động từ nirundhati.",
+  "en": "DPD: ni + √rudh > rodh + a; literally “blocking down”. Prefix ni (down), root √rudh (to obstruct), suffix a; from the verb nirundhati."
+ },
+ "related": [
+  {
+   "pali": "dukkhanirodha",
+   "vi": "sự diệt khổ",
+   "en": "cessation of suffering"
+  },
+  {
+   "pali": "nibbāna",
+   "vi": "Niết-bàn",
+   "en": "extinguishment"
+  },
+  {
+   "pali": "virāga",
+   "vi": "sự ly tham",
+   "en": "fading away"
+  },
+  {
+   "pali": "saññāvedayitanirodha",
+   "vi": "diệt thọ tưởng",
+   "en": "cessation of perception and feeling"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yo tassāyeva taṇhāya asesavirāganirodho cāgo paṭinissaggo mutti anālayo – ayaṃ vuccatāvuso, dukkhanirodho.",
+   "vi": "Chính là sự ly tham, đoạn diệt không còn dư sót của ái ấy, sự xả bỏ, từ bỏ, giải thoát, không còn dính mắc. Này chư hiền, đây gọi là khổ diệt.",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 49",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 49",
+   "en": "It’s the fading away and cessation of that very same craving with no residue left behind; giving it away, letting it go, releasing it, and not clinging to it. This is called the cessation of suffering.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Nibbānañhi āgamma taṇhā asesā virajjati nirujjhati, tasmā taṃ “tassāyeva taṇhāya asesavirāganirodho”ti vuccati.",
+   "vi": "Vì nhờ đến Niết-bàn mà ái phai tàn, diệt tận không còn dư sót, nên Niết-bàn được gọi là “sự ly tham, đoạn diệt không còn dư sót của chính ái ấy”.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 800",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 800",
+   "en": "For it is on reaching Nibbāna that craving fades away and ceases without remainder; therefore it is called “the remainderless fading away and cessation of that very craving”.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là sự thật thứ ba trong bốn Thánh đế. Trong lý duyên khởi, “nirodha” là chiều diệt: duyên diệt thì pháp do duyên ấy sanh cũng diệt."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "It is the third of the four noble truths. In dependent origination “nirodha” is the ceasing side: when a condition ceases, what arose from it ceases."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "nirodho",
+      "nirodhā, nirodhāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "nirodhaṃ",
+      "nirodhe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "nirodhā, nirodhena",
+      "nirodhebhi, nirodhehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "nirodhassa, nirodhāya",
+      "nirodhānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "nirodhato, nirodhamhā, nirodhasmā, nirodhā",
+      "nirodhato, nirodhebhi, nirodhehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "nirodhassa",
+      "nirodhāna, nirodhānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "nirodhamhi, nirodhasmiṃ, nirodhe",
+      "nirodhesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "nirodha, nirodhā",
+      "nirodhā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "dukkhanirodho: từ ghép, “sự diệt của khổ”, cách 1, số ít. “asesavirāganirodho”: từ ghép, “asesa” (không dư sót) + “virāga” + “nirodha”.",
+    "en": "dukkhanirodho: compound, “cessation of suffering”, nominative singular. “asesavirāganirodho”: compound of “asesa” (without remainder) + “virāga” + “nirodha”."
+   },
+   {
+    "vi": "asesavirāganirodho: cách 1, số ít; “nirujjhati” là động từ “diệt”, cùng căn √rudh.",
+    "en": "asesavirāganirodho: nominative singular; “nirujjhati” is the verb “ceases”, from the same root √rudh."
+   }
+  ]
+ }
+}

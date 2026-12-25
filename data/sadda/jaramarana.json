@@ -1,0 +1,165 @@
+{
+ "id": "jaramarana",
+ "lemma": "jarāmaraṇa",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-25",
+ "ipa": "/d͡ʒəɾɑːməɾəɳə/",
+ "hint_vi": "",
+ "syllables": "ja·rā·ma·ra·ṇa",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "già và chết; lão tử.",
+   "en": "old age and death; ageing and dying",
+   "src": "dpd",
+   "tag": "jarāmaraṇa",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: jarā + maraṇa; từ ghép đẳng lập (dvanda): “jarā” (sự già) và “maraṇa” (sự chết).",
+  "en": "DPD: jarā + maraṇa; a dvanda compound: “jarā” (old age) and “maraṇa” (death)."
+ },
+ "related": [
+  {
+   "pali": "jarā",
+   "vi": "sự già",
+   "en": "old age"
+  },
+  {
+   "pali": "maraṇa",
+   "vi": "sự chết",
+   "en": "death"
+  },
+  {
+   "pali": "jāti",
+   "vi": "sanh",
+   "en": "birth"
+  },
+  {
+   "pali": "soka",
+   "vi": "sầu",
+   "en": "sorrow"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Jātisamudayā jarāmaraṇasamudayo, jātinirodhā jarāmaraṇanirodho …",
+   "vi": "Do sanh sanh khởi nên già chết sanh khởi; do sanh diệt nên già chết diệt …",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 49",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 49",
+   "en": "Old age and death originate from rebirth. Old age and death cease when rebirth ceases. …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Jarāya jīraṇalakkhaṇaṃ. Maraṇassa cutilakkhaṇaṃ.",
+   "vi": "Già có đặc tướng là sự cũ mòn. Chết có đặc tướng là sự lìa bỏ kiếp sống.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 64",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 64",
+   "en": "Old age has the characteristic of decaying. Death has the characteristic of passing away.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Là chi cuối trong mười hai chi duyên khởi. Kinh thường kể tiếp sau đó: sầu, bi, khổ, ưu, não."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "It is the last of the twelve links of dependent origination. The suttas usually go on to name sorrow, lamentation, pain, sadness and distress."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "jarāmaraṇaṃ",
+      "jarāmaraṇā, jarāmaraṇāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "jarāmaraṇaṃ",
+      "jarāmaraṇāni, jarāmaraṇe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "jarāmaraṇā, jarāmaraṇena",
+      "jarāmaraṇebhi, jarāmaraṇehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "jarāmaraṇassa, jarāmaraṇāya",
+      "jarāmaraṇānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "jarāmaraṇato, jarāmaraṇamhā, jarāmaraṇasmā, jarāmaraṇā",
+      "jarāmaraṇebhi, jarāmaraṇehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "jarāmaraṇassa",
+      "jarāmaraṇāna, jarāmaraṇānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "jarāmaraṇamhi, jarāmaraṇasmiṃ, jarāmaraṇe",
+      "jarāmaraṇesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "jarāmaraṇa, jarāmaraṇaṃ, jarāmaraṇā",
+      "jarāmaraṇā, jarāmaraṇāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "jarāmaraṇasamudayo, jarāmaraṇanirodho: từ ghép với “samudaya” và “nirodha”, cách 1, số ít.",
+    "en": "jarāmaraṇasamudayo, jarāmaraṇanirodho: compounds with “samudaya” and “nirodha”, nominative singular."
+   },
+   {
+    "vi": "Chú giải tách hai phần của từ ghép: “jarāya” (cách 6, giống cái) và “maraṇassa” (cách 6, giống trung).",
+    "en": "The commentary takes the two parts of the compound separately: “jarāya” (genitive feminine) and “maraṇassa” (genitive neuter)."
+   }
+  ]
+ }
+}

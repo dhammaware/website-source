@@ -1,0 +1,165 @@
+{
+ "id": "avijja",
+ "lemma": "avijjā",
+ "status": "approved",
+ "approved_date": "2026-12-25",
+ "publish_date": "2027-01-18",
+ "ipa": "/əʋɪd͡ʒd͡ʒɑː/",
+ "hint_vi": "",
+ "syllables": "a·vij·jā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "vô minh; sự không biết, không hiểu rõ.",
+   "en": "ignorance; illusion; not knowing; not understanding",
+   "src": "dpd",
+   "tag": "avijjā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: na > a + √vid + yā. Tiền tố a (không), căn từ √vid (biết, hiểu), hậu tố yā.",
+  "en": "DPD: na > a + √vid + yā. Prefix a (not), root √vid (to know, to understand), suffix yā."
+ },
+ "related": [
+  {
+   "pali": "vijjā",
+   "vi": "minh",
+   "en": "knowledge"
+  },
+  {
+   "pali": "moha",
+   "vi": "si",
+   "en": "delusion"
+  },
+  {
+   "pali": "avijjāsava",
+   "vi": "vô minh lậu",
+   "en": "defilement of ignorance"
+  },
+  {
+   "pali": "aññāṇa",
+   "vi": "sự không biết",
+   "en": "not knowing"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yaṃ kho, āvuso, dukkhe aññāṇaṃ, dukkhasamudaye aññāṇaṃ, dukkhanirodhe aññāṇaṃ, dukkhanirodhagāminiyā paṭipadāya aññāṇaṃ – ayaṃ vuccatāvuso, avijjā.",
+   "vi": "Này chư hiền, không biết về khổ, không biết về khổ tập, không biết về khổ diệt, không biết về con đường đưa đến khổ diệt: này chư hiền, đây gọi là vô minh.",
+   "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 54",
+   "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 54",
+   "en": "Not knowing about suffering, the origin of suffering, the cessation of suffering, and the practice that leads to the cessation of suffering. This is called ignorance.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Avijjāvāre dukkhe aññāṇanti dukkhasacce aññāṇaṃ, mohassetaṃ adhivacanaṃ.",
+   "vi": "Trong đoạn về vô minh, “không biết về khổ” là không biết về khổ đế; đây là tên gọi khác của si.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 223",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sammādiṭṭhisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 223",
+   "en": "In the section on ignorance, “not knowing about suffering” is not knowing about the truth of suffering; this is a designation for delusion.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là chi đứng đầu trong mười hai chi duyên khởi: do duyên vô minh mà có các hành (avijjāpaccayā saṅkhārā)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "It stands first among the twelve links of dependent origination: with ignorance as condition, formations (avijjāpaccayā saṅkhārā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "avijjā",
+      "avijjā, avijjāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "avijjaṃ",
+      "avijjā, avijjāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "avijjā, avijjāya",
+      "avijjābhi, avijjāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "avijjāya",
+      "avijjānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "avijjato, avijjāto, avijjāya",
+      "avijjābhi, avijjāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "avijjāya",
+      "avijjānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "avijjāya, avijjāyaṃ",
+      "avijjāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "avijja, avijje",
+      "avijjā, avijjāyo, avijje",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "avijjā: cách 1, số ít, giống cái; “aññāṇaṃ” (sự không biết) đi với cách 7: “dukkhe”, “dukkhasamudaye”.",
+    "en": "avijjā: nominative singular feminine; “aññāṇaṃ” (not knowing) takes the locative: “dukkhe”, “dukkhasamudaye”."
+   },
+   {
+    "vi": "avijjāvāre: từ ghép “avijjā” + “vāra” (đoạn), cách 7, số ít, “trong đoạn về vô minh”.",
+    "en": "avijjāvāre: compound “avijjā” + “vāra” (section), locative singular, “in the section on ignorance”."
+   }
+  ]
+ }
+}
