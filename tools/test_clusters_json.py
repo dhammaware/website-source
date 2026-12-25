@@ -64,10 +64,10 @@ class ClustersJson(unittest.TestCase):
     def test_wordlist_has_ipa(self):
         for path in ("sadda/index.html", "en/sadda/index.html"):
             h = (ROOT / path).read_text("utf-8")
-            lis = re.findall(r'<li data-ipa="([^"]*)"><a href="/(?:en/)?sadda/', h)
+            lis = re.findall(r'<li(?: id="[a-z]")?(?: class="[^"]*")? data-ipa="([^"]*)"><a href="/(?:en/)?sadda/', h)
             self.assertGreater(len(lis), 10, path)
             # Mục không có IPA trong dữ liệu thì để trống; thẻ ôn chỉ hiện chữ Pāli
-            self.assertEqual(len(lis), h.count('<li data-ipa='), path)
+            self.assertEqual(len(lis), h.count(' data-ipa='), path)
             self.assertGreater(sum(1 for x in lis if x), len(lis) - 3, path)
 
 if __name__ == "__main__": unittest.main()

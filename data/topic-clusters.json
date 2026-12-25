@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "as_of_date": "2026-12-15",
+  "as_of_date": "2027-01-25",
   "clusters": [
     {
       "id": "five-hindrances",
@@ -28,10 +28,10 @@
       "order": 3,
       "title": {"vi": "Thiền Chỉ và định", "en": "Calm and concentration"},
       "description": {
-        "vi": "Các từ quanh thiền Chỉ: định, cận định, thiền na, và tướng (nimitta) xuất hiện khi định sâu dần.",
-        "en": "Words around samatha practice: concentration, access concentration, jhāna, and the sign (nimitta) that appears as concentration deepens."
+        "vi": "Các từ quanh thiền Chỉ: định, cận định, thiền na, đề mục thiền, và tướng (nimitta) xuất hiện khi định sâu dần.",
+        "en": "Words around samatha practice: concentration, access concentration, jhāna, the meditation subject, and the sign (nimitta) that appears as concentration deepens."
       },
-      "entries": ["samatha", "samadhi-1", "upacara-samadhi", "jhana", "nimitta", "patibhaga-nimitta"]
+      "entries": ["samatha", "samadhi-1", "upacara-samadhi", "jhana", "nimitta", "patibhaga-nimitta", "kammatthana", "kasina"]
     },
     {
       "id": "five-faculties",
@@ -42,22 +42,87 @@
         "en": "Faith, energy, mindfulness, concentration and wisdom: five qualities that nourish the practice."
       },
       "entries": ["saddha", "viriya", "sati", "samadhi-1", "panna"]
-    }
-  ],
-  "unassigned": [
-    {
-      "id": "kama",
-      "reason": {
-        "vi": "Chưa rõ nên đặt vào cụm nào; có liên hệ với kāmacchanda (cụm 1) nhưng không phải một triền cái riêng.",
-        "en": "Unclear which cluster fits; related to kāmacchanda (cluster 1) but not a hindrance of its own."
-      }
     },
     {
-      "id": "arati",
-      "reason": {
-        "vi": "Mục ghi là đạo quân thứ hai của Māra theo kinh Padhāna; chưa có cụm 'Māra và quân của Māra' vì chưa đủ mục từ đã đăng.",
-        "en": "The entry records it as the second army of Māra in the Padhāna Sutta; no 'Māra and his armies' cluster yet because too few entries are published."
-      }
+      "id": "five-aggregates",
+      "order": 5,
+      "title": {"vi": "Năm uẩn", "en": "The five aggregates"},
+      "description": {
+        "vi": "Uẩn (khandha) và năm uẩn: sắc, thọ, tưởng, hành, thức.",
+        "en": "The aggregate (khandha) and the five aggregates: form, feeling, perception, formations, consciousness."
+      },
+      "entries": ["khandha", "rupa", "vedana", "sanna", "sankhara", "vinnana"]
+    },
+    {
+      "id": "four-noble-truths",
+      "order": 6,
+      "title": {"vi": "Bốn Thánh đế", "en": "The four noble truths"},
+      "description": {
+        "vi": "Sự thật (sacca) và bốn Thánh đế: khổ, tập, diệt, đạo; kèm taṇhā, nhân sanh khổ.",
+        "en": "Truth (sacca) and the four noble truths: suffering, its origin, its cessation, the path; with taṇhā, the origin of suffering."
+      },
+      "entries": ["sacca", "dukkha", "samudaya", "tanha", "nirodha", "magga"]
+    },
+    {
+      "id": "three-characteristics",
+      "order": 7,
+      "title": {"vi": "Ba tướng", "en": "The three characteristics"},
+      "description": {
+        "vi": "Vô thường, khổ, vô ngã.",
+        "en": "Impermanence, suffering, non-self."
+      },
+      "entries": ["anicca", "dukkha", "anatta"]
+    },
+    {
+      "id": "dependent-origination",
+      "order": 8,
+      "title": {"vi": "Duyên khởi", "en": "Dependent origination"},
+      "description": {
+        "vi": "Mười hai chi: vô minh, hành, thức, danh sắc, sáu xứ, xúc, thọ, ái, thủ, hữu, sanh, già và chết.",
+        "en": "The twelve links: ignorance, formations, consciousness, name and form, the six sense fields, contact, feeling, craving, clinging, becoming, birth, old age and death."
+      },
+      "entries": ["avijja", "sankhara", "vinnana", "namarupa", "salayatana", "phassa", "vedana", "tanha", "upadana", "bhava", "jati", "jaramarana"]
+    },
+    {
+      "id": "four-abidings",
+      "order": 9,
+      "title": {"vi": "Bốn phạm trú", "en": "The four divine abidings"},
+      "description": {
+        "vi": "Tâm từ, tâm bi, tâm hỷ, tâm xả.",
+        "en": "Goodwill, compassion, sympathetic joy, equanimity."
+      },
+      "entries": ["metta", "karuna", "mudita", "upekkha"]
+    },
+    {
+      "id": "three-trainings",
+      "order": 10,
+      "title": {"vi": "Ba học pháp", "en": "The three trainings"},
+      "description": {
+        "vi": "Sự học tập (sikkhā) và ba học pháp: giới, định, tuệ.",
+        "en": "Training (sikkhā) and the three trainings: virtue, concentration, wisdom."
+      },
+      "entries": ["sikkha", "sila", "samadhi-1", "panna"]
+    },
+    {
+      "id": "armies-of-mara",
+      "order": 11,
+      "title": {"vi": "Đạo quân của Māra", "en": "The armies of Māra"},
+      "description": {
+        "vi": "Các từ gọi tên đạo quân của Māra trong kinh Padhāna.",
+        "en": "Words naming the armies of Māra in the Padhāna Sutta."
+      },
+      "entries": ["kama", "arati", "khuppipasa", "tanha", "thina-middha", "bhiru", "vicikiccha", "makkha", "labha", "attukkamsana"]
+    },
+    {
+      "id": "core-terms",
+      "order": 12,
+      "title": {"vi": "Thuật ngữ căn bản", "en": "Core terms"},
+      "description": {
+        "vi": "Bốn từ gặp ở nhiều nơi trong kinh: dhamma, tâm, lậu hoặc, Niết-bàn.",
+        "en": "Four words met in many places in the suttas: dhamma, mind, the outflows, Nibbāna."
+      },
+      "entries": ["dhamma", "citta", "asava", "nibbana"]
     }
-  ]
+  ],
+  "unassigned": []
 }
