@@ -41,6 +41,17 @@ jobs:
           python3 tools/validate_sadda.py data/sadda
       - name: Dựng trang mục từ
         run: python3 tools/build_sadda.py data/sadda
+      # Nhắc sớm khi sắp hết từ (hết từ ngày 24/12/2026 mà mọi lượt vẫn xanh). Chỉ báo, không bao giờ chặn việc đăng.
+      # next.json giữ tối đa 7 mục đã duyệt chưa tới ngày, nên dưới 7 là đúng số từ còn lại.
+      - name: Nhắc khi còn dưới 7 từ chờ đăng
+        continue-on-error: true
+        run: |
+          left=$(python3 -c "import json; print(len(json.load(open('sadda/next.json', encoding='utf-8'))))")
+          if [ "$left" -lt 7 ]; then
+            echo "::warning title=DhammaSadda sắp hết từ::Còn $left từ đã duyệt chờ đăng. Cần duyệt lô kế tiếp."
+          else
+            echo "Còn từ 7 từ chờ đăng trở lên."
+          fi
       # Hỏi đáp tự cập nhật số mục từ và số liệu kho kinh (Sư dặn 01/12/2026: "Phải làm tự động")
       - name: Dựng lại Hỏi đáp, Giới thiệu và sitemap
         run: node tools/build_dw_pages.mjs
