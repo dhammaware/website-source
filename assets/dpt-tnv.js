@@ -13,7 +13,7 @@
     vi: {
       page_title: 'Việc của quý vị · DhammaPāṭha',
       page_desc: 'Cùng rà soát chữ trong bản dịch kinh của Hòa thượng Thích Minh Châu. Đăng nhập một chạm rồi nhận từng việc nhỏ.',
-      guide: 'Cách tham gia rà soát, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Việc của quý vị', policy: 'Bảo mật & Điều khoản',
+      guide: 'Cách tham gia rà soát, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Việc của quý vị', policy: 'Chính sách & Điều khoản',
       entry_h: 'Tham gia hoặc đăng nhập', entry_p: 'Xin mời chọn một nút dưới đây. Không cần mật khẩu.',
       consent_a: 'Khi tiếp tục đăng nhập, quý vị đồng ý với', consent_link: 'Điều khoản & Chính sách', consent_name: 'Khi bấm Bắt đầu, quý vị đồng ý với', consent_name_b: 'và đồng ý tên trên hiện công khai.',
       entry_new: 'Với người mới, sau khi vào là làm quen ngay trên hàng kinh thật; không chấm điểm, và có người kiểm xem lại từng hàng.',
@@ -176,7 +176,7 @@
     en: {
       page_title: 'Your reviews · DhammaPāṭha',
       page_desc: 'Help review the words in the Vietnamese translation of the suttas by Venerable Thích Minh Châu. Sign in with one tap, then take small tasks one at a time.',
-      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'Your reviews', policy: 'Privacy & Terms',
+      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'Your reviews', policy: 'Policy & Terms',
       entry_h: 'Join or sign in', entry_p: 'Please choose one of the buttons below. No password is needed.',
       consent_a: 'By continuing to sign in, you agree to the', consent_link: 'Terms & Privacy Policy', consent_name: 'When you press Start, you agree to the', consent_name_b: 'and to the name above being shown publicly.',
       entry_new: 'If you are new, you settle in on real sutta rows right after signing in; there is no score, and a reviewer looks over each row.',
