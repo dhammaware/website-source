@@ -66,12 +66,21 @@
     });
   }
 
-  function render(ids) {
+  // Tô phần đầu chữ Pāli trùng với chữ vừa gõ (so sau khi bỏ dấu); khớp qua dạng biến cách thì không tô
+  function paintLemma(el, lemma, q) {
+    var n = 1;
+    while (n <= lemma.length && fold(lemma.slice(0, n)) !== q) n++;
+    if (n > lemma.length) { el.textContent = lemma; return; }
+    var m = document.createElement("mark"); m.textContent = lemma.slice(0, n);
+    el.appendChild(m); el.appendChild(document.createTextNode(lemma.slice(n)));
+  }
+
+  function render(ids, q) {
     list.textContent = "";
     ids.slice(0, MAX_RESULTS).forEach(function (id) {
       var w = words[id], li = document.createElement("li"), a = document.createElement("a");
       a.href = w.href;
-      var l = document.createElement("span"); l.className = "sd-rl"; l.lang = "pi"; l.textContent = w.lemma;
+      var l = document.createElement("span"); l.className = "sd-rl"; l.lang = "pi"; paintLemma(l, w.lemma, q);
       var m = document.createElement("span"); m.className = "sd-rm"; m.textContent = shortMeaning(w.meaning);
       a.appendChild(l); a.appendChild(m); li.appendChild(a); list.appendChild(li);
     });
@@ -82,7 +91,7 @@
   function run() {
     var q = fold(input.value);
     if (!q) { list.textContent = ""; status.textContent = ""; showPop(false); return; }
-    load().then(function () { if (fold(input.value) === q) render(search(q)); }, function () {
+    load().then(function () { if (fold(input.value) === q) render(search(q), q); }, function () {
       list.textContent = ""; status.textContent = box.getAttribute("data-err"); showPop(true);
     });
   }

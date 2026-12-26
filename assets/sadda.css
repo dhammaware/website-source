@@ -321,15 +321,17 @@ header.top .lang-pair>a.lang:hover{color:var(--ink);background:var(--soft)}
 @media (max-width:340px){header.top .wrap{gap:3px}header.top img{height:13px!important}header.top .lang-pair>a.lang,header.top .lang-pair>.lp-cur{padding:0 5px}}
 
 /* ===== Viền sáng ngã tư cho "Từ của ngày" và "Danh sách từ" (Sư duyệt 23/12/2026; mã ở assets/edge-glow.js) ===== */
-html{--edge:#7A5236}
-@media (prefers-color-scheme:dark){html:not([data-mode]){--edge:#D9C49A}}
-html[data-skin="dark"][data-skin]{--edge:#D9C49A}
-html[data-skin="oled"][data-skin]{--edge:#8FBFF5}
-html[data-skin="dusk"][data-skin]{--edge:#B9C6F5}
-html[data-skin="mangosteen"][data-skin]{--edge:#E3C3D6}
-html[data-skin="classic"][data-skin]{--edge:#7A5236}
+html,html[data-skin="light"][data-skin]{--edge:#7A5236;--tip:#6E4630;--hint:#73644F;--find:#FFFFFF;--findln:#C79C84;--findic:#8A3214;--ring:rgba(138,50,20,.055);--ring2:rgba(138,50,20,.10);--hit:rgba(201,141,28,.28)}
+@media (prefers-color-scheme:dark){html:not([data-mode]){--edge:#D9C49A;--tip:#D9C49A;--hint:#8A8276;--find:#1E1A15;--findln:#6B5A40;--findic:#F2ECE1;--ring:rgba(234,176,82,.045);--ring2:rgba(234,176,82,.09);--hit:rgba(234,176,82,.34)}}
+html[data-skin="dark"][data-skin]{--edge:#D9C49A;--tip:#D9C49A;--hint:#8A8276;--find:#1E1A15;--findln:#6B5A40;--findic:#F2ECE1;--ring:rgba(234,176,82,.045);--ring2:rgba(234,176,82,.09);--hit:rgba(234,176,82,.34)}
+html[data-skin="oled"][data-skin]{--edge:#8FBFF5;--tip:#D8BFA4;--hint:#868686;--find:#121212;--findln:#4A4A4A;--findic:var(--brand);--ring:rgba(88,166,255,.06);--ring2:rgba(88,166,255,.12);--hit:rgba(234,176,82,.34)}
+html[data-skin="dusk"][data-skin]{--edge:#B9C6F5;--tip:#E0CDB8;--hint:#8F95B8;--find:#262A48;--findln:#5A6194;--findic:var(--brand);--ring:rgba(157,180,255,.06);--ring2:rgba(157,180,255,.12);--hit:rgba(234,176,82,.34)}
+html[data-skin="mangosteen"][data-skin]{--edge:#E3C3D6;--tip:#E8CDB4;--hint:#B095A8;--find:#3D1836;--findln:#8A5C7E;--findic:var(--brand);--ring:rgba(241,220,234,.06);--ring2:rgba(241,220,234,.12);--hit:rgba(234,176,82,.34)}
+html[data-skin="classic"][data-skin]{--edge:#7A5236;--tip:#6A4420;--hint:#715840;--find:#FBF5E6;--findln:#A98659;--findic:var(--brand);--ring:rgba(90,58,31,.06);--ring2:rgba(90,58,31,.12);--hit:rgba(201,141,28,.28)}
 .sd-wod,.sl{position:relative}
 .sd-wod::after,.sl::after{content:"";position:absolute;inset:-1px;border:1px solid var(--edge);border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;-webkit-mask-image:radial-gradient(circle 110px at var(--mx,-200px) var(--my,-200px),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:radial-gradient(circle 110px at var(--mx,-200px) var(--my,-200px),#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
 .sd-wod.glow-hot::after,.sl.glow-hot::after{opacity:1}
+/* Lời giải trong hộp nổi (i): nghiêng, màu ấm dịu, khác chữ của trang. Đặt ở đây vì info-tip.css dùng chung với Tipiṭaka, không sửa; "body" đứng trước để thắng tệp ấy (nạp sau) */
+body .info-tip{font-style:italic;color:var(--tip)}
 /* Điện thoại: chạm vào thẻ thì viền sáng nhẹ, không cần chuột */
 @media (hover:none){.sd-wod:active,.sl:active{border-color:var(--edge)}}

@@ -661,3 +661,14 @@ html[data-ui="en"] .intro-legend{display:none}
 
 /* Bài đầu và bài cuối mỗi bộ: không có bài liền kề thì HTML in chữ "Bài trước"/"Bài sau" không bấm được; ẩn đi, nút còn lại giữ nguyên */
 .pager>span{display:none}
+
+/* ===== Hộp nổi (i) (Sư giao 26/12/2026, theo Tipiṭaka) ===== */
+html,html[data-skin="light"][data-skin]{--tip:#6E4630}
+@media (prefers-color-scheme:dark){html:not([data-skin]){--tip:#D9C49A}}
+html[data-skin="dark"][data-skin]{--tip:#D9C49A}
+html[data-skin="oled"][data-skin]{--tip:#D8BFA4}
+html[data-skin="dusk"][data-skin]{--tip:#E0CDB8}
+html[data-skin="mangosteen"][data-skin]{--tip:#E8CDB4}
+html[data-skin="classic"][data-skin]{--tip:#6A4420}
+/* Lời giải trong hộp nổi (i): nghiêng, màu ấm dịu, khác chữ của trang. Đặt ở đây vì info-tip.css dùng chung với Tipiṭaka, không sửa; "body" đứng trước để thắng tệp ấy (nạp sau) */
+body .info-tip{font-style:italic;color:var(--tip)}
