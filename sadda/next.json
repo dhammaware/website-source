@@ -1,9 +1,5 @@
 [
  {
-  "lemma": "citta",
-  "date": "2026-12-27"
- },
- {
   "lemma": "dukkha",
   "date": "2026-12-28"
  },
@@ -26,5 +22,9 @@
  {
   "lemma": "magga",
   "date": "2027-01-02"
+ },
+ {
+  "lemma": "nibbāna",
+  "date": "2027-01-03"
  }
 ]
