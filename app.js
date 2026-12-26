@@ -1108,7 +1108,7 @@ function swSha(rows, id){
   return `<details class="sw-sha" id="${id}"><summary>${esc(p.shaT)}</summary><dl>${rows.map(([, label, b]) => `<dt>${esc(label)}</dt><dd class="sha">${esc(b.sha256)}</dd>`).join("")}</dl></details>`;
 }
 // Logo thật cỡ nhỏ của từng ứng dụng (bản chữ không khẩu hiệu, có bản sáng và tối); tên ứng dụng làm chữ thay thế
-const APPLOGO = {tk:["Tipiṭaka","tipitaka-logo","tipitaka-logo-dark"], dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
+const APPLOGO = {tk:["Tipiṭaka","tipitaka-site-logo","tipitaka-site-logo-dark"], dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
 const appLogo = k => `<img class="alogo only-light" src="assets/${APPLOGO[k][1]}.svg" alt="${APPLOGO[k][0]}"><img class="alogo only-dark" src="assets/${APPLOGO[k][2]}.svg" alt="" aria-hidden="true">`;
 // Hai thẻ phần mềm (DhammaKey, Sampajañña) dùng cho trang Tải về (#software); trang chủ chỉ có một dòng dẫn.
 function softCards(){
@@ -1746,8 +1746,8 @@ const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/faq/", about: lang==="e
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
 const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang === "en" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
-// Mục Tipiṭaka mang logo "Tipiṭaka trên DhammaWare" (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho bánh xe
-const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="assets/tipitaka-logo.svg" alt=""><img class="only-dark" src="assets/tipitaka-logo-dark.svg" alt=""></span><img class="navtk-m" src="favicon.svg" alt="">` : MI[k];
+// Mục Tipiṭaka mang logo của trang Tipiṭaka, bó lá bối (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho dấu tròn
+const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="assets/tipitaka-site-logo.svg" alt=""><img class="only-dark" src="assets/tipitaka-site-logo-dark.svg" alt=""></span><img class="navtk-m" src="assets/tipitaka-site-mark.svg" alt="">` : MI[k];
 const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
 // Tên mục cũ (tiếng Việt) → tên mới (Sư duyệt 12/12/2026). Liên kết đã gửi, đã lưu vẫn tới đúng chỗ: đừng xoá.
 const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps", "bao-mat":"privacy", "dieu-khoan":"terms", "gop-y":"feedback",

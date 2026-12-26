@@ -678,7 +678,7 @@ body .info-tip{font-style:italic;color:var(--tip)}
 nav.main a,nav.main button{white-space:nowrap}
 .navtk{display:inline-flex}
 .navtk img{height:32px;width:auto}
-.navtk-m{display:none;width:20px;height:20px}
+.navtk-m{display:none;width:22px;height:22px}
 @media (min-width:641px){nav.main .navtk~.t{display:none}}
 @media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
 .hsec h2.tkh .alogo{height:42px}
