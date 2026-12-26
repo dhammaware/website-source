@@ -73,7 +73,7 @@ vi:{
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli từng đoạn. Người góp sức rà soát chữ Pāli và tên riêng trong bản Việt.",
-    tkD:"Thư viện Tam tạng Pāli nhiều ấn bản và bản dịch. DhammaPāṭha dưới đây là nơi đọc và rà soát bản dịch của Hòa thượng Thích Minh Châu.", tkGo:"Vào thư viện Tipiṭaka",
+    tkT:"Tàng kinh các Trưởng lão bộ", tkS:"Theravāda Pāli Tipiṭaka", tkD:"Nơi lưu giữ và đọc Tam tạng Pāli của truyền thống Theravāda Tích Lan, Miến Điện..., cùng bản dịch tiếng Việt.", tkGo:"Vào thư viện Tipiṭaka",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli: cách đọc, nghĩa và câu kinh có từ ấy.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
@@ -513,7 +513,7 @@ en:{
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
-    tkD:"A library of the Pāli Canon in many editions and translations. DhammaPāṭha below is where the translation by Ven. Thích Minh Châu is read and proofread.", tkGo:"Open the Tipiṭaka library",
+    tkT:"Theravāda Pāli Tipiṭaka", tkS:"", tkD:"A place to keep and read the Pāli Tipiṭaka of the Theravāda tradition of Sri Lanka, Myanmar and elsewhere, together with the Vietnamese translation.", tkGo:"Open the Tipiṭaka library",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
@@ -1156,6 +1156,7 @@ function vPortal(){
 
     <section class="hsec" id="s-tk">
       <h2 class="tkh">${appLogo("tk")}</h2>
+      <p class="tkt">${esc(p.tkT)}</p>${p.tkS?`<p class="tks">${esc(p.tkS)}</p>`:""}
       <p>${esc(p.tkD)}</p>
       <p class="plink"><a href="${TK_HOME()}" target="_blank" rel="noopener">${esc(p.tkGo)} ›</a></p>
     </section>

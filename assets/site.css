@@ -682,6 +682,8 @@ nav.main a,nav.main button{white-space:nowrap}
 @media (min-width:641px){nav.main .navtk~.t{display:none}}
 @media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
 .hsec h2.tkh .alogo{height:42px}
+.hsec .tkt{margin:.5rem 0 0;font-size:1.15rem;font-weight:600}
+.hsec .tks{margin:.1rem 0 .5rem;color:var(--muted,inherit);font-size:.95rem}
 /* Màn hẹp: bỏ biểu tượng cạnh chữ để menu vẫn một hàng; hẹp hơn nữa thì menu xuống hàng riêng */
 @media (min-width:641px) and (max-width:1199px){nav.main a>svg,nav.main button>svg{display:none}nav.main a,nav.main button{padding:0 8px;font-size:.93rem}nav.main{gap:0}.navtk img{height:28px}}
 @media (min-width:641px) and (max-width:979px){header .bar{flex-wrap:wrap}nav.main{order:4;flex-basis:100%;justify-content:center;flex-wrap:wrap;overflow:visible}}
