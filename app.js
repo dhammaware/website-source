@@ -16,8 +16,11 @@ if (location.hostname.startsWith("xem-truoc.")) { const rm = document.createElem
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const SVGI = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TK_URL = "https://tipitaka.dhammaware.org";
+const TK_HOME = () => `${TK_URL}/${lang === "en" ? "en" : "vi"}/`;
 const MI = {
   home: SVGI('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
+  tipitaka: SVGI('<path d="M4 5.5h16M4 12h16M4 18.5h16"/><path d="M7 3.5v4M7 10v4M7 16.5v4"/>'),
   dpt: SVGI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>'),
   sadda: SVGI('<circle cx="9.5" cy="15" r="4.5"/><path d="M14 8v11.5"/><path d="M14 8c1.5-3.5 5.5-3.8 6.5-.8"/>'),
   dict: SVGI('<path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.8 2.8 0 0 0-2.8-2.8H2.5z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.8 2.8 0 0 1 2.8-2.8h6.7z"/>'),
@@ -64,13 +67,14 @@ const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skinInfo:"Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt của quý vị.", skinInfoL:"Giải thích các giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", oled:"OLED", dusk:"Chạng vạng", mangosteen:"Măng cụt", classic:"Cổ kính"},
-  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Điều khoản"},
+  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Chính sách & Điều khoản"},
   contribLogin:"Người góp sức đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm quen", dptJoinTip:"Đăng nhập rồi rà soát ngay trên trang kinh, không cần mật khẩu.", dptJoinTipGo:"Vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, mời vào rà soát ngay trên trang kinh.",
   pt:{
     lead:"Các ứng dụng nhỏ cho người học tiếng Pāli và kinh điển Phật giáo. Mọi nội dung đều ghi rõ nguồn.",
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli từng đoạn. Người góp sức rà soát chữ Pāli và tên riêng trong bản Việt.",
+    tkH:"Tipiṭaka", tkD:"Thư viện Tam tạng Pāli nhiều ấn bản và bản dịch. DhammaPāṭha dưới đây là nơi đọc và rà soát bản dịch của Hòa thượng Thích Minh Châu.", tkGo:"Vào thư viện Tipiṭaka",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli: cách đọc, nghĩa và câu kinh có từ ấy.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
@@ -79,7 +83,6 @@ vi:{
     stable:"Ổn định", betaL:"Beta", dlL:"Tải về", shaT:"Mã SHA-256", shaTip:"Dùng để kiểm tệp đã tải có nguyên vẹn không: so mã in ra bằng lệnh kiểm với mã ở đây; khác nhau thì đừng cài. Cách kiểm xem ở hướng dẫn cài đặt.",
     dkPage:"Giới thiệu DhammaKey", sjPage:"Giới thiệu Sampajañña", useL:"Cách dùng",
     princH:"Nguyên tắc làm việc", princ:["Đúng nguồn: văn bản và dữ liệu trình bày đúng như nguồn, ghi rõ lấy từ đâu, không thêm lời bình.","Nhẹ và có người kiểm: trang web tĩnh, công nghệ đơn giản; mọi nội dung có người kiểm trước khi đăng.","Theo tinh thần dāna."], princMore:"Đọc toàn văn ở trang Giới thiệu",
-    devLine:"Đang xây dựng: công cụ rà lỗi đầy đủ của DhammaPāṭha, danh sách từ riêng của DhammaSadda, phần tối ưu của Sampajañña.", devMore:"Xem lộ trình",
     recT:"Bản phù hợp với máy của quý vị", recFor:"Tải DhammaKey cho", recMacWait:"Bản macOS tạm gỡ xuống trong lúc chờ ký số với Apple; sẽ đưa lên lại khi xong.", recGuess:"(đoán theo trình duyệt; nếu sai, chọn bản khác ở dưới)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · chip ARM", macx:"macOS · chip Intel", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · chip ARM"},
     sj:{sub:"Sampajañña giám sát và tối ưu hệ thống", p1:"Sampajañña Monitor & Optimize – “như nó đang là” – là ứng dụng giám sát và tối ưu hệ thống, lấy cảm hứng từ khái niệm năm uẩn trong Phật học. Ứng dụng không chỉ bày ra những chỉ số rời rạc: nó gom và diễn giải tình trạng của máy thành các nhóm có quan hệ với nhau, để quý vị nhìn thấy bức tranh chung, hiểu được máy đang thế nào và nhận ra khi có điều bất thường.",
       whyH:"Vì sao lại là Sampajañña?", whyLead:"", why:[["sam-","trọn vẹn, đúng đắn"],["pa-","làm rõ, cụ thể"],["ñā / jānāti","biết, nhận biết, hiểu"]],
@@ -430,7 +433,7 @@ vi:{
     roadH:"Lộ trình", roadSub:"Những việc đang xây dựng. Chưa có ngày hẹn; việc nào xong sẽ được đưa vào ứng dụng ấy.",
     freeH:"Giấy phép",
     dl:[["Tinh thần","Mọi thứ được trao tặng theo tinh thần dāna."],["Phần mềm","Mọi người đều được dùng, theo giấy phép của từng phần mềm."],["Mã nguồn","Công khai theo giấy phép PolyForm Noncommercial 1.0.0."],["Nội dung","CC BY-NC-ND 4.0; một số mục từ DhammaSadda ghi giấy phép riêng của nguồn."]],
-    nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Bảo mật & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
+    nextH:"Tiếp theo", next:[["Hỏi đáp","Những câu hỏi thường gặp"],["Chính sách & Điều khoản","Thông tin được xử lý thế nào"],["Liên hệ","contact@dhammaware.org"]]},
   dwFaqLead:"Những câu hỏi thường gặp về DhammaWare và các phần của nó. Phần nào chưa có, xin được ghi rõ là đang phát triển.",
   dptRead:"Mục lục Trường Bộ (bản đọc thử)",
   dptGuide:"Hướng dẫn sử dụng DhammaPāṭha, từng bước",
@@ -479,7 +482,7 @@ vi:{
   scripts:[["ā","La-tinh (Pāli)"],["ध","Devanāgarī"],["ဓ","Miến Điện"],["ธ","Thái"],["ධ","Sinhala"],["法","Hán"],["법","Hàn"],["ダ","Nhật"]],
 
   legalT:"Chính sách bảo mật & Điều khoản sử dụng",
-  legalShort:"Bảo mật & Điều khoản",
+  legalShort:"Chính sách & Điều khoản",
   legalScope:"Áp dụng cho website www.dhammaware.org và các phần mềm do DhammaWare phát hành.",
   legalFrom:"Phiên bản 3 · Hiệu lực từ ngày 24/12/2026",
   legalHistH:"Lịch sử văn bản",
@@ -504,13 +507,14 @@ vi:{
 en:{
   skipT:"Skip to content",
   skinT:"Appearance", skinInfo:"Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", skinInfoL:"About these appearances", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", oled:"OLED", dusk:"Dusk", mangosteen:"Mangosteen", classic:"Classic"},
-  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Terms"},
+  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Policy & Terms"},
   contribLogin:"Contributor sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Get started", dptJoinTip:"Sign in and review right on the reading page, no password needed.", dptJoinTipGo:"Go straight to the review work.", dptJoinTipTest:"You are signed in and can start reviewing right on the reading page.",
   pt:{
     lead:"Small apps for people studying Pāli and the Buddhist texts. Every text names its source.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
+    tkH:"Tipiṭaka", tkD:"A library of the Pāli Canon in many editions and translations. DhammaPāṭha below is where the translation by Ven. Thích Minh Châu is read and proofread.", tkGo:"Open the Tipiṭaka library",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
@@ -519,7 +523,6 @@ en:{
     stable:"Stable", betaL:"Beta", dlL:"Download", shaT:"SHA-256 checksum", shaTip:"Lets you check that a downloaded file is intact: compare the code printed by the check command with the one here; if they differ, do not install. The installation guide shows how to check.",
     dkPage:"About DhammaKey", sjPage:"About Sampajañña", useL:"How to use",
     princH:"How we work", princ:["True to the source: texts and data are shown as the source has them, with where they came from, and no commentary added.","Light, and checked by people: a static website with simple technology; every piece of content is checked by a person before it is published.","In the spirit of dāna."], princMore:"Read the full text on the About page",
-    devLine:"In development: the full proofreading tool of DhammaPāṭha, personal word lists in DhammaSadda, the optimising part of Sampajañña.", devMore:"See the roadmap",
     recT:"The version for your device", recFor:"Download DhammaKey for", recMacWait:"The macOS version has been taken down for now while it is being signed with Apple; it will be back when that is done.", recGuess:"(guessed from the browser; if wrong, choose another version below)", platSub:{win:"Windows · Intel, AMD", winarm:"Windows · ARM chip", macx:"macOS · Intel chip", macarm:"macOS · Apple Silicon", linx:"Linux · Intel, AMD", linarm:"Linux · ARM chip"},
     sj:{sub:"Sampajañña monitors and optimizes the system", p1:"Sampajañña Monitor & Optimize – “as it is” – is an app that monitors and optimizes the system, inspired by the five aggregates in Buddhist teaching. It does not just show loose figures: it gathers and interprets the machine’s condition as groups that relate to one another, so you can see the whole picture, understand how the computer is doing, and notice when something is off.",
       whyH:"Why Sampajañña?", whyLead:"", why:[["sam-","complete, right"],["pa-","making clear and specific"],["ñā / jānāti","to know, to be aware, to understand"]],
@@ -863,7 +866,7 @@ en:{
     roadH:"Roadmap", roadSub:"What is being built. There are no dates; when something is done it is added to that app.",
     freeH:"Licences",
     dl:[["Spirit","Everything is given in the spirit of dāna."],["Software","Open to everyone, under each program's own licence."],["Source code","Public, under the PolyForm Noncommercial 1.0.0 licence."],["Content","CC BY-NC-ND 4.0; some DhammaSadda entries carry their source's own licence."]],
-    nextH:"Next", next:[["FAQ","Common questions"],["Privacy & Terms","How information is handled"],["Contact","contact@dhammaware.org"]]},
+    nextH:"Next", next:[["FAQ","Common questions"],["Policy & Terms","How information is handled"],["Contact","contact@dhammaware.org"]]},
   dwFaqLead:"Common questions about DhammaWare and its parts. Anything not yet available is clearly marked as in development.",
   dptRead:"Contents: Dīgha Nikāya (sample reader, Vietnamese page)",
   dptGuide:"DhammaPāṭha step-by-step guide (in Vietnamese)",
@@ -909,7 +912,7 @@ en:{
   scripts:[["ā","Latin (Pāli)"],["ध","Devanāgarī"],["ဓ","Myanmar"],["ธ","Thai"],["ධ","Sinhala"],["法","Chinese"],["법","Korean"],["ダ","Japanese"]],
 
   legalT:"Privacy Policy & Terms of Use",
-  legalShort:"Privacy & Terms",
+  legalShort:"Policy & Terms",
   legalScope:"Applies to the website www.dhammaware.org and to the software released by DhammaWare.",
   legalFrom:"Version 3 · Effective from 24 December 2026",
   legalHistH:"Document history",
@@ -1152,6 +1155,12 @@ function vPortal(){
     <p class="hstat" id="hstat"></p>
     <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search data-ph-short="${esc(p.searchBtnS)}">${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
 
+    <section class="hsec" id="s-tk">
+      <h2 lang="pi">${esc(p.tkH)}</h2>
+      <p>${esc(p.tkD)}</p>
+      <p class="plink"><a href="${TK_HOME()}" target="_blank" rel="noopener">${esc(p.tkGo)} ›</a></p>
+    </section>
+
     <section class="hsec" id="s-dpt">
       <h2>${appLogo("dpt")}</h2>
       <p>${esc(p.dptD)}</p>
@@ -1167,19 +1176,12 @@ function vPortal(){
       <p class="plink"><a href="${sadHref}">${esc(p.saddaAll)} ›</a></p>
     </section>
 
-    <section class="hsec" id="s-soft">
-      <h2>${esc(p.softH)}</h2>
-      <p>${esc(p.softLine)}</p>
-      <p class="plink"><a href="#software">${esc(p.softGo)} ›</a></p>
-    </section>
-
     <section class="hsec" id="s-prin">
       <h2>${esc(p.princH)}</h2>
       <ul class="prin">${p.princ.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <p class="plink"><a href="${PAGE_OF("about")}">${esc(p.princMore)} ›</a></p>
     </section>
 
-    <p class="hdev">${esc(p.devLine)} <a href="${PAGE_OF("about")}#roadmap">${esc(p.devMore)} ›</a></p>
   </section>`;
 }
 
@@ -1687,7 +1689,6 @@ const LEGAL_ICONS = [
   '<path d="M20 12a8 8 0 1 1-2.5-5.800M20 4v4.500h-4.5"/>',
   '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
 ];
-const TK_URL = "https://tipitaka.dhammaware.org";
 /* Giới thiệu Tàng kinh các: khung riêng, đặt ngay sau lời dẫn đầu văn bản, trước mục 1 (không đánh số để các số mục cũ giữ nguyên) */
 function tkFeature(){
   const k = t.tk;
@@ -1743,10 +1744,10 @@ function loadAnalytics(){
 const ROUTE_OF = {home:"", apps:"apps", download:"software", about:"about", faq:"faq", privacy:"privacy"};
 // Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Địa chỉ #faq, #about (và tên cũ, xem OLD_HASH) được chuyển sang các trang ấy.
 const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/faq/", about: lang==="en" ? "/en/about/" : "/about/"})[k];
-// Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Bảo mật & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
-const NAV_KEYS = ["home", "dpt", "sadda", "download", "about"];
-const NAV_HREF = k => k === "dpt" ? "/dpt/" : k === "sadda" ? (lang === "en" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
-const NAV_LABEL = k => k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
+// Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
+const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
+const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang === "en" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
+const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
 // Tên mục cũ (tiếng Việt) → tên mới (Sư duyệt 12/12/2026). Liên kết đã gửi, đã lưu vẫn tới đúng chỗ: đừng xoá.
 const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps", "bao-mat":"privacy", "dieu-khoan":"terms", "gop-y":"feedback",
   "co-gi-moi":"whats-new", "lo-trinh":"roadmap", "huong-dan":"help", "huong-dan-cai":"install-guide", "cach-dung":"usage", "cach-dung-windows":"usage-windows",
