@@ -65,11 +65,11 @@ vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skinInfo:"Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt của quý vị.", skinInfoL:"Giải thích các giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", oled:"OLED", dusk:"Chạng vạng", mangosteen:"Măng cụt", classic:"Cổ kính"},
   nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Điều khoản"},
-  contribLogin:"Người góp sức đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm quen", dptJoinTip:"Bấm để đăng nhập rồi rà soát ngay trên trang kinh. Không cần mật khẩu.", dptJoinTipGo:"Bấm để vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập. Mời quý vị vào việc rà soát ngay trên trang kinh.", dptJoinInfo:"Giải thích nút",
+  contribLogin:"Người góp sức đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm quen", dptJoinTip:"Đăng nhập rồi rà soát ngay trên trang kinh, không cần mật khẩu.", dptJoinTipGo:"Vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, mời vào rà soát ngay trên trang kinh.",
   pt:{
     lead:"Các ứng dụng nhỏ cho người học tiếng Pāli và kinh điển Phật giáo. Mọi nội dung đều ghi rõ nguồn.",
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
-    searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được",
+    searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli từng đoạn. Người góp sức rà soát chữ Pāli và tên riêng trong bản Việt.",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
@@ -505,11 +505,11 @@ en:{
   skipT:"Skip to content",
   skinT:"Appearance", skinInfo:"Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", skinInfoL:"About these appearances", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", oled:"OLED", dusk:"Dusk", mangosteen:"Mangosteen", classic:"Classic"},
   nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Terms"},
-  contribLogin:"Contributor sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Get started", dptJoinTip:"Press to sign in and review right on the reading page. No password needed.", dptJoinTipGo:"Press to go straight to the review work.", dptJoinTipTest:"You are signed in. You can start reviewing right on the reading page.", dptJoinInfo:"What this button does",
+  contribLogin:"Contributor sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Get started", dptJoinTip:"Sign in and review right on the reading page, no password needed.", dptJoinTipGo:"Go straight to the review work.", dptJoinTipTest:"You are signed in and can start reviewing right on the reading page.",
   pt:{
     lead:"Small apps for people studying Pāli and the Buddhist texts. Every text names its source.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
-    searchBtn:"Search suttas and entries, diacritics optional",
+    searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
@@ -1096,7 +1096,6 @@ function sjRecHtml(){
    Liên kết #dhammapatha, #apps mở trang chủ (cuộn tới đúng mục, xem SCROLL_TO); #software mở trang Tải về (vSoftware); #about chuyển sang trang Giới thiệu. */
 const NK_LINK = {dn:"/dpt/#dn", mn:"/dpt/mn/", sn:"/dpt/sn/", an:"/dpt/an/", kn:"/dpt/kn/"};
 // Nút (i) dùng chung: rê chuột hiện, chạm hoặc bấm thì ghim (xem joinTip); lời giải nằm cùng hàng để không tràn khỏi màn hình
-const infoBtn = text => `<button type="button" class="pj-i" aria-label="${esc(t.dptJoinInfo)}" aria-expanded="false">i</button><span class="pj-tip" role="tooltip">${esc(text)}</span>`;
 function swRows(rows){
   const p = t.pt;
   return `<ul class="sw-list">${rows.map(([ic, label, b, beta]) =>
@@ -1151,14 +1150,14 @@ function vPortal(){
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
     <p class="plead">${esc(p.lead)}</p>
     <p class="hstat" id="hstat"></p>
-    <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search>${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
+    <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search data-ph-short="${esc(p.searchBtnS)}">${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
 
     <section class="hsec" id="s-dpt">
       <h2>${appLogo("dpt")}</h2>
       <p>${esc(p.dptD)}</p>
       <ul class="nk">${nk}<li class="tot"><span>${esc(p.total)}</span><span class="n" id="nk-total"></span></li></ul>
       <div class="hrow hlinks"><a href="/dpt/">${esc(p.readDpt)} ›</a>${vnOnly ? `<a href="/dpt/guide/">${esc(p.dptGuideL)}</a>${SITE.dptInvite ? `<a href="/dpt/invitation/">${esc(p.dptInviteL)}</a>` : ""}` : ""}</div>
-      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/contribute/#signup" data-s="new"><span>${esc(t.dptJoin)}</span></a>${infoBtn(t.dptJoinTip)}</div>` : ""}
+      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/contribute/#signup" data-s="new"><span>${esc(t.dptJoin)}</span></a><span class="pjin-note">${esc(t.dptJoinTip)}</span></div>` : ""}
     </section>
 
     <section class="hsec" id="s-sadda">
@@ -1839,7 +1838,7 @@ async function joinState(){
 window.addEventListener("storage", e => { if(e.key === "dpt-auth" && !(e.oldValue === null && e.newValue === "out")) location.reload(); });
 async function showJoin(){
   const w = document.getElementById("pjin"); if(!w) return;
-  const st = await joinState(), a = w.querySelector(".pjin-btn"), tip = w.querySelector(".pj-tip"), sp = a.querySelector("span");
+  const st = await joinState(), a = w.querySelector(".pjin-btn"), tip = w.querySelector(".pjin-note"), sp = a.querySelector("span");
   if(st === "active"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinGo; tip.textContent = t.dptJoinTipGo; }
   else if(st === "trial"){ a.href = "/dpt/contribute/"; sp.textContent = t.dptJoinTest; tip.textContent = t.dptJoinTipTest; }
 }

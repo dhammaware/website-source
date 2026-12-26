@@ -6,7 +6,7 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261223m", box, inp, list, stat, help, ready = false;
+  var V = "20261226a", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
   function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "en" ? "en" : "vi"; }
   var S = {
@@ -286,13 +286,19 @@
     var vv = window.visualViewport, vh = vv ? vv.height : innerHeight, top = inl.input.getBoundingClientRect().bottom - (vv ? -vv.offsetTop : 0);
     inl.pop.style.maxHeight = Math.max(160, Math.min(vh - top - 16, 520)) + "px";   // chừa chỗ cho bàn phím ảo
   }
+  // Màn hẹp: gợi ý ngắn hơn cho vừa ô
+  function fitHint(i, long, short) {
+    var mq = window.matchMedia("(max-width:480px)");
+    function set() { i.placeholder = mq.matches && short ? short : long; }
+    set(); if (mq.addEventListener) mq.addEventListener("change", set);
+  }
   function mountInline() {
     var hs = document.querySelector(".hsearch"), btn = hs && hs.querySelector("button[data-dw-search]");
     if (!btn || hs.querySelector(".dws-in")) return;
     var tn = t(), w = el("div", "dws-in"), ns = "http://www.w3.org/2000/svg", ic = document.createElementNS(ns, "svg");
     ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("class", "dws-in-ic"); ic.setAttribute("width", "20"); ic.setAttribute("height", "20"); ic.setAttribute("aria-hidden", "true");
     ic.innerHTML = '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
-    var i = el("input"); i.type = "search"; i.autocomplete = "off"; i.spellcheck = false; i.placeholder = btn.textContent.trim(); i.setAttribute("aria-label", tn.btn); i.setAttribute("role", "combobox"); i.setAttribute("aria-expanded", "false");
+    var i = el("input"); i.type = "search"; i.autocomplete = "off"; i.spellcheck = false; fitHint(i, btn.textContent.trim(), btn.getAttribute("data-ph-short")); i.setAttribute("aria-label", tn.btn); i.setAttribute("role", "combobox"); i.setAttribute("aria-expanded", "false");
     var k = el("kbd", "dws-in-k", "/"); k.setAttribute("aria-hidden", "true");
     var pop = el("div", "dws-pop"); pop.hidden = true;
     var st = el("p", "dws-stat"); st.setAttribute("aria-live", "polite"); var ls = el("div", "dws-list"); ls.setAttribute("role", "listbox");
