@@ -673,3 +673,16 @@ body .info-tip{font-style:italic;color:var(--tip)}
 .terms.legal .legal-history{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .terms.legal .legal-history summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 0}
 .terms.legal .legal-history ul{margin:10px 0 0;padding-left:20px;line-height:1.6;color:var(--muted)}
+
+/* Logo Tipiṭaka ở thanh điều hướng và đầu khối trang chủ */
+nav.main a,nav.main button{white-space:nowrap}
+.navtk{display:inline-flex}
+.navtk img{height:32px;width:auto}
+.navtk-m{display:none;width:22px;height:22px}
+@media (min-width:641px){nav.main .navtk~.t{display:none}}
+@media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
+.hsec h2.tkh .alogo{height:42px}
+/* Màn hẹp: bỏ biểu tượng cạnh chữ để menu vẫn một hàng; hẹp hơn nữa thì menu xuống hàng riêng */
+@media (min-width:641px) and (max-width:1199px){nav.main a>svg,nav.main button>svg{display:none}nav.main a,nav.main button{padding:0 8px;font-size:.93rem}nav.main{gap:0}.navtk img{height:28px}}
+@media (min-width:641px) and (max-width:979px){header .bar{flex-wrap:wrap}nav.main{order:4;flex-basis:100%;justify-content:center;flex-wrap:wrap;overflow:visible}}
+@media (min-width:641px) and (max-width:720px){nav.main a,nav.main button{padding:0 5px;font-size:.86rem}.navtk img{height:26px}}

@@ -20,7 +20,6 @@ const TK_URL = "https://tipitaka.dhammaware.org";
 const TK_HOME = () => `${TK_URL}/${lang === "en" ? "en" : "vi"}/`;
 const MI = {
   home: SVGI('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
-  tipitaka: SVGI('<path d="M4 5.5h16M4 12h16M4 18.5h16"/><path d="M7 3.5v4M7 10v4M7 16.5v4"/>'),
   dpt: SVGI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>'),
   sadda: SVGI('<circle cx="9.5" cy="15" r="4.5"/><path d="M14 8v11.5"/><path d="M14 8c1.5-3.5 5.5-3.8 6.5-.8"/>'),
   dict: SVGI('<path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.8 2.8 0 0 0-2.8-2.8H2.5z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.8 2.8 0 0 1 2.8-2.8h6.7z"/>'),
@@ -74,7 +73,7 @@ vi:{
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli từng đoạn. Người góp sức rà soát chữ Pāli và tên riêng trong bản Việt.",
-    tkH:"Tipiṭaka", tkD:"Thư viện Tam tạng Pāli nhiều ấn bản và bản dịch. DhammaPāṭha dưới đây là nơi đọc và rà soát bản dịch của Hòa thượng Thích Minh Châu.", tkGo:"Vào thư viện Tipiṭaka",
+    tkD:"Thư viện Tam tạng Pāli nhiều ấn bản và bản dịch. DhammaPāṭha dưới đây là nơi đọc và rà soát bản dịch của Hòa thượng Thích Minh Châu.", tkGo:"Vào thư viện Tipiṭaka",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli: cách đọc, nghĩa và câu kinh có từ ấy.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
@@ -514,7 +513,7 @@ en:{
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
-    tkH:"Tipiṭaka", tkD:"A library of the Pāli Canon in many editions and translations. DhammaPāṭha below is where the translation by Ven. Thích Minh Châu is read and proofread.", tkGo:"Open the Tipiṭaka library",
+    tkD:"A library of the Pāli Canon in many editions and translations. DhammaPāṭha below is where the translation by Ven. Thích Minh Châu is read and proofread.", tkGo:"Open the Tipiṭaka library",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
@@ -1109,7 +1108,7 @@ function swSha(rows, id){
   return `<details class="sw-sha" id="${id}"><summary>${esc(p.shaT)}</summary><dl>${rows.map(([, label, b]) => `<dt>${esc(label)}</dt><dd class="sha">${esc(b.sha256)}</dd>`).join("")}</dl></details>`;
 }
 // Logo thật cỡ nhỏ của từng ứng dụng (bản chữ không khẩu hiệu, có bản sáng và tối); tên ứng dụng làm chữ thay thế
-const APPLOGO = {dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
+const APPLOGO = {tk:["Tipiṭaka","tipitaka-site-logo","tipitaka-site-logo-dark"], dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
 const appLogo = k => `<img class="alogo only-light" src="assets/${APPLOGO[k][1]}.svg" alt="${APPLOGO[k][0]}"><img class="alogo only-dark" src="assets/${APPLOGO[k][2]}.svg" alt="" aria-hidden="true">`;
 // Hai thẻ phần mềm (DhammaKey, Sampajañña) dùng cho trang Tải về (#software); trang chủ chỉ có một dòng dẫn.
 function softCards(){
@@ -1156,7 +1155,7 @@ function vPortal(){
     <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search data-ph-short="${esc(p.searchBtnS)}">${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
 
     <section class="hsec" id="s-tk">
-      <h2 lang="pi">${esc(p.tkH)}</h2>
+      <h2 class="tkh">${appLogo("tk")}</h2>
       <p>${esc(p.tkD)}</p>
       <p class="plink"><a href="${TK_HOME()}" target="_blank" rel="noopener">${esc(p.tkGo)} ›</a></p>
     </section>
@@ -1747,6 +1746,8 @@ const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/faq/", about: lang==="e
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
 const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang === "en" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
+// Mục Tipiṭaka mang logo của trang Tipiṭaka, bó lá bối (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho dấu tròn
+const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="assets/tipitaka-site-logo.svg" alt=""><img class="only-dark" src="assets/tipitaka-site-logo-dark.svg" alt=""></span><img class="navtk-m" src="assets/tipitaka-site-mark.svg" alt="">` : MI[k];
 const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
 // Tên mục cũ (tiếng Việt) → tên mới (Sư duyệt 12/12/2026). Liên kết đã gửi, đã lưu vẫn tới đúng chỗ: đừng xoá.
 const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps", "bao-mat":"privacy", "dieu-khoan":"terms", "gop-y":"feedback",
@@ -1776,7 +1777,7 @@ function render(keepScroll){
   if(!(h in VIEWS)) h = "";
   const [fn, navKey] = VIEWS[h];
   const sk = $("#skip"); if(sk) sk.textContent = t.skipT;
-  $("#nav").innerHTML = NAV_KEYS.map(k => `<a href="${NAV_HREF(k)}" title="${esc(NAV_LABEL(k))}" aria-label="${esc(NAV_LABEL(k))}" ${k===navKey?'aria-current="page"':''}>${MI[k]}<span class="t">${esc(NAV_LABEL(k))}</span></a>`).join("")
+  $("#nav").innerHTML = NAV_KEYS.map(k => `<a href="${NAV_HREF(k)}" title="${esc(NAV_LABEL(k))}" aria-label="${esc(NAV_LABEL(k))}" ${k===navKey?'aria-current="page"':''}>${NAV_ICON(k)}<span class="t">${esc(NAV_LABEL(k))}</span></a>`).join("")
     // Tìm kiếm toàn website (Sư giao 06/12/2026): phím / hoặc Ctrl+K cũng mở; assets/dw-search.js
     + `<button type="button" class="nav-search" data-dw-search title="${esc(t.navSearch)} ( / )" aria-label="${esc(t.navSearch)}">${MI.search}<span class="t">${esc(t.navSearch)}</span></button>`;
   renderSkinMenu(); renderReadMenu();
