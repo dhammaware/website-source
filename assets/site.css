@@ -679,7 +679,8 @@ nav.main a,nav.main button{white-space:nowrap}
 .navtk{display:inline-flex}
 .navtk img{height:32px;width:auto}
 .navtk-m{display:none;width:22px;height:22px}
-@media (min-width:641px){nav.main .navtk~.t{display:none}}
+/* Menu: máy tính chỉ ghi chữ "Tipiṭaka" cùng cỡ các mục kề bên (logo đã có ở khối bên dưới); điện thoại chỉ có biểu tượng nhỏ */
+@media (min-width:641px){.navtk,.navtk-m{display:none}}
 @media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
 .tc h2.tkh .alogo{height:42px}
 .tc .tkt{margin:.1rem 0 0;font-size:1.15rem;font-weight:600;color:var(--ink)}
