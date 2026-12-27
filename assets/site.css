@@ -611,7 +611,7 @@ h3.sh{margin-top:22px}
 .gd ul{margin:6px 0 0;padding-left:22px}
 
 /* Logo thật của ứng dụng cạnh tên ở trang chủ: nhỏ gọn, thẳng hàng tiêu đề, không khung */
-.hsec h2 .alogo,.sw h3 .alogo{height:26px;width:auto;vertical-align:middle}
+.hsec h2 .alogo,.tc h2 .alogo,.sw h3 .alogo{height:26px;width:auto;vertical-align:middle}
 .sw h3 .alogo{height:24px}
 
 /* ===== Trang Tải về: thẻ và nút gọn nhã (Sư duyệt mẫu 14/12/2026) ===== */
@@ -681,9 +681,23 @@ nav.main a,nav.main button{white-space:nowrap}
 .navtk-m{display:none;width:22px;height:22px}
 @media (min-width:641px){nav.main .navtk~.t{display:none}}
 @media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
-.hsec h2.tkh .alogo{height:42px}
-.hsec .tkt{margin:.5rem 0 0;font-size:1.15rem;font-weight:600}
-.hsec .tks{margin:.1rem 0 .5rem;color:var(--muted,inherit);font-size:.95rem}
+.tc h2.tkh .alogo{height:42px}
+.tc .tkt{margin:.1rem 0 0;font-size:1.15rem;font-weight:600;color:var(--ink)}
+.tc .tks{margin:0;color:var(--muted);font-size:.95rem}
+/* Trang chủ hai tầng (Sư giao 27/12/2026): lưới thẻ viền mảnh; Tipiṭaka trọn hàng trên, DhammaPāṭha và DhammaSadda cân chiều cao ở hàng dưới */
+.tier{grid-template-columns:1fr 1fr;margin-top:28px}
+.tier .tc-wide{grid-column:1/-1}
+.tc{padding:20px 22px;gap:10px}
+.tc h2{margin:0;font-size:1.25rem}
+.tc>p{margin:0;color:var(--ink);font-size:1rem}
+.tc .plink{margin-top:auto;padding-top:6px}
+.tc .wod{margin:2px 0 0;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.tc .wod-cap{flex:1 0 100%;font-size:.8rem}
+.tc .wod b{display:inline;font-size:1.2rem;margin:0}
+.tc .wod-ipa{font-size:.95rem}
+.tc .wod-go{display:none}
+.grid>.card.tc:active{transform:scale(.985);background:var(--soft,var(--surface))}
+@media (max-width:700px){.tier{grid-template-columns:1fr}}
 /* Màn hẹp: bỏ biểu tượng cạnh chữ để menu vẫn một hàng; hẹp hơn nữa thì menu xuống hàng riêng */
 @media (min-width:641px) and (max-width:1199px){nav.main a>svg,nav.main button>svg{display:none}nav.main a,nav.main button{padding:0 8px;font-size:.93rem}nav.main{gap:0}.navtk img{height:28px}}
 @media (min-width:641px) and (max-width:979px){header .bar{flex-wrap:wrap}nav.main{order:4;flex-basis:100%;justify-content:center;flex-wrap:wrap;overflow:visible}}
