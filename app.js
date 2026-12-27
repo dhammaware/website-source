@@ -66,7 +66,7 @@ const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skinInfo:"Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt của quý vị.", skinInfoL:"Giải thích các giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", oled:"OLED", dusk:"Chạng vạng", mangosteen:"Măng cụt", classic:"Cổ kính"},
-  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Chính sách & Điều khoản"},
+  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Bản quyền"},
   contribLogin:"Người góp sức đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm quen", dptJoinTip:"Đăng nhập rồi rà soát ngay trên trang kinh, không cần mật khẩu.", dptJoinTipGo:"Vào thẳng việc rà soát.", dptJoinTipTest:"Quý vị đã đăng nhập, mời vào rà soát ngay trên trang kinh.",
   pt:{
     lead:"Các ứng dụng nhỏ cho người học tiếng Pāli và kinh điển Phật giáo. Mọi nội dung đều ghi rõ nguồn.",
@@ -506,7 +506,7 @@ vi:{
 en:{
   skipT:"Skip to content",
   skinT:"Appearance", skinInfo:"Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", skinInfoL:"About these appearances", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", oled:"OLED", dusk:"Dusk", mangosteen:"Mangosteen", classic:"Classic"},
-  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Policy & Terms"},
+  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Copyright"},
   contribLogin:"Contributor sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Get started", dptJoinTip:"Sign in and review right on the reading page, no password needed.", dptJoinTipGo:"Go straight to the review work.", dptJoinTipTest:"You are signed in and can start reviewing right on the reading page.",
   pt:{
     lead:"Small apps for people studying Pāli and the Buddhist texts. Every text names its source.",
