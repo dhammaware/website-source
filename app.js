@@ -72,11 +72,11 @@ vi:{
     lead:"Các ứng dụng nhỏ cho người học tiếng Pāli và kinh điển Phật giáo. Mọi nội dung đều ghi rõ nguồn.",
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
-    dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli từng đoạn. Người góp sức rà soát chữ Pāli và tên riêng trong bản Việt.",
+    dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli.",
     tkT:"Tàng kinh các Trưởng lão bộ", tkS:"Theravāda Pāli Tipiṭaka", tkD:"Nơi lưu giữ và đọc Tam tạng Pāli của truyền thống Theravāda Tích Lan, Miến Điện..., cùng bản dịch tiếng Việt.", tkGo:"Vào thư viện Tipiṭaka",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
-    saddaD:"Mỗi ngày một từ Pāli: cách đọc, nghĩa và câu kinh có từ ấy.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
+    saddaD:"Mỗi ngày một từ Pāli.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
     softH:"Phần mềm cho máy tính", softLine:"DhammaKey là bộ gõ tiếng Việt, Pāli và Sanskrit; Sampajañña giúp theo dõi tình trạng máy tính.", softGo:"Tải về", softLead:"Bản Beta đã dùng được nhưng còn đang được thử trên nhiều loại máy.",
     dkD:"Bộ gõ tiếng Việt, Pāli và Sanskrit liền mạch trong mọi ứng dụng.", sjD:"Giám sát và tối ưu hệ thống: cho biết máy đang thế nào, chăm sóc pin, nhắc khi máy nóng. Phần tối ưu còn đang phát triển.",
     stable:"Ổn định", betaL:"Beta", dlL:"Tải về", shaT:"Mã SHA-256", shaTip:"Dùng để kiểm tệp đã tải có nguyên vẹn không: so mã in ra bằng lệnh kiểm với mã ở đây; khác nhau thì đừng cài. Cách kiểm xem ở hướng dẫn cài đặt.",
@@ -512,11 +512,11 @@ en:{
     lead:"Small apps for people studying Pāli and the Buddhist texts. Every text names its source.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
-    dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli paragraph by paragraph. Volunteers proofread the Pāli words and proper names in the Vietnamese text.",
+    dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli.",
     tkT:"Theravāda Pāli Tipiṭaka", tkS:"", tkD:"A place to keep and read the Pāli Tipiṭaka of the Theravāda tradition of Sri Lanka, Myanmar and elsewhere, together with the Vietnamese translation.", tkGo:"Open the Tipiṭaka library",
     readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
-    saddaD:"One Pāli word a day: how to read it, its meaning and a sutta line that uses it.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
+    saddaD:"One Pāli word a day.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
     softH:"Software for your computer", softLine:"DhammaKey is a typing tool for Vietnamese, Pāli and Sanskrit; Sampajañña helps you keep an eye on your computer.", softGo:"Download", softLead:"A Beta works already but is still being tested on many kinds of computer.",
     dkD:"A keyboard that types Vietnamese, Pāli and Sanskrit smoothly in every app.", sjD:"System monitoring and optimisation: shows how the computer is doing, looks after the battery, warns when it runs hot. The optimising part is still in development.",
     stable:"Stable", betaL:"Beta", dlL:"Download", shaT:"SHA-256 checksum", shaTip:"Lets you check that a downloaded file is intact: compare the code printed by the check command with the one here; if they differ, do not install. The installation guide shows how to check.",
@@ -1144,43 +1144,35 @@ function vSoftware(){
 }
 function vPortal(){
   const p = t.pt;
-  const nk = Object.entries(p.nk).map(([k, [a, b]]) => `<li><a href="${NK_LINK[k]}"><span>${esc(a)}</span> <i lang="pi">${esc(b)}</i></a><span class="n" data-nk="${k}"></span></li>`).join("");
   const sadHref = lang === "en" ? "/en/sadda/" : "/sadda/";
   const vnOnly = lang === "vi";
   return `
   <section class="portal home">
     <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
     <p class="plead">${esc(p.lead)}</p>
-    <p class="hstat" id="hstat"></p>
     <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search data-ph-short="${esc(p.searchBtnS)}">${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
 
-    <section class="hsec" id="s-tk">
-      <h2 class="tkh">${appLogo("tk")}</h2>
-      <p class="tkt">${esc(p.tkT)}</p>${p.tkS?`<p class="tks">${esc(p.tkS)}</p>`:""}
-      <p>${esc(p.tkD)}</p>
-      <p class="plink"><a href="${TK_HOME()}" target="_blank" rel="noopener">${esc(p.tkGo)} ›</a></p>
-    </section>
+    <div class="grid tier">
+      <section class="card tc tc-wide" id="s-tk">
+        <h2 class="tkh">${appLogo("tk")}</h2>
+        <p class="tkt">${esc(p.tkT)}</p>${p.tkS?`<p class="tks">${esc(p.tkS)}</p>`:""}
+        <p>${esc(p.tkD)}</p>
+        <p class="plink"><a href="${TK_HOME()}" target="_blank" rel="noopener">${esc(p.tkGo)} ›</a></p>
+      </section>
 
-    <section class="hsec" id="s-dpt">
-      <h2>${appLogo("dpt")}</h2>
-      <p>${esc(p.dptD)}</p>
-      <ul class="nk">${nk}<li class="tot"><span>${esc(p.total)}</span><span class="n" id="nk-total"></span></li></ul>
-      <div class="hrow hlinks"><a href="/dpt/">${esc(p.readDpt)} ›</a>${vnOnly ? `<a href="/dpt/guide/">${esc(p.dptGuideL)}</a>${SITE.dptInvite ? `<a href="/dpt/invitation/">${esc(p.dptInviteL)}</a>` : ""}` : ""}</div>
-      ${SITE.dptJoinOpen ? `<div class="hrow" id="pjin"><a class="pjin-btn" href="/dpt/contribute/#signup" data-s="new"><span>${esc(t.dptJoin)}</span></a><span class="pjin-note">${esc(t.dptJoinTip)}</span></div>` : ""}
-    </section>
+      <section class="card tc" id="s-dpt">
+        <h2>${appLogo("dpt")}</h2>
+        <p>${esc(p.dptD)}</p>
+        <p class="plink"><a href="/dpt/">${esc(p.readDpt)} ›</a></p>
+      </section>
 
-    <section class="hsec" id="s-sadda">
-      <h2>${appLogo("sadda")}</h2>
-      <p>${esc(p.saddaD)}</p>
-      <a class="wod" id="wod" href="${sadHref}" hidden></a>
-      <p class="plink"><a href="${sadHref}">${esc(p.saddaAll)} ›</a></p>
-    </section>
-
-    <section class="hsec" id="s-prin">
-      <h2>${esc(p.princH)}</h2>
-      <ul class="prin">${p.princ.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="plink"><a href="${PAGE_OF("about")}">${esc(p.princMore)} ›</a></p>
-    </section>
+      <section class="card tc" id="s-sadda">
+        <h2>${appLogo("sadda")}</h2>
+        <p>${esc(p.saddaD)}</p>
+        <a class="wod" id="wod" href="${sadHref}" hidden></a>
+        <p class="plink"><a href="${sadHref}">${esc(p.saddaAll)} ›</a></p>
+      </section>
+    </div>
 
   </section>`;
 }
