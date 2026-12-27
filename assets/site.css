@@ -682,7 +682,7 @@ nav.main a,nav.main button{white-space:nowrap}
 /* Menu: máy tính chỉ ghi chữ "Tipiṭaka" cùng cỡ các mục kề bên (logo đã có ở khối bên dưới); điện thoại chỉ có biểu tượng nhỏ */
 @media (min-width:641px){.navtk,.navtk-m{display:none}}
 @media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
-.tc h2.tkh .alogo{height:42px}
+.tc h2.tkh .alogo{height:26px}
 .tc .tkt{margin:.1rem 0 0;font-size:1.15rem;font-weight:600;color:var(--ink)}
 .tc .tks{margin:0;color:var(--muted);font-size:.95rem}
 /* Trang chủ hai tầng (Sư giao 27/12/2026): lưới thẻ viền mảnh; Tipiṭaka trọn hàng trên, DhammaPāṭha và DhammaSadda cân chiều cao ở hàng dưới */
