@@ -997,7 +997,7 @@ const HAN_SUBS = (() => {
   return {
     vi:[["tiếng Việt, Pāli và Sanskrit", `tiếng Việt, ${vi}, Pāli và Sanskrit`], ["tiếng Việt, tiếng Pāli và Sanskrit", `tiếng Việt, ${vi}, tiếng Pāli và Sanskrit`],
         ["tiếng Việt (Telex, VNI, VIQR) và tiếng Pāli", `tiếng Việt (Telex, VNI, VIQR), ${vi}, tiếng Pāli`], ["tiếng Việt và Pāli", `tiếng Việt, ${vi}, Pāli`], ["Hàn, Trung, Nhật", "Hàn, Nhật"]],
-    en:[["Vietnamese, Pāli and Sanskrit", `Vietnamese, ${en}, Pāli and Sanskrit`], ["Vietnamese and for Pāli", `Vietnamese, ${en}, and for Pāli`],
+    en:[["Vietnamese, Pāli and Sanskrit", `Vietnamese, ${en}, Pāli and Sanskrit`], ["Vietnamese and for Pāli", `Vietnamese, ${en}, Pāli`],
         ["Vietnamese and Pāli", `Vietnamese, ${en}, Pāli`], ["Korean, Chinese, Japanese", "Korean, Japanese"]]
   };
 })();
@@ -1009,6 +1009,9 @@ if (hanOut()) for (const l of ["vi","en"]) {
   x.introShort = x.introShort.map(zh); x.long[0] = zh(x.long[0]);
   const [at, more] = l === "vi" ? ["bảng Velthuis và phím tắt", "; gõ tiếng Hoa (Phồn thể, Giản thể) bằng pinyin trên Windows (Beta)"] : ["with the Velthuis table and shortcuts", "; typing Chinese (Traditional and Simplified) with pinyin on Windows (Beta)"];
   x.long[1] = x.long[1].replace(at, at + more);
+  // Trang DhammaKey: tiếng Hoa sang cột "Đang có" (Beta), rời khỏi cột "Đang phát triển"
+  x.nowLang = x.nowLang.concat(l === "vi" ? "<b>Tiếng Hoa</b> (Windows · Beta): gõ pinyin ra chữ Hán, Phồn thể hoặc Giản thể." : "<b>Chinese</b> (Windows · Beta): type pinyin to get Chinese characters, Traditional or Simplified.");
+  x.devLang = x.devLang.map(s => s.replace("Tiếng Trung, tiếng Nhật", "Tiếng Nhật").replace("Chinese, Japanese,", "Japanese,"));
 }
 let t = T[lang];
 function setLang(l){

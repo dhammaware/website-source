@@ -41,7 +41,7 @@ const hanText = new Function(HAN + "\nreturn hanText;")();
 // Trang tĩnh và thẻ mô tả: thêm tiếng Hoa vào câu giới thiệu DhammaKey; trong HTML dấu & viết &amp; (trừ JSON-LD)
 const hanHtml = (html, l) => !hanOut() ? html : html.split(/(<script[\s\S]*?<\/script>)/)
   .map(p => p.startsWith("<script") ? hanText(p, l) : hanText(p, l).split("Traditional & Simplified").join("Traditional &amp; Simplified")).join("");
-const hanNow = l => hanOut() ? (l === "vi" ? " Bản Windows còn có gõ tiếng Hoa bằng pinyin, đang ở dạng thử (Beta)." : " The Windows version also has Chinese typing with pinyin, still in Beta.") : "";
+const hanNow = l => hanOut() ? (l === "vi" ? " Tiếng Hoa gõ bằng pinyin." : " Chinese is typed with pinyin.") : "";
 const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS))
   .replace("{saddaNow}", T[l].saddaNow(WORDS))
   .replace("{hanNow}", hanNow(l));
