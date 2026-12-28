@@ -1,0 +1,172 @@
+{
+ "id": "patipada",
+ "lemma": "paṭipadā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-27",
+ "ipa": "/pəʈɪpəd̪ɑː/",
+ "hint_vi": "",
+ "syllables": "pa·ṭi·pa·dā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "đường thực hành; lối tu tập đưa đến tiến bộ.",
+   "en": "way; path of progress; mode of practice",
+   "src": "dpd",
+   "tag": "paṭipadā 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(khi biện luận) cách thức, lề lối phải theo.",
+   "en": "(in debate) procedure; rules of engagement",
+   "src": "dpd",
+   "tag": "paṭipadā 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: pati + √pad + ā. Tiền tố pati (hướng đến), căn từ √pad (đi, bước), hậu tố ā; từ động từ paṭipajjati.",
+  "en": "DPD: pati + √pad + ā. Prefix pati (towards), root √pad (to go, to step), suffix ā; from the verb paṭipajjati."
+ },
+ "related": [
+  {
+   "pali": "magga",
+   "vi": "con đường",
+   "en": "path"
+  },
+  {
+   "pali": "majjhimā paṭipadā",
+   "vi": "trung đạo",
+   "en": "middle way of practice"
+  },
+  {
+   "pali": "dukkhanirodhagāminī paṭipadā",
+   "vi": "đường thực hành đưa đến diệt khổ",
+   "en": "practice leading to the cessation of suffering"
+  },
+  {
+   "pali": "paṭipatti",
+   "vi": "sự thực hành",
+   "en": "practice"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Lobhassa ca pahānāya dosassa ca pahānāya atthi majjhimā paṭipadā cakkhukaraṇī ñāṇakaraṇī upasamāya abhiññāya sambodhāya nibbānāya saṃvattati.",
+   "vi": "Để đoạn trừ tham và đoạn trừ sân, có con đường thực hành ở giữa, làm sanh mắt, làm sanh trí, đưa đến an tịnh, thắng trí, giác ngộ, Niết-bàn.",
+   "ref_vi": "Majjhimanikāya, Dhammadāyādasutta (MN 3) (SuttaCentral: MN 3), bản VRI/CST4; trang PTS: tập 1, tr. 15",
+   "ref_en": "Majjhimanikāya, Dhammadāyādasutta (MN 3) (SuttaCentral MN 3), VRI/CST4 edition; PTS page: vol. 1, p. 15",
+   "en": "There is a middle way of practice for giving up greed and hate. It gives vision and knowledge, and leads to peace, direct knowledge, awakening, and extinguishment.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Etesaṃ majjhe bhavattā majjhimā, paṭipajjitabbato ca paṭipadāti.",
+   "vi": "Vì ở giữa hai cực đoan ấy nên gọi là “ở giữa”, và vì cần được thực hành nên gọi là “đường thực hành”.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Dhammadāyādasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 104",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Dhammadāyādasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 104",
+   "en": "Because it lies in the middle of these it is “middle”, and because it is to be practised it is “the way of practice”.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Sự thật thứ tư trong bốn Thánh đế được gọi đủ là “dukkhanirodhagāminī paṭipadā”, đường thực hành đưa đến diệt khổ, tức Thánh đạo tám chi (magga)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The full name of the fourth noble truth is “dukkhanirodhagāminī paṭipadā”, the practice leading to the cessation of suffering, that is, the noble eightfold path (magga)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "paṭipadā",
+      "paṭipadā, paṭipadāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "paṭipadaṃ",
+      "paṭipadā, paṭipadāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "paṭipadā, paṭipadāya",
+      "paṭipadābhi, paṭipadāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "paṭipadāya",
+      "paṭipadānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "paṭipadato, paṭipadāto, paṭipadāya",
+      "paṭipadābhi, paṭipadāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "paṭipadāya",
+      "paṭipadānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "paṭipadāya, paṭipadāyaṃ",
+      "paṭipadāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "paṭipada, paṭipade",
+      "paṭipadā, paṭipadāyo, paṭipade",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "paṭipadā: cách 1, số ít, giống cái; “majjhimā”, “cakkhukaraṇī”, “ñāṇakaraṇī” là tính từ giống cái đi theo.",
+    "en": "paṭipadā: nominative singular feminine; “majjhimā”, “cakkhukaraṇī” and “ñāṇakaraṇī” are feminine adjectives agreeing with it."
+   },
+   {
+    "vi": "paṭipadā: cách 1, số ít; “paṭipajjitabbato” nghĩa là “vì cần được thực hành”, cùng gốc với động từ paṭipajjati.",
+    "en": "paṭipadā: nominative singular; “paṭipajjitabbato” means “because it is to be practised”, from the same verb paṭipajjati."
+   }
+  ]
+ }
+}

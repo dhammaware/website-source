@@ -1,0 +1,172 @@
+{
+ "id": "kalyanamitta",
+ "lemma": "kalyāṇamitta",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-03-02",
+ "ipa": "/kəljɑːɳəmɪt̪t̪ə/",
+ "hint_vi": "",
+ "syllables": "kal·yā·ṇa·mit·ta",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "bạn lành; thiện bạn hữu.",
+   "en": "excellent friend; good spiritual companion",
+   "src": "dpd",
+   "tag": "kalyāṇamitta 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có bạn lành.",
+   "en": "(adjective) with excellent friends; with good spiritual companions",
+   "src": "dpd",
+   "tag": "kalyāṇamitta 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: kalyāṇa + mitta; từ ghép, “người bạn tốt lành”. kalyāṇa (tốt đẹp, lành), mitta (bạn).",
+  "en": "DPD: kalyāṇa + mitta; compound, “good friend”. kalyāṇa (good, beautiful), mitta (friend)."
+ },
+ "related": [
+  {
+   "pali": "mitta",
+   "vi": "bạn",
+   "en": "friend"
+  },
+  {
+   "pali": "kalyāṇamittatā",
+   "vi": "sự có bạn lành",
+   "en": "good friendship"
+  },
+  {
+   "pali": "sappurisa",
+   "vi": "bậc chân nhân",
+   "en": "true person"
+  },
+  {
+   "pali": "pāpamitta",
+   "vi": "bạn xấu",
+   "en": "bad friend"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Kalyāṇamittassetaṃ, ānanda, bhikkhuno pāṭikaṅkhaṃ kalyāṇasahāyassa kalyāṇasampavaṅkassa – ariyaṃ aṭṭhaṅgikaṃ maggaṃ bhāvessati, ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkarissati.",
+   "vi": "Này Ānanda, với vị tỳ khưu có bạn lành, có người đồng hành lành, có người thân cận lành, có thể mong đợi điều này: vị ấy sẽ tu tập Thánh đạo tám chi, sẽ làm cho Thánh đạo tám chi được sung mãn.",
+   "ref_vi": "Saṃyuttanikāya, Maggasaṃyutta, Upaḍḍhasutta (SN 45.2) (SuttaCentral: SN 45.2), bản VRI/CST4; trang PTS: tập 5, tr. 2",
+   "ref_en": "Saṃyuttanikāya, Maggasaṃyutta, Upaḍḍhasutta (SN 45.2) (SuttaCentral SN 45.2), VRI/CST4 edition; PTS page: vol. 5, p. 2",
+   "en": "A mendicant with good friends, companions, and associates can expect to develop and cultivate the noble eightfold path.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Kalyāṇamittotiādīsu sīlādiguṇasampannā kalyāṇā assa mittāti kalyāṇamitto.",
+   "vi": "Trong các chữ “kalyāṇamitto” v.v.: vị ấy có những người bạn lành, đầy đủ các đức như giới, nên gọi là người có bạn lành.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1046",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1046",
+   "en": "In “kalyāṇamitto” and so on: one has good friends, endowed with virtue and other qualities, so one is called kalyāṇamitto.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD). Trong hai câu trên từ này là tính từ, “có bạn lành”.",
+    "Trong cùng bài kinh, Đức Phật dạy ngài Ānanda rằng có bạn lành là toàn bộ đời sống phạm hạnh, không phải chỉ một nửa."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD). In both passages above it is an adjective, “having good friends”.",
+    "In the same sutta the Buddha tells the venerable Ānanda that good friendship is the whole of the holy life, not merely half."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "kalyāṇamitto",
+      "kalyāṇamittā, kalyāṇamittāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "kalyāṇamittaṃ",
+      "kalyāṇamitte",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "kalyāṇamittā, kalyāṇamittena",
+      "kalyāṇamittebhi, kalyāṇamittehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "kalyāṇamittassa, kalyāṇamittāya",
+      "kalyāṇamittānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "kalyāṇamittato, kalyāṇamittamhā, kalyāṇamittasmā, kalyāṇamittā",
+      "kalyāṇamittato, kalyāṇamittebhi, kalyāṇamittehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "kalyāṇamittassa",
+      "kalyāṇamittāna, kalyāṇamittānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "kalyāṇamittamhi, kalyāṇamittasmiṃ, kalyāṇamitte",
+      "kalyāṇamittesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "kalyāṇamitta, kalyāṇamittā",
+      "kalyāṇamittā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "kalyāṇamittassetaṃ = kalyāṇamittassa + etaṃ: tính từ, cách 6, số ít, đi theo “bhikkhuno”.",
+    "en": "kalyāṇamittassetaṃ = kalyāṇamittassa + etaṃ: adjective, genitive singular, agreeing with “bhikkhuno”."
+   },
+   {
+    "vi": "kalyāṇamitto: cách 1, số ít, ở đây là tính từ “người có bạn lành”; “assa” nghĩa là “của vị ấy”.",
+    "en": "kalyāṇamitto: nominative singular, here an adjective, “one who has good friends”; “assa” means “of that one”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "appamada",
+ "lemma": "appamāda",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-03-01",
+ "ipa": "/əppəmɑːd̪ə/",
+ "hint_vi": "",
+ "syllables": "ap·pa·mā·da",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự không dể duôi; sự không phóng dật; sự cẩn trọng, tinh cần.",
+   "en": "alertness; carefulness; vigilance; diligence; heedfulness",
+   "src": "dpd",
+   "tag": "appamāda",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: na > a + pa + √mad > mād + a; nghĩa đen “sự không say đắm”. Tiền tố a (không), pa, căn từ √mad (say), hậu tố a.",
+  "en": "DPD: na > a + pa + √mad > mād + a; literally “not active intoxication”. Prefixes a (not) and pa, root √mad (to be intoxicated), suffix a."
+ },
+ "related": [
+  {
+   "pali": "pamāda",
+   "vi": "sự dể duôi",
+   "en": "heedlessness"
+  },
+  {
+   "pali": "appamatta",
+   "vi": "không dể duôi",
+   "en": "heedful"
+  },
+  {
+   "pali": "sati",
+   "vi": "niệm",
+   "en": "mindfulness"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Katamo eko dhammo bahukāro? Appamādo kusalesu dhammesu.",
+   "vi": "Một pháp nào giúp ích nhiều? Không dể duôi trong các thiện pháp.",
+   "ref_vi": "Dīghanikāya, Dasuttarasutta (DN 34) (SuttaCentral: DN 34), bản VRI/CST4; trang PTS: tập 3, tr. 272",
+   "ref_en": "Dīghanikāya, Dasuttarasutta (DN 34) (SuttaCentral DN 34), VRI/CST4 edition; PTS page: vol. 3, p. 272",
+   "en": "What one thing is helpful? Diligence in skillful qualities.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Appamādo vuccati satiyā avippavāso.",
+   "vi": "Không dể duôi nghĩa là không rời xa niệm.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 104",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 104",
+   "en": "Heedfulness means not being apart from mindfulness.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Lời cuối cùng của Đức Phật trong kinh Đại Bát-niết-bàn (DN 16) là “appamādena sampādetha”: hãy hoàn tất bằng sự không dể duôi."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The Buddha’s last words in DN 16 are “appamādena sampādetha”: strive on to completion with heedfulness."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "appamādo",
+      "appamādā, appamādāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "appamādaṃ",
+      "appamāde",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "appamādā, appamādena",
+      "appamādebhi, appamādehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "appamādassa, appamādāya",
+      "appamādānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "appamādato, appamādamhā, appamādasmā, appamādā",
+      "appamādato, appamādebhi, appamādehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "appamādassa",
+      "appamādāna, appamādānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "appamādamhi, appamādasmiṃ, appamāde",
+      "appamādesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "appamāda, appamādā",
+      "appamādā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "appamādo: cách 1, số ít, giống đực; “kusalesu dhammesu” (trong các thiện pháp) là cách 7, số nhiều.",
+    "en": "appamādo: nominative singular masculine; “kusalesu dhammesu” (in skillful qualities) is locative plural."
+   },
+   {
+    "vi": "appamādo: cách 1, số ít; “satiyā” là dạng của sati (niệm), đi với “avippavāso” (sự không rời xa).",
+    "en": "appamādo: nominative singular; “satiyā” is a form of sati (mindfulness), with “avippavāso” (not being apart)."
+   }
+  ]
+ }
+}

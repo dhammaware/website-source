@@ -1,0 +1,165 @@
+{
+ "id": "vimamsa",
+ "lemma": "vīmaṃsā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-13",
+ "ipa": "/ʋiːmə̃s̪ɑː/",
+ "hint_vi": "",
+ "syllables": "vī·maṃ·sā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự thẩm sát; sự suy xét, xem xét kỹ.",
+   "en": "inquiry; judgement; investigation; discrimination",
+   "src": "dpd",
+   "tag": "vīmaṃsā 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: vīmaṃsa + ā; gốc động từ vīmaṃsa (muốn xét biết) rút từ căn từ √man (nghĩ), hậu tố ā; từ động từ vīmaṃsati.",
+  "en": "DPD: vīmaṃsa + ā; the verbal stem vīmaṃsa (to want to examine) comes from the root √man (to think), suffix ā; from the verb vīmaṃsati."
+ },
+ "related": [
+  {
+   "pali": "vīmaṃsati",
+   "vi": "xem xét, thẩm sát",
+   "en": "investigates"
+  },
+  {
+   "pali": "iddhipāda",
+   "vi": "như ý túc",
+   "en": "basis of power"
+  },
+  {
+   "pali": "paññā",
+   "vi": "tuệ",
+   "en": "wisdom"
+  },
+  {
+   "pali": "dhammavicaya",
+   "vi": "sự trạch pháp",
+   "en": "investigation of dhamma"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Vīmaṃsāsamādhippadhānasaṅkhārasamannāgataṃ iddhipādaṃ bhāveti.",
+   "vi": "Vị ấy tu tập như ý túc có định do thẩm sát và các hành nỗ lực đi cùng.",
+   "ref_vi": "Dīghanikāya, Janavasabhasutta (DN 18) (SuttaCentral: DN 18), bản VRI/CST4; trang PTS: tập 2, tr. 213",
+   "ref_en": "Dīghanikāya, Janavasabhasutta (DN 18) (SuttaCentral DN 18), VRI/CST4 edition; PTS page: vol. 2, p. 213",
+   "en": "They develop the basis of psychic power that has immersion due to inquiry, and active effort.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "… evaṃ vīriyaṃ, cittaṃ, vīmaṃsaṃ adhipatiṃ karitvā paṭiladdhasamādhi vīmaṃsāsamādhīti vuccati.",
+   "vi": "… cũng vậy, định đạt được nhờ lấy tinh tấn, tâm, sự thẩm sát làm chủ đạo thì được gọi (theo từng pháp ấy, cho đến) là định do thẩm sát.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Janavasabhasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 642",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Janavasabhasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 642",
+   "en": "… likewise the concentration gained by making energy, mind or inquiry predominant is called (after each of these, down to) concentration due to inquiry.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là như ý túc thứ tư, sau chanda (ước muốn), vīriya (tinh tấn) và citta (tâm)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The fourth basis of power, after chanda (desire to act), vīriya (energy) and citta (mind)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "vīmaṃsā",
+      "vīmaṃsā, vīmaṃsāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "vīmaṃsaṃ",
+      "vīmaṃsā, vīmaṃsāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "vīmaṃsā, vīmaṃsāya",
+      "vīmaṃsābhi, vīmaṃsāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "vīmaṃsāya",
+      "vīmaṃsānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "vīmaṃsato, vīmaṃsāto, vīmaṃsāya",
+      "vīmaṃsābhi, vīmaṃsāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "vīmaṃsāya",
+      "vīmaṃsānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "vīmaṃsāya, vīmaṃsāyaṃ",
+      "vīmaṃsāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "vīmaṃsa, vīmaṃse",
+      "vīmaṃsā, vīmaṃsāyo, vīmaṃse",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "vīmaṃsā đứng đầu một từ ghép dài, bổ nghĩa cho “iddhipādaṃ” (cách 2, số ít).",
+    "en": "vīmaṃsā is the first part of a long compound qualifying “iddhipādaṃ” (accusative singular)."
+   },
+   {
+    "vi": "vīmaṃsaṃ: cách 2, số ít, giống cái; “adhipatiṃ karitvā” nghĩa là “lấy làm chủ đạo”.",
+    "en": "vīmaṃsaṃ: accusative singular feminine; “adhipatiṃ karitvā” means “having made predominant”."
+   }
+  ]
+ }
+}

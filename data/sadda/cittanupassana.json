@@ -1,0 +1,165 @@
+{
+ "id": "cittanupassana",
+ "lemma": "cittānupassanā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-01-30",
+ "ipa": "/t͡ʃɪt̪t̪ɑːn̪upəs̪s̪ən̪ɑː/",
+ "hint_vi": "",
+ "syllables": "cit·tā·nu·pas·sa·nā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "quán tâm; sự quan sát tâm.",
+   "en": "following the mind; contemplating the mind; mind-watching",
+   "src": "dpd",
+   "tag": "cittānupassanā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: citta + anupassanā; từ ghép, “sự quan sát tâm”. citta (tâm), anupassanā (sự nhìn theo, quan sát).",
+  "en": "DPD: citta + anupassanā; compound, “observation of the mind”. citta (mind), anupassanā (looking along, observing)."
+ },
+ "related": [
+  {
+   "pali": "citta",
+   "vi": "tâm",
+   "en": "mind"
+  },
+  {
+   "pali": "anupassanā",
+   "vi": "sự quán, sự quan sát",
+   "en": "contemplation"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "anicca",
+   "vi": "vô thường",
+   "en": "impermanent"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Ayaṃ citte cittānupassanā’ti me, bhikkhave, pubbe ananussutesu dhammesu cakkhuṃ udapādi …",
+   "vi": "‘Đây là sự quán tâm trong tâm’: này các tỳ khưu, đối với những pháp trước đây chưa từng được nghe, mắt đã sanh nơi Ta …",
+   "ref_vi": "Saṃyuttanikāya, Satipaṭṭhānasaṃyutta, Ananussutasutta (SN 47.31) (SuttaCentral: SN 47.31), bản VRI/CST4; trang PTS: tập 5, tr. 179",
+   "ref_en": "Saṃyuttanikāya, Satipaṭṭhānasaṃyutta, Ananussutasutta (SN 47.31) (SuttaCentral SN 47.31), VRI/CST4 edition; PTS page: vol. 5, p. 179",
+   "en": "‘This is the observation of an aspect of the mind.’ …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Citte ‘nicca’nti vipallāsappahānā cittapariggāhikā sati maggena samijjhatīti cittānupassanā nāma.",
+   "vi": "Niệm nắm bắt tâm, nhờ đoạn trừ sự điên đảo cho tâm là thường, được thành tựu bằng đạo, nên gọi là quán tâm.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Satipaṭṭhānavibhaṅga, bản VRI/CST4; trang PTS: tr. 286",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Satipaṭṭhānavibhaṅga, VRI/CST4 edition; PTS page: p. 286",
+   "en": "The mindfulness that lays hold of the mind succeeds by means of the path, through abandoning the distortion that sees the mind as permanent; so it is called contemplation of the mind.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là niệm xứ thứ ba: biết rõ tâm có tham hay không tham, có sân hay không sân, tán loạn hay định tĩnh."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The third establishment of mindfulness: knowing whether the mind is with or without greed, with or without hate, scattered or composed."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "cittānupassanā",
+      "cittānupassanā, cittānupassanāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "cittānupassanaṃ",
+      "cittānupassanā, cittānupassanāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "cittānupassanā, cittānupassanāya",
+      "cittānupassanābhi, cittānupassanāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "cittānupassanāya",
+      "cittānupassanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "cittānupassanato, cittānupassanāto, cittānupassanāya",
+      "cittānupassanābhi, cittānupassanāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "cittānupassanāya",
+      "cittānupassanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "cittānupassanāya, cittānupassanāyaṃ",
+      "cittānupassanāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "cittānupassana, cittānupassane",
+      "cittānupassanā, cittānupassanāyo, cittānupassane",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "cittānupassanā: cách 1, số ít, giống cái; “citte” là cách 7, “trong tâm”.",
+    "en": "cittānupassanā: nominative singular feminine; “citte” is locative, “in the mind”."
+   },
+   {
+    "vi": "vipallāsappahānā: cách 5, số ít, “do đoạn trừ sự điên đảo”; “sati” (niệm) là chủ ngữ của “samijjhati” (thành tựu).",
+    "en": "vipallāsappahānā: ablative singular, “through abandoning the distortion”; “sati” (mindfulness) is the subject of “samijjhati” (succeeds)."
+   }
+  ]
+ }
+}

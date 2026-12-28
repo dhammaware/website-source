@@ -1,0 +1,172 @@
+{
+ "id": "sampajanna",
+ "lemma": "sampajañña",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-02",
+ "ipa": "/s̪əmpəd͡ʒəɲɲə/",
+ "hint_vi": "",
+ "syllables": "sam·pa·jañ·ña",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "sự tỉnh giác; sự biết rõ.",
+   "en": "attentiveness; clear awareness; full comprehension",
+   "src": "dpd",
+   "tag": "sampajañña 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) tỉnh giác; biết rõ.",
+   "en": "(adjective) attentive; clearly aware; fully comprehending",
+   "src": "dpd",
+   "tag": "sampajañña 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + pa + jānā + ya; nghĩa đen “sự cùng biết rõ”. Tiền tố saṃ (cùng, trọn) và pa, căn từ √ñā (biết), hậu tố ya; từ sampajāna (tỉnh giác).",
+  "en": "DPD: saṃ + pa + jānā + ya; literally “actively knowing together”. Prefixes saṃ (together) and pa, root √ñā (to know), suffix ya; from sampajāna (clearly aware)."
+ },
+ "related": [
+  {
+   "pali": "sati",
+   "vi": "niệm",
+   "en": "mindfulness"
+  },
+  {
+   "pali": "sampajāna",
+   "vi": "tỉnh giác",
+   "en": "clearly aware"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "asampajañña",
+   "vi": "sự không tỉnh giác",
+   "en": "lack of clear awareness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Kathañca, mahārāja, bhikkhu satisampajaññena samannāgato hoti? Idha, mahārāja, bhikkhu abhikkante paṭikkante sampajānakārī hoti, ālokite vilokite sampajānakārī hoti …",
+   "vi": "Này Đại vương, thế nào là vị tỳ khưu có đầy đủ niệm và tỉnh giác? Ở đây, này Đại vương, vị tỳ khưu tỉnh giác khi đi tới, khi đi lui; tỉnh giác khi nhìn thẳng, khi nhìn quanh …",
+   "ref_vi": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral: DN 2), bản VRI/CST4; trang PTS: tập 1, tr. 70",
+   "ref_en": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral DN 2), VRI/CST4 edition; PTS page: vol. 1, p. 70",
+   "en": "And how does a mendicant have mindfulness and situational awareness? It’s when a mendicant acts with situational awareness when going out and coming back; when looking ahead and aside …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sampajānātīti sampajaññaṃ; samantato pakārehi jānātīti attho.",
+   "vi": "Biết rõ nên gọi là tỉnh giác; nghĩa là biết khắp mọi mặt, bằng nhiều cách.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Passaddhādiyugalavaṇṇanā, bản VRI/CST4; trang PTS: tr. 131",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Passaddhādiyugalavaṇṇanā, VRI/CST4 edition; PTS page: p. 131",
+   "en": "It knows clearly, so it is clear comprehension; the meaning is that it knows on all sides and in various ways.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Thường đi đôi với niệm trong từ ghép “satisampajañña” (niệm và tỉnh giác)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "Often paired with mindfulness in the compound “satisampajañña” (mindfulness and clear comprehension)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sampajaññaṃ",
+      "sampajaññā, sampajaññāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sampajaññaṃ",
+      "sampajaññāni, sampajaññe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sampajaññā, sampajaññena",
+      "sampajaññebhi, sampajaññehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sampajaññassa, sampajaññāya",
+      "sampajaññānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sampajaññato, sampajaññamhā, sampajaññasmā, sampajaññā",
+      "sampajaññebhi, sampajaññehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sampajaññassa",
+      "sampajaññāna, sampajaññānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sampajaññamhi, sampajaññasmiṃ, sampajaññe",
+      "sampajaññesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sampajañña, sampajaññaṃ, sampajaññā",
+      "sampajaññā, sampajaññāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "satisampajaññena: từ ghép “sati” + “sampajañña”, cách 3, số ít, đi với “samannāgato” (có đầy đủ).",
+    "en": "satisampajaññena: compound “sati” + “sampajañña”, instrumental singular, with “samannāgato” (endowed with)."
+   },
+   {
+    "vi": "sampajaññaṃ: cách 1, số ít; “samantato” (từ mọi phía) giải thích tiền tố saṃ, “pakārehi” (bằng nhiều cách) giải thích pa.",
+    "en": "sampajaññaṃ: nominative singular; “samantato” (on all sides) explains the prefix saṃ, “pakārehi” (in various ways) explains pa."
+   }
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "as_of_date": "2027-01-25",
+  "as_of_date": "2027-03-04",
   "clusters": [
     {
       "id": "five-hindrances",
@@ -38,10 +38,10 @@
       "order": 4,
       "title": {"vi": "Năm quyền", "en": "The five faculties"},
       "description": {
-        "vi": "Tín, tấn, niệm, định, tuệ: năm phẩm chất nuôi lớn đời sống tu tập.",
+        "vi": "Tín, tấn, niệm, định, tuệ: năm phẩm chất nuôi lớn đời sống tu tập; còn gọi là Năm căn.",
         "en": "Faith, energy, mindfulness, concentration and wisdom: five qualities that nourish the practice."
       },
-      "entries": ["saddha", "viriya", "sati", "samadhi-1", "panna"]
+      "entries": ["indriya", "saddha", "viriya", "sati", "samadhi-1", "panna"]
     },
     {
       "id": "five-aggregates",
@@ -118,10 +118,90 @@
       "order": 12,
       "title": {"vi": "Thuật ngữ căn bản", "en": "Core terms"},
       "description": {
-        "vi": "Bốn từ gặp ở nhiều nơi trong kinh: dhamma, tâm, lậu hoặc, Niết-bàn.",
-        "en": "Four words met in many places in the suttas: dhamma, mind, the outflows, Nibbāna."
+        "vi": "Các từ gặp ở nhiều nơi trong kinh: dhamma, tâm, lậu hoặc, Niết-bàn, xứ.",
+        "en": "Words met in many places in the suttas: dhamma, mind, the outflows, Nibbāna, the sense bases."
       },
-      "entries": ["dhamma", "citta", "asava", "nibbana"]
+      "entries": ["dhamma", "citta", "asava", "nibbana", "ayatana"]
+    },
+    {
+      "id": "thirty-seven-aids",
+      "order": 13,
+      "title": {"vi": "Ba mươi bảy phẩm trợ đạo", "en": "The thirty-seven aids to awakening"},
+      "description": {
+        "vi": "Bảy nhóm pháp thuộc về phía giác ngộ: niệm xứ, chánh cần, như ý túc, quyền, lực, giác chi và Thánh đạo.",
+        "en": "Seven groups of qualities on the side of awakening: establishments of mindfulness, right efforts, bases of power, faculties, powers, factors of awakening and the noble path."
+      },
+      "entries": ["bodhipakkhiya", "satipatthana", "sammappadhana", "iddhipada", "indriya", "bala", "bojjhanga", "magga"]
+    },
+    {
+      "id": "four-satipatthanas",
+      "order": 14,
+      "title": {"vi": "Bốn niệm xứ", "en": "The four establishments of mindfulness"},
+      "description": {
+        "vi": "Quán thân, thọ, tâm, pháp, cùng ba phẩm chất đi kèm: nhiệt tâm, tỉnh giác, có niệm.",
+        "en": "Contemplation of body, feeling, mind and mental objects, with the three qualities that go with it: ardour, clear comprehension, mindfulness."
+      },
+      "entries": ["satipatthana", "kayanupassana", "vedananupassana", "cittanupassana", "dhammanupassana", "atapi", "sampajanna", "sati"]
+    },
+    {
+      "id": "four-right-efforts",
+      "order": 15,
+      "title": {"vi": "Bốn chánh cần", "en": "The four right efforts"},
+      "description": {
+        "vi": "Ngăn ngừa, đoạn trừ, tu tập và giữ gìn, cùng các từ gần nghĩa về sự cố gắng.",
+        "en": "Restraint, abandoning, development and preservation, with related words for effort."
+      },
+      "entries": ["sammappadhana", "padhana", "samvara", "pahana", "bhavana", "anurakkhana", "vayama", "chanda"]
+    },
+    {
+      "id": "four-iddhipadas",
+      "order": 16,
+      "title": {"vi": "Bốn như ý túc", "en": "The four bases of power"},
+      "description": {
+        "vi": "Bốn nền tảng của sự thành tựu: ước muốn, tinh tấn, tâm và sự thẩm sát.",
+        "en": "Four bases of success: desire to act, energy, mind and inquiry."
+      },
+      "entries": ["iddhipada", "iddhi", "chanda", "viriya", "citta", "vimamsa"]
+    },
+    {
+      "id": "five-powers",
+      "order": 17,
+      "title": {"vi": "Năm lực", "en": "The five powers"},
+      "description": {
+        "vi": "Lực (bala) và năm lực: tín, tấn, niệm, định, tuệ, vững vàng trước các pháp đối nghịch.",
+        "en": "Power (bala) and the five powers: faith, energy, mindfulness, concentration and wisdom, firm against their opposites."
+      },
+      "entries": ["bala", "saddha", "viriya", "sati", "samadhi-1", "panna"]
+    },
+    {
+      "id": "seven-bojjhangas",
+      "order": 18,
+      "title": {"vi": "Bảy giác chi", "en": "The seven factors of awakening"},
+      "description": {
+        "vi": "Niệm, trạch pháp, tinh tấn, hỷ, an tịnh, định, xả: bảy yếu tố đưa đến giác ngộ.",
+        "en": "Mindfulness, investigation of dhamma, energy, joy, tranquillity, concentration and equanimity: seven factors leading to awakening."
+      },
+      "entries": ["bojjhanga", "sati", "dhammavicaya", "viriya", "piti", "passaddhi", "samadhi-1", "upekkha"]
+    },
+    {
+      "id": "noble-eightfold-path",
+      "order": 19,
+      "title": {"vi": "Tám chi Thánh đạo", "en": "The noble eightfold path"},
+      "description": {
+        "vi": "Con đường (magga) và tám chi: chánh kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm, chánh định.",
+        "en": "The path (magga) and its eight factors: right view, intention, speech, action, livelihood, effort, mindfulness and concentration."
+      },
+      "entries": ["magga", "sammaditthi", "sammasankappa", "sammavaca", "sammakammanta", "sammaajiva", "sammavayama", "sammasati", "sammasamadhi"]
+    },
+    {
+      "id": "supports-for-practice",
+      "order": 20,
+      "title": {"vi": "Điều kiện nâng đỡ tu tập", "en": "Supports for practice"},
+      "description": {
+        "vi": "Đường thực hành và những điều nâng đỡ: như lý tác ý, không dể duôi, bạn lành, biết đủ.",
+        "en": "The way of practice and what supports it: wise attention, heedfulness, good friendship, contentment."
+      },
+      "entries": ["patipada", "yonisomanasikara", "appamada", "kalyanamitta", "santutthi"]
     }
   ],
   "unassigned": []

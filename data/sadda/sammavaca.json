@@ -1,0 +1,165 @@
+{
+ "id": "sammavaca",
+ "lemma": "sammāvācā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-21",
+ "ipa": "/s̪əmmɑːʋɑːt͡ʃɑː/",
+ "hint_vi": "",
+ "syllables": "sam·mā·vā·cā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "chánh ngữ; lời nói chân chánh.",
+   "en": "correct speech",
+   "src": "dpd",
+   "tag": "sammāvācā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + vācā; từ ghép, “lời nói đúng đắn”. sammā (đúng đắn, chân chánh), vācā (lời nói).",
+  "en": "DPD: sammā + vācā; compound, “right speech”. sammā (rightly), vācā (speech)."
+ },
+ "related": [
+  {
+   "pali": "vācā",
+   "vi": "lời nói",
+   "en": "speech"
+  },
+  {
+   "pali": "micchāvācā",
+   "vi": "tà ngữ",
+   "en": "wrong speech"
+  },
+  {
+   "pali": "musāvāda",
+   "vi": "lời nói dối",
+   "en": "false speech"
+  },
+  {
+   "pali": "sammākammanta",
+   "vi": "chánh nghiệp",
+   "en": "right action"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Katamā cāvuso, sammāvācā? Musāvādā veramaṇī, pisuṇāya vācāya veramaṇī, pharusāya vācāya veramaṇī, samphappalāpā veramaṇī, ayaṃ vuccatāvuso – ‘sammāvācā’.",
+   "vi": "Này chư hiền, thế nào là chánh ngữ? Tránh xa lời nói dối, tránh xa lời nói đâm thọc, tránh xa lời nói thô ác, tránh xa lời nói vô ích; này chư hiền, đây gọi là chánh ngữ.",
+   "ref_vi": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral: MN 141), bản VRI/CST4; trang PTS: tập 3, tr. 251",
+   "ref_en": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral MN 141), VRI/CST4 edition; PTS page: vol. 3, p. 251",
+   "en": "And what is right speech? Refraining from lying, backbiting, harsh speech, and talking nonsense. This is called right speech.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā pariggahaṇalakkhaṇā sammāvācā.",
+   "vi": "Chánh ngữ có đặc tính là thâu nhiếp một cách chân chánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right speech has the characteristic of rightly embracing.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là chi thứ ba của Thánh đạo tám chi; cùng với chánh nghiệp và chánh mạng, thuộc về giới (sīla)."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The third factor of the noble eightfold path; with right action and right livelihood it belongs to virtue (sīla)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammāvācā",
+      "sammāvācā, sammāvācāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammāvācaṃ",
+      "sammāvācā, sammāvācāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammāvācā, sammāvācāya",
+      "sammāvācābhi, sammāvācāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammāvācāya",
+      "sammāvācānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammāvācato, sammāvācāto, sammāvācāya",
+      "sammāvācābhi, sammāvācāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammāvācāya",
+      "sammāvācānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammāvācāya, sammāvācāyaṃ",
+      "sammāvācāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammāvāca, sammāvāce",
+      "sammāvācā, sammāvācāyo, sammāvāce",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammāvācā: cách 1, số ít, giống cái; “pisuṇāya vācāya” (khỏi lời nói đâm thọc) là cách 5, đi với “veramaṇī” (sự tránh xa).",
+    "en": "sammāvācā: nominative singular feminine; “pisuṇāya vācāya” (from divisive speech) is ablative, with “veramaṇī” (refraining)."
+   },
+   {
+    "vi": "sammāvācā: cách 1, số ít; “pariggahaṇa” (sự thâu nhiếp, nắm giữ) thuộc từ ghép tính từ đi theo.",
+    "en": "sammāvācā: nominative singular; “pariggahaṇa” (embracing, taking up) is part of the adjective compound agreeing with it."
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "id": "bala",
+ "lemma": "bala",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-15",
+ "ipa": "/bələ/",
+ "hint_vi": "",
+ "syllables": "ba·la",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "lực; sức mạnh của tâm trong Pháp.",
+   "en": "mental power; Dhamma strength",
+   "src": "dpd",
+   "tag": "bala 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sức mạnh; sức lực.",
+   "en": "strength; power; might",
+   "src": "dpd",
+   "tag": "bala 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "quân đội; binh lực.",
+   "en": "army; military force",
+   "src": "dpd",
+   "tag": "bala 3",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √bal + a. Căn từ √bal (mạnh), hậu tố a.",
+  "en": "DPD: √bal + a. Root √bal (to be strong), suffix a."
+ },
+ "related": [
+  {
+   "pali": "indriya",
+   "vi": "quyền",
+   "en": "faculty"
+  },
+  {
+   "pali": "saddhābala",
+   "vi": "tín lực",
+   "en": "power of faith"
+  },
+  {
+   "pali": "paññābala",
+   "vi": "tuệ lực",
+   "en": "power of wisdom"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yaṃ, bhikkhave, saddhindriyaṃ taṃ saddhābalaṃ, yaṃ saddhābalaṃ taṃ saddhindriyaṃ.",
+   "vi": "Này các tỳ khưu, cái gì là tín quyền, cái ấy là tín lực; cái gì là tín lực, cái ấy là tín quyền.",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta, Sāketasutta (SN 48.43) (SuttaCentral: SN 48.43), bản VRI/CST4; trang PTS: tập 5, tr. 219",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta, Sāketasutta (SN 48.43) (SuttaCentral SN 48.43), VRI/CST4 edition; PTS page: vol. 5, p. 219",
+   "en": "The faculty of faith is the power of faith, and the power of faith is the faculty of faith.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Balānīti upatthambhanaṭṭhena akampiyaṭṭhena ca balāni.",
+   "vi": "“Balāni”: gọi là lực theo nghĩa nâng đỡ và theo nghĩa không thể lay chuyển.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1022",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1022",
+   "en": "“Balāni”: they are powers in the sense of supporting and in the sense of being unshakeable.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Năm lực mang cùng tên với năm quyền: tín, tấn, niệm, định, tuệ. Gọi là quyền khi nói về sự làm chủ, gọi là lực khi nói về sự vững vàng."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The five powers bear the same names as the five faculties: faith, energy, mindfulness, concentration, wisdom. They are faculties as regards mastery, powers as regards firmness."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "balaṃ",
+      "balā, balāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "balaṃ",
+      "balāni, bale",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "balā, balena",
+      "balebhi, balehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "balassa, balāya",
+      "balānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "balato, balamhā, balasmā, balā",
+      "balebhi, balehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "balassa",
+      "balāna, balānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "balamhi, balasmiṃ, bale",
+      "balesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "bala, balaṃ, balā",
+      "balā, balāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "saddhābalaṃ: từ ghép “saddhā” + “bala”, cách 1, số ít, giống trung; “yaṃ … taṃ” nghĩa là “cái gì … cái ấy”.",
+    "en": "saddhābalaṃ: compound “saddhā” + “bala”, nominative singular neuter; “yaṃ … taṃ” means “whatever … that”."
+   },
+   {
+    "vi": "balāni: cách 1, số nhiều, giống trung; “akampiyaṭṭhena” là cách 3, “theo nghĩa không thể lay chuyển”.",
+    "en": "balāni: nominative plural neuter; “akampiyaṭṭhena” is instrumental, “in the sense of being unshakeable”."
+   }
+  ]
+ }
+}

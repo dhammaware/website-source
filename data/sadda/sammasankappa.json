@@ -1,0 +1,172 @@
+{
+ "id": "sammasankappa",
+ "lemma": "sammāsaṅkappa",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-20",
+ "ipa": "/s̪əmmɑːs̪əŋkəppə/",
+ "hint_vi": "",
+ "syllables": "sam·mā·saṅ·kap·pa",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh tư duy; ý hướng chân chánh.",
+   "en": "correct intention; right volition; proper thought",
+   "src": "dpd",
+   "tag": "sammāsaṅkappa 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh tư duy.",
+   "en": "(adjective) with correct intention; with proper thought",
+   "src": "dpd",
+   "tag": "sammāsaṅkappa 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + saṅkappa; từ ghép, “tư duy đúng đắn”. sammā (đúng đắn, chân chánh), saṅkappa (ý nghĩ, ý hướng).",
+  "en": "DPD: sammā + saṅkappa; compound, “right intention”. sammā (rightly), saṅkappa (thought, intention)."
+ },
+ "related": [
+  {
+   "pali": "saṅkappa",
+   "vi": "ý nghĩ; ý hướng",
+   "en": "thought; intention"
+  },
+  {
+   "pali": "micchāsaṅkappa",
+   "vi": "tà tư duy",
+   "en": "wrong intention"
+  },
+  {
+   "pali": "vitakka",
+   "vi": "tầm",
+   "en": "thought"
+  },
+  {
+   "pali": "sammādiṭṭhi",
+   "vi": "chánh kiến",
+   "en": "right view"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Katamo cāvuso, sammāsaṅkappo? Nekkhammasaṅkappo, abyāpādasaṅkappo, avihiṃsāsaṅkappo, ayaṃ vuccatāvuso – ‘sammāsaṅkappo’.",
+   "vi": "Này chư hiền, thế nào là chánh tư duy? Tư duy về sự xuất ly, tư duy không ác ý, tư duy không làm hại; này chư hiền, đây gọi là chánh tư duy.",
+   "ref_vi": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral: MN 141), bản VRI/CST4; trang PTS: tập 3, tr. 251",
+   "ref_en": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral MN 141), VRI/CST4 edition; PTS page: vol. 3, p. 251",
+   "en": "And what is right purpose? Purposes of renunciation, good will, and harmlessness. This is called right purpose.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā abhiniropanalakkhaṇo sammāsaṅkappo.",
+   "vi": "Chánh tư duy có đặc tính là hướng tâm đúng vào đối tượng.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right intention has the characteristic of rightly directing the mind onto its object.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là chi thứ hai của Thánh đạo tám chi. Câu kinh trên là lời ngài Sāriputta giảng cho các tỳ khưu."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The second factor of the noble eightfold path. The sutta line is spoken by the venerable Sāriputta to the mendicants."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammāsaṅkappo",
+      "sammāsaṅkappā, sammāsaṅkappāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammāsaṅkappaṃ",
+      "sammāsaṅkappe",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammāsaṅkappā, sammāsaṅkappena",
+      "sammāsaṅkappebhi, sammāsaṅkappehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammāsaṅkappassa, sammāsaṅkappāya",
+      "sammāsaṅkappānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammāsaṅkappato, sammāsaṅkappamhā, sammāsaṅkappasmā, sammāsaṅkappā",
+      "sammāsaṅkappato, sammāsaṅkappebhi, sammāsaṅkappehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammāsaṅkappassa",
+      "sammāsaṅkappāna, sammāsaṅkappānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammāsaṅkappamhi, sammāsaṅkappasmiṃ, sammāsaṅkappe",
+      "sammāsaṅkappesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammāsaṅkappa, sammāsaṅkappā",
+      "sammāsaṅkappā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammāsaṅkappo: cách 1, số ít, giống đực; “katamo” (thế nào) và “ayaṃ” (đây) đi theo.",
+    "en": "sammāsaṅkappo: nominative singular masculine; “katamo” (what) and “ayaṃ” (this) agree with it."
+   },
+   {
+    "vi": "sammāsaṅkappo: cách 1, số ít; “abhiniropana” là sự đặt tâm lên đối tượng, cũng là đặc tính của tầm (vitakka).",
+    "en": "sammāsaṅkappo: nominative singular; “abhiniropana” is placing the mind on its object, which is also the characteristic of vitakka."
+   }
+  ]
+ }
+}

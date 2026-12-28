@@ -1,0 +1,165 @@
+{
+ "id": "bojjhanga",
+ "lemma": "bojjhaṅga",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-16",
+ "ipa": "/bod͡ʒd͡ʒʰəŋgə/",
+ "hint_vi": "",
+ "syllables": "boj·jhaṅ·ga",
+ "pos": {
+  "vi": "danh từ, giống đực (cũng gặp giống trung)",
+  "en": "noun, masculine (also neuter)"
+ },
+ "meanings": [
+  {
+   "vi": "giác chi; yếu tố đưa đến giác ngộ.",
+   "en": "element of awakening; factor of enlightenment",
+   "src": "dpd",
+   "tag": "bojjhaṅga 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: bodhi + aṅga; từ ghép, “phần của sự giác ngộ”. bodhi (sự giác ngộ), aṅga (phần, chi).",
+  "en": "DPD: bodhi + aṅga; compound, “a factor of awakening”. bodhi (awakening), aṅga (part, factor)."
+ },
+ "related": [
+  {
+   "pali": "bodhi",
+   "vi": "sự giác ngộ",
+   "en": "awakening"
+  },
+  {
+   "pali": "sambojjhaṅga",
+   "vi": "giác chi",
+   "en": "factor of awakening"
+  },
+  {
+   "pali": "dhammavicaya",
+   "vi": "sự trạch pháp",
+   "en": "investigation of dhamma"
+  },
+  {
+   "pali": "passaddhi",
+   "vi": "sự an tịnh",
+   "en": "tranquillity"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Satta bojjhaṅgā bhāvitā bahulīkatā vijjāvimuttiṃ paripūrenti.",
+   "vi": "Bảy giác chi, khi được tu tập, được làm cho sung mãn, làm viên mãn minh và giải thoát.",
+   "ref_vi": "Majjhimanikāya, Ānāpānassatisutta (MN 118) (SuttaCentral: MN 118), bản VRI/CST4; trang PTS: tập 3, tr. 82",
+   "ref_en": "Majjhimanikāya, Ānāpānassatisutta (MN 118) (SuttaCentral MN 118), VRI/CST4 edition; PTS page: vol. 3, p. 82",
+   "en": "And the seven awakening factors, when developed and cultivated, fulfill knowledge and freedom.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Tattha bodhiyā bodhissa vā aṅgoti bojjhaṅgo.",
+   "vi": "Ở đây, là phần của sự giác ngộ, hoặc phần của người giác ngộ, nên gọi là giác chi.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 83",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 83",
+   "en": "Here, it is a factor of awakening, or of the one who awakens, so it is called bojjhaṅga.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "DPD ghi cả giống đực và giống trung; bảng dưới theo giống đực, biến cách như “dhamma”.",
+    "Bảy giác chi: niệm (sati), trạch pháp (dhammavicaya), tinh tấn (vīriya), hỷ (pīti), an tịnh (passaddhi), định (samādhi), xả (upekkhā)."
+   ],
+   "en": [
+    "DPD records both masculine and neuter; the table gives the masculine, declined like “dhamma”.",
+    "The seven: mindfulness (sati), investigation of dhamma (dhammavicaya), energy (vīriya), joy (pīti), tranquillity (passaddhi), concentration (samādhi), equanimity (upekkhā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "bojjhaṅgo",
+      "bojjhaṅgā, bojjhaṅgāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "bojjhaṅgaṃ",
+      "bojjhaṅge",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "bojjhaṅgā, bojjhaṅgena",
+      "bojjhaṅgebhi, bojjhaṅgehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "bojjhaṅgassa, bojjhaṅgāya",
+      "bojjhaṅgānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "bojjhaṅgato, bojjhaṅgamhā, bojjhaṅgasmā, bojjhaṅgā",
+      "bojjhaṅgato, bojjhaṅgebhi, bojjhaṅgehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "bojjhaṅgassa",
+      "bojjhaṅgāna, bojjhaṅgānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "bojjhaṅgamhi, bojjhaṅgasmiṃ, bojjhaṅge",
+      "bojjhaṅgesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "bojjhaṅga, bojjhaṅgā",
+      "bojjhaṅgā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "bojjhaṅgā: cách 1, số nhiều, giống đực; “satta” (bảy) không đổi dạng ở cách này.",
+    "en": "bojjhaṅgā: nominative plural masculine; “satta” (seven) keeps this form in the nominative."
+   },
+   {
+    "vi": "bojjhaṅgo: cách 1, số ít; “bodhiyā” (giống cái) chỉ sự giác ngộ, “bodhissa” (giống đực) chỉ người giác ngộ.",
+    "en": "bojjhaṅgo: nominative singular; “bodhiyā” (feminine) is awakening, “bodhissa” (masculine) is the one who awakens."
+   }
+  ]
+ }
+}

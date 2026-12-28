@@ -1,0 +1,172 @@
+{
+ "id": "sammakammanta",
+ "lemma": "sammākammanta",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-22",
+ "ipa": "/s̪əmmɑːkəmmən̪t̪ə/",
+ "hint_vi": "",
+ "syllables": "sam·mā·kam·man·ta",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh nghiệp; hành động chân chánh.",
+   "en": "correct behaviour; wholesome conduct",
+   "src": "dpd",
+   "tag": "sammākammanta 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh nghiệp.",
+   "en": "(adjective) with wholesome conduct; acting ethically",
+   "src": "dpd",
+   "tag": "sammākammanta 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + kammanta; từ ghép, “hành động đúng đắn”. sammā (đúng đắn, chân chánh), kammanta (việc làm, hành động).",
+  "en": "DPD: sammā + kammanta; compound, “right action”. sammā (rightly), kammanta (work, action)."
+ },
+ "related": [
+  {
+   "pali": "kammanta",
+   "vi": "việc làm; hành động",
+   "en": "work; action"
+  },
+  {
+   "pali": "micchākammanta",
+   "vi": "tà nghiệp",
+   "en": "wrong action"
+  },
+  {
+   "pali": "sīla",
+   "vi": "giới",
+   "en": "virtue"
+  },
+  {
+   "pali": "sammāājīva",
+   "vi": "chánh mạng",
+   "en": "right livelihood"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Pāṇātipātā veramaṇī, adinnādānā veramaṇī, kāmesumicchācārā veramaṇī, ayaṃ vuccatāvuso – ‘sammākammanto’.",
+   "vi": "Tránh xa sự sát sanh, tránh xa sự lấy của không cho, tránh xa sự tà hạnh trong các dục; này chư hiền, đây gọi là chánh nghiệp.",
+   "ref_vi": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral: MN 141), bản VRI/CST4; trang PTS: tập 3, tr. 251",
+   "ref_en": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral MN 141), VRI/CST4 edition; PTS page: vol. 3, p. 251",
+   "en": "Refraining from killing living creatures, stealing, and sexual misconduct. This is called right action.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā samuṭṭhāpanalakkhaṇo sammākammanto.",
+   "vi": "Chánh nghiệp có đặc tính là làm khởi lên một cách chân chánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right action has the characteristic of rightly giving rise to action.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là chi thứ tư của Thánh đạo tám chi; “kamma” trong “kammanta” nghĩa là việc làm."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The fourth factor of the noble eightfold path; “kamma” in “kammanta” means deed."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammākammanto",
+      "sammākammantā, sammākammantāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammākammantaṃ",
+      "sammākammante",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammākammantā, sammākammantena",
+      "sammākammantebhi, sammākammantehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammākammantassa, sammākammantāya",
+      "sammākammantānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammākammantato, sammākammantamhā, sammākammantasmā, sammākammantā",
+      "sammākammantato, sammākammantebhi, sammākammantehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammākammantassa",
+      "sammākammantāna, sammākammantānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammākammantamhi, sammākammantasmiṃ, sammākammante",
+      "sammākammantesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammākammanta, sammākammantā",
+      "sammākammantā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammākammanto: cách 1, số ít, giống đực; “pāṇātipātā” (khỏi sự sát sanh) là cách 5, đi với “veramaṇī”.",
+    "en": "sammākammanto: nominative singular masculine; “pāṇātipātā” (from killing) is ablative, with “veramaṇī” (refraining)."
+   },
+   {
+    "vi": "sammākammanto: cách 1, số ít; “samuṭṭhāpana” là sự làm cho khởi lên.",
+    "en": "sammākammanto: nominative singular; “samuṭṭhāpana” is giving rise to something."
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "bodhipakkhiya",
+ "lemma": "bodhipakkhiya",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-01-26",
+ "ipa": "/boːd̪ʰɪpəkkʰɪjə/",
+ "hint_vi": "",
+ "syllables": "bo·dhi·pak·khi·ya",
+ "pos": {
+  "vi": "tính từ",
+  "en": "adjective"
+ },
+ "meanings": [
+  {
+   "vi": "thuộc về phía giác ngộ; đưa đến giác ngộ; (pháp) trợ đạo.",
+   "en": "related to awakening; leading to enlightenment",
+   "src": "dpd",
+   "tag": "bodhipakkhiya",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: bodhi + pakkha + iya; nghĩa đen “ở về phía giác ngộ”. bodhi (sự giác ngộ), pakkha (phía, bên), hậu tố iya.",
+  "en": "DPD: bodhi + pakkha + iya; literally “on the side of awakening”. bodhi (awakening), pakkha (side), suffix iya."
+ },
+ "related": [
+  {
+   "pali": "bodhi",
+   "vi": "sự giác ngộ",
+   "en": "awakening"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "bojjhaṅga",
+   "vi": "giác chi",
+   "en": "factor of awakening"
+  },
+  {
+   "pali": "magga",
+   "vi": "con đường",
+   "en": "path"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Evameva kho, bhikkhave, ye keci bodhipakkhiyā dhammā, paññindriyaṃ tesaṃ aggamakkhāyati, yadidaṃ – bodhāya.",
+   "vi": "Cũng vậy, này các tỳ khưu, trong tất cả các pháp thuộc về phía giác ngộ, tuệ quyền được gọi là đứng đầu, nghĩa là để đi đến giác ngộ.",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta, Sālasutta (SN 48.51) (SuttaCentral: SN 48.51), bản VRI/CST4; trang PTS: tập 5, tr. 227",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta, Sālasutta (SN 48.51) (SuttaCentral SN 48.51), VRI/CST4 edition; PTS page: vol. 5, p. 227",
+   "en": "In the same way, the faculty of wisdom is said to be the best of the qualities on the side of awakening; that is, for becoming awakened.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Bodhipakkhiyānaṃ dhammānanti catusaccabodhisaṅkhātassa maggañāṇassa pakkhe bhavānaṃ dhammānaṃ.",
+   "vi": "“Bodhipakkhiyānaṃ dhammānaṃ”: của các pháp ở về phía đạo trí, tức là sự giác ngộ bốn sự thật.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Jhānavibhaṅga, bản VRI/CST4; trang PTS: tr. 346–347",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Jhānavibhaṅga, VRI/CST4 edition; PTS page: pp. 346–347",
+   "en": "“Bodhipakkhiyānaṃ dhammānaṃ”: of the states found on the side of path knowledge, which is called awakening to the four truths.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Tính từ gốc -a, đổi giống và số theo danh từ đi cùng; bảng dưới là giống đực, dạng hay gặp nhất: “bodhipakkhiyā dhammā”. DPD xếp biến cách như “samannāgata”.",
+    "Chú giải kể ba mươi bảy pháp: bốn niệm xứ, bốn chánh cần, bốn như ý túc, năm quyền, năm lực, bảy giác chi và Thánh đạo tám chi. Trong câu kinh trên, tên gọi này chỉ năm quyền."
+   ],
+   "en": [
+    "Adjective with an a-stem, following the gender and number of its noun; the table gives the masculine, the form most often met: “bodhipakkhiyā dhammā”. DPD declines it like “samannāgata”.",
+    "The commentaries count thirty-seven: four establishments of mindfulness, four right efforts, four bases of power, five faculties, five powers, seven factors of awakening and the noble eightfold path. In the sutta above the name refers to the five faculties."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực (tính từ), biến cách như “samannāgata”",
+    "en": "Masculine (adjective), declined like “samannāgata”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "bodhipakkhiyo",
+      "bodhipakkhiyā, bodhipakkhiyāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "bodhipakkhiyaṃ",
+      "bodhipakkhiye",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "bodhipakkhiyā, bodhipakkhiyena",
+      "bodhipakkhiyebhi, bodhipakkhiyehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "bodhipakkhiyassa, bodhipakkhiyāya",
+      "bodhipakkhiyāna, bodhipakkhiyānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "bodhipakkhiyato, bodhipakkhiyamhā, bodhipakkhiyasmā, bodhipakkhiyā",
+      "bodhipakkhiyebhi, bodhipakkhiyehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "bodhipakkhiyassa",
+      "bodhipakkhiyāna, bodhipakkhiyānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "bodhipakkhiyamhi, bodhipakkhiyasmiṃ, bodhipakkhiye",
+      "bodhipakkhiyesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "bodhipakkhiya, bodhipakkhiyā",
+      "bodhipakkhiyā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "bodhipakkhiyā: cách 1, số nhiều, giống đực, đi theo “dhammā” (các pháp).",
+    "en": "bodhipakkhiyā: nominative plural masculine, agreeing with “dhammā” (qualities)."
+   },
+   {
+    "vi": "bodhipakkhiyānaṃ: cách 6, số nhiều, đi theo “dhammānaṃ”; “pakkhe” (ở phía) là cách 7 của “pakkha”.",
+    "en": "bodhipakkhiyānaṃ: genitive plural, agreeing with “dhammānaṃ”; “pakkhe” (on the side) is the locative of “pakkha”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "dhammanupassana",
+ "lemma": "dhammānupassanā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-01-31",
+ "ipa": "/d̪ʰəmmɑːn̪upəs̪s̪ən̪ɑː/",
+ "hint_vi": "",
+ "syllables": "dham·mā·nu·pas·sa·nā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "quán pháp; sự quan sát các pháp.",
+   "en": "following mental phenomena; contemplating mental objects",
+   "src": "dpd",
+   "tag": "dhammānupassanā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: dhamma + anupassanā; từ ghép, “sự quan sát các pháp”. dhamma (các pháp), anupassanā (sự nhìn theo, quan sát).",
+  "en": "DPD: dhamma + anupassanā; compound, “observation of mental objects”. dhamma (mental objects), anupassanā (looking along, observing)."
+ },
+ "related": [
+  {
+   "pali": "dhamma",
+   "vi": "pháp",
+   "en": "mental object; teaching"
+  },
+  {
+   "pali": "anupassanā",
+   "vi": "sự quán, sự quan sát",
+   "en": "contemplation"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "anatta",
+   "vi": "vô ngã",
+   "en": "not-self"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Ayaṃ dhammesu dhammānupassanā’ti me, bhikkhave, pubbe ananussutesu dhammesu cakkhuṃ udapādi …",
+   "vi": "‘Đây là sự quán pháp trong các pháp’: này các tỳ khưu, đối với những pháp trước đây chưa từng được nghe, mắt đã sanh nơi Ta …",
+   "ref_vi": "Saṃyuttanikāya, Satipaṭṭhānasaṃyutta, Ananussutasutta (SN 47.31) (SuttaCentral: SN 47.31), bản VRI/CST4; trang PTS: tập 5, tr. 179",
+   "ref_en": "Saṃyuttanikāya, Satipaṭṭhānasaṃyutta, Ananussutasutta (SN 47.31) (SuttaCentral SN 47.31), VRI/CST4 edition; PTS page: vol. 5, p. 179",
+   "en": "‘This is the observation of an aspect of principles.’ …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Dhammesu ‘attā’ti vipallāsappahānā dhammapariggāhikā sati maggena samijjhatīti dhammānupassanā nāma.",
+   "vi": "Niệm nắm bắt các pháp, nhờ đoạn trừ sự điên đảo cho các pháp là tự ngã, được thành tựu bằng đạo, nên gọi là quán pháp.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Satipaṭṭhānavibhaṅga, bản VRI/CST4; trang PTS: tr. 286–287",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Satipaṭṭhānavibhaṅga, VRI/CST4 edition; PTS page: pp. 286–287",
+   "en": "The mindfulness that lays hold of mental objects succeeds by means of the path, through abandoning the distortion that sees them as self; so it is called contemplation of mental objects.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là niệm xứ thứ tư. Kinh Đại Niệm Xứ (DN 22) nêu năm nhóm pháp để quán: năm triền cái, năm thủ uẩn, sáu xứ, bảy giác chi và bốn Thánh đế."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The fourth establishment of mindfulness. DN 22 lists five groups to contemplate: the five hindrances, the five clinging aggregates, the six sense fields, the seven factors of awakening and the four noble truths."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "dhammānupassanā",
+      "dhammānupassanā, dhammānupassanāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "dhammānupassanaṃ",
+      "dhammānupassanā, dhammānupassanāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "dhammānupassanā, dhammānupassanāya",
+      "dhammānupassanābhi, dhammānupassanāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "dhammānupassanāya",
+      "dhammānupassanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "dhammānupassanato, dhammānupassanāto, dhammānupassanāya",
+      "dhammānupassanābhi, dhammānupassanāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "dhammānupassanāya",
+      "dhammānupassanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "dhammānupassanāya, dhammānupassanāyaṃ",
+      "dhammānupassanāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "dhammānupassana, dhammānupassane",
+      "dhammānupassanā, dhammānupassanāyo, dhammānupassane",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "dhammānupassanā: cách 1, số ít, giống cái; “dhammesu” là cách 7, “trong các pháp”.",
+    "en": "dhammānupassanā: nominative singular feminine; “dhammesu” is locative, “in the mental objects”."
+   },
+   {
+    "vi": "vipallāsappahānā: cách 5, số ít, “do đoạn trừ sự điên đảo”; “sati” (niệm) là chủ ngữ của “samijjhati” (thành tựu).",
+    "en": "vipallāsappahānā: ablative singular, “through abandoning the distortion”; “sati” (mindfulness) is the subject of “samijjhati” (succeeds)."
+   }
+  ]
+ }
+}

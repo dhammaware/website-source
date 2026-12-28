@@ -1,0 +1,165 @@
+{
+ "id": "santutthi",
+ "lemma": "santuṭṭhi",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-03-03",
+ "ipa": "/s̪ən̪t̪uʈʈʰɪ/",
+ "hint_vi": "",
+ "syllables": "san·tuṭ·ṭhi",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự biết đủ; tri túc; sự hài lòng với những gì mình có.",
+   "en": "satisfaction; contentment",
+   "src": "dpd",
+   "tag": "santuṭṭhi",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + √tus + ti. Tiền tố saṃ, căn từ √tus (vui lòng, hài lòng), hậu tố ti; từ động từ santussati.",
+  "en": "DPD: saṃ + √tus + ti. Prefix saṃ, root √tus (to be pleased), suffix ti; from the verb santussati."
+ },
+ "related": [
+  {
+   "pali": "santuṭṭha",
+   "vi": "biết đủ",
+   "en": "content"
+  },
+  {
+   "pali": "appicchatā",
+   "vi": "sự ít muốn",
+   "en": "fewness of wishes"
+  },
+  {
+   "pali": "santosa",
+   "vi": "sự hài lòng",
+   "en": "contentment"
+  },
+  {
+   "pali": "asantuṭṭhi",
+   "vi": "sự không biết đủ",
+   "en": "discontent"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Tañhi tassa, bhikkhave, bhikkhuno dīgharattaṃ appicchatāya santuṭṭhiyā sallekhāya subharatāya vīriyārambhāya saṃvattissati.",
+   "vi": "Này các tỳ khưu, vì điều ấy sẽ đưa vị tỳ khưu đó, trong một thời gian dài, đến ít muốn, biết đủ, sống giản dị, dễ nuôi và tinh tấn.",
+   "ref_vi": "Majjhimanikāya, Dhammadāyādasutta (MN 3) (SuttaCentral: MN 3), bản VRI/CST4; trang PTS: tập 1, tr. 13",
+   "ref_en": "Majjhimanikāya, Dhammadāyādasutta (MN 3) (SuttaCentral MN 3), VRI/CST4 edition; PTS page: vol. 1, p. 13",
+   "en": "Because for a long time that will conduce to that mendicant being of few wishes, content, self-effacing, unburdensome, and energetic.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Santuṭṭhīti catupaccayasantoso.",
+   "vi": "“Santuṭṭhi” (biết đủ): sự hài lòng với bốn vật dụng.",
+   "ref_vi": "Dhammapada-aṭṭhakathā, Sambahulabhikkhuvatthu, bản VRI/CST4; trang PTS: tập 4, tr. 111",
+   "ref_en": "Dhammapada-aṭṭhakathā, Sambahulabhikkhuvatthu, VRI/CST4 edition; PTS page: vol. 4, p. 111",
+   "en": "“Santuṭṭhi” (contentment): being content with the four requisites.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Bốn vật dụng của người xuất gia: y phục, vật thực, chỗ ở và thuốc men."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The four requisites of one gone forth: robes, almsfood, lodging and medicine."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "santuṭṭhi",
+      "santuṭṭhiyo, santuṭṭhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "santuṭṭhiṃ",
+      "santuṭṭhiyo, santuṭṭhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "santuṭṭhiyā",
+      "santuṭṭhibhi, santuṭṭhībhi, santuṭṭhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "santuṭṭhiyā",
+      "santuṭṭhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "santuṭṭhito, santuṭṭhiyā",
+      "santuṭṭhibhi, santuṭṭhībhi, santuṭṭhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "santuṭṭhiyā",
+      "santuṭṭhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "santuṭṭhiyaṃ, santuṭṭhiyā",
+      "santuṭṭhisu, santuṭṭhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "santuṭṭhi",
+      "santuṭṭhiyo, santuṭṭhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "santuṭṭhiyā: cách 4, số ít, giống cái, “đến sự biết đủ”, đi với “saṃvattissati” (sẽ đưa đến).",
+    "en": "santuṭṭhiyā: dative singular feminine, “to contentment”, with “saṃvattissati” (will conduce)."
+   },
+   {
+    "vi": "santuṭṭhi: cách 1, số ít (viết “santuṭṭhīti” khi đi với “ti”); “santosa” là danh từ cùng gốc.",
+    "en": "santuṭṭhi: nominative singular (written “santuṭṭhīti” before “ti”); “santosa” is a noun from the same root."
+   }
+  ]
+ }
+}

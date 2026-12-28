@@ -1,0 +1,186 @@
+{
+ "id": "ayatana",
+ "lemma": "āyatana",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-03-04",
+ "ipa": "/ɑːjət̪ən̪ə/",
+ "hint_vi": "",
+ "syllables": "ā·ya·ta·na",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "xứ; căn bên trong (mắt, tai, mũi, lưỡi, thân, ý).",
+   "en": "sense base; internal sense organ",
+   "src": "dpd",
+   "tag": "āyatana 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "cảnh bên ngoài; đối tượng của các căn.",
+   "en": "external sense field; sense range",
+   "src": "dpd",
+   "tag": "āyatana 2",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "cõi; lãnh vực.",
+   "en": "realm; sphere; dimension",
+   "src": "dpd",
+   "tag": "āyatana 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "chỗ dựa; nền tảng; cơ hội.",
+   "en": "support; basis; grounds; opportunity",
+   "src": "dpd",
+   "tag": "āyatana 4",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: ā + √yat + ana; nghĩa đen “sự vươn ra”. Tiền tố ā, căn từ √yat (vươn, gắng), hậu tố ana.",
+  "en": "DPD: ā + √yat + ana; literally “stretching out”. Prefix ā, root √yat (to stretch, to strive), suffix ana."
+ },
+ "related": [
+  {
+   "pali": "saḷāyatana",
+   "vi": "sáu xứ",
+   "en": "six sense fields"
+  },
+  {
+   "pali": "cakkhāyatana",
+   "vi": "nhãn xứ",
+   "en": "sense field of the eye"
+  },
+  {
+   "pali": "phassa",
+   "vi": "xúc",
+   "en": "contact"
+  },
+  {
+   "pali": "ākāsānañcāyatana",
+   "vi": "không vô biên xứ",
+   "en": "dimension of infinite space"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Cha ajjhattikāni āyatanāni veditabbāni, cha bāhirāni āyatanāni veditabbāni …",
+   "vi": "Cần được hiểu rõ sáu nội xứ, cần được hiểu rõ sáu ngoại xứ …",
+   "ref_vi": "Majjhimanikāya, Chachakkasutta (MN 148) (SuttaCentral: MN 148), bản VRI/CST4; trang PTS: tập 3, tr. 280",
+   "ref_en": "Majjhimanikāya, Chachakkasutta (MN 148) (SuttaCentral MN 148), VRI/CST4 edition; PTS page: vol. 3, p. 280",
+   "en": "The six interior sense fields should be understood. The six exterior sense fields should be understood. …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Avisesato pana āyatanato, āyānaṃ tananato, āyatassa ca nayanato āyatananti veditabbaṃ.",
+   "vi": "Nói chung, nên hiểu gọi là xứ vì nỗ lực, vì trải rộng những gì sanh đến, và vì dẫn dắt cái kéo dài.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, bản VRI/CST4; trang PTS: tr. 45",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, VRI/CST4 edition; PTS page: p. 45",
+   "en": "In general it should be understood as a sense field because it exerts itself, because it spreads what arises, and because it leads on what is drawn out.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a; theo nghĩa căn và cảnh, DPD xếp biến cách như “sukhadukkha”.",
+    "Trong mười hai chi duyên khởi, chi thứ năm là “saḷāyatana” (sáu xứ), sau danh sắc (nāmarūpa) và trước xúc (phassa)."
+   ],
+   "en": [
+    "Neuter a-stem noun; in the sense of sense organ and object, DPD declines it like “sukhadukkha”.",
+    "Among the twelve links of dependent origination the fifth is “saḷāyatana” (six sense fields), after name and form (nāmarūpa) and before contact (phassa)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “sukhadukkha”",
+    "en": "Neuter, declined like “sukhadukkha”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "āyatanaṃ, āyatane",
+      "āyatanā, āyatanāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "āyatanaṃ",
+      "āyatanāni, āyatane",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "āyatanena",
+      "āyatanebhi, āyatanehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "āyatanassa, āyatanāya",
+      "āyatanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "āyatanato, āyatanamhā, āyatanasmā, āyatanā",
+      "āyatanebhi, āyatanehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "āyatanassa",
+      "āyatanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "āyatanamhi, āyatanasmiṃ, āyatane",
+      "āyatanesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "āyatana, āyatanaṃ, āyatanā, āyatane",
+      "āyatanā, āyatanāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "āyatanāni: cách 1, số nhiều, giống trung; “ajjhattikāni” (bên trong), “bāhirāni” (bên ngoài) là tính từ đi theo.",
+    "en": "āyatanāni: nominative plural neuter; “ajjhattikāni” (interior) and “bāhirāni” (exterior) are adjectives agreeing with it."
+   },
+   {
+    "vi": "āyatanaṃ: cách 1, số ít (viết “āyatananti” khi đi với “ti”); “āyatanato” là cách 5, “vì nỗ lực”.",
+    "en": "āyatanaṃ: nominative singular (written “āyatananti” before “ti”); “āyatanato” is ablative, “because of exertion”."
+   }
+  ]
+ }
+}

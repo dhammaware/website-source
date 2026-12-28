@@ -1,0 +1,165 @@
+{
+ "id": "yonisomanasikara",
+ "lemma": "yonisomanasikāra",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-28",
+ "ipa": "/joːn̪ɪs̪oːmən̪əs̪ɪkɑːɾə/",
+ "hint_vi": "",
+ "syllables": "yo·ni·so·ma·na·si·kā·ra",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "như lý tác ý; sự tác ý khéo léo, đúng đường lối.",
+   "en": "paying proper attention; applying attention in the right way",
+   "src": "dpd",
+   "tag": "yonisomanasikāra",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: yoniso + manasikāra; nghĩa đen “để tâm từ tận gốc”. yoniso (từ gốc, một cách khéo léo), manasikāra (sự tác ý).",
+  "en": "DPD: yoniso + manasikāra; literally “making the source in mind”. yoniso (from the source, wisely), manasikāra (attention)."
+ },
+ "related": [
+  {
+   "pali": "manasikāra",
+   "vi": "sự tác ý",
+   "en": "attention"
+  },
+  {
+   "pali": "yoniso",
+   "vi": "một cách khéo léo, từ gốc",
+   "en": "wisely, from the source"
+  },
+  {
+   "pali": "ayonisomanasikāra",
+   "vi": "sự tác ý không khéo",
+   "en": "unwise attention"
+  },
+  {
+   "pali": "sammādiṭṭhi",
+   "vi": "chánh kiến",
+   "en": "right view"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Cattāri sotāpattiyaṅgāni – sappurisasaṃsevo, saddhammassavanaṃ, yonisomanasikāro, dhammānudhammappaṭipatti.",
+   "vi": "Bốn yếu tố đưa đến quả Dự lưu: thân cận bậc chân nhân, lắng nghe Chánh pháp, như lý tác ý, thực hành đúng pháp và thuận theo pháp.",
+   "ref_vi": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral: DN 33), bản VRI/CST4; trang PTS: tập 3, tr. 227",
+   "ref_en": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral DN 33), VRI/CST4 edition; PTS page: vol. 3, p. 227",
+   "en": "Four factors for stream-entry: associating with true persons, listening to the true teaching, rational application of mind, and practicing in line with the teaching.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Yonisomanasikārāti upāyamanasikārā pathamanasikārā.",
+   "vi": "“Yonisomanasikārā”: do tác ý đúng phương cách, do tác ý đúng đường lối.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāpadānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 459",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāpadānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 459",
+   "en": "“Yonisomanasikārā”: through attention by the right means, through attention along the right path.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Cũng gặp viết rời thành hai chữ “yoniso manasikāro”."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "Also written as two words, “yoniso manasikāro”."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "yonisomanasikāro",
+      "yonisomanasikārā, yonisomanasikārāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "yonisomanasikāraṃ",
+      "yonisomanasikāre",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "yonisomanasikārā, yonisomanasikārena",
+      "yonisomanasikārebhi, yonisomanasikārehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "yonisomanasikārassa, yonisomanasikārāya",
+      "yonisomanasikārānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "yonisomanasikārato, yonisomanasikāramhā, yonisomanasikārasmā, yonisomanasikārā",
+      "yonisomanasikārato, yonisomanasikārebhi, yonisomanasikārehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "yonisomanasikārassa",
+      "yonisomanasikārāna, yonisomanasikārānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "yonisomanasikāramhi, yonisomanasikārasmiṃ, yonisomanasikāre",
+      "yonisomanasikāresu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "yonisomanasikāra, yonisomanasikārā",
+      "yonisomanasikārā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "yonisomanasikāro: cách 1, số ít, giống đực, một trong bốn điều được kể.",
+    "en": "yonisomanasikāro: nominative singular masculine, one of the four items listed."
+   },
+   {
+    "vi": "yonisomanasikārā: cách 5, số ít, “do như lý tác ý”; upāya là phương cách, patha là đường lối.",
+    "en": "yonisomanasikārā: ablative singular, “through wise attention”; upāya is means, patha is path."
+   }
+  ]
+ }
+}

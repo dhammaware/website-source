@@ -1,0 +1,165 @@
+{
+ "id": "iddhipada",
+ "lemma": "iddhipāda",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-10",
+ "ipa": "/ɪd̪d̪ʰɪpɑːd̪ə/",
+ "hint_vi": "",
+ "syllables": "id·dhi·pā·da",
+ "pos": {
+  "vi": "danh từ, giống đực (cũng gặp giống trung)",
+  "en": "noun, masculine (also neuter)"
+ },
+ "meanings": [
+  {
+   "vi": "như ý túc; nền tảng của thần thông; nền tảng của sự thành tựu.",
+   "en": "basis for success; road to power; basis for spiritual power",
+   "src": "dpd",
+   "tag": "iddhipāda 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: iddhi + pāda; từ ghép, “nền tảng cho iddhi”. iddhi (thần thông, sự thành tựu), pāda (chân, nền tảng).",
+  "en": "DPD: iddhi + pāda; compound, “basis for iddhi”. iddhi (psychic power, success), pāda (foot, basis)."
+ },
+ "related": [
+  {
+   "pali": "iddhi",
+   "vi": "thần thông; sự thành tựu",
+   "en": "psychic power; success"
+  },
+  {
+   "pali": "chanda",
+   "vi": "ước muốn",
+   "en": "desire to act"
+  },
+  {
+   "pali": "vīmaṃsā",
+   "vi": "sự thẩm sát",
+   "en": "inquiry"
+  },
+  {
+   "pali": "sammappadhāna",
+   "vi": "chánh cần",
+   "en": "right effort"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Puna caparaṃ, udāyi, akkhātā mayā sāvakānaṃ paṭipadā, yathāpaṭipannā me sāvakā cattāro iddhipāde bhāventi.",
+   "vi": "Lại nữa, này Udāyi, Ta đã giảng cho các đệ tử đường thực hành, và các đệ tử của Ta, thực hành theo đó, tu tập bốn như ý túc.",
+   "ref_vi": "Majjhimanikāya, Mahāsakuludāyisutta (MN 77) (SuttaCentral: MN 77), bản VRI/CST4; trang PTS: tập 2, tr. 11",
+   "ref_en": "Majjhimanikāya, Mahāsakuludāyisutta (MN 77) (SuttaCentral MN 77), VRI/CST4 edition; PTS page: vol. 2, p. 11",
+   "en": "Furthermore, I have explained to my disciples a practice that they use to develop the four bases of psychic power.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Iddhipādāti ettha ijjhanaṭṭhena iddhi, patiṭṭhānaṭṭhena pādāti veditabbā.",
+   "vi": "Trong chữ “iddhipādā”, nên hiểu: iddhi theo nghĩa thành tựu, pāda theo nghĩa chỗ đứng vững.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Janavasabhasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 641",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Janavasabhasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 641",
+   "en": "In “iddhipādā”, iddhi should be understood in the sense of succeeding, and pāda in the sense of a footing.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "DPD ghi cả giống đực và giống trung; bảng dưới theo giống đực, biến cách như “dhamma”.",
+    "Bốn như ý túc là định dựa trên ước muốn (chanda), tinh tấn (vīriya), tâm (citta) và sự thẩm sát (vīmaṃsā)."
+   ],
+   "en": [
+    "DPD records both masculine and neuter; the table gives the masculine, declined like “dhamma”.",
+    "The four are concentration based on desire to act (chanda), energy (vīriya), mind (citta) and inquiry (vīmaṃsā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "iddhipādo",
+      "iddhipādā, iddhipādāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "iddhipādaṃ",
+      "iddhipāde",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "iddhipādā, iddhipādena",
+      "iddhipādebhi, iddhipādehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "iddhipādassa, iddhipādāya",
+      "iddhipādānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "iddhipādato, iddhipādamhā, iddhipādasmā, iddhipādā",
+      "iddhipādato, iddhipādebhi, iddhipādehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "iddhipādassa",
+      "iddhipādāna, iddhipādānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "iddhipādamhi, iddhipādasmiṃ, iddhipāde",
+      "iddhipādesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "iddhipāda, iddhipādā",
+      "iddhipādā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "iddhipāde: cách 2, số nhiều, giống đực, bổ nghĩa cho “bhāventi” (tu tập).",
+    "en": "iddhipāde: accusative plural masculine, object of “bhāventi” (they develop)."
+   },
+   {
+    "vi": "iddhipādā: cách 1, số nhiều; “patiṭṭhānaṭṭhena” là cách 3, “theo nghĩa chỗ đứng vững”.",
+    "en": "iddhipādā: nominative plural; “patiṭṭhānaṭṭhena” is instrumental, “in the sense of a footing”."
+   }
+  ]
+ }
+}

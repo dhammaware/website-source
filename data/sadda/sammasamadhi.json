@@ -1,0 +1,172 @@
+{
+ "id": "sammasamadhi",
+ "lemma": "sammāsamādhi",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-26",
+ "ipa": "/s̪əmmɑːs̪əmɑːd̪ʰɪ/",
+ "hint_vi": "",
+ "syllables": "sam·mā·sa·mā·dhi",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh định; sự định tâm chân chánh.",
+   "en": "perfect stability of mind; correct meditative composure",
+   "src": "dpd",
+   "tag": "sammāsamādhi 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh định.",
+   "en": "(adjective) having perfect stability of mind",
+   "src": "dpd",
+   "tag": "sammāsamādhi 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + samādhi; từ ghép, “định đúng đắn”. sammā (đúng đắn, chân chánh), samādhi (định).",
+  "en": "DPD: sammā + samādhi; compound, “right concentration”. sammā (rightly), samādhi (concentration)."
+ },
+ "related": [
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "jhāna",
+   "vi": "thiền",
+   "en": "jhāna"
+  },
+  {
+   "pali": "ekaggatā",
+   "vi": "sự nhất tâm",
+   "en": "one-pointedness"
+  },
+  {
+   "pali": "micchāsamādhi",
+   "vi": "tà định",
+   "en": "wrong concentration"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yā kho, bhikkhave, imehi sattahaṅgehi cittassa ekaggatā parikkhatā – ayaṃ vuccati, bhikkhave, ariyo sammāsamādhi saupaniso itipi, saparikkhāro itipi.",
+   "vi": "Này các tỳ khưu, sự nhất tâm được bảy chi này trợ giúp, này các tỳ khưu, gọi là Thánh chánh định, có nhân duyên và có các pháp trợ giúp.",
+   "ref_vi": "Majjhimanikāya, Mahācattārīsakasutta (MN 117) (SuttaCentral: MN 117), bản VRI/CST4; trang PTS: tập 3, tr. 71",
+   "ref_en": "Majjhimanikāya, Mahācattārīsakasutta (MN 117) (SuttaCentral MN 117), VRI/CST4 edition; PTS page: vol. 3, p. 71",
+   "en": "Unification of mind with these seven factors as prerequisites is called noble right immersion ‘with its vital conditions’ and also ‘with its prerequisites’.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā samādhānalakkhaṇo sammāsamādhi.",
+   "vi": "Chánh định có đặc tính là đặt tâm vững vàng một cách chân chánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right concentration has the characteristic of rightly settling the mind.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -i, biến cách như “gahapati” (DPD).",
+    "Là chi thứ tám của Thánh đạo tám chi; kinh giải thích bằng bốn tầng thiền (jhāna). Bảy chi trợ giúp là từ chánh kiến đến chánh niệm."
+   ],
+   "en": [
+    "Masculine i-stem noun, declined like “gahapati” (DPD).",
+    "The eighth factor of the noble eightfold path; the suttas explain it by the four jhānas. The seven supporting factors run from right view to right mindfulness."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “gahapati”",
+    "en": "Masculine, declined like “gahapati”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammāsamādhi",
+      "sammāsamādhayo, sammāsamādhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammāsamādhiṃ",
+      "sammāsamādhayo, sammāsamādhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammāsamādhinā",
+      "sammāsamādhibhi, sammāsamādhībhi, sammāsamādhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammāsamādhino, sammāsamādhissa",
+      "sammāsamādhinaṃ, sammāsamādhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammāsamādhito, sammāsamādhinā, sammāsamādhimhā, sammāsamādhismā",
+      "sammāsamādhibhi, sammāsamādhībhi, sammāsamādhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammāsamādhino, sammāsamādhissa",
+      "sammāsamādhinaṃ, sammāsamādhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammāsamādhimhi, sammāsamādhismiṃ",
+      "sammāsamādhisu, sammāsamādhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammāsamādhi, sammāsamādhe",
+      "sammāsamādhayo, sammāsamādhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammāsamādhi: cách 1, số ít, giống đực; “ariyo”, “saupaniso”, “saparikkhāro” là tính từ đi theo.",
+    "en": "sammāsamādhi: nominative singular masculine; “ariyo”, “saupaniso” and “saparikkhāro” are adjectives agreeing with it."
+   },
+   {
+    "vi": "sammāsamādhi: cách 1, số ít; “samādhāna” (sự đặt vững) cùng gốc với samādhi.",
+    "en": "sammāsamādhi: nominative singular; “samādhāna” (settling firmly) is from the same root as samādhi."
+   }
+  ]
+ }
+}

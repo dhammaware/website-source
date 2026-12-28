@@ -1,0 +1,165 @@
+{
+ "id": "pahana",
+ "lemma": "pahāna",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-06",
+ "ipa": "/pəɦɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "pa·hā·na",
+ "pos": {
+  "vi": "danh từ, giống trung",
+  "en": "noun, neuter"
+ },
+ "meanings": [
+  {
+   "vi": "sự đoạn trừ; sự từ bỏ, buông bỏ.",
+   "en": "giving up; letting go; removing; abandoning",
+   "src": "dpd",
+   "tag": "pahāna",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: pa + √hā + ana; nghĩa đen “sự từ bỏ hẳn”. Tiền tố pa, căn từ √hā (bỏ), hậu tố ana; từ động từ pajahati.",
+  "en": "DPD: pa + √hā + ana; literally “actively abandoning”. Prefix pa, root √hā (to abandon), suffix ana; from the verb pajahati."
+ },
+ "related": [
+  {
+   "pali": "pajahati",
+   "vi": "từ bỏ, đoạn trừ",
+   "en": "abandons"
+  },
+  {
+   "pali": "padhāna",
+   "vi": "sự nỗ lực",
+   "en": "striving"
+  },
+  {
+   "pali": "nirodha",
+   "vi": "sự diệt",
+   "en": "cessation"
+  },
+  {
+   "pali": "paṭinissagga",
+   "vi": "sự buông bỏ",
+   "en": "relinquishment"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Āsavānañhi, aggivessana, pahānā asammūḷho hoti.",
+   "vi": "Này Aggivessana, chính do đoạn trừ các lậu hoặc mà người ta không còn si mê.",
+   "ref_vi": "Majjhimanikāya, Mahāsaccakasutta (MN 36) (SuttaCentral: MN 36), bản VRI/CST4; trang PTS: tập 1, tr. 250",
+   "ref_en": "Majjhimanikāya, Mahāsaccakasutta (MN 36) (SuttaCentral MN 36), VRI/CST4 edition; PTS page: vol. 1, p. 250",
+   "en": "For it’s giving up the defilements that makes you not deluded.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Pahānapadhānanti kāmavitakkādayo pajahantassa uppannavīriyaṃ.",
+   "vi": "“Pahānapadhāna” (nỗ lực đoạn trừ): sự tinh tấn sanh khởi nơi người đang từ bỏ dục tầm và các tầm bất thiện khác.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1019",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1019",
+   "en": "“Pahānapadhāna” (the striving of abandoning): the energy arisen in one who is abandoning thoughts of sensual desire and the rest.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Là nỗ lực thứ hai trong bốn nỗ lực: không dung chứa, từ bỏ điều bất thiện đã sanh."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The second of the four strivings: not tolerating, but giving up, unwholesome states that have arisen."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "pahānaṃ",
+      "pahānā, pahānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "pahānaṃ",
+      "pahānāni, pahāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "pahānā, pahānena",
+      "pahānebhi, pahānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "pahānassa, pahānāya",
+      "pahānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "pahānato, pahānamhā, pahānasmā, pahānā",
+      "pahānebhi, pahānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "pahānassa",
+      "pahānāna, pahānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "pahānamhi, pahānasmiṃ, pahāne",
+      "pahānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "pahāna, pahānaṃ, pahānā",
+      "pahānā, pahānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "pahānā: cách 5, số ít, giống trung, chỉ nguyên do; “āsavānaṃ” (của các lậu hoặc) là cách 6.",
+    "en": "pahānā: ablative singular neuter, giving the cause; “āsavānaṃ” (of the defilements) is genitive."
+   },
+   {
+    "vi": "pahāna đứng đầu từ ghép “pahānapadhāna”; “pajahantassa” (của người đang từ bỏ) là phân từ cùng gốc.",
+    "en": "pahāna is the first part of the compound “pahānapadhāna”; “pajahantassa” (of one abandoning) is a participle of the same verb."
+   }
+  ]
+ }
+}
