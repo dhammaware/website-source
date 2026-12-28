@@ -21,6 +21,9 @@ SETS = [
 ]
 TIP_VI = "Trang Mục lục liệt kê các bài kinh có bản Pāli và bản dịch Hòa thượng Thích Minh Châu, đã được máy ghép đoạn. Bản ghép bằng máy nên còn sai sót; mỗi bài ghi rõ đoạn nào đã rà và đoạn nào còn cần xem. Bấm một bộ để mở."
 TIP_EN = "The index lists the discourses that have a Pāli text and Venerable Thích Minh Châu's Vietnamese translation, aligned by paragraph by machine. Because the alignment is done by machine it may contain errors; each discourse shows which paragraphs have been reviewed and which still need a look. Choose a collection to open it."
+# Phạm vi của DhammaPāṭha (Sư giao 28/12/2026): chỉ Kinh tạng, bản dịch Hòa thượng Thích Minh Châu; Tam tạng đọc ở trang Tipiṭaka.
+SCOPE_VI = 'DhammaPāṭha chỉ rà soát Kinh tạng, bản dịch của Hòa thượng Thích Minh Châu. Tam tạng Pāli có ở <a href="https://tipitaka.dhammaware.org/vi/">Tàng kinh các Trưởng lão bộ</a>.'
+SCOPE_EN = 'DhammaPāṭha reviews only the Sutta Piṭaka, in Venerable Thích Minh Châu’s Vietnamese translation. The full Pāli Tipiṭaka is at <a href="https://tipitaka.dhammaware.org/en/">tipitaka.dhammaware.org</a>.'
 SRC_VI = "Nguồn Pāli: SuttaCentral, bản Mahāsaṅgīti (gốc Chaṭṭha Saṅgāyana). Nguồn Việt: SuttaCentral, bản dịch Hòa thượng Thích Minh Châu. Mỗi bài ghi nguồn riêng ở cuối trang."
 SRC_EN = "Pāli: SuttaCentral, Mahāsaṅgīti edition. Vietnamese: SuttaCentral, translation by Ven. Thích Minh Châu. Each page names its own source."
 
@@ -50,6 +53,7 @@ def render(counts, dn_list):
             + bi("h1", "Mục lục", "Index", "title") + "\n"
             + f'<p class="title-sub"><span lang="vi">Kinh tạng. Chọn một bộ rồi một bài để đọc song song Pāli và Việt.</span>'
               f'<span lang="en">The Sutta Piṭaka. Choose a collection, then a discourse, to read the Pāli and Vietnamese side by side.</span> {tip}</p>\n'
+            + bi("p", SCOPE_VI, SCOPE_EN, "idx-scope") + "\n"
             + '<div class="idx-sets">\n' + "\n".join(rows) + '\n</div>\n'
             + f'<p class="src"><span lang="vi">{esc(SRC_VI)}</span><span lang="en">{esc(SRC_EN)}</span></p>\n'
             + '</div></main>')
