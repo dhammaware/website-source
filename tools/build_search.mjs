@@ -47,6 +47,11 @@ for (const l of ["vi", "en"]) {
     add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `${l === "en" ? "/?lang=en" : "/"}#privacy`);
   });
 }
+// Gõ tiếng Hoa: cùng bộ câu với app.js, chỉ khi bản Windows đã đăng có nó; thêm từ khoá để tìm ra
+const cfg = (() => { const w = {}; new Function("window", rd("config.js"))(w); return w.SITE || {}; })();
+const hanOut = String((cfg.dhammakey || {}).version || "").localeCompare("0.4.1.24", "en", { numeric: true }) >= 0;
+const hanText = new Function(app.slice(app.indexOf("/* han:begin */"), app.indexOf("/* han:end */")) + "\nreturn hanText;")();
+const HAN_KEYS = "tieng hoa chinese pinyin phon the gian the traditional simplified";
 // Thành viên ở trang Tải về: Sampajañña (giới thiệu) và hướng dẫn cách dùng DhammaKey
 for (const l of ["vi", "en"]) {
   const t = T[l], sj = t.pt && t.pt.sj;
@@ -54,7 +59,7 @@ for (const l of ["vi", "en"]) {
   const g = t.g;
   if (g) {
     const body = txt([g.lead, ...(g.h || []), g.w1Lead, g.w2Lead].filter(x => typeof x === "string").join(" "));
-    add(l, "guide", g.t, body, `${l === "en" ? "/?lang=en" : "/"}#usage`, "cach dung how to use windows macos linux");
+    add(l, "guide", g.t, body, `${l === "en" ? "/?lang=en" : "/"}#usage`, "cach dung how to use windows macos linux" + (hanOut ? ` ${HAN_KEYS}` : ""));
   }
 }
 // Trang hướng dẫn (làm tay): mỗi tiêu đề h2 có id là một mục
@@ -89,7 +94,10 @@ const nav = [
   ["en", "DhammaPāṭha · Sutta contents", "Pāli and Vietnamese side by side for the Nikāya, translation by Venerable Thích Minh Châu.", "/dpt/"],
   ["en", "DhammaSadda · Word of the day", "One Pāli word each day with a passage from the suttas.", "/en/sadda/"],
 ];
-for (const [l, t, b, u] of nav) add(l, "page", t, b, u);
+for (const [l, t, b, u] of nav) {
+  const han = hanOut && /DhammaKey/.test(t + b);
+  add(l, "page", t, han ? hanText(b, l) : b, u, han ? HAN_KEYS : "");
+}
 const siteBytes = write("site.json", site);
 
 // ---------- kinh (chỉ đọc) ----------
