@@ -50,10 +50,10 @@ const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
 
 const L = {
   vi: { home: "Trang chủ", other: "Bản tiếng Anh", otherLang: "en", crumb: "Vị trí hiện tại", locale: "vi_VN",
-    policy: "Chính sách & Điều khoản", mail: "Mọi đóng góp, chỉ dẫn xin gửi email về",
+    policy: "Bảo mật & Bản quyền", mail: "Mọi đóng góp, chỉ dẫn xin gửi email về",
     marks: "Copyright © 2026 Ujudhammo." },
   en: { home: "Home", other: "Bản tiếng Việt", otherLang: "vi", crumb: "Breadcrumb", locale: "en_GB",
-    policy: "Policy & Terms", mail: "Feedback and suggestions are welcome at",
+    policy: "Privacy & Copyright", mail: "Feedback and suggestions are welcome at",
     marks: "Copyright © 2026 Ujudhammo." },
 };
 
@@ -89,7 +89,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261212s"></script>
+<script src="/assets/skin.js?v=20261227a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261226a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261224a">
 <script src="/assets/dw-page.js?v=20261212b" defer></script>

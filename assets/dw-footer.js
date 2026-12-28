@@ -9,8 +9,8 @@
    Trang chủ: app.js gọi window.dwFooter.html("full", lang, true). Chữ đưa vào trang bằng textContent hoặc esc(). */
 (function () {
   var TXT = {
-    vi: { tag: "Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", about: "Giới thiệu", faq: "Hỏi đáp", feedback: "Phản hồi", legal: "Chính sách & Điều khoản", download: "Tải về", nav: "Chân trang" },
-    en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Policy & Terms", download: "Download", nav: "Footer" }
+    vi: { tag: "Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", about: "Giới thiệu", faq: "Hỏi đáp", feedback: "Phản hồi", legal: "Bảo mật & Bản quyền", download: "Tải về", nav: "Chân trang" },
+    en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Privacy & Copyright", download: "Download", nav: "Footer" }
   };
   var COPY = "Copyright © 2026 Ujudhammo.";
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
