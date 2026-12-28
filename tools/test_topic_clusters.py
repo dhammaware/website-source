@@ -11,7 +11,8 @@ E1 = {"id": "a", "status": "approved", "approved_date": "2026-11-01"}
 E2 = {"id": "b", "status": "approved", "approved_date": "2026-11-02"}
 E3 = {"id": "c", "status": "approved", "approved_date": "2027-01-01"}   # chưa tới ngày đăng
 ENT = {"a": E1, "b": E2, "c": E3}
-GOOD = {"version": 1, "as_of_date": "2026-12-15", "clusters": [{"id": "x", "order": 1, "title": {"vi": "T", "en": "T"}, "description": {"vi": "D", "en": "D"}, "entries": ["a"]}],
+GOOD = {"version": 1, "as_of_date": "2026-12-15", "groups": [{"id": "g", "order": 1, "title": {"vi": "N", "en": "N"}}],
+        "clusters": [{"id": "x", "group": "g", "order": 1, "title": {"vi": "T", "en": "T"}, "description": {"vi": "D", "en": "D"}, "entries": ["a"]}],
         "unassigned": [{"id": "b", "reason": {"vi": "r", "en": "r"}}]}
 
 class T(unittest.TestCase):
@@ -34,6 +35,12 @@ class T(unittest.TestCase):
     def test_both_cluster_and_unassigned(self):
         d = copy.deepcopy(GOOD); d["unassigned"][0]["id"] = "a"
         self.assertTrue(any("vừa nằm trong cụm" in e for e in validate(d, ENT)))
+    def test_unknown_group(self):
+        d = copy.deepcopy(GOOD); d["clusters"][0]["group"] = "zz"; errs = validate(d, ENT)
+        self.assertTrue(any("không có trong groups" in e for e in errs)); self.assertTrue(any("chưa có cụm nào" in e for e in errs))
+    def test_group_missing_title(self):
+        d = copy.deepcopy(GOOD); d["groups"][0]["title"]["en"] = ""
+        self.assertTrue(any("title.en" in e for e in validate(d, ENT)))
     def test_entry_in_two_clusters_allowed(self):
         d = copy.deepcopy(GOOD); c2 = copy.deepcopy(d["clusters"][0]); c2["id"] = "y"; c2["order"] = 2; d["clusters"].append(c2)
         self.assertEqual(validate(d, ENT), [])

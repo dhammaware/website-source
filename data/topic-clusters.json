@@ -2,10 +2,18 @@
   "version": 1,
   "status": "approved",
   "as_of_date": "2027-03-04",
+  "groups": [
+    {"id": "foundations", "order": 1, "title": {"vi": "Nền tảng", "en": "Foundations"}},
+    {"id": "aids-to-awakening", "order": 2, "title": {"vi": "Phẩm trợ đạo", "en": "Awakening"}},
+    {"id": "calm-meditation", "order": 3, "title": {"vi": "Thiền Chỉ", "en": "Calm"}},
+    {"id": "defilements", "order": 4, "title": {"vi": "Phiền não", "en": "Defilements"}},
+    {"id": "training", "order": 5, "title": {"vi": "Tu tập", "en": "Training"}}
+  ],
   "clusters": [
     {
       "id": "five-hindrances",
-      "order": 1,
+      "group": "defilements",
+      "order": 17,
       "title": {"vi": "Năm triền cái", "en": "The five hindrances"},
       "description": {
         "vi": "Năm chướng ngại thường nêu cho người hành thiền: dục tham, ác ý, hôn trầm và thuỵ miên, trạo cử và hối quá, hoài nghi.",
@@ -15,7 +23,8 @@
     },
     {
       "id": "jhana-factors",
-      "order": 2,
+      "group": "calm-meditation",
+      "order": 15,
       "title": {"vi": "Chi thiền của sơ thiền", "en": "Factors of the first jhāna"},
       "description": {
         "vi": "Năm yếu tố thường nêu cho sơ thiền: tầm, tứ, hỷ, lạc, nhất tâm.",
@@ -25,7 +34,8 @@
     },
     {
       "id": "samatha-and-samadhi",
-      "order": 3,
+      "group": "calm-meditation",
+      "order": 14,
       "title": {"vi": "Thiền Chỉ và định", "en": "Calm and concentration"},
       "description": {
         "vi": "Các từ quanh thiền Chỉ: định, cận định, thiền na, đề mục thiền, và tướng (nimitta) xuất hiện khi định sâu dần.",
@@ -35,7 +45,8 @@
     },
     {
       "id": "five-faculties",
-      "order": 4,
+      "group": "aids-to-awakening",
+      "order": 10,
       "title": {"vi": "Năm quyền", "en": "The five faculties"},
       "description": {
         "vi": "Tín, tấn, niệm, định, tuệ: năm phẩm chất nuôi lớn đời sống tu tập; còn gọi là Năm căn.",
@@ -45,7 +56,8 @@
     },
     {
       "id": "five-aggregates",
-      "order": 5,
+      "group": "foundations",
+      "order": 3,
       "title": {"vi": "Năm uẩn", "en": "The five aggregates"},
       "description": {
         "vi": "Uẩn (khandha) và năm uẩn: sắc, thọ, tưởng, hành, thức.",
@@ -55,7 +67,8 @@
     },
     {
       "id": "four-noble-truths",
-      "order": 6,
+      "group": "foundations",
+      "order": 1,
       "title": {"vi": "Bốn Thánh đế", "en": "The four noble truths"},
       "description": {
         "vi": "Sự thật (sacca) và bốn Thánh đế: khổ, tập, diệt, đạo; kèm taṇhā, nhân sanh khổ.",
@@ -65,7 +78,8 @@
     },
     {
       "id": "three-characteristics",
-      "order": 7,
+      "group": "foundations",
+      "order": 2,
       "title": {"vi": "Ba tướng", "en": "The three characteristics"},
       "description": {
         "vi": "Vô thường, khổ, vô ngã.",
@@ -75,7 +89,8 @@
     },
     {
       "id": "dependent-origination",
-      "order": 8,
+      "group": "foundations",
+      "order": 4,
       "title": {"vi": "Duyên khởi", "en": "Dependent origination"},
       "description": {
         "vi": "Mười hai chi: vô minh, hành, thức, danh sắc, sáu xứ, xúc, thọ, ái, thủ, hữu, sanh, già và chết.",
@@ -85,7 +100,8 @@
     },
     {
       "id": "four-abidings",
-      "order": 9,
+      "group": "calm-meditation",
+      "order": 16,
       "title": {"vi": "Bốn phạm trú", "en": "The four divine abidings"},
       "description": {
         "vi": "Tâm từ, tâm bi, tâm hỷ, tâm xả.",
@@ -95,7 +111,8 @@
     },
     {
       "id": "three-trainings",
-      "order": 10,
+      "group": "training",
+      "order": 19,
       "title": {"vi": "Ba học pháp", "en": "The three trainings"},
       "description": {
         "vi": "Sự học tập (sikkhā) và ba học pháp: giới, định, tuệ.",
@@ -105,7 +122,8 @@
     },
     {
       "id": "armies-of-mara",
-      "order": 11,
+      "group": "defilements",
+      "order": 18,
       "title": {"vi": "Đạo quân của Māra", "en": "The armies of Māra"},
       "description": {
         "vi": "Các từ gọi tên đạo quân của Māra trong kinh Padhāna.",
@@ -115,7 +133,8 @@
     },
     {
       "id": "core-terms",
-      "order": 12,
+      "group": "foundations",
+      "order": 5,
       "title": {"vi": "Thuật ngữ căn bản", "en": "Core terms"},
       "description": {
         "vi": "Các từ gặp ở nhiều nơi trong kinh: dhamma, tâm, lậu hoặc, Niết-bàn, xứ.",
@@ -125,7 +144,8 @@
     },
     {
       "id": "thirty-seven-aids",
-      "order": 13,
+      "group": "aids-to-awakening",
+      "order": 6,
       "title": {"vi": "Ba mươi bảy phẩm trợ đạo", "en": "The thirty-seven aids to awakening"},
       "description": {
         "vi": "Bảy nhóm pháp thuộc về phía giác ngộ: niệm xứ, chánh cần, như ý túc, quyền, lực, giác chi và Thánh đạo.",
@@ -135,7 +155,8 @@
     },
     {
       "id": "four-satipatthanas",
-      "order": 14,
+      "group": "aids-to-awakening",
+      "order": 7,
       "title": {"vi": "Bốn niệm xứ", "en": "The four establishments of mindfulness"},
       "description": {
         "vi": "Quán thân, thọ, tâm, pháp, cùng ba phẩm chất đi kèm: nhiệt tâm, tỉnh giác, có niệm.",
@@ -145,7 +166,8 @@
     },
     {
       "id": "four-right-efforts",
-      "order": 15,
+      "group": "aids-to-awakening",
+      "order": 8,
       "title": {"vi": "Bốn chánh cần", "en": "The four right efforts"},
       "description": {
         "vi": "Ngăn ngừa, đoạn trừ, tu tập và giữ gìn, cùng các từ gần nghĩa về sự cố gắng.",
@@ -155,7 +177,8 @@
     },
     {
       "id": "four-iddhipadas",
-      "order": 16,
+      "group": "aids-to-awakening",
+      "order": 9,
       "title": {"vi": "Bốn như ý túc", "en": "The four bases of power"},
       "description": {
         "vi": "Bốn nền tảng của sự thành tựu: ước muốn, tinh tấn, tâm và sự thẩm sát.",
@@ -165,7 +188,8 @@
     },
     {
       "id": "five-powers",
-      "order": 17,
+      "group": "aids-to-awakening",
+      "order": 11,
       "title": {"vi": "Năm lực", "en": "The five powers"},
       "description": {
         "vi": "Lực (bala) và năm lực: tín, tấn, niệm, định, tuệ, vững vàng trước các pháp đối nghịch.",
@@ -175,7 +199,8 @@
     },
     {
       "id": "seven-bojjhangas",
-      "order": 18,
+      "group": "aids-to-awakening",
+      "order": 12,
       "title": {"vi": "Bảy giác chi", "en": "The seven factors of awakening"},
       "description": {
         "vi": "Niệm, trạch pháp, tinh tấn, hỷ, an tịnh, định, xả: bảy yếu tố đưa đến giác ngộ.",
@@ -185,7 +210,8 @@
     },
     {
       "id": "noble-eightfold-path",
-      "order": 19,
+      "group": "aids-to-awakening",
+      "order": 13,
       "title": {"vi": "Tám chi Thánh đạo", "en": "The noble eightfold path"},
       "description": {
         "vi": "Con đường (magga) và tám chi: chánh kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm, chánh định.",
@@ -195,6 +221,7 @@
     },
     {
       "id": "supports-for-practice",
+      "group": "training",
       "order": 20,
       "title": {"vi": "Điều kiện nâng đỡ tu tập", "en": "Supports for practice"},
       "description": {
