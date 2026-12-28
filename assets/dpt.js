@@ -248,9 +248,9 @@
     var tools = el("div", "bar-links");
     var gd = bi("a", "homebtn", "Hướng dẫn", "Guide"); gd.href = "/dpt/guide/"; tools.appendChild(gd);
     bar.appendChild(tools);
-    // Đuôi trang (B5, Sư duyệt 17/12/2026): bỏ khung mời; chỉ còn một liên kết chữ nhỏ tới "Việc của quý vị".
+    // Đuôi trang (B5, Sư duyệt 17/12/2026): bỏ khung mời; chỉ còn một liên kết chữ nhỏ tới "Việc cần làm".
     var endc = bi("p", "join-one", "", ""); endc.id = "tham-gia";
-    var jl = bi("a", null, "Việc của quý vị", "Your reviews"); jl.href = joinHref(); endc.appendChild(jl);
+    var jl = bi("a", null, "Việc cần làm", "Your reviews"); jl.href = joinHref(); endc.appendChild(jl);
     var srcEl = main.querySelector("p.src");
     if (srcEl) srcEl.insertAdjacentElement("afterend", endc); else cols.insertAdjacentElement("afterend", endc);
     // Chú giải màu chỉ hiện một lần, ở thẻ Rà soát.
@@ -413,7 +413,7 @@
     pdfBtn.type = "button"; pdfBtn.setAttribute("aria-disabled", "true"); pdfBtn.setAttribute("aria-haspopup", "menu");
     var TIP_OFF = ["Bài này chưa rà soát xong nên chưa lưu thành PDF được. Khi mọi chỗ máy nghi đã được người góp sức xem lại và người kiểm chấp nhận, nút này sẽ mở.",
       "This sutta has not finished review, so it cannot be saved as a PDF yet. Once every doubtful place has been looked at and accepted, this button will open."];
-    var TIP_ON = ["Mở hộp thoại in; ở chỗ chọn máy in hãy chọn “Lưu thành PDF” (Save as PDF). Nếu quý vị đang mở trang từ Zalo hoặc Facebook, xin mở bằng trình duyệt ngoài (Chrome, Safari) rồi lưu. Bản in có tên bài, nguồn và điều kiện sử dụng.",
+    var TIP_ON = ["Mở hộp thoại in; ở chỗ chọn máy in hãy chọn “Lưu thành PDF” (Save as PDF). Nếu đang mở trang từ Zalo hoặc Facebook, xin mở bằng trình duyệt ngoài (Chrome, Safari) rồi lưu. Bản in có tên bài, nguồn và điều kiện sử dụng.",
       "Opens the print dialog; choose “Save as PDF” as the printer. If you opened this page from Zalo or Facebook, please open it in your browser (Chrome, Safari) and save from there. The printout carries the sutta name, its sources and the terms of use."];
     function setPdfInfo(t) { if (pdfInfo) pdfWrap.removeChild(pdfInfo); pdfInfo = info(t[0], t[1]); pdfWrap.appendChild(pdfInfo); }
     [["c13", "Cột 1 + 3 (Pāli và bản rà soát)", "Columns 1 + 3 (Pāli and reviewed text)"], ["c3", "Chỉ cột 3 (bản rà soát)", "Column 3 only (reviewed text)"]].forEach(function (o) {

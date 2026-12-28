@@ -15,9 +15,9 @@
   var X = {
     vi: {
       title: "Làm theo từng bước: khi Windows 11 chặn bộ cài", back: "Hướng dẫn cài", tip: "Cách xem",
-      help: "Mỗi lúc chỉ một chỗ sáng, phần còn lại chìm. Bấm \"Tiếp\" hoặc chạm vào hình để sang bước sau. Hình là hình vẽ minh hoạ theo Windows 11 bản tiếng Anh; máy của quý vị có thể khác đôi chút.",
+      help: "Mỗi lúc chỉ một chỗ sáng, phần còn lại chìm. Bấm \"Tiếp\" hoặc chạm vào hình để sang bước sau. Hình là hình vẽ minh hoạ theo Windows 11 bản tiếng Anh; máy đang dùng có thể khác đôi chút.",
       note: "Hình vẽ minh hoạ, không phải ảnh chụp màn hình thật.",
-      warn: "Smart App Control bảo vệ cả máy, không riêng DhammaKey. Tắt là quý vị tự quyết định. Chỉ tải bộ cài từ dhammaware.org và kiểm tra SHA-256. Khi DhammaKey có chữ ký số thì không cần tắt gì nữa.",
+      warn: "Smart App Control bảo vệ cả máy, không riêng DhammaKey. Việc tắt do quý vị quyết định. Chỉ tải bộ cài từ dhammaware.org và kiểm tra SHA-256. Khi DhammaKey có chữ ký số thì không cần tắt gì nữa.",
       pv: "Trước", nx: "Tiếp", nxp: "Phần kế", again: "Xem lại", step: "Bước ", alt: "Hình minh hoạ màn hình Windows"
     },
     en: {

@@ -53,7 +53,7 @@ export async function unsubscribeRoute(request, env, url) {
   if (id == null) return respond(400, 'Liên kết không đúng', ['Liên kết này không đúng hoặc đã bị cắt bớt. Xin mở lại liên kết trong thư.']);
   if (request.method === 'POST') {
     await env.DB.prepare('UPDATE volunteers SET notify_off = 1 WHERE id = ?').bind(id).run();
-    return respond(200, 'Đã tắt thư thông báo', ['Quý vị sẽ không nhận thư thông báo nữa. Thư đăng nhập vẫn được gửi khi quý vị đăng nhập.',
+    return respond(200, 'Đã tắt thư thông báo', ['Từ nay sẽ không gửi thư thông báo nữa. Thư đăng nhập vẫn được gửi khi đăng nhập.',
       'Muốn nhận lại, xin viết tới feedback@dhammaware.org.']);
   }
   return respond(200, 'Tắt thư thông báo', ['Bấm nút dưới đây để không nhận thêm thư thông báo về việc rà soát của quý vị.'],

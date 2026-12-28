@@ -274,7 +274,7 @@ t = await pkPage({}, {});
 assert.equal((await optTexts(t.p))[0], 'Tiếp tục với Passkey');
 await t.p.locator('.dpa-more > summary').click(); await t.p.locator('.dpa-more > summary .dpa-i').click();
 assert.equal(await t.p.evaluate(() => document.querySelector('.dpa-more').open), true, 'bấm (i) không đóng khung');
-assert.ok((await t.p.textContent('.info-tip')).includes('Passkey (nếu quý vị đã lưu)'));
+assert.ok((await t.p.textContent('.info-tip')).includes('Passkey (nếu đã lưu)'));
 ok('Passkey: nút đứng đầu "Chọn cách khác", (i) của mục nói đến Passkey'); await t.p.close();
 // 2. Ẩn lặng: cổng đóng, trình duyệt không có PublicKeyCredential, trình duyệt trong ứng dụng
 t = await newPage({ pkOpen: false }, { width: 1000, height: 800 }, 'vi'); await stubCreds(t.p); await openDlg(t.p); await t.p.waitForSelector('.dpa-more');
@@ -302,7 +302,7 @@ ok('Passkey: vào được thì xong; huỷ hoặc khoá không khớp thì báo
 t = await pkPage({}, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau');
 assert.equal(await t.p.evaluate(() => window.__done), 1, 'chữ sửa vẫn được lưu trong lúc mời');
 await t.p.locator('.dpa-sec:has-text("Lưu Passkey cho lần sau") .dpa-i').click();
-assert.ok((await t.p.textContent('.dpa-dlg')).includes('Khi tài khoản đang hoạt động, quý vị có thể xoá Passkey bất cứ lúc nào'));
+assert.ok((await t.p.textContent('.dpa-dlg')).includes('Khi tài khoản đang hoạt động, có thể xoá Passkey bất cứ lúc nào'));
 await t.p.keyboard.press('Escape');   // hộp (i) đang ghim đè lên nút: Esc đóng hộp ấy trước
 { const bb = await t.p.locator('button:text-is("Để sau")').boundingBox(); await t.p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); }   // chuột thật: Playwright báo "không ổn định" sau khi ghim (i), người dùng thật bấm được
 await t.p.waitForFunction(() => !document.querySelector('.dpa-dlg'));
@@ -313,10 +313,10 @@ t = await pkPage({}, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu
 await t.p.waitForSelector('text=Đã lưu Passkey'); assert.ok(t.srv.calls.some((c) => c.path === '/passkey/register/verify' && c.body.response.response.attestationObject && c.body.response.response.transports[0] === 'internal'));
 await t.p.waitForFunction(() => !document.querySelector('.dpa-dlg')); await t.p.close();
 t = await pkPage({}, { cancel: true }); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau'); await t.p.click('button:text-is("Lưu Passkey")');
-await t.p.waitForSelector('text=Chưa lưu Passkey. Quý vị có thể thử lại ở lần vào sau.'); await t.p.close();
+await t.p.waitForSelector('text=Chưa lưu Passkey. Có thể thử lại ở lần vào sau.'); await t.p.close();
 for (const f of [{ status: 403, error: 'paused' }, { status: 409, error: 'passkey_exists' }]) {
   t = await pkPage({ regFail: f }, {}); await viaCode(t); await t.p.waitForSelector('text=Lưu Passkey cho lần sau'); await t.p.click('button:text-is("Lưu Passkey")');
-  await t.p.waitForSelector('text=Máy này chưa lưu được Passkey. Quý vị vẫn vào được bằng mã gửi qua email.');
+  await t.p.waitForSelector('text=Máy này chưa lưu được Passkey. Vẫn vào được bằng mã gửi qua email.');
   assert.equal(t.srv.calls.filter((c) => c.path === '/passkey/register/verify').length, 1, 'không thử lại'); await t.p.close();
 }
 ok('Passkey: lưu xong thì báo và đóng; huỷ, 403, 409 báo nhẹ một lần, không thử lại');
