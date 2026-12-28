@@ -290,14 +290,14 @@ async function sendLoginLink(env, volunteerId, email, now) {
   const hanEn = start ? 'valid for 7 days' : 'expires in 15 minutes';
   const subject = start ? 'DhammaPāṭha: vào làm quen / getting started' : 'DhammaPāṭha: liên kết đăng nhập / sign-in link';
   const vi = start
-    ? ['Xin quý vị bấm liên kết dưới đây để vào làm quen ngay trên hàng kinh thật.', 'Không chấm điểm; mỗi hàng gửi đi đều có người kiểm xem lại.']
-    : ['Xin quý vị bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
+    ? ['Xin bấm liên kết dưới đây để vào làm quen ngay trên hàng kinh thật.', 'Không chấm điểm; mỗi hàng gửi đi đều có người kiểm xem lại.']
+    : ['Xin bấm liên kết dưới đây để đăng nhập và làm tiếp.'];
   const en = start
     ? 'Open the link to start on real sutta rows. Nothing is scored, and a reviewer looks over each row you send.'
     : 'Open the link to sign in and continue.';
   const text = [
     ...vi, '', link, '',
-    `Liên kết dùng một lần, ${hanVi}. Nếu quý vị không yêu cầu, xin bỏ qua thư này.`, 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '',
+    `Liên kết dùng một lần, ${hanVi}. Nếu không yêu cầu, xin bỏ qua thư này.`, 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '',
     '---', '', en, '', link, '',
     `Single use, ${hanEn}. If you did not ask for it, please ignore this email.`,
   ].join('\n');
@@ -305,7 +305,7 @@ async function sendLoginLink(env, volunteerId, email, now) {
     title: start ? 'Làm quen để cùng rà soát kinh' : 'Đăng nhập DhammaPāṭha',
     paras: vi,
     link: { href: link, label: start ? 'Vào làm quen' : 'Đăng nhập' },
-    after: [`Liên kết dùng một lần, ${hanVi}. Liên kết không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
+    after: [`Liên kết dùng một lần, ${hanVi}. Liên kết không bấm được thì chép địa chỉ này vào trình duyệt:`, link, 'Nếu không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
     foot: `${en} Single use, ${hanEn}.`,
   });
   const r = await sendMail(env, email, subject, text, undefined, html);
@@ -328,13 +328,13 @@ async function sendStartLink(env, email, name, now) {
   }
   const token = await newStartToken(env, email, name, now, LIMITS.moiTokenTtlMs);
   const link = `${env.SITE_ORIGIN}/dpt/contribute/#s=${token}`;
-  const vi = ['Xin quý vị bấm liên kết dưới đây để chọn tên hiển thị và làm quen ngay trên hàng kinh thật.', 'Không chấm điểm; mỗi hàng gửi đi đều có người kiểm xem lại.'];
+  const vi = ['Xin bấm liên kết dưới đây để chọn tên hiển thị và làm quen ngay trên hàng kinh thật.', 'Không chấm điểm; mỗi hàng gửi đi đều có người kiểm xem lại.'];
   const en = 'Open the link to choose a display name and start on real sutta rows. Nothing is scored, and a reviewer looks over each row you send.';
-  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '', '---', '', en, '', link, '',
+  const text = [...vi, '', link, '', 'Liên kết dùng một lần, dùng được trong 7 ngày. Nếu không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/', '', '---', '', en, '', link, '',
     'Single use, valid for 7 days. If you did not ask for it, please ignore this email.'].join('\n');
   const html = mailHtml({
     title: 'Làm quen để cùng rà soát kinh', paras: vi, link: { href: link, label: 'Vào làm quen' },
-    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Liên kết không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
+    after: ['Liên kết dùng một lần, dùng được trong 7 ngày. Liên kết không bấm được thì chép địa chỉ này vào trình duyệt:', link, 'Nếu không yêu cầu, xin bỏ qua thư này.', 'Hướng dẫn từng bước: https://dhammaware.org/dpt/guide/'],
     foot: en + ' Single use, valid for 7 days.',
   });
   const r = await sendMail(env, email, 'DhammaPāṭha: vào làm quen / getting started', text, undefined, html);

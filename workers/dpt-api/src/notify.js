@@ -76,15 +76,15 @@ export function resultMail(o) {
   const lines = [`${o.seen} hàng đã được người kiểm xem`, `${o.kept} hàng được giữ`];
   if (o.returned > 0) lines.push(`${o.returned} hàng được trả lại`);
   if (o.newcomer) lines.push(`Giai đoạn làm quen: trong ${LIMITS.newWindow} hàng có sửa được xem gần nhất, ${o.newcomer.kept} hàng được giữ (đã xem ${o.newcomer.seen}); hoàn tất khi đủ ${LIMITS.newWindow} hàng và giữ từ ${LIMITS.newKept}.`);
-  const intro = `Kính gửi ${o.name}, có kết quả mới cho việc quý vị đã làm ở DhammaPāṭha.`;
+  const intro = `Kính gửi ${o.name}, có kết quả rà soát mới ở DhammaPāṭha.`;
   const link = `${o.origin}/dpt/contribute/#history`;
-  const note = 'Ghi chú của người kiểm (nếu có) hiện ở trang "Việc quý vị đã làm".';
-  const thanks = 'Xin cảm ơn quý vị đã dành thời gian rà soát.';
-  const foot = 'Quý vị nhận thư này vì đã đăng ký bằng địa chỉ email này. Muốn dừng thư thông báo, xin mở: ' + o.unsub;
+  const note = 'Ghi chú của người kiểm (nếu có) hiện ở trang "Việc đã làm".';
+  const thanks = 'Xin cảm ơn đã dành thời gian rà soát.';
+  const foot = 'Thư này gửi tới địa chỉ đã đăng ký ở DhammaPāṭha. Muốn dừng thư thông báo, xin mở: ' + o.unsub;
   return {
-    subject: 'DhammaPāṭha: kết quả việc quý vị đã làm',
+    subject: 'DhammaPāṭha: kết quả rà soát',
     text: [intro, '', ...lines.map((x) => '- ' + x), '', note, `Xem chi tiết: ${link}`, '', thanks, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Kết quả việc quý vị đã làm', paras: [intro], items: lines, link: { href: link, label: 'Xem việc quý vị đã làm' }, after: [note, thanks], foot }),
+    html: mailHtml({ title: 'Kết quả rà soát', paras: [intro], items: lines, link: { href: link, label: 'Xem việc đã làm' }, after: [note, thanks], foot }),
   };
 }
 export function queueMail(o) {
@@ -92,12 +92,12 @@ export function queueMail(o) {
   if (o.newcomerRows > 0) lines.push(`Trong số đang chờ, hàng của người mới: ${o.newcomerRows}`);
   if (o.atCap > 0) lines.push(`Người mới đã đủ ${LIMITS.newPendingMax} hàng chờ và đang đợi người kiểm: ${o.atCap}`);
   const link = `${o.origin}/dpt/contribute/`;
-  const intro = 'Kính gửi quý vị, có hàng mới chờ người kiểm xem ở DhammaPāṭha.';
+  const intro = 'Có hàng mới chờ người kiểm xem ở DhammaPāṭha.';
   const foot = o.unsub ? 'Muốn dừng thư thông báo, xin mở: ' + o.unsub : 'Thư này gửi tới địa chỉ vận hành đã cài ở máy chủ.';
   return {
     subject: 'DhammaPāṭha: có hàng mới chờ xem',
     text: [intro, '', ...lines.map((x) => '- ' + x), '', `Xem ở: ${link}`, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro], items: lines, link: { href: link, label: 'Mở trang Việc của quý vị' }, foot }),
+    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro], items: lines, link: { href: link, label: 'Mở trang rà soát' }, foot }),
   };
 }
 
