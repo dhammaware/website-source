@@ -145,7 +145,7 @@ test('hàng chờ: người kiểm nhận thư khi có hàng mới, không có t
   const r = await notifyDaily(env, FROM + DAY);
   assert.equal(r.queue, 1);
   const m = sent.find(x => x.to[0].email === 'kiem@vi-du.org');
-  assert.match(m.textContent, /Hàng mới chờ xem: 10/);
+  assert.match(m.textContent, /10 hàng mới chờ xem/);
   assert.match(m.textContent, /đã đủ 10 hàng chờ/);
   assert.doesNotMatch(m.textContent + m.htmlContent, /Tên Bí Mật|bimat@/);
   assert.ok(m.headers['List-Unsubscribe']);

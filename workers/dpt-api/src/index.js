@@ -5,7 +5,7 @@
 // Nguyên tắc: không mật khẩu; chỉ lưu tên hiển thị + email; không ai duyệt từng người đăng ký; người sửa không tự
 // xác nhận bản sửa của mình; chỉ đính chính đã chấp nhận mới công khai; không ghi dữ liệu cá nhân ra nhật ký.
 
-import { digestHtml, digestText } from './digest-html.js';
+import { digestHtml, digestText, digestView } from './digest-html.js';
 import {
   randomToken, sha256, hmac, HttpError, json, fail, readJson, checkOrigin, readCookie, readNamedCookie, sessionCookie, oauthBindCookie, OAUTH_BIND_COOKIE,
   clientIp, rateLimit, verifyTurnstile, sendMail, mailHtml, clip,
@@ -1262,6 +1262,6 @@ async function weeklyDigest(env, now) {
   const admins = (await env.DB.prepare("SELECT email FROM volunteers WHERE role = 'quan_tri' AND status = 'active' AND email IS NOT NULL").all()).results;
   const text = digestText(o);
   for (const a of admins) {
-    try { await sendMail(env, a.email, 'DhammaPāṭha: tóm tắt tuần', text, undefined, digestHtml(o)); } catch (e) { console.log('digest_mail_failed'); }
+    try { await sendMail(env, a.email, digestView(o).subject, text, undefined, digestHtml(o)); } catch (e) { console.log('digest_mail_failed'); }
   }
 }
