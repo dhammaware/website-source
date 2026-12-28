@@ -34,8 +34,12 @@ function dkStatus(l) {
   for (const [n, f] of plat) { const ks = Object.keys(b).filter(f); if (!ks.length) continue; (ks.some(k => !b[k].beta) ? ok : beta).push(n); }
   return [...(ok.length ? [["ok", ok.join(ab.and)]] : []), ...(beta.length ? [["beta", `${beta.join(ab.and)} (${ab.beta})`]] : [])];
 }
+// Gõ tiếng Hoa (Beta) chỉ được nhắc ở Hỏi đáp khi bản Windows đã đăng có nó (sau 0.4.1.23, như HAN_FIRST của app.js).
+const hanOut = () => String((SITECFG.dhammakey || {}).version || "").localeCompare("0.4.1.24", "en", { numeric: true }) >= 0;
+const hanNow = l => hanOut() ? (l === "vi" ? " Bản Windows còn có gõ tiếng Hoa bằng pinyin, đang ở dạng thử (Beta)." : " The Windows version also has Chinese typing with pinyin, still in Beta.") : "";
 const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS))
-  .replace("{saddaNow}", T[l].saddaNow(WORDS));
+  .replace("{saddaNow}", T[l].saddaNow(WORDS))
+  .replace("{hanNow}", hanNow(l));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const text = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 

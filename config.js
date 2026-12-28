@@ -124,5 +124,50 @@ window.SITE = {
       "sha256": "c8aa824d91966dbe48909382d5ef9e3d8c6bcc66056788bd9582d89ba9908d0a",
       "beta": true
     }
+  },
+
+  // Vài bản trước, giữ liên kết tải (publish_website.py ghi, đừng sửa tay).
+  dhammakeyPrevious: {
+    "dhammakey": [
+      {
+        "version": "0.4.1.22",
+        "file": "DhammaKey-0.4.1.22-win-x64.msi",
+        "size": "10,8 MB",
+        "sha256": "756354413610c88eed25b545e59133648ed6dba5f3f51a1d92165eaadf4ca625",
+        "beta": false
+      },
+      {
+        "version": "0.4.1.8",
+        "file": "DhammaKey-0.4.1.8-win-x64.msi",
+        "size": "9,7 MB",
+        "sha256": "784f7e267070309dff0a3b28006b65be593c5f1e70ccb9a78d1857f7e0e964f4",
+        "beta": false
+      }
+    ],
+    "dhammakey-win-arm64": [
+      {
+        "version": "0.4.1.22",
+        "file": "DhammaKey-0.4.1.22-win-arm64.msi",
+        "size": "11,4 MB",
+        "sha256": "a9b1a81ed517de0317ef4d4dc25dd26ce8601d34a87c3a456077087c7a568134",
+        "beta": true
+      },
+      {
+        "version": "0.4.1.8",
+        "file": "DhammaKey-0.4.1.8-win-arm64.msi",
+        "size": "10,0 MB",
+        "sha256": "d0311c194bcbde43bb4d6eea97c6fcfaa7d3d1f3fe0b26e32b84ca4cc4626e71",
+        "beta": true
+      }
+    ],
+    "dhammakey-linux-x64": [
+      {
+        "version": "0.4.0",
+        "file": "DhammaKey-0.4.0-linux-x64.tar.gz",
+        "size": "0,4 MB",
+        "sha256": "64c73438ca379590ead7436e6648d50dcd22f3457feefd59179d4fbff900bcb1",
+        "beta": true
+      }
+    ]
   }
 };
