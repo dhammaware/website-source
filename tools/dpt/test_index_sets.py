@@ -20,6 +20,10 @@ def main():
         assert w in out, w
     assert "invite-bar" not in out and "gioi-thieu-muc-luc" not in out
     assert out.count("dpt-i") == 1 and "lang=\"vi\"" in out and "lang=\"en\"" in out   # đúng MỘT (i), có đủ hai ngôn ngữ
+    # một dòng phạm vi, đủ hai ngôn ngữ, mỗi bản dẫn sang đúng bản ngôn ngữ của trang Tipiṭaka
+    scope = re.findall(r'<p class="idx-scope">.*?</p>', out)
+    assert len(scope) == 1 and "Hòa thượng Thích Minh Châu" in scope[0]
+    assert all(f'href="https://tipitaka.dhammaware.org/{lang}/"' in scope[0] for lang in ("vi", "en"))
     # đọc lại dạng mới ra đúng số liệu và danh sách
     page = "<body>" + out + "</body>"
     c2, dn2 = ix.parse(page)

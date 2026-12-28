@@ -569,6 +569,8 @@ html[data-ui="en"] .idx [lang="vi"]{display:none}
 html:not([data-ui="en"]) .idx [lang="en"]{display:none}
 .idx .title-sub{margin-bottom:18px}
 .idx .title-sub .dpt-i{margin-left:4px;vertical-align:middle}
+.idx .idx-scope{margin:-8px 0 18px;font:400 .9rem/1.55 var(--ui);color:var(--muted)}
+.idx .idx-scope a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
 .idx-sets{border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .idx-set+.idx-set{border-top:1px solid var(--line)}
 .idx-set>summary{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;list-style:none}
