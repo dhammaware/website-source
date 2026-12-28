@@ -1,0 +1,179 @@
+{
+ "id": "iddhi",
+ "lemma": "iddhi",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-11",
+ "ipa": "/ɪd̪d̪ʰɪ/",
+ "hint_vi": "",
+ "syllables": "id·dhi",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "thần thông; năng lực siêu thường.",
+   "en": "psychic power; psychic potency; supernormal ability",
+   "src": "dpd",
+   "tag": "iddhi 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự thành công; sự thành tựu.",
+   "en": "success; accomplishment; achievement",
+   "src": "dpd",
+   "tag": "iddhi 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "phẩm chất tốt lành; phước lành.",
+   "en": "fortunate quality; good luck; blessing",
+   "src": "dpd",
+   "tag": "iddhi 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √idh + ti. Căn từ √idh (thành tựu), hậu tố ti; từ động từ ijjhati (thành tựu, kết quả tốt).",
+  "en": "DPD: √idh + ti. Root √idh (to succeed), suffix ti; from the verb ijjhati (succeeds, turns out well)."
+ },
+ "related": [
+  {
+   "pali": "iddhipāda",
+   "vi": "như ý túc",
+   "en": "basis of power"
+  },
+  {
+   "pali": "abhiññā",
+   "vi": "thắng trí",
+   "en": "direct knowledge"
+  },
+  {
+   "pali": "ijjhati",
+   "vi": "thành tựu",
+   "en": "succeeds"
+  },
+  {
+   "pali": "samiddhi",
+   "vi": "sự thành tựu, sung túc",
+   "en": "success, prosperity"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Atthi, bhante, iddhi anāsavā anupadhikā ‘ariyā’ti vuccati.",
+   "vi": "Bạch Ngài, có loại thần thông không có lậu hoặc, không có sanh y, được gọi là “thuộc bậc Thánh”.",
+   "ref_vi": "Dīghanikāya, Sampasādanīyasutta (DN 28) (SuttaCentral: DN 28), bản VRI/CST4; trang PTS: tập 3, tr. 112",
+   "ref_en": "Dīghanikāya, Sampasādanīyasutta (DN 28) (SuttaCentral DN 28), VRI/CST4 edition; PTS page: vol. 3, p. 112",
+   "en": "And there are psychic powers that are free of defilements and attachments, and are said to be noble.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Iddhipādāti ettha ijjhatīti iddhi, samijjhati nipphajjatīti attho.",
+   "vi": "Trong chữ “iddhipādā”: nó thành tựu nên gọi là iddhi; nghĩa là được thành công, được hoàn tất.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Iddhipādavibhaṅga, bản VRI/CST4; trang PTS: tr. 303",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Iddhipādavibhaṅga, VRI/CST4 edition; PTS page: p. 303",
+   "en": "In “iddhipādā”: it succeeds, so it is iddhi; the meaning is that it is accomplished, it is brought to completion.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Câu kinh trên là lời ngài Sāriputta thưa với Đức Phật. Loại thần thông “thuộc bậc Thánh” được kinh giải thích là khả năng làm chủ cách nhận biết và an trú trong xả, có niệm và tỉnh giác."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The sutta line is spoken by the venerable Sāriputta to the Buddha. The sutta explains the “noble” kind as mastery over one’s way of perceiving, dwelling in equanimity, mindful and clearly aware."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "iddhi",
+      "iddhiyo, iddhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "iddhiṃ",
+      "iddhiyo, iddhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "iddhiyā",
+      "iddhibhi, iddhībhi, iddhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "iddhiyā",
+      "iddhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "iddhito, iddhiyā",
+      "iddhibhi, iddhībhi, iddhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "iddhiyā",
+      "iddhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "iddhiyaṃ, iddhiyā",
+      "iddhisu, iddhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "iddhi",
+      "iddhiyo, iddhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "iddhi: cách 1, số ít, giống cái; “anāsavā”, “anupadhikā”, “ariyā” là tính từ giống cái đi theo.",
+    "en": "iddhi: nominative singular feminine; “anāsavā”, “anupadhikā” and “ariyā” are feminine adjectives agreeing with it."
+   },
+   {
+    "vi": "iddhi: cách 1, số ít; “ijjhati”, “samijjhati”, “nipphajjati” là ba động từ gần nghĩa.",
+    "en": "iddhi: nominative singular; “ijjhati”, “samijjhati” and “nipphajjati” are three verbs of similar meaning."
+   }
+  ]
+ }
+}

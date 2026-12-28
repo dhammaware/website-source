@@ -1,0 +1,165 @@
+{
+ "id": "vayama",
+ "lemma": "vāyāma",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-09",
+ "ipa": "/ʋɑːjɑːmə/",
+ "hint_vi": "",
+ "syllables": "vā·yā·ma",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự cố gắng; sự nỗ lực; sự gắng sức.",
+   "en": "effort; striving; exertion; endeavour",
+   "src": "dpd",
+   "tag": "vāyāma",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: vi + ā + √yam > yām + a. Tiền tố vi và ā, căn từ √yam (vươn, giữ), hậu tố a; từ động từ vāyamati.",
+  "en": "DPD: vi + ā + √yam > yām + a. Prefixes vi and ā, root √yam (to stretch, to hold), suffix a; from the verb vāyamati."
+ },
+ "related": [
+  {
+   "pali": "vāyamati",
+   "vi": "cố gắng",
+   "en": "makes an effort"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  },
+  {
+   "pali": "sammāvāyāma",
+   "vi": "chánh tinh tấn",
+   "en": "right effort"
+  },
+  {
+   "pali": "ussāha",
+   "vi": "sự nỗ lực",
+   "en": "exertion"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Ādittaṃ, bhikkhave, celaṃ vā sīsaṃ vā ajjhupekkhitvā amanasikaritvā anabhisametānaṃ catunnaṃ ariyasaccānaṃ yathābhūtaṃ abhisamayāya adhimatto chando ca vāyāmo ca ussāho ca ussoḷhī ca appaṭivānī ca sati ca sampajaññañca karaṇīyaṃ.",
+   "vi": "Này các tỳ khưu, dù y phục hay đầu đang cháy, hãy cứ bỏ qua, đừng để ý đến; vì bốn Thánh đế chưa được chứng ngộ, để chứng ngộ đúng như thật, cần phải có ước muốn, cố gắng, nỗ lực, gắng sức, không thối lui, niệm và tỉnh giác mạnh mẽ hơn nữa.",
+   "ref_vi": "Saṃyuttanikāya, Saccasaṃyutta, Celasutta (SN 56.34) (SuttaCentral: SN 56.34), bản VRI/CST4; trang PTS: tập 5, tr. 440",
+   "ref_en": "Saṃyuttanikāya, Saccasaṃyutta, Celasutta (SN 56.34) (SuttaCentral SN 56.34), VRI/CST4 edition; PTS page: vol. 5, p. 440",
+   "en": "Mendicants, so long as you have not encompassed the four noble truths, regard your burning head or clothes with equanimity, ignore them, and apply extraordinary enthusiasm, effort, zeal, vigor, perseverance, mindfulness, and situational awareness to truly comprehending the four noble truths.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Na vāyamatīti vāyāmaṃ parakkamaṃ na karoti.",
+   "vi": "“Na vāyamati” (không cố gắng): không cố gắng, không ra sức.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Cūḷasāropamasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 234",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Cūḷasāropamasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 234",
+   "en": "“Na vāyamati” (does not try): makes no effort, no exertion.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Trong Thánh đạo tám chi, từ này đi với “sammā” thành “sammāvāyāma” (chánh tinh tấn)."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "In the noble eightfold path it joins “sammā” to form “sammāvāyāma” (right effort)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "vāyāmo",
+      "vāyāmā, vāyāmāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "vāyāmaṃ",
+      "vāyāme",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "vāyāmā, vāyāmena",
+      "vāyāmebhi, vāyāmehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "vāyāmassa, vāyāmāya",
+      "vāyāmānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "vāyāmato, vāyāmamhā, vāyāmasmā, vāyāmā",
+      "vāyāmato, vāyāmebhi, vāyāmehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "vāyāmassa",
+      "vāyāmāna, vāyāmānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "vāyāmamhi, vāyāmasmiṃ, vāyāme",
+      "vāyāmesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "vāyāma, vāyāmā",
+      "vāyāmā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "vāyāmo: cách 1, số ít, giống đực; “adhimatto” (mạnh mẽ hơn, vượt mức) đi theo “chando” và “vāyāmo”.",
+    "en": "vāyāmo: nominative singular masculine; “adhimatto” (extraordinary) agrees with “chando” and “vāyāmo”."
+   },
+   {
+    "vi": "vāyāmaṃ: cách 2, số ít, bổ nghĩa cho “karoti” (làm); “parakkamaṃ” (sự ra sức) là từ gần nghĩa.",
+    "en": "vāyāmaṃ: accusative singular, object of “karoti” (makes); “parakkamaṃ” (exertion) is a near synonym."
+   }
+  ]
+ }
+}

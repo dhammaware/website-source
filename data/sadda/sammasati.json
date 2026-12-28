@@ -1,0 +1,172 @@
+{
+ "id": "sammasati",
+ "lemma": "sammāsati",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-25",
+ "ipa": "/s̪əmmɑːs̪ət̪ɪ/",
+ "hint_vi": "",
+ "syllables": "sam·mā·sa·ti",
+ "pos": {
+  "vi": "danh từ, giống cái (còn là tính từ)",
+  "en": "noun, feminine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh niệm; niệm chân chánh.",
+   "en": "right mindfulness; perfect presence; correct awareness",
+   "src": "dpd",
+   "tag": "sammāsati 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh niệm.",
+   "en": "(adjective) with correct present moment awareness",
+   "src": "dpd",
+   "tag": "sammāsati 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + sati; từ ghép, “niệm đúng đắn”. sammā (đúng đắn, chân chánh), sati (niệm).",
+  "en": "DPD: sammā + sati; compound, “right mindfulness”. sammā (rightly), sati (mindfulness)."
+ },
+ "related": [
+  {
+   "pali": "sati",
+   "vi": "niệm",
+   "en": "mindfulness"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "micchāsati",
+   "vi": "tà niệm",
+   "en": "wrong mindfulness"
+  },
+  {
+   "pali": "sammāsamādhi",
+   "vi": "chánh định",
+   "en": "right concentration"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "So sato micchāvācaṃ pajahati, sato sammāvācaṃ upasampajja viharati; sāssa hoti sammāsati.",
+   "vi": "Vị ấy có niệm, từ bỏ tà ngữ; có niệm, đạt đến và an trú trong chánh ngữ. Đó là chánh niệm của vị ấy.",
+   "ref_vi": "Majjhimanikāya, Mahācattārīsakasutta (MN 117) (SuttaCentral: MN 117), bản VRI/CST4; trang PTS: tập 3, tr. 74",
+   "ref_en": "Majjhimanikāya, Mahācattārīsakasutta (MN 117) (SuttaCentral MN 117), VRI/CST4 edition; PTS page: vol. 3, p. 74",
+   "en": "Mindfully they give up wrong speech and take up right speech: that’s their right mindfulness.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā upaṭṭhānalakkhaṇā sammāsati.",
+   "vi": "Chánh niệm có đặc tính là có mặt một cách chân chánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right mindfulness has the characteristic of being rightly present.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Là chi thứ bảy của Thánh đạo tám chi; kinh giải thích bằng bốn niệm xứ (satipaṭṭhāna)."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The seventh factor of the noble eightfold path; the suttas explain it by the four establishments of mindfulness (satipaṭṭhāna)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammāsati",
+      "sammāsatiyo, sammāsatī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammāsatiṃ",
+      "sammāsatiyo, sammāsatī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammāsatiyā",
+      "sammāsatibhi, sammāsatībhi, sammāsatīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammāsatiyā",
+      "sammāsatīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammāsatito, sammāsatiyā",
+      "sammāsatibhi, sammāsatībhi, sammāsatīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammāsatiyā",
+      "sammāsatīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammāsatiyaṃ, sammāsatiyā",
+      "sammāsatisu, sammāsatīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammāsati",
+      "sammāsatiyo, sammāsatī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammāsati: cách 1, số ít, giống cái; “sāssa” = sā + assa (đó … của vị ấy).",
+    "en": "sammāsati: nominative singular feminine; “sāssa” = sā + assa (that … of theirs)."
+   },
+   {
+    "vi": "sammāsati: cách 1, số ít; “upaṭṭhāna” (sự có mặt, sự thiết lập) cũng gặp trong “satipaṭṭhāna”.",
+    "en": "sammāsati: nominative singular; “upaṭṭhāna” (presence, establishing) is also found in “satipaṭṭhāna”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "id": "sammaditthi",
+ "lemma": "sammādiṭṭhi",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-19",
+ "ipa": "/s̪əmmɑːd̪ɪʈʈʰɪ/",
+ "hint_vi": "",
+ "syllables": "sam·mā·diṭ·ṭhi",
+ "pos": {
+  "vi": "danh từ, giống cái (còn là tính từ)",
+  "en": "noun, feminine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh kiến; cái thấy đúng.",
+   "en": "right view; correct outlook; correct belief",
+   "src": "dpd",
+   "tag": "sammādiṭṭhi 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh kiến.",
+   "en": "(adjective) having right view; with correct outlook",
+   "src": "dpd",
+   "tag": "sammādiṭṭhi 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + diṭṭhi; từ ghép, “cái thấy đúng đắn”. sammā (đúng đắn, chân chánh), diṭṭhi (cái thấy, quan điểm).",
+  "en": "DPD: sammā + diṭṭhi; compound, “right view”. sammā (rightly), diṭṭhi (view)."
+ },
+ "related": [
+  {
+   "pali": "diṭṭhi",
+   "vi": "cái thấy; quan điểm",
+   "en": "view"
+  },
+  {
+   "pali": "micchādiṭṭhi",
+   "vi": "tà kiến",
+   "en": "wrong view"
+  },
+  {
+   "pali": "sammāsaṅkappa",
+   "vi": "chánh tư duy",
+   "en": "right intention"
+  },
+  {
+   "pali": "magga",
+   "vi": "con đường",
+   "en": "path"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Dve kho, āvuso, paccayā sammādiṭṭhiyā uppādāya – parato ca ghoso, yoniso ca manasikāro.",
+   "vi": "Này hiền giả, có hai duyên để chánh kiến sanh khởi: lời nói từ người khác và sự tác ý khéo léo.",
+   "ref_vi": "Majjhimanikāya, Mahāvedallasutta (MN 43) (SuttaCentral: MN 43), bản VRI/CST4; trang PTS: tập 1, tr. 294",
+   "ref_en": "Majjhimanikāya, Mahāvedallasutta (MN 43) (SuttaCentral MN 43), VRI/CST4 edition; PTS page: vol. 1, p. 294",
+   "en": "There are two conditions for the arising of right view: the voice of another and rational application of mind.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "… sammādassanalakkhaṇā sammādiṭṭhi.",
+   "vi": "… chánh kiến có đặc tính là thấy đúng.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "… right view has the characteristic of seeing rightly.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Là chi thứ nhất của Thánh đạo tám chi; kinh giải thích là trí biết về khổ, khổ tập, khổ diệt và con đường đưa đến khổ diệt."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The first factor of the noble eightfold path; the suttas explain it as knowledge of suffering, its origin, its cessation and the path leading to its cessation."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammādiṭṭhi",
+      "sammādiṭṭhiyo, sammādiṭṭhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammādiṭṭhiṃ",
+      "sammādiṭṭhiyo, sammādiṭṭhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammādiṭṭhiyā",
+      "sammādiṭṭhibhi, sammādiṭṭhībhi, sammādiṭṭhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammādiṭṭhiyā",
+      "sammādiṭṭhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammādiṭṭhito, sammādiṭṭhiyā",
+      "sammādiṭṭhibhi, sammādiṭṭhībhi, sammādiṭṭhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammādiṭṭhiyā",
+      "sammādiṭṭhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammādiṭṭhiyaṃ, sammādiṭṭhiyā",
+      "sammādiṭṭhisu, sammādiṭṭhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammādiṭṭhi",
+      "sammādiṭṭhiyo, sammādiṭṭhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammādiṭṭhiyā: cách 6, số ít, giống cái, “của chánh kiến”; “uppādāya” (để sanh khởi) là cách 4.",
+    "en": "sammādiṭṭhiyā: genitive singular feminine, “of right view”; “uppādāya” (for the arising) is dative."
+   },
+   {
+    "vi": "sammādiṭṭhi: cách 1, số ít; “sammādassanalakkhaṇā” (có đặc tính thấy đúng) là tính từ giống cái đi theo.",
+    "en": "sammādiṭṭhi: nominative singular; “sammādassanalakkhaṇā” (having the characteristic of seeing rightly) is a feminine adjective agreeing with it."
+   }
+  ]
+ }
+}

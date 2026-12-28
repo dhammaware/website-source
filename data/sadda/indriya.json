@@ -1,0 +1,179 @@
+{
+ "id": "indriya",
+ "lemma": "indriya",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-14",
+ "ipa": "/ɪn̪d̪ɾɪjə/",
+ "hint_vi": "",
+ "syllables": "in·dri·ya",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "quyền; căn; năng lực làm chủ trong phần việc của mình.",
+   "en": "sense; mental faculty; power",
+   "src": "dpd",
+   "tag": "indriya 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "giác quan; căn (mắt, tai, mũi, lưỡi, thân, ý).",
+   "en": "sense base; sense organ",
+   "src": "dpd",
+   "tag": "indriya 3",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "vẻ bên ngoài; thần sắc.",
+   "en": "features; appearance; faculties",
+   "src": "dpd",
+   "tag": "indriya 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: indra + iya; nghĩa đen “thuộc về Inda”. indra (vua trời, bậc làm chủ), hậu tố iya.",
+  "en": "DPD: indra + iya; literally “belonging to Inda”. indra (the ruler of the gods, a lord), suffix iya."
+ },
+ "related": [
+  {
+   "pali": "bala",
+   "vi": "lực",
+   "en": "power"
+  },
+  {
+   "pali": "saddhindriya",
+   "vi": "tín quyền",
+   "en": "faculty of faith"
+  },
+  {
+   "pali": "paññindriya",
+   "vi": "tuệ quyền",
+   "en": "faculty of wisdom"
+  },
+  {
+   "pali": "indriyasaṃvara",
+   "vi": "sự thu thúc các căn",
+   "en": "restraint of the sense faculties"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Pañcimāni, bhikkhave, indriyāni. Katamāni pañca? Saddhindriyaṃ, vīriyindriyaṃ, satindriyaṃ, samādhindriyaṃ, paññindriyaṃ …",
+   "vi": "Này các tỳ khưu, có năm quyền này. Thế nào là năm? Tín quyền, tấn quyền, niệm quyền, định quyền, tuệ quyền …",
+   "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta, Suddhikasutta (SN 48.1) (SuttaCentral: SN 48.1), bản VRI/CST4; trang PTS: tập 5, tr. 193",
+   "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta, Suddhikasutta (SN 48.1) (SuttaCentral SN 48.1), VRI/CST4 edition; PTS page: vol. 5, p. 193",
+   "en": "Mendicants, there are these five faculties. What five? The faculties of faith, energy, mindfulness, immersion, and wisdom.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sāva assaddhiyassa abhibhavanato adhipatiyaṭṭhena indriyaṃ. Adhimokkhalakkhaṇe vā indaṭṭhaṃ kāretīti indriyaṃ.",
+   "vi": "Chính tín ấy, vì chế ngự sự không có niềm tin, nên gọi là quyền theo nghĩa làm chủ. Hoặc vì nó giữ vai trò làm chủ trong đặc tính quyết tín, nên gọi là quyền.",
+   "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Indriyarāsivaṇṇanā, bản VRI/CST4; trang PTS: tr. 119",
+   "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Indriyarāsivaṇṇanā, VRI/CST4 edition; PTS page: p. 119",
+   "en": "That same faith, because it overcomes lack of faith, is a faculty in the sense of mastery. Or it is a faculty because it exercises lordship in the characteristic of resolving.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Năm quyền ở đây còn gọi là năm căn: tín, tấn, niệm, định, tuệ. Khi nói về sáu giác quan, “indriya” thường được dịch là căn."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "These five are the faculties of faith, energy, mindfulness, concentration and wisdom. Of the six senses, “indriya” is usually rendered sense faculty."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "indriyaṃ",
+      "indriyā, indriyāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "indriyaṃ",
+      "indriyāni, indriye",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "indriyā, indriyena",
+      "indriyebhi, indriyehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "indriyassa, indriyāya",
+      "indriyānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "indriyato, indriyamhā, indriyasmā, indriyā",
+      "indriyebhi, indriyehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "indriyassa",
+      "indriyāna, indriyānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "indriyamhi, indriyasmiṃ, indriye",
+      "indriyesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "indriya, indriyaṃ, indriyā",
+      "indriyā, indriyāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "indriyāni: cách 1, số nhiều, giống trung; “saddhindriyaṃ” = saddhā + indriyaṃ.",
+    "en": "indriyāni: nominative plural neuter; “saddhindriyaṃ” = saddhā + indriyaṃ."
+   },
+   {
+    "vi": "indriyaṃ: cách 1, số ít; “adhipatiyaṭṭhena” (theo nghĩa làm chủ) là cách 3. Đoạn này giải thích tín quyền.",
+    "en": "indriyaṃ: nominative singular; “adhipatiyaṭṭhena” (in the sense of mastery) is instrumental. The passage explains the faculty of faith."
+   }
+  ]
+ }
+}

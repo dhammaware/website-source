@@ -1,0 +1,165 @@
+{
+ "id": "dhammavicaya",
+ "lemma": "dhammavicaya",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-17",
+ "ipa": "/d̪ʰəmməʋɪt͡ʃəjə/",
+ "hint_vi": "",
+ "syllables": "dham·ma·vi·ca·ya",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "trạch pháp; sự phân tích, xem xét các pháp.",
+   "en": "investigation of reality; examining states; analysing the teaching",
+   "src": "dpd",
+   "tag": "dhammavicaya",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: dhamma + vicaya; từ ghép, “sự xem xét pháp”. dhamma (pháp), vicaya (sự xem xét, chọn lựa).",
+  "en": "DPD: dhamma + vicaya; compound, “investigation of dhamma”. dhamma (state, teaching), vicaya (investigation)."
+ },
+ "related": [
+  {
+   "pali": "vicaya",
+   "vi": "sự xem xét",
+   "en": "investigation"
+  },
+  {
+   "pali": "bojjhaṅga",
+   "vi": "giác chi",
+   "en": "factor of awakening"
+  },
+  {
+   "pali": "paññā",
+   "vi": "tuệ",
+   "en": "wisdom"
+  },
+  {
+   "pali": "vīmaṃsā",
+   "vi": "sự thẩm sát",
+   "en": "inquiry"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yasmiṃ samaye, bhikkhave, bhikkhu tathāsato viharanto taṃ dhammaṃ paññāya pavicinati pavicayati parivīmaṃsaṃ āpajjati, dhammavicayasambojjhaṅgo tasmiṃ samaye bhikkhuno āraddho hoti, dhammavicayasambojjhaṅgaṃ tasmiṃ samaye bhikkhu bhāveti, dhammavicayasambojjhaṅgo tasmiṃ samaye bhikkhuno bhāvanāpāripūriṃ gacchati.",
+   "vi": "Này các tỳ khưu, khi vị tỳ khưu sống có niệm như vậy, dùng tuệ xem xét, tìm hiểu, thẩm sát kỹ pháp ấy, lúc ấy trạch pháp giác chi được khởi lên nơi vị ấy, lúc ấy vị ấy tu tập trạch pháp giác chi, lúc ấy trạch pháp giác chi nơi vị ấy đi đến viên mãn nhờ tu tập.",
+   "ref_vi": "Majjhimanikāya, Ānāpānassatisutta (MN 118) (SuttaCentral: MN 118), bản VRI/CST4; trang PTS: tập 3, tr. 85",
+   "ref_en": "Majjhimanikāya, Ānāpānassatisutta (MN 118) (SuttaCentral MN 118), VRI/CST4 edition; PTS page: vol. 3, p. 85",
+   "en": "At such a time, a mendicant has initiated the awakening factor of investigation of principles; they develop it and perfect it.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "… catusaccadhamme vicinātīti dhammavicayo.",
+   "vi": "… xem xét các pháp thuộc bốn sự thật, nên gọi là trạch pháp.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 83",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 83",
+   "en": "… it investigates the things that make up the four truths, so it is called investigation of dhamma.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD). Trong kinh thường nằm trong từ ghép “dhammavicayasambojjhaṅga”.",
+    "Là giác chi thứ hai, sau niệm (sati) và trước tinh tấn (vīriya)."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD). In the suttas it usually stands in the compound “dhammavicayasambojjhaṅga”.",
+    "The second factor of awakening, after mindfulness (sati) and before energy (vīriya)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "dhammavicayo",
+      "dhammavicayā, dhammavicayāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "dhammavicayaṃ",
+      "dhammavicaye",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "dhammavicayā, dhammavicayena",
+      "dhammavicayebhi, dhammavicayehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "dhammavicayassa, dhammavicayāya",
+      "dhammavicayānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "dhammavicayato, dhammavicayamhā, dhammavicayasmā, dhammavicayā",
+      "dhammavicayato, dhammavicayebhi, dhammavicayehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "dhammavicayassa",
+      "dhammavicayāna, dhammavicayānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "dhammavicayamhi, dhammavicayasmiṃ, dhammavicaye",
+      "dhammavicayesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "dhammavicaya, dhammavicayā",
+      "dhammavicayā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "dhammavicayasambojjhaṅgo: từ ghép, cách 1, số ít, giống đực; động từ “pavicinati” (xem xét) cùng gốc với vicaya.",
+    "en": "dhammavicayasambojjhaṅgo: compound, nominative singular masculine; the verb “pavicinati” (investigates) is from the same root as vicaya."
+   },
+   {
+    "vi": "dhammavicayo: cách 1, số ít; “catusaccadhamme” là cách 2, số nhiều, bổ nghĩa cho “vicināti” (xem xét).",
+    "en": "dhammavicayo: nominative singular; “catusaccadhamme” is accusative plural, object of “vicināti” (investigates)."
+   }
+  ]
+ }
+}

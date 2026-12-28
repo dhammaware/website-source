@@ -1,0 +1,172 @@
+{
+ "id": "chanda",
+ "lemma": "chanda",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-12",
+ "ipa": "/t͡ʃʰən̪d̪ə/",
+ "hint_vi": "",
+ "syllables": "chan·da",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "ước muốn; ý muốn làm; sự mong muốn.",
+   "en": "interest; desire; wish; intention; impulse",
+   "src": "dpd",
+   "tag": "chanda 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(trong Luật) sự đồng thuận; sự gởi lời thuận.",
+   "en": "(vinaya) agreement; approval; consent",
+   "src": "dpd",
+   "tag": "chanda 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: √chand + a. Căn từ √chand (muốn, ưa thích), hậu tố a.",
+  "en": "DPD: √chand + a. Root √chand (to wish, to like), suffix a."
+ },
+ "related": [
+  {
+   "pali": "iddhipāda",
+   "vi": "như ý túc",
+   "en": "basis of power"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  },
+  {
+   "pali": "kāmacchanda",
+   "vi": "dục tham",
+   "en": "sensual desire"
+  },
+  {
+   "pali": "ussāha",
+   "vi": "sự nỗ lực",
+   "en": "exertion"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Ussāhassa kho, bhāradvāja, chando bahukāro.",
+   "vi": "Này Bhāradvāja, đối với sự nỗ lực, ước muốn là điều giúp ích nhiều.",
+   "ref_vi": "Majjhimanikāya, Caṅkīsutta (MN 95) (SuttaCentral: MN 95), bản VRI/CST4; trang PTS: tập 2, tr. 174",
+   "ref_en": "Majjhimanikāya, Caṅkīsutta (MN 95) (SuttaCentral MN 95), VRI/CST4 edition; PTS page: vol. 2, p. 174",
+   "en": "Enthusiasm is helpful for making an attempt …",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Chando jāyatīti kattukamyatākusalacchando jāyati.",
+   "vi": "“Chando jāyati” (ước muốn sanh khởi): ước muốn thiện, tức là ý muốn làm, sanh khởi.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Kīṭāgirisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 193",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Kīṭāgirisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 193",
+   "en": "“Chando jāyati” (desire arises): wholesome desire arises, that is, the wish to act.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Tốt hay không tốt tuỳ vào điều được mong muốn: “kusalacchanda” là ước muốn thiện, “kāmacchanda” là dục tham, một trong năm triền cái."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "It is wholesome or not according to what is desired: “kusalacchanda” is wholesome desire, “kāmacchanda” is sensual desire, one of the five hindrances."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "chando",
+      "chandā, chandāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "chandaṃ",
+      "chande",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "chandā, chandena",
+      "chandebhi, chandehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "chandassa, chandāya",
+      "chandānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "chandato, chandamhā, chandasmā, chandā",
+      "chandato, chandebhi, chandehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "chandassa",
+      "chandāna, chandānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "chandamhi, chandasmiṃ, chande",
+      "chandesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "chanda, chandā",
+      "chandā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "chando: cách 1, số ít, giống đực; “bahukāro” (giúp ích nhiều) đi theo.",
+    "en": "chando: nominative singular masculine; “bahukāro” (helpful) agrees with it."
+   },
+   {
+    "vi": "chando: cách 1, số ít; trong từ ghép “kusalacchando” chữ ch được viết đôi.",
+    "en": "chando: nominative singular; in the compound “kusalacchando” the ch is doubled."
+   }
+  ]
+ }
+}

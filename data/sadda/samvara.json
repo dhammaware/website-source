@@ -1,0 +1,165 @@
+{
+ "id": "samvara",
+ "lemma": "saṃvara",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-05",
+ "ipa": "/s̪ə̃ʋəɾə/",
+ "hint_vi": "",
+ "syllables": "saṃ·va·ra",
+ "pos": {
+  "vi": "danh từ, giống đực",
+  "en": "noun, masculine"
+ },
+ "meanings": [
+  {
+   "vi": "sự thu thúc; sự gìn giữ, phòng hộ.",
+   "en": "control; restraint; holding back",
+   "src": "dpd",
+   "tag": "saṃvara 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: saṃ + √var + a. Tiền tố saṃ, căn từ √var (che, ngăn), hậu tố a; từ động từ saṃvarati.",
+  "en": "DPD: saṃ + √var + a. Prefix saṃ, root √var (to cover, to hold back), suffix a; from the verb saṃvarati."
+ },
+ "related": [
+  {
+   "pali": "padhāna",
+   "vi": "sự nỗ lực",
+   "en": "striving"
+  },
+  {
+   "pali": "indriyasaṃvara",
+   "vi": "sự thu thúc các căn",
+   "en": "restraint of the sense faculties"
+  },
+  {
+   "pali": "sīla",
+   "vi": "giới",
+   "en": "virtue"
+  },
+  {
+   "pali": "asaṃvara",
+   "vi": "sự không thu thúc",
+   "en": "lack of restraint"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Vuddhihesā, bhaddāli, ariyassa vinaye yo accayaṃ accayato disvā yathādhammaṃ paṭikaroti, āyatiṃ saṃvaraṃ āpajjati.",
+   "vi": "Này Bhaddāli, đây là sự tăng trưởng trong giới luật của bậc Thánh: thấy lỗi là lỗi, sửa lại đúng theo pháp, và giữ sự thu thúc trong tương lai.",
+   "ref_vi": "Majjhimanikāya, Bhaddālisutta (MN 65) (SuttaCentral: MN 65), bản VRI/CST4; trang PTS: tập 1, tr. 440",
+   "ref_en": "Majjhimanikāya, Bhaddālisutta (MN 65) (SuttaCentral MN 65), VRI/CST4 edition; PTS page: vol. 1, p. 440",
+   "en": "For it is growth in the training of the Noble One to recognize a mistake for what it is, deal with it properly, and commit to restraint in the future.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Saṃvarapadhānanti cakkhādīni saṃvarantassa uppannavīriyaṃ.",
+   "vi": "“Saṃvarapadhāna” (nỗ lực thu thúc): sự tinh tấn sanh khởi nơi người đang thu thúc mắt và các căn khác.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1019",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1019",
+   "en": "“Saṃvarapadhāna” (the striving of restraint): the energy arisen in one who is restraining the eye and the other faculties.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là nỗ lực thứ nhất trong bốn nỗ lực: giữ gìn các căn để điều bất thiện chưa sanh không sanh."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The first of the four strivings: guarding the faculties so that unarisen unwholesome states do not arise."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "saṃvaro",
+      "saṃvarā, saṃvarāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "saṃvaraṃ",
+      "saṃvare",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "saṃvarā, saṃvarena",
+      "saṃvarebhi, saṃvarehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "saṃvarassa, saṃvarāya",
+      "saṃvarānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "saṃvarato, saṃvaramhā, saṃvarasmā, saṃvarā",
+      "saṃvarato, saṃvarebhi, saṃvarehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "saṃvarassa",
+      "saṃvarāna, saṃvarānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "saṃvaramhi, saṃvarasmiṃ, saṃvare",
+      "saṃvaresu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "saṃvara, saṃvarā",
+      "saṃvarā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "saṃvaraṃ: cách 2, số ít, giống đực, bổ nghĩa cho “āpajjati” (đi đến, giữ lấy).",
+    "en": "saṃvaraṃ: accusative singular masculine, object of “āpajjati” (enters upon)."
+   },
+   {
+    "vi": "saṃvara đứng đầu từ ghép “saṃvarapadhāna”; “saṃvarantassa” (của người đang thu thúc) là phân từ cùng gốc.",
+    "en": "saṃvara is the first part of the compound “saṃvarapadhāna”; “saṃvarantassa” (of one restraining) is a participle of the same verb."
+   }
+  ]
+ }
+}

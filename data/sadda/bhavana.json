@@ -1,0 +1,172 @@
+{
+ "id": "bhavana",
+ "lemma": "bhāvanā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-07",
+ "ipa": "/bʰɑːʋən̪ɑː/",
+ "hint_vi": "",
+ "syllables": "bhā·va·nā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự tu tập; sự làm cho phát triển; thiền tập.",
+   "en": "developing; cultivating; meditating",
+   "src": "dpd",
+   "tag": "bhāvanā 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "sự kính trọng; danh dự; tiếng tốt.",
+   "en": "honour; reverence; status; reputation",
+   "src": "dpd",
+   "tag": "bhāvanā 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: bhāve + anā; nghĩa đen “sự làm cho có mặt”. Căn từ √bhū (là, trở thành), hậu tố anā; từ động từ bhāveti (làm cho phát triển).",
+  "en": "DPD: bhāve + anā; literally “causing to be”. Root √bhū (to be), suffix anā; from the verb bhāveti (develops)."
+ },
+ "related": [
+  {
+   "pali": "bhāveti",
+   "vi": "tu tập, làm cho phát triển",
+   "en": "develops"
+  },
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  },
+  {
+   "pali": "mettābhāvanā",
+   "vi": "sự tu tập tâm từ",
+   "en": "development of friendliness"
+  },
+  {
+   "pali": "kammaṭṭhāna",
+   "vi": "đề mục thiền",
+   "en": "meditation subject"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Ānāpānassatiṃ, rāhula, bhāvanaṃ bhāvehi. Ānāpānassati hi te, rāhula, bhāvitā bahulīkatā mahapphalā hoti mahānisaṃsā.",
+   "vi": "Này Rāhula, hãy tu tập niệm hơi thở. Này Rāhula, niệm hơi thở, khi được tu tập, được làm cho sung mãn, có quả lớn, có lợi ích lớn.",
+   "ref_vi": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral: MN 62), bản VRI/CST4; trang PTS: tập 1, tr. 425",
+   "ref_en": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral MN 62), VRI/CST4 edition; PTS page: vol. 1, p. 425",
+   "en": "Develop mindfulness of breathing. When mindfulness of breathing is developed and cultivated it’s very fruitful and beneficial.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Bhāvanāpadhānanti bojjhaṅge bhāventassa uppannavīriyaṃ.",
+   "vi": "“Bhāvanāpadhāna” (nỗ lực tu tập): sự tinh tấn sanh khởi nơi người đang tu tập các giác chi.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1019",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1019",
+   "en": "“Bhāvanāpadhāna” (the striving of development): the energy arisen in one who is developing the factors of awakening.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là nỗ lực thứ ba trong bốn nỗ lực. Nghĩa thứ hai hiếm gặp, DPD dẫn từ kệ Pháp cú 73."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The third of the four strivings. The second meaning is rare; DPD cites it from Dhammapada 73."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "bhāvanā",
+      "bhāvanā, bhāvanāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "bhāvanaṃ",
+      "bhāvanā, bhāvanāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "bhāvanā, bhāvanāya",
+      "bhāvanābhi, bhāvanāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "bhāvanāya",
+      "bhāvanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "bhāvanato, bhāvanāto, bhāvanāya",
+      "bhāvanābhi, bhāvanāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "bhāvanāya",
+      "bhāvanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "bhāvanāya, bhāvanāyaṃ",
+      "bhāvanāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "bhāvana, bhāvane",
+      "bhāvanā, bhāvanāyo, bhāvane",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "bhāvanaṃ: cách 2, số ít, giống cái, đi với động từ cùng gốc “bhāvehi” (hãy tu tập).",
+    "en": "bhāvanaṃ: accusative singular feminine, with the verb from the same root, “bhāvehi” (develop)."
+   },
+   {
+    "vi": "bhāvanā đứng đầu từ ghép “bhāvanāpadhāna”; “bhāventassa” (của người đang tu tập) là phân từ cùng gốc.",
+    "en": "bhāvanā is the first part of the compound “bhāvanāpadhāna”; “bhāventassa” (of one developing) is a participle of the same verb."
+   }
+  ]
+ }
+}

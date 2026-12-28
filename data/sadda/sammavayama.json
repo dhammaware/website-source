@@ -1,0 +1,172 @@
+{
+ "id": "sammavayama",
+ "lemma": "sammāvāyāma",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-24",
+ "ipa": "/s̪əmmɑːʋɑːjɑːmə/",
+ "hint_vi": "",
+ "syllables": "sam·mā·vā·yā·ma",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh tinh tấn; sự cố gắng chân chánh.",
+   "en": "correct effort; right striving",
+   "src": "dpd",
+   "tag": "sammāvāyāma 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh tinh tấn.",
+   "en": "(adjective) with correct effort; having right endeavour",
+   "src": "dpd",
+   "tag": "sammāvāyāma 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + vāyāma; từ ghép, “sự cố gắng đúng đắn”. sammā (đúng đắn, chân chánh), vāyāma (sự cố gắng).",
+  "en": "DPD: sammā + vāyāma; compound, “right effort”. sammā (rightly), vāyāma (effort)."
+ },
+ "related": [
+  {
+   "pali": "vāyāma",
+   "vi": "sự cố gắng",
+   "en": "effort"
+  },
+  {
+   "pali": "sammappadhāna",
+   "vi": "chánh cần",
+   "en": "right striving"
+  },
+  {
+   "pali": "micchāvāyāma",
+   "vi": "tà tinh tấn",
+   "en": "wrong effort"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Yo ca sammāvāyāmo yā ca sammāsati yo ca sammāsamādhi ime dhammā samādhikkhandhe saṅgahitā.",
+   "vi": "Chánh tinh tấn, chánh niệm và chánh định: những pháp này được gồm trong định uẩn.",
+   "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 301",
+   "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 301",
+   "en": "Right effort, right mindfulness, and right immersion: these things are included in the spectrum of immersion.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā paggahalakkhaṇo sammāvāyāmo.",
+   "vi": "Chánh tinh tấn có đặc tính là nâng đỡ, thúc đẩy một cách chân chánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right effort has the characteristic of rightly exerting.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+    "Là chi thứ sáu của Thánh đạo tám chi; kinh giải thích bằng bốn chánh cần (sammappadhāna)."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD).",
+    "The sixth factor of the noble eightfold path; the suttas explain it by the four right strivings (sammappadhāna)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammāvāyāmo",
+      "sammāvāyāmā, sammāvāyāmāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammāvāyāmaṃ",
+      "sammāvāyāme",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammāvāyāmā, sammāvāyāmena",
+      "sammāvāyāmebhi, sammāvāyāmehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammāvāyāmassa, sammāvāyāmāya",
+      "sammāvāyāmānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammāvāyāmato, sammāvāyāmamhā, sammāvāyāmasmā, sammāvāyāmā",
+      "sammāvāyāmato, sammāvāyāmebhi, sammāvāyāmehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammāvāyāmassa",
+      "sammāvāyāmāna, sammāvāyāmānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammāvāyāmamhi, sammāvāyāmasmiṃ, sammāvāyāme",
+      "sammāvāyāmesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammāvāyāma, sammāvāyāmā",
+      "sammāvāyāmā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammāvāyāmo: cách 1, số ít, giống đực, nên đi với “yo”; sammāsati là giống cái, nên đi với “yā”.",
+    "en": "sammāvāyāmo: nominative singular masculine, hence “yo”; sammāsati is feminine, hence “yā”."
+   },
+   {
+    "vi": "sammāvāyāmo: cách 1, số ít; “paggaha” là sự nâng lên, ra sức.",
+    "en": "sammāvāyāmo: nominative singular; “paggaha” is lifting up, exerting."
+   }
+  ]
+ }
+}

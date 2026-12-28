@@ -1,0 +1,165 @@
+{
+ "id": "anurakkhana",
+ "lemma": "anurakkhaṇā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-08",
+ "ipa": "/ən̪uɾəkkʰəɳɑː/",
+ "hint_vi": "",
+ "syllables": "a·nu·rak·kha·ṇā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự giữ gìn; sự bảo vệ, chăm sóc.",
+   "en": "guarding; protecting; preserving; looking after",
+   "src": "dpd",
+   "tag": "anurakkhaṇā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: anu + √rakkh + aṇā; nghĩa đen “giữ gìn theo sát”. Tiền tố anu (theo), căn từ √rakkh (giữ gìn), hậu tố aṇā; từ động từ anurakkhati.",
+  "en": "DPD: anu + √rakkh + aṇā; literally “guarding along”. Prefix anu (along), root √rakkh (to guard), suffix aṇā; from the verb anurakkhati."
+ },
+ "related": [
+  {
+   "pali": "anurakkhati",
+   "vi": "giữ gìn, bảo vệ",
+   "en": "guards, preserves"
+  },
+  {
+   "pali": "padhāna",
+   "vi": "sự nỗ lực",
+   "en": "striving"
+  },
+  {
+   "pali": "ārakkha",
+   "vi": "sự canh giữ",
+   "en": "protection"
+  },
+  {
+   "pali": "samādhinimitta",
+   "vi": "tướng của định",
+   "en": "basis of concentration"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Saṃvaro ca pahānañca, bhāvanā anurakkhaṇā; Ete padhānā cattāro, desitādiccabandhunā.",
+   "vi": "Thu thúc và đoạn trừ, tu tập và giữ gìn: đó là bốn nỗ lực, bậc Thân tộc Mặt trời đã dạy.",
+   "ref_vi": "Aṅguttaranikāya, Catukkanipāta, Saṃvarasutta (AN 4.14) (SuttaCentral: AN 4.14), bản VRI/CST4; trang PTS: tập 2, tr. 17",
+   "ref_en": "Aṅguttaranikāya, Catukkanipāta, Saṃvarasutta (AN 4.14) (SuttaCentral AN 4.14), VRI/CST4 edition; PTS page: vol. 2, p. 17",
+   "en": "Restraint and giving up, development and preservation: these are the four efforts taught by the Kinsman of the Sun.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Anurakkhaṇāpadhānanti samādhinimittaṃ anurakkhantassa uppannavīriyaṃ.",
+   "vi": "“Anurakkhaṇāpadhāna” (nỗ lực giữ gìn): sự tinh tấn sanh khởi nơi người đang giữ gìn tướng của định.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 1019",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Saṅgītisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 1019",
+   "en": "“Anurakkhaṇāpadhāna” (the striving of preservation): the energy arisen in one who is preserving the basis of concentration.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Là nỗ lực thứ tư trong bốn nỗ lực: giữ gìn điều thiện đã sanh. “Thân tộc Mặt trời” (ādiccabandhu) là một danh hiệu của Đức Phật."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The fourth of the four strivings: preserving what is wholesome once it has arisen. “Kinsman of the Sun” (ādiccabandhu) is a title of the Buddha."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "anurakkhaṇā",
+      "anurakkhaṇā, anurakkhaṇāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "anurakkhaṇaṃ",
+      "anurakkhaṇā, anurakkhaṇāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "anurakkhaṇā, anurakkhaṇāya",
+      "anurakkhaṇābhi, anurakkhaṇāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "anurakkhaṇāya",
+      "anurakkhaṇānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "anurakkhaṇato, anurakkhaṇāto, anurakkhaṇāya",
+      "anurakkhaṇābhi, anurakkhaṇāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "anurakkhaṇāya",
+      "anurakkhaṇānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "anurakkhaṇāya, anurakkhaṇāyaṃ",
+      "anurakkhaṇāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "anurakkhaṇa, anurakkhaṇe",
+      "anurakkhaṇā, anurakkhaṇāyo, anurakkhaṇe",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "anurakkhaṇā: cách 1, số ít, giống cái, đứng cùng hàng với saṃvaro, pahānaṃ, bhāvanā.",
+    "en": "anurakkhaṇā: nominative singular feminine, in line with saṃvaro, pahānaṃ and bhāvanā."
+   },
+   {
+    "vi": "anurakkhaṇā đứng đầu từ ghép; “anurakkhantassa” (của người đang giữ gìn) là phân từ cùng gốc.",
+    "en": "anurakkhaṇā is the first part of the compound; “anurakkhantassa” (of one preserving) is a participle of the same verb."
+   }
+  ]
+ }
+}

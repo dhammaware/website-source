@@ -1,0 +1,242 @@
+{
+ "id": "sammappadhana",
+ "lemma": "sammappadhāna",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-03",
+ "ipa": "/s̪əmməppəd̪ʰɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "sam·map·pa·dhā·na",
+ "pos": {
+  "vi": "danh từ, giống trung và giống đực (còn là tính từ)",
+  "en": "noun, neuter and masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh cần; sự nỗ lực chân chánh.",
+   "en": "correct application of effort",
+   "src": "dpd",
+   "tag": "sammappadhāna 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có sự nỗ lực chân chánh.",
+   "en": "(adjective) applying oneself correctly; possessing right effort",
+   "src": "dpd",
+   "tag": "sammappadhāna 3",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + padhāna; từ ghép, “sự nỗ lực đúng đắn”. sammā (đúng đắn, chân chánh), padhāna (sự nỗ lực).",
+  "en": "DPD: sammā + padhāna; compound, “right striving”. sammā (rightly), padhāna (striving)."
+ },
+ "related": [
+  {
+   "pali": "padhāna",
+   "vi": "sự nỗ lực",
+   "en": "striving"
+  },
+  {
+   "pali": "sammāvāyāma",
+   "vi": "chánh tinh tấn",
+   "en": "right effort"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  },
+  {
+   "pali": "iddhipāda",
+   "vi": "như ý túc",
+   "en": "basis of power"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Cattāro sammappadhānā samādhiparikkhārā.",
+   "vi": "Bốn chánh cần là những điều trợ giúp cho định.",
+   "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 301",
+   "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 301",
+   "en": "The four right efforts are the prerequisites for immersion.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "… sammappadhānānīti sundarapadhānāni uttamavīriyāni.",
+   "vi": "“Sammappadhānāni”: những nỗ lực tốt đẹp, những sự tinh tấn cao thượng.",
+   "ref_vi": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Catukkanipāta, Padhānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 18",
+   "ref_en": "Aṅguttaranikāya-aṭṭhakathā (Manorathapūraṇī), Catukkanipāta, Padhānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 18",
+   "en": "“Sammappadhānāni”: excellent strivings, the highest kinds of energy.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Gặp ở cả hai giống: “cattāro sammappadhānā” (giống đực) và “cattāri sammappadhānāni” (giống trung); hai bảng dưới theo DPD.",
+    "Bốn chánh cần: ngăn điều bất thiện chưa sanh, đoạn trừ điều bất thiện đã sanh, làm sanh điều thiện chưa sanh, giữ gìn và làm lớn mạnh điều thiện đã sanh."
+   ],
+   "en": [
+    "Found in both genders: “cattāro sammappadhānā” (masculine) and “cattāri sammappadhānāni” (neuter); the two tables follow DPD.",
+    "The four right efforts: to prevent unarisen unwholesome states, to abandon arisen ones, to arouse unarisen wholesome states, and to maintain and increase arisen ones."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammappadhāno",
+      "sammappadhānā, sammappadhānāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammappadhānaṃ",
+      "sammappadhāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammappadhānā, sammappadhānena",
+      "sammappadhānebhi, sammappadhānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammappadhānassa, sammappadhānāya",
+      "sammappadhānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammappadhānato, sammappadhānamhā, sammappadhānasmā, sammappadhānā",
+      "sammappadhānato, sammappadhānebhi, sammappadhānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammappadhānassa",
+      "sammappadhānāna, sammappadhānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammappadhānamhi, sammappadhānasmiṃ, sammappadhāne",
+      "sammappadhānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammappadhāna, sammappadhānā",
+      "sammappadhānā",
+      ""
+     ]
+    ]
+   },
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammappadhānaṃ",
+      "sammappadhānā, sammappadhānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammappadhānaṃ",
+      "sammappadhānāni, sammappadhāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammappadhānā, sammappadhānena",
+      "sammappadhānebhi, sammappadhānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammappadhānassa, sammappadhānāya",
+      "sammappadhānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammappadhānato, sammappadhānamhā, sammappadhānasmā, sammappadhānā",
+      "sammappadhānebhi, sammappadhānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammappadhānassa",
+      "sammappadhānāna, sammappadhānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammappadhānamhi, sammappadhānasmiṃ, sammappadhāne",
+      "sammappadhānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammappadhāna, sammappadhānaṃ, sammappadhānā",
+      "sammappadhānā, sammappadhānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammappadhānā: cách 1, số nhiều, giống đực; “cattāro” (bốn) đi theo.",
+    "en": "sammappadhānā: nominative plural masculine; “cattāro” (four) agrees with it."
+   },
+   {
+    "vi": "sammappadhānāni: cách 1, số nhiều, giống trung, khác với dạng giống đực trong câu kinh trên.",
+    "en": "sammappadhānāni: nominative plural neuter, unlike the masculine form in the sutta above."
+   }
+  ]
+ }
+}

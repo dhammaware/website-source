@@ -1,0 +1,165 @@
+{
+ "id": "satipatthana",
+ "lemma": "satipaṭṭhāna",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-01-27",
+ "ipa": "/s̪ət̪ɪpəʈʈʰɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "sa·ti·paṭ·ṭhā·na",
+ "pos": {
+  "vi": "danh từ, giống đực (cũng gặp giống trung)",
+  "en": "noun, masculine (also neuter)"
+ },
+ "meanings": [
+  {
+   "vi": "niệm xứ; sự thiết lập niệm; sự có mặt với niệm.",
+   "en": "attending mindfully; being present with mindfulness",
+   "src": "dpd",
+   "tag": "satipaṭṭhāna 1",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sati + upaṭṭhāna; từ ghép, “sự có mặt của niệm”. Chú giải còn tách là sati + paṭṭhāna (sự thiết lập).",
+  "en": "DPD: sati + upaṭṭhāna; compound, “the presence of mindfulness”. The commentary also divides it as sati + paṭṭhāna (setting up)."
+ },
+ "related": [
+  {
+   "pali": "sati",
+   "vi": "niệm",
+   "en": "mindfulness"
+  },
+  {
+   "pali": "sampajañña",
+   "vi": "sự tỉnh giác",
+   "en": "clear comprehension"
+  },
+  {
+   "pali": "kāyānupassanā",
+   "vi": "quán thân",
+   "en": "contemplation of the body"
+  },
+  {
+   "pali": "sammāsati",
+   "vi": "chánh niệm",
+   "en": "right mindfulness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Cattāro satipaṭṭhānā bhāvitā bahulīkatā satta bojjhaṅge paripūrenti.",
+   "vi": "Bốn niệm xứ, khi được tu tập, được làm cho sung mãn, làm viên mãn bảy giác chi.",
+   "ref_vi": "Majjhimanikāya, Ānāpānassatisutta (MN 118) (SuttaCentral: MN 118), bản VRI/CST4; trang PTS: tập 3, tr. 82",
+   "ref_en": "Majjhimanikāya, Ānāpānassatisutta (MN 118) (SuttaCentral MN 118), VRI/CST4 edition; PTS page: vol. 3, p. 82",
+   "en": "The four kinds of mindfulness meditation, when developed and cultivated, fulfill the seven awakening factors.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Atha vā saraṇaṭṭhena sati, upaṭṭhānaṭṭhena paṭṭhānaṃ. Iti sati ca sā paṭṭhānaṃ cātipi satipaṭṭhānaṃ.",
+   "vi": "Hoặc: gọi là niệm (sati) theo nghĩa ghi nhớ, gọi là sự thiết lập (paṭṭhāna) theo nghĩa có mặt. Vì vừa là niệm, vừa là sự thiết lập, nên gọi là niệm xứ.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 753",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahāsatipaṭṭhānasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 753",
+   "en": "Or else: it is mindfulness (sati) in the sense of remembering, and a setting up (paṭṭhāna) in the sense of being present. Because it is both mindfulness and a setting up, it is satipaṭṭhāna.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "DPD ghi cả giống đực và giống trung. Trong kinh hay gặp “cattāro satipaṭṭhānā” (giống đực); bảng dưới theo giống đực, biến cách như “dhamma”.",
+    "Bốn niệm xứ là quán thân (kāya), thọ (vedanā), tâm (citta) và pháp (dhamma)."
+   ],
+   "en": [
+    "DPD records both masculine and neuter. The suttas usually have “cattāro satipaṭṭhānā” (masculine); the table gives the masculine, declined like “dhamma”.",
+    "The four are contemplation of the body (kāya), feeling (vedanā), mind (citta) and mental objects (dhamma)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "satipaṭṭhāno",
+      "satipaṭṭhānā, satipaṭṭhānāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "satipaṭṭhānaṃ",
+      "satipaṭṭhāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "satipaṭṭhānā, satipaṭṭhānena",
+      "satipaṭṭhānebhi, satipaṭṭhānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "satipaṭṭhānassa, satipaṭṭhānāya",
+      "satipaṭṭhānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "satipaṭṭhānato, satipaṭṭhānamhā, satipaṭṭhānasmā, satipaṭṭhānā",
+      "satipaṭṭhānato, satipaṭṭhānebhi, satipaṭṭhānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "satipaṭṭhānassa",
+      "satipaṭṭhānāna, satipaṭṭhānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "satipaṭṭhānamhi, satipaṭṭhānasmiṃ, satipaṭṭhāne",
+      "satipaṭṭhānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "satipaṭṭhāna, satipaṭṭhānā",
+      "satipaṭṭhānā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "satipaṭṭhānā: cách 1, số nhiều, giống đực; “cattāro” (bốn) và “bhāvitā” (được tu tập) đi theo.",
+    "en": "satipaṭṭhānā: nominative plural masculine; “cattāro” (four) and “bhāvitā” (developed) agree with it."
+   },
+   {
+    "vi": "saraṇaṭṭhena, upaṭṭhānaṭṭhena: cách 3, số ít, “theo nghĩa ghi nhớ”, “theo nghĩa có mặt”.",
+    "en": "saraṇaṭṭhena, upaṭṭhānaṭṭhena: instrumental singular, “in the sense of remembering”, “in the sense of being present”."
+   }
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "id": "sammaajiva",
+ "lemma": "sammāājīva",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-23",
+ "ipa": "/s̪əmmɑːɑːd͡ʒiːʋə/",
+ "hint_vi": "",
+ "syllables": "sam·mā·ā·jī·va",
+ "pos": {
+  "vi": "danh từ, giống đực (còn là tính từ)",
+  "en": "noun, masculine (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "chánh mạng; cách nuôi mạng chân chánh.",
+   "en": "correct livelihood; right mode of earning a living",
+   "src": "dpd",
+   "tag": "sammāājīva 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) có chánh mạng.",
+   "en": "(adjective) with correct livelihood",
+   "src": "dpd",
+   "tag": "sammāājīva 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: sammā + ājīva; từ ghép, “sự nuôi mạng đúng đắn”. sammā (đúng đắn, chân chánh), ājīva (sự nuôi mạng).",
+  "en": "DPD: sammā + ājīva; compound, “right livelihood”. sammā (rightly), ājīva (livelihood)."
+ },
+ "related": [
+  {
+   "pali": "ājīva",
+   "vi": "sự nuôi mạng",
+   "en": "livelihood"
+  },
+  {
+   "pali": "micchāājīva",
+   "vi": "tà mạng",
+   "en": "wrong livelihood"
+  },
+  {
+   "pali": "sīla",
+   "vi": "giới",
+   "en": "virtue"
+  },
+  {
+   "pali": "sammāvāyāma",
+   "vi": "chánh tinh tấn",
+   "en": "right effort"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Katamo cāvuso, sammāājīvo? Idhāvuso, ariyasāvako micchāājīvaṃ pahāya sammāājīvena jīvikaṃ kappeti, ayaṃ vuccatāvuso – ‘sammāājīvo’.",
+   "vi": "Này chư hiền, thế nào là chánh mạng? Ở đây, này chư hiền, vị Thánh đệ tử từ bỏ tà mạng, nuôi sống bằng chánh mạng; này chư hiền, đây gọi là chánh mạng.",
+   "ref_vi": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral: MN 141), bản VRI/CST4; trang PTS: tập 3, tr. 251",
+   "ref_en": "Majjhimanikāya, Saccavibhaṅgasutta (MN 141) (SuttaCentral MN 141), VRI/CST4 edition; PTS page: vol. 3, p. 251",
+   "en": "And what is right livelihood? It’s when a noble disciple gives up wrong livelihood and earns a living by right livelihood. This is called right livelihood.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Sammā vodāpanalakkhaṇo sammāājīvo.",
+   "vi": "Chánh mạng có đặc tính là làm cho trong sạch một cách chân chánh.",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 314",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Mahālisuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 314",
+   "en": "Right livelihood has the characteristic of rightly cleansing.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD). Hai nguyên âm ā đứng cạnh nhau được giữ nguyên; cũng gặp cách viết sammājīva.",
+    "Là chi thứ năm của Thánh đạo tám chi."
+   ],
+   "en": [
+    "Masculine a-stem noun, declined like “dhamma” (DPD). The two adjoining ā vowels are kept; the spelling sammājīva is also found.",
+    "The fifth factor of the noble eightfold path."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực, biến cách như “dhamma”",
+    "en": "Masculine, declined like “dhamma”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "sammāājīvo",
+      "sammāājīvā, sammāājīvāse",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "sammāājīvaṃ",
+      "sammāājīve",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "sammāājīvā, sammāājīvena",
+      "sammāājīvebhi, sammāājīvehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "sammāājīvassa, sammāājīvāya",
+      "sammāājīvānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "sammāājīvato, sammāājīvamhā, sammāājīvasmā, sammāājīvā",
+      "sammāājīvato, sammāājīvebhi, sammāājīvehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "sammāājīvassa",
+      "sammāājīvāna, sammāājīvānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "sammāājīvamhi, sammāājīvasmiṃ, sammāājīve",
+      "sammāājīvesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "sammāājīva, sammāājīvā",
+      "sammāājīvā",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "sammāājīvena: cách 3, số ít, “bằng chánh mạng”; “micchāājīvaṃ” (tà mạng) là cách 2, bổ nghĩa cho “pahāya” (sau khi từ bỏ).",
+    "en": "sammāājīvena: instrumental singular, “by right livelihood”; “micchāājīvaṃ” (wrong livelihood) is accusative, object of “pahāya” (having given up)."
+   },
+   {
+    "vi": "sammāājīvo: cách 1, số ít; “vodāpana” là sự làm cho trong sạch.",
+    "en": "sammāājīvo: nominative singular; “vodāpana” is making clean."
+   }
+  ]
+ }
+}

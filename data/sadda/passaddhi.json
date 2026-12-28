@@ -1,0 +1,165 @@
+{
+ "id": "passaddhi",
+ "lemma": "passaddhi",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-18",
+ "ipa": "/pəs̪s̪əd̪d̪ʰɪ/",
+ "hint_vi": "",
+ "syllables": "pas·sad·dhi",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "sự an tịnh; sự lắng dịu; sự yên lặng.",
+   "en": "calm; tranquillity; peace; stillness; serenity",
+   "src": "dpd",
+   "tag": "passaddhi",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: pa + √sambh > sabh + ti. Tiền tố pa, căn từ √sambh (lắng dịu), hậu tố ti; từ động từ passambhati.",
+  "en": "DPD: pa + √sambh > sabh + ti. Prefix pa, root √sambh (to calm), suffix ti; from the verb passambhati."
+ },
+ "related": [
+  {
+   "pali": "passambhati",
+   "vi": "lắng dịu",
+   "en": "calms down"
+  },
+  {
+   "pali": "bojjhaṅga",
+   "vi": "giác chi",
+   "en": "factor of awakening"
+  },
+  {
+   "pali": "pīti",
+   "vi": "hỷ",
+   "en": "joy"
+  },
+  {
+   "pali": "samādhi",
+   "vi": "định",
+   "en": "concentration"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Calite asati passaddhi, passaddhiyā sati nati na hoti.",
+   "vi": "Khi không có dao động thì có an tịnh; khi có an tịnh thì không có sự nghiêng theo.",
+   "ref_vi": "Majjhimanikāya, Channovādasutta (MN 144) (SuttaCentral: MN 144), bản VRI/CST4; trang PTS: tập 3, tr. 266",
+   "ref_en": "Majjhimanikāya, Channovādasutta (MN 144) (SuttaCentral MN 144), VRI/CST4 edition; PTS page: vol. 3, p. 266",
+   "en": "When there’s no quivering, there is tranquility. When there is tranquility, there’s no inclination.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Kāyacittadarathapassambhanato passaddhi.",
+   "vi": "Vì làm lắng dịu sự bất an của thân và tâm nên gọi là an tịnh.",
+   "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 84",
+   "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Sabbāsavasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 84",
+   "en": "It is tranquillity because it calms the disturbance of body and mind.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+    "Là giác chi thứ năm, sau hỷ (pīti) và trước định (samādhi). Chú giải phân ra an tịnh của thân và an tịnh của tâm."
+   ],
+   "en": [
+    "Feminine i-stem noun, declined like “āpatti” (DPD).",
+    "The fifth factor of awakening, after joy (pīti) and before concentration (samādhi). The commentary distinguishes tranquillity of body and tranquillity of mind."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “āpatti”",
+    "en": "Feminine, declined like “āpatti”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "passaddhi",
+      "passaddhiyo, passaddhī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "passaddhiṃ",
+      "passaddhiyo, passaddhī",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "passaddhiyā",
+      "passaddhibhi, passaddhībhi, passaddhīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "passaddhiyā",
+      "passaddhīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "passaddhito, passaddhiyā",
+      "passaddhibhi, passaddhībhi, passaddhīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "passaddhiyā",
+      "passaddhīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "passaddhiyaṃ, passaddhiyā",
+      "passaddhisu, passaddhīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "passaddhi",
+      "passaddhiyo, passaddhī",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "passaddhi: cách 1, số ít, giống cái; “passaddhiyā sati” (khi có an tịnh) là cách 7.",
+    "en": "passaddhi: nominative singular feminine; “passaddhiyā sati” (when there is tranquillity) is locative."
+   },
+   {
+    "vi": "passaddhi: cách 1, số ít; “passambhanato” (vì làm lắng dịu) là cách 5, cùng gốc với passaddhi.",
+    "en": "passaddhi: nominative singular; “passambhanato” (because of calming) is ablative, from the same root."
+   }
+  ]
+ }
+}

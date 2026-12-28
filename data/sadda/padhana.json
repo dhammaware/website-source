@@ -1,0 +1,172 @@
+{
+ "id": "padhana",
+ "lemma": "padhāna",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-04",
+ "ipa": "/pəd̪ʰɑːn̪ə/",
+ "hint_vi": "",
+ "syllables": "pa·dhā·na",
+ "pos": {
+  "vi": "danh từ, giống trung (còn là tính từ)",
+  "en": "noun, neuter (also an adjective)"
+ },
+ "meanings": [
+  {
+   "vi": "sự nỗ lực; sự tinh cần; sự gắng sức.",
+   "en": "making effort; exerting; striving",
+   "src": "dpd",
+   "tag": "padhāna 1",
+   "evidence": "under_review"
+  },
+  {
+   "vi": "(tính từ) chính; đứng đầu; trội hơn.",
+   "en": "(adjective) chief; foremost; eminent",
+   "src": "dpd",
+   "tag": "padhāna 2",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: pa + √dhā + ana; nghĩa đen “đặt về phía trước”. Tiền tố pa (tới trước), căn từ √dhā (đặt), hậu tố ana; từ động từ padahati.",
+  "en": "DPD: pa + √dhā + ana; literally “placing forward”. Prefix pa (forward), root √dhā (to place), suffix ana; from the verb padahati."
+ },
+ "related": [
+  {
+   "pali": "sammappadhāna",
+   "vi": "chánh cần",
+   "en": "right effort"
+  },
+  {
+   "pali": "vāyāma",
+   "vi": "sự cố gắng",
+   "en": "exertion"
+  },
+  {
+   "pali": "viriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  },
+  {
+   "pali": "padahati",
+   "vi": "nỗ lực",
+   "en": "strives"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Saccānuppattiyā kho, bhāradvāja, padhānaṃ bahukāraṃ.",
+   "vi": "Này Bhāradvāja, đối với việc đạt đến sự thật, nỗ lực là điều giúp ích nhiều.",
+   "ref_vi": "Majjhimanikāya, Caṅkīsutta (MN 95) (SuttaCentral: MN 95), bản VRI/CST4; trang PTS: tập 2, tr. 174",
+   "ref_en": "Majjhimanikāya, Caṅkīsutta (MN 95) (SuttaCentral MN 95), VRI/CST4 edition; PTS page: vol. 2, p. 174",
+   "en": "Striving is helpful for arriving at the truth.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "… vīriyaṃ kilesānaṃ ātāpanabhāvena ātappanti vuttaṃ. Tadeva padahanavasena padhānaṃ.",
+   "vi": "… tinh tấn được gọi là nhiệt tâm (ātappa) vì nung đốt các phiền não. Cũng chính tinh tấn ấy, xét theo mặt gắng sức, gọi là nỗ lực (padhāna).",
+   "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 104",
+   "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmajālasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 104",
+   "en": "… energy is called ardour (ātappa) because it scorches the defilements. That same energy, by way of exerting itself, is striving (padhāna).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+    "Kinh kể bốn sự nỗ lực: thu thúc (saṃvara), đoạn trừ (pahāna), tu tập (bhāvanā), giữ gìn (anurakkhaṇā)."
+   ],
+   "en": [
+    "Neuter a-stem noun, declined like “citta” (DPD).",
+    "The suttas list four strivings: restraint (saṃvara), abandoning (pahāna), development (bhāvanā) and preservation (anurakkhaṇā)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống trung, biến cách như “citta”",
+    "en": "Neuter, declined like “citta”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "padhānaṃ",
+      "padhānā, padhānāni",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "padhānaṃ",
+      "padhānāni, padhāne",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "padhānā, padhānena",
+      "padhānebhi, padhānehi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "padhānassa, padhānāya",
+      "padhānānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "padhānato, padhānamhā, padhānasmā, padhānā",
+      "padhānebhi, padhānehi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "padhānassa",
+      "padhānāna, padhānānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "padhānamhi, padhānasmiṃ, padhāne",
+      "padhānesu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "padhāna, padhānaṃ, padhānā",
+      "padhānā, padhānāni",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "padhānaṃ: cách 1, số ít, giống trung; “bahukāraṃ” (giúp ích nhiều) đi theo.",
+    "en": "padhānaṃ: nominative singular neuter; “bahukāraṃ” (helpful) agrees with it."
+   },
+   {
+    "vi": "padhānaṃ: cách 1, số ít; “padahanavasena” (xét theo mặt gắng sức) cùng gốc với động từ padahati.",
+    "en": "padhānaṃ: nominative singular; “padahanavasena” (by way of exerting) is from the same verb padahati."
+   }
+  ]
+ }
+}

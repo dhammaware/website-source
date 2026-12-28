@@ -1,0 +1,165 @@
+{
+ "id": "atapi",
+ "lemma": "ātāpī",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-02-01",
+ "ipa": "/ɑːt̪ɑːpiː/",
+ "hint_vi": "",
+ "syllables": "ā·tā·pī",
+ "pos": {
+  "vi": "tính từ",
+  "en": "adjective"
+ },
+ "meanings": [
+  {
+   "vi": "nhiệt tâm; tinh cần; nỗ lực bền bỉ.",
+   "en": "ardent; zealous; keen; with continuous effort",
+   "src": "dpd",
+   "tag": "ātāpī",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: ā + √tap > tāp + ī; nghĩa đen “đốt nóng”. Tiền tố ā, căn từ √tap (đốt, làm nóng), hậu tố ī; từ động từ ātapati.",
+  "en": "DPD: ā + √tap > tāp + ī; literally “burning”. Prefix ā, root √tap (to burn, to heat), suffix ī; from the verb ātapati."
+ },
+ "related": [
+  {
+   "pali": "ātāpa",
+   "vi": "sức nóng; sự nhiệt tâm",
+   "en": "heat; ardour"
+  },
+  {
+   "pali": "sampajāna",
+   "vi": "tỉnh giác",
+   "en": "clearly aware"
+  },
+  {
+   "pali": "vīriya",
+   "vi": "tinh tấn",
+   "en": "energy"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ.",
+   "vi": "Ở đây, này các tỳ khưu, vị tỳ khưu sống quán thân trong thân, nhiệt tâm, tỉnh giác, có niệm, đã chế ngự tham muốn và ưu phiền ở đời.",
+   "ref_vi": "Majjhimanikāya, Satipaṭṭhānasutta (MN 10) (SuttaCentral: MN 10), bản VRI/CST4; trang PTS: tập 1, tr. 56",
+   "ref_en": "Majjhimanikāya, Satipaṭṭhānasutta (MN 10) (SuttaCentral MN 10), VRI/CST4 edition; PTS page: vol. 1, p. 56",
+   "en": "It’s when a mendicant meditates by observing an aspect of the body—keen, aware, and mindful, rid of covetousness and displeasure for the world.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Vīriyañhi kilesānaṃ ātāpanaparitāpanaṭṭhena “ātāpo”ti vuccati, tadassa atthīti ātāpī.",
+   "vi": "Tinh tấn được gọi là sức nóng (ātāpa) theo nghĩa nung đốt các phiền não; vị ấy có sức nóng đó nên gọi là người nhiệt tâm (ātāpī).",
+   "ref_vi": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Jaṭāsuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 50",
+   "ref_en": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Jaṭāsuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 50",
+   "en": "Energy is called heat (ātāpa) in the sense that it scorches and burns up the defilements; one who has it is called ardent (ātāpī).",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Tính từ gốc -ī; DPD lấy chính từ này làm mẫu biến cách. Bảng dưới là giống đực.",
+    "Trong đoạn kinh niệm xứ, ba chữ đi liền nhau: ātāpī (nhiệt tâm), sampajāno (tỉnh giác), satimā (có niệm)."
+   ],
+   "en": [
+    "Adjective with an ī-stem; DPD takes this very word as the pattern. The table gives the masculine.",
+    "In the passage on the establishments of mindfulness three words stand together: ātāpī (ardent), sampajāno (clearly aware), satimā (mindful)."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống đực (tính từ), biến cách như “ātāpī”",
+    "en": "Masculine (adjective), declined like “ātāpī”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "ātāpī",
+      "ātāpino, ātāpī",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "ātāpinaṃ, ātāpiṃ",
+      "ātāpino, ātāpī, ātāpīno",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "ātāpinā",
+      "ātāpibhi, ātāpihi, ātāpībhi, ātāpīhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "ātāpino",
+      "ātāpinaṃ, ātāpīnaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "ātāpinā, ātāpimhā, ātāpismā",
+      "ātāpihi, ātāpīhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "ātāpino",
+      "ātāpinaṃ, ātāpīnaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "ātāpini, ātāpine, ātāpimhi, ātāpismiṃ",
+      "ātāpisu, ātāpīsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "ātāpī",
+      "ātāpino",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "ātāpī: cách 1, số ít, giống đực, đi theo “bhikkhu”, cùng hàng với “sampajāno” và “satimā”.",
+    "en": "ātāpī: nominative singular masculine, agreeing with “bhikkhu”, side by side with “sampajāno” and “satimā”."
+   },
+   {
+    "vi": "ātāpī: cách 1, số ít; “tadassa atthi” (vị ấy có điều đó) giải thích hậu tố -ī, chỉ người có.",
+    "en": "ātāpī: nominative singular; “tadassa atthi” (one has that) explains the suffix -ī, meaning one who possesses."
+   }
+  ]
+ }
+}

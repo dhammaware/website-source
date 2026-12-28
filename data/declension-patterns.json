@@ -109,6 +109,28 @@
      "en": "Plural: the Nominative, Accusative and Vocative share the ending -āno; the Instrumental and Ablative share -anehi; the Dative and Genitive share -ānaṃ. The ending -ānaṃ is also one form of the Accusative singular, so the sentence decides.",
      "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["āno"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["anehi"]}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ānaṃ"]}]}
    ]
+  },
+  "ātāpī": {
+   "title": {"vi": "Tính từ gốc -ī, giống đực (mẫu ātāpī)", "en": "Adjectives with an -ī stem, masculine (pattern ātāpī)"},
+   "notes": [
+    {"vi": "Số ít: Chủ cách và Hô cách cùng đuôi -ī. Sử dụng và Xuất xứ dùng chung đuôi -inā; Chỉ định và Sở hữu dùng chung đuôi -ino.",
+     "en": "Singular: the Nominative and Vocative share the ending -ī. The Instrumental and Ablative share -inā; the Dative and Genitive share -ino.",
+     "claims": [{"number": "sg", "cases": ["paṭhamā", "ālapana"], "endings": ["ī"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["inā"]}, {"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ino"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung đuôi -ino, trùng với Chỉ định và Sở hữu số ít, nên phải dựa vào câu văn. Sử dụng và Xuất xứ dùng chung hai đuôi -ihi, -īhi; Chỉ định và Sở hữu dùng chung -inaṃ, -īnaṃ.",
+     "en": "Plural: the Nominative, Accusative and Vocative share the ending -ino, which is also the Dative and Genitive singular, so the sentence decides. The Instrumental and Ablative share -ihi and -īhi; the Dative and Genitive share -inaṃ and -īnaṃ.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["ino"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ihi", "īhi"], "min_shared": 2}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["inaṃ", "īnaṃ"], "min_shared": 2}]}
+   ]
+  },
+  "samannāgata": {
+   "title": {"vi": "Tính từ gốc -a, giống đực (mẫu samannāgata)", "en": "Adjectives with an -a stem, masculine (pattern samannāgata)"},
+   "notes": [
+    {"vi": "Số ít: gần như danh từ mẫu dhamma. Sử dụng và Xuất xứ dùng chung đuôi -ā; Chỉ định và Sở hữu dùng chung đuôi -assa.",
+     "en": "Singular: almost the same as nouns of the pattern dhamma. The Instrumental and Ablative share -ā; the Dative and Genitive share -assa.",
+     "claims": [{"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["ā"]}, {"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["assa"]}]},
+    {"vi": "Số nhiều: Chủ cách và Hô cách chung đuôi -ā. Sử dụng và Xuất xứ dùng chung -ebhi, -ehi; Chỉ định và Sở hữu dùng chung -āna, -ānaṃ. Khi đi với danh từ giống cái hay giống trung, tính từ đổi đuôi theo giống ấy.",
+     "en": "Plural: the Nominative and Vocative share -ā. The Instrumental and Ablative share -ebhi and -ehi; the Dative and Genitive share -āna and -ānaṃ. With a feminine or neuter noun the adjective takes the endings of that gender.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "ālapana"], "endings": ["ā"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ebhi", "ehi"], "min_shared": 2}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["āna", "ānaṃ"], "min_shared": 2}]}
+   ]
   }
  }
 }

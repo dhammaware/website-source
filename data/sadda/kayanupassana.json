@@ -1,0 +1,165 @@
+{
+ "id": "kayanupassana",
+ "lemma": "kāyānupassanā",
+ "status": "approved",
+ "approved_date": "2026-12-28",
+ "publish_date": "2027-01-28",
+ "ipa": "/kɑːjɑːn̪upəs̪s̪ən̪ɑː/",
+ "hint_vi": "",
+ "syllables": "kā·yā·nu·pas·sa·nā",
+ "pos": {
+  "vi": "danh từ, giống cái",
+  "en": "noun, feminine"
+ },
+ "meanings": [
+  {
+   "vi": "quán thân; sự quan sát thân.",
+   "en": "following the body; body contemplation; observing the body",
+   "src": "dpd",
+   "tag": "kāyānupassanā",
+   "evidence": "under_review"
+  }
+ ],
+ "formation": {
+  "vi": "DPD: kāya + anupassanā; từ ghép, “sự quan sát thân”. kāya (thân), anupassanā (sự nhìn theo, quan sát).",
+  "en": "DPD: kāya + anupassanā; compound, “observation of the body”. kāya (body), anupassanā (looking along, observing)."
+ },
+ "related": [
+  {
+   "pali": "kāya",
+   "vi": "thân",
+   "en": "body"
+  },
+  {
+   "pali": "anupassanā",
+   "vi": "sự quán, sự quan sát",
+   "en": "contemplation"
+  },
+  {
+   "pali": "satipaṭṭhāna",
+   "vi": "niệm xứ",
+   "en": "establishing of mindfulness"
+  },
+  {
+   "pali": "ānāpānasati",
+   "vi": "niệm hơi thở",
+   "en": "mindfulness of breathing"
+  }
+ ],
+ "examples": [
+  {
+   "tier": "canon",
+   "pali": "‘Ayaṃ kāye kāyānupassanā’ti me, bhikkhave, pubbe ananussutesu dhammesu cakkhuṃ udapādi, ñāṇaṃ udapādi, paññā udapādi, vijjā udapādi, āloko udapādi.",
+   "vi": "‘Đây là sự quán thân trong thân’: này các tỳ khưu, đối với những pháp trước đây chưa từng được nghe, mắt đã sanh, trí đã sanh, tuệ đã sanh, minh đã sanh, ánh sáng đã sanh nơi Ta.",
+   "ref_vi": "Saṃyuttanikāya, Satipaṭṭhānasaṃyutta, Ananussutasutta (SN 47.31) (SuttaCentral: SN 47.31), bản VRI/CST4; trang PTS: tập 5, tr. 178–179",
+   "ref_en": "Saṃyuttanikāya, Satipaṭṭhānasaṃyutta, Ananussutasutta (SN 47.31) (SuttaCentral SN 47.31), VRI/CST4 edition; PTS page: vol. 5, pp. 178–179",
+   "en": "‘This is the observation of an aspect of the body.’ Such, mendicants, was the vision, knowledge, wisdom, realization, and light that arose in me regarding teachings not learned before from another.",
+   "en_src": "sujato",
+   "vi_src": "ai"
+  },
+  {
+   "tier": "commentary",
+   "pali": "Kāye pana ‘subha’nti vipallāsappahānā kāyapariggāhikā sati maggena samijjhatīti kāyānupassanā nāma.",
+   "vi": "Niệm nắm bắt thân, nhờ đoạn trừ sự điên đảo cho thân là đẹp, được thành tựu bằng đạo, nên gọi là quán thân.",
+   "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Satipaṭṭhānavibhaṅga, bản VRI/CST4; trang PTS: tr. 286",
+   "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Satipaṭṭhānavibhaṅga, VRI/CST4 edition; PTS page: p. 286",
+   "en": "The mindfulness that lays hold of the body succeeds by means of the path, through abandoning the distortion that sees the body as beautiful; so it is called contemplation of the body.",
+   "en_src": "ai",
+   "vi_src": "ai"
+  }
+ ],
+ "grammar": {
+  "points": {
+   "vi": [
+    "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+    "Trong kinh thường gặp cách nói “kāye kāyānupassī viharati” (sống quán thân trong thân); danh từ “kāyānupassanā” ít gặp hơn. Kinh Đại Niệm Xứ (DN 22) mở đầu phần này bằng hơi thở."
+   ],
+   "en": [
+    "Feminine ā-stem noun, declined like “vedanā” (DPD).",
+    "The suttas usually say “kāye kāyānupassī viharati” (one lives contemplating the body in the body); the noun “kāyānupassanā” is rarer. In DN 22 this part begins with the breath."
+   ]
+  },
+  "tables": [
+   {
+    "vi": "Giống cái, biến cách như “vedanā”",
+    "en": "Feminine, declined like “vedanā”",
+    "rows": [
+     [
+      "paṭhamā",
+      "1",
+      "nom.",
+      "kāyānupassanā",
+      "kāyānupassanā, kāyānupassanāyo",
+      ""
+     ],
+     [
+      "dutiyā",
+      "2",
+      "acc.",
+      "kāyānupassanaṃ",
+      "kāyānupassanā, kāyānupassanāyo",
+      ""
+     ],
+     [
+      "tatiyā",
+      "3",
+      "instr.",
+      "kāyānupassanā, kāyānupassanāya",
+      "kāyānupassanābhi, kāyānupassanāhi",
+      ""
+     ],
+     [
+      "catutthī",
+      "4",
+      "dat.",
+      "kāyānupassanāya",
+      "kāyānupassanānaṃ",
+      ""
+     ],
+     [
+      "pañcamī",
+      "5",
+      "abl.",
+      "kāyānupassanato, kāyānupassanāto, kāyānupassanāya",
+      "kāyānupassanābhi, kāyānupassanāhi",
+      ""
+     ],
+     [
+      "chaṭṭhī",
+      "6",
+      "gen.",
+      "kāyānupassanāya",
+      "kāyānupassanānaṃ",
+      ""
+     ],
+     [
+      "sattamī",
+      "7",
+      "loc.",
+      "kāyānupassanāya, kāyānupassanāyaṃ",
+      "kāyānupassanāsu",
+      ""
+     ],
+     [
+      "ālapana",
+      "8",
+      "voc.",
+      "kāyānupassana, kāyānupassane",
+      "kāyānupassanā, kāyānupassanāyo, kāyānupassane",
+      ""
+     ]
+    ]
+   }
+  ],
+  "ex_notes": [
+   {
+    "vi": "kāyānupassanā: cách 1, số ít, giống cái; “kāye” là cách 7, “trong thân”.",
+    "en": "kāyānupassanā: nominative singular feminine; “kāye” is locative, “in the body”."
+   },
+   {
+    "vi": "vipallāsappahānā: cách 5, số ít, “do đoạn trừ sự điên đảo”; “sati” (niệm) là chủ ngữ của “samijjhati” (thành tựu).",
+    "en": "vipallāsappahānā: ablative singular, “through abandoning the distortion”; “sati” (mindfulness) is the subject of “samijjhati” (succeeds)."
+   }
+  ]
+ }
+}
