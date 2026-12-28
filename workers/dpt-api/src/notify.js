@@ -84,7 +84,7 @@ export function resultMail(o) {
   return {
     subject: 'DhammaPāṭha: kết quả việc quý vị đã làm',
     text: [intro, '', ...lines.map((x) => '- ' + x), '', note, `Xem chi tiết: ${link}`, '', thanks, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Kết quả việc quý vị đã làm', paras: [intro, ...lines], button: { href: link, label: 'Xem việc quý vị đã làm' }, after: [note, thanks], foot }),
+    html: mailHtml({ title: 'Kết quả việc quý vị đã làm', paras: [intro], items: lines, link: { href: link, label: 'Xem việc quý vị đã làm' }, after: [note, thanks], foot }),
   };
 }
 export function queueMail(o) {
@@ -97,7 +97,7 @@ export function queueMail(o) {
   return {
     subject: 'DhammaPāṭha: có hàng mới chờ xem',
     text: [intro, '', ...lines.map((x) => '- ' + x), '', `Xem ở: ${link}`, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro, ...lines], button: { href: link, label: 'Mở trang Việc của quý vị' }, foot }),
+    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro], items: lines, link: { href: link, label: 'Mở trang Việc của quý vị' }, foot }),
   };
 }
 

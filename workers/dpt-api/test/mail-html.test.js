@@ -14,34 +14,31 @@ const base = { stats, eligible: [], flags: [], helpful: [] };
 function common(html) {
   assert.ok(html.startsWith('<!DOCTYPE html>'));
   assert.ok(!/<img|<svg|<script|<link|url\(|data:/i.test(html), 'không ảnh, không SVG, không tải gì');
-  assert.match(html, />Dhamma<\/span><span[^>]*>Pāṭha</);
+  assert.match(html, />DhammaPāṭha</);
   assert.match(html, /name="color-scheme" content="light dark"/);
   assert.match(html, /prefers-color-scheme:dark/);
-  assert.ok(!/#1F883D|#F6F8FA|#D1D9E0/i.test(html), 'không còn tông GitHub cũ');
+  assert.ok(!/<table|border|#F1E9D9|#FBF7EE|#8A3214/i.test(html), 'không khung, không bảng, không nền giấy');
   assert.ok(bytes(html) < LIMIT);
 }
 
-test('mailHtml: khung chung, thoát HTML, có nút', () => {
-  const html = mailHtml({ title: 'Mã <b>', paras: ['a & "b" <script>x</script>'], button: { href: 'https://x.test/?a=1&b="2"', label: 'Vào' }, after: ['sau'], foot: 'cuối <i>' });
+test('mailHtml: khung chung, thoát HTML, liên kết chữ', () => {
+  const html = mailHtml({ title: 'Mã <b>', paras: ['a & "b" <script>x</script>'], link: { href: 'https://x.test/?a=1&b="2"', label: 'Vào' }, after: ['sau'], foot: 'cuối <i>' });
   common(html);
   assert.ok(html.includes('a &amp; &quot;b&quot; &lt;script&gt;'));
   assert.ok(html.includes('href="https://x.test/?a=1&amp;b=&quot;2&quot;"'));
   assert.ok(html.includes('cuối &lt;i&gt;'));
 });
 
-test('digestHtml: bốn ô số và thanh tiến độ', () => {
-  const html = digestHtml({ ...base, helpful: [{ page: '/dpt/dn1/', yes: 3, no: 1 }] });
-  common(html);
-  for (const x of ['Người góp sức', 'mới trong tuần: 3', 'Chờ kiểm lượt hai', '>250<', 'còn lại: 750', '90%', 'có 3 / không 1']) assert.ok(html.includes(x), x);
-  assert.ok(html.includes('width="25%"'));
-  assert.ok(html.includes('width="75%"'));
+test('mailHtml: gạch đầu dòng, địa chỉ web thành liên kết', () => {
+  const html = mailHtml({ title: 't', items: ['một', 'hai'], foot: 'Dừng thư: https://x.test/off?t=a&b=1.' });
+  assert.ok(html.includes('<li') && html.includes('>hai</li>'));
+  assert.ok(html.includes('href="https://x.test/off?t=a&amp;b=1"'));
 });
 
-test('digestHtml: chỉ tô nền cảnh báo khi có việc cần xem', () => {
-  assert.ok(!digestHtml(base).includes('class="mz"'));
-  const html = digestHtml({ ...base, flags: [{ display_name: '<Tên>', kind: 'k', detail: 'chi tiết' }] });
-  assert.ok(html.includes('class="mz"'));
-  assert.ok(html.includes('&lt;Tên&gt;: chi tiết'));
+test('digestHtml: tiêu đề mục và gạch đầu dòng', () => {
+  const html = digestHtml({ ...base, flags: [{ display_name: '<Tên>', kind: 'k', detail: 'chi tiết' }], helpful: [{ page: '/dpt/dn1/', yes: 3, no: 1 }] });
+  common(html);
+  for (const x of ['Tổng quan', 'mới trong tuần: 3', 'Chờ kiểm lượt hai: 8', '250 xong, 750 còn lại (25%)', 'tỷ lệ giữ: 90%', 'có 3 / không 1', '&lt;Tên&gt;: chi tiết']) assert.ok(html.includes(x), x);
 });
 
 test('digestHtml: tuần trống và danh sách dài', () => {
