@@ -1,0 +1,16 @@
+/*
+ SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+*/
+/* Trang tiếng Hoa của DhammaKey: phần riêng, còn lại dùng site.css */
+.zh-page{padding-top:20px;padding-bottom:48px;max-width:760px}
+.zh-page h2{margin-top:36px}
+.zh-page h3{margin-top:20px}
+.zh-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.zh-page .dl-main{display:grid;gap:16px}
+.zh-page .sha{overflow-wrap:anywhere;font-size:.85rem}
+.zh-prev .sha{display:block}
+.zh-os{margin:12px 0}
+.zh-os>summary{cursor:pointer;font-weight:600;font-size:1.1rem}
+.zh-page .tbl{overflow-x:auto}
+.zh-page pre.cmd{overflow-x:auto}
