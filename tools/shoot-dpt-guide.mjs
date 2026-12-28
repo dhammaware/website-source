@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Ujudhammo
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Chụp lại ảnh của /dpt/guide/ và /dpt/guide/steps/ từ bản xem thử trong máy (?thu: số liệu giả, không gọi máy chủ).
-// Chạy sau mỗi lần đổi giao diện "Việc của quý vị":  node tools/shoot-dpt-guide.mjs <thư mục ảnh PNG>
+// Chạy sau mỗi lần đổi giao diện "Việc cần làm":  node tools/shoot-dpt-guide.mjs <thư mục ảnh PNG>
 // In ra kích thước ảnh (để ghi width, height ở trang) và toạ độ các khung sáng (chép vào assets/huong-dan-tung-buoc.js).
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

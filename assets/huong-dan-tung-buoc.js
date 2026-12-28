@@ -2,14 +2,14 @@
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
 /* Hướng dẫn từng bước làm nổi (Sư duyệt mẫu 05/12/2026): mỗi lúc một chỗ sáng, phần còn lại chìm.
-   Đổi giao diện "Việc của quý vị" thì chạy tools/shoot-dpt-guide.mjs rồi chép toạ độ boxes nó in ra (đơn vị theo bề ngang w).
+   Đổi giao diện "Việc cần làm" thì chạy tools/shoot-dpt-guide.mjs rồi chép toạ độ boxes nó in ra (đơn vị theo bề ngang w).
    Hai bản: điện thoại (gốc) và máy tính (dk); tự chọn theo bề ngang màn hình, đổi được. */
 (function () {
   var D = [
  {
   "id": "tham-gia",
   "title": "Tham gia",
-  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261222a",
+  "img": "/assets/screens/huong-dan/tung-buoc-tham-gia.webp?v=20261228b",
   "w": 400,
   "h": 778.5,
   "boxes": [
@@ -37,7 +37,7 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261222a",
+   "img": "/assets/screens/huong-dan/tung-buoc-tham-gia-may-tinh.webp?v=20261228b",
   "w": 460,
   "h": 736.6,
   "boxes": [
@@ -51,7 +51,7 @@
  {
   "id": "mot-hang",
   "title": "Rà một hàng",
-  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261222b",
+  "img": "/assets/screens/huong-dan/tung-buoc-mot-hang.webp?v=20261228b",
   "w": 400,
   "h": 2462.5,
   "boxes": [
@@ -64,7 +64,7 @@
   "steps": [
    [
     "Đọc cột 3, bản máy",
-    "Đây là việc của quý vị."
+    "Đây là phần cần làm."
    ],
    [
     "Đối chiếu cột 1, Pāli",
@@ -84,7 +84,7 @@
    ]
   ],
   "dk": {
-   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261222b",
+   "img": "/assets/screens/huong-dan/tung-buoc-mot-hang-may-tinh.webp?v=20261228b",
   "w": 1060,
   "h": 1719,
   "boxes": [

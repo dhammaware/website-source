@@ -15,7 +15,7 @@
   const T = {
     vi: {
       h: 'Đăng nhập bằng Passkey',
-      intro: 'Passkey cho phép quý vị vào bằng vân tay, khuôn mặt hoặc khoá màn hình của thiết bị. Khi tài khoản đang hoạt động, quý vị có thể xoá bất cứ lúc nào.',
+      intro: 'Passkey cho phép vào bằng vân tay, khuôn mặt hoặc khoá màn hình của thiết bị. Khi tài khoản đang hoạt động, có thể xoá bất cứ lúc nào.',
       email: 'Đăng nhập bằng mã gửi qua email vẫn luôn dùng được.',
       none: 'Chưa có Passkey nào được lưu.', loading: 'Đang tải danh sách…',
       item: (n) => `Passkey ${n}`, made: (d) => `tạo ngày ${d}`, used: (d) => `dùng gần nhất ngày ${d}`, never: 'chưa dùng lần nào',
@@ -23,9 +23,9 @@
       rm: 'Xoá', ask: 'Xoá Passkey này?', yes: 'Xoá', no: 'Giữ lại', done: 'Đã xoá Passkey.',
       errList: 'Chưa tải được danh sách Passkey. Xin thử lại sau.', errRm: 'Chưa xoá được Passkey này. Xin thử lại sau.',
       tips: {
-        pk_h: 'Passkey là một khoá nằm trên thiết bị của quý vị. DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không lưu tên máy. Vân tay, khuôn mặt và khoá riêng không rời khỏi máy.',
-        pk_remove: 'Bấm để xoá Passkey này khỏi DhammaPāṭha. Thiết bị của quý vị có thể còn giữ bản của nó; quý vị xoá thêm ở phần Passkey trong cài đặt thiết bị nếu muốn.',
-        pk_email: 'Mã gửi qua email vẫn dùng được dù quý vị có hay không có Passkey.'
+        pk_h: 'Passkey là một khoá nằm trên thiết bị này. DhammaPāṭha chỉ giữ khoá công khai, mã nhận dạng của khoá, ngày tạo, lần dùng gần nhất và loại kết nối do trình duyệt gợi ý; không lưu tên máy. Vân tay, khuôn mặt và khoá riêng không rời khỏi máy.',
+        pk_remove: 'Bấm để xoá Passkey này khỏi DhammaPāṭha. Thiết bị có thể còn giữ bản của nó; xin xoá thêm ở phần Passkey trong cài đặt thiết bị nếu muốn.',
+        pk_email: 'Mã gửi qua email vẫn dùng được dù có hay không có Passkey.'
       }
     },
     en: {

@@ -14,8 +14,8 @@
 
   const T = {
     vi: {
-      btn: 'Việc đã làm', back: '← Về việc cần làm', h: 'Việc quý vị đã làm',
-      priv: 'Chỉ quý vị thấy trang này. Người khác không xem được việc của quý vị; tên hiển thị của quý vị chỉ công khai ở những chữ đã được chấp nhận.',
+      btn: 'Việc đã làm', back: '← Về việc cần làm', h: 'Việc đã làm',
+      priv: 'Người khác không thấy trang này. Người khác không xem được; tên hiển thị chỉ công khai ở những chữ đã được chấp nhận.',
       sent: 'Đã gửi', kept: 'Được giữ lại', pending: 'Đang chờ người kiểm', ret: 'Được trả lại',
       sua: 'Sửa chữ', dong_y: 'Đồng ý bản máy', lech: 'Báo câu lệch chỗ', suttas: 'Số bài', days: 'Số ngày có làm',
       p_all: 'Tất cả', p30: '30 ngày', p7: '7 ngày', f_sutta: 'Bài', f_st: 'Kết quả', f_k: 'Việc', all: 'Tất cả',
@@ -27,13 +27,13 @@
       lech_so: (p) => `Báo câu Việt lệch chỗ: ứng với câu Pāli ${p}`, lech_thieu: 'Báo câu Việt lệch chỗ: một bên thiếu câu',
       note_ret: 'Ghi chú người kiểm: ', trunc: (n) => `Chỉ hiện ${n} việc gần nhất; số tổng ở trên vẫn đủ.`, err: 'Chưa tải được danh sách. Xin thử lại.',
       // xem cả bài
-      v_h: 'Đang xem việc của riêng quý vị', v_sub: (n) => `${n} hàng quý vị đã làm, tô nền`, prev: '◀ Hàng trước của tôi', next: 'Hàng sau của tôi ▶',
+      v_h: 'Đang xem việc của riêng mình', v_sub: (n) => `${n} hàng đã làm, tô nền`, prev: '◀ Hàng trước của tôi', next: 'Hàng sau của tôi ▶',
       only: 'Chỉ hiện hàng của tôi', to_list: '← Về danh sách việc của tôi', open_page: 'Mở trang kinh', c1: 'Pāli', c2: 'Việt · bản dịch Hòa thượng Thích Minh Châu',
-      c3: 'Bản của tôi', mine: (s) => 'Quý vị đã làm · ' + s, nope: '—', loading: 'Đang mở bài…', v_err: 'Chưa mở được bài này. Xin quý vị thử lại.',
+      c3: 'Bản của tôi', mine: (s) => 'Đã làm · ' + s, nope: '—', loading: 'Đang mở bài…', v_err: 'Chưa mở được bài này. Xin thử lại.',
       // báo cáo
       r_h: 'Báo cáo người góp sức · DhammaPāṭha', r_per: (a, b) => `${a} đến ${b}`, r_all: 'từ lúc bắt đầu', r_made: (d) => `lập ngày ${d}`,
       r_by_k: 'Theo loại việc', r_by_s: 'Theo bài', r_ch: 'Các chữ đã sửa', r_sutta: 'Bài', r_row: 'Hàng', r_done: 'Hàng đã làm', r_wait: 'Chờ', r_last: 'Lần cuối',
-      r_chg: 'Máy → quý vị', r_res: 'Kết quả', r_day: 'Ngày', print: 'In hoặc lưu PDF', r_back: '← Về danh sách', r_more: (n) => `… còn ${n} dòng`,
+      r_chg: 'Máy → người rà', r_res: 'Kết quả', r_day: 'Ngày', print: 'In hoặc lưu PDF', r_back: '← Về danh sách', r_more: (n) => `… còn ${n} dòng`,
       r_foot: 'Chỉ gồm việc của tài khoản này. Không có email, không có việc của người khác. Tên hiển thị chỉ công khai ở những chữ đã được chấp nhận.',
       csv_h: ['Bài', 'Hàng', 'Việc', 'Chữ máy', 'Chữ của tôi', 'Kết quả', 'Ngày'],
     },
@@ -66,15 +66,15 @@
   const tstr = (ms) => dstr(ms) + ' ' + new Date(ms).toLocaleTimeString(lc(), { hour: '2-digit', minute: '2-digit' });
 
   H().addTips({
-    hv_sum: 'Các số tính cho chính quý vị trong khoảng thời gian đã chọn. "Được giữ" là việc đã qua người kiểm lượt hai; "Chờ" là chưa ai kiểm.',
+    hv_sum: 'Các số tính cho riêng tài khoản này trong khoảng thời gian đã chọn. "Được giữ" là việc đã qua người kiểm lượt hai; "Chờ" là chưa ai kiểm.',
     hv_period: 'Chọn khoảng thời gian cho cả trang và báo cáo. Bấm là tải lại số liệu, không đổi gì trong kho kinh.',
     hv_filter: 'Lọc danh sách bên dưới theo bài, kết quả hoặc loại việc. Chỉ đổi cách xem trên máy này.',
-    hv_csv: 'Tải về một bảng CSV (mở được bằng Excel) gồm đúng các dòng việc của quý vị trong khoảng đã chọn. Không có email, không có việc của ai khác.',
-    hv_rep: 'Mở bản báo cáo gọn của riêng quý vị để in hoặc lưu PDF. Chỉ tạo ngay trên máy này, không gửi đi đâu.',
-    hv_view: 'Mở cả bài ngay tại đây, tô nền các hàng quý vị đã làm, kèm câu của quý vị. Không đổi gì trong bài.',
+    hv_csv: 'Tải về một bảng CSV (mở được bằng Excel) gồm đúng các dòng việc trong khoảng đã chọn. Không có email, không có việc của ai khác.',
+    hv_rep: 'Mở bản báo cáo gọn của riêng mình để in hoặc lưu PDF. Chỉ tạo ngay trên máy này, không gửi đi đâu.',
+    hv_view: 'Mở cả bài ngay tại đây, tô nền các hàng đã làm, kèm câu của quý vị. Không đổi gì trong bài.',
     hv_st: 'Được giữ: người kiểm lượt hai đồng ý. Chờ người kiểm: chưa ai xem. Trả lại: người kiểm chưa đồng ý, có thể kèm ghi chú. Chờ Quản trị: hàng báo lệch chỗ đang được xem.',
-    hv_only: 'Ẩn các hàng quý vị không làm để dễ lướt qua việc của mình.',
-    hv_nav: 'Nhảy tới hàng trước hoặc hàng sau trong số các hàng quý vị đã làm.',
+    hv_only: 'Ẩn các hàng mình không làm để dễ lướt qua việc của mình.',
+    hv_nav: 'Nhảy tới hàng trước hoặc hàng sau trong số các hàng đã làm.',
   }, {
     hv_sum: 'These numbers are yours only, for the period chosen. "Kept" means a second checker agreed; "Awaiting" means nobody has checked yet.',
     hv_period: 'Chooses the period for the page and the report. It reloads your figures and changes nothing in the sutta library.',
