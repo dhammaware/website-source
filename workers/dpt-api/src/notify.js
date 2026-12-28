@@ -6,7 +6,7 @@
 //  2) Gom nhịp cho người kiểm, Quản trị và địa chỉ vận hành NOTIFY_TO: chỉ khi có hàng chờ MỚI; không nêu tên hay email người gửi.
 // Tài khoản đăng nhập bằng hãng không có email ở máy chủ nên không nhận thư.
 // Thư đăng nhập không đi qua bộ đếm trần của tệp này.
-import { hmac, sendMail, mailHtml } from './lib.js';
+import { hmac, sendMail, mailHtml, figureText } from './lib.js';
 import { LIMITS, DAY_MS, vnDayKey, newcomerState } from './rules.js';
 
 export const DEFAULT_DAILY_CAP = 100;   // thư thông báo mỗi ngày; gói Brevo miễn phí hiện 300 thư/ngày, phần còn lại dành cho thư đăng nhập
@@ -73,31 +73,32 @@ async function giveBackSlot(env, now) {
 
 // ---------- Nội dung thư ----------
 export function resultMail(o) {
-  const lines = [`${o.seen} hàng đã được người kiểm xem`, `${o.kept} hàng được giữ`];
-  if (o.returned > 0) lines.push(`${o.returned} hàng được trả lại`);
-  if (o.newcomer) lines.push(`Giai đoạn làm quen: trong ${LIMITS.newWindow} hàng có sửa được xem gần nhất, ${o.newcomer.kept} hàng được giữ (đã xem ${o.newcomer.seen}); hoàn tất khi đủ ${LIMITS.newWindow} hàng và giữ từ ${LIMITS.newKept}.`);
-  const intro = `Kính gửi ${o.name}, có kết quả mới cho việc quý vị đã làm ở DhammaPāṭha.`;
+  const figures = [{ value: o.seen, label: 'hàng đã được người kiểm xem' }, { value: o.kept, label: 'hàng được giữ' }];
+  if (o.returned > 0) figures.push({ value: o.returned, label: 'hàng được trả lại' });
+  const items = [];
+  if (o.newcomer) items.push(`Giai đoạn làm quen: trong ${LIMITS.newWindow} hàng có sửa được xem gần nhất, ${o.newcomer.kept} hàng được giữ (đã xem ${o.newcomer.seen}); hoàn tất khi đủ ${LIMITS.newWindow} hàng và giữ từ ${LIMITS.newKept}.`);
+  const intro = `Kính gửi ${o.name}, có kết quả rà soát mới ở DhammaPāṭha.`;
   const link = `${o.origin}/dpt/contribute/#history`;
-  const note = 'Ghi chú của người kiểm (nếu có) hiện ở trang "Việc quý vị đã làm".';
-  const thanks = 'Xin cảm ơn quý vị đã dành thời gian rà soát.';
-  const foot = 'Quý vị nhận thư này vì đã đăng ký bằng địa chỉ email này. Muốn dừng thư thông báo, xin mở: ' + o.unsub;
+  const note = 'Ghi chú của người kiểm (nếu có) hiện ở trang "Việc đã làm".';
+  const thanks = 'Xin cảm ơn đã dành thời gian rà soát.';
+  const foot = 'Thư này gửi tới địa chỉ đã đăng ký ở DhammaPāṭha. Muốn dừng thư thông báo, xin mở: ' + o.unsub;
   return {
-    subject: 'DhammaPāṭha: kết quả việc quý vị đã làm',
-    text: [intro, '', ...lines.map((x) => '- ' + x), '', note, `Xem chi tiết: ${link}`, '', thanks, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Kết quả việc quý vị đã làm', paras: [intro, ...lines], button: { href: link, label: 'Xem việc quý vị đã làm' }, after: [note, thanks], foot }),
+    subject: 'DhammaPāṭha: kết quả rà soát',
+    text: [intro, '', ...[...figures.map(figureText), ...items].map((x) => '- ' + x), '', note, `Xem chi tiết: ${link}`, '', thanks, '', '--', foot].join('\n'),
+    html: mailHtml({ title: 'Kết quả rà soát', paras: [intro], figures, items, link: { href: link, label: 'Xem việc đã làm' }, after: [note, thanks], foot, names: [o.name] }),
   };
 }
 export function queueMail(o) {
-  const lines = [`Hàng mới chờ xem: ${o.fresh}`, `Tổng số hàng đang chờ xem: ${o.total}`];
-  if (o.newcomerRows > 0) lines.push(`Trong số đang chờ, hàng của người mới: ${o.newcomerRows}`);
-  if (o.atCap > 0) lines.push(`Người mới đã đủ ${LIMITS.newPendingMax} hàng chờ và đang đợi người kiểm: ${o.atCap}`);
+  const figures = [{ value: o.fresh, label: 'hàng mới chờ xem' }, { value: o.total, label: 'hàng đang chờ xem, kể cả hàng mới' }];
+  if (o.newcomerRows > 0) figures.push({ value: o.newcomerRows, label: 'hàng đang chờ là của người mới' });
+  if (o.atCap > 0) figures.push({ value: o.atCap, label: `người mới đã đủ ${LIMITS.newPendingMax} hàng chờ, đang đợi người kiểm` });
   const link = `${o.origin}/dpt/contribute/`;
-  const intro = 'Kính gửi quý vị, có hàng mới chờ người kiểm xem ở DhammaPāṭha.';
+  const intro = 'Có hàng mới chờ người kiểm xem ở DhammaPāṭha.';
   const foot = o.unsub ? 'Muốn dừng thư thông báo, xin mở: ' + o.unsub : 'Thư này gửi tới địa chỉ vận hành đã cài ở máy chủ.';
   return {
     subject: 'DhammaPāṭha: có hàng mới chờ xem',
-    text: [intro, '', ...lines.map((x) => '- ' + x), '', `Xem ở: ${link}`, '', '--', foot].join('\n'),
-    html: mailHtml({ title: 'Có hàng mới chờ xem', paras: [intro, ...lines], button: { href: link, label: 'Mở trang Việc của quý vị' }, foot }),
+    text: [intro, '', ...figures.map((f) => '- ' + figureText(f)), '', `Xem ở: ${link}`, '', '--', foot].join('\n'),
+    html: mailHtml({ title: 'Có hàng mới chờ xem', figures, link: { href: link, label: 'Mở trang rà soát' }, foot }),
   };
 }
 

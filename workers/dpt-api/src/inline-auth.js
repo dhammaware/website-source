@@ -50,10 +50,10 @@ const codeKey = (env, emailHash, code) => hmac(env.RATE_PEPPER, `otp-code|${emai
 const ipKey = (env, ip) => hmac(env.RATE_PEPPER, 'otp-ip|' + ip);
 
 function otpMail(env, code) {
-  const vi = [`Mã xác nhận của quý vị: ${code}`, 'Mã dùng một lần, hết hạn sau 10 phút. Xin nhập mã vào hộp xác nhận trên trang kinh.'];
+  const vi = [`Mã xác nhận: ${code}`, 'Mã dùng một lần, hết hạn sau 10 phút. Xin nhập mã vào hộp xác nhận trên trang kinh.'];
   const en = `Your confirmation code: ${code}. Single use, valid for 10 minutes. Enter it in the confirmation box on the sutta page.`;
-  const text = [...vi, 'Nếu quý vị không yêu cầu, xin bỏ qua thư này.', '', '---', '', en, 'If you did not ask for it, please ignore this email.'].join('\n');
-  const html = mailHtml({ title: 'Mã xác nhận DhammaPāṭha', paras: vi, after: ['Nếu quý vị không yêu cầu, xin bỏ qua thư này.'], foot: en });
+  const text = [...vi, 'Nếu không yêu cầu, xin bỏ qua thư này.', '', '---', '', en, 'If you did not ask for it, please ignore this email.'].join('\n');
+  const html = mailHtml({ title: 'Mã xác nhận DhammaPāṭha', paras: vi, after: ['Nếu không yêu cầu, xin bỏ qua thư này.'], foot: en });
   return { subject: 'DhammaPāṭha: mã xác nhận / confirmation code', text, html };
 }
 

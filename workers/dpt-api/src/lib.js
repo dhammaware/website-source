@@ -133,35 +133,54 @@ export async function sendMail(env, to, subject, text, replyTo, html, headers) {
   return { sent: true };
 }
 
-// Thư HTML nhẹ, thanh đạm (Sư dặn 23/12/2026): tông giấy ngà và đỏ đất của dhammaware.org, chữ ghép DhammaPāṭha
-// bằng HTML thuần (không ảnh, không SVG vì Gmail và Outlook chặn; không tải gì từ mạng). Bản chữ thường vẫn gửi kèm.
-export const MAIL = { page: '#F1E9D9', card: '#FBF7EE', ink: '#2B2119', muted: '#6A5B49', line: '#DFD2BA', accent: '#8A3214', accentBd: '#6E2710', soft: '#F5E4D8', ok: '#2E7D4F', warn: '#8A5A00', warnBg: '#F8EBCB' };
+// Thư HTML tối giản theo kiểu thư thông báo (Sư dặn 28/12/2026): nền trắng, không khung, không dải màu, không nút to,
+// chỉ chữ, tiêu đề mục đậm, gạch đầu dòng và MỘT màu nhấn (cam đất dịu) cho liên kết. Không ảnh, không tải gì từ mạng.
+// Bản chữ thường vẫn gửi kèm.
+export const MAIL = { page: '#000000', ink: '#F2F2F2', muted: '#A8A8A8', accent: '#EAB052' };
 export const escHtml = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const anchor = (href, label) => `<a class="ma" href="${href}" style="color:${MAIL.accent};text-decoration:underline">${label}</a>`;
+// Thoát HTML rồi đổi địa chỉ web trong chữ thành liên kết (link mở trang, link tắt thông báo).
+export const mailText = (x) => escHtml(x).replace(/https?:\/\/[^\s<]*[^\s<.,;:)]/g, (u) => anchor(u, u));
+
+// Như mailText, thêm: con số và tên người tô màu nhấn, đậm. Tách địa chỉ web ra trước để không tô số nằm trong đó;
+// số dính chữ hoặc dấu gạch chéo (K16, /dpt/dn1/) giữ nguyên.
+const NUMBER = /(?<![\p{L}\d/])(\d+(?:[.,]\d+)*%?)(?![\p{L}\d])/gu;
+const mark = (cls, x) => `<span class="${cls}" style="color:${MAIL.accent};font-weight:700">${x}</span>`;
+const markNumbers = (x) => x.split(NUMBER).map((part, i) => (i % 2 ? mark('mn', part) : escHtml(part))).join('');
+// Mỗi dòng chỉ tô tên ở chỗ đầu tiên (dòng nào cũng mở đầu bằng tên hoặc lời chào), tránh tô nhầm chữ trùng tên về sau.
+function markNames(x, names) {
+  const list = names.filter(Boolean).sort((a, b) => b.length - a.length).map((n) => String(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const hit = list.length ? new RegExp(`(?<![\\p{L}\\d])(?:${list.join('|')})(?![\\p{L}\\d])`, 'u').exec(x) : null;
+  if (!hit) return markNumbers(x);
+  return markNumbers(x.slice(0, hit.index)) + mark('mw', escHtml(hit[0])) + markNumbers(x.slice(hit.index + hit[0].length));
+}
+const mailRich = (x, names) => String(x).split(/(https?:\/\/[^\s<]*[^\s<.,;:)])/).map((part, i) => (i % 2 ? mailText(part) : markNames(part, names))).join('');
+
+export const mailPara = (x, small = false, names = []) => `<p class="${small ? 'mm' : 'mt'}" style="margin:0 0 ${small ? 10 : 14}px;font-size:${small ? 14 : 16}px;line-height:1.6;word-break:break-word;overflow-wrap:anywhere;color:${small ? MAIL.muted : MAIL.ink}">${small ? mailText(x) : mailRich(x, names)}</p>`;
+export const mailHeading = (x) => `<h2 class="mt" style="margin:24px 0 8px;font-size:16px;line-height:1.4;font-weight:700;color:${MAIL.ink}">${escHtml(x)}</h2>`;
+export const mailList = (items, names = []) => `<ul class="mt" style="margin:0 0 14px;padding:0 0 0 20px;font-size:16px;line-height:1.6;color:${MAIL.ink}">${items.map((x) => `<li style="margin:0 0 4px;word-break:break-word;overflow-wrap:anywhere">${mailRich(x, names)}</li>`).join('')}</ul>`;
+// Các con số chính, mỗi số một dòng: số lớn đứng trước, nhãn theo sau, để liếc qua là nắm tình hình.
+export const mailFigures = (rows) => rows.map(({ value, label, note }) => `<p class="mt" style="margin:0 0 6px;font-size:16px;line-height:1.4;color:${MAIL.ink}"><span class="mf" style="color:${MAIL.accent};font-size:26px;font-weight:700">${escHtml(value)}</span> ${escHtml(label)}${note ? ` <span class="mm" style="font-size:14px;color:${MAIL.muted}">(${escHtml(note)})</span>` : ''}</p>`).join('');
+export const figureText = (f) => `${f.value} ${f.label}${f.note ? ` (${f.note})` : ''}`;   // cùng dòng ấy ở bản chữ thường
+export const mailLink = (href, label) => `<p style="margin:18px 0;font-size:16px;line-height:1.6">${anchor(escHtml(href), escHtml(label))}</p>`;
+
 // Khung thư dùng chung. bodyHtml là HTML đã thoát sẵn (do hàm gọi dựng); foot là chữ thường.
-// Nền tối: meta color-scheme và khối @media cho ứng dụng thư hỗ trợ; ứng dụng tự đảo màu vẫn đọc được vì màu chữ và nền luôn đi cặp.
+// Một giao diện nền đen cho mọi máy: chữ sáng, liên kết và con số màu vàng hổ phách.
 export function mailShell({ title, bodyHtml, foot = '', lang = 'vi' }) {
   const e = escHtml;
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${e(title)}</title>
-<style>@media (prefers-color-scheme:dark){.mp{background:#0B0A09!important}.mc{background:#1A1714!important;border-color:#352D22!important}.mt,.mh{color:#F2ECE1!important}.mm{color:#9E9689!important}.mw1{color:#F2ECE1!important;border-color:#EAB052!important}.mw2{color:#EAB052!important}.mb{background:#EAB052!important;border-color:#EAB052!important;color:#0B0A09!important}.mx{background:#221E19!important;border-color:#352D22!important}.mz{background:#2B2210!important;border-color:#EAB052!important}.mo{background:#352D22!important}.mf{background:#EAB052!important}}</style></head>
-<body class="mp" style="margin:0;padding:0;background:${MAIL.page}"><div style="max-width:560px;margin:0 auto;padding:24px 14px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
-<div class="mc" style="background:${MAIL.card};border:1px solid ${MAIL.line};border-radius:8px;padding:24px 22px">
-<p style="margin:0 0 18px;font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:.2px"><span class="mw1" style="display:inline-block;padding-bottom:4px;border-bottom:1px solid #8C5A7C;color:#4B1E3F">Dhamma</span><span class="mw2" style="color:#8C5A7C">Pāṭha</span></p>
-<h1 class="mh" style="margin:0 0 14px;font-size:21px;line-height:1.35;color:${MAIL.ink}">${e(title)}</h1>
-${bodyHtml}
-</div>${foot ? `<p class="mm" style="margin:14px 4px 0;font-size:13px;line-height:1.5;word-break:break-word;overflow-wrap:anywhere;color:${MAIL.muted}">${e(foot)}</p>` : ''}</div></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${e(title)}</title></head>
+<body class="mp" style="margin:0;padding:0;background:${MAIL.page}"><div style="background:${MAIL.page};color:${MAIL.ink}"><div style="max-width:560px;margin:0 auto;padding:24px 20px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<p class="mm" style="margin:0 0 20px;font-size:14px;line-height:1.4;color:${MAIL.muted}">DhammaPāṭha</p>
+<h1 class="mt" style="margin:0 0 16px;font-size:22px;line-height:1.35;color:${MAIL.ink}">${e(title)}</h1>
+${bodyHtml}${foot ? `\n<div style="margin-top:28px">${mailPara(foot, true)}</div>` : ''}
+</div></div></body></html>`;
 }
 
-export function mailButton(href, label) {
-  return `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0"><tr><td class="mb" style="border-radius:8px;background:${MAIL.accent};border:1px solid ${MAIL.accentBd}">
-<a href="${escHtml(href)}" style="display:inline-block;padding:15px 32px;text-align:center;font-size:18px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px"><span class="mb" style="color:#FFFFFF">${escHtml(label)}</span></a></td></tr></table>`;
-}
-
-// paras: các đoạn chữ thường (sẽ được thoát HTML); button: { href, label }; foot: dòng nhỏ cuối thư.
-export function mailHtml({ title, paras = [], button, after = [], foot = '' }) {
-  const e = escHtml;
-  const p = (x) => `<p class="mt" style="margin:0 0 14px;font-size:16px;line-height:1.55;color:${MAIL.ink}">${e(x)}</p>`;
-  const bodyHtml = `${paras.map(p).join('\n')}${button ? mailButton(button.href, button.label) : ''}${after.map((x) => `<p class="mm" style="margin:0 0 10px;font-size:14px;line-height:1.5;word-break:break-word;overflow-wrap:anywhere;color:${MAIL.muted}">${e(x)}</p>`).join('\n')}`;
+// paras: các đoạn chữ thường (sẽ được thoát HTML); figures: số lớn kèm nhãn; items: gạch đầu dòng; link: { href, label }; foot: dòng nhỏ cuối thư; names: tên người cần tô màu.
+export function mailHtml({ title, paras = [], figures = [], items = [], link, after = [], foot = '', names = [] }) {
+  const bodyHtml = [...paras.map((x) => mailPara(x, false, names)), mailFigures(figures), items.length ? mailList(items, names) : '', link ? mailLink(link.href, link.label) : '',
+    ...after.map((x) => mailPara(x, true))].filter(Boolean).join('\n');
   return mailShell({ title, bodyHtml, foot });
 }
 
