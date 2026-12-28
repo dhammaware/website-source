@@ -1417,6 +1417,7 @@ function vDownload(){
   return prodHead("download") + `
   <section style="padding-top:20px">
     <p class="lead" style="margin-bottom:18px">${esc(t.dlLead)}</p>
+    <p class="plink"><a href="/zh/dhammakey/" lang="zh-Hans">中文说明 ›</a></p>
     <div class="dl-main">
       <div class="dl-card">
         <h2>${ICON.win} Windows ${tag("ok")}</h2>
@@ -1611,6 +1612,7 @@ function vGuide(plat){
   <section class="terms gd" style="padding-top:20px">
     <h1>${esc(g.t)}</h1>
     <p class="note">${esc(g.lead)}</p>
+    <p class="plink"><a href="/zh/dhammakey/" lang="zh-Hans">中文说明 ›</a></p>
     ${pills}
     ${sh("h2","gSteps",`1. ${H(0)}`)}${beta}
     ${ol(p.setup)}
