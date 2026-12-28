@@ -36,6 +36,11 @@ function dkStatus(l) {
 }
 // Gõ tiếng Hoa (Beta) chỉ được nhắc ở Hỏi đáp khi bản Windows đã đăng có nó (sau 0.4.1.23, như HAN_FIRST của app.js).
 const hanOut = () => String((SITECFG.dhammakey || {}).version || "").localeCompare("0.4.1.24", "en", { numeric: true }) >= 0;
+const HAN = app.slice(app.indexOf("/* han:begin */"), app.indexOf("/* han:end */"));
+const hanText = new Function(HAN + "\nreturn hanText;")();
+// Trang tĩnh và thẻ mô tả: thêm tiếng Hoa vào câu giới thiệu DhammaKey; trong HTML dấu & viết &amp; (trừ JSON-LD)
+const hanHtml = (html, l) => !hanOut() ? html : html.split(/(<script[\s\S]*?<\/script>)/)
+  .map(p => p.startsWith("<script") ? hanText(p, l) : hanText(p, l).split("Traditional & Simplified").join("Traditional &amp; Simplified")).join("");
 const hanNow = l => hanOut() ? (l === "vi" ? " Bản Windows còn có gõ tiếng Hoa bằng pinyin, đang ở dạng thử (Beta)." : " The Windows version also has Chinese typing with pinyin, still in Beta.") : "";
 const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS))
   .replace("{saddaNow}", T[l].saddaNow(WORDS))
@@ -265,11 +270,16 @@ ${dl}
 
 function write(rel, s) {
   const f = path.join(ROOT, rel, "index.html");
+  s = hanHtml(s, rel.replace(/^\//, "").startsWith("en/") ? "en" : "vi");
   fs.mkdirSync(path.dirname(f), { recursive: true });
   const old = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
   if (old !== s) { fs.writeFileSync(f, s); console.log("ghi", rel); }
   return old !== s;
 }
+
+// Trang chủ làm tay: chỉ đổi câu giới thiệu DhammaKey trong thẻ mô tả và JSON-LD
+{ const f = path.join(ROOT, "index.html"), old = fs.readFileSync(f, "utf8"), s = hanHtml(old, "vi");
+  if (s !== old) { fs.writeFileSync(f, s); console.log("ghi index.html"); } }
 
 const changed = {};
 for (const l of ["vi", "en"]) {

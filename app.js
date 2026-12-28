@@ -989,6 +989,27 @@ try { lang = localStorage.getItem("dw-lang") || ((navigator.language||"vi").toLo
 // ?lang=vi / ?lang=en (địa chỉ riêng cho từng ngôn ngữ, để máy tìm kiếm thấy cả hai bản)
 try { const q = new URLSearchParams(location.search).get("lang"); if(q && T[q]) lang = q; } catch(e){}
 if(!T[lang]) lang = "vi";
+// Khi bản Windows đã đăng có gõ tiếng Hoa: các câu giới thiệu DhammaKey nêu thêm tiếng Hoa (Beta).
+// Khối giữa hai mốc han được tools/build_dw_pages.mjs và tools/build_search.mjs đọc lại, chỉ giữ một bộ câu.
+/* han:begin */
+const HAN_SUBS = (() => {
+  const vi = "tiếng Hoa (Phồn thể, Giản thể · Windows · Beta)", en = "Chinese (Traditional & Simplified · Windows · Beta)";
+  return {
+    vi:[["tiếng Việt, Pāli và Sanskrit", `tiếng Việt, ${vi}, Pāli và Sanskrit`], ["tiếng Việt, tiếng Pāli và Sanskrit", `tiếng Việt, ${vi}, tiếng Pāli và Sanskrit`],
+        ["tiếng Việt (Telex, VNI, VIQR) và tiếng Pāli", `tiếng Việt (Telex, VNI, VIQR), ${vi}, tiếng Pāli`], ["tiếng Việt và Pāli", `tiếng Việt, ${vi}, Pāli`], ["Hàn, Trung, Nhật", "Hàn, Nhật"]],
+    en:[["Vietnamese, Pāli and Sanskrit", `Vietnamese, ${en}, Pāli and Sanskrit`], ["Vietnamese and for Pāli", `Vietnamese, ${en}, and for Pāli`],
+        ["Vietnamese and Pāli", `Vietnamese, ${en}, Pāli`], ["Korean, Chinese, Japanese", "Korean, Japanese"]]
+  };
+})();
+const hanText = (s, l) => HAN_SUBS[l].reduce((x, [from, to]) => x.split(from).join(to), s);
+/* han:end */
+if (hanOut()) for (const l of ["vi","en"]) {
+  const x = T[l], zh = s => hanText(s, l);
+  x.pt.softLine = zh(x.pt.softLine); x.pt.dkD = zh(x.pt.dkD); x.dkShort = zh(x.dkShort); x.ab.dk.d = zh(x.ab.dk.d);
+  x.introShort = x.introShort.map(zh); x.long[0] = zh(x.long[0]);
+  const [at, more] = l === "vi" ? ["bảng Velthuis và phím tắt", "; gõ tiếng Hoa (Phồn thể, Giản thể) bằng pinyin trên Windows (Beta)"] : ["with the Velthuis table and shortcuts", "; typing Chinese (Traditional and Simplified) with pinyin on Windows (Beta)"];
+  x.long[1] = x.long[1].replace(at, at + more);
+}
 let t = T[lang];
 function setLang(l){
   lang = l; t = T[l]; document.documentElement.lang = l;
