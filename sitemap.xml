@@ -498,11 +498,21 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://dhammaware.org/zh-hant/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hans/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://dhammaware.org/faq/</loc>
     <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/faq/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
@@ -510,6 +520,26 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/faq/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hant/faq/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/faq/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hans/faq/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/faq/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/about/</loc>
@@ -517,6 +547,8 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/about/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/about/</loc>
@@ -524,6 +556,26 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/about/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hant/about/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/about/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hans/about/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/about/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/sampajanna/</loc>
@@ -531,6 +583,8 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/sampajanna/"/>
   </url>
   <url>
     <loc>https://dhammaware.org/en/sampajanna/</loc>
@@ -538,6 +592,26 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/sampajanna/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hant/sampajanna/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/sampajanna/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hans/sampajanna/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/sampajanna/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/sampajanna/"/>
   </url>
   <!-- dw:end -->
   <!-- dpt:begin (tools/build_dw_pages.mjs tự sinh từ các trang /dpt/, đừng sửa tay) -->
