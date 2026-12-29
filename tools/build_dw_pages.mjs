@@ -49,7 +49,7 @@ const hanText = new Function(HAN + "\nreturn hanText;")();
 // Trang tĩnh và thẻ mô tả: thêm tiếng Hoa vào câu giới thiệu DhammaKey; trong HTML dấu & viết &amp; (trừ JSON-LD)
 const hanHtml = (html, l) => !hanOut() ? html : html.split(/(<script[\s\S]*?<\/script>)/)
   .map(p => p.startsWith("<script") ? hanText(p, l) : hanText(p, l).split("Traditional & Simplified").join("Traditional &amp; Simplified")).join("");
-const hanNow = l => hanOut() ? (l === "vi" ? " Tiếng Hoa gõ bằng pinyin." : " Chinese is typed with pinyin.") : "";
+const hanNow = l => hanOut() ? (ZH_TEXT[l] ? ZH_TEXT[l].page.hanNow : l === "vi" ? " Tiếng Hoa gõ bằng pinyin." : " Chinese is typed with pinyin.") : "";
 for (const z of ZH) {
   const data = ZH_TEXT[z.code];
   T[z.code] = mergeText(T.en, hanOut() && data.gated && data.gated.hanOut ? mergeText(data, data.gated.hanOut) : data);
@@ -65,10 +65,17 @@ const PATHS = {
   vi: { faq: "/faq/", about: "/about/", sampajanna: "/sampajanna/", home: "/" },
   en: { faq: "/en/faq/", about: "/en/about/", sampajanna: "/en/sampajanna/", home: "/?lang=en" },
 };
-for (const z of ZH) PATHS[z.code] = { ...PATHS.en, sampajanna: `/${z.code}/sampajanna/`, home: `/${z.code}/` };   // mục chưa có bản Hoa dẫn sang tiếng Anh
+for (const z of ZH) PATHS[z.code] = { faq: `/${z.code}/faq/`, about: `/${z.code}/about/`, sampajanna: `/${z.code}/sampajanna/`, home: `/${z.code}/` };
+// Câu có số liệu của trang Hoa: mẫu chữ trong assets/i18n/<mã>.json (khoá page), số lấy từ cùng dữ liệu như vi, en
+for (const z of ZH) {
+  const m = ZH_TEXT[z.code].page;
+  T[z.code].dptNow = st => m.dptNow.replace("{total}", st.total.toLocaleString("en"))
+    .replace("{groups}", st.groups.map(g => `${g.en} ${g.n.toLocaleString("en")}`).join("、"));
+  T[z.code].saddaNow = w => m.saddaNow.replace("{n}", w.length).replace("{list}", w.map(x => x.lemma).join("、"));
+}
 const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
   h === "faq" ? `href="${PATHS[l].faq}"` : h === "about" ? `href="${PATHS[l].about}"`
-    : `href="${l === "en" ? "/?lang=en" : "/"}#${h}"`);
+    : `href="${PATHS[l].home}#${h}"`);
 
 const L = {
   vi: { home: "Trang chủ", other: "Bản tiếng Anh", otherLang: "en", crumb: "Vị trí hiện tại", locale: "vi_VN",
@@ -202,18 +209,18 @@ function faqPage(l) {
   let qn = 0;
   const total = t.dwFaq.reduce((n, [, qs]) => n + qs.length, 0);
   const secId = i => `chu-de-${i + 1}`;
-  const side = t.dwFaq.map(([h, qs], i) => `<a href="#${secId(i)}"${i ? "" : ' class="on"'}>${esc(h.split(" (")[0])} <small>${qs.length}</small></a>`).join("");
+  const side = t.dwFaq.map(([h, qs], i) => `<a href="#${secId(i)}"${i ? "" : ' class="on"'}>${esc(h.split(/ \(|（/)[0])} <small>${qs.length}</small></a>`).join("");
   const secs = t.dwFaq.map(([h, qs], i) => `<section class="sec" id="${secId(i)}">
 <h2>${esc(h)} <small>${qs.length} ${esc(u.qs)}</small></h2>
 <div class="box">
-${qs.map(([q, ans]) => { const id = slugOf(q, seen); return `<details id="${id}"><summary>${faqIcon(qn++)}<span class="q">${esc(q)}</span><a class="anc" href="#${id}" title="${esc(u.link)}" aria-label="${esc(u.link)}">#</a></summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`; }).join("\n")}
+${qs.map(([q, ans], j) => { const id = slugOf(T[ZH_TEXT[l] ? "en" : l].dwFaq[i][1][j][0], seen); /* trang Hoa dùng chung mã neo với bản Anh */ return `<details id="${id}"><summary>${faqIcon(qn++)}<span class="q">${esc(q)}</span><a class="anc" href="#${id}" title="${esc(u.link)}" aria-label="${esc(u.link)}">#</a></summary><div class="ans"><p>${fixLinks(fillDpt(ans, l), l)}</p></div></details>`; }).join("\n")}
 </div>
 </section>`).join("\n");
   const body = `<section class="hero"><div class="wrap">
 <h1>${esc(t.dwFaqT)}</h1>
 <p class="lead">${esc(t.dwFaqLead)}</p>
 <div class="search" hidden>${ICON_SEARCH}<input id="dwq" type="search" placeholder="${esc(u.find)}" aria-label="${esc(u.find)}" autocomplete="off"></div>
-<p class="meta">${esc(u.count(total, t.dwFaq.length))}</p>
+<p class="meta">${esc(typeof u.count === "function" ? u.count(total, t.dwFaq.length) : u.count.replace("{q}", total).replace("{s}", t.dwFaq.length))}</p>
 </div></section>
 <div class="wrap body">
 <nav class="side" aria-label="${esc(u.topics)}"><h2>${esc(u.topics)}</h2>${side}</nav>
@@ -234,13 +241,13 @@ const APP_LOGO = { "DhammaPāṭha": ["dhammapatha-wordmark-static", "dhammapath
 const appLogo = n => `<img class="alogo only-light" src="/assets/${APP_LOGO[n][0]}.svg" alt="${n}"><img class="alogo only-dark" src="/assets/${APP_LOGO[n][1]}.svg" alt="" aria-hidden="true">`;
 const sy = n => `<svg class="sy" viewBox="0 0 24 24" aria-hidden="true">${FAQ_ICON[n]}</svg>`;
 function aboutPage(l) {
-  const t = T[l], a = t.ab, home = l === "en" ? "/?lang=en" : "/";
+  const t = T[l], a = t.ab, home = PATHS[l].home;
   const li = (c, s) => `<li><span class="dot ${c}" aria-hidden="true"></span>${esc(s)}</li>`;
   const apps = [
-    ["DhammaPāṭha", a.dpt, "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x])],
-    ["DhammaSadda", a.sadda, l === "en" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
+    ["DhammaPāṭha", a.dpt, ZH_TEXT[l] ? "/dpt/?lang=en" : "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x.replace("{total}", STATS.total.toLocaleString("en"))])],
+    ["DhammaSadda", a.sadda, l !== "vi" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
     ["DhammaKey", a.dk, `${home}#software`, dkStatus(l)],
-    ["Sampajañña", a.sj, l === "en" ? "/en/sampajanna/" : "/sampajanna/", a.sj.now.map(x => ["ok", x])],
+    ["Sampajañña", a.sj, PATHS[l].sampajanna, a.sj.now.map(x => ["ok", x])],
   ];
   // Lộ trình: gom các mục "Đang phát triển" từ chính dữ liệu của từng ứng dụng, không gõ riêng
   const road = [["DhammaPāṭha", a.dpt.dev], ["DhammaSadda", a.sadda.dev], ["DhammaKey", a.dk.dev], ["Sampajañña", t.pt.sj.dev.map(x => x[2])]];
@@ -321,7 +328,11 @@ for (const l of ["vi", "en"]) {
   changed[PATHS[l].sampajanna] = write(PATHS[l].sampajanna, sampajannaPage(l));
 }
 
-for (const z of ZH) write(PATHS[z.code].sampajanna, sampajannaPage(z.code));
+for (const z of ZH) {
+  write(PATHS[z.code].faq, faqPage(z.code));
+  write(PATHS[z.code].about, aboutPage(z.code));
+  write(PATHS[z.code].sampajanna, sampajannaPage(z.code));
+}
 
 // ---------- sitemap.xml: khối dw và dpt (giữ lastmod cũ nếu trang không đổi) ----------
 const smFile = path.join(ROOT, "sitemap.xml");

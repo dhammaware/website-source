@@ -32,6 +32,7 @@ function sameShape(ref, got, where) {
 function partShape(ref, got, where) {
   if (Array.isArray(ref)) assert.ok(Array.isArray(got) && got.length === ref.length, "số phần tử lệch: " + where);
   else if (ref && typeof ref === "object") for (const [k, v] of Object.entries(got)) { assert.ok(k in ref, "khoá lạ: " + where + "." + k); partShape(ref[k], v, `${where}.${k}`); }
+  else if (typeof ref === "function" && typeof got === "string") assert.ok(/\{[a-z]+\}/.test(got), "mẫu chữ thiếu chỗ điền: " + where);   // JSON không chứa được hàm
   else assert.equal(typeof got, typeof ref, "khác kiểu: " + where);
 }
 for (const l of config.languages) {

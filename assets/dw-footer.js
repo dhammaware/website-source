@@ -29,10 +29,10 @@
   }
   /* Liên kết: ở trang chủ (home) mục #hash giữ nguyên trong trang; ở trang con trỏ về trang chủ. */
   function links(lang, home, text) {
-    var en = lang !== "vi", t = text || TXT[en ? "en" : "vi"], base = home ? "" : (en ? "/?lang=en" : "/");
+    var en = lang !== "vi", zh = /^zh-/.test(lang), t = text || TXT[en ? "en" : "vi"], base = home ? "" : zh ? "/" + lang + "/" : (en ? "/?lang=en" : "/");
     return {
       t: t, base: base, en: en,
-      about: en ? "/en/about/" : "/about/", faq: en ? "/en/faq/" : "/faq/",
+      about: zh ? "/" + lang + "/about/" : en ? "/en/about/" : "/about/", faq: zh ? "/" + lang + "/faq/" : en ? "/en/faq/" : "/faq/",
       feedback: base + "#feedback", legal: base + "#privacy", download: base + "#software"
     };
   }
