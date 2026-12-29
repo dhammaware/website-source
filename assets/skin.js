@@ -53,7 +53,23 @@
     // Đang đọc trang tiếng Hoa thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn là tiếng Hoa
     if (/^zh-han[st]$/i.test(page)) localStorage.setItem("dw-lang", page.toLowerCase());
     var saved = localStorage.getItem("dw-lang") || "";
+    // DhammaSadda chưa có trang tiếng Hoa riêng: dùng trang tiếng Anh rồi đổi chữ giao diện (assets/dpt-zh.js)
+    if (/^zh-han[st]$/.test(saved) && /^\/sadda\//.test(location.pathname)) { location.replace("/en" + location.pathname + location.search + location.hash); return; }
+    function saddaZh() {
+      if (!/^\/en\/sadda\//.test(location.pathname)) return;
+      var code = function () { var s = ""; try { s = localStorage.getItem("dw-lang") || ""; } catch (e) {} return /^zh-han[st]$/.test(s) ? s : "en"; };
+      window.dwLang = code;
+      function show() {
+        if (window.dptZh) return window.dptZh(code());
+        if (code() === "en" || document.querySelector("script[data-dpt-zh]")) return;
+        var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261229b"; sc.setAttribute("data-dpt-zh", "");
+        sc.onload = function () { window.dptZh(code()); }; document.head.appendChild(sc);
+      }
+      document.addEventListener("dw-lang", show);
+      show();
+    }
     function ready() {
+      saddaZh();
       // Liên kết về trang chủ, Hỏi đáp, Giới thiệu đi theo ngôn ngữ đã chọn
       if (/^zh-han[st]$/.test(saved) && !/^zh-/i.test(page)) {
         var to = { "/": "", "/?lang=en": "", "/about/": "about/", "/en/about/": "about/", "/faq/": "faq/", "/en/faq/": "faq/" };
@@ -64,7 +80,7 @@
       }
       if (!document.querySelector("header .langs-switch, header .lang-pair") || document.querySelector('script[src*="/assets/lang-menu.js"]')) return;
       var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/lang-menu.css?v=20261229a"; document.head.appendChild(css);
-      var js = document.createElement("script"); js.src = "/assets/lang-menu.js?v=20261229c"; document.head.appendChild(js);
+      var js = document.createElement("script"); js.src = "/assets/lang-menu.js?v=20261229d"; document.head.appendChild(js);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
   } catch (e) {}

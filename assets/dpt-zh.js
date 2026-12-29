@@ -1,13 +1,14 @@
 /* SPDX-FileCopyrightText: 2026 Ujudhammo
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
-/* Giao diện tiếng Hoa cho DhammaPāṭha (Sư duyệt 29/12/2026). Trang kinh chỉ có sẵn chữ Việt và Anh nên chữ giao diện
-   tiếng Anh được đổi ngay trên trình duyệt theo assets/i18n/dpt-zh-*.json, không phải dựng lại ~3.400 trang.
-   Lời kinh Pāli và bản dịch Việt giữ nguyên. Chữ vào trang bằng textContent/nodeValue. */
+/* Giao diện tiếng Hoa cho DhammaPāṭha và DhammaSadda (Sư duyệt 29/12/2026). Trang chỉ có sẵn chữ Việt và Anh nên chữ giao diện
+   tiếng Anh được đổi ngay trên trình duyệt theo assets/i18n/dpt-zh-*.json hoặc sadda-zh-*.json, không phải dựng lại trang.
+   Lời kinh Pāli, bản dịch Việt giữ nguyên; nghĩa từ và lời giải DhammaSadda tạm giữ tiếng Anh. Chữ vào trang bằng textContent/nodeValue. */
 (function () {
   if (window.dptZh) return;
   var root = document.documentElement, dict = {}, cache = {}, active = "", observer = null;
-  var ATTRS = ["title", "aria-label"];
+  var ATTRS = ["title", "aria-label", "placeholder", "data-l"];
+  var SET = /^\/en\/sadda\//.test(location.pathname) ? "sadda" : "dpt";
   function find(s) {
     var key = s.replace(/\s+/g, " ").trim();
     if (!key) return null;
@@ -27,7 +28,9 @@
   }
   function mark(el) {
     var box = el.closest('[lang="en"]');
-    if (box && box !== root) { box.setAttribute("data-zh-lang", "en"); box.setAttribute("lang", active === "zh-hans" ? "zh-Hans" : "zh-Hant"); }
+    // Trang tiếng Anh hẳn (lang="en" ở gốc) thì gắn ngôn ngữ ngay ở phần tử, không đổi gốc vì mã khác đọc nó
+    if (!box || box === root) { if (root.getAttribute("lang") !== "en" || el.hasAttribute("lang")) return; box = el; }
+    box.setAttribute("data-zh-lang", box.getAttribute("lang") || ""); box.setAttribute("lang", active === "zh-hans" ? "zh-Hans" : "zh-Hant");
   }
   function text(n) {
     var el = n.parentElement;
@@ -65,7 +68,11 @@
       else {
         if (n.__zhAttr) ATTRS.forEach(function (a) { if (n.getAttribute(a) === n.__zhAttr[a]) n.setAttribute(a, n.__enAttr[a]); });
         n.__zhAttr = undefined;
-        if (n.hasAttribute("data-zh-lang")) { n.setAttribute("lang", n.getAttribute("data-zh-lang")); n.removeAttribute("data-zh-lang"); }
+        if (n.hasAttribute("data-zh-lang")) {
+          var was = n.getAttribute("data-zh-lang");
+          if (was) n.setAttribute("lang", was); else n.removeAttribute("lang");
+          n.removeAttribute("data-zh-lang");
+        }
       }
     }
   }
@@ -90,7 +97,7 @@
     restore(); active = next;
     if (!next) return;
     if (cache[next]) return run(next);
-    fetch("/assets/i18n/dpt-" + next + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    fetch("/assets/i18n/" + SET + "-" + next + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       d.patterns = d.patterns.map(function (p) { return [new RegExp(p[0]), p[1]]; });
       cache[next] = d; run(next);

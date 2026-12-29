@@ -18,7 +18,10 @@
     })[0];
   }
   function stored() { try { return localStorage.getItem("dw-lang") || ""; } catch (e) { return ""; } }
-  function remember(code) { try { localStorage.setItem("dw-lang", code); } catch (e) {} }
+  function remember(code) {
+    try { localStorage.setItem("dw-lang", code); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("dw-lang", { detail: { code: code } }));
+  }
   // Ngôn ngữ đang xem: trang đổi chữ tại chỗ tự báo; trang tiếng Anh mở thay cho tiếng Hoa thì vẫn tính là tiếng Hoa
   function currentLang() {
     if (window.dwLang) return window.dwLang();
