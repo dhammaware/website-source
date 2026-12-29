@@ -32,3 +32,15 @@
 # Trang tiếng Hoa của DhammaKey đổi địa chỉ (Sư duyệt 29/12/2026)
 /zh/dhammakey                      /zh-hans/dhammakey/  301
 /zh/dhammakey/                     /zh-hans/dhammakey/  301
+
+# Địa chỉ thanh menu tiếng Hoa từng trỏ nhầm (29/12/2026): đưa về đúng mục ở trang chủ
+/zh-hant/home                      /zh-hant/  301
+/zh-hant/home/                     /zh-hant/  301
+/zh-hant/download                  /zh-hant/#software  301
+/zh-hant/download/                 /zh-hant/#software  301
+/zh-hans/home                      /zh-hans/  301
+/zh-hans/home/                     /zh-hans/  301
+/zh-hans/download                  /zh-hans/#software  301
+/zh-hans/download/                 /zh-hans/#software  301
+/zh-hant/dhammakey                 /zh-hant/#dhammakey  301
+/zh-hant/dhammakey/                /zh-hant/#dhammakey  301
