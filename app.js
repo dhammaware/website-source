@@ -984,10 +984,13 @@ document.getElementById("skip")?.addEventListener("click", e => { e.preventDefau
 applySkin();
 
 /* ============ NGÔN NGỮ ============ */
-let lang = "vi";
+const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans"};
+let lang = "vi", wantedExtra = "";
 try { lang = localStorage.getItem("dw-lang") || ((navigator.language||"vi").toLowerCase().startsWith("vi") ? "vi" : "en"); } catch(e){}
 // ?lang=vi / ?lang=en (địa chỉ riêng cho từng ngôn ngữ, để máy tìm kiếm thấy cả hai bản)
 try { const q = new URLSearchParams(location.search).get("lang"); if(q && T[q]) lang = q; } catch(e){}
+// Nhớ lựa chọn ngôn ngữ cần tải thêm, trước khi setLang ghi đè bằng ngôn ngữ tạm
+try { const w = new URLSearchParams(location.search).get("lang") || localStorage.getItem("dw-lang"); if(EXTRA_LANGS[w]) wantedExtra = w; } catch(e){}
 if(!T[lang]) lang = "vi";
 // Khi bản Windows đã đăng có gõ tiếng Hoa: các câu giới thiệu DhammaKey nêu thêm tiếng Hoa (Beta).
 // Khối giữa hai mốc han được tools/build_dw_pages.mjs và tools/build_search.mjs đọc lại, chỉ giữ một bộ câu.
@@ -1079,13 +1082,27 @@ for (const l of ["vi","en"]) {
   }
 }
 let t = T[lang];
+/* Chữ của ngôn ngữ ngoài vi, en nằm ở assets/i18n/<mã>.json, chỉ tải khi được chọn; khoá còn thiếu thì lấy từ tiếng Anh. */
+const mergeText = (base, over) => {
+  if(over === undefined) return base;
+  if(!base || typeof base !== "object" || Array.isArray(base) || typeof over !== "object") return over;
+  return Object.fromEntries(Object.keys(base).map(k => [k, mergeText(base[k], over[k])]));
+};
+const loadJson = f => fetch(`/assets/i18n/${f}.json`, {cache: "no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+async function loadStrings(code){
+  const cfg = await loadJson("languages");
+  if(!cfg.languages.some(x => x.code === code && x.live)) throw new Error("not live: " + code);
+  T[code] = mergeText(T.en, await loadJson(code));
+}
 function setLang(l){
-  lang = l; t = T[l]; document.documentElement.lang = l;
+  if(!T[l]){ if(EXTRA_LANGS[l]) loadStrings(l).then(() => setLang(l)).catch(() => {}); return; }
+  lang = l; t = T[l]; document.documentElement.lang = EXTRA_LANGS[l] || l;
   try{ localStorage.setItem("dw-lang", l); }catch(e){}
   document.querySelectorAll(".langs-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   render();
 }
 document.querySelectorAll(".langs-switch button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+window.dwSetLang = setLang;   // assets/lang-menu.js
 
 function detectOS(){
   const ua = navigator.userAgent || "";
@@ -1964,6 +1981,7 @@ async function dptStats(){
 }
 window.addEventListener("hashchange", () => render());
 setLang(lang);
+if(wantedExtra){ try{ localStorage.setItem("dw-lang", wantedExtra); }catch(e){} setLang(wantedExtra); }
 loadAnalytics();
 loadDownloads();
 

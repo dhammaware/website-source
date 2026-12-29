@@ -1,0 +1,10 @@
+{
+  "default": "vi",
+  "fallback": "en",
+  "languages": [
+    {"code": "vi", "hreflang": "vi", "name": "Tiếng Việt", "live": true, "badge": "VI"},
+    {"code": "en", "hreflang": "en", "name": "English", "live": true, "badge": "EN"},
+    {"code": "zh-hant", "hreflang": "zh-Hant", "name": "繁體中文", "live": false, "badge": "繁"},
+    {"code": "zh-hans", "hreflang": "zh-Hans", "name": "简体中文", "live": false, "badge": "简"}
+  ]
+}
