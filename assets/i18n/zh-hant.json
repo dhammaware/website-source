@@ -5,15 +5,47 @@
   "description": "DhammaWare 匯集一些小型應用程式，協助學習巴利語、查詢詞彙、閱讀佛教經典。",
   "noscript": "首頁需要 JavaScript 才能完整顯示。"
  },
- "footer": {"tag": "為學習巴利語與經典者所做的簡樸小工具。", "about": "關於", "faq": "常見問題", "feedback": "意見回饋", "legal": "隱私與版權", "download": "下載", "nav": "頁尾"},
+ "footer": {
+  "tag": "為學習巴利語與經典者所做的簡樸小工具。",
+  "about": "關於",
+  "faq": "常見問題",
+  "feedback": "意見回饋",
+  "legal": "隱私與版權",
+  "download": "下載",
+  "nav": "頁尾"
+ },
  "skipT": "跳到主要內容",
  "skinT": "外觀",
  "skinInfo": "選擇頁面顏色。「自動」依裝置設定；OLED 為純黑，適合 OLED 螢幕；暮色是柔和的靛藍。所做選擇只保存在您的瀏覽器中。",
  "skinInfoL": "關於這些外觀",
- "skins": {"auto": "自動（依裝置）", "light": "淺色", "dark": "深色", "oled": "OLED", "dusk": "暮色", "mangosteen": "山竹紫", "classic": "古典"},
- "nav": {"home": "首頁", "apps": "應用程式", "download": "下載", "about": "關於", "faq": "常見問題", "privacy": "隱私與版權"},
+ "skins": {
+  "auto": "自動（依裝置）",
+  "light": "淺色",
+  "dark": "深色",
+  "oled": "OLED",
+  "dusk": "暮色",
+  "mangosteen": "山竹紫",
+  "classic": "古典"
+ },
+ "nav": {
+  "home": "首頁",
+  "apps": "應用程式",
+  "download": "下載",
+  "about": "關於",
+  "faq": "常見問題",
+  "privacy": "隱私與版權"
+ },
  "navSearch": "搜尋",
- "st": {"ok": "已提供", "dev": "開發中", "plan": "規劃中", "done": "已完成", "doing": "進行中", "soon": "即將推出", "current": "目前版本", "next": "下一步"},
+ "st": {
+  "ok": "已提供",
+  "dev": "開發中",
+  "plan": "規劃中",
+  "done": "已完成",
+  "doing": "進行中",
+  "soon": "即將推出",
+  "current": "目前版本",
+  "next": "下一步"
+ },
  "homeTitle": "DhammaWare – 巴利聖典與詞彙",
  "pt": {
   "lead": "為學習巴利語與佛教經典者所做的小型應用程式。每一段文字都註明出處。",
@@ -32,8 +64,1118 @@
   "wodGo": "查看詞義與經句",
   "readT": "字級與字型",
   "sizeT": "字級",
-  "sizes": ["小", "中", "大", "特大"],
+  "sizes": [
+   "小",
+   "中",
+   "大",
+   "特大"
+  ],
   "fontT": "字型",
-  "fonts": {"serif": "襯線體（報刊風格）", "sans": "無襯線體 · Inter", "system": "系統字型"}
- }
+  "fonts": {
+   "serif": "襯線體（報刊風格）",
+   "sans": "無襯線體 · Inter",
+   "system": "系統字型"
+  },
+  "softH": "電腦軟體",
+  "softLine": "DhammaKey 是越南語、巴利語與梵語輸入工具；Sampajañña 協助您留意電腦狀況。",
+  "softGo": "下載",
+  "softLead": "Beta 版已可使用，但仍在多種電腦上測試中。",
+  "dkD": "在各種應用程式中流暢輸入越南語、巴利語與梵語的輸入法。",
+  "sjD": "系統監測與最佳化：顯示電腦運作狀況、照顧電池、過熱時提醒。最佳化部分仍在開發中。",
+  "stable": "穩定版",
+  "betaL": "Beta",
+  "dlL": "下載",
+  "shaT": "SHA-256 校驗碼",
+  "shaTip": "用來確認下載的檔案完整：把核對指令印出的代碼與此處比對；若不同，請勿安裝。安裝指南說明核對方法。",
+  "dkPage": "關於 DhammaKey",
+  "sjPage": "關於 Sampajañña",
+  "useL": "使用方法",
+  "recT": "適合您裝置的版本",
+  "recFor": "下載 DhammaKey：",
+  "recMacWait": "macOS 版正在向 Apple 辦理簽章，暫時下架；完成後恢復。",
+  "recGuess": "（依瀏覽器推測；若不對，請在下方另選版本）",
+  "platSub": {
+   "win": "Windows · Intel、AMD",
+   "winarm": "Windows · ARM 晶片",
+   "macx": "macOS · Intel 晶片",
+   "macarm": "macOS · Apple Silicon",
+   "linx": "Linux · Intel、AMD",
+   "linarm": "Linux · ARM 晶片"
+  },
+  "sj": {
+   "sub": "Sampajañña 監測並最佳化系統",
+   "p1": "Sampajañña Monitor & Optimize（「如實」）是監測並最佳化系統的應用程式，取意於佛法中的五蘊。它不只列出零散的數字，而是把機器的狀態按彼此相關的類別匯集、解讀，讓您看到全貌、了解電腦的運作、察覺異常。",
+   "whyH": "為何名為 Sampajañña？",
+   "whyLead": "",
+   "why": [
+    [
+     "sam-",
+     "完整、正確"
+    ],
+    [
+     "pa-",
+     "使之清楚、具體"
+    ],
+    [
+     "ñā / jānāti",
+     "知、覺知、了解"
+    ]
+   ],
+   "whyEnd": "合起來，sampajañña 不只是「知道」，而是完整清楚地知道，正確了解當下所發生之事的性質。",
+   "p2": "0.1.0 版為 Beta：已可使用，仍在更多種電腦上試用。監測與診斷已具備；最佳化仍在開發中。支援 Windows 10 或以上（64 位元）與 macOS 10.13 或以上（Intel 晶片 Mac）；Apple 晶片 Mac 尚無專屬版本。",
+   "dlH": "下載",
+   "recFor": "下載 Sampajañña：",
+   "dlWin": "下載 Windows 版",
+   "dlMac": "下載 macOS 版（Intel）",
+   "dlNote": "Beta 版未做程式碼簽章：首次安裝時 Windows 與 macOS 會顯示警告。請看下方安裝指南，且只從 dhammaware.org 下載檔案。",
+   "dlWinNote": "在 Windows 上讀取精確的處理器溫度需要 PawnIO 驅動程式；安裝程式會另行詢問，預設不安裝。",
+   "instLink": "Sampajañña 安裝指南",
+   "ig": {
+    "h": "安裝 Sampajañña（Beta）",
+    "intro": "Beta 安裝程式尚未以 Microsoft 或 Apple 的憑證簽章，因此首次開啟時作業系統會顯示警告。請只安裝從 dhammaware.org 下載的檔案，並在最後一步核對 SHA-256。",
+    "winT": "Windows 10 或以上（64 位元）",
+    "win": [
+     "用「下載 Windows 版」按鈕下載 .msi 檔。",
+     "雙擊安裝。若 Windows 顯示「Windows 已保護您的電腦」（SmartScreen）：點「其他資訊」，再點「仍要執行」。",
+     "依安裝程式進行。關於 PawnIO 驅動程式（讀取精確處理器溫度）的選項預設關閉；需要時才開啟。",
+     "若 Windows 11 開啟了智慧型應用程式控制而直接阻擋，請看上方 DhammaKey 安裝指南的 Windows 部分（處理方法相同）。"
+    ],
+    "macT": "macOS 10.13 或以上（Intel 晶片 Mac）",
+    "mac": [
+     "用「下載 macOS 版（Intel）」按鈕下載 .pkg 檔。",
+     "對 .pkg 檔按右鍵（或 Control 點按），選「打開」，在警告視窗再點「打開」。",
+     "若 macOS 15 或以上仍打不開：開啟「系統設定 → 隱私權與安全性」，往下捲動，在檔名旁點「強制打開」，輸入電腦密碼後再開啟檔案。",
+     "Apple 晶片 Mac（M1 及以後）尚無專屬版本；目前請勿在其上安裝 Intel 版。"
+    ],
+    "hashT": "核對 SHA-256",
+    "hash": "把印出的值與下載頁比對；若不同，請勿安裝。",
+    "hashWin": "certutil -hashfile Sampajanna-0.1.0-windows-x64.msi SHA256",
+    "hashMac": "shasum -a 256 Sampajanna-0.1.0-macos-intel.pkg"
+   },
+   "now": [
+    [
+     "cpu",
+     "b",
+     "顯示電腦運作狀況：處理器、記憶體、磁碟與溫度"
+    ],
+    [
+     "battery",
+     "g",
+     "照顧電池：耗損、容量記錄、校正指引與延長壽命的建議"
+    ],
+    [
+     "apps",
+     "b",
+     "指出哪些應用程式使電腦吃力、發熱"
+    ],
+    [
+     "bell",
+     "o",
+     "在過熱、電池老化、磁碟將滿或記憶體用盡時及時提醒"
+    ],
+    [
+     "shield",
+     "g",
+     "資料留在電腦上"
+    ],
+    [
+     "mic",
+     "b",
+     "僅在您開啟時量測環境噪音，以選擇禪修時間；不做任何錄音"
+    ]
+   ],
+   "nowH": "應用程式的功能",
+   "statH": "狀態",
+   "devH": "開發中",
+   "dev": [
+    [
+     "five",
+     "p",
+     "以五類呈現電腦狀況總覽"
+    ],
+    [
+     "broom",
+     "o",
+     "清理暫存檔，附清楚清單並可復原"
+    ]
+   ]
+  }
+ },
+ "sub": {
+  "dhammakey": "概覽",
+  "download": "下載",
+  "usage": "使用方法",
+  "whats-new": "更新內容",
+  "roadmap": "路線圖",
+  "help": "說明",
+  "feedback": "意見回饋"
+ },
+ "dkShort": "多語言輸入法：越南語、巴利語與梵語並用而不衝突；天城體梵語、緬甸語、泰語、韓語、中文、日語與漢喃正在籌備中。",
+ "long": [
+  "DhammaKey 是為學習、研究與修行而做的越南語、巴利語與梵語輸入法。由 DhammaWare 開發，以布施（dāna）的精神提供。",
+  "目前已有：以 Telex、VNI、VIQR 輸入越南語；以 Unicode 輸入巴利語與梵語，附 Velthuis 對照表與快速鍵；在越南語、英語與巴利語之間切換；選用 ṃ（VRI）或 ṁ（PTS）；詞不是越南語時還原原按鍵；另一個越南語輸入法同時執行時提出提醒。",
+  "開發中：設定中的「試打」欄位；首次執行時的輸入方式選擇引導；niggahīta、Velthuis、VRI 等術語的簡短說明；快速鍵速查表。",
+  "DhammaKey 並不取代其他越南語輸入法。每一項新功能都只為文字輸入服務。"
+ ],
+ "philosophy": "各種語言，都按使用者自己的方式書寫。",
+ "prodTag": "多語言輸入法 · DhammaWare 開發",
+ "vpTitle": "越南語與巴利語，互不衝突",
+ "vpText": "不必在兩套輸入法之間來回切換。輸入越南語時按住右 Alt 即可打出巴利字母（例如右 Alt + a 得 ā，右 Alt + k 得 ṅ）；加按 Shift 得大寫。需要整段輸入巴利語時，按 Ctrl+Shift+P 開啟 Velthuis 模式。",
+ "keysHead": [
+  "按鍵",
+  "結果"
+ ],
+ "soonShort": "即將",
+ "pwTitle": "密碼欄保護",
+ "pwText": "在密碼欄輸入時，DhammaKey 會自行停用聲調組字：每個按鍵打出它本身，密碼與您按下的完全一致。離開該欄後恢復。瀏覽器網址列、命令視窗（命令提示字元、PowerShell、Windows 終端機等）、電子郵件與數字欄位也受同樣保護。每一項都可在設定的「關閉聲調」頁分別停用（例如您喜歡在網址列輸入越南語搜尋詞時）。",
+ "pwFields": [
+  [
+   "文字欄",
+   "Tiếng Việt có dấu",
+   "聲調開啟"
+  ],
+  [
+   "密碼欄",
+   "Tieengs Vieetj 2026",
+   "按鍵原樣"
+  ],
+  [
+   "電子郵件欄",
+   "your.name@example.org",
+   "按鍵原樣"
+  ]
+ ],
+ "trayTitle": "系統匣圖示",
+ "trayText": "山竹紫色的按鍵圖示顯示您正在輸入的語言。左鍵點按可開關，右鍵點按可選擇輸入方式。可依喜好顯示拉丁字母或本地文字。",
+ "trayItems": [
+  [
+   "V",
+   "Vi",
+   "越南語",
+   1
+  ],
+  [
+   "P",
+   "Pā",
+   "巴利語",
+   1
+  ],
+  [
+   "E",
+   "EN",
+   "英文輸入",
+   1
+  ],
+  [
+   "V-conflict",
+   "Vi",
+   "與其他輸入法衝突",
+   1
+  ],
+  [
+   "S",
+   "अ",
+   "梵語",
+   0
+  ],
+  [
+   "M",
+   "က",
+   "緬甸語",
+   0
+  ],
+  [
+   "T",
+   "ก",
+   "泰語",
+   0
+  ],
+  [
+   "K",
+   "한",
+   "韓語",
+   0
+  ],
+  [
+   "H",
+   "中",
+   "中文",
+   0
+  ],
+  [
+   "J",
+   "あ",
+   "日語",
+   0
+  ],
+  [
+   "N",
+   "喃",
+   "漢喃",
+   0
+  ]
+ ],
+ "panelTitle": "控制台：7 個分區",
+ "panelItems": [
+  "輸入方式",
+  "巴利語與梵語",
+  "快速鍵",
+  "其他輸入法",
+  "外觀",
+  "更新",
+  "意見回饋"
+ ],
+ "hasNow": "目前已有",
+ "inDev": "開發中",
+ "colLang": "語言",
+ "colPlat": "平台",
+ "colFeat": "功能",
+ "nowLang": [
+  "<b>越南語</b>：熟悉的輸入方式（Telex、VNI…），聲調位置正確，輸出標準 Unicode。",
+  "<b>巴利語</b>：在輸入越南語時用右 Alt 鍵打出（ā ī ū ṃ ṇ ṅ ñ ṭ ḍ ḷ）。另有獨立的 Velthuis 式巴利模式（aa → ā，.t → ṭ…）。<i>buddha</i>、<i>majjhima</i>、<i>vipassanā</i> 等詞不會被轉成越南語。可選 ṃ 或 ṁ。"
+ ],
+ "nowPlat": [
+  "Windows 7 及以上（32 位元與 64 位元）。macOS 與 Linux 為 Beta 版。"
+ ],
+ "nowFeat": [
+  "用快速鍵或系統匣圖示快速切換語言。",
+  "簡潔的控制台：改動即時保存；淺色、深色、古典三種外觀。",
+  "偵測同時執行的其他越南語輸入法並協助關閉，避免文字錯亂。",
+  "隨 Windows 啟動（可關閉）。",
+  "密碼欄保護：在密碼欄、瀏覽器網址列、命令視窗、電子郵件與數字欄位自動停用聲調。",
+  "除 Unicode 外支援舊越南語編碼：TCVN3（ABC）、VNI Windows、VPS、VISCII、VIQR、Windows CP 1258、NCR、組合 Unicode，方便繼續編輯舊文件；可直接在系統匣選單切換。",
+  "文字轉碼工具：在 10 種編碼之間轉換一段文字（Unicode、TCVN3、VNI、VPS、VISCII、VIQR…），由系統匣選單開啟。",
+  "檢查新版本。更新經 HTTPS 下載，執行前先核對 SHA-256。",
+  "可在應用程式內傳送意見。",
+  "分步安裝程式。",
+  "安裝與解除安裝乾淨，不留殘檔。"
+ ],
+ "devLang": [
+  "天城體梵語、多種文字的巴利語。",
+  "緬甸語、泰語、韓語。",
+  "中文、日語、漢喃。",
+  "每種語言配合本國傳統的輸入方式。"
+ ],
+ "devPlat": [
+  "iOS、Android。"
+ ],
+ "devFeat": [
+  "各新語言的介面。",
+  "縮寫與文字替換。"
+ ],
+ "shotsTitle": "螢幕截圖",
+ "shotAlts": [
+  "設定中「介面」分區的截圖",
+  "「更新」分區截圖，顯示版本 0.3.34 與更新內容",
+  "越南語輸入分區截圖（淺色介面）",
+  "巴利語與梵語分區截圖（淺色介面）",
+  "自動關閉聲調分區截圖（淺色介面）",
+  "越南語輸入分區截圖（深色介面）",
+  "巴利語與梵語分區截圖（深色介面）",
+  "「關於 DhammaKey」視窗截圖"
+ ],
+ "han": {
+  "title": "中文輸入（Beta）",
+  "line": "在 Windows 電腦上輸入拼音得到漢字，可選簡體或繁體。此功能仍在試用中，歡迎透過意見回饋頁告知問題。",
+  "how": "開啟與輸入方法",
+  "linuxStart": "執行 dhammakey-settings，開啟「中文」分區，啟用「中文輸入（Beta）」並選擇簡體或繁體。然後按 {C}+{SHIFT}+{k:Space} 切換到中文，或在系統列的輸入法選單選擇「中文（拼音）· Beta」。",
+  "steps": [
+   "開啟控制台的「中文」分區，啟用「中文輸入（Beta）」。在「漢字字形」中選擇簡體或繁體。",
+   "按 {C}+{SHIFT}+{k:Space} 或左鍵點按系統匣的 DhammaKey 圖示，依 越南語 → 巴利語 → 中文 → 英語 切換；也可右鍵點按後選擇「中文（拼音）· Beta」。",
+   "輸入不帶聲調的拼音；ü 打作 {k:v}。候選字列表顯示在文字正下方。",
+   "按 {k:Space} 或數字 {k:1} 至 {k:9} 選字，{k:Enter} 保留拉丁字母，{k:Esc} 取消。",
+   "用 {k:PgUp PgDn} 或 {k:- =} 翻頁。{k:'} 用來分隔音節，例如 xi'an。"
+  ],
+  "log": "Windows：中文輸入（Beta），拼音轉漢字，簡體或繁體，在您的電腦上處理。預設關閉；在控制台「中文」分區開啟。",
+  "prevT": "舊版本",
+  "prevNote": "需要時用來退回舊版本。若無妨礙，請使用上方的目前版本。"
+ },
+ "dlLead": "請選擇適合您電腦的版本。",
+ "instT": "安裝指南",
+ "instPick": "選擇您的作業系統即可展開說明。",
+ "instLink": "安裝指南與檔案核對",
+ "useLink": "逐鍵使用方法",
+ "vtLink": "VirusTotal 掃描結果",
+ "instIntro": [
+  "DhammaKey 安裝程式尚未做數位簽章。DhammaKey 以布施的精神提供，目前未使用按年付費的程式碼簽章憑證。",
+  "因此開啟安裝程式時，Windows 可能顯示「Windows 已保護您的電腦」，並把發行者列為「不明」。Windows 對所有未簽章的軟體都顯示此警告。"
+ ],
+ "instWhyT": "關於數位簽章",
+ "instWhy": [
+  "數位簽章是發行者的確認，同時檢查檔案自發布後未被改動。輸入法會接收使用者按下的每一個鍵，因此確知檔案來源是必要的。",
+  "有簽章時，Windows 警告較少，防毒軟體誤報較少，只允許簽章軟體的電腦（辦公室、學校）也能安裝。",
+  "其他系統也有類似條件。macOS 會阻擋未簽章及未公證的應用程式；iPhone 與 iPad 主要經 App Store 安裝；Android 有 Google Play；Windows 有 Microsoft Store。這些商店都要求簽章，並提供自動更新。",
+  "目前 DhammaKey 尚無數位簽章。為便於自行核對，DhammaWare 做三件事：檔案只經 HTTPS 從 dhammaware.org 提供；SHA-256 碼列在下載按鈕旁；應用程式執行更新前比對 SHA-256。條件許可時會考慮簽章。軟體仍以布施的精神提供。"
+ ],
+ "instCheckT": "安裝前核對檔案（建議）",
+ "instCheck": [
+  "開啟下載檔案所在的資料夾，點按資料夾網址列，輸入 cmd 後按 Enter，開啟命令視窗。",
+  "輸入下面的指令後按 Enter：",
+  "把顯示的字串與下載頁的 SHA-256 碼比對。相同即表示檔案完整，且正是 DhammaWare 發布的版本。"
+ ],
+ "instStepsT": "安裝步驟",
+ "instSteps": [
+  "開啟下載的安裝程式。",
+  "若出現藍色的「Windows 已保護您的電腦」視窗，點按「其他資訊」。",
+  "點按出現的「仍要執行」。",
+  "Windows 7 顯示的是「開啟檔案 – 安全性警告」：點按「執行」。要讓應用程式在 Windows 7 下載新版本，電腦需安裝微軟更新 KB3140245（啟用 TLS 1.2 連線）。",
+  "依畫面步驟進行：歡迎與授權、安裝、完成。完成後系統匣（右下角）顯示 DhammaKey 的 ṃ 鍵圖示（帶 Vi、Pā 或 EN）。"
+ ],
+ "instSacStep": "查看圖文步驟",
+ "instSacT": "若 Windows 11 不開啟安裝程式，也沒有「仍要執行」按鈕",
+ "instSac": [
+  "部分 Windows 11 電腦可能開啟了「智慧型應用程式控制」。它會阻擋沒有有效數位簽章的軟體，微軟表示目前無法只放行單一應用程式。此時警告視窗沒有「其他資訊」或「仍要執行」。這並非下載檔案有誤。",
+  "確認是否由它造成：開啟 Windows 安全性 > 病毒與威脅防護 > 保護歷程記錄，查找開啟安裝程式那一刻名為「智慧型應用程式控制」或「已封鎖的應用程式」的項目。也可開啟 Windows 安全性 > 應用程式與瀏覽器控制 > 智慧型應用程式控制設定，查看它是開啟、評估中或關閉。",
+  "DhammaKey 尚未簽章，因此依微軟的說明，智慧型應用程式控制開啟時無法安裝。若您決定關閉它以便安裝：開啟 Windows 安全性 > 應用程式與瀏覽器控制 > 智慧型應用程式控制設定，選擇「關閉」。關閉後 Windows 仍可能顯示 SmartScreen 警告，屆時按上文點「其他資訊」與「仍要執行」。",
+  "智慧型應用程式控制保護整台電腦，不只是 DhammaKey；是否關閉由您決定。請只從 dhammaware.org 下載安裝程式，並按上文核對 SHA-256。依微軟說明，較新的 Windows 11 版本可不重裝系統而重新開啟它，舊版本則不能；關閉前請先查看您電腦上的設定。條件許可時 DhammaKey 會做數位簽章，屆時無需關閉任何設定。如有困難，請寄信至 feedback@dhammaware.org。"
+ ],
+ "instSafe": "僅對從 dhammaware.org 下載的檔案這樣做。其他來源的 DhammaKey 檔案可能已被改動。",
+ "instWinT": "Windows（Intel、AMD 與 ARM 晶片）",
+ "instWinArm": "ARM 晶片的 Windows 電腦（例如 Surface Pro X，或搭載 Snapdragon 的 Copilot+ PC）使用標有 win-arm64 的檔案（Beta）；步驟相同。",
+ "instMacT": "macOS（Intel 與 Apple Silicon）· Beta",
+ "instMacIntro": [
+  "macOS 安裝程式已由 Apple 簽章並公證，雙擊即可開啟，與其他應用程式相同。macOS 版仍為測試版（Beta）。",
+  "依您 Mac 的晶片選擇檔案： 選單 → 關於這台 Mac。「晶片」一行寫 Apple M1、M2 等則下載 Apple Silicon 版；「處理器」一行寫 Intel 則下載 Intel 版。"
+ ],
+ "instMacKey": ".dmg 檔內有兩項：DhammaKey 安裝程式（.pkg 檔）與解除安裝程式「Go cai dat DhammaKey」。安裝時雙擊 .pkg。",
+ "instMacStepsT": "安裝步驟（macOS 10.13 及以上）",
+ "instMacSteps": [
+  "開啟下載的 .dmg 檔。視窗中有安裝程式，例如「DhammaKey 0.4.1 (Intel).pkg」或「DhammaKey 0.4.1 (Apple Silicon).pkg」。",
+  "雙擊 .pkg。依次顯示歡迎、授權與安裝位置：點「繼續」，同意授權，再點「安裝」。",
+  "依提示輸入登入密碼。",
+  "完成後 DhammaKey 會自行加入輸入方式並開啟控制台。右上角選單列出現橙色法輪。點按它可選 Telex、VNI、VIQR 或巴利語。用 Control + Shift + Space 在越南語與英語之間切換。若未出現，請登出再登入。",
+  "若裝過舊測試版：直接覆蓋安裝，安裝程式會移除舊版。",
+  "解除安裝：再次開啟 .dmg 檔，雙擊「Go cai dat DhammaKey」，依提示輸入密碼。"
+ ],
+ "instMacLineT": "快速方式：在終端機輸入一行",
+ "instMacLine": "開啟「終端機」（Spotlight 輸入 Terminal），貼上下面一行後按 Enter。它會從 dhammaware.org 下載適合晶片的安裝程式，核對 SHA-256（不符即停止，不安裝任何東西），檢查 Apple 簽章後安裝；安裝中會要求登入密碼。如想先閱讀內容，請在瀏覽器開啟 https://dhammaware.org/install-mac.sh。",
+ "instMacCheck": "核對檔案：開啟終端機，輸入下面的指令並加一個空格，把 .dmg 檔拖入視窗後按 Enter。把顯示的字串與下載頁的 SHA-256 碼比對。",
+ "instMacUpd": "經應用程式下載的更新也是同類 .dmg 檔：開啟後雙擊 .pkg。",
+ "fVersion": "版本",
+ "fDate": "發布日期",
+ "fFile": "安裝檔",
+ "fSize": "大小",
+ "fReq": "系統需求",
+ "fSha": "SHA-256",
+ "dlStore": "從 Microsoft Store 取得",
+ "dlDirect": "直接下載（所有 Windows 版本，含 Windows 7/8.1）",
+ "reqWin": "Windows 7 SP1 或以上，32 位元與 64 位元",
+ "tbd": "待公布",
+ "dlNote040": "安裝檔為 .msi。ARM 晶片的 Windows 電腦使用另一個檔案。",
+ "otherPlat": "其他平台",
+ "dlWinX64": "Windows（Intel、AMD）",
+ "dlWinArm": "Windows on ARM",
+ "dlMacIntel": "macOS · Intel",
+ "dlMacArm": "macOS · Apple Silicon（M1 及以後）",
+ "reqMac": "macOS 10.13 或以上（Intel）；macOS 11 或以上（Apple Silicon）",
+ "macTest": "測試版（Beta）",
+ "macNote": "macOS 安裝程式已由 Apple 簽章並公證：開啟 .dmg 後雙擊 .pkg。不確定晶片類型：選單 → 關於這台 Mac，看「晶片」或「處理器」一行。較新的 macOS 版本正等待簽章，尚未發布；此處版本可正常使用。",
+ "dlLinuxX64": "Linux · Intel、AMD（x64）",
+ "dlLinuxArm": "Linux · ARM（arm64）",
+ "reqLinux": "IBus 與 Qt 5（例如 Ubuntu 22.04 或以上、Fedora）",
+ "linuxNote": "首個 Linux 版本，尚未簽章：安裝前請核對 SHA-256。輸入經由 IBus。",
+ "instLinuxT": "Linux（IBus）",
+ "instLinuxIntro": "Linux 版 DhammaKey 經 IBus 輸入，核心與快速鍵同 Windows、macOS。需要 IBus 與 Qt 5（Ubuntu/Debian：sudo apt install ibus libqt5widgets5；Fedora：sudo dnf install ibus qt5-qtbase-gui）。",
+ "instLinuxSteps": [
+  "從下載頁取得 .tar.gz 檔並解壓縮。",
+  "開啟解出的 DhammaKey 資料夾，雙擊 cai-dat.sh（或執行下面的指令）。安裝程式只要求一次管理員密碼，用來為 IBus 放入兩個小檔案。",
+  "登出再登入。若沒有出現 DhammaKey：設定 → 鍵盤 → 輸入來源 → 新增 → 越南語 → DhammaKey。",
+  "切換越南語 ↔ 英語：Ctrl+Shift+Space。巴利語：Ctrl+Shift+P。控制台：執行 dhammakey-settings。"
+ ],
+ "instLinuxRm": "解除安裝：在 DhammaKey 資料夾執行 bash uninstall.sh（保留 ~/.config/dhammakey 中的設定）。",
+ "dlFor": "下載",
+ "platSoon": "開發中",
+ "stage": "階段",
+ "updNote": "應用程式在本網站的 /update/latest.json 檢查新版本。",
+ "fDl": "下載次數",
+ "logLead": "版本說明，與應用程式「更新」頁的「更新內容」一致。此部分目前只有越南語與英語。",
+ "roadLead": "功能發布後，會從「開發中」移到「目前已有」。",
+ "road": [
+  {
+   "g": "0",
+   "s": "done",
+   "t": "輸入引擎核心",
+   "d": "已完成（0.1）。"
+  },
+  {
+   "g": "1",
+   "s": "doing",
+   "t": "Windows",
+   "list": [
+    "越南語 + 巴利語、控制台、更新、意見回饋（0.2 – 0.3）",
+    "英越雙語介面、引導式安裝程式（0.4.0）",
+    "密碼欄保護（0.3.29）",
+    "舊編碼 TCVN3、VNI、VIQR（0.3.20）",
+    "文字轉碼工具（0.4.1）",
+    "縮寫（0.5.x）"
+   ]
+  },
+  {
+   "g": "2",
+   "s": "doing",
+   "t": "macOS、Linux",
+   "list": [
+    "macOS：測試版（Beta），安裝程式已由 Apple 簽章並公證（0.4.1）",
+    "Linux（IBus）：首個測試版（Beta）（0.4.0）"
+   ]
+  },
+  {
+   "g": "3",
+   "s": "soon",
+   "t": "天城體梵語、多文字巴利語、緬甸語、泰語、韓語",
+   "d": "附緬甸語、泰語、韓語介面。",
+   "vision": "緬甸、泰國、斯里蘭卡與印度的巴利語學習者，可用同一套輸入法以各自的文字抄寫三藏。"
+  },
+  {
+   "g": "4",
+   "s": "soon",
+   "t": "中文、日語、漢喃",
+   "d": "附簡體中文、繁體中文與日語介面。",
+   "list": [
+    "拼音中文輸入，簡體與繁體（Windows）",
+    "日語輸入",
+    "漢喃輸入"
+   ]
+  },
+  {
+   "g": "5",
+   "s": "soon",
+   "t": "Android、iOS"
+  },
+  {
+   "g": "6",
+   "s": "soon",
+   "t": "修整並發布 1.0 版"
+  }
+ ],
+ "minOsT": "最低系統需求（推出時）",
+ "helpTitle": "說明與常見問題",
+ "faq": [
+  [
+   "如何安裝 DhammaKey？",
+   [
+    "到<a href=\"#download\">下載</a>頁取得 Windows 安裝程式。",
+    "開啟下載的檔案，依畫面步驟進行。若 Windows 顯示警告，請看<a href=\"#install-guide\">安裝指南</a>。",
+    "安裝後，系統匣（右下角）出現山竹紫色的按鍵圖示。DhammaKey 隨 Windows 啟動；可在控制台關閉此項。"
+   ]
+  ],
+  [
+   "如何在越南語與巴利語之間切換？",
+   [
+    "無需切換：輸入越南語時按住 <kbd>右 Alt</kbd> 再按鍵即得巴利字母，例如 <kbd>右 Alt</kbd>+<kbd>a</kbd> 得 ā，<kbd>右 Alt</kbd>+<kbd>k</kbd> 得 ṅ。加按 <kbd>Shift</kbd> 得大寫。",
+    "需要整段以 Velthuis 方式輸入（aa → ā，.t → ṭ）時，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>。再按一次返回。",
+    "左鍵點按系統匣圖示開關 DhammaKey；右鍵點按選擇輸入方式。<kbd>Ctrl</kbd>+<kbd>`</kbd> 可快速關閉以輸入英文。"
+   ]
+  ],
+  [
+   "如何在越南語與英文輸入之間切換？",
+   [
+    "按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>（macOS 為 <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd>）；再按一次回到越南語。<kbd>Ctrl</kbd>+<kbd>`</kbd> 亦可。",
+    "輸入英文時，系統匣或選單列的圖示由 V 變為 E。"
+   ]
+  ],
+  [
+   "打出的字不對，或聲調出現兩次？",
+   [
+    "多半是另一個越南語輸入法同時在執行。此時 DhammaKey 圖示變紅，並提議關閉另一個輸入法。",
+    "您可以同意，或自行結束另一個輸入法。控制台的「其他輸入法」分區也可協助。"
+   ]
+  ],
+  [
+   "「buddha」會被轉成越南語嗎？",
+   [
+    "不會。DhammaKey 檢查拼寫：非越南語的詞保留您按下的鍵，所以 buddha、majjhima、vipassanā 保持正確。"
+   ]
+  ],
+  [
+   "ṃ 還是 ṁ？",
+   [
+    "由您選擇，在控制台的「巴利語與梵語」分區。"
+   ]
+  ],
+  [
+   "如何解除安裝 DhammaKey？",
+   [
+    "開啟 Windows 設定 → 應用程式，選 DhammaKey → 解除安裝。",
+    "Windows 回到原先的鍵盤，不留殘檔。"
+   ]
+  ]
+ ],
+ "fbTitle": "意見回饋",
+ "fbText": "歡迎各種意見、錯誤回報與建議。表單與應用程式內所用者相同。",
+ "fbBtn": "開啟意見表單",
+ "fbSoon": "表單即將提供",
+ "fbEmailLabel": "或寄電子郵件：",
+ "fbInApp": "在應用程式中：控制台 → 意見回饋。",
+ "g": {
+  "t": "DhammaKey 使用方法",
+  "lead": "一步一步、逐鍵說明。請選擇作業系統：各系統按鍵不同。本說明中的 + 表示按住第一個鍵再按下一個。",
+  "pick": "作業系統",
+  "plats": {
+   "windows": "Windows",
+   "macos": "macOS",
+   "linux": "Linux"
+  },
+  "beta": "Beta",
+  "h": [
+   "安裝",
+   "輸入越南語",
+   "輸入巴利語之一：按住 {ALTT} 再按字母",
+   "輸入巴利語之二：Velthuis 模式",
+   "須知"
+  ],
+  "seeInst": "開啟安裝程式時的警告、SHA-256 核對與疑難排解：見安裝指南",
+  "see": "查看表格",
+  "typeT": "按鍵",
+  "wordT": "要打的詞",
+  "resT": "結果",
+  "w1Lead": "適合在越南語中偶爾打巴利字母。無需切換輸入模式。buddha、majjhima 等詞不會被轉成越南語。",
+  "w1Steps": [
+   "確認 DhammaKey 圖示處於越南語模式（Vi）。",
+   "照常打詞的開頭。要打 nibbāna，先打 {k:n i b b}。",
+   "按住 {ALT}，按 {k:a}，再一起放開。出現 ā：nibbā。",
+   "繼續打 {k:n a}，得到 nibbāna。"
+  ],
+  "w1Cap": "大寫加按 {SHIFT}：{ALT}+{SHIFT}+{k:a} 得 Ā。",
+  "w1KeysT": "各鍵對應的字母（按住 {ALT} 再按）",
+  "w1Ex": [
+   [
+    "nibbāna",
+    "{k:n i b b} · {ALT}+{k:a} · {k:n a}"
+   ],
+   [
+    "Saṅgha",
+    "{k:S a} · {ALT}+{k:k} · {k:g h a}"
+   ],
+   [
+    "paṭicca",
+    "{k:p a} · {ALT}+{k:t} · {k:i c c a}"
+   ],
+   [
+    "Tathāgata",
+    "{k:T a t h} · {ALT}+{k:a} · {k:g a t a}"
+   ],
+   [
+    "ñāṇa",
+    "{ALT}+{k:j} · {ALT}+{k:a} · {ALT}+{k:n} · {k:a}"
+   ],
+   [
+    "Ānanda",
+    "{ALT}+{SHIFT}+{k:a} · {k:n a n d a}"
+   ]
+  ],
+  "w1Note": "ṅ 是 {ALT}+{k:k}，不是 g。",
+  "w2Lead": "適合整段輸入巴利語。開啟模式後直接打，不必按住任何鍵。依 Velthuis 慣例，這是用一般字母輸入巴利語的常見方法。",
+  "w2Steps": [
+   "按 {C}+{SHIFT}+{k:P}。圖示變為 Pā：已進入巴利模式。",
+   "依下表輸入。長母音重複打：aa 得 ā，ii 得 ī，uu 得 ū。字母前加點得下加點：.t 得 ṭ，.d 得 ḍ，.n 得 ṇ，.m 得 ṃ。",
+   "照常打完整段。",
+   "完成後再按 {C}+{SHIFT}+{k:P} 回到先前的模式。"
+  ],
+  "w2KeysT": "Velthuis 輸入表",
+  "w2Ex": [
+   [
+    "nibbāna",
+    "{k:n i b b a a n a}"
+   ],
+   [
+    "Saṅgha",
+    "{k:s a \" n g h a}"
+   ],
+   [
+    "paṭicca",
+    "{k:p a . t i c c a}"
+   ],
+   [
+    "ñāṇa",
+    "{k:~ n a a . n a}"
+   ],
+   [
+    "evaṃ me sutaṃ",
+    "{k:e v a . m} {k:m e} {k:s u t a . m}"
+   ],
+   [
+    "ṭhāna",
+    "{k:. t h a a n a}"
+   ]
+  ],
+  "w2Note": "若要打 ṁ 而非 ṃ：控制台的「巴利語與梵語」頁。",
+  "vi": {
+   "telex": "Telex",
+   "vni": "VNI"
+  },
+  "startT": "例：打「Việt Nam」",
+  "startEx": [
+   [
+    "Telex",
+    "{k:V i e e t j} {k:N a m}"
+   ],
+   [
+    "VNI",
+    "{k:V i e 6 t 5} {k:N a m}"
+   ]
+  ],
+  "common": [
+   "開關越南語輸入：{C}+{SHIFT}+{k:Space}。再按一次返回。",
+   "在密碼欄中 DhammaKey 停用聲調組字：每個鍵打出它本身的字母。"
+  ],
+  "tbl": [
+   "按鍵",
+   "字母"
+  ],
+  "plat": {
+   "windows": {
+    "alt": "右 Alt",
+    "C": "Ctrl",
+    "setup": [
+     "到下載頁點按 Windows 版按鈕。",
+     "開啟下載的安裝程式。若藍色視窗顯示「Windows 已保護您的電腦」，點「其他資訊」，再點「仍要執行」。",
+     "依畫面步驟進行：歡迎與授權、安裝、完成。",
+     "完成後通知區域（右下角）顯示標有 Vi 的 DhammaKey ṃ 鍵圖示。"
+    ],
+    "start": [
+     "點到要輸入的地方，例如記事本或 Word。",
+     "看通知區域的 DhammaKey 圖示：Vi 為越南語輸入，EN 為英語，Pā 為巴利模式。",
+     "左鍵點按圖示開關輸入。右鍵點按選擇 Telex、VNI 或 VIQR。",
+     "試打下面的例子。"
+    ],
+    "more": [
+     "也可用 {C}+{k:`}（Tab 上方的鍵）快速關閉。",
+     "解除安裝：開啟 Windows 設定 → 應用程式，選 DhammaKey → 解除安裝。"
+    ],
+    "w1Extra": "若鍵盤沒有右 Alt 鍵，請用方法二。"
+   },
+   "macos": {
+    "alt": "Option ⌥",
+    "C": "Control",
+    "setup": [
+     "到下載頁取得適合您 Mac 晶片的 .dmg 檔（ 選單 → 關於這台 Mac）。",
+     "開啟 .dmg，雙擊 .pkg。點「繼續」，接受授權，點「安裝」。",
+     "依提示輸入 Mac 登入密碼。",
+     "完成後 DhammaKey 自行加入輸入方式，圖示出現在右上角選單列。若看不到，請登出再登入。"
+    ],
+    "start": [
+     "點到要輸入的地方，例如備忘錄或 Pages。",
+     "點選單列的 DhammaKey 圖示，選 Telex、VNI、VIQR 或巴利語。",
+     "用 {C}+{SHIFT}+{k:Space}（⌃ ⇧ Space）開關越南語輸入。美式鍵盤也可用 {C}+{k:`}。",
+     "試打下面的例子。"
+    ],
+    "more": [
+     "日文（JIS）鍵盤沒有右 Option 鍵。DhammaKey 接受左右 Option，因此任何鍵盤都可用方法一。",
+     "Option + n、i、u 在 macOS 是特殊鍵（用來起始帶附加符號的字母）。DhammaKey 已處理，仍可得到 ṇ ī ū。",
+     "命令列視窗（終端機、iTerm…）與密碼欄自動停用聲調組字。",
+     "解除安裝：再次開啟 .dmg，雙擊「Go cai dat DhammaKey」並輸入密碼。"
+    ],
+    "w1Extra": "左右 Option 鍵皆可。"
+   },
+   "linux": {
+    "alt": "右 Alt（AltGr）",
+    "C": "Ctrl",
+    "setup": [
+     "到下載頁取得 .tar.gz 檔並解壓縮。需要 IBus 與 Qt 5。",
+     "開啟 DhammaKey 資料夾，雙擊 cai-dat.sh。安裝程式只要求一次管理員密碼，用來為 IBus 放入兩個小檔案。",
+     "登出再登入。",
+     "若看不到 DhammaKey：設定 → 鍵盤 → 輸入來源 → 新增 → 越南語 → DhammaKey。"
+    ],
+    "start": [
+     "選 DhammaKey 為目前輸入來源（「安裝」的最後一步）。",
+     "點到要輸入的地方，例如文字編輯器。",
+     "用 {C}+{SHIFT}+{k:Space} 開關越南語輸入。{C}+{k:`} 亦可。",
+     "試打下面的例子。開啟控制台請執行 dhammakey-settings。"
+    ],
+    "more": [
+     "IBus 無法區分左右 Alt，因此 DhammaKey 監看右 Alt 鍵（AltGr）。若鍵盤沒有此鍵或已另作他用，請用方法二。",
+     "依 IBus 回報的欄位類型，密碼、PIN、網址、電子郵件、數字與電話欄位及終端機視窗會停用聲調組字。",
+     "解除安裝：在 DhammaKey 資料夾執行 bash uninstall.sh（保留 ~/.config/dhammakey 中的設定）。"
+    ],
+    "w1Extra": "使用右側的 Alt 鍵（AltGr）。"
+   }
+  }
+ },
+ "keysRows": [
+  [
+   "<b>切換越南語 ↔ 英語</b>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>（macOS：<kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd>）；<kbd>Ctrl</kbd>+<kbd>`</kbd> 亦可",
+   "開關越南語輸入",
+   ""
+  ],
+  [
+   "<b>Telex</b>：<kbd>s</kbd> <kbd>f</kbd> <kbd>r</kbd> <kbd>x</kbd> <kbd>j</kbd> <kbd>z</kbd>",
+   "銳音、重音、問號調、波浪號、下加點、去除聲調",
+   ""
+  ],
+  [
+   "Telex：<kbd>aa</kbd> <kbd>ee</kbd> <kbd>oo</kbd> <kbd>aw</kbd> <kbd>ow</kbd> <kbd>uw</kbd> <kbd>dd</kbd>",
+   "â ê ô ă ơ ư đ",
+   ""
+  ],
+  [
+   "<b>VNI</b>：<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> · <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd>",
+   "銳音、重音、問號調、波浪號、下加點 · â ơ ă đ（6 打 â ê ô，7 打 ơ ư）",
+   ""
+  ],
+  [
+   "<b>VIQR</b>：<kbd>'</kbd> <kbd>`</kbd> <kbd>?</kbd> <kbd>~</kbd> <kbd>.</kbd> · <kbd>^</kbd> <kbd>+</kbd> <kbd>(</kbd> <kbd>dd</kbd>",
+   "銳音、重音、問號調、波浪號、下加點 · â ơ ă đ",
+   ""
+  ],
+  [
+   "<kbd>右 Alt</kbd> + <kbd>a</kbd> <kbd>i</kbd> <kbd>u</kbd>",
+   "ā ī ū",
+   ""
+  ],
+  [
+   "<kbd>右 Alt</kbd> + <kbd>m</kbd>",
+   "ṃ",
+   ""
+  ],
+  [
+   "<kbd>右 Alt</kbd> + <kbd>n</kbd> <kbd>k</kbd> <kbd>j</kbd>",
+   "ṇ ṅ ñ",
+   ""
+  ],
+  [
+   "<kbd>右 Alt</kbd> + <kbd>t</kbd> <kbd>d</kbd> <kbd>l</kbd>",
+   "ṭ ḍ ḷ",
+   ""
+  ],
+  [
+   "梵語：<kbd>右 Alt</kbd> + <kbd>s</kbd> <kbd>c</kbd> <kbd>r</kbd> <kbd>h</kbd>",
+   "ṣ ś ṛ ḥ",
+   ""
+  ],
+  [
+   "Velthuis（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）：<kbd>aa</kbd> <kbd>ii</kbd> <kbd>uu</kbd> <kbd>.m</kbd> <kbd>.n</kbd> <kbd>\"n</kbd> <kbd>~n</kbd>",
+   "ā ī ū ṃ ṇ ṅ ñ",
+   ""
+  ],
+  [
+   "Velthuis：<kbd>.t</kbd> <kbd>.d</kbd> <kbd>.l</kbd>",
+   "ṭ ḍ ḷ",
+   ""
+  ],
+  [
+   "Velthuis（梵語）：<kbd>.s</kbd> <kbd>\"s</kbd> <kbd>.r</kbd> <kbd>.rr</kbd> <kbd>.ll</kbd> <kbd>.h</kbd>",
+   "ṣ ś ṛ ṝ ḹ ḥ",
+   ""
+  ]
+ ],
+ "gated": {
+  "hanOut": {
+   "pt": {
+    "softLine": "DhammaKey 是越南語、中文（繁體、簡體 · Windows · Beta）、巴利語與梵語輸入工具；Sampajañña 協助您留意電腦狀況。",
+    "dkD": "在各種應用程式中流暢輸入越南語、中文（繁體、簡體 · Windows · Beta）、巴利語與梵語的輸入法。"
+   },
+   "dkShort": "多語言輸入法：越南語、中文（繁體、簡體 · Windows · Beta）、巴利語與梵語並用而不衝突；天城體梵語、緬甸語、泰語、韓語、日語與漢喃正在籌備中。",
+   "long": [
+    "DhammaKey 是為學習、研究與修行而做的越南語、中文（繁體、簡體 · Windows · Beta）、巴利語與梵語輸入法。由 DhammaWare 開發，以布施（dāna）的精神提供。",
+    "目前已有：以 Telex、VNI、VIQR 輸入越南語；以 Unicode 輸入巴利語與梵語，附 Velthuis 對照表與快速鍵；在 Windows 上以拼音輸入中文（繁體、簡體，Beta）；在越南語、英語與巴利語之間切換；選用 ṃ（VRI）或 ṁ（PTS）；詞不是越南語時還原原按鍵；另一個越南語輸入法同時執行時提出提醒。",
+    "開發中：設定中的「試打」欄位；首次執行時的輸入方式選擇引導；niggahīta、Velthuis、VRI 等術語的簡短說明；快速鍵速查表。",
+    "DhammaKey 並不取代其他越南語輸入法。每一項新功能都只為文字輸入服務。"
+   ],
+   "nowLang": [
+    "<b>越南語</b>：熟悉的輸入方式（Telex、VNI…），聲調位置正確，輸出標準 Unicode。",
+    "<b>巴利語</b>：在輸入越南語時用右 Alt 鍵打出（ā ī ū ṃ ṇ ṅ ñ ṭ ḍ ḷ）。另有獨立的 Velthuis 式巴利模式（aa → ā，.t → ṭ…）。<i>buddha</i>、<i>majjhima</i>、<i>vipassanā</i> 等詞不會被轉成越南語。可選 ṃ 或 ṁ。",
+    "<b>中文</b>（Windows · Beta）：輸入拼音得到漢字，繁體或簡體。"
+   ],
+   "devLang": [
+    "天城體梵語、多種文字的巴利語。",
+    "緬甸語、泰語、韓語。",
+    "日語、漢喃。",
+    "每種語言配合本國傳統的輸入方式。"
+   ],
+   "panelTitle": "控制台：9 個分區",
+   "panelItems": [
+    "一般",
+    "越南語",
+    "中文（Beta）",
+    "巴利語與梵語",
+    "自動關閉聲調",
+    "其他輸入法",
+    "外觀",
+    "更新",
+    "意見回饋"
+   ],
+   "trayText": "山竹紫色的按鍵圖示顯示您正在輸入的語言。左鍵點按切換到下一種輸入方式，右鍵點按可選擇輸入方式。可依喜好顯示拉丁字母或本地文字。",
+   "keysRows": [
+    [
+     "<b>切換輸入方式</b>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>（macOS：<kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd>）",
+     "依 越南語 → 巴利語 → 中文（啟用後）→ 英語 循環",
+     ""
+    ],
+    [
+     "<b>快速開關</b>：<kbd>Ctrl</kbd>+<kbd>`</kbd>",
+     "目前方式 ↔ 英語",
+     ""
+    ],
+    [
+     "<b>Telex</b>：<kbd>s</kbd> <kbd>f</kbd> <kbd>r</kbd> <kbd>x</kbd> <kbd>j</kbd> <kbd>z</kbd>",
+     "銳音、重音、問號調、波浪號、下加點、去除聲調",
+     ""
+    ],
+    [
+     "Telex：<kbd>aa</kbd> <kbd>ee</kbd> <kbd>oo</kbd> <kbd>aw</kbd> <kbd>ow</kbd> <kbd>uw</kbd> <kbd>dd</kbd>",
+     "â ê ô ă ơ ư đ",
+     ""
+    ],
+    [
+     "<b>VNI</b>：<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> · <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd>",
+     "銳音、重音、問號調、波浪號、下加點 · â ơ ă đ（6 打 â ê ô，7 打 ơ ư）",
+     ""
+    ],
+    [
+     "<b>VIQR</b>：<kbd>'</kbd> <kbd>`</kbd> <kbd>?</kbd> <kbd>~</kbd> <kbd>.</kbd> · <kbd>^</kbd> <kbd>+</kbd> <kbd>(</kbd> <kbd>dd</kbd>",
+     "銳音、重音、問號調、波浪號、下加點 · â ơ ă đ",
+     ""
+    ],
+    [
+     "<kbd>右 Alt</kbd> + <kbd>a</kbd> <kbd>i</kbd> <kbd>u</kbd>",
+     "ā ī ū",
+     ""
+    ],
+    [
+     "<kbd>右 Alt</kbd> + <kbd>m</kbd>",
+     "ṃ",
+     ""
+    ],
+    [
+     "<kbd>右 Alt</kbd> + <kbd>n</kbd> <kbd>k</kbd> <kbd>j</kbd>",
+     "ṇ ṅ ñ",
+     ""
+    ],
+    [
+     "<kbd>右 Alt</kbd> + <kbd>t</kbd> <kbd>d</kbd> <kbd>l</kbd>",
+     "ṭ ḍ ḷ",
+     ""
+    ],
+    [
+     "梵語：<kbd>右 Alt</kbd> + <kbd>s</kbd> <kbd>c</kbd> <kbd>r</kbd> <kbd>h</kbd>",
+     "ṣ ś ṛ ḥ",
+     ""
+    ],
+    [
+     "Velthuis（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）：<kbd>aa</kbd> <kbd>ii</kbd> <kbd>uu</kbd> <kbd>.m</kbd> <kbd>.n</kbd> <kbd>\"n</kbd> <kbd>~n</kbd>",
+     "ā ī ū ṃ ṇ ṅ ñ",
+     ""
+    ],
+    [
+     "Velthuis：<kbd>.t</kbd> <kbd>.d</kbd> <kbd>.l</kbd>",
+     "ṭ ḍ ḷ",
+     ""
+    ],
+    [
+     "Velthuis（梵語）：<kbd>.s</kbd> <kbd>\"s</kbd> <kbd>.r</kbd> <kbd>.rr</kbd> <kbd>.ll</kbd> <kbd>.h</kbd>",
+     "ṣ ś ṛ ṝ ḹ ḥ",
+     ""
+    ]
+   ],
+   "trayItems": [
+    [
+     "V",
+     "Vi",
+     "越南語",
+     1
+    ],
+    [
+     "P",
+     "Pā",
+     "巴利語",
+     1
+    ],
+    [
+     "E",
+     "EN",
+     "英文輸入",
+     1
+    ],
+    [
+     "V-conflict",
+     "Vi",
+     "與其他輸入法衝突",
+     1
+    ],
+    [
+     "S",
+     "अ",
+     "梵語",
+     0
+    ],
+    [
+     "M",
+     "က",
+     "緬甸語",
+     0
+    ],
+    [
+     "T",
+     "ก",
+     "泰語",
+     0
+    ],
+    [
+     "K",
+     "한",
+     "韓語",
+     0
+    ],
+    [
+     "han",
+     "中",
+     "中文 · Beta",
+     1
+    ],
+    [
+     "J",
+     "あ",
+     "日語",
+     0
+    ],
+    [
+     "N",
+     "喃",
+     "漢喃",
+     0
+    ]
+   ],
+   "faq": [
+    [
+     "如何安裝 DhammaKey？",
+     [
+      "到<a href=\"#download\">下載</a>頁取得 Windows 安裝程式。",
+      "開啟下載的檔案，依畫面步驟進行。若 Windows 顯示警告，請看<a href=\"#install-guide\">安裝指南</a>。",
+      "安裝後，系統匣（右下角）出現山竹紫色的按鍵圖示。DhammaKey 隨 Windows 啟動；可在控制台關閉此項。"
+     ]
+    ],
+    [
+     "如何在越南語與巴利語之間切換？",
+     [
+      "無需切換：輸入越南語時按住 <kbd>右 Alt</kbd> 再按鍵即得巴利字母，例如 <kbd>右 Alt</kbd>+<kbd>a</kbd> 得 ā，<kbd>右 Alt</kbd>+<kbd>k</kbd> 得 ṅ。加按 <kbd>Shift</kbd> 得大寫。",
+      "需要整段以 Velthuis 方式輸入（aa → ā，.t → ṭ）時，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>。再按一次返回。",
+      "左鍵點按系統匣圖示切換到下一種輸入方式；右鍵點按選擇輸入方式。<kbd>Ctrl</kbd>+<kbd>`</kbd> 可快速切到英文，再按一次回到原來的方式。"
+     ]
+    ],
+    [
+     "如何在越南語與英文輸入之間切換？",
+     [
+      "<kbd>Ctrl</kbd>+<kbd>`</kbd>（macOS 為 <kbd>⌃</kbd> <kbd>`</kbd>）在目前方式與英語之間切換。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> 切到下一種輸入方式。",
+      "輸入英文時，系統匣或選單列的圖示由 V 變為 E。"
+     ]
+    ],
+    [
+     "打出的字不對，或聲調出現兩次？",
+     [
+      "多半是另一個越南語輸入法同時在執行。此時 DhammaKey 圖示變紅，並提議關閉另一個輸入法。",
+      "您可以同意，或自行結束另一個輸入法。控制台的「其他輸入法」分區也可協助。"
+     ]
+    ],
+    [
+     "「buddha」會被轉成越南語嗎？",
+     [
+      "不會。DhammaKey 檢查拼寫：非越南語的詞保留您按下的鍵，所以 buddha、majjhima、vipassanā 保持正確。"
+     ]
+    ],
+    [
+     "ṃ 還是 ṁ？",
+     [
+      "由您選擇，在控制台的「巴利語與梵語」分區。"
+     ]
+    ],
+    [
+     "如何解除安裝 DhammaKey？",
+     [
+      "開啟 Windows 設定 → 應用程式，選 DhammaKey → 解除安裝。",
+      "Windows 回到原先的鍵盤，不留殘檔。"
+     ]
+    ]
+   ],
+   "g": {
+    "plat": {
+     "windows": {
+      "start": [
+       "點到要輸入的地方，例如記事本或 Word。",
+       "看通知區域的 DhammaKey 圖示：Vi 為越南語輸入，EN 為英語，Pā 為巴利模式。",
+       "左鍵點按圖示切換到下一種輸入方式。右鍵點按選擇 Telex、VNI 或 VIQR。",
+       "試打下面的例子。"
+      ]
+     }
+    },
+    "common": [
+     "要切到英文：{C}+{k:`}，再按一次返回。要換輸入方式：{C}+{SHIFT}+{k:Space}。",
+     "在密碼欄中 DhammaKey 停用聲調組字：每個鍵打出它本身的字母。"
+    ]
+   }
+  },
+  "macNew": {
+   "instMacSteps": [
+    "開啟下載的 .dmg 檔。視窗中有安裝程式，例如「DhammaKey 0.4.1 (Intel).pkg」或「DhammaKey 0.4.1 (Apple Silicon).pkg」。",
+    "雙擊 .pkg。依次顯示歡迎、授權與安裝位置：點「繼續」，同意授權，再點「安裝」。",
+    "依提示輸入登入密碼。",
+    "完成後 DhammaKey 會自行加入輸入方式並開啟控制台。右上角選單列出現橙色法輪。點按它可選 Telex、VNI、VIQR 或巴利語。用 Control + Shift + Space 依 越南語 → 巴利語 → 英語 切換。若未出現，請登出再登入。",
+    "若裝過舊測試版：直接覆蓋安裝，安裝程式會移除舊版。",
+    "解除安裝：再次開啟 .dmg 檔，雙擊「Go cai dat DhammaKey」，依提示輸入密碼。"
+   ],
+   "g": {
+    "plat": {
+     "macos": {
+      "start": [
+       "點到要輸入的地方，例如備忘錄或 Pages。",
+       "點選單列的 DhammaKey 圖示，選 Telex、VNI、VIQR 或巴利語。",
+       "{C}+{SHIFT}+{k:Space}（⌃ ⇧ Space）依 越南語 → 巴利語 → 英語 切換。美式鍵盤上 {C}+{k:`} 在目前方式與英語之間切換。",
+       "試打下面的例子。"
+      ]
+     }
+    }
+   }
+  },
+  "linuxNew": {
+   "instLinuxSteps": [
+    "從下載頁取得 .tar.gz 檔並解壓縮。",
+    "開啟解出的 DhammaKey 資料夾，雙擊 cai-dat.sh（或執行下面的指令）。安裝程式只要求一次管理員密碼，用來為 IBus 放入兩個小檔案。",
+    "登出再登入。若沒有出現 DhammaKey：設定 → 鍵盤 → 輸入來源 → 新增 → 越南語 → DhammaKey。",
+    "切換輸入方式：Ctrl+Shift+Space。巴利語：Ctrl+Shift+P。控制台：執行 dhammakey-settings。"
+   ],
+   "g": {
+    "plat": {
+     "linux": {
+      "start": [
+       "選 DhammaKey 為目前輸入來源（「安裝」的最後一步）。",
+       "點到要輸入的地方，例如文字編輯器。",
+       "{C}+{SHIFT}+{k:Space} 依 越南語 → 巴利語 → 中文（啟用後）→ 英語 切換；{C}+{k:`} 在目前方式與英語之間切換。",
+       "試打下面的例子。開啟控制台請執行 dhammakey-settings。"
+      ]
+     }
+    }
+   },
+   "han": {
+    "line": "在 Windows 或 Linux 電腦上輸入拼音得到漢字，可選簡體或繁體。此功能仍在試用中，歡迎透過意見回饋頁告知問題。"
+   },
+   "dkShort": "多語言輸入法：越南語、中文（繁體、簡體 · Windows、Linux · Beta）、巴利語與梵語並用而不衝突；天城體梵語、緬甸語、泰語、韓語、日語與漢喃正在籌備中。",
+   "long": [
+    "DhammaKey 是為學習、研究與修行而做的越南語、中文（繁體、簡體 · Windows、Linux · Beta）、巴利語與梵語輸入法。由 DhammaWare 開發，以布施（dāna）的精神提供。",
+    "目前已有：以 Telex、VNI、VIQR 輸入越南語；以 Unicode 輸入巴利語與梵語，附 Velthuis 對照表與快速鍵；在 Windows 與 Linux 上以拼音輸入中文（繁體、簡體，Beta）；在越南語、英語與巴利語之間切換；選用 ṃ（VRI）或 ṁ（PTS）；詞不是越南語時還原原按鍵；另一個越南語輸入法同時執行時提出提醒。",
+    "開發中：設定中的「試打」欄位；首次執行時的輸入方式選擇引導；niggahīta、Velthuis、VRI 等術語的簡短說明；快速鍵速查表。",
+    "DhammaKey 並不取代其他越南語輸入法。每一項新功能都只為文字輸入服務。"
+   ],
+   "nowLang": [
+    "<b>越南語</b>：熟悉的輸入方式（Telex、VNI…），聲調位置正確，輸出標準 Unicode。",
+    "<b>巴利語</b>：在輸入越南語時用右 Alt 鍵打出（ā ī ū ṃ ṇ ṅ ñ ṭ ḍ ḷ）。另有獨立的 Velthuis 式巴利模式（aa → ā，.t → ṭ…）。<i>buddha</i>、<i>majjhima</i>、<i>vipassanā</i> 等詞不會被轉成越南語。可選 ṃ 或 ṁ。",
+    "<b>中文</b>（Windows、Linux · Beta）：輸入拼音得到漢字，繁體或簡體。"
+   ],
+   "pt": {
+    "softLine": "DhammaKey 是越南語、中文（繁體、簡體 · Windows、Linux · Beta）、巴利語與梵語輸入工具；Sampajañña 協助您留意電腦狀況。",
+    "dkD": "在各種應用程式中流暢輸入越南語、中文（繁體、簡體 · Windows、Linux · Beta）、巴利語與梵語的輸入法。"
+   }
+  }
+ },
+ "page": {
+  "home": "首頁",
+  "crumb": "目前位置",
+  "policy": "隱私與版權",
+  "mail": "任何意見或指正，請寄至",
+  "marks": "Copyright © 2026 Ujudhammo.",
+  "search": "搜尋"
+ },
+ "missionT": "緣起",
+ "mission": "DhammaKey 是為消除跨語言、跨文字輸入的障礙而做，尤其是在學術、文化、宗教與亞洲研究領域。知識應當容易到達每個人手中，記錄知識的工具也應當如此。",
+ "freeT": "布施",
+ "free": "本著 DhammaWare 的布施（dāna）精神，DhammaKey 提供給每一個人。任何人都可以下載、使用，並傳送意見協助它成長。"
 }

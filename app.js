@@ -1159,7 +1159,7 @@ function dlButton(big){
   if(dkUrl()) return `<a class="btn primary ${big?"big":""}" href="${esc(dkUrl())}" target="_blank" rel="noopener">${label}${dkVer() ? ` <small>${esc(dkVer())}</small>` : ""}</a>`;
   return `<span class="btn primary ${big?"big":""}" aria-disabled="true" title="${esc(t.dlSoon)}">${label} <small>· ${esc(t.dlSoon)}</small></span>`;
 }
-function lockup(cls){ return `<img class="only-light ${cls}" src="logo.svg" alt="DhammaKey — Breaking barriers – typing beyond"><img class="only-dark ${cls}" src="logo-dark.svg" alt="DhammaKey — Breaking barriers – typing beyond">`; }
+function lockup(cls){ return `<img class="only-light ${cls}" src="/logo.svg" alt="DhammaKey — Breaking barriers – typing beyond"><img class="only-dark ${cls}" src="/logo-dark.svg" alt="DhammaKey — Breaking barriers – typing beyond">`; }
 
 /* ============ BẢN DHAMMAKEY CHO MÁY NGƯỜI DÙNG ============ */
 const DK_ROWS = [["dhammakey","win",()=>ICON.win],["dhammakey-win-arm64","winarm",()=>ICON.win],
@@ -1252,7 +1252,7 @@ function softCards(){
         <p>${esc(p.sjD)}</p>
         <div id="sj-rec">${recWrap(sjRecHtml())}</div>
         ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}
-        <p class="plink"><a href="${lang !== "vi" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
+        <p class="plink"><a href="${EXTRA_LANGS[lang] ? `/${lang}/sampajanna/` : lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
       </article>` : ""}`;
 }
 function vSoftware(){
@@ -1491,7 +1491,7 @@ function vDownload(){
   return prodHead("download") + `
   <section style="padding-top:20px">
     <p class="lead" style="margin-bottom:18px">${esc(t.dlLead)}</p>
-    <p class="plink"><a href="/zh/dhammakey/" lang="zh-Hans">中文说明 ›</a></p>
+    <p class="plink"><a href="/zh-hans/dhammakey/" lang="zh-Hans">中文说明 ›</a></p>
     <div class="dl-main">
       <div class="dl-card">
         <h2>${ICON.win} Windows ${tag("ok")}</h2>
@@ -1686,7 +1686,7 @@ function vGuide(plat){
   <section class="terms gd" style="padding-top:20px">
     <h1>${esc(g.t)}</h1>
     <p class="note">${esc(g.lead)}</p>
-    <p class="plink"><a href="/zh/dhammakey/" lang="zh-Hans">中文说明 ›</a></p>
+    <p class="plink"><a href="/zh-hans/dhammakey/" lang="zh-Hans">中文说明 ›</a></p>
     ${pills}
     ${sh("h2","gSteps",`1. ${H(0)}`)}${beta}
     ${ol(p.setup)}

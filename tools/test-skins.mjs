@@ -21,7 +21,9 @@ for (const [k, sw, mode] of SKINS) { assert.equal(SW[k], sw, 'màu mẫu ' + k);
 const appNames = [...app.matchAll(/skins:(\{auto:[^}]*\})/g)].map((m) => ev('(' + m[1] + ')')), staticNames = [...skin.matchAll(/skins: (\[[^\]]*\])/g)].map((m) => ev(m[1]));
 const appInfo = [...app.matchAll(/skinInfo:"([^"]*)"/g)].map((m) => m[1]), staticInfo = [...skin.matchAll(/\bsi: "([^"]*)"/g)].map((m) => m[1]);
 assert.equal(appNames.length, 2); for (const i of [0, 1]) assert.deepEqual(ORDER.map((k) => appNames[i][k]), staticNames[i]);
-assert.equal(appInfo.length, 2); assert.deepEqual(appInfo, staticInfo);
+// skin.js còn hai bảng chữ Phồn thể, Giản thể đứng sau vi và en (app.js lấy chữ Hoa từ assets/i18n)
+assert.equal(appInfo.length, 2); assert.deepEqual(appInfo, staticInfo.slice(0, 2));
+for (const names of staticNames) assert.equal(names.length, ORDER.length);
 ok('hai bảng chọn cùng danh sách, thứ tự, màu mẫu, tên và lời (i), Việt và Anh');
 
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };

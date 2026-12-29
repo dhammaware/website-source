@@ -39,8 +39,8 @@ for (const l of config.languages) {
   const file = `assets/i18n/${l.code}.json`;
   if (!fs.existsSync(new URL("../" + file, import.meta.url))) { assert.ok(!l.live, "ngôn ngữ đã mở mà thiếu tệp chữ: " + l.code); continue; }
   const data = JSON.parse(read(file)), ref = T[config.fallback];
-  const { partial, shell, footer, gated, ...text } = data;
-  assert.ok(shell && shell.title && shell.description && footer, "thiếu shell hoặc footer: " + l.code);
+  const { partial, shell, footer, page, gated, ...text } = data;
+  assert.ok(shell && shell.title && shell.description && footer && page, "thiếu shell, footer hoặc page: " + l.code);
   if (partial) {
     assert.ok(!l.live, "ngôn ngữ đã mở thì tệp chữ phải đủ: " + l.code);
     for (const [k, v] of Object.entries(text)) { assert.ok(k in ref || k === "homeTitle", "khoá lạ: " + k); if (k in ref) partShape(ref[k], v, `${l.code}.${k}`); }

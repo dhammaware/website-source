@@ -21,6 +21,14 @@ const a = app.indexOf("\nconst T = {"), b = app.indexOf("\n};\n", a);
 if (a < 0 || b < 0) throw new Error("Không tìm thấy khối const T trong app.js");
 const T = new Function(app.slice(a, b + 3) + "\nreturn T;")();
 
+// Tiếng Hoa: chữ ở assets/i18n/<mã>.json, khoá thiếu lấy từ tiếng Anh. Ngôn ngữ chưa mở (live: false) thì trang mang noindex.
+const LANGUAGES = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "i18n", "languages.json"), "utf8")).languages;
+const ZH = LANGUAGES.filter(x => x.code.startsWith("zh-"));
+const ZH_TEXT = Object.fromEntries(ZH.map(z => [z.code, JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "i18n", z.code + ".json"), "utf8"))]));
+const mergeText = (base, over) => over === undefined ? base
+  : !base || typeof base !== "object" || Array.isArray(base) || typeof over !== "object" ? over
+  : Object.fromEntries([...new Set([...Object.keys(base), ...Object.keys(over)])].map(k => [k, mergeText(base[k], over[k])]));
+
 // Hỏi đáp tự cập nhật theo dữ liệu (Sư dặn 01/12/2026: "Phải làm tự động"). Số liệu kho kinh (dpt/stats.json do tools/build_dpt_stats.py đếm) điền vào {dptNow}, {dptDone} của Hỏi đáp.
 const STATS = JSON.parse(fs.readFileSync(path.join(ROOT, "dpt", "stats.json"), "utf8"));
 // Mục từ DhammaSadda đã đăng (sadda/words.json do tools/build_sadda.py sinh) điền vào {saddaNow}.
@@ -42,6 +50,10 @@ const hanText = new Function(HAN + "\nreturn hanText;")();
 const hanHtml = (html, l) => !hanOut() ? html : html.split(/(<script[\s\S]*?<\/script>)/)
   .map(p => p.startsWith("<script") ? hanText(p, l) : hanText(p, l).split("Traditional & Simplified").join("Traditional &amp; Simplified")).join("");
 const hanNow = l => hanOut() ? (l === "vi" ? " Tiếng Hoa gõ bằng pinyin." : " Chinese is typed with pinyin.") : "";
+for (const z of ZH) {
+  const data = ZH_TEXT[z.code];
+  T[z.code] = mergeText(T.en, hanOut() && data.gated && data.gated.hanOut ? mergeText(data, data.gated.hanOut) : data);
+}
 const fillDpt = (s, l) => s.replace("{dptNow}", T[l].dptNow(STATS))
   .replace("{saddaNow}", T[l].saddaNow(WORDS))
   .replace("{hanNow}", hanNow(l));
@@ -53,6 +65,7 @@ const PATHS = {
   vi: { faq: "/faq/", about: "/about/", sampajanna: "/sampajanna/", home: "/" },
   en: { faq: "/en/faq/", about: "/en/about/", sampajanna: "/en/sampajanna/", home: "/?lang=en" },
 };
+for (const z of ZH) PATHS[z.code] = { ...PATHS.en, sampajanna: `/${z.code}/sampajanna/`, home: `/${z.code}/` };   // mục chưa có bản Hoa dẫn sang tiếng Anh
 const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
   h === "faq" ? `href="${PATHS[l].faq}"` : h === "about" ? `href="${PATHS[l].about}"`
     : `href="${l === "en" ? "/?lang=en" : "/"}#${h}"`);
@@ -66,8 +79,28 @@ const L = {
     marks: "Copyright © 2026 Ujudhammo." },
 };
 
+for (const z of ZH) L[z.code] = { ...ZH_TEXT[z.code].page, locale: z.code === "zh-hant" ? "zh_TW" : "zh_CN" };
+
+// Cặp VI | EN ở đầu trang (lang-menu.js đọc địa chỉ từ đây). Trang tiếng Hoa có thêm chính nó; bản Hoa đã mở thì liên kết nằm ẩn.
+function langPair(l, key) {
+  const item = (code, hreflang, badge) => code === l ? `<span class="lp-cur" aria-current="true" lang="${hreflang}">${badge}</span>`
+    : `<a class="lang" href="${PATHS[code][key]}" hreflang="${hreflang}" lang="${hreflang}"${code.startsWith("zh-") ? " hidden" : ""}>${badge}</a>`;
+  return item("vi", "vi", "VI") + item("en", "en", "EN") + LANGUAGES.filter(x => x.code.startsWith("zh-") && (x.code === l || (x.live && PATHS[x.code][key].startsWith(`/${x.code}/`))))
+    .map(x => item(x.code, x.hreflang, x.badge)).join("");
+}
+
+// hreflang: vi, en, x-default và các bản Hoa đã mở; bản Hoa chưa mở thì không khai hreflang (trang noindex)
+function alternates(l, key) {
+  if (ZH.some(z => z.code === l && !z.live)) return "";
+  const list = [["vi", PATHS.vi[key]], ["en", PATHS.en[key]], ["x-default", PATHS.vi[key]],
+    ...ZH.filter(z => z.live && PATHS[z.code][key].startsWith(`/${z.code}/`)).map(z => [z.hreflang, PATHS[z.code][key]])];
+  return list.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${SITE + u}">`).join("\n");
+}
+
 function page({ l, key, title, h1, desc, body, ld }) {
-  const t = L[l], me = PATHS[l][key], other = PATHS[t.otherLang][key], url = SITE + me;
+  const t = L[l], me = PATHS[l][key], url = SITE + me;
+  const zh = ZH.find(x => x.code === l), htmlLang = zh ? zh.hreflang : l;
+  const searchLabel = zh ? t.search : l === "en" ? "Search" : "Tìm kiếm";
   const crumbs = [{ name: "DhammaWare", item: SITE + PATHS[l].home }, { name: h1, item: url }];
   const graph = [{ "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })) }, ...ld];
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
@@ -77,17 +110,15 @@ function page({ l, key, title, h1, desc, body, ld }) {
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  Trang do tools/build_dw_pages.mjs sinh từ T.${l} trong app.js; không sửa tay.
 -->
-<html lang="${l}">
+<html lang="${htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="vi" href="${SITE + PATHS.vi[key]}">
-<link rel="alternate" hreflang="en" href="${SITE + PATHS.en[key]}">
-<link rel="alternate" hreflang="x-default" href="${SITE + PATHS.vi[key]}">
-<meta name="robots" content="index, follow">
+${alternates(l, key)}
+<meta name="robots" content="${zh && !zh.live ? "noindex, nofollow" : "index, follow"}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DhammaWare">
 <meta property="og:locale" content="${t.locale}">
@@ -98,7 +129,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261227a"></script>
+<script src="/assets/skin.js?v=20261229a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261229a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261224a">
 <link rel="stylesheet" href="/assets/lang-menu.css?v=20261229a">
@@ -113,14 +144,14 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <a class="homebtn ic" href="${PATHS[l].home}" aria-label="${esc(t.home)}" title="${esc(t.home)}"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
 ${key === "sampajanna" ? `<a href="${PATHS[l].sampajanna}" aria-label="Sampajañña"><img class="only-light" src="/assets/sampajanna-wordmark.svg" alt="Sampajañña"><img class="only-dark" src="/assets/sampajanna-wordmark-dark.svg" alt="Sampajañña"></a>` : `<a href="${PATHS[l].home}" aria-label="DhammaWare"><img class="only-light" src="/assets/dhammaware-wordmark.svg" alt="DhammaWare"><img class="only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt="DhammaWare"></a>`}
 <nav class="crumb" aria-label="${t.crumb}"><a href="${PATHS[l].home}">DhammaWare</a><span>›</span>${esc(h1)}</nav>
-<button type="button" class="lang dws-btn" data-dw-search aria-label="${l === "en" ? "Search" : "Tìm kiếm"}" title="${l === "en" ? "Search ( / )" : "Tìm kiếm ( / )"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> ${l === "en" ? "Search" : "Tìm kiếm"}</button>
-<span class="lang-pair" role="group">${l === "vi" ? `<span class="lp-cur" aria-current="true" lang="vi">VI</span><a class="lang" href="${other}" hreflang="en" lang="en">EN</a>` : `<a class="lang" href="${other}" hreflang="vi" lang="vi">VI</a><span class="lp-cur" aria-current="true" lang="en">EN</span>`}</span>
+<button type="button" class="lang dws-btn" data-dw-search aria-label="${searchLabel}" title="${searchLabel} ( / )"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> ${searchLabel}</button>
+<span class="lang-pair" role="group">${langPair(l, key)}</span>
 </div></header>
 <main class="dwp">
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-<p><a href="${PATHS[l].home}">DhammaWare</a><span class="sep">•</span><a href="${PATHS[l].about}">${esc(T[l].nav.about)}</a><span class="sep">•</span><a href="${PATHS[l].faq}">${esc(T[l].nav.faq)}</a><span class="sep">•</span><a href="${l === "en" ? "/?lang=en" : "/"}#privacy">${esc(t.policy)}</a></p>
+<p><a href="${PATHS[l].home}">DhammaWare</a><span class="sep">•</span><a href="${PATHS[l].about}">${esc(T[l].nav.about)}</a><span class="sep">•</span><a href="${PATHS[l].faq}">${esc(T[l].nav.faq)}</a><span class="sep">•</span><a href="${PATHS[l].home}#privacy">${esc(t.policy)}</a></p>
 <p>${esc(t.mail)} <a href="mailto:feedback@dhammaware.org">feedback@dhammaware.org</a>.</p>
 <p>${esc(t.marks)}</p>
 </div></footer>
@@ -272,7 +303,7 @@ ${dl}
 
 function write(rel, s) {
   const f = path.join(ROOT, rel, "index.html");
-  s = hanHtml(s, rel.replace(/^\//, "").startsWith("en/") ? "en" : "vi");
+  if (!rel.startsWith("/zh-")) s = hanHtml(s, rel.replace(/^\//, "").startsWith("en/") ? "en" : "vi");
   fs.mkdirSync(path.dirname(f), { recursive: true });
   const old = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
   if (old !== s) { fs.writeFileSync(f, s); console.log("ghi", rel); }
@@ -289,6 +320,8 @@ for (const l of ["vi", "en"]) {
   changed[PATHS[l].about] = write(PATHS[l].about, aboutPage(l));
   changed[PATHS[l].sampajanna] = write(PATHS[l].sampajanna, sampajannaPage(l));
 }
+
+for (const z of ZH) write(PATHS[z.code].sampajanna, sampajannaPage(z.code));
 
 // ---------- sitemap.xml: khối dw và dpt (giữ lastmod cũ nếu trang không đổi) ----------
 const smFile = path.join(ROOT, "sitemap.xml");

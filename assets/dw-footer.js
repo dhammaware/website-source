@@ -69,7 +69,7 @@
   /* Trang con: kiểu đầy đủ cho các trang thông tin, gọn cho phần còn lại. */
   function apply() {
     var p = location.pathname;
-    if (p === "/" || p === "/index.html") return;
+    if (p === "/" || p === "/index.html" || p.indexOf("/zh-") === 0) return;   // trang tiếng Hoa giữ chân trang đã dựng sẵn
     var f = document.querySelector("footer.foot");
     if (!f) return;
     var full = /^(\/en)?\/(faq|about|sampajanna)\//.test(p);
