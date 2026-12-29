@@ -6,7 +6,7 @@
 name: seo-check
 on:
   pull_request:
-    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", "app.js", "tools/build_search.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
+    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", "app.js", "assets/i18n/**", "tools/test-languages.mjs", "tools/build_search.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Kiểm bảng ngôn ngữ giao diện
+        run: node tools/test-languages.mjs
       - name: Kiểm SEO tĩnh
         run: node tools/test-seo-static.mjs
       # Chạy thử bộ dựng chỉ mục tìm kiếm: PR #287 (24/12/2026) đổi app.js làm bước này hỏng sau khi gộp, kéo sadda-daily hỏng theo
