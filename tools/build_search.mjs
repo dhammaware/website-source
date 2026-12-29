@@ -98,6 +98,23 @@ for (const [l, t, b, u] of nav) {
   const han = hanOut && /DhammaKey/.test(t + b);
   add(l, "page", t, han ? hanText(b, l) : b, u, han ? HAN_KEYS : "");
 }
+// Tiếng Hoa: chữ ở assets/i18n/<mã>.json. Chỉ người đang đọc trang tiếng Hoa thấy các mục này (dw-search.js lọc theo ngôn ngữ trang).
+for (const l of ["zh-hant", "zh-hans"]) {
+  const t = JSON.parse(rd(`assets/i18n/${l}.json`));
+  for (const [kind, u, re] of [["faq", `/${l}/faq/`, /<details id="([^"]+)"><summary>[\s\S]*?<span class="q">([\s\S]*?)<\/span>[\s\S]*?<div class="ans">([\s\S]*?)<\/div><\/details>/g],
+    ["about", `/${l}/about/`, /<section id="([^"]+)"[^>]*>\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g]])
+    for (const m of rd(`${u.slice(1)}index.html`).matchAll(re)) add(l, kind, txt(m[2]), txt(m[3]), `${u}#${m[1]}`);
+  t.legal.forEach(([h, blocks]) => {
+    if (!h) return;
+    const body = blocks.map(b => Array.isArray(b) ? b.flat().join(" ") : (b && b.h3 ? b.h3 : (b === "@tk" ? [t.tk.a0, t.tk.a1, t.tk.a1b, t.tk.a2, t.tk.a2b].join("") : String(b)))).join(" ");
+    add(l, "policy", `${t.legalShort}: ${h}`, txt(body), `/${l}/#privacy`);
+  });
+  const sj = t.pt.sj, g = t.g;
+  add(l, "page", "Sampajañña Monitor & Optimize", txt([sj.sub, sj.p1, ...sj.why.map(w => w.join(" ")), sj.whyEnd, ...sj.now.map(r => r[2]), ...sj.dev.map(r => r[2]), sj.p2].join(" ")), `/${l}/sampajanna/`, "sampajanna");
+  add(l, "guide", g.t, txt([g.lead, ...(g.h || []), g.w1Lead, g.w2Lead].filter(x => typeof x === "string").join(" ")), `/${l}/#usage`, "how to use windows macos linux");
+  add(l, "page", t.homeTitle, t.shell.description, `/${l}/`);
+  add(l, "page", `${t.nav.download} DhammaKey`, t.dkShort, `/${l}/#software`);
+}
 const siteBytes = write("site.json", site);
 
 // ---------- kinh (chỉ đọc) ----------

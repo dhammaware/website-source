@@ -136,13 +136,13 @@ ${alternates(l, key)}
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261229a"></script>
+<script src="/assets/skin.js?v=20261229b"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261229a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261224a">
 <link rel="stylesheet" href="/assets/lang-menu.css?v=20261229a">
 <script src="/assets/lang-menu.js?v=20261229b" defer></script>
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
-<script src="/assets/dw-search.js?v=20261226a" defer></script>
+<script src="/assets/dw-search.js?v=20261229b" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>
 <script type="application/ld+json">${json}</script>
 </head>
@@ -366,14 +366,20 @@ const rootUrl = `  <url>
     <lastmod>${dateOf("/", path.join(ROOT, "index.html"))}</lastmod>
   </url>`;
 
-const dwUrls = [rootUrl, ...["faq", "about", "sampajanna"].flatMap(k => ["vi", "en"].map(l => {
+// Bản Hoa chỉ vào sơ đồ trang khi đã mở (live: true trong languages.json)
+const liveZh = ZH.filter(z => z.live);
+const zhHomes = liveZh.map(z => `  <url>
+    <loc>${SITE}/${z.code}/</loc>
+    <lastmod>${dateOf(`/${z.code}/`, path.join(ROOT, z.code, "index.html"))}</lastmod>
+  </url>`);
+const dwUrls = [rootUrl, ...zhHomes, ...["faq", "about", "sampajanna"].flatMap(k => ["vi", "en", ...liveZh.map(z => z.code)].map(l => {
   const u = SITE + PATHS[l][k];
   return `  <url>
     <loc>${u}</loc>
     <lastmod>${lm(u, changed[PATHS[l][k]])}</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="${SITE + PATHS.vi[k]}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE + PATHS.en[k]}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + PATHS.vi[k]}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + PATHS.vi[k]}"/>${liveZh.map(z => `\n    <xhtml:link rel="alternate" hreflang="${z.hreflang}" href="${SITE + PATHS[z.code][k]}"/>`).join("")}
   </url>`;
 }))];
 

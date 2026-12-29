@@ -6,9 +6,9 @@
    chỉ tải khi người dùng tìm). Không máy chủ, không AI, không gửi chữ gõ đi đâu. Mọi chữ đưa vào trang bằng textContent. */
 (function () {
   "use strict";
-  var V = "20261226a", box, inp, list, stat, help, ready = false;
+  var V = "20261229a", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
-  function lang() { return (document.documentElement.lang || "vi").slice(0, 2) === "vi" ? "vi" : "en"; }
+  function lang() { var h = document.documentElement.lang || "vi"; return /^zh-han[st]$/i.test(h) ? h.toLowerCase() : h.slice(0, 2) === "vi" ? "vi" : "en"; }
   var S = {
     vi: { ph: "Tìm trong DhammaWare, kể cả toàn văn kinh…", all: "Tất cả", pages: "Trang web", sutta: "Kinh", exact: "Đúng dấu", close: "Đóng", btn: "Tìm kiếm",
       tipLabel: "Hướng dẫn tìm kiếm", tip: "Gõ chữ có dấu hay không dấu đều được: \"kammasadhamma\" ra Kammāsadhamma. Gõ một cụm từ để tìm đúng cụm ấy trong từng bài kinh (cả Pāli lẫn Việt). Không ra thì máy tìm các chữ cùng nằm trong một đoạn. Bấm \"Đúng dấu\" để chỉ khớp chữ viết đúng dấu như đã gõ. Phím / hoặc Ctrl+K mở hộp; mũi tên chọn; Enter mở; Esc đóng.",
@@ -19,7 +19,17 @@
       tipLabel: "Search help", tip: "Type with or without diacritics: \"kammasadhamma\" finds Kammāsadhamma. Type a phrase to find that exact phrase in each sutta (Pāli and Vietnamese). If there is none, the words are searched together within one passage. Tick \"Exact marks\" to match the diacritics as typed. Press / or Ctrl+K to open, arrows to choose, Enter to open, Esc to close. The suttas are in Pāli and Vietnamese only.",
       hint: "Type at least two letters.", none: "No result. Try fewer words, or untick \"Exact marks\".", loadingK: function (n, m) { return "Loading the sutta text… " + n + "/" + m; },
       kinhN: function (n, shown) { return n + " suttas contain this" + (n > shown ? " (first " + shown + " shown)" : ""); }, siteN: function (n) { return n + " pages"; },
-      kinds: { faq: "FAQ", about: "About", policy: "Policy", guide: "Guide", sadda: "DhammaSadda", page: "Page" }, rows: function (n) { return n + (n === 1 ? " place" : " places"); }, pali: "Pāli", viet: "Vietnamese", more: "More", andMode: "No exact phrase; showing passages that contain all the words." }
+      kinds: { faq: "FAQ", about: "About", policy: "Policy", guide: "Guide", sadda: "DhammaSadda", page: "Page" }, rows: function (n) { return n + (n === 1 ? " place" : " places"); }, pali: "Pāli", viet: "Vietnamese", more: "More", andMode: "No exact phrase; showing passages that contain all the words." },
+    "zh-hant": { ph: "搜尋 DhammaWare，含經文全文…", all: "全部", pages: "網頁", sutta: "經文", exact: "區分變音符號", close: "關閉", btn: "搜尋",
+      tipLabel: "搜尋說明", tip: "有無變音符號都可以：「kammasadhamma」可找到 Kammāsadhamma。輸入詞組可在每部經（巴利語與越南語）中查找該詞組。勾選「區分變音符號」則須完全一致。按 / 或 Ctrl+K 開啟，方向鍵選擇，Enter 開啟，Esc 關閉。經文只有巴利語與越南語。",
+      hint: "請輸入至少兩個字母或一個漢字。", none: "沒有結果。請減少詞語，或取消「區分變音符號」。", loadingK: function (n, m) { return "正在載入經文… " + n + "/" + m; },
+      kinhN: function (n, shown) { return n + " 部經含有此詞" + (n > shown ? "（顯示前 " + shown + " 部）" : ""); }, siteN: function (n) { return n + " 個頁面"; },
+      kinds: { faq: "常見問答", about: "關於", policy: "政策", guide: "指南", sadda: "DhammaSadda", page: "頁面" }, rows: function (n) { return n + " 處"; }, pali: "巴利語", viet: "越南語", more: "另有", andMode: "沒有完全相同的詞組；顯示同時含有各詞的段落。" },
+    "zh-hans": { ph: "搜索 DhammaWare，含经文全文…", all: "全部", pages: "网页", sutta: "经文", exact: "区分变音符号", close: "关闭", btn: "搜索",
+      tipLabel: "搜索说明", tip: "有无变音符号都可以：“kammasadhamma”可找到 Kammāsadhamma。输入词组可在每部经（巴利语与越南语）中查找该词组。勾选“区分变音符号”则须完全一致。按 / 或 Ctrl+K 打开，方向键选择，Enter 打开，Esc 关闭。经文只有巴利语与越南语。",
+      hint: "请输入至少两个字母或一个汉字。", none: "没有结果。请减少词语，或取消“区分变音符号”。", loadingK: function (n, m) { return "正在载入经文… " + n + "/" + m; },
+      kinhN: function (n, shown) { return n + " 部经含有此词" + (n > shown ? "（显示前 " + shown + " 部）" : ""); }, siteN: function (n) { return n + " 个页面"; },
+      kinds: { faq: "常见问答", about: "关于", policy: "政策", guide: "指南", sadda: "DhammaSadda", page: "页面" }, rows: function (n) { return n + " 处"; }, pali: "巴利语", viet: "越南语", more: "另有", andMode: "没有完全相同的词组；显示同时含有各词的段落。" }
   };
   function t() { return S[lang()]; }
   // Bỏ dấu từng chữ một: độ dài không đổi để vị trí khớp trên bản gốc không lệch.
@@ -31,7 +41,8 @@
   // Ý gần nghĩa (không dùng AI): gõ chữ bên trái thì cũng tìm chữ bên phải.
   var SYN = { gia: ["phi", "tien", "mien"], phi: ["gia", "tien"], tien: ["phi", "quyen", "gop"], mat: ["phi"], cai: ["tai", "install"], tai: ["download", "cai"], download: ["tai"], install: ["cai"], loi: ["sai", "error"], sai: ["loi"], error: ["loi"],
     rieng: ["bao", "mat", "privacy"], privacy: ["bao", "mat", "rieng"], dang: ["nhap", "tham"], login: ["dang", "nhap"], free: ["mien", "phi"], cost: ["phi", "free"], price: ["phi", "free"], donate: ["quyen", "gop"] };
-  function terms(q) { return q.split(/[^a-z0-9]+/).filter(Boolean); }
+  function terms(q) { return q.split(/[^a-z0-9\u3400-\u9fff]+/).filter(Boolean); }
+  function tooShort(q) { return q.length < (/[\u3400-\u9fff]/.test(q) ? 1 : 2); }   // một chữ Hán đã đủ nghĩa để tìm
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // Vẽ đoạn trích, tô những chỗ khớp (đọc vị trí từ bản bỏ dấu, cắt trên bản gốc).
@@ -56,7 +67,7 @@
     var L = lang(), out = [];
     var ex = ks.map(function (k) { return [k].concat(SYN[k] || []); });
     siteData.forEach(function (d) {
-      if (d.l !== L) return;
+      if (d.l !== L && !(/^zh-/.test(L) && d.l === "en" && d.k === "sadda")) return;   // chưa có mục từ tiếng Hoa: dẫn sang bản tiếng Anh
       if (!d._f) { d._f = { t: fold(d.t), b: fold(d.b), x: fold(d.x || "") }; }
       var sc = 0, ok = true;
       if (d._f.t.indexOf(q) >= 0) sc += 60; else if (d._f.b.indexOf(q) >= 0) sc += 20;
@@ -132,7 +143,7 @@
   function run() {
     var raw = inp.value.trim(), q = fold(raw), my = ++seq, tn = t();
     list.textContent = ""; sel = -1; stat.textContent = "";
-    if (q.length < 2) { stat.textContent = tn.hint; return; }
+    if (tooShort(q)) { stat.textContent = tn.hint; return; }
     var ks = terms(q); if (!ks.length) ks = [q];
     var work = [];
     if (scope !== "sutta") { if (!siteData) { work.push(getJSON("/search/site.json?v=" + V).then(function (d) { siteData = d; })); } }
@@ -208,9 +219,9 @@
     box.querySelector(".dws-extx").textContent = tn.exact; box.querySelector(".dws-i").setAttribute("aria-label", tn.tipLabel);
   }
   function open(q) {
-    if (inl && inl.wrap.isConnected && !inl.wrap.closest('[hidden]') && inl.input.offsetParent) { useInline(); if (typeof q === 'string') inl.input.value = q; inl.input.focus(); inl.input.select(); if (inl.input.value.trim().length >= 2) { inl.pop.hidden = false; inlFit(); run(); } return; }
+    if (inl && inl.wrap.isConnected && !inl.wrap.closest('[hidden]') && inl.input.offsetParent) { useInline(); if (typeof q === 'string') inl.input.value = q; inl.input.focus(); inl.input.select(); if (!tooShort(inl.input.value.trim())) { inl.pop.hidden = false; inlFit(); run(); } return; }
     if (!ready) build(); lastFocus = document.activeElement; paint(); box.hidden = false; document.documentElement.classList.add("dws-lock");
-    if (typeof q === "string") inp.value = q; inp.focus(); inp.select(); if (inp.value.trim().length >= 2) run(); else { list.textContent = ""; stat.textContent = t().hint; }
+    if (typeof q === "string") inp.value = q; inp.focus(); inp.select(); if (!tooShort(inp.value.trim())) run(); else { list.textContent = ""; stat.textContent = t().hint; }
   }
   // toTarget: đang đi tới kết quả, không trả tiêu điểm về nút cũ (kẻo trang cuộn ngược lại).
   function close(toTarget) {
@@ -232,7 +243,7 @@
   function markHit() {
     var m = location.search.match(/[?&]hl=([^&]+)/); if (!m || location.pathname.indexOf("/dpt/") !== 0) return;
     var raw; try { raw = decodeURIComponent(m[1].replace(/\+/g, " ")).trim(); } catch (_) { return; }
-    if (raw.length < 2) return;
+    if (tooShort(raw)) return;
     var root = document.querySelector("main") || document.body, first = null;
     function run(needles) {
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
@@ -310,7 +321,7 @@
       if (!i.value.trim()) { inlClose(); return; }
       pop.hidden = false; i.setAttribute("aria-expanded", "true"); inlFit(); timer = setTimeout(function () { useInline(); run(); }, 180);
     });
-    i.addEventListener("focus", function () { useInline(); if (i.value.trim().length >= 2 && pop.hidden) { pop.hidden = false; i.setAttribute("aria-expanded", "true"); inlFit(); run(); } });
+    i.addEventListener("focus", function () { useInline(); if (!tooShort(i.value.trim()) && pop.hidden) { pop.hidden = false; i.setAttribute("aria-expanded", "true"); inlFit(); run(); } });
     i.addEventListener("keydown", function (e) {
       useInline();
       if (e.key === "Escape") { if (!pop.hidden) { e.preventDefault(); e.stopPropagation(); inlClose(); } }   // đóng khung, giữ chữ đã gõ

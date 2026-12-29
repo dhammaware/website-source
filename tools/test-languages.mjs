@@ -18,12 +18,12 @@ for (const l of config.languages) {
 }
 // Cùng cấu trúc với tiếng Anh: cùng khoá, cùng số phần tử; khoá là hàm thì lấy từ tiếng Anh
 function sameShape(ref, got, where) {
-  if (typeof ref === "function") { assert.equal(got, undefined, "khoá hàm không ghi trong JSON: " + where); return; }
+  if (typeof ref === "function") { assert.ok(got === undefined || /\{[a-z]+\}/.test(got), "khoá hàm: chỉ được ghi mẫu chữ có chỗ điền: " + where); return; }
   if (Array.isArray(ref)) {
     assert.ok(Array.isArray(got) && got.length === ref.length, "số phần tử lệch: " + where);
     ref.forEach((v, i) => sameShape(v, got[i], `${where}[${i}]`));
   } else if (ref && typeof ref === "object") {
-    const need = Object.keys(ref).filter(k => typeof ref[k] !== "function");
+    const need = Object.keys(ref).filter(k => (typeof ref[k] !== "function" || (got && k in got)) && !(UNUSED.includes(`${where.slice(where.indexOf(".") + 1)}.${k}`) && !(got && k in got)));
     assert.deepEqual(Object.keys(got || {}).sort(), need.sort(), "khoá lệch: " + where);
     need.forEach(k => sameShape(ref[k], got[k], `${where}.${k}`));
   } else assert.equal(typeof got, typeof ref, "khác kiểu: " + where);
@@ -35,16 +35,19 @@ function partShape(ref, got, where) {
   else if (typeof ref === "function" && typeof got === "string") assert.ok(/\{[a-z]+\}/.test(got), "mẫu chữ thiếu chỗ điền: " + where);   // JSON không chứa được hàm
   else assert.equal(typeof got, typeof ref, "khác kiểu: " + where);
 }
+// Khoá mà không trang tiếng Hoa nào hiện ra: các trang cũ không còn đường vào (vHome, vStore, vPrep, vAbout), mục chưa dịch (nhật ký "Có gì mới", người góp sức)
+const UNUSED = "contribLogin dptJoinTip slogan introShort heroMeta seeFeatures demoLabel demoText demoKeys homeStore homeStoreLead dpt tiles highlights hlVP hlPW dlTitle dlCount logTitle log roadTitle dwFaqNav dptRead dptGuide homeProducts storeTitle storeLead all detail noApp dictTitle lookupTitle prepLead dictItems lookupItems aboutTitle aboutP wheelT wheelP scripts foot pt.homeStat pt.dptGuideL pt.dptInviteL pt.total pt.suttas pt.nk pt.princH pt.princ pt.princMore".split(" ");
 for (const l of config.languages) {
   if (T[l.code]) continue;   // vi, en nằm trong app.js
   const file = `assets/i18n/${l.code}.json`;
   if (!fs.existsSync(new URL("../" + file, import.meta.url))) { assert.ok(!l.live, "ngôn ngữ đã mở mà thiếu tệp chữ: " + l.code); continue; }
   const data = JSON.parse(read(file)), ref = T[config.fallback];
-  const { partial, shell, footer, page, gated, ...text } = data;
+  const { partial, shell, footer, page, gated, legalNote, ...text } = data;
   assert.ok(shell && shell.title && shell.description && footer && page, "thiếu shell, footer hoặc page: " + l.code);
+  assert.ok(legalNote, "bản dịch Chính sách phải ghi rõ bản tiếng Việt là bản chuẩn: " + l.code);
   if (partial) {
     assert.ok(!l.live, "ngôn ngữ đã mở thì tệp chữ phải đủ: " + l.code);
-    for (const [k, v] of Object.entries(text)) { assert.ok(k in ref || k === "homeTitle", "khoá lạ: " + k); if (k in ref) partShape(ref[k], v, `${l.code}.${k}`); }
-  } else sameShape(ref, text, l.code);
+    partShape(ref, text, l.code);
+  } else sameShape(Object.fromEntries(Object.entries(ref).filter(([k]) => !UNUSED.includes(k) || k in text)), text, l.code);
 }
 console.log("ĐẠT: ngôn ngữ giao diện");
