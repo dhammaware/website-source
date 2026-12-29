@@ -1865,7 +1865,7 @@ function loadAnalytics(){
 /* ============ ĐIỀU HƯỚNG ============ */
 const ROUTE_OF = {home:"", apps:"apps", download:"software", about:"about", faq:"faq", privacy:"privacy"};
 // Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Địa chỉ #faq, #about (và tên cũ, xem OLD_HASH) được chuyển sang các trang ấy.
-const PAGE_OF = k => ({faq: lang!=="vi" ? "/en/faq/" : "/faq/", about: lang!=="vi" ? "/en/about/" : "/about/"})[k];
+const PAGE_OF = k => (EXTRA_LANGS[lang] ? `/${lang}/${k}/` : {faq: lang!=="vi" ? "/en/faq/" : "/faq/", about: lang!=="vi" ? "/en/about/" : "/about/"}[k]);
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
 const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? (EXTRA_LANGS[lang] ? "/dpt/?lang=en" : "/dpt/") : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
