@@ -1026,7 +1026,18 @@ if (hanOut()) for (const l of ["vi","en"]) {
       ["chữ trong Bảng điều khiển to hơn (12pt), cửa sổ rộng hơn cho vừa.", "Bảng điều khiển gọn lại cho vừa màn hình, không phải cuộn; menu khay xếp thành từng nhóm."]]
     : [["named in the “Vietnamese typing” section and on the Shortcuts page", "named in the “General” section"],
       ["larger text in the control panel (12pt), with a wider window to fit.", "a more compact control panel that fits the screen without scrolling; the tray menu is arranged in groups."]];
-  x.log = x.log.map(e => e.v === "cur" ? { ...e, items: e.items.map(i => fix.reduce((y, [a, b]) => y.split(a).join(b), i)) } : e);
+  // Bản 0.4.1.24: thêm các mục mới lên đầu, bỏ dòng phím tắt cũ
+  const news = l === "vi" ? [
+    "Windows, Linux: Control + Shift + Cách đổi kiểu gõ theo vòng Việt → Pāli → Hoa (khi đã bật) → Anh; Control + ` bật hoặc tắt nhanh kiểu đang gõ.",
+    "Bấm vào chỗ trống của Bảng điều khiển rồi kéo để di chuyển.",
+    "Giao diện có thêm tiếng Hoa (Giản thể)."
+  ] : [
+    "Windows, Linux: Control + Shift + Space cycles Vietnamese → Pāli → Chinese (once turned on) → English; Control + ` turns the current mode on or off.",
+    "Drag any empty area of the control panel to move it.",
+    "The interface is now also available in Chinese (Simplified)."
+  ];
+  const oldShortcut = /^(Phím tắt Control|The shortcut Control)/;
+  x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items.filter(i => !oldShortcut.test(i)).map(i => fix.reduce((y, [a, b]) => y.split(a).join(b), i))) } : e);
 }
 // Bản mới đổi phím tắt (xoay vòng kiểu gõ) và thêm tiếng Hoa cho Linux. Mỗi hệ chỉ đổi chữ khi bản của chính hệ ấy đã đăng.
 const newBuild = (keys, min) => keys.some(k => { const b = (S.dhammakeyBuilds || {})[k]; return !!b && verGe(b.version, min); });
@@ -1072,6 +1083,8 @@ for (const l of ["vi","en"]) {
     ...(vi ? [["trên Windows (Beta)", "trên Windows và Linux (Beta)"], ["(Windows)", "(Windows, Linux)"]]
       : [["on Windows (Beta)", "on Windows and Linux (Beta)"], ["(Windows)", "(Windows, Linux)"]]));
   T[l] = swapText(T[l], pairs);
+  // Nhật ký không qua swapText: dòng tiếng Hoa của bản hiện hành thêm Linux
+  if (linuxNew && winNew) T[l].han.log = T[l].han.log.replace(/^Windows:/, "Windows, Linux:");
   if (winNew) {
     const x = T[l], sp = `<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>${vi ? "Cách" : "Space"}</kbd> (macOS: <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>${vi ? "Cách" : "Space"}</kbd>)`;
     x.keysRows = [
