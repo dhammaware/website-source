@@ -1625,7 +1625,7 @@ const WIN = ["dhammakey"], MAC = ["dhammakey-mac-x64","dhammakey-mac-arm64"], LI
 const ROAD_REQ = {
   "1": [[WIN,"0.2"],[WIN,"0.4.0"],[WIN,"0.3.29"],[WIN,"0.3.20"],[WIN,"0.4.1"],[WIN,"0.5.0"]],
   "2": [[MAC,"0.4.1"],[LIN,"0.4.0"]],
-  "4": [[WIN,HAN_FIRST,"beta"],[WIN,"99"],[WIN,"99"]]
+  "4": [[null,"","beta"],[WIN,"99"],[WIN,"99"]]
 };
 function verGe(a, b){
   const x = String(a).split(".").map(n => parseInt(n,10) || 0), y = String(b).split(".").map(n => parseInt(n,10) || 0);
@@ -1635,6 +1635,7 @@ function verGe(a, b){
 function reqState([keys, min, state]){   // state: "beta" cho tính năng còn đang thử trên bản đã chính thức
 
   const B = DKB();
+  if(!keys) return state;   // mã đã xong, chưa tùy vào bản đăng trên trang Tải về
   for(const k of keys){
     const b = B[k] || (k === "dhammakey" && DK.version ? {version: DK.version} : null);
     if(b && verGe(b.version, min)) return state || (isBeta(k, b) ? "beta" : "done");
