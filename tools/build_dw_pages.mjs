@@ -102,7 +102,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
 <link rel="stylesheet" href="/assets/sadda.css?v=20261229a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261224a">
 <link rel="stylesheet" href="/assets/lang-menu.css?v=20261229a">
-<script src="/assets/lang-menu.js?v=20261229a" defer></script>
+<script src="/assets/lang-menu.js?v=20261229b" defer></script>
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
 <script src="/assets/dw-search.js?v=20261226a" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>
