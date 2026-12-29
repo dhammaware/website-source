@@ -338,7 +338,7 @@
     },
   };
   let lang = 'vi';
-  try { if (localStorage.getItem('dw-lang') === 'en') lang = 'en'; } catch (e) {}
+  try { if (/^(en|zh-)/.test(localStorage.getItem('dw-lang') || '')) lang = 'en'; } catch (e) {}
   const L = () => T[lang];
   const $ = (id) => document.getElementById(id);
   const show = (id, on = true) => { $(id).hidden = !on; };

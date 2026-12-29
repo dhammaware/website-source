@@ -17,6 +17,14 @@
       return v.toLowerCase() === lang.code || v.toLowerCase() === lang.hreflang.toLowerCase();
     })[0];
   }
+  function stored() { try { return localStorage.getItem("dw-lang") || ""; } catch (e) { return ""; } }
+  function remember(code) { try { localStorage.setItem("dw-lang", code); } catch (e) {} }
+  // Ngôn ngữ đang xem: trang đổi chữ tại chỗ tự báo; trang tiếng Anh mở thay cho tiếng Hoa thì vẫn tính là tiếng Hoa
+  function currentLang() {
+    if (window.dwLang) return window.dwLang();
+    var page = root.lang.toLowerCase(), saved = stored();
+    return page === "en" && /^zh-/.test(saved) ? saved : page;
+  }
   function build(config) {
     var box = el("div", "lang-menu"), btn = el("button", "lang-btn"), list = el("div", "lang-list");
     var label = "Ngôn ngữ / Language";
@@ -31,18 +39,24 @@
     function close() { list.hidden = true; btn.setAttribute("aria-expanded", "false"); }
     function fill() {
       list.textContent = "";
+      var current = currentLang();
       config.languages.forEach(function (lang) {
-        if (!lang.live && root.lang.toLowerCase() !== lang.hreflang.toLowerCase()) return;   // đang đứng ở trang ấy thì vẫn hiện
+        if (!lang.live && current !== lang.code) return;   // đang đứng ở trang ấy thì vẫn hiện
         var from = entry(lang), app = window.dwSetLang;   // trang chủ đổi chữ tại chỗ, trang tĩnh đi theo liên kết
-        if (!from && !app) return;
-        var href = from && from.getAttribute("href"), on = root.lang.toLowerCase() === lang.hreflang.toLowerCase();
+        // Trang chưa có bản tiếng Hoa (DhammaSadda): chọn tiếng Hoa thì tạm mở bản tiếng Anh, vẫn nhớ tiếng Hoa
+        var spare = !from && !app && /^zh-/.test(lang.code) && entry(config.languages[1]);
+        if (!from && !app && !spare) return;
+        var href = (from || spare) && (from || spare).getAttribute("href"), on = current === lang.code;
         var item = el(href ? "a" : "button", "lang-item");
         if (href) { item.href = href; item.hreflang = lang.hreflang; } else item.type = "button";
         if (on) item.setAttribute("aria-current", "true");
         var badge = el("span", "lang-badge", lang.badge); badge.setAttribute("aria-hidden", "true");
         var name = el("span", null, lang.name); name.lang = lang.hreflang;
         item.appendChild(badge); item.appendChild(name);
-        if (!href) item.addEventListener("click", function () { close(); if (app) app(lang.code); btn.focus(); });
+        item.addEventListener("click", function () {
+          remember(lang.code);
+          if (!href) { close(); if (app) app(lang.code); btn.focus(); }
+        });
         list.appendChild(item);
       });
     }

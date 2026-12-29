@@ -15,6 +15,7 @@
     var en = (d.documentElement.getAttribute("lang") || "vi").toLowerCase().indexOf("en") === 0;
     try {
       if (location.pathname === "/" && localStorage.getItem("dw-lang") === "en") en = true;
+      if (location.pathname.indexOf("/dpt/") === 0 && /^zh-/.test(localStorage.getItem("dw-lang") || "")) en = true;
       if (location.pathname.indexOf("/dpt/") === 0) {
         var ui = d.documentElement.getAttribute("data-ui");
         if (ui === "en" || ui === "vi") return ui === "en";

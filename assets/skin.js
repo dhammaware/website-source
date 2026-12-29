@@ -14,7 +14,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-stats.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-stats.js?v=20261225a";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-stats.js?v=20261229a";
     document.head.appendChild(s);
   } catch (e) {}
 })();
@@ -41,8 +41,32 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261227a";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261229a";
     document.head.appendChild(s);
+  } catch (e) {}
+})();
+/* Ngôn ngữ trên mọi trang con (Sư chốt 29/12/2026): một nút quả địa cầu như trang chủ, nhớ lựa chọn khi qua lại giữa các trang. */
+(function () {
+  try {
+    if (location.pathname === "/") return;
+    var page = document.documentElement.lang || "";
+    // Đang đọc trang tiếng Hoa thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn là tiếng Hoa
+    if (/^zh-han[st]$/i.test(page)) localStorage.setItem("dw-lang", page.toLowerCase());
+    var saved = localStorage.getItem("dw-lang") || "";
+    function ready() {
+      // Liên kết về trang chủ, Hỏi đáp, Giới thiệu đi theo ngôn ngữ đã chọn
+      if (/^zh-han[st]$/.test(saved) && !/^zh-/i.test(page)) {
+        var to = { "/": "", "/?lang=en": "", "/about/": "about/", "/en/about/": "about/", "/faq/": "faq/", "/en/faq/": "faq/" };
+        [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
+          var h = a.getAttribute("href");
+          if (to.hasOwnProperty(h) && !a.closest(".langs-switch, .lang-pair, .lang-menu")) a.setAttribute("href", "/" + saved + "/" + to[h]);
+        });
+      }
+      if (!document.querySelector("header .langs-switch, header .lang-pair") || document.querySelector('script[src*="/assets/lang-menu.js"]')) return;
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/lang-menu.css?v=20261229a"; document.head.appendChild(css);
+      var js = document.createElement("script"); js.src = "/assets/lang-menu.js?v=20261229c"; document.head.appendChild(js);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
   } catch (e) {}
 })();
 /* Hai nút của trang chủ trên mọi trang con (Sư dặn 05/12/2026): cỡ chữ, phông (Aa) và giao diện (bảng màu).
