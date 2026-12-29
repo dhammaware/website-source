@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: "20"
       - name: Kiểm bảng ngôn ngữ giao diện
-        run: node tools/test-languages.mjs
+        run: node tools/test-languages.mjs && node tools/build_zh_home.mjs --check
       - name: Kiểm SEO tĩnh
         run: node tools/test-seo-static.mjs
       # Chạy thử bộ dựng chỉ mục tìm kiếm: PR #287 (24/12/2026) đổi app.js làm bước này hỏng sau khi gộp, kéo sadda-daily hỏng theo

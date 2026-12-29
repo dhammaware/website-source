@@ -20,7 +20,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 
 const SVGI = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TK_URL = "https://tipitaka.dhammaware.org";
-const TK_HOME = () => `${TK_URL}/${lang === "en" ? "en" : "vi"}/`;
+const TK_HOME = () => `${TK_URL}/${EXTRA_LANGS[lang] ? lang : lang === "en" ? "en" : "vi"}/`;
 const MI = {
   home: SVGI('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
   dpt: SVGI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>'),
@@ -985,13 +985,12 @@ applySkin();
 
 /* ============ NGÔN NGỮ ============ */
 const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans"};
-let lang = "vi", wantedExtra = "";
+const PAGE_LANG = document.documentElement.dataset.lang || "";   // trang /zh-hant/, /zh-hans/
+let lang = "vi";
 try { lang = localStorage.getItem("dw-lang") || ((navigator.language||"vi").toLowerCase().startsWith("vi") ? "vi" : "en"); } catch(e){}
 // ?lang=vi / ?lang=en (địa chỉ riêng cho từng ngôn ngữ, để máy tìm kiếm thấy cả hai bản)
 try { const q = new URLSearchParams(location.search).get("lang"); if(q && T[q]) lang = q; } catch(e){}
-// Nhớ lựa chọn ngôn ngữ cần tải thêm, trước khi setLang ghi đè bằng ngôn ngữ tạm
-try { const w = new URLSearchParams(location.search).get("lang") || localStorage.getItem("dw-lang"); if(EXTRA_LANGS[w]) wantedExtra = w; } catch(e){}
-if(!T[lang]) lang = "vi";
+if(!T[lang]) lang = PAGE_LANG || EXTRA_LANGS[lang] ? "en" : "vi";
 // Khi bản Windows đã đăng có gõ tiếng Hoa: các câu giới thiệu DhammaKey nêu thêm tiếng Hoa (Beta).
 // Khối giữa hai mốc han được tools/build_dw_pages.mjs và tools/build_search.mjs đọc lại, chỉ giữ một bộ câu.
 /* han:begin */
@@ -1082,20 +1081,22 @@ for (const l of ["vi","en"]) {
   }
 }
 let t = T[lang];
-/* Chữ của ngôn ngữ ngoài vi, en nằm ở assets/i18n/<mã>.json, chỉ tải khi được chọn; khoá còn thiếu thì lấy từ tiếng Anh. */
+/* Chữ tiếng Hoa nằm ở assets/i18n/<mã>.json, chỉ tải ở trang /<mã>/; khoá còn thiếu thì lấy từ tiếng Anh. */
 const mergeText = (base, over) => {
   if(over === undefined) return base;
   if(!base || typeof base !== "object" || Array.isArray(base) || typeof over !== "object") return over;
-  return Object.fromEntries(Object.keys(base).map(k => [k, mergeText(base[k], over[k])]));
+  return Object.fromEntries([...new Set([...Object.keys(base), ...Object.keys(over)])].map(k => [k, mergeText(base[k], over[k])]));
 };
-const loadJson = f => fetch(`/assets/i18n/${f}.json`, {cache: "no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
-async function loadStrings(code){
-  const cfg = await loadJson("languages");
-  if(!cfg.languages.some(x => x.code === code && x.live)) throw new Error("not live: " + code);
-  T[code] = mergeText(T.en, await loadJson(code));
+// Phần "gated" trong tệp chữ chỉ dùng khi bản ứng dụng tương ứng đã đăng (cùng điều kiện với tiếng Việt, tiếng Anh)
+function gatedText(json){
+  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew};
+  return Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
 }
+const homeUrl = () => EXTRA_LANGS[lang] ? `/${lang}/` : lang === "en" ? "/?lang=en" : "/";
 function setLang(l){
-  if(!T[l]){ if(EXTRA_LANGS[l]) loadStrings(l).then(() => setLang(l)).catch(() => {}); return; }
+  // Tiếng Hoa có địa chỉ riêng: đổi sang hay đổi khỏi thì đi tới trang ấy
+  if((EXTRA_LANGS[l] || PAGE_LANG) && l !== PAGE_LANG){ location.href = (EXTRA_LANGS[l] ? `/${l}/` : l === "en" ? "/?lang=en" : "/?lang=vi") + location.hash; return; }
+  if(!T[l]) return;
   lang = l; t = T[l]; document.documentElement.lang = EXTRA_LANGS[l] || l;
   try{ localStorage.setItem("dw-lang", l); }catch(e){}
   document.querySelectorAll(".langs-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
@@ -1229,7 +1230,7 @@ function swSha(rows, id){
 }
 // Logo thật cỡ nhỏ của từng ứng dụng (bản chữ không khẩu hiệu, có bản sáng và tối); tên ứng dụng làm chữ thay thế
 const APPLOGO = {tk:["Tipiṭaka","tipitaka-site-logo","tipitaka-site-logo-dark"], dpt:["DhammaPāṭha","dhammapatha-wordmark-static","dhammapatha-wordmark-dark-static"], sadda:["DhammaSadda","dhammasadda-wordmark-static","dhammasadda-wordmark-dark-static"], dk:["DhammaKey","dhammakey-wordmark","dhammakey-wordmark-dark"], sj:["Sampajañña","sampajanna-wordmark","sampajanna-wordmark-dark"]};
-const appLogo = k => `<img class="alogo only-light" src="assets/${APPLOGO[k][1]}.svg" alt="${APPLOGO[k][0]}"><img class="alogo only-dark" src="assets/${APPLOGO[k][2]}.svg" alt="" aria-hidden="true">`;
+const appLogo = k => `<img class="alogo only-light" src="/assets/${APPLOGO[k][1]}.svg" alt="${APPLOGO[k][0]}"><img class="alogo only-dark" src="/assets/${APPLOGO[k][2]}.svg" alt="" aria-hidden="true">`;
 // Hai thẻ phần mềm (DhammaKey, Sampajañña) dùng cho trang Tải về (#software); trang chủ chỉ có một dòng dẫn.
 function softCards(){
   const p = t.pt;
@@ -1251,7 +1252,7 @@ function softCards(){
         <p>${esc(p.sjD)}</p>
         <div id="sj-rec">${recWrap(sjRecHtml())}</div>
         ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}
-        <p class="plink"><a href="${lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
+        <p class="plink"><a href="${lang !== "vi" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
       </article>` : ""}`;
 }
 function vSoftware(){
@@ -1260,16 +1261,16 @@ function vSoftware(){
     <h1 class="sw-h1">${esc(t.nav.download)}</h1>
     <p class="plead">${esc(p.softLead)}</p>
     ${softCards()}
-    <p class="plink sw-back"><a href="${lang === "en" ? "/?lang=en" : "/"}">‹ ${esc(t.nav.home)}</a></p>
+    <p class="plink sw-back"><a href="${homeUrl()}">‹ ${esc(t.nav.home)}</a></p>
   </section>`;
 }
 function vPortal(){
   const p = t.pt;
-  const sadHref = lang === "en" ? "/en/sadda/" : "/sadda/";
+  const sadHref = lang !== "vi" ? "/en/sadda/" : "/sadda/";
   const vnOnly = lang === "vi";
   return `
   <section class="portal home">
-    <h1 class="dw-lock"><img class="dw-big only-light" src="assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
+    <h1 class="dw-lock"><img class="dw-big only-light" src="/assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="/assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="/assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
     <p class="plead">${esc(p.lead)}</p>
     <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search data-ph-short="${esc(p.searchBtnS)}">${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
 
@@ -1284,7 +1285,7 @@ function vPortal(){
       <section class="card tc" id="s-dpt">
         <h2>${appLogo("dpt")}</h2>
         <p>${esc(p.dptD)}</p>
-        <p class="plink"><a href="/dpt/">${esc(p.readDpt)} ›</a></p>
+        <p class="plink"><a href="${NAV_HREF("dpt")}">${esc(p.readDpt)} ›</a></p>
       </section>
 
       <section class="card tc" id="s-sadda">
@@ -1336,7 +1337,7 @@ function vHome(){
       <p class="meta">${esc(t.heroMeta)}</p>
     </div>
     <div class="demo" aria-label="${esc(t.demoLabel)}">
-      <div class="demo-top"><span>${esc(t.demoLabel)}</span><img src="assets/tray/tray-V.svg" alt=""></div>
+      <div class="demo-top"><span>${esc(t.demoLabel)}</span><img src="/assets/tray/tray-V.svg" alt=""></div>
       <p class="demo-text">${t.demoText}<span class="caret"></span></p>
       <div class="demo-keys"><span>${esc(t.demoKeys)}</span><span><kbd>${lang==="vi"?"Alt phải":"Right Alt"}</kbd>+<kbd>a</kbd> → ā</span><span><kbd>${lang==="vi"?"Alt phải":"Right Alt"}</kbd>+<kbd>m</kbd> → ṃ</span></div>
     </div>
@@ -1345,7 +1346,7 @@ function vHome(){
     <div class="sec-head"><h2>${esc(t.homeProducts)}</h2></div>
     <div class="grid g2">
       <a class="card" href="#dhammakey"><span>${lockup("app-logo")}</span><p>${esc(t.dkShort)}</p><div class="tags">${tag("ok")}</div></a>
-      <a class="card" href="#dhammapatha"><span><img class="only-light app-logo" src="assets/dhammapatha-logo.svg" alt="DhammaPāṭha"><img class="only-dark app-logo" src="assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha"></span><p>${esc(t.dpt.short)}</p><div class="tags">${tag("dev")}</div></a>
+      <a class="card" href="#dhammapatha"><span><img class="only-light app-logo" src="/assets/dhammapatha-logo.svg" alt="DhammaPāṭha"><img class="only-dark app-logo" src="/assets/dhammapatha-logo-dark.svg" alt="DhammaPāṭha"></span><p>${esc(t.dpt.short)}</p><div class="tags">${tag("dev")}</div></a>
     </div>
   </section>
   <section>
@@ -1398,7 +1399,7 @@ function vOverview(){
 
   <section>
     <div class="sec-head"><h2>${esc(t.shotsTitle)}</h2></div>
-    <div class="shots">${SHOT_ORDER.map((f,i) => `<figure class="shot"><img src="assets/screens/${f}.png" alt="${esc(t.shotAlts[i])}" loading="lazy"></figure>`).join("")}</div>
+    <div class="shots">${SHOT_ORDER.map((f,i) => `<figure class="shot"><img src="/assets/screens/${f}.png" alt="${esc(t.shotAlts[i])}" loading="lazy"></figure>`).join("")}</div>
   </section>
   <section>
     <div class="sec-head"><h2>${esc(t.hasNow)}</h2>${tag("ok")}</div>
@@ -1421,7 +1422,7 @@ function vOverview(){
   <section style="padding-top:0">
     <div class="sec-head"><h2>${esc(t.trayTitle)}</h2></div>
     <p class="lead" style="margin:-8px 0 16px">${esc(t.trayText)}</p>
-    <div class="tray">${t.trayItems.map(([f,n,l,on]) => `<figure class="${on?"":"later"} ${f==="V-conflict"?"warn":""}"><img src="assets/tray/tray-${f}.svg" alt=""><span class="nat">${esc(n)}</span><figcaption>${esc(l)}${on?"":`<br><small>${esc(t.soonShort)}</small>`}</figcaption></figure>`).join("")}</div>
+    <div class="tray">${t.trayItems.map(([f,n,l,on]) => `<figure class="${on?"":"later"} ${f==="V-conflict"?"warn":""}"><img src="/assets/tray/tray-${f}.svg" alt=""><span class="nat">${esc(n)}</span><figcaption>${esc(l)}${on?"":`<br><small>${esc(t.soonShort)}</small>`}</figcaption></figure>`).join("")}</div>
   </section>
 
   <section style="padding-top:0">
@@ -1563,7 +1564,7 @@ function vInstall(){
     <p>${esc(t.instWinArm)}</p>
     ${sh("h3","sacWhat",t.instSacT,"smart-app-control")}
     <div class="sac-list">${t.instSac.map((p, k) => `<div class="sac-row${k === 3 ? " care" : ""}"><span class="sac-sym">${MI[["sacWhat","sacCheck","sacOff","sacCare"][k]] || ""}</span><p>${esc(p)}</p></div>`).join("")}</div>
-    <p><a href="${lang === "en" ? "/en" : ""}/install-guide/steps/">${esc(t.instSacStep)} →</a></p>
+    <p><a href="${lang !== "vi" ? "/en" : ""}/install-guide/steps/">${esc(t.instSacStep)} →</a></p>
     <p><a href="#usage-windows">${esc(t.useLink)} →</a></p>
     ${sh("h3","gHash",t.instCheckT)}
     <ol class="steps">
@@ -1751,7 +1752,7 @@ function vStore(){
     </div>` : `<div class="empty">${esc(t.noApp)} <a href="#roadmap">${esc(t.sub["roadmap"])} →</a></div>`}
     <div class="app-row" style="margin-top:14px">
       <div>
-        <span><img class="only-light app-logo" src="assets/dhammapatha-logo-static.svg" alt="DhammaPāṭha"><img class="only-dark app-logo" src="assets/dhammapatha-logo-dark-static.svg" alt="DhammaPāṭha"></span>
+        <span><img class="only-light app-logo" src="/assets/dhammapatha-logo-static.svg" alt="DhammaPāṭha"><img class="only-dark app-logo" src="/assets/dhammapatha-logo-dark-static.svg" alt="DhammaPāṭha"></span>
         <p>${esc(t.dpt.short)}</p>
         <div class="tags">${tag("dev")}${tag("plan", t.dpt.web)}</div>
       </div>
@@ -1777,8 +1778,8 @@ function vAbout(){
         <h1 style="font-size:2rem;margin-bottom:16px">${esc(t.aboutTitle)}</h1>
         <div style="display:flex;flex-direction:column;gap:10px">${t.aboutP.map(p => `<p class="lead" style="color:var(--ink)">${esc(p)}</p>`).join("")}</div>
       </div>
-      <img class="only-light" src="assets/dhammaware-emblem.svg" alt="DhammaWare">
-      <img class="only-dark" src="assets/dhammaware-emblem-dark.svg" alt="DhammaWare">
+      <img class="only-light" src="/assets/dhammaware-emblem.svg" alt="DhammaWare">
+      <img class="only-dark" src="/assets/dhammaware-emblem-dark.svg" alt="DhammaWare">
     </div>
   </section>
   <section style="padding-top:0">
@@ -1864,12 +1865,12 @@ function loadAnalytics(){
 /* ============ ĐIỀU HƯỚNG ============ */
 const ROUTE_OF = {home:"", apps:"apps", download:"software", about:"about", faq:"faq", privacy:"privacy"};
 // Trang tĩnh có đường dẫn thật (tools/build_dw_pages.mjs; Sư duyệt 01/12/2026). Địa chỉ #faq, #about (và tên cũ, xem OLD_HASH) được chuyển sang các trang ấy.
-const PAGE_OF = k => ({faq: lang==="en" ? "/en/faq/" : "/faq/", about: lang==="en" ? "/en/about/" : "/about/"})[k];
+const PAGE_OF = k => ({faq: lang!=="vi" ? "/en/faq/" : "/faq/", about: lang!=="vi" ? "/en/about/" : "/about/"})[k];
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
-const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang === "en" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
+const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? (EXTRA_LANGS[lang] ? "/dpt/?lang=en" : "/dpt/") : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
 // Mục Tipiṭaka mang logo của trang Tipiṭaka, bó lá bối (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho dấu tròn
-const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="assets/tipitaka-site-logo.svg" alt=""><img class="only-dark" src="assets/tipitaka-site-logo-dark.svg" alt=""></span><img class="navtk-m" src="assets/tipitaka-site-mark.svg" alt="">` : MI[k];
+const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="/assets/tipitaka-site-logo.svg" alt=""><img class="only-dark" src="/assets/tipitaka-site-logo-dark.svg" alt=""></span><img class="navtk-m" src="/assets/tipitaka-site-mark.svg" alt="">` : MI[k];
 const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
 // Tên mục cũ (tiếng Việt) → tên mới (Sư duyệt 12/12/2026). Liên kết đã gửi, đã lưu vẫn tới đúng chỗ: đừng xoá.
 const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps", "bao-mat":"privacy", "dieu-khoan":"terms", "gop-y":"feedback",
@@ -1890,7 +1891,7 @@ function render(keepScroll){
   let h = location.hash.replace("#","");
   // Đổi tên cũ sang tên mới ngay trên thanh địa chỉ, giữ ?lang=…
   if(Object.prototype.hasOwnProperty.call(OLD_HASH, h)){ h = OLD_HASH[h]; history.replaceState(null, "", location.pathname + location.search + "#" + h); }
-  if(h === "dhammasadda"){ location.replace(lang === "en" ? "/en/sadda/" : "/sadda/"); return; }
+  if(h === "dhammasadda"){ location.replace(lang !== "vi" ? "/en/sadda/" : "/sadda/"); return; }
   if(h === "about"){ location.replace(PAGE_OF("about")); return; }
   // Trang giới thiệu cũ của DhammaPāṭha chuyển sang câu chuyện khởi nguyên (Sư duyệt 13/12/2026); địa chỉ cũ vẫn mở được.
   if(h === "dhammapatha-about"){ location.replace("/dpt/origins/"); return; }
@@ -1908,7 +1909,7 @@ function render(keepScroll){
   $("#app").innerHTML = fn();
   document.title = TITLES(h);
   // Chân trang dùng chung với các trang con (assets/dw-footer.js): một nguồn chữ và liên kết.
-  $("#foot").innerHTML = window.dwFooter.html("full", lang, true);
+  $("#foot").innerHTML = window.dwFooter.html("full", lang, true, t.footer);
   sadWod(); dptStats();
   const pt = $("#ptabs");
   if(pt) pt.addEventListener("click", e => { const b = e.target.closest("[data-os]"); if(!b) return; storeOS = b.dataset.os; render(true); });
@@ -1945,7 +1946,7 @@ async function sadWod(){
     const b = document.createElement("b"); b.lang = "pi"; b.textContent = w.lemma; c.appendChild(b);
     if(w.ipa){ const i = document.createElement("span"); i.className = "wod-ipa"; i.textContent = w.ipa; c.appendChild(i); }
     const go = document.createElement("span"); go.className = "wod-go"; go.textContent = t.pt.wodGo + " ›"; c.appendChild(go);
-    c.href = (lang === "en" ? "/en/sadda/" : "/sadda/") + w.id + "/";
+    c.href = (lang !== "vi" ? "/en/sadda/" : "/sadda/") + w.id + "/";
     c.hidden = false;
   }catch(e){}
 }
@@ -1973,15 +1974,17 @@ async function dptStats(){
   if(!document.getElementById("hstat")) return;
   try{
     if(!STATS){ const r = await fetch("/dpt/stats.json"); if(!r.ok) return; STATS = await r.json(); }
-    const nf = x => x.toLocaleString(lang === "en" ? "en" : "vi");
+    const nf = x => x.toLocaleString(lang !== "vi" ? "en" : "vi");
     document.querySelectorAll("[data-nk]").forEach(e => { const g = STATS.groups.find(x => x.key === e.dataset.nk); if(g) e.textContent = nf(g.n); });
     const tot = document.getElementById("nk-total"); if(tot) tot.textContent = nf(STATS.total);
     const hs = document.getElementById("hstat"); if(hs) hs.textContent = t.pt.homeStat.replace("{n}", nf(STATS.total));
   }catch(e){}
 }
 window.addEventListener("hashchange", () => render());
-setLang(lang);
-if(wantedExtra){ try{ localStorage.setItem("dw-lang", wantedExtra); }catch(e){} setLang(wantedExtra); }
+if(EXTRA_LANGS[PAGE_LANG]) fetch(`/assets/i18n/${PAGE_LANG}.json`, {cache: "no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => { T[PAGE_LANG] = mergeText(T.en, gatedText(j)); setLang(PAGE_LANG); })
+  .catch(() => location.replace("/?lang=en" + location.hash));
+else setLang(lang);
 loadAnalytics();
 loadDownloads();
 

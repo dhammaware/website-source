@@ -28,10 +28,22 @@ function sameShape(ref, got, where) {
     need.forEach(k => sameShape(ref[k], got[k], `${where}.${k}`));
   } else assert.equal(typeof got, typeof ref, "khác kiểu: " + where);
 }
+// Tệp chưa đủ: khoá nào có thì phải đúng dạng
+function partShape(ref, got, where) {
+  if (Array.isArray(ref)) assert.ok(Array.isArray(got) && got.length === ref.length, "số phần tử lệch: " + where);
+  else if (ref && typeof ref === "object") for (const [k, v] of Object.entries(got)) { assert.ok(k in ref, "khoá lạ: " + where + "." + k); partShape(ref[k], v, `${where}.${k}`); }
+  else assert.equal(typeof got, typeof ref, "khác kiểu: " + where);
+}
 for (const l of config.languages) {
   if (T[l.code]) continue;   // vi, en nằm trong app.js
   const file = `assets/i18n/${l.code}.json`;
   if (!fs.existsSync(new URL("../" + file, import.meta.url))) { assert.ok(!l.live, "ngôn ngữ đã mở mà thiếu tệp chữ: " + l.code); continue; }
-  sameShape(T[config.fallback], JSON.parse(read(file)), l.code);
+  const data = JSON.parse(read(file)), ref = T[config.fallback];
+  const { partial, shell, footer, gated, ...text } = data;
+  assert.ok(shell && shell.title && shell.description && footer, "thiếu shell hoặc footer: " + l.code);
+  if (partial) {
+    assert.ok(!l.live, "ngôn ngữ đã mở thì tệp chữ phải đủ: " + l.code);
+    for (const [k, v] of Object.entries(text)) { assert.ok(k in ref || k === "homeTitle", "khoá lạ: " + k); if (k in ref) partShape(ref[k], v, `${l.code}.${k}`); }
+  } else sameShape(ref, text, l.code);
 }
 console.log("ĐẠT: ngôn ngữ giao diện");

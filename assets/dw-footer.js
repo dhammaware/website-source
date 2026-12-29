@@ -28,16 +28,16 @@
     ];
   }
   /* Liên kết: ở trang chủ (home) mục #hash giữ nguyên trong trang; ở trang con trỏ về trang chủ. */
-  function links(lang, home) {
-    var en = lang === "en", t = TXT[en ? "en" : "vi"], base = home ? "" : (en ? "/?lang=en" : "/");
+  function links(lang, home, text) {
+    var en = lang !== "vi", t = text || TXT[en ? "en" : "vi"], base = home ? "" : (en ? "/?lang=en" : "/");
     return {
       t: t, base: base, en: en,
       about: en ? "/en/about/" : "/about/", faq: en ? "/en/faq/" : "/faq/",
       feedback: base + "#feedback", legal: base + "#privacy", download: base + "#software"
     };
   }
-  function html(kind, lang, home) {
-    var L = links(lang, home), t = L.t;
+  function html(kind, lang, home, text) {
+    var L = links(lang, home, text), t = L.t;
     if (kind === "compact") {
       var parts = [["/", "DhammaWare"], [L.about, t.about], [L.faq, t.faq], [L.legal, t.legal]];
       return '<p class="f-row">' + parts.map(function (p, i) { return (i ? '<span class="sep">•</span>' : "") + '<a href="' + esc(p[0]) + '">' + esc(p[1]) + "</a>"; }).join("") + "</p><p>" + COPY + "</p>";

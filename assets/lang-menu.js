@@ -32,7 +32,7 @@
     function fill() {
       list.textContent = "";
       config.languages.forEach(function (lang) {
-        if (!lang.live) return;
+        if (!lang.live && root.lang.toLowerCase() !== lang.hreflang.toLowerCase()) return;   // đang đứng ở trang ấy thì vẫn hiện
         var from = entry(lang), app = window.dwSetLang;   // trang chủ đổi chữ tại chỗ, trang tĩnh đi theo liên kết
         if (!from && !app) return;
         var href = from && from.getAttribute("href"), on = root.lang.toLowerCase() === lang.hreflang.toLowerCase();

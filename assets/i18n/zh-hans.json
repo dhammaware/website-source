@@ -1,0 +1,80 @@
+{
+ "partial": true,
+ "shell": {
+  "title": "DhammaWare – 巴利圣典与词汇",
+  "description": "DhammaWare 汇集一些小型应用程序，协助学习巴利语、查找词汇、阅读佛教经典。",
+  "noscript": "首页需要 JavaScript 才能完整显示。"
+ },
+ "footer": {
+  "tag": "为学习巴利语与经典者所做的简朴小工具。",
+  "about": "关于",
+  "faq": "常见问题",
+  "feedback": "意见回馈",
+  "legal": "隐私与版权",
+  "download": "下载",
+  "nav": "页脚"
+ },
+ "skipT": "跳到主要内容",
+ "skinT": "外观",
+ "skinInfo": "选择页面颜色。「自动」依设备设置；OLED 为纯黑，适合 OLED 屏幕；暮色是柔和的靛蓝。所做选择只保存在您的浏览器中。",
+ "skinInfoL": "关于这些外观",
+ "skins": {
+  "auto": "自动（依设备）",
+  "light": "浅色",
+  "dark": "深色",
+  "oled": "OLED",
+  "dusk": "暮色",
+  "mangosteen": "山竹紫",
+  "classic": "古典"
+ },
+ "nav": {
+  "home": "首页",
+  "apps": "应用程序",
+  "download": "下载",
+  "about": "关于",
+  "faq": "常见问题",
+  "privacy": "隐私与版权"
+ },
+ "navSearch": "搜索",
+ "st": {
+  "ok": "已提供",
+  "dev": "开发中",
+  "plan": "规划中",
+  "done": "已完成",
+  "doing": "进行中",
+  "soon": "即将推出",
+  "current": "目前版本",
+  "next": "下一步"
+ },
+ "homeTitle": "DhammaWare – 巴利圣典与词汇",
+ "pt": {
+  "lead": "为学习巴利语与佛教经典者所做的小型应用程序。每一段文本都注明出处。",
+  "searchBtn": "搜索经文与词条，可不输入附加符号",
+  "searchBtnS": "经文、巴利词…",
+  "tkT": "上座部巴利三藏",
+  "tkS": "",
+  "tkD": "保存并阅读斯里兰卡、缅甸等上座部传统巴利三藏的地方，并附越南语译本。",
+  "tkGo": "打开三藏文库",
+  "dptD": "尼柯耶诸经与释明珠长老的越南语译本，与巴利原文并排对照。",
+  "readDpt": "阅读经文",
+  "saddaD": "每日一个巴利词。",
+  "saddaAll": "全部词条",
+  "wodToday": "今日词是",
+  "wodLatest": "最新词条是",
+  "wodGo": "查看词义与经句",
+  "readT": "字级与字体",
+  "sizeT": "字级",
+  "sizes": [
+   "小",
+   "中",
+   "大",
+   "特大"
+  ],
+  "fontT": "字体",
+  "fonts": {
+   "serif": "衬线体（报刊风格）",
+   "sans": "无衬线体 · Inter",
+   "system": "系统字体"
+  }
+ }
+}
