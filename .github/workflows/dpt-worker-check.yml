@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Kiểm Worker dpt-api (đơn vị và cả luồng): chỉ chạy khi đụng Worker hoặc tệp Worker dùng chung.
+name: dpt-worker-check
+on:
+  pull_request:
+    paths: ["workers/dpt-api/**", "tools/dpt_tasks.py", "assets/dpt-word.js", ".github/workflows/dpt-worker-check.yml"]
+  push:
+    branches: [main]
+    paths: ["workers/dpt-api/**", "tools/dpt_tasks.py", "assets/dpt-word.js", ".github/workflows/dpt-worker-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dpt-worker-check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài gói
+        run: npm ci --no-audit --no-fund
+        working-directory: workers/dpt-api
+      - name: Kiểm thử đơn vị và cả luồng (A, D)
+        run: npm test && bash test/run-local.sh A && bash test/run-local.sh D
+        working-directory: workers/dpt-api

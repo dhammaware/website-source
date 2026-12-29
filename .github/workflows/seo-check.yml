@@ -3,13 +3,19 @@
 # DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
 # Kiểm SEO tĩnh, không chạy JavaScript (Sư giao TK2 22/12/2026): title, description, canonical, một h1, sitemap.xml khớp trang thật.
 # Chỉ đọc và báo, không sửa tệp, không commit.
+# Đây là bộ kiểm NHANH cho mọi PR sửa giao diện, CSS, JS, chuỗi dịch, chuyển hướng (Sư chốt 29/12/2026).
+# Bộ kiểm nặng nằm ở dpt-tools-check.yml, dpt-worker-check.yml, sadda-validate.yml và chỉ chạy khi đụng phần ấy.
 name: seo-check
 on:
   pull_request:
-    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", "app.js", "assets/i18n/**", "tools/test-languages.mjs", "tools/build_search.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
+    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", "app.js", "config.js", "assets/**", "_redirects", "_headers", "tools/test-redirects.mjs", "tools/test-headers-csp.mjs", "tools/build_zh_home.mjs", "tools/test-languages.mjs", "tools/build_search.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
   workflow_dispatch:
 permissions:
   contents: read
+# Đẩy thêm vào cùng PR thì dừng lượt cũ
+concurrency:
+  group: seo-check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   seo:
     runs-on: ubuntu-latest
@@ -20,6 +26,8 @@ jobs:
           node-version: "20"
       - name: Kiểm bảng ngôn ngữ giao diện
         run: node tools/test-languages.mjs && node tools/build_zh_home.mjs --check
+      - name: Kiểm chuyển hướng và CSP
+        run: node tools/test-redirects.mjs && node tools/test-headers-csp.mjs
       - name: Kiểm SEO tĩnh
         run: node tools/test-seo-static.mjs
       # Chạy thử bộ dựng chỉ mục tìm kiếm: PR #287 (24/12/2026) đổi app.js làm bước này hỏng sau khi gộp, kéo sadda-daily hỏng theo
