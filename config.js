@@ -47,11 +47,11 @@ window.SITE = {
 
   // Bản DhammaKey hiện tại cho Windows
   dhammakey: {
-    version: "0.4.1.23",
-    released: "2026-12-25",             // ví dụ "2026-11-15"
-    file: "DhammaKey-0.4.1.23-win-x64.msi",   // từ 0.4.0 bản .exe Setup sẽ thay (xem doc)
-    size: "10,8 MB",
-    sha256: "95b9cce1a573a3aba070c6dc48cfbf7818157beaac9c51fb83b04e3f6714d9f6",  // mã SHA-256 của tệp cài
+    version: "0.4.1.24",
+    released: "2026-12-29",             // ví dụ "2026-11-15"
+    file: "DhammaKey-0.4.1.24-win-x64.msi",   // từ 0.4.0 bản .exe Setup sẽ thay (xem doc)
+    size: "11,6 MB",
+    sha256: "71d721c5fa5d41fd5ebe2fce43fa64b06666695b149fee2bd56cb4aff47a2c0c",  // mã SHA-256 của tệp cài
     published: true,                    // đặt true khi tệp đã nằm ở download/dhammakey/<phiên bản>/<tên tệp>
     url: ""                             // chỉ điền khi muốn dùng một đường dẫn khác hẳn
   },
@@ -85,19 +85,19 @@ window.SITE = {
   // Do tools/release/publish_website.py (kho dhammakey) ghi cùng lúc với latest.json, đừng sửa tay.
   dhammakeyBuilds: {
     "dhammakey": {
-      "version": "0.4.1.23",
-      "released": "2026-12-25",
-      "file": "DhammaKey-0.4.1.23-win-x64.msi",
-      "size": "10,8 MB",
-      "sha256": "95b9cce1a573a3aba070c6dc48cfbf7818157beaac9c51fb83b04e3f6714d9f6",
+      "version": "0.4.1.24",
+      "released": "2026-12-29",
+      "file": "DhammaKey-0.4.1.24-win-x64.msi",
+      "size": "11,6 MB",
+      "sha256": "71d721c5fa5d41fd5ebe2fce43fa64b06666695b149fee2bd56cb4aff47a2c0c",
       "beta": false
     },
     "dhammakey-win-arm64": {
-      "version": "0.4.1.23",
-      "released": "2026-12-25",
-      "file": "DhammaKey-0.4.1.23-win-arm64.msi",
-      "size": "11,3 MB",
-      "sha256": "f5b98a2d19780c8341cf77a7068a0aec3ebfd32ea377321368b2a674795990e0",
+      "version": "0.4.1.24",
+      "released": "2026-12-29",
+      "file": "DhammaKey-0.4.1.24-win-arm64.msi",
+      "size": "12,6 MB",
+      "sha256": "79a3448bce386ebe8f57877850d1501e477ea40b4f60d4024ebccec53ee9f58a",
       "beta": true
     },
     "dhammakey-mac-x64": {
@@ -117,11 +117,11 @@ window.SITE = {
       "beta": true
     },
     "dhammakey-linux-x64": {
-      "version": "0.4.0.9",
-      "released": "2026-12-25",
-      "file": "DhammaKey-0.4.0.9-linux-x64.tar.gz",
-      "size": "0,4 MB",
-      "sha256": "c8aa824d91966dbe48909382d5ef9e3d8c6bcc66056788bd9582d89ba9908d0a",
+      "version": "0.4.0.10",
+      "released": "2026-12-29",
+      "file": "DhammaKey-0.4.0.10-linux-x64.tar.gz",
+      "size": "1,1 MB",
+      "sha256": "2a34e32ee2e3d3effc437cc5de49082054be1496bd57a90e0f1428ed8ff02a96",
       "beta": true
     }
   },
@@ -130,37 +130,47 @@ window.SITE = {
   dhammakeyPrevious: {
     "dhammakey": [
       {
+        "version": "0.4.1.23",
+        "released": "2026-12-25",
+        "file": "DhammaKey-0.4.1.23-win-x64.msi",
+        "size": "10,8 MB",
+        "sha256": "95b9cce1a573a3aba070c6dc48cfbf7818157beaac9c51fb83b04e3f6714d9f6",
+        "beta": false
+      },
+      {
         "version": "0.4.1.22",
         "file": "DhammaKey-0.4.1.22-win-x64.msi",
         "size": "10,8 MB",
         "sha256": "756354413610c88eed25b545e59133648ed6dba5f3f51a1d92165eaadf4ca625",
         "beta": false
-      },
-      {
-        "version": "0.4.1.8",
-        "file": "DhammaKey-0.4.1.8-win-x64.msi",
-        "size": "9,7 MB",
-        "sha256": "784f7e267070309dff0a3b28006b65be593c5f1e70ccb9a78d1857f7e0e964f4",
-        "beta": false
       }
     ],
     "dhammakey-win-arm64": [
+      {
+        "version": "0.4.1.23",
+        "released": "2026-12-25",
+        "file": "DhammaKey-0.4.1.23-win-arm64.msi",
+        "size": "11,3 MB",
+        "sha256": "f5b98a2d19780c8341cf77a7068a0aec3ebfd32ea377321368b2a674795990e0",
+        "beta": true
+      },
       {
         "version": "0.4.1.22",
         "file": "DhammaKey-0.4.1.22-win-arm64.msi",
         "size": "11,4 MB",
         "sha256": "a9b1a81ed517de0317ef4d4dc25dd26ce8601d34a87c3a456077087c7a568134",
         "beta": true
-      },
-      {
-        "version": "0.4.1.8",
-        "file": "DhammaKey-0.4.1.8-win-arm64.msi",
-        "size": "10,0 MB",
-        "sha256": "d0311c194bcbde43bb4d6eea97c6fcfaa7d3d1f3fe0b26e32b84ca4cc4626e71",
-        "beta": true
       }
     ],
     "dhammakey-linux-x64": [
+      {
+        "version": "0.4.0.9",
+        "released": "2026-12-25",
+        "file": "DhammaKey-0.4.0.9-linux-x64.tar.gz",
+        "size": "0,4 MB",
+        "sha256": "c8aa824d91966dbe48909382d5ef9e3d8c6bcc66056788bd9582d89ba9908d0a",
+        "beta": true
+      },
       {
         "version": "0.4.0",
         "file": "DhammaKey-0.4.0-linux-x64.tar.gz",
