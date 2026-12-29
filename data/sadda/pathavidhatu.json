@@ -1,0 +1,172 @@
+{
+  "id": "pathavidhatu",
+  "lemma": "pathavīdhātu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-17",
+  "ipa": "/pət̪ʰəʋiːd̪ʰɑːt̪u/",
+  "hint_vi": "",
+  "syllables": "pa·tha·vī·dhā·tu",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "địa giới; yếu tố đất, thể rắn.",
+      "en": "solid state; earth element",
+      "src": "dpd",
+      "tag": "pathavīdhātu 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "yếu tố giãn rộng, đặc tính cứng (Thắng pháp).",
+      "en": "element of extension (Abhidhamma)",
+      "src": "dpd",
+      "tag": "pathavīdhātu 3",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: pathavī (đất) + dhātu (giới).",
+    "en": "DPD: pathavī (earth) + dhātu (element)."
+  },
+  "related": [
+    {
+      "pali": "dhātu",
+      "vi": "giới",
+      "en": "element"
+    },
+    {
+      "pali": "mahābhūta",
+      "vi": "đại",
+      "en": "great element"
+    },
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "form"
+    },
+    {
+      "pali": "āpodhātu",
+      "vi": "thuỷ giới",
+      "en": "water element"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Katamā cāvuso, pathavīdhātu?",
+      "vi": "Này hiền giả, thế nào là địa giới?",
+      "ref_vi": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral: MN 28), bản VRI/CST4; trang PTS: tập 1, tr. 185",
+      "ref_en": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral MN 28), VRI/CST4 edition; PTS page: vol. 1, p. 185",
+      "en": "And what is the earth element?",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Tattha kakkhaḷattalakkhaṇā pathavīdhātu, patiṭṭhānarasā, sampaṭicchanapaccupaṭṭhānā.",
+      "vi": "Trong đó, địa giới có đặc tính là cứng, phận sự là làm chỗ nương, biểu hiện là đón nhận.",
+      "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, bản VRI/CST4; trang PTS: tr. 332",
+      "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, VRI/CST4 edition; PTS page: p. 332",
+      "en": "Therein the earth element has hardness as its characteristic, being a foundation as its function, and receiving as its manifestation.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -u, biến cách như “vāyodhātu” (DPD).",
+        "Kinh chia địa giới làm hai: trong thân (ajjhattikā) và ngoài thân (bāhirā)."
+      ],
+      "en": [
+        "Feminine noun, -u stem, declined like “vāyodhātu” (DPD).",
+        "The sutta divides it into internal (ajjhattikā) and external (bāhirā)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vāyodhātu”",
+        "en": "Feminine, declined like “vāyodhātu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "pathavīdhātu",
+            "pathavīdhātuyo, pathavīdhātū",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "pathavīdhātuṃ",
+            "pathavīdhātuyo, pathavīdhātū",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "pathavīdhātuyā",
+            "pathavīdhātūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "pathavīdhātuyā",
+            "pathavīdhātūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "pathavīdhātuto, pathavīdhātuyā",
+            "pathavīdhātūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "pathavīdhātuyā",
+            "pathavīdhātūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "pathavīdhātuyaṃ, pathavīdhātuyā",
+            "pathavīdhātusu, pathavīdhātūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "pathavīdhātu",
+            "pathavīdhātuyo, pathavīdhātū",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "pathavīdhātu: Chủ cách, số ít, giống cái; “katamā” (cái nào) đi theo.",
+        "en": "pathavīdhātu: nominative singular feminine, with “katamā” (which)."
+      },
+      {
+        "vi": "Ba chữ ghép theo khuôn lakkhaṇa (đặc tính), rasa (phận sự), paccupaṭṭhāna (biểu hiện), đều đi theo “pathavīdhātu”.",
+        "en": "Three compounds following the scheme of characteristic, function and manifestation, all agreeing with “pathavīdhātu”."
+      }
+    ]
+  }
+}

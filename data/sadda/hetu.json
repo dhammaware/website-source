@@ -1,0 +1,172 @@
+{
+  "id": "hetu",
+  "lemma": "hetu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-27",
+  "ipa": "/ɦeːt̪u/",
+  "hint_vi": "",
+  "syllables": "he·tu",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "nhân; lý do; điều kiện.",
+      "en": "reason; cause; condition",
+      "src": "dpd",
+      "tag": "hetu 2",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "vì; do (dùng như trạng từ).",
+      "en": "because (of); due (to)",
+      "src": "dpd",
+      "tag": "hetu 3",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √hi (thúc đẩy) + tu.",
+    "en": "DPD: √hi (to impel) + tu."
+  },
+  "related": [
+    {
+      "pali": "paccaya",
+      "vi": "duyên",
+      "en": "condition"
+    },
+    {
+      "pali": "phala",
+      "vi": "quả",
+      "en": "fruit"
+    },
+    {
+      "pali": "nidāna",
+      "vi": "duyên do",
+      "en": "source"
+    },
+    {
+      "pali": "paṭiccasamuppāda",
+      "vi": "duyên khởi",
+      "en": "dependent origination"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Hetuṃ paṭicca sambhūtaṃ, hetubhaṅgā nirujjhati.",
+      "vi": "Do duyên nhân mà được sinh ra, nhân tan rã thì diệt.",
+      "ref_vi": "Saṃyuttanikāya, Bhikkhunīsaṃyutta, Selāsutta (SN 5.9) (SuttaCentral: SN 5.9), bản VRI/CST4; trang PTS: tập 1, tr. 134",
+      "ref_en": "Saṃyuttanikāya, Bhikkhunīsaṃyutta, Selāsutta (SN 5.9) (SuttaCentral SN 5.9), VRI/CST4 edition; PTS page: vol. 1, p. 134",
+      "en": "It comes to be because of a cause, and ceases when the cause breaks up.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Hetūtiādīni sabbānipi kāraṇavevacanāni eva.",
+      "vi": "Các chữ “hetu” v.v. tất cả đều là từ đồng nghĩa của “kāraṇa” (nguyên nhân).",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Paṭiccasamuppādavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 498",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Paṭiccasamuppādavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 498",
+      "en": "The words “hetu” and so on are all just synonyms for “kāraṇa” (cause).",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -u, biến cách như “hetu” (DPD).",
+        "Chú giải coi hetu gần nghĩa với paccaya; trong Thắng Pháp, hetu còn chỉ sáu nhân (ba thiện, ba bất thiện)."
+      ],
+      "en": [
+        "Masculine noun, -u stem, declined like “hetu” (DPD).",
+        "The commentaries treat hetu as close to paccaya; in the Abhidhamma it also names the six roots."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “hetu”",
+        "en": "Masculine, declined like “hetu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "hetu",
+            "hetavo, hetū",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "hetunaṃ, hetuṃ",
+            "hetavo, hetū",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "hetunā",
+            "hetubhi, hetuhi, hetūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "hetuno, hetussa",
+            "hetunaṃ, hetūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "hetuto, hetunā, hetumhā, hetusmā",
+            "hetubhi, hetūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "hetuno, hetussa",
+            "hetunaṃ, hetūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "hetumhi, hetusmiṃ",
+            "hetusu, hetūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "hetu",
+            "hetave, hetavo, hetū",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "hetuṃ: Đối cách, đi với “paṭicca”; hetubhaṅgā: Xuất xứ cách, “do nhân tan rã”.",
+        "en": "hetuṃ: accusative with “paṭicca”; hetubhaṅgā: ablative, “by the breaking of the cause”."
+      },
+      {
+        "vi": "kāraṇavevacanāni: kāraṇa + vevacana (từ đồng nghĩa), Chủ cách số nhiều.",
+        "en": "kāraṇavevacanāni: kāraṇa + vevacana (synonym), nominative plural."
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "sakkaya",
+  "lemma": "sakkāya",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-09",
+  "ipa": "/s̪əkkɑːjə/",
+  "hint_vi": "",
+  "syllables": "sak·kā·ya",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "tự thân; năm uẩn bị chấp là “mình”.",
+      "en": "sense of self; individual identity; personal existence",
+      "src": "dpd",
+      "tag": "sakkāya",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: sat (đang có) + kāya (nhóm, thân); nghĩa đen “nhóm đang hiện hữu”.",
+    "en": "DPD: sat (existing) + kāya (group, body); literally “existing body”."
+  },
+  "related": [
+    {
+      "pali": "khandha",
+      "vi": "uẩn",
+      "en": "aggregate"
+    },
+    {
+      "pali": "sakkāyadiṭṭhi",
+      "vi": "thân kiến",
+      "en": "identity view"
+    },
+    {
+      "pali": "upādāna",
+      "vi": "thủ",
+      "en": "grasping"
+    },
+    {
+      "pali": "attā",
+      "vi": "tự ngã",
+      "en": "self"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Ime kho, āvuso visākha, pañcupādānakkhandhā sakkāyo vutto bhagavatā",
+      "vi": "Này hiền giả Visākha, năm thủ uẩn này được Thế Tôn gọi là tự thân.",
+      "ref_vi": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral: MN 44), bản VRI/CST4; trang PTS: tập 1, tr. 299",
+      "ref_en": "Majjhimanikāya, Cūḷavedallasutta (MN 44) (SuttaCentral MN 44), VRI/CST4 edition; PTS page: vol. 1, p. 299",
+      "en": "The Buddha said that these five grasping aggregates are substantial reality.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Sakkāyoti pañcupādānakkhandhā.",
+      "vi": "“Tự thân” là năm thủ uẩn.",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Tikavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 991",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Tikavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 991",
+      "en": "“Identity” means the five grasping aggregates.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Kiến chấp về sakkāya (sakkāyadiṭṭhi) là kiết sử đầu tiên được đoạn khi vào dòng."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "The view about it (sakkāyadiṭṭhi) is the first fetter abandoned at stream entry."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "sakkāyo",
+            "sakkāyā, sakkāyāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "sakkāyaṃ",
+            "sakkāye",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "sakkāyā, sakkāyena",
+            "sakkāyebhi, sakkāyehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "sakkāyassa, sakkāyāya",
+            "sakkāyānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "sakkāyato, sakkāyamhā, sakkāyasmā, sakkāyā",
+            "sakkāyato, sakkāyebhi, sakkāyehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "sakkāyassa",
+            "sakkāyāna, sakkāyānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "sakkāyamhi, sakkāyasmiṃ, sakkāye",
+            "sakkāyesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "sakkāya, sakkāyā",
+            "sakkāyā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "sakkāyo: Chủ cách, số ít; vutto: “được gọi”; bhagavatā: Sử dụng cách, “bởi Thế Tôn”.",
+        "en": "sakkāyo: nominative singular; vutto: “called”; bhagavatā: instrumental, “by the Blessed One”."
+      },
+      {
+        "vi": "pañcupādānakkhandhā: pañca + upādāna + khandha.",
+        "en": "pañcupādānakkhandhā: pañca + upādāna + khandha."
+      }
+    ]
+  }
+}

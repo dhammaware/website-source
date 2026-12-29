@@ -1,0 +1,165 @@
+{
+  "id": "ghana",
+  "lemma": "ghāna",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-07",
+  "ipa": "/gʰɑːn̪ə/",
+  "hint_vi": "",
+  "syllables": "ghā·na",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "mũi; khả năng ngửi (tỷ căn).",
+      "en": "nose",
+      "src": "dpd",
+      "tag": "ghāna",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √ghā (ngửi) + ana.",
+    "en": "DPD: √ghā (to smell) + ana."
+  },
+  "related": [
+    {
+      "pali": "gandha",
+      "vi": "mùi",
+      "en": "smell"
+    },
+    {
+      "pali": "cakkhu",
+      "vi": "mắt",
+      "en": "eye"
+    },
+    {
+      "pali": "jivhā",
+      "vi": "lưỡi",
+      "en": "tongue"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "ghānañcāvuso, paṭicca gandhe ca uppajjati ghānaviññāṇaṃ",
+      "vi": "Này hiền giả, do duyên mũi và các mùi mà tỷ thức sinh khởi.",
+      "ref_vi": "Majjhimanikāya, Madhupiṇḍikasutta (MN 18) (SuttaCentral: MN 18), bản VRI/CST4; trang PTS: tập 1, tr. 112",
+      "ref_en": "Majjhimanikāya, Madhupiṇḍikasutta (MN 18) (SuttaCentral MN 18), VRI/CST4 edition; PTS page: vol. 1, p. 112",
+      "en": "Nose consciousness arises dependent on the nose and smells. …",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Ghāyatīti ghānaṃ.",
+      "vi": "Nó ngửi, nên gọi là mũi.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It smells, therefore it is the nose.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Trong sáu nội xứ, ghāna đứng thứ ba, cặp với ngoại xứ gandha (mùi)."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "Among the six internal bases ghāna is third, paired with the external base gandha (smell)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "ghānaṃ",
+            "ghānā, ghānāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "ghānaṃ",
+            "ghānāni, ghāne",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "ghānā, ghānena",
+            "ghānebhi, ghānehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "ghānassa, ghānāya",
+            "ghānānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "ghānato, ghānamhā, ghānasmā, ghānā",
+            "ghānebhi, ghānehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "ghānassa",
+            "ghānāna, ghānānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "ghānamhi, ghānasmiṃ, ghāne",
+            "ghānesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "ghāna, ghānaṃ, ghānā",
+            "ghānā, ghānāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "ghānañcāvuso = ghānaṃ + ca + āvuso: ghānaṃ ở Đối cách, đi với “paṭicca”.",
+        "en": "ghānañcāvuso = ghānaṃ + ca + āvuso: ghānaṃ is accusative, governed by “paṭicca”."
+      },
+      {
+        "vi": "ghāyatīti = ghāyati + iti: giải danh từ bằng động từ “ghāyati” (ngửi).",
+        "en": "ghāyatīti = ghāyati + iti: the noun is explained by the verb “ghāyati” (smells)."
+      }
+    ]
+  }
+}

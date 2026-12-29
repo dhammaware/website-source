@@ -1,0 +1,165 @@
+{
+  "id": "photthabba",
+  "lemma": "phoṭṭhabba",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-14",
+  "ipa": "/pʰoʈʈʰəbbə/",
+  "hint_vi": "",
+  "syllables": "phoṭ·ṭhab·ba",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "sự xúc chạm; vật được thân chạm biết (xúc trần).",
+      "en": "touch; tactile sensation",
+      "src": "dpd",
+      "tag": "phoṭṭhabba 1",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √phus (chạm) + tabba; nghĩa đen “cái đáng được chạm”.",
+    "en": "DPD: √phus (to touch) + tabba; literally “to be touched”."
+  },
+  "related": [
+    {
+      "pali": "kāya",
+      "vi": "thân",
+      "en": "body"
+    },
+    {
+      "pali": "phassa",
+      "vi": "xúc",
+      "en": "contact"
+    },
+    {
+      "pali": "mahābhūta",
+      "vi": "bốn đại",
+      "en": "great elements"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Cha bāhirāni āyatanāni – rūpāyatanaṃ, saddāyatanaṃ, gandhāyatanaṃ, rasāyatanaṃ, phoṭṭhabbāyatanaṃ, dhammāyatanaṃ.",
+      "vi": "Sáu ngoại xứ: sắc xứ, thanh xứ, hương xứ, vị xứ, xúc xứ, pháp xứ.",
+      "ref_vi": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral: DN 33), bản VRI/CST4; trang PTS: tập 3, tr. 243",
+      "ref_en": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral DN 33), VRI/CST4 edition; PTS page: vol. 3, p. 243",
+      "en": "Six exterior sense fields: sights, sounds, smells, tastes, touches, and ideas.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Phusitabbanti phoṭṭhabbaṃ.",
+      "vi": "Cái đáng được chạm, nên gọi là vật xúc chạm.",
+      "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, bản VRI/CST4; trang PTS: tr. 332",
+      "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, VRI/CST4 edition; PTS page: p. 332",
+      "en": "It is to be touched, therefore it is the tangible.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Cần phân biệt phoṭṭhabba (đối tượng được chạm) với phassa (xúc, sự gặp nhau của căn, cảnh và thức)."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "Distinguish phoṭṭhabba (the thing touched) from phassa (contact, the meeting of base, object and consciousness)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "phoṭṭhabbaṃ",
+            "phoṭṭhabbā, phoṭṭhabbāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "phoṭṭhabbaṃ",
+            "phoṭṭhabbāni, phoṭṭhabbe",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "phoṭṭhabbā, phoṭṭhabbena",
+            "phoṭṭhabbebhi, phoṭṭhabbehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "phoṭṭhabbassa, phoṭṭhabbāya",
+            "phoṭṭhabbānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "phoṭṭhabbato, phoṭṭhabbamhā, phoṭṭhabbasmā, phoṭṭhabbā",
+            "phoṭṭhabbebhi, phoṭṭhabbehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "phoṭṭhabbassa",
+            "phoṭṭhabbāna, phoṭṭhabbānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "phoṭṭhabbamhi, phoṭṭhabbasmiṃ, phoṭṭhabbe",
+            "phoṭṭhabbesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "phoṭṭhabba, phoṭṭhabbaṃ, phoṭṭhabbā",
+            "phoṭṭhabbā, phoṭṭhabbāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "phoṭṭhabbāyatanaṃ: phoṭṭhabba + āyatana, “xúc xứ”, Chủ cách số ít.",
+        "en": "phoṭṭhabbāyatanaṃ: phoṭṭhabba + āyatana, “the touch base”, nominative singular."
+      },
+      {
+        "vi": "phusitabba: động tính từ tương lai bị động của “phusati” (chạm).",
+        "en": "phusitabba: gerundive of “phusati” (touches)."
+      }
+    ]
+  }
+}

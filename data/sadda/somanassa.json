@@ -1,0 +1,165 @@
+{
+  "id": "somanassa",
+  "lemma": "somanassa",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-03",
+  "ipa": "/s̪oːmən̪əs̪s̪ə/",
+  "hint_vi": "",
+  "syllables": "so·ma·nas·sa",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "hỷ; sự vui trong tâm; tâm trạng vui.",
+      "en": "(mental) pleasure; gladness; joy",
+      "src": "dpd",
+      "tag": "somanassa",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: su (tốt) + √man + as + ya; nghĩa đen “trạng thái tâm tốt”.",
+    "en": "DPD: su (good) + √man + as + ya; literally “good mind state”."
+  },
+  "related": [
+    {
+      "pali": "domanassa",
+      "vi": "ưu",
+      "en": "distress"
+    },
+    {
+      "pali": "vedanā",
+      "vi": "thọ",
+      "en": "feeling"
+    },
+    {
+      "pali": "sukha",
+      "vi": "lạc",
+      "en": "pleasure"
+    },
+    {
+      "pali": "pīti",
+      "vi": "hỷ",
+      "en": "rapture"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Yaṃ kho, bhikkhave, cetasikaṃ sukhaṃ, cetasikaṃ sātaṃ, manosamphassajaṃ sukhaṃ sātaṃ vedayitaṃ – idaṃ vuccati, bhikkhave, somanassindriyaṃ.",
+      "vi": "Cái lạc thuộc tâm, sự khoan khoái thuộc tâm, cảm thọ lạc, khoan khoái sinh từ ý xúc, này các tỳ khưu, đó gọi là hỷ quyền.",
+      "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta, Paṭhamavibhaṅgasutta (SN 48.38) (SuttaCentral: SN 48.38), bản VRI/CST4; trang PTS: tập 5, tr. 209",
+      "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta, Paṭhamavibhaṅgasutta (SN 48.38) (SuttaCentral SN 48.38), VRI/CST4 edition; PTS page: vol. 5, p. 209",
+      "en": "Mental enjoyment, mental pleasure, the enjoyable, pleasant feeling that’s born from mind contact. This is called the faculty of happiness.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Sumanassa bhāvo somanassaṃ, cetasikasukhassetaṃ adhivacanaṃ.",
+      "vi": "Trạng thái của người có tâm vui là hỷ; đây là tên của lạc thuộc tâm.",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Paribbājakakathāvaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 53",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Paribbājakakathāvaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 53",
+      "en": "The state of one with a glad mind is joy; this is a name for mental pleasure.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Chỉ cảm thọ vui của tâm; vui của thân gọi là sukha."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "It names mental pleasure only; bodily pleasure is sukha."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "somanassaṃ",
+            "somanassā, somanassāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "somanassaṃ",
+            "somanassāni, somanasse",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "somanassā, somanassena",
+            "somanassebhi, somanassehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "somanassassa, somanassāya",
+            "somanassānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "somanassato, somanassamhā, somanassasmā, somanassā",
+            "somanassebhi, somanassehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "somanassassa",
+            "somanassāna, somanassānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "somanassamhi, somanassasmiṃ, somanasse",
+            "somanassesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "somanassa, somanassaṃ, somanassā",
+            "somanassā, somanassāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "somanassindriyaṃ: somanassa + indriya, “hỷ quyền”.",
+        "en": "somanassindriyaṃ: somanassa + indriya, “the faculty of joy”."
+      },
+      {
+        "vi": "sumanassa: Sở hữu cách, “của người có tâm vui”.",
+        "en": "sumanassa: genitive, “of one with a glad mind”."
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "mamankara",
+  "lemma": "mamaṅkāra",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-07",
+  "ipa": "/məməŋkɑːɾə/",
+  "hint_vi": "",
+  "syllables": "ma·maṅ·kā·ra",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "sự tạo tác “của tôi”; tính chiếm hữu.",
+      "en": "my-making; possessiveness",
+      "src": "dpd",
+      "tag": "mamaṅkāra",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: mamaṃ (của tôi) + kāra (sự làm).",
+    "en": "DPD: mamaṃ (of me) + kāra (making)."
+  },
+  "related": [
+    {
+      "pali": "ahaṅkāra",
+      "vi": "sự tạo tác “tôi”",
+      "en": "I-making"
+    },
+    {
+      "pali": "māna",
+      "vi": "mạn",
+      "en": "conceit"
+    },
+    {
+      "pali": "taṇhā",
+      "vi": "ái",
+      "en": "craving"
+    },
+    {
+      "pali": "attā",
+      "vi": "tự ngã",
+      "en": "self"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "ahaṅkārā ca me uparujjhissanti, mamaṅkārā ca me uparujjhissanti",
+      "vi": "Ngã kiến của ta sẽ được chấm dứt, ngã sở kiến của ta sẽ được chấm dứt.",
+      "ref_vi": "Aṅguttaranikāya, Chakkanipāta, Atammayasutta (AN 6.104) (SuttaCentral: AN 6.104), bản VRI/CST4; trang PTS: tập 3, tr. 444",
+      "ref_en": "Aṅguttaranikāya, Chakkanipāta, Atammayasutta (AN 6.104) (SuttaCentral AN 6.104), VRI/CST4 edition; PTS page: vol. 3, p. 444",
+      "en": "‘My I-making will stop.’ ‘My mine-making will stop.’",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Ahaṅkāramamaṅkāramānānusayāti ahaṃkāradiṭṭhi ca mamaṃkārataṇhā ca mānānusayā ca.",
+      "vi": "“Ngã kiến, ngã sở kiến, mạn tuỳ miên” là: kiến chấp “tôi”, ái chấp “của tôi”, và mạn tuỳ miên.",
+      "ref_vi": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Anusayasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 215",
+      "ref_en": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Anusayasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 215",
+      "en": "This means: the view that makes “I”, the craving that makes “mine”, and the underlying tendency to conceit.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Ít gặp đứng riêng; phần lớn đi sau ahaṅkāra."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "It rarely stands alone; it mostly follows ahaṅkāra."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "mamaṅkāro",
+            "mamaṅkārā, mamaṅkārāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "mamaṅkāraṃ",
+            "mamaṅkāre",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "mamaṅkārā, mamaṅkārena",
+            "mamaṅkārebhi, mamaṅkārehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "mamaṅkārassa, mamaṅkārāya",
+            "mamaṅkārānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "mamaṅkārato, mamaṅkāramhā, mamaṅkārasmā, mamaṅkārā",
+            "mamaṅkārato, mamaṅkārebhi, mamaṅkārehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "mamaṅkārassa",
+            "mamaṅkārāna, mamaṅkārānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "mamaṅkāramhi, mamaṅkārasmiṃ, mamaṅkāre",
+            "mamaṅkāresu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "mamaṅkāra, mamaṅkārā",
+            "mamaṅkārā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "mamaṅkārā: Chủ cách, số nhiều; uparujjhissanti: thì vị lai, “sẽ chấm dứt”.",
+        "en": "mamaṅkārā: nominative plural; uparujjhissanti: future, “will cease”."
+      },
+      {
+        "vi": "ca … ca … ca: liệt kê ba điều.",
+        "en": "ca … ca … ca: lists three things."
+      }
+    ]
+  }
+}

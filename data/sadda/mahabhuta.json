@@ -1,0 +1,165 @@
+{
+  "id": "mahabhuta",
+  "lemma": "mahābhūta",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-16",
+  "ipa": "/məɦɑːbʰuːt̪ə/",
+  "hint_vi": "",
+  "syllables": "ma·hā·bhū·ta",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "đại; bốn yếu tố lớn (đất, nước, lửa, gió).",
+      "en": "four great elements",
+      "src": "dpd",
+      "tag": "mahābhūta",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: mahā (lớn) + bhūta (cái đã thành).",
+    "en": "DPD: mahā (great) + bhūta (what has become)."
+  },
+  "related": [
+    {
+      "pali": "dhātu",
+      "vi": "giới",
+      "en": "element"
+    },
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "form"
+    },
+    {
+      "pali": "pathavīdhātu",
+      "vi": "địa giới",
+      "en": "earth element"
+    },
+    {
+      "pali": "vāyodhātu",
+      "vi": "phong giới",
+      "en": "air element"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "cattāri ca mahābhūtāni, catunnañca mahābhūtānaṃ upādāyarūpaṃ – idaṃ vuccatāvuso, rūpaṃ.",
+      "vi": "Bốn đại và sắc nương vào bốn đại; này hiền giả, đây gọi là sắc.",
+      "ref_vi": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral: MN 9), bản VRI/CST4; trang PTS: tập 1, tr. 53",
+      "ref_en": "Majjhimanikāya, Sammādiṭṭhisutta (MN 9) (SuttaCentral MN 9), VRI/CST4 edition; PTS page: vol. 1, p. 53",
+      "en": "The four principal states, and form derived from the four principal states— this is called form.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Mahābhūtāti ettha mahantapātubhāvādīhi kāraṇehi mahābhūtatā veditabbā.",
+      "vi": "Về chữ “mahābhūta”, nên hiểu tính chất là “đại” do những lý do như sự hiện khởi lớn lao.",
+      "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Uddesavaṇṇanā, bản VRI/CST4; trang PTS: tr. 297",
+      "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Uddesavaṇṇanā, VRI/CST4 edition; PTS page: p. 297",
+      "en": "As to “mahābhūta”: their being “great elements” should be understood for such reasons as their great manifestation.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Thường gặp ở số nhiều, đi với số “cattāri” (bốn)."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "It is usually plural, with the numeral “cattāri” (four)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "mahābhūtaṃ",
+            "mahābhūtā, mahābhūtāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "mahābhūtaṃ",
+            "mahābhūtāni, mahābhūte",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "mahābhūtā, mahābhūtena",
+            "mahābhūtebhi, mahābhūtehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "mahābhūtassa, mahābhūtāya",
+            "mahābhūtānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "mahābhūtato, mahābhūtamhā, mahābhūtasmā, mahābhūtā",
+            "mahābhūtebhi, mahābhūtehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "mahābhūtassa",
+            "mahābhūtāna, mahābhūtānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "mahābhūtamhi, mahābhūtasmiṃ, mahābhūte",
+            "mahābhūtesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "mahābhūta, mahābhūtaṃ, mahābhūtā",
+            "mahābhūtā, mahābhūtāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "mahābhūtāni: Chủ cách, số nhiều, giống trung; “cattāri” (bốn) đi theo.",
+        "en": "mahābhūtāni: nominative plural neuter, with “cattāri” (four)."
+      },
+      {
+        "vi": "veditabbā: “nên được hiểu”, đi theo danh từ giống cái “mahābhūtatā”.",
+        "en": "veditabbā: “should be understood”, agreeing with the feminine “mahābhūtatā”."
+      }
+    ]
+  }
+}

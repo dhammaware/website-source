@@ -1,0 +1,172 @@
+{
+  "id": "apodhatu",
+  "lemma": "āpodhātu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-18",
+  "ipa": "/ɑːpoːd̪ʰɑːt̪u/",
+  "hint_vi": "",
+  "syllables": "ā·po·dhā·tu",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "thuỷ giới; yếu tố nước, thể lỏng; theo Chú giải là yếu tố kết dính.",
+      "en": "liquid state; (comm) element of cohesion",
+      "src": "dpd",
+      "tag": "āpodhātu 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "yếu tố kết dính (Thắng pháp).",
+      "en": "element of cohesion (Abhidhamma)",
+      "src": "dpd",
+      "tag": "āpodhātu 3",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: āpo (nước) + dhātu (giới).",
+    "en": "DPD: āpo (water) + dhātu (element)."
+  },
+  "related": [
+    {
+      "pali": "dhātu",
+      "vi": "giới",
+      "en": "element"
+    },
+    {
+      "pali": "mahābhūta",
+      "vi": "đại",
+      "en": "great element"
+    },
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "form"
+    },
+    {
+      "pali": "tejodhātu",
+      "vi": "hoả giới",
+      "en": "heat element"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Katamā cāvuso, āpodhātu?",
+      "vi": "Này hiền giả, thế nào là thuỷ giới?",
+      "ref_vi": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral: MN 28), bản VRI/CST4; trang PTS: tập 1, tr. 187",
+      "ref_en": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral MN 28), VRI/CST4 edition; PTS page: vol. 1, p. 187",
+      "en": "And what is the water element?",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Purimā pana ‘āpodhātu’ paggharaṇalakkhaṇā, brūhanarasā, saṅgahapaccupaṭṭhānā.",
+      "vi": "Còn thuỷ giới kể trước có đặc tính là chảy, phận sự là làm cho tăng trưởng, biểu hiện là thâu kết.",
+      "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, bản VRI/CST4; trang PTS: tr. 332",
+      "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, VRI/CST4 edition; PTS page: p. 332",
+      "en": "The former, the water element, has flowing as its characteristic, causing increase as its function, and holding together as its manifestation.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -u, biến cách như “vāyodhātu” (DPD).",
+        "Đặc tính “chảy” và phận sự “thâu kết” cho thấy chữ này nói về tính chất, không chỉ về nước thường."
+      ],
+      "en": [
+        "Feminine noun, -u stem, declined like “vāyodhātu” (DPD).",
+        "Flowing and cohesion show that the word names a property, not merely water."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vāyodhātu”",
+        "en": "Feminine, declined like “vāyodhātu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "āpodhātu",
+            "āpodhātuyo, āpodhātū",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "āpodhātuṃ",
+            "āpodhātuyo, āpodhātū",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "āpodhātuyā",
+            "āpodhātūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "āpodhātuyā",
+            "āpodhātūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "āpodhātuto, āpodhātuyā",
+            "āpodhātūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "āpodhātuyā",
+            "āpodhātūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "āpodhātuyaṃ, āpodhātuyā",
+            "āpodhātusu, āpodhātūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "āpodhātu",
+            "āpodhātuyo, āpodhātū",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "āpodhātu: Chủ cách, số ít, giống cái; “katamā” (cái nào) đi theo.",
+        "en": "āpodhātu: nominative singular feminine, with “katamā” (which)."
+      },
+      {
+        "vi": "purimā: “cái kể trước”, đi theo “āpodhātu”.",
+        "en": "purimā: “the former”, agreeing with “āpodhātu”."
+      }
+    ]
+  }
+}

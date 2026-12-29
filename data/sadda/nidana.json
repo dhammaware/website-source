@@ -1,0 +1,172 @@
+{
+  "id": "nidana",
+  "lemma": "nidāna",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-28",
+  "ipa": "/n̪ɪd̪ɑːn̪ə/",
+  "hint_vi": "",
+  "syllables": "ni·dā·na",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "nguồn; duyên do; nguyên nhân; nền tảng.",
+      "en": "source; origin; cause; reason",
+      "src": "dpd",
+      "tag": "nidāna 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "duyên sự, chuyện mở đầu.",
+      "en": "background story; introductory tale",
+      "src": "dpd",
+      "tag": "nidāna 4",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: ni + √dā (buộc) + ana; nghĩa đen “buộc xuống”.",
+    "en": "DPD: ni + √dā (to tie) + ana; literally “tying down”."
+  },
+  "related": [
+    {
+      "pali": "paccaya",
+      "vi": "duyên",
+      "en": "condition"
+    },
+    {
+      "pali": "hetu",
+      "vi": "nhân",
+      "en": "cause"
+    },
+    {
+      "pali": "samudaya",
+      "vi": "tập khởi",
+      "en": "origin"
+    },
+    {
+      "pali": "paṭiccasamuppāda",
+      "vi": "duyên khởi",
+      "en": "dependent origination"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Tīṇimāni, bhikkhave, nidānāni kammānaṃ samudayāya.",
+      "vi": "Này các tỳ khưu, có ba duyên do làm cho các nghiệp sinh khởi.",
+      "ref_vi": "Aṅguttaranikāya, Chakkanipāta, Nidānasutta (AN 6.39) (SuttaCentral: AN 6.39), bản VRI/CST4; trang PTS: tập 3, tr. 338",
+      "ref_en": "Aṅguttaranikāya, Chakkanipāta, Nidānasutta (AN 6.39) (SuttaCentral AN 6.39), VRI/CST4 edition; PTS page: vol. 3, p. 338",
+      "en": "Mendicants, there are these three sources that give rise to deeds.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Kāraṇañhi yasmā phalaṃ nideti handa, naṃ gaṇhathāti appeti viya, tasmā nidānanti vuccati.",
+      "vi": "Vì nguyên nhân trao quả ra, như thể dâng lên và nói “xin hãy nhận lấy”, nên được gọi là duyên do.",
+      "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Cūḷasīhanādasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 18",
+      "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Cūḷasīhanādasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 18",
+      "en": "Because a cause hands over its result, as if presenting it and saying “here, take it”, it is called a source.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Cũng là tên phần mở đầu kể nơi chốn và duyên sự của một bài kinh hay một điều học."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "It also names the introduction that tells the setting of a sutta or a training rule."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "nidānaṃ",
+            "nidānā, nidānāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "nidānaṃ",
+            "nidānāni, nidāne",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "nidānā, nidānena",
+            "nidānebhi, nidānehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "nidānassa, nidānāya",
+            "nidānānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "nidānato, nidānamhā, nidānasmā, nidānā",
+            "nidānebhi, nidānehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "nidānassa",
+            "nidānāna, nidānānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "nidānamhi, nidānasmiṃ, nidāne",
+            "nidānesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "nidāna, nidānaṃ, nidānā",
+            "nidānā, nidānāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "nidānāni: Chủ cách, số nhiều, giống trung; “tīṇi” (ba) đi theo; samudayāya: Chỉ định cách, “cho sự sinh khởi”.",
+        "en": "nidānāni: nominative plural neuter, with “tīṇi” (three); samudayāya: dative, “for the arising”."
+      },
+      {
+        "vi": "nideti: trao ra; lối giải bằng hình ảnh.",
+        "en": "nideti: hands over; an explanation by image."
+      }
+    ]
+  }
+}

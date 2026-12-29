@@ -1,0 +1,165 @@
+{
+  "id": "nissarana",
+  "lemma": "nissaraṇa",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-01",
+  "ipa": "/n̪ɪs̪s̪əɾəɳə/",
+  "hint_vi": "",
+  "syllables": "nis·sa·ra·ṇa",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "sự xuất ly; lối ra; sự thoát khỏi.",
+      "en": "escape; exit; way out",
+      "src": "dpd",
+      "tag": "nissaraṇa",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: nī (ra) + √sar (đi) + aṇa; nghĩa đen “đi ra”.",
+    "en": "DPD: nī (out) + √sar (to go) + aṇa; literally “going out”."
+  },
+  "related": [
+    {
+      "pali": "assāda",
+      "vi": "vị ngọt",
+      "en": "gratification"
+    },
+    {
+      "pali": "ādīnava",
+      "vi": "sự nguy hại",
+      "en": "danger"
+    },
+    {
+      "pali": "nibbāna",
+      "vi": "Niết-bàn",
+      "en": "Nibbāna"
+    },
+    {
+      "pali": "nekkhamma",
+      "vi": "sự xuất ly (đời sống dục)",
+      "en": "renunciation"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Yo rūpasmiṃ chandarāgavinayo chandarāgappahānaṃ, idaṃ rūpassa nissaraṇaṃ.",
+      "vi": "Sự điều phục dục tham, sự đoạn trừ dục tham đối với sắc, đó là sự xuất ly khỏi sắc.",
+      "ref_vi": "Saṃyuttanikāya, Khandhasaṃyutta, Assādasutta (SN 22.26) (SuttaCentral: SN 22.26), bản VRI/CST4; trang PTS: tập 3, tr. 28",
+      "ref_en": "Saṃyuttanikāya, Khandhasaṃyutta, Assādasutta (SN 22.26) (SuttaCentral SN 22.26), VRI/CST4 edition; PTS page: vol. 3, p. 28",
+      "en": "Removing and giving up desire and greed for form: this is its escape.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Nissaraṇanti diṭṭhinissaraṇaṃ nāma nibbānaṃ, taṃ yathābhūtaṃ nappajānāti.",
+      "vi": "“Sự xuất ly”: sự thoát khỏi các kiến chính là Niết-bàn; người ấy không biết đúng như thật điều đó.",
+      "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mahāmālukyasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 144",
+      "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Mahāmālukyasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 144",
+      "en": "“Escape”: the escape from views is Nibbāna; one does not understand it as it really is.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Trong kinh, nissaraṇa của mỗi pháp là chỗ không còn bị pháp ấy trói buộc."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "In the suttas the escape from a thing is where one is no longer bound by it."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "nissaraṇaṃ",
+            "nissaraṇā, nissaraṇāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "nissaraṇaṃ",
+            "nissaraṇāni, nissaraṇe",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "nissaraṇā, nissaraṇena",
+            "nissaraṇebhi, nissaraṇehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "nissaraṇassa, nissaraṇāya",
+            "nissaraṇānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "nissaraṇato, nissaraṇamhā, nissaraṇasmā, nissaraṇā",
+            "nissaraṇebhi, nissaraṇehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "nissaraṇassa",
+            "nissaraṇāna, nissaraṇānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "nissaraṇamhi, nissaraṇasmiṃ, nissaraṇe",
+            "nissaraṇesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "nissaraṇa, nissaraṇaṃ, nissaraṇā",
+            "nissaraṇā, nissaraṇāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "chandarāgavinayo: chanda + rāga + vinaya, “sự điều phục dục tham”.",
+        "en": "chandarāgavinayo: chanda + rāga + vinaya, “removal of desire and greed”."
+      },
+      {
+        "vi": "nappajānāti = na + pajānāti (không biết rõ).",
+        "en": "nappajānāti = na + pajānāti (does not understand)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "paticcasamuppada",
+  "lemma": "paṭiccasamuppāda",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-25",
+  "ipa": "/pəʈɪt͡ʃt͡ʃəs̪əmuppɑːd̪ə/",
+  "hint_vi": "",
+  "syllables": "pa·ṭic·ca·sa·mup·pā·da",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "duyên khởi; sự cùng sinh khởi do nương vào duyên.",
+      "en": "dependent origination; arising together from a cause",
+      "src": "dpd",
+      "tag": "paṭiccasamuppāda",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: paṭicca (nương vào) + samuppāda (sự cùng sinh khởi).",
+    "en": "DPD: paṭicca (depending on) + samuppāda (arising together)."
+  },
+  "related": [
+    {
+      "pali": "paccaya",
+      "vi": "duyên",
+      "en": "condition"
+    },
+    {
+      "pali": "hetu",
+      "vi": "nhân",
+      "en": "cause"
+    },
+    {
+      "pali": "idappaccayatā",
+      "vi": "tính tuỳ thuộc duyên này",
+      "en": "specific conditionality"
+    },
+    {
+      "pali": "nidāna",
+      "vi": "duyên do",
+      "en": "source"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "yo paṭiccasamuppādaṃ passati so dhammaṃ passati; yo dhammaṃ passati so paṭiccasamuppādaṃ passatīti.",
+      "vi": "Ai thấy duyên khởi, người ấy thấy Pháp; ai thấy Pháp, người ấy thấy duyên khởi.",
+      "ref_vi": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral: MN 28), bản VRI/CST4; trang PTS: tập 1, tr. 190–191",
+      "ref_en": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral MN 28), VRI/CST4 edition; PTS page: vol. 1, pp. 190–191",
+      "en": "“One who sees dependent origination sees the teaching. One who sees the teaching sees dependent origination.”",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Paccayākāro hi aññamaññaṃ paṭicca sahite dhamme uppādeti. Tasmā paṭiccasamuppādoti vuccati.",
+      "vi": "Vì phương thức của duyên, nương vào nhau, làm sinh khởi các pháp cùng với nhau, nên gọi là duyên khởi.",
+      "ref_vi": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Paṭiccasamuppādasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 6",
+      "ref_en": "Saṃyuttanikāya-aṭṭhakathā (Sāratthappakāsinī), Paṭiccasamuppādasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 6",
+      "en": "For the mode of conditionality, in mutual dependence, gives rise to states together; therefore it is called dependent origination.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Thường chỉ chuỗi mười hai chi, từ vô minh đến già chết."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "It usually refers to the twelve links, from ignorance to old age and death."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "paṭiccasamuppādo",
+            "paṭiccasamuppādā, paṭiccasamuppādāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "paṭiccasamuppādaṃ",
+            "paṭiccasamuppāde",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "paṭiccasamuppādā, paṭiccasamuppādena",
+            "paṭiccasamuppādebhi, paṭiccasamuppādehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "paṭiccasamuppādassa, paṭiccasamuppādāya",
+            "paṭiccasamuppādānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "paṭiccasamuppādato, paṭiccasamuppādamhā, paṭiccasamuppādasmā, paṭiccasamuppādā",
+            "paṭiccasamuppādato, paṭiccasamuppādebhi, paṭiccasamuppādehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "paṭiccasamuppādassa",
+            "paṭiccasamuppādāna, paṭiccasamuppādānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "paṭiccasamuppādamhi, paṭiccasamuppādasmiṃ, paṭiccasamuppāde",
+            "paṭiccasamuppādesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "paṭiccasamuppāda, paṭiccasamuppādā",
+            "paṭiccasamuppādā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "paṭiccasamuppādaṃ: Đối cách, bổ ngữ của “passati” (thấy).",
+        "en": "paṭiccasamuppādaṃ: accusative, object of “passati” (sees)."
+      },
+      {
+        "vi": "Chú giải tách: paṭicca (nương vào) + sahite (cùng nhau) + uppādeti (làm sinh).",
+        "en": "The commentary analyses it as paṭicca (depending) + sahite (together) + uppādeti (produces)."
+      }
+    ]
+  }
+}

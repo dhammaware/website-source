@@ -1,0 +1,179 @@
+{
+  "id": "sadda",
+  "lemma": "sadda",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-11",
+  "ipa": "/s̪əd̪d̪ə/",
+  "hint_vi": "",
+  "syllables": "sad·da",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "tiếng; âm thanh.",
+      "en": "sound; noise",
+      "src": "dpd",
+      "tag": "sadda 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "giọng nói.",
+      "en": "voice",
+      "src": "dpd",
+      "tag": "sadda 4",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "chữ, lời (từ).",
+      "en": "word",
+      "src": "dpd",
+      "tag": "sadda 3",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √sadd (phát tiếng) + a.",
+    "en": "DPD: √sadd (to sound) + a."
+  },
+  "related": [
+    {
+      "pali": "sota",
+      "vi": "tai",
+      "en": "ear"
+    },
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "visible form"
+    },
+    {
+      "pali": "gandha",
+      "vi": "mùi",
+      "en": "smell"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "So dibbāya sotadhātuyā visuddhāya atikkantamānusikāya ubho sadde suṇāti dibbe ca mānuse ca ye dūre santike ca.",
+      "vi": "Với thiên nhĩ giới thanh tịnh, vượt trên tai người, vị ấy nghe cả hai loại tiếng, của chư Thiên và loài người, ở xa và ở gần.",
+      "ref_vi": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral: DN 2), bản VRI/CST4; trang PTS: tập 1, tr. 79",
+      "ref_en": "Dīghanikāya, Sāmaññaphalasutta (DN 2) (SuttaCentral DN 2), VRI/CST4 edition; PTS page: vol. 1, p. 79",
+      "en": "With clairaudience that is purified and superhuman, they hear both kinds of sounds, human and heavenly, whether near or far.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Sappatīti saddo; udāhariyatīti attho.",
+      "vi": "Nó được phát ra, nên gọi là tiếng; nghĩa là được thốt lên.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It goes forth, therefore it is sound; the meaning is that it is uttered.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Trong sách ngữ pháp, sadda còn nghĩa là “chữ” hay “từ”; DhammaSadda lấy tên theo nghĩa ấy."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "In grammatical works sadda also means “word”; DhammaSadda takes its name from that sense."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "saddo",
+            "saddā, saddāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "saddaṃ",
+            "sadde",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "saddā, saddena",
+            "saddebhi, saddehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "saddassa, saddāya",
+            "saddānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "saddato, saddamhā, saddasmā, saddā",
+            "saddato, saddebhi, saddehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "saddassa",
+            "saddāna, saddānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "saddamhi, saddasmiṃ, sadde",
+            "saddesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "sadda, saddā",
+            "saddā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "sadde: Đối cách, số nhiều; “ubho” (cả hai) đi theo.",
+        "en": "sadde: accusative plural, with “ubho” (both)."
+      },
+      {
+        "vi": "udāhariyati là thể bị động: “được thốt lên”.",
+        "en": "udāhariyati is passive: “is uttered”."
+      }
+    ]
+  }
+}
