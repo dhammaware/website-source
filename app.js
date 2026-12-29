@@ -1828,7 +1828,7 @@ function vLegal(){
   return `
   <section class="terms legal">
     <h1>${esc(t.legalT)}</h1>
-    <div class="legal-meta"><p>${esc(t.legalFrom)}</p><p>${esc(t.legalScope)}</p></div>
+    <div class="legal-meta"><p>${esc(t.legalFrom)}</p><p>${esc(t.legalScope)}</p>${t.legalNote ? `<p>${esc(t.legalNote)}</p>` : ""}</div>
     ${legalParts().join("")}
     <details class="legal-history"><summary>${esc(t.legalHistH)}</summary><ul>${t.legalHist.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
   </section>`;
