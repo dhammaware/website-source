@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# Bộ kiểm công cụ và dữ liệu DhammaPāṭha: chỉ chạy khi đụng công cụ dựng, data/dpt hoặc trang kinh.
+name: dpt-tools-check
+on:
+  pull_request:
+    paths: ["tools/dpt/**", "tools/dpt_tasks.py", "tools/dpt_pull_corrections.py", "tools/build_dpt_*.py", "tools/test_build_dpt_segments.py", "tools/test_dpt_pull_corrections.py", "data/dpt/**", "dpt/**", ".github/workflows/dpt-tools-check.yml"]
+  push:
+    branches: [main]
+    paths: ["tools/dpt/**", "tools/dpt_tasks.py", "tools/dpt_pull_corrections.py", "tools/build_dpt_*.py", "tools/test_build_dpt_segments.py", "tools/test_dpt_pull_corrections.py", "data/dpt/**", "dpt/**", ".github/workflows/dpt-tools-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dpt-tools-check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Kiểm thử công cụ DhammaPāṭha
+        run: |
+          for t in tools/dpt/test_*.py tools/test_build_dpt_segments.py tools/test_dpt_pull_corrections.py; do
+            echo "== $t"; python3 "$t" || exit 1
+          done
+      - name: Kiểm các hàng đã khoá không đổi chữ gốc
+        run: python3 tools/dpt/lock_rows.py --check .
