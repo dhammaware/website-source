@@ -15,5 +15,7 @@ for (const line of readFileSync(join(root, "_redirects"), "utf8").split("\n")) {
   count++;
   if (!isFile(path) && !isFile(join(path, "index.html"))) { bad++; console.log(`LỖI ${from} -> ${to}: không có trang`); }
 }
+// Đường dẫn lạ được trả index.html ở gốc, nên tệp kiểu dáng và mã phải là đường dẫn tuyệt đối
+for (const m of readFileSync(join(root, "index.html"), "utf8").matchAll(/(?:href|src)="(?![/#]|[a-z]+:)([^"]+)"/g)) { bad++; console.log(`LỖI index.html: đường dẫn tương đối ${m[1]}`); }
 console.log(`Đã kiểm ${count} chuyển hướng${bad ? `, ${bad} lỗi.` : ", đạt."}`);
 process.exit(bad ? 1 : 0);
