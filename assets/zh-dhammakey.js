@@ -48,4 +48,38 @@
   let han = !!win;
   for(let i = 0; i < m.length; i++){ const x = a[i] || 0; if(x !== m[i]){ han = han && x > m[i]; break; } }
   document.getElementById("zh-han").hidden = !han;
+
+  // Chữ chỉ đúng với bản mới: đổi khi bản của chính hệ ấy đã đăng (cùng mốc với app.js). Chỉ thay chữ có sẵn của trang.
+  const atLeast = (key, min) => {
+    const v = String((builds[key] || {}).version || "");
+    return !!v && v.localeCompare(min, "en", { numeric: true }) >= 0;
+  };
+  const linux = ["dhammakey-linux-x64", "dhammakey-linux-arm64"].some(k => atLeast(k, "0.4.0.10"));
+  const mac = ["dhammakey-mac-x64", "dhammakey-mac-arm64"].some(k => atLeast(k, "0.4.1.46"));
+  const swap = (id, pairs) => { const n = document.getElementById(id); let s = n.innerHTML; for(const [a, b] of pairs) s = s.split(a).join(b); n.innerHTML = s; };
+  const k = x => `<kbd>${x}</kbd>`;
+  const combo = c => `${k(c)}+${k("Shift")}+${k("Space")}`;
+  if(han){
+    swap("zh-lead", [["越南语、巴利语和梵语（拉丁转写）", "越南语、中文（拼音，Beta）、巴利语和梵语（拉丁转写）"]]);
+    swap("use-windows", [
+      ["左键点击图标可开启或关闭输入。", "左键点击图标可切换到下一种输入方式。"],
+      [`开启或关闭越南语输入：${combo("Ctrl")}，再按一次恢复。`, `切换输入方式：${combo("Ctrl")}。切换到英语：${k("Ctrl")}+${k("`")}，再按一次恢复。`]
+    ]);
+  }
+  if(mac) swap("use-macos", [
+    [`用 ${combo("Control")}（⌃ ⇧ 空格）开启或关闭越南语输入。美式键盘上 ${k("Control")}+${k("`")} 也可以。`, `用 ${combo("Control")}（⌃ ⇧ 空格）按 越南语 → 巴利语 → 英语 的顺序切换。美式键盘上用 ${k("Control")}+${k("`")} 在当前输入方式和英语之间切换。`],
+    [`开启或关闭越南语输入：${combo("Control")}，再按一次恢复。`, `切换输入方式：${combo("Control")}。`]
+  ]);
+  if(linux){
+    swap("use-linux", [
+      [`用 ${combo("Ctrl")} 开启或关闭越南语输入，${k("Ctrl")}+${k("`")} 也可以。`, `用 ${combo("Ctrl")} 切换输入方式；用 ${k("Ctrl")}+${k("`")} 在当前输入方式和英语之间切换。`],
+      [`开启或关闭越南语输入：${combo("Ctrl")}，再按一次恢复。`, `切换输入方式：${combo("Ctrl")}。`]
+    ]);
+    if(han) swap("zh-han", [
+      ["· Windows", "· Windows、Linux"],
+      ["在 Windows 电脑上", "在 Windows 或 Linux 电脑上"],
+      ["点击系统托盘中的 DhammaKey 图标切换", "Windows 上点击系统托盘中的 DhammaKey 图标切换"],
+      ["或右键点击并选择“中文（拼音）· Beta”。", "或右键点击并选择“中文（拼音）· Beta”。Linux 上按 Ctrl+Shift+Space，或在系统栏的输入法菜单中选择。"]
+    ]);
+  }
 })();
