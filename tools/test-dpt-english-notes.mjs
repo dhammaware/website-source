@@ -38,7 +38,8 @@ for (const width of [320, 1000]) for (const lang of ['vi', 'en']) for (const ski
   if (shots) await p.screenshot({ path: `${shots}/dpt-${lang}-${width}-${skin}-open.png` });
   // Đổi ngôn ngữ ngay trên trang: chữ đổi theo, không phải tải lại
   const other = lang === 'en' ? 'vi' : 'en';
-  await p.locator(`.langs-switch button[data-lang=${other}]`).first().click();
+  await p.click("header .lang-btn");
+  await p.click(`.lang-item:has-text("${other === "en" ? "English" : "Tiếng Việt"}")`);
   assert.equal((await read('.dpt-stats')).replace(/(\d)(?=\p{L})/gu, '$1 '), (other === 'en' ? EN : VI).stats);
   assert.deepEqual(errs, []);
   ok(`${at}: khung, dòng đếm, ghi chú mở ra đúng ngôn ngữ; đổi VI | EN tại chỗ; không tràn ngang`);

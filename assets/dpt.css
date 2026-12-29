@@ -674,3 +674,13 @@ html[data-skin="mangosteen"][data-skin]{--tip:#E8CDB4}
 html[data-skin="classic"][data-skin]{--tip:#6A4420}
 /* Lời giải trong hộp nổi (i): nghiêng, màu ấm dịu, khác chữ của trang. Đặt ở đây vì info-tip.css dùng chung với Tipiṭaka, không sửa; "body" đứng trước để thắng tệp ấy (nạp sau) */
 body .info-tip{font-style:italic;color:var(--tip)}
+/* Tiếng Hoa: chữ do CSS chèn (assets/dpt-zh.js đặt data-zh) */
+html[data-zh] .toc-rail .rail-txt{writing-mode:horizontal-tb;transform:none;width:1em;line-height:1.35;word-break:break-all}   /* chữ Hán xếp dọc từng chữ */
+html[data-zh="hant"] .intro>summary::after{content:"收起"}
+html[data-zh="hant"] .intro:not([open])>summary::after{content:"展開"}
+html[data-zh="hans"] .intro>summary::after{content:"收起"}
+html[data-zh="hans"] .intro:not([open])>summary::after{content:"展开"}
+@media (max-width:760px){
+  html[data-zh="hant"] .cols.three>.para.c3::before{content:"校閱本"}
+  html[data-zh="hans"] .cols.three>.para.c3::before{content:"校阅本"}
+}

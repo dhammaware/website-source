@@ -29,16 +29,25 @@ def main():
             return {k: conv(v) for k, v in value.items()}
         return value
 
-    with open(os.path.join(I18N, 'zh-hant.json'), encoding='utf-8') as f:
-        text = json.dumps(conv(json.load(f)), ensure_ascii=False, indent=1) + '\n'
-    path = os.path.join(I18N, 'zh-hans.json')
-    old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
-    if old != text:
-        if '--check' in sys.argv:
-            raise SystemExit('zh-hans.json chưa khớp zh-hant.json: chạy python3 tools/zh_hans_build.py')
-        with open(path, 'w', encoding='utf-8') as f:
-            f.write(text)
-    print('Giản thể: khớp' if old == text else 'Giản thể: đã ghi lại')
+    stale = []
+    for name in ('', 'dpt-'):   # chữ của website và chữ giao diện DhammaPāṭha
+        with open(os.path.join(I18N, name + 'zh-hant.json'), encoding='utf-8') as f:
+            data = json.load(f)
+        patterns = data.pop('patterns', None) if name else None
+        out = conv(data)
+        if patterns is not None:
+            out['patterns'] = [[p, conv(r)] for p, r in patterns]   # mẫu khớp là chữ Anh, giữ nguyên
+        text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
+        path = os.path.join(I18N, name + 'zh-hans.json')
+        old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+        if old != text:
+            stale.append(name + 'zh-hans.json')
+            if '--check' not in sys.argv:
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(text)
+    if stale and '--check' in sys.argv:
+        raise SystemExit(', '.join(stale) + ' chưa khớp bản Phồn thể: chạy python3 tools/zh_hans_build.py')
+    print('Giản thể: đã ghi lại ' + ', '.join(stale) if stale else 'Giản thể: khớp')
 
 
 if __name__ == '__main__':

@@ -74,6 +74,7 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Khung DhammaSadda và DhammaPāṭha hiện là hình minh hoạ, ghi rõ "tính năng đang phát triển, chưa dùng được"; không đặt số liệu giả.
 
 ## Quy trình
+- Giao diện tiếng Hoa của DhammaPāṭha (Sư duyệt 29/12/2026): thêm hay sửa chữ tiếng Anh ở trang `/dpt/` thì thêm vào `assets/i18n/dpt-zh-hant.json` (khoá là câu tiếng Anh), chạy `python3 tools/zh_hans_build.py`. `assets/dpt-zh.js` đổi chữ trên trình duyệt, không dựng lại trang kinh; lời kinh Pāli và Việt giữ nguyên.
 - KIỂM THỬ TRÊN GITHUB ACTIONS TÁCH THEO TỆP (Sư chốt 29/12/2026): sửa giao diện, CSS, JS, chuỗi dịch, chuyển hướng chỉ chạy bộ kiểm nhanh (`seo-check.yml`). Bộ kiểm nặng chỉ chạy khi đụng đúng phần: công cụ, dữ liệu, trang kinh DhammaPāṭha (`dpt-tools-check.yml`), Worker (`dpt-worker-check.yml`), mục từ DhammaSadda (`sadda-validate.yml`). Thêm kiểm thử mới thì đặt vào đúng bộ.
 - Mọi thay đổi trên website phải cho Sư xem trước (ảnh chụp hoặc bản xem thử) và chờ Sư duyệt rồi mới lưu lên nhánh `main` (Sư dặn 15/11/2026).
 - Trước khi sửa kho: đọc các doc liên quan trong Project (bàn giao tổng thể và bàn giao phiên mới nhất theo HC-01 nguyên tắc 8, "Website DhammaWare", "Khung kỹ thuật DhammaWare Web"). Có quy tắc mới thì ghi vào CẢ doc lẫn tệp này, rồi ghi doc mới vào HC-01 (Sư dặn 24/11/2026).

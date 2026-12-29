@@ -529,7 +529,7 @@
   window.dptChipsUi = function () {
     var en = document.documentElement.getAttribute("data-ui") === "en";
     document.querySelectorAll(".para .ph").forEach(function (ph) {
-      var cur = ph.textContent;
+      var t = ph.firstChild, cur = t && t.__zh === t.nodeValue ? t.__en : ph.textContent;   // đang hiện tiếng Hoa thì so bằng chữ gốc
       if (ph.getAttribute("data-shown") !== cur) ph.setAttribute("data-vi", cur);   // chữ mới do mã vừa ghi (tiếng Việt)
       var out = en ? chipEn(ph.getAttribute("data-vi")) : ph.getAttribute("data-vi");
       ph.textContent = out; ph.setAttribute("data-shown", out);
@@ -603,10 +603,20 @@
   } catch (e) {}
   var chosen = q !== "en" && q !== "vi" && /^zh-/.test(saved || "") ? saved : ui;
   setUi(ui);
+  // Tiếng Hoa: nạp thêm assets/dpt-zh.js, đổi chữ giao diện từ bản Anh
+  function zh(code) {
+    if (window.dptZh) return window.dptZh(code);
+    if (!/^zh-/.test(code)) return;
+    if (document.querySelector('script[data-dpt-zh]')) return;
+    var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261229a"; sc.setAttribute("data-dpt-zh", "");
+    sc.onload = function () { window.dptZh(chosen); }; document.head.appendChild(sc);
+  }
+  zh(chosen);
   // Nút quả địa cầu (assets/lang-menu.js)
   window.dwLang = function () { return chosen; };
   window.dwSetLang = function (code) {
     chosen = code;
+    zh(code);
     setUi(code === "vi" ? "vi" : "en");
     try { localStorage.setItem("dw-lang", code); } catch (err) {}
   };
@@ -614,6 +624,7 @@
     var b = e.target.closest && e.target.closest(".langs-switch button[data-lang]");
     if (!b) return;
     var next = b.getAttribute("data-lang");
+    chosen = next; zh(next);
     setUi(next);
     try { localStorage.setItem("dw-lang", next); } catch (err) {}
   });
