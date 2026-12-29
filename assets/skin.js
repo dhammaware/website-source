@@ -53,7 +53,9 @@
   var SW = { auto: "linear-gradient(135deg,#F1E9D9 50%,#0B0A09 50%)", light: "#F1E9D9", dark: "#0B0A09", oled: "#000000", dusk: "#1A1C30", mangosteen: "#4B1E3F", classic: "#E3CF9F" };
   var T = {
     vi: { skin: "Giao diện", skins: ["Tự động (theo máy)", "Sáng", "Tối", "OLED", "Chạng vạng", "Măng cụt", "Cổ kính"], si: "Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt này.", sl: "Giải thích các giao diện", read: "Cỡ chữ và phông", size: "Cỡ chữ", sizes: ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], font: "Phông chữ", fonts: { serif: "Có chân", sans: "Không chân", system: "Phông của máy" }, hd: "Ẩn dấu nghi lỗi khi đọc", hh: "Chỉ ẩn gạch sóng ở thẻ Chỉ Việt và Pāli – Việt; thẻ Rà soát vẫn hiện đủ. Máy này nhớ lựa chọn.", hr: "Chỉnh chữ cho dễ đọc. Máy này nhớ lựa chọn." },
-    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "OLED", "Dusk", "Mangosteen", "Classic"], si: "Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", sl: "About these appearances", read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hd: "Hide doubt marks while reading", hh: "Only hides the wavy lines in the Vietnamese and Pāli – Vietnamese tabs; the Review tab still shows everything. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." }
+    en: { skin: "Appearance", skins: ["Auto (match device)", "Light", "Dark", "OLED", "Dusk", "Mangosteen", "Classic"], si: "Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", sl: "About these appearances", read: "Text size and font", size: "Size", sizes: ["Small", "Medium", "Large", "Extra large"], font: "Font", fonts: { serif: "Serif", sans: "Sans", system: "Device font" }, hd: "Hide doubt marks while reading", hh: "Only hides the wavy lines in the Vietnamese and Pāli – Vietnamese tabs; the Review tab still shows everything. This device remembers your choice.", hr: "Make text easier to read. This device remembers your choice." },
+    "zh-Hant": { skin: "外觀", skins: ["自動（依裝置）", "淺色", "深色", "OLED", "暮色", "山竹紫", "古典"], si: "選擇頁面顏色。「自動」依裝置設定；OLED 為純黑，適合 OLED 螢幕；暮色是柔和的靛藍。所做選擇只保存在您的瀏覽器中。", sl: "關於這些外觀", read: "字級與字型", size: "字級", sizes: ["小", "中", "大", "特大"], font: "字型", fonts: { serif: "襯線體", sans: "無襯線體", system: "系統字型" }, hd: "閱讀時隱藏疑似錯字標記", hh: "本機會記住您的選擇。", hr: "調整文字使閱讀更舒適。本機會記住您的選擇。" },
+    "zh-Hans": { skin: "外观", skins: ["自动（依设备）", "浅色", "深色", "OLED", "暮色", "山竹紫", "古典"], si: "选择页面颜色。“自动”依设备设置；OLED 为纯黑，适合 OLED 屏幕；暮色是柔和的靛蓝。所做选择只保存在您的浏览器中。", sl: "关于这些外观", read: "字号与字体", size: "字号", sizes: ["小", "中", "大", "特大"], font: "字体", fonts: { serif: "衬线体", sans: "无衬线体", system: "系统字体" }, hd: "阅读时隐藏疑似错字标记", hh: "本机会记住您的选择。", hr: "调整文字使阅读更舒适。本机会记住您的选择。" }
   };
   function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -92,7 +94,7 @@
     });
     sb.appendChild(svg);
     // Trang kinh giữ lang="vi" (lời kinh là tiếng Việt) và ghi ngôn ngữ giao diện ở data-ui, nên xét cả hai; đổi ngôn ngữ thì viết lại bảng
-    function L() { var r = document.documentElement; return T[r.lang === "en" || r.getAttribute("data-ui") === "en" ? "en" : "vi"]; }
+    function L() { var r = document.documentElement; return T[/^zh-/.test(r.lang) && T[r.lang] ? r.lang : r.lang === "en" || r.getAttribute("data-ui") === "en" ? "en" : "vi"]; }
     function item(menu, label, on, fn, sw) {
       var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(on));
       if (sw) { var i = el("i"); i.style.background = sw; b.appendChild(i); }
@@ -133,7 +135,7 @@
   function searchBtn() {
     var head = document.querySelector("header.top");
     if (!head || head.querySelector("[data-dw-search]")) return;
-    var en = document.documentElement.lang === "en", lab = en ? "Search" : "Tìm kiếm";
+    var en = document.documentElement.lang === "en", lab = { "zh-Hant": "搜尋", "zh-Hans": "搜索" }[document.documentElement.lang] || (en ? "Search" : "Tìm kiếm");
     var b = head.querySelector('button.tool[disabled][aria-label^="Tìm kiếm"]');
     if (b) { b.disabled = false; b.removeAttribute("disabled"); b.title = lab + " ( / )"; b.setAttribute("aria-label", lab); b.style.cursor = "pointer"; }
     else {
