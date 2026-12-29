@@ -1,0 +1,165 @@
+{
+  "id": "manosancetana",
+  "lemma": "manosañcetanā",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-24",
+  "ipa": "/mən̪oːs̪əɲt͡ʃeːt̪ən̪ɑː/",
+  "hint_vi": "",
+  "syllables": "ma·no·sañ·ce·ta·nā",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "tư niệm của ý; sự cố ý, chủ tâm.",
+      "en": "mental intention; mental volition",
+      "src": "dpd",
+      "tag": "manosañcetanā",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: mano (ý) + sañcetanā (sự cố ý).",
+    "en": "DPD: mano (mind) + sañcetanā (intention)."
+  },
+  "related": [
+    {
+      "pali": "cetanā",
+      "vi": "tư, chủ ý",
+      "en": "intention"
+    },
+    {
+      "pali": "āhāra",
+      "vi": "thức ăn",
+      "en": "nutriment"
+    },
+    {
+      "pali": "saṅkhāra",
+      "vi": "hành",
+      "en": "formations"
+    },
+    {
+      "pali": "kamma",
+      "vi": "nghiệp",
+      "en": "action"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Kathañca, bhikkhave, manosañcetanāhāro daṭṭhabbo?",
+      "vi": "Và này các tỳ khưu, tư niệm thực nên được thấy như thế nào?",
+      "ref_vi": "Saṃyuttanikāya, Nidānasaṃyutta, Puttamaṃsasutta (SN 12.63) (SuttaCentral: SN 12.63), bản VRI/CST4; trang PTS: tập 2, tr. 99",
+      "ref_en": "Saṃyuttanikāya, Nidānasaṃyutta, Puttamaṃsasutta (SN 12.63) (SuttaCentral SN 12.63), VRI/CST4 edition; PTS page: vol. 2, p. 99",
+      "en": "And how should you regard mental intention as fuel?",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Manosañcetanāti cetanā eva vuccati.",
+      "vi": "“Tư niệm của ý” chính là tư (chủ ý) được nói đến.",
+      "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Āhāravāravaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 209",
+      "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Āhāravāravaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 209",
+      "en": "“Mental intention” is just intention that is meant.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+        "Trong bốn thức ăn, đây là món đứng thứ ba; kinh ví với hố than hừng."
+      ],
+      "en": [
+        "Feminine noun, -ā stem, declined like “vedanā” (DPD).",
+        "It is the third of the four nutriments; the sutta compares it to a pit of glowing coals."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vedanā”",
+        "en": "Feminine, declined like “vedanā”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "manosañcetanā",
+            "manosañcetanā, manosañcetanāyo",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "manosañcetanaṃ",
+            "manosañcetanā, manosañcetanāyo",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "manosañcetanā, manosañcetanāya",
+            "manosañcetanābhi, manosañcetanāhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "manosañcetanāya",
+            "manosañcetanānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "manosañcetanato, manosañcetanāto, manosañcetanāya",
+            "manosañcetanābhi, manosañcetanāhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "manosañcetanāya",
+            "manosañcetanānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "manosañcetanāya, manosañcetanāyaṃ",
+            "manosañcetanāsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "manosañcetana, manosañcetane",
+            "manosañcetanā, manosañcetanāyo, manosañcetane",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "manosañcetanāhāro: manosañcetanā + āhāra, “tư niệm thực”.",
+        "en": "manosañcetanāhāro: manosañcetanā + āhāra, “the nutriment of mental intention”."
+      },
+      {
+        "vi": "cetanā eva: “chính là tư”.",
+        "en": "cetanā eva: “just intention”."
+      }
+    ]
+  }
+}

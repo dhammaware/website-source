@@ -1,0 +1,172 @@
+{
+  "id": "adinava",
+  "lemma": "ādīnava",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-31",
+  "ipa": "/ɑːd̪iːn̪əʋə/",
+  "hint_vi": "",
+  "syllables": "ā·dī·na·va",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "sự nguy hại; điều tai hại.",
+      "en": "danger; problem",
+      "src": "dpd",
+      "tag": "ādīnava 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "sự bất lợi; chỗ không toại ý.",
+      "en": "disadvantage; drawback",
+      "src": "dpd",
+      "tag": "ādīnava 2",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: ā + √dī + na + vant + a.",
+    "en": "DPD: ā + √dī + na + vant + a."
+  },
+  "related": [
+    {
+      "pali": "assāda",
+      "vi": "vị ngọt",
+      "en": "gratification"
+    },
+    {
+      "pali": "nissaraṇa",
+      "vi": "sự xuất ly",
+      "en": "escape"
+    },
+    {
+      "pali": "dukkha",
+      "vi": "khổ",
+      "en": "suffering"
+    },
+    {
+      "pali": "anicca",
+      "vi": "vô thường",
+      "en": "impermanent"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Yaṃ rūpaṃ aniccaṃ dukkhaṃ vipariṇāmadhammaṃ, ayaṃ rūpassa ādīnavo.",
+      "vi": "Sắc vô thường, khổ, chịu sự biến hoại, đó là sự nguy hại của sắc.",
+      "ref_vi": "Saṃyuttanikāya, Khandhasaṃyutta, Assādasutta (SN 22.26) (SuttaCentral: SN 22.26), bản VRI/CST4; trang PTS: tập 3, tr. 28",
+      "ref_en": "Saṃyuttanikāya, Khandhasaṃyutta, Assādasutta (SN 22.26) (SuttaCentral SN 22.26), VRI/CST4 edition; PTS page: vol. 3, p. 28",
+      "en": "That form is impermanent, suffering, and perishable: this is its drawback.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Tattha ādīnavoti doso.",
+      "vi": "Ở đây, “sự nguy hại” là lỗi, là điều xấu.",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Aggasāvakayugavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 473",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Aggasāvakayugavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 473",
+      "en": "Here, “danger” means fault.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Đối lại với ādīnava là ānisaṃsa (lợi ích)."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "Its opposite is ānisaṃsa (benefit)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "ādīnavo",
+            "ādīnavā, ādīnavāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "ādīnavaṃ",
+            "ādīnave",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "ādīnavā, ādīnavena",
+            "ādīnavebhi, ādīnavehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "ādīnavassa, ādīnavāya",
+            "ādīnavānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "ādīnavato, ādīnavamhā, ādīnavasmā, ādīnavā",
+            "ādīnavato, ādīnavebhi, ādīnavehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "ādīnavassa",
+            "ādīnavāna, ādīnavānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "ādīnavamhi, ādīnavasmiṃ, ādīnave",
+            "ādīnavesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "ādīnava, ādīnavā",
+            "ādīnavā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "ādīnavo: Chủ cách, số ít; ba tính từ trước đó đi theo “rūpaṃ”.",
+        "en": "ādīnavo: nominative singular; the three adjectives before it describe “rūpaṃ”."
+      },
+      {
+        "vi": "doso: ở câu này là “lỗi”, không phải “sân” (một chữ đồng dạng).",
+        "en": "doso here means “fault”, not “hatred”, which is spelled the same."
+      }
+    ]
+  }
+}

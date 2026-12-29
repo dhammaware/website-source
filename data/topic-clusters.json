@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "as_of_date": "2027-03-04",
+  "as_of_date": "2027-04-11",
   "groups": [
     {"id": "foundations", "order": 1, "title": {"vi": "Nền tảng", "en": "Foundations"}},
     {"id": "aids-to-awakening", "order": 2, "title": {"vi": "Phẩm trợ đạo", "en": "Awakening"}},
@@ -96,7 +96,7 @@
         "vi": "Mười hai chi: vô minh, hành, thức, danh sắc, sáu xứ, xúc, thọ, ái, thủ, hữu, sanh, già và chết.",
         "en": "The twelve links: ignorance, formations, consciousness, name and form, the six sense fields, contact, feeling, craving, clinging, becoming, birth, old age and death."
       },
-      "entries": ["avijja", "sankhara", "vinnana", "namarupa", "salayatana", "phassa", "vedana", "tanha", "upadana", "bhava", "jati", "jaramarana"]
+      "entries": ["avijja", "sankhara", "vinnana", "namarupa", "salayatana", "phassa", "vedana", "tanha", "upadana", "bhava", "jati", "jaramarana", "paticcasamuppada"]
     },
     {
       "id": "four-abidings",
@@ -140,7 +140,7 @@
         "vi": "Các từ gặp ở nhiều nơi trong kinh: dhamma, tâm, lậu hoặc, Niết-bàn, xứ.",
         "en": "Words met in many places in the suttas: dhamma, mind, the outflows, Nibbāna, the sense bases."
       },
-      "entries": ["dhamma", "citta", "asava", "nibbana", "ayatana"]
+      "entries": ["dhamma", "citta", "asava", "nibbana"]
     },
     {
       "id": "thirty-seven-aids",
@@ -229,6 +229,83 @@
         "en": "The way of practice and what supports it: wise attention, heedfulness, good friendship, contentment."
       },
       "entries": ["patipada", "yonisomanasikara", "appamada", "kalyanamitta", "santutthi"]
+    },
+    {
+      "id": "causes-and-conditions",
+      "group": "foundations",
+      "order": 21,
+      "title": {"vi": "Nhân và duyên", "en": "Causes and conditions"},
+      "description": {
+        "vi": "Những chữ Pāli nói về nhân, duyên và sự tuỳ thuộc lẫn nhau.",
+        "en": "Pāli words for cause, condition and dependence."
+      },
+      "entries": ["paticcasamuppada", "paccaya", "hetu", "nidana", "idappaccayata"]
+    },
+    {
+      "id": "twelve-bases",
+      "group": "foundations",
+      "order": 22,
+      "title": {"vi": "Mười hai xứ", "en": "The twelve sense bases"},
+      "description": {
+        "vi": "Sáu căn và sáu cảnh, chỗ kinh nghiệm sinh khởi.",
+        "en": "The six sense faculties and their six objects, where experience arises."
+      },
+      "entries": ["ayatana", "cakkhu", "sota", "ghana", "jivha", "kaya", "mano", "rupa", "sadda", "gandha", "rasa", "photthabba", "dhamma"]
+    },
+    {
+      "id": "elements",
+      "group": "foundations",
+      "order": 23,
+      "title": {"vi": "Bốn đại và các yếu tố", "en": "The four great elements and other elements"},
+      "description": {
+        "vi": "Giới là yếu tố; bốn đại là đất, nước, lửa, gió, thêm hư không giới.",
+        "en": "The four great elements of earth, water, fire and air, with the space element."
+      },
+      "entries": ["dhatu", "mahabhuta", "pathavidhatu", "apodhatu", "tejodhatu", "vayodhatu", "akasadhatu"]
+    },
+    {
+      "id": "four-nutriments",
+      "group": "foundations",
+      "order": 24,
+      "title": {"vi": "Bốn thức ăn", "en": "The four nutriments"},
+      "description": {
+        "vi": "Đoàn thực, xúc, tư niệm của ý và thức: bốn món nuôi sự sống tiếp diễn.",
+        "en": "Material food, contact, mental intention and consciousness: what sustains continued existence."
+      },
+      "entries": ["ahara", "kabalikara", "phassa", "manosancetana", "vinnana"]
+    },
+    {
+      "id": "kinds-of-feeling",
+      "group": "foundations",
+      "order": 25,
+      "title": {"vi": "Các loại thọ", "en": "Kinds of feeling"},
+      "description": {
+        "vi": "Ba thọ và năm cách kể theo thân, tâm: lạc, khổ, hỷ, ưu, xả.",
+        "en": "Pleasant, painful and neutral feeling, with joy, distress and equanimity."
+      },
+      "entries": ["vedana", "sukha", "dukkha", "adukkhamasukha", "somanassa", "domanassa", "upekkha"]
+    },
+    {
+      "id": "gratification-danger-escape",
+      "group": "foundations",
+      "order": 26,
+      "title": {"vi": "Vị ngọt, sự nguy hại, sự xuất ly", "en": "Gratification, danger and escape"},
+      "description": {
+        "vi": "Ba điều kinh thường cùng xét đối với mỗi pháp.",
+        "en": "Three things the suttas often examine together."
+      },
+      "entries": ["assada", "adinava", "nissarana"]
+    },
+    {
+      "id": "notions-of-self",
+      "group": "defilements",
+      "order": 27,
+      "title": {"vi": "Chấp ngã", "en": "Notions of self"},
+      "description": {
+        "vi": "Những chữ nói về việc dựng nên “tôi”, “của tôi” và lời dạy vô ngã đối lại.",
+        "en": "Words for the making of “I” and “mine”, set beside the teaching of not-self."
+      },
+      "entries": ["atta", "ahankara", "mamankara", "papanca", "sakkaya", "mannita", "ditthi", "anatta"]
     }
   ],
   "unassigned": []

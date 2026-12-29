@@ -1,0 +1,165 @@
+{
+  "id": "jivha",
+  "lemma": "jivhā",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-08",
+  "ipa": "/d͡ʒɪʋɦɑː/",
+  "hint_vi": "",
+  "syllables": "jiv·hā",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "cái lưỡi; khả năng nếm (thiệt căn).",
+      "en": "tongue",
+      "src": "dpd",
+      "tag": "jivhā",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD không tách gốc; tiếng Sanskrit tương ứng là jihvā.",
+    "en": "DPD gives no root analysis; the Sanskrit counterpart is jihvā."
+  },
+  "related": [
+    {
+      "pali": "rasa",
+      "vi": "vị",
+      "en": "taste"
+    },
+    {
+      "pali": "ghāna",
+      "vi": "mũi",
+      "en": "nose"
+    },
+    {
+      "pali": "kāya",
+      "vi": "thân",
+      "en": "body"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Khippaṃ dhammaṃ vijānāti, jivhā sūparasaṃ yathā.",
+      "vi": "Người ấy mau hiểu Pháp, như lưỡi biết vị canh.",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Bālavagga (Dhp 65) (SuttaCentral: Dhp 65), bản VRI/CST4; trang PTS: tr. 10",
+      "ref_en": "Khuddakanikāya, Dhammapada, Bālavagga (Dhp 65) (SuttaCentral Dhp 65), VRI/CST4 edition; PTS page: p. 10",
+      "en": "… they swiftly understand the teaching, like a tongue the taste of the soup.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Jīvitaṃ avhāyatīti jivhā.",
+      "vi": "Nó gọi mời sự sống, nên gọi là lưỡi.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It calls to life, therefore it is the tongue.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+        "Câu Pháp Cú dùng lưỡi làm ví dụ: biết ngay vị, khác với cái muỗng ở trong canh mà không biết vị (câu 64)."
+      ],
+      "en": [
+        "Feminine noun, -ā stem, declined like “vedanā” (DPD).",
+        "The Dhammapada verse uses the tongue as an image: it knows the taste at once, unlike the spoon of verse 64."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vedanā”",
+        "en": "Feminine, declined like “vedanā”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "jivhā",
+            "jivhā, jivhāyo",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "jivhaṃ",
+            "jivhā, jivhāyo",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "jivhā, jivhāya",
+            "jivhābhi, jivhāhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "jivhāya",
+            "jivhānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "jivhato, jivhāto, jivhāya",
+            "jivhābhi, jivhāhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "jivhāya",
+            "jivhānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "jivhāya, jivhāyaṃ",
+            "jivhāsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "jivha, jivhe",
+            "jivhā, jivhāyo, jivhe",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "jivhā: Chủ cách, số ít, giống cái; “sūparasaṃ” (vị canh) ở Đối cách; “yathā” là “như”.",
+        "en": "jivhā: nominative singular feminine; “sūparasaṃ” (the taste of soup) is accusative; “yathā” means “like”."
+      },
+      {
+        "vi": "Đây là lối giải chữ của Chú giải theo âm gần giống (jīvita, avhāyati), không phải từ nguyên theo ngữ học.",
+        "en": "This is a commentarial word play on similar sounds (jīvita, avhāyati), not a linguistic etymology."
+      }
+    ]
+  }
+}

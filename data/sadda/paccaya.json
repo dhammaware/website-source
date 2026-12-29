@@ -1,0 +1,179 @@
+{
+  "id": "paccaya",
+  "lemma": "paccaya",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-26",
+  "ipa": "/pət͡ʃt͡ʃəjə/",
+  "hint_vi": "",
+  "syllables": "pac·ca·ya",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "duyên; điều kiện; lý do.",
+      "en": "cause; reason; supporting condition",
+      "src": "dpd",
+      "tag": "paccaya 3",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "vật dụng cần thiết (bốn món của người xuất gia).",
+      "en": "requisite; necessity",
+      "src": "dpd",
+      "tag": "paccaya 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "tiếp vĩ ngữ (ngữ pháp).",
+      "en": "(gram) suffix",
+      "src": "dpd",
+      "tag": "paccaya 6",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: pati + √i (đi) + a; nghĩa đen “đi trở lại”.",
+    "en": "DPD: pati + √i (to go) + a; literally “going back”."
+  },
+  "related": [
+    {
+      "pali": "hetu",
+      "vi": "nhân",
+      "en": "cause"
+    },
+    {
+      "pali": "paṭiccasamuppāda",
+      "vi": "duyên khởi",
+      "en": "dependent origination"
+    },
+    {
+      "pali": "nidāna",
+      "vi": "duyên do",
+      "en": "source"
+    },
+    {
+      "pali": "idappaccayatā",
+      "vi": "tính tuỳ thuộc duyên này",
+      "en": "specific conditionality"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Jātipaccayā, bhikkhave, jarāmaraṇaṃ.",
+      "vi": "Này các tỳ khưu, do duyên sinh mà có già chết.",
+      "ref_vi": "Saṃyuttanikāya, Nidānasaṃyutta, Paccayasutta (SN 12.20) (SuttaCentral: SN 12.20), bản VRI/CST4; trang PTS: tập 2, tr. 25",
+      "ref_en": "Saṃyuttanikāya, Nidānasaṃyutta, Paccayasutta (SN 12.20) (SuttaCentral SN 12.20), VRI/CST4 edition; PTS page: vol. 2, p. 25",
+      "en": "Rebirth is a requirement for old age and death.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "paṭicca etasmā etīti paccayo",
+      "vi": "Nương vào đó mà (quả) đi đến, nên gọi là duyên.",
+      "ref_vi": "Itivuttaka-aṭṭhakathā (Paramatthadīpanī), Mūlasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 1",
+      "ref_en": "Itivuttaka-aṭṭhakathā (Paramatthadīpanī), Mūlasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 1",
+      "en": "Depending on it (the result) comes about, therefore it is a condition.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Ở cuối chữ ghép, -paccayā nghĩa là “do duyên …”."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "At the end of a compound, -paccayā means “conditioned by …”."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "paccayo",
+            "paccayā, paccayāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "paccayaṃ",
+            "paccaye",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "paccayā, paccayena",
+            "paccayebhi, paccayehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "paccayassa, paccayāya",
+            "paccayānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "paccayato, paccayamhā, paccayasmā, paccayā",
+            "paccayato, paccayebhi, paccayehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "paccayassa",
+            "paccayāna, paccayānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "paccayamhi, paccayasmiṃ, paccaye",
+            "paccayesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "paccaya, paccayā",
+            "paccayā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "jātipaccayā: jāti + paccaya, ở Xuất xứ cách, “do duyên sinh”.",
+        "en": "jātipaccayā: jāti + paccaya in the ablative, “with birth as condition”."
+      },
+      {
+        "vi": "etīti = eti + iti: giải chữ bằng động từ “eti” (đi đến), cùng gốc √i.",
+        "en": "etīti = eti + iti: explained by the verb “eti” (comes), from the same root √i."
+      }
+    ]
+  }
+}

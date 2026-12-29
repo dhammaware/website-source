@@ -1,0 +1,165 @@
+{
+  "id": "kabalikara",
+  "lemma": "kabaḷīkāra",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-23",
+  "ipa": "/kəbəɭiːkɑːɾə/",
+  "hint_vi": "",
+  "syllables": "ka·ba·ḷī·kā·ra",
+  "pos": {
+    "vi": "tính từ",
+    "en": "adjective"
+  },
+  "meanings": [
+    {
+      "vi": "(thức ăn) nắm thành vắt, ăn bằng miệng; thuộc vật chất (đoàn thực).",
+      "en": "(of food) material; physical; edible",
+      "src": "dpd",
+      "tag": "kabaḷīkāra",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: kabaḷa (vắt cơm) + kāra (làm); nghĩa đen “được làm thành vắt”.",
+    "en": "DPD: kabaḷa (mouthful) + kāra (making); literally “made into morsels”."
+  },
+  "related": [
+    {
+      "pali": "āhāra",
+      "vi": "thức ăn",
+      "en": "nutriment"
+    },
+    {
+      "pali": "phassa",
+      "vi": "xúc",
+      "en": "contact"
+    },
+    {
+      "pali": "manosañcetanā",
+      "vi": "tư niệm của ý",
+      "en": "mental intention"
+    },
+    {
+      "pali": "viññāṇa",
+      "vi": "thức",
+      "en": "consciousness"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Kabaḷīkāro āhāro – oḷāriko vā sukhumo vā, phasso dutiyo, manosañcetanā tatiyā, viññāṇaṃ catutthaṃ.",
+      "vi": "Đoàn thực, thô hoặc tế; thứ hai là xúc, thứ ba là tư niệm của ý, thứ tư là thức.",
+      "ref_vi": "Saṃyuttanikāya, Nidānasaṃyutta, Āhārasutta (SN 12.11) (SuttaCentral: SN 12.11), bản VRI/CST4; trang PTS: tập 2, tr. 11",
+      "ref_en": "Saṃyuttanikāya, Nidānasaṃyutta, Āhārasutta (SN 12.11) (SuttaCentral SN 12.11), VRI/CST4 edition; PTS page: vol. 2, p. 11",
+      "en": "Edible food, whether solid or subtle; contact is the second, mental intention the third, and consciousness the fourth.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Kabaḷīkāro āhāroti kabaḷaṃ katvā ajjhoharitabbato kabaḷīkāro āhāro, odanakummāsādivatthukāya ojāyetaṃ adhivacanaṃ.",
+      "vi": "“Đoàn thực”: vì được làm thành vắt rồi nuốt vào nên gọi là đoàn thực; đây là tên của dưỡng chất nương trong cơm, bánh và các món khác.",
+      "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Āhāravāravaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 207–208",
+      "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Āhāravāravaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, pp. 207–208",
+      "en": "“Material food”: it is so called because it is swallowed after being made into morsels; it is a name for the nutritive essence found in rice, porridge and the like.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Tính từ gốc -a, theo giống và số của danh từ đi cùng; bảng dưới là giống đực, biến cách như “dhamma”.",
+        "Gần như luôn đi với “āhāra”; bảng dưới là giống đực như danh từ ấy."
+      ],
+      "en": [
+        "Adjective with an -a stem, following its noun; the table gives the masculine, declined like “dhamma”.",
+        "It almost always goes with “āhāra”; the table gives the masculine, as for that noun."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực (tính từ), biến cách như “dhamma”",
+        "en": "Masculine (adjective), declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "kabaḷīkāro",
+            "kabaḷīkārā, kabaḷīkārāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "kabaḷīkāraṃ",
+            "kabaḷīkāre",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "kabaḷīkārā, kabaḷīkārena",
+            "kabaḷīkārebhi, kabaḷīkārehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "kabaḷīkārassa, kabaḷīkārāya",
+            "kabaḷīkārānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "kabaḷīkārato, kabaḷīkāramhā, kabaḷīkārasmā, kabaḷīkārā",
+            "kabaḷīkārato, kabaḷīkārebhi, kabaḷīkārehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "kabaḷīkārassa",
+            "kabaḷīkārāna, kabaḷīkārānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "kabaḷīkāramhi, kabaḷīkārasmiṃ, kabaḷīkāre",
+            "kabaḷīkāresu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "kabaḷīkāra, kabaḷīkārā",
+            "kabaḷīkārā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "kabaḷīkāro: tính từ, Chủ cách số ít, đi theo “āhāro”.",
+        "en": "kabaḷīkāro: adjective, nominative singular, agreeing with “āhāro”."
+      },
+      {
+        "vi": "ajjhoharitabbato: Xuất xứ cách, “vì được nuốt vào”.",
+        "en": "ajjhoharitabbato: ablative, “because it is to be swallowed”."
+      }
+    ]
+  }
+}

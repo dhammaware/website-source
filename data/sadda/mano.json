@@ -1,0 +1,172 @@
+{
+  "id": "mano",
+  "lemma": "mano",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-10",
+  "ipa": "/mən̪oː/",
+  "hint_vi": "",
+  "syllables": "ma·no",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "ý; tâm; thuộc về ý.",
+      "en": "mind; mental",
+      "src": "dpd",
+      "tag": "mano 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "tâm ý (làm đối cách của hành động).",
+      "en": "mind; mentality",
+      "src": "dpd",
+      "tag": "mano 2",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √man (suy nghĩ) + o. Thân chữ là manas; mano là dạng Chủ cách và dạng đứng trong chữ ghép.",
+    "en": "DPD: √man (to think) + o. The stem is manas; mano is the nominative and the form used in compounds."
+  },
+  "related": [
+    {
+      "pali": "citta",
+      "vi": "tâm",
+      "en": "mind"
+    },
+    {
+      "pali": "viññāṇa",
+      "vi": "thức",
+      "en": "consciousness"
+    },
+    {
+      "pali": "dhamma",
+      "vi": "pháp (đối tượng của ý)",
+      "en": "mental object"
+    },
+    {
+      "pali": "manasikāra",
+      "vi": "tác ý",
+      "en": "attention"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Manopubbaṅgamā dhammā, manoseṭṭhā manomayā;",
+      "vi": "Các pháp có ý đi trước, ý làm chủ, do ý tạo thành.",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Yamakavagga (Dhp 1) (SuttaCentral: Dhp 1), bản VRI/CST4; trang PTS: tr. 1",
+      "ref_en": "Khuddakanikāya, Dhammapada, Yamakavagga (Dhp 1) (SuttaCentral Dhp 1), VRI/CST4 edition; PTS page: p. 1",
+      "en": "Intention is the leader of things; intention is first, they’re made by intention.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Manatīti mano.",
+      "vi": "Nó biết nghĩ, nên gọi là ý.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It thinks, therefore it is mind.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -as, biến cách như “mano” (DPD).",
+        "Thuộc nhóm chữ “mano” (gốc -as), biến cách khác với chữ gốc -a: Sử dụng cách “manasā”, Định sở cách “manasi”."
+      ],
+      "en": [
+        "Masculine noun, -as stem, declined like “mano” (DPD).",
+        "It belongs to the “mano group” (-as stems), which differs from a-stems: instrumental “manasā”, locative “manasi”."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “mano”",
+        "en": "Masculine, declined like “mano”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "mano",
+            "manā, manāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "manaṃ, mano",
+            "mane",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "manasā, manena",
+            "manehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "manaso, manassa",
+            "manānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "manato, manamhā, manasā, manasmā, manā",
+            "manehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "manaso, manassa",
+            "manānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "manamhi, manasi, manasmiṃ, mane",
+            "manesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "mana, manā",
+            "manā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "mano đứng đầu chữ ghép: manopubbaṅgamā (có ý đi trước), manoseṭṭhā (ý làm chủ), manomayā (do ý tạo).",
+        "en": "mano stands first in compounds: manopubbaṅgamā (led by mind), manoseṭṭhā (mind is chief), manomayā (mind-made)."
+      },
+      {
+        "vi": "manatīti = manati + iti: giải danh từ bằng động từ cùng gốc √man.",
+        "en": "manatīti = manati + iti: the noun is explained by a verb from the same root √man."
+      }
+    ]
+  }
+}

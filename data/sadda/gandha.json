@@ -1,0 +1,172 @@
+{
+  "id": "gandha",
+  "lemma": "gandha",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-12",
+  "ipa": "/gən̪d̪ʰə/",
+  "hint_vi": "",
+  "syllables": "gan·dha",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "mùi; hơi.",
+      "en": "smell; scent; odour",
+      "src": "dpd",
+      "tag": "gandha 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "hương thơm; chất thơm.",
+      "en": "perfume; fragrance",
+      "src": "dpd",
+      "tag": "gandha 2",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √ghā (ngửi) + na.",
+    "en": "DPD: √ghā (to smell) + na."
+  },
+  "related": [
+    {
+      "pali": "ghāna",
+      "vi": "mũi",
+      "en": "nose"
+    },
+    {
+      "pali": "rasa",
+      "vi": "vị",
+      "en": "taste"
+    },
+    {
+      "pali": "sīla",
+      "vi": "giới",
+      "en": "virtue"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Na pupphagandho paṭivātameti, na candanaṃ tagaramallikā",
+      "vi": "Hương hoa không bay ngược gió, hương chiên đàn, già la hay hoa nhài cũng vậy.",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Pupphavagga (Dhp 54) (SuttaCentral: Dhp 54), bản VRI/CST4; trang PTS: tr. 8",
+      "ref_en": "Khuddakanikāya, Dhammapada, Pupphavagga (Dhp 54) (SuttaCentral Dhp 54), VRI/CST4 edition; PTS page: p. 8",
+      "en": "The fragrance of flowers doesn’t spread upwind, nor sandalwood, pinwheel, or jasmine;",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Gandhayatīti gandho; attano vatthuṃ sūcayatīti attho.",
+      "vi": "Nó tỏa mùi, nên gọi là mùi; nghĩa là nó cho biết vật mang nó.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It gives off a smell, therefore it is odour; the meaning is that it discloses its own basis.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Câu Pháp Cú kế tiếp nói hương của người có giới đức bay ngược gió được."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "The following verses say that the fragrance of the virtuous does travel against the wind."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "gandho",
+            "gandhā, gandhāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "gandhaṃ",
+            "gandhe",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "gandhā, gandhena",
+            "gandhebhi, gandhehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "gandhassa, gandhāya",
+            "gandhānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "gandhato, gandhamhā, gandhasmā, gandhā",
+            "gandhato, gandhebhi, gandhehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "gandhassa",
+            "gandhāna, gandhānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "gandhamhi, gandhasmiṃ, gandhe",
+            "gandhesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "gandha, gandhā",
+            "gandhā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "pupphagandho: chữ ghép puppha (hoa) + gandha (hương), Chủ cách số ít.",
+        "en": "pupphagandho: compound of puppha (flower) + gandha (scent), nominative singular."
+      },
+      {
+        "vi": "sūcayati: chỉ ra, cho biết.",
+        "en": "sūcayati: indicates, discloses."
+      }
+    ]
+  }
+}

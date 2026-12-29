@@ -1,0 +1,165 @@
+{
+  "id": "assada",
+  "lemma": "assāda",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-30",
+  "ipa": "/əs̪s̪ɑːd̪ə/",
+  "hint_vi": "",
+  "syllables": "as·sā·da",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "vị ngọt; sự thoả thích; sự ưa thích.",
+      "en": "enjoyment; satisfaction; gratification",
+      "src": "dpd",
+      "tag": "assāda",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: ā + √sād (nếm) + a; nghĩa đen “vị nếm”.",
+    "en": "DPD: ā + √sād (to taste) + a; literally “taste”."
+  },
+  "related": [
+    {
+      "pali": "ādīnava",
+      "vi": "sự nguy hại",
+      "en": "danger"
+    },
+    {
+      "pali": "nissaraṇa",
+      "vi": "sự xuất ly",
+      "en": "escape"
+    },
+    {
+      "pali": "rasa",
+      "vi": "vị",
+      "en": "taste"
+    },
+    {
+      "pali": "taṇhā",
+      "vi": "ái",
+      "en": "craving"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "yaṃ kho rūpaṃ paṭicca uppajjati sukhaṃ somanassaṃ, ayaṃ rūpassa assādo.",
+      "vi": "Lạc và hỷ sinh khởi do duyên sắc, đó là vị ngọt của sắc.",
+      "ref_vi": "Saṃyuttanikāya, Khandhasaṃyutta, Assādasutta (SN 22.26) (SuttaCentral: SN 22.26), bản VRI/CST4; trang PTS: tập 3, tr. 28",
+      "ref_en": "Saṃyuttanikāya, Khandhasaṃyutta, Assādasutta (SN 22.26) (SuttaCentral SN 22.26), VRI/CST4 edition; PTS page: vol. 3, p. 28",
+      "en": "The pleasure and happiness that arise from form: this is its gratification.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Assādanti yaṃ rūpaṃ paṭicca…pe… yaṃ viññāṇaṃ paṭicca uppajjati sukhaṃ somanassaṃ, ayaṃ viññāṇassa assādoti, evaṃ tassā assādañca pajānāti.",
+      "vi": "“Vị ngọt”: lạc và hỷ sinh khởi do duyên sắc … do duyên thức, đó là vị ngọt của thức; như vậy vị ấy biết rõ vị ngọt của nó.",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Sattaviññāṇaṭṭhitivaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 512",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Sattaviññāṇaṭṭhitivaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 512",
+      "en": "“Gratification”: the pleasure and happiness that arise dependent on form … on consciousness, this is the gratification of consciousness; thus one understands its gratification.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Kinh thường xét ba điều đi cùng nhau: vị ngọt, sự nguy hại và sự xuất ly."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "The suttas often examine three things together: gratification, danger and escape."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "assādo",
+            "assādā, assādāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "assādaṃ",
+            "assāde",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "assādā, assādena",
+            "assādebhi, assādehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "assādassa, assādāya",
+            "assādānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "assādato, assādamhā, assādasmā, assādā",
+            "assādato, assādebhi, assādehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "assādassa",
+            "assādāna, assādānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "assādamhi, assādasmiṃ, assāde",
+            "assādesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "assāda, assādā",
+            "assādā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "assādo: Chủ cách, số ít; rūpassa: Sở hữu cách, “của sắc”.",
+        "en": "assādo: nominative singular; rūpassa: genitive, “of form”."
+      },
+      {
+        "vi": "“…pe…” là dấu lược đoạn lặp lại.",
+        "en": "“…pe…” marks an abbreviated repetition."
+      }
+    ]
+  }
+}

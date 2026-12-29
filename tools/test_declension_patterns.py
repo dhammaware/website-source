@@ -45,8 +45,8 @@ class Patterns(unittest.TestCase):
         self.assertGreater(n, 50)
 
     def test_single_table_patterns_present(self):
-        """Các mẫu ít gặp (bhiru, sukha, jati, anatta, atapi, bodhipakkhiya) cũng phải có ghi chú và hiện trên trang Việt, Anh."""
-        for eid, m in (("bhiru", "vāyodhātu"), ("sukha", "sukhadukkha"), ("jati", "jāti"), ("anatta", "atta"), ("atapi", "ātāpī"), ("bodhipakkhiya", "samannāgata")):
+        """Các mẫu ít gặp (bhiru, sukha, jati, anatta, atapi, bodhipakkhiya, cakkhu, hetu, mano) cũng phải có ghi chú và hiện trên trang Việt, Anh."""
+        for eid, m in (("bhiru", "vāyodhātu"), ("sukha", "sukhadukkha"), ("jati", "jāti"), ("anatta", "atta"), ("atapi", "ātāpī"), ("bodhipakkhiya", "samannāgata"), ("cakkhu", "cakkhu"), ("hetu", "hetu"), ("mano", "mano")):
             tb = next(t for i, t in tables() if i == eid)
             self.assertEqual(b.pattern_of(tb), m)
             for lang in ("vi", "en"):

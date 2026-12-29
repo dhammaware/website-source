@@ -1,0 +1,186 @@
+{
+  "id": "dhatu",
+  "lemma": "dhātu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-15",
+  "ipa": "/d̪ʰɑːt̪u/",
+  "hint_vi": "",
+  "syllables": "dhā·tu",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "giới; yếu tố; tính chất.",
+      "en": "element; property; state",
+      "src": "dpd",
+      "tag": "dhātu 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "một trong mười tám giới của kinh nghiệm: sáu căn, sáu cảnh, sáu thức.",
+      "en": "one of the eighteen elements of experience",
+      "src": "dpd",
+      "tag": "dhātu 6",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "xá lợi.",
+      "en": "relic",
+      "src": "dpd",
+      "tag": "dhātu 3",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "căn ngữ (ngữ pháp).",
+      "en": "verbal root",
+      "src": "dpd",
+      "tag": "dhātu 8",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √dhā (giữ, mang) + tu.",
+    "en": "DPD: √dhā (to hold, to bear) + tu."
+  },
+  "related": [
+    {
+      "pali": "mahābhūta",
+      "vi": "đại",
+      "en": "great element"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    },
+    {
+      "pali": "khandha",
+      "vi": "uẩn",
+      "en": "aggregate"
+    },
+    {
+      "pali": "pathavīdhātu",
+      "vi": "địa giới",
+      "en": "earth element"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "dhātunānattaṃ vo, bhikkhave, desessāmi.",
+      "vi": "Này các tỳ khưu, Ta sẽ giảng cho các ông về sự sai biệt của các giới.",
+      "ref_vi": "Saṃyuttanikāya, Dhātusaṃyutta, Dhātunānattasutta (SN 14.1) (SuttaCentral: SN 14.1), bản VRI/CST4; trang PTS: tập 2, tr. 140",
+      "ref_en": "Saṃyuttanikāya, Dhātusaṃyutta, Dhātunānattasutta (SN 14.1) (SuttaCentral SN 14.1), VRI/CST4 edition; PTS page: vol. 2, p. 140",
+      "en": "Mendicants, I will teach you the diversity of elements.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "tadeva nissattanijjīvaṭṭhena sabhāvadhāraṇaṭṭhena ca dhātūti nibbānadhātu",
+      "vi": "Chính pháp ấy được gọi là “giới” theo nghĩa không phải chúng sinh, không có mạng sống, và theo nghĩa mang tự tính; đó là Niết-bàn giới.",
+      "ref_vi": "Itivuttaka-aṭṭhakathā (Paramatthadīpanī), Nibbānadhātusuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 164",
+      "ref_en": "Itivuttaka-aṭṭhakathā (Paramatthadīpanī), Nibbānadhātusuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 164",
+      "en": "That very state is called “element” in the sense of having no being or life-principle and in the sense of bearing its own nature: the element of Nibbāna.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -u, biến cách như “vāyodhātu” (DPD).",
+        "Một chữ nhiều nghĩa: yếu tố, giới (mười tám giới), cõi (ba giới), xá lợi, căn ngữ. Phải xét theo câu."
+      ],
+      "en": [
+        "Feminine noun, -u stem, declined like “vāyodhātu” (DPD).",
+        "One word with many senses: element, the eighteen elements, the three realms, relic, verbal root. Context decides."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vāyodhātu”",
+        "en": "Feminine, declined like “vāyodhātu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "dhātu",
+            "dhātuyo, dhātū",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "dhātuṃ",
+            "dhātuyo, dhātū",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "dhātuyā",
+            "dhātūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "dhātuyā",
+            "dhātūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "dhātuto, dhātuyā",
+            "dhātūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "dhātuyā",
+            "dhātūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "dhātuyaṃ, dhātuyā",
+            "dhātusu, dhātūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "dhātu",
+            "dhātuyo, dhātū",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "dhātunānattaṃ: dhātu + nānatta (sự khác nhau), Đối cách, bổ ngữ của “desessāmi” (Ta sẽ giảng).",
+        "en": "dhātunānattaṃ: dhātu + nānatta (diversity), accusative, object of “desessāmi” (I will teach)."
+      },
+      {
+        "vi": "nissattanijjīvaṭṭhena, sabhāvadhāraṇaṭṭhena: Sử dụng cách, “theo nghĩa …”.",
+        "en": "nissattanijjīvaṭṭhena, sabhāvadhāraṇaṭṭhena: instrumental, “in the sense of …”."
+      }
+    ]
+  }
+}

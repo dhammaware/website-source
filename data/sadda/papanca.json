@@ -1,0 +1,165 @@
+{
+  "id": "papanca",
+  "lemma": "papañca",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-08",
+  "ipa": "/pəpəɲt͡ʃə/",
+  "hint_vi": "",
+  "syllables": "pa·pañ·ca",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "hý luận; sự lan man của tưởng nghĩ; vọng tưởng tăng triển.",
+      "en": "proliferation; endless conceptualization",
+      "src": "dpd",
+      "tag": "papañca",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: pa + √pañc (lan ra) + a; nghĩa đen “trải rộng ra”.",
+    "en": "DPD: pa + √pañc (to spread) + a; literally “expanding forward”."
+  },
+  "related": [
+    {
+      "pali": "taṇhā",
+      "vi": "ái",
+      "en": "craving"
+    },
+    {
+      "pali": "māna",
+      "vi": "mạn",
+      "en": "conceit"
+    },
+    {
+      "pali": "diṭṭhi",
+      "vi": "kiến",
+      "en": "view"
+    },
+    {
+      "pali": "vitakka",
+      "vi": "tầm, suy nghĩ",
+      "en": "thought"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Papañcābhiratā pajā, nippapañcā tathāgatā.",
+      "vi": "Người đời ưa thích hý luận, các đức Như Lai không hý luận.",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Malavagga (Dhp 254) (SuttaCentral: Dhp 254), bản VRI/CST4; trang PTS: tr. 37",
+      "ref_en": "Khuddakanikāya, Dhammapada, Malavagga (Dhp 254) (SuttaCentral Dhp 254), VRI/CST4 edition; PTS page: p. 37",
+      "en": "People enjoy proliferation, the Realized Ones are free of proliferation.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Papañcārāmatāti taṇhāmānadiṭṭhipapañcesu yuttapayuttatā.",
+      "vi": "“Sự vui thích trong hý luận” là việc buộc mình, dốc mình vào các hý luận ái, mạn, kiến.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Khuddakavatthuvibhaṅga, Chakkaniddesavaṇṇanā, bản VRI/CST4; trang PTS: tr. 508",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Khuddakavatthuvibhaṅga, Chakkaniddesavaṇṇanā, VRI/CST4 edition; PTS page: p. 508",
+      "en": "“Delight in proliferation” is being engaged and devoted to the proliferations of craving, conceit and views.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Kinh Mật Hoàn (MN 18) mô tả cách tưởng nghĩ lan ra từ sự tiếp xúc."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "The Madhupiṇḍika sutta (MN 18) describes how proliferation spreads from contact."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "papañco",
+            "papañcā, papañcāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "papañcaṃ",
+            "papañce",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "papañcā, papañcena",
+            "papañcebhi, papañcehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "papañcassa, papañcāya",
+            "papañcānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "papañcato, papañcamhā, papañcasmā, papañcā",
+            "papañcato, papañcebhi, papañcehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "papañcassa",
+            "papañcāna, papañcānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "papañcamhi, papañcasmiṃ, papañce",
+            "papañcesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "papañca, papañcā",
+            "papañcā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "papañcābhiratā: papañca + abhirata (ưa thích); nippapañcā: không hý luận.",
+        "en": "papañcābhiratā: papañca + abhirata (delighting); nippapañcā: free of proliferation."
+      },
+      {
+        "vi": "Chú giải kể ba thứ hý luận: ái, mạn, kiến.",
+        "en": "The commentary names three kinds: craving, conceit and views."
+      }
+    ]
+  }
+}

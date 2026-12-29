@@ -1,0 +1,179 @@
+{
+  "id": "sota",
+  "lemma": "sota",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-06",
+  "ipa": "/s̪oːt̪ə/",
+  "hint_vi": "",
+  "syllables": "so·ta",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "tai; lỗ tai.",
+      "en": "ear",
+      "src": "dpd",
+      "tag": "sota 2.1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "khả năng nghe (nhĩ căn).",
+      "en": "faculty of hearing",
+      "src": "dpd",
+      "tag": "sota 2.2",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "dòng nước; dòng chảy (từ đồng dạng, gốc khác).",
+      "en": "stream; river; current",
+      "src": "dpd",
+      "tag": "sota 1.1",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √su (nghe) + ta. Chữ sota “dòng chảy” đến từ một gốc √su khác.",
+    "en": "DPD: √su (to hear) + ta. The word sota “stream” comes from a different root √su."
+  },
+  "related": [
+    {
+      "pali": "sadda",
+      "vi": "tiếng",
+      "en": "sound"
+    },
+    {
+      "pali": "cakkhu",
+      "vi": "mắt",
+      "en": "eye"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    },
+    {
+      "pali": "sotāpanna",
+      "vi": "bậc Dự lưu",
+      "en": "stream-enterer"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "sotañca paṭicca sadde ca uppajjati viññāṇaṃ, sotaviññāṇaṃtveva saṅkhyaṃ gacchati",
+      "vi": "Do duyên tai và các tiếng mà thức sinh khởi, được gọi là nhĩ thức.",
+      "ref_vi": "Majjhimanikāya, Mahātaṇhāsaṅkhayasutta (MN 38) (SuttaCentral: MN 38), bản VRI/CST4; trang PTS: tập 1, tr. 259",
+      "ref_en": "Majjhimanikāya, Mahātaṇhāsaṅkhayasutta (MN 38) (SuttaCentral MN 38), VRI/CST4 edition; PTS page: vol. 1, p. 259",
+      "en": "Consciousness that arises dependent on the ear and sounds is reckoned as ear consciousness.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Suṇātīti sotaṃ.",
+      "vi": "Nó nghe, nên gọi là tai.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It hears, therefore it is the ear.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Cần phân biệt sota “tai” với sota “dòng”, như trong sotāpanna (người đã vào dòng). Nghĩa nào phải xét theo câu."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "Distinguish sota “ear” from sota “stream”, as in sotāpanna (one who has entered the stream). The sentence decides."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "sotaṃ",
+            "sotā, sotāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "sotaṃ",
+            "sotāni, sote",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "sotā, sotena",
+            "sotebhi, sotehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "sotassa, sotāya",
+            "sotānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "sotato, sotamhā, sotasmā, sotā",
+            "sotebhi, sotehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "sotassa",
+            "sotāna, sotānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "sotamhi, sotasmiṃ, sote",
+            "sotesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "sota, sotaṃ, sotā",
+            "sotā, sotāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "sotañca = sotaṃ + ca: Đối cách, đi với “paṭicca” (do duyên).",
+        "en": "sotañca = sotaṃ + ca: accusative, governed by “paṭicca” (dependent on)."
+      },
+      {
+        "vi": "suṇātīti = suṇāti + iti: giải danh từ bằng động từ “suṇāti” (nghe).",
+        "en": "suṇātīti = suṇāti + iti: the noun is explained by the verb “suṇāti” (hears)."
+      }
+    ]
+  }
+}

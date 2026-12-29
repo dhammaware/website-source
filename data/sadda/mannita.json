@@ -1,0 +1,165 @@
+{
+  "id": "mannita",
+  "lemma": "maññita",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-10",
+  "ipa": "/məɲɲɪt̪ə/",
+  "hint_vi": "",
+  "syllables": "mañ·ñi·ta",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "vọng tưởng; điều tưởng tượng; điều được nghĩ ra.",
+      "en": "imagination; speculation; the conceived",
+      "src": "dpd",
+      "tag": "maññita 1",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: mañña (nghĩ, tưởng) + ita; nghĩa đen “cái đã được nghĩ”.",
+    "en": "DPD: mañña (to think, conceive) + ita; literally “what is thought”."
+  },
+  "related": [
+    {
+      "pali": "māna",
+      "vi": "mạn",
+      "en": "conceit"
+    },
+    {
+      "pali": "papañca",
+      "vi": "hý luận",
+      "en": "proliferation"
+    },
+    {
+      "pali": "saññā",
+      "vi": "tưởng",
+      "en": "perception"
+    },
+    {
+      "pali": "diṭṭhi",
+      "vi": "kiến",
+      "en": "view"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Maññitaṃ, bhikkhu, rogo maññitaṃ gaṇḍo maññitaṃ sallaṃ.",
+      "vi": "Này tỳ khưu, vọng tưởng là bệnh, vọng tưởng là ung nhọt, vọng tưởng là mũi tên.",
+      "ref_vi": "Majjhimanikāya, Dhātuvibhaṅgasutta (MN 140) (SuttaCentral: MN 140), bản VRI/CST4; trang PTS: tập 3, tr. 246",
+      "ref_en": "Majjhimanikāya, Dhātuvibhaṅgasutta (MN 140) (SuttaCentral MN 140), VRI/CST4 edition; PTS page: vol. 3, p. 246",
+      "en": "Conceiving is a disease, a boil, a dart.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Maññitametanti taṇhāmaññitaṃ mānamaññitaṃ diṭṭhimaññitanti tividhampi vaṭṭati.",
+      "vi": "“Đây là điều vọng tưởng”: hiểu theo cả ba loại đều được, là vọng tưởng do ái, do mạn và do kiến.",
+      "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Dhātuvibhaṅgasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 5, tr. 60",
+      "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Dhātuvibhaṅgasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 5, p. 60",
+      "en": "“This is something conceived”: all three kinds fit, conceiving through craving, through conceit and through views.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Gốc từ là động tính từ quá khứ của maññati (tưởng), dùng như danh từ."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "It is the past participle of maññati (to conceive) used as a noun."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "maññitaṃ",
+            "maññitā, maññitāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "maññitaṃ",
+            "maññitāni, maññite",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "maññitā, maññitena",
+            "maññitebhi, maññitehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "maññitassa, maññitāya",
+            "maññitānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "maññitato, maññitamhā, maññitasmā, maññitā",
+            "maññitebhi, maññitehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "maññitassa",
+            "maññitāna, maññitānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "maññitamhi, maññitasmiṃ, maññite",
+            "maññitesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "maññita, maññitaṃ, maññitā",
+            "maññitā, maññitāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "maññitaṃ: Chủ cách, giống trung; rogo, gaṇḍo, sallaṃ là ba hình ảnh đặt cạnh.",
+        "en": "maññitaṃ: nominative neuter; rogo, gaṇḍo, sallaṃ are three images set beside it."
+      },
+      {
+        "vi": "tividhampi = tividhaṃ + api, “cả ba loại”.",
+        "en": "tividhampi = tividhaṃ + api, “all three kinds”."
+      }
+    ]
+  }
+}

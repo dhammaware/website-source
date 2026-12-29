@@ -1,0 +1,165 @@
+{
+  "id": "akasadhatu",
+  "lemma": "ākāsadhātu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-21",
+  "ipa": "/ɑːkɑːs̪əd̪ʰɑːt̪u/",
+  "hint_vi": "",
+  "syllables": "ā·kā·sa·dhā·tu",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "hư không giới; yếu tố không gian.",
+      "en": "space; space element",
+      "src": "dpd",
+      "tag": "ākāsadhātu",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: ākāsa (hư không) + dhātu (giới).",
+    "en": "DPD: ākāsa (space) + dhātu (element)."
+  },
+  "related": [
+    {
+      "pali": "dhātu",
+      "vi": "giới",
+      "en": "element"
+    },
+    {
+      "pali": "mahābhūta",
+      "vi": "đại",
+      "en": "great element"
+    },
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "form"
+    },
+    {
+      "pali": "pathavīdhātu",
+      "vi": "địa giới",
+      "en": "earth element"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Katamā ca, rāhula, ākāsadhātu?",
+      "vi": "Này Rāhula, thế nào là hư không giới?",
+      "ref_vi": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral: MN 62), bản VRI/CST4; trang PTS: tập 1, tr. 423",
+      "ref_en": "Majjhimanikāya, Mahārāhulovādasutta (MN 62) (SuttaCentral MN 62), VRI/CST4 edition; PTS page: vol. 1, p. 423",
+      "en": "And what is the space element?",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Ākāsadhātūti asamphuṭṭhadhātu.",
+      "vi": "“Hư không giới” là giới không bị chạm.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Dhātuvibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 55",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Dhātuvibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 55",
+      "en": "“The space element” is the untouched element.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -u, biến cách như “vāyodhātu” (DPD).",
+        "Hư không giới không nằm trong bốn đại; Kinh Rāhulovāda kể nó làm giới thứ năm."
+      ],
+      "en": [
+        "Feminine noun, -u stem, declined like “vāyodhātu” (DPD).",
+        "It is not one of the four great elements; the Rāhulovāda sutta lists it fifth."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vāyodhātu”",
+        "en": "Feminine, declined like “vāyodhātu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "ākāsadhātu",
+            "ākāsadhātuyo, ākāsadhātū",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "ākāsadhātuṃ",
+            "ākāsadhātuyo, ākāsadhātū",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "ākāsadhātuyā",
+            "ākāsadhātūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "ākāsadhātuyā",
+            "ākāsadhātūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "ākāsadhātuto, ākāsadhātuyā",
+            "ākāsadhātūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "ākāsadhātuyā",
+            "ākāsadhātūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "ākāsadhātuyaṃ, ākāsadhātuyā",
+            "ākāsadhātusu, ākāsadhātūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "ākāsadhātu",
+            "ākāsadhātuyo, ākāsadhātū",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "ākāsadhātu: Chủ cách, số ít, giống cái; “katamā” (cái nào) đi theo.",
+        "en": "ākāsadhātu: nominative singular feminine, with “katamā” (which)."
+      },
+      {
+        "vi": "asamphuṭṭha: a (không) + samphuṭṭha (bị chạm).",
+        "en": "asamphuṭṭha: a (not) + samphuṭṭha (touched)."
+      }
+    ]
+  }
+}

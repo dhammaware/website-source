@@ -1,0 +1,165 @@
+{
+  "id": "domanassa",
+  "lemma": "domanassa",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-04",
+  "ipa": "/d̪oːmən̪əs̪s̪ə/",
+  "hint_vi": "",
+  "syllables": "do·ma·nas·sa",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "ưu; sự buồn khổ trong tâm; bất mãn.",
+      "en": "(mental) suffering; distress; dejection",
+      "src": "dpd",
+      "tag": "domanassa 1",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: dur (xấu) + √man + as + ya; nghĩa đen “trạng thái tâm xấu”.",
+    "en": "DPD: dur (bad) + √man + as + ya; literally “bad mind state”."
+  },
+  "related": [
+    {
+      "pali": "somanassa",
+      "vi": "hỷ",
+      "en": "gladness"
+    },
+    {
+      "pali": "dukkha",
+      "vi": "khổ",
+      "en": "suffering"
+    },
+    {
+      "pali": "soka",
+      "vi": "sầu",
+      "en": "sorrow"
+    },
+    {
+      "pali": "vedanā",
+      "vi": "thọ",
+      "en": "feeling"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Yaṃ kho, bhikkhave, cetasikaṃ dukkhaṃ, cetasikaṃ asātaṃ, manosamphassajaṃ dukkhaṃ asātaṃ vedayitaṃ – idaṃ vuccati, bhikkhave, domanassindriyaṃ.",
+      "vi": "Cái khổ thuộc tâm, sự khó chịu thuộc tâm, cảm thọ khổ, khó chịu sinh từ ý xúc, này các tỳ khưu, đó gọi là ưu quyền.",
+      "ref_vi": "Saṃyuttanikāya, Indriyasaṃyutta, Paṭhamavibhaṅgasutta (SN 48.38) (SuttaCentral: SN 48.38), bản VRI/CST4; trang PTS: tập 5, tr. 209",
+      "ref_en": "Saṃyuttanikāya, Indriyasaṃyutta, Paṭhamavibhaṅgasutta (SN 48.38) (SuttaCentral SN 48.38), VRI/CST4 edition; PTS page: vol. 5, p. 209",
+      "en": "Mental pain, mental displeasure, the painful, unpleasant feeling that’s born from mind contact. This is called the faculty of sadness.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Dummanassa bhāvo domanassaṃ.",
+      "vi": "Trạng thái của người có tâm buồn là ưu.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Paṭiccasamuppādavibhaṅga, Suttantabhājanīyaṃ uddesavāravaṇṇanā, bản VRI/CST4; trang PTS: tr. 136",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Paṭiccasamuppādavibhaṅga, Suttantabhājanīyaṃ uddesavāravaṇṇanā, VRI/CST4 edition; PTS page: p. 136",
+      "en": "The state of one with an unhappy mind is distress.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -a, biến cách như “citta” (DPD).",
+        "Trong niệm xứ, chữ này đi trong cụm “abhijjhādomanassaṃ” (tham và ưu)."
+      ],
+      "en": [
+        "Neuter noun, -a stem, declined like “citta” (DPD).",
+        "In the satipaṭṭhāna formula it appears in “abhijjhādomanassaṃ” (covetousness and distress)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “citta”",
+        "en": "Neuter, declined like “citta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "domanassaṃ",
+            "domanassā, domanassāni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "domanassaṃ",
+            "domanassāni, domanasse",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "domanassā, domanassena",
+            "domanassebhi, domanassehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "domanassassa, domanassāya",
+            "domanassānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "domanassato, domanassamhā, domanassasmā, domanassā",
+            "domanassebhi, domanassehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "domanassassa",
+            "domanassāna, domanassānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "domanassamhi, domanassasmiṃ, domanasse",
+            "domanassesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "domanassa, domanassaṃ, domanassā",
+            "domanassā, domanassāni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "domanassindriyaṃ: domanassa + indriya, “ưu quyền”.",
+        "en": "domanassindriyaṃ: domanassa + indriya, “the faculty of distress”."
+      },
+      {
+        "vi": "dummanassa: Sở hữu cách, “của người có tâm buồn”.",
+        "en": "dummanassa: genitive, “of one with an unhappy mind”."
+      }
+    ]
+  }
+}

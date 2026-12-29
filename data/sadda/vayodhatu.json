@@ -1,0 +1,172 @@
+{
+  "id": "vayodhatu",
+  "lemma": "vāyodhātu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-20",
+  "ipa": "/ʋɑːjoːd̪ʰɑːt̪u/",
+  "hint_vi": "",
+  "syllables": "vā·yo·dhā·tu",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "phong giới; yếu tố gió, thể khí.",
+      "en": "gas; gaseous state",
+      "src": "dpd",
+      "tag": "vāyodhātu 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "yếu tố chuyển động (Thắng pháp).",
+      "en": "element of motion (Abhidhamma)",
+      "src": "dpd",
+      "tag": "vāyodhātu 2",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: vāyo (gió) + dhātu (giới).",
+    "en": "DPD: vāyo (wind) + dhātu (element)."
+  },
+  "related": [
+    {
+      "pali": "dhātu",
+      "vi": "giới",
+      "en": "element"
+    },
+    {
+      "pali": "mahābhūta",
+      "vi": "đại",
+      "en": "great element"
+    },
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "form"
+    },
+    {
+      "pali": "ākāsadhātu",
+      "vi": "hư không giới",
+      "en": "space element"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Katamā cāvuso, vāyodhātu?",
+      "vi": "Này hiền giả, thế nào là phong giới?",
+      "ref_vi": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral: MN 28), bản VRI/CST4; trang PTS: tập 1, tr. 188",
+      "ref_en": "Majjhimanikāya, Mahāhatthipadopamasutta (MN 28) (SuttaCentral MN 28), VRI/CST4 edition; PTS page: vol. 1, p. 188",
+      "en": "And what is the air element?",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Vāyodhātu vitthambhanalakkhaṇā, samudīraṇarasā, abhinīhārapaccupaṭṭhānā.",
+      "vi": "Phong giới có đặc tính là chống đỡ, phận sự là làm cho chuyển động, biểu hiện là đưa đi.",
+      "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, bản VRI/CST4; trang PTS: tr. 332",
+      "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Upādābhājanīyakathā, VRI/CST4 edition; PTS page: p. 332",
+      "en": "The air element has supporting as its characteristic, causing movement as its function, and conveying as its manifestation.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -u, biến cách như “vāyodhātu” (DPD).",
+        "Hơi thở vào ra được kinh kể trong phong giới."
+      ],
+      "en": [
+        "Feminine noun, -u stem, declined like “vāyodhātu” (DPD).",
+        "The sutta counts the in- and out-breaths within the air element."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vāyodhātu”",
+        "en": "Feminine, declined like “vāyodhātu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "vāyodhātu",
+            "vāyodhātuyo, vāyodhātū",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "vāyodhātuṃ",
+            "vāyodhātuyo, vāyodhātū",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "vāyodhātuyā",
+            "vāyodhātūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "vāyodhātuyā",
+            "vāyodhātūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "vāyodhātuto, vāyodhātuyā",
+            "vāyodhātūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "vāyodhātuyā",
+            "vāyodhātūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "vāyodhātuyaṃ, vāyodhātuyā",
+            "vāyodhātusu, vāyodhātūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "vāyodhātu",
+            "vāyodhātuyo, vāyodhātū",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "vāyodhātu: Chủ cách, số ít, giống cái; “katamā” (cái nào) đi theo.",
+        "en": "vāyodhātu: nominative singular feminine, with “katamā” (which)."
+      },
+      {
+        "vi": "vitthambhana: chống đỡ, giữ cho căng.",
+        "en": "vitthambhana: supporting, distending."
+      }
+    ]
+  }
+}

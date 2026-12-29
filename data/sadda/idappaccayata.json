@@ -1,0 +1,165 @@
+{
+  "id": "idappaccayata",
+  "lemma": "idappaccayatā",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-29",
+  "ipa": "/ɪd̪əppət͡ʃt͡ʃəjət̪ɑː/",
+  "hint_vi": "",
+  "syllables": "i·dap·pac·ca·ya·tā",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "tính tuỳ thuộc duyên này; y tánh duyên.",
+      "en": "specific conditionality; dependence",
+      "src": "dpd",
+      "tag": "idappaccayatā",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: idaṃ (cái này) + paccaya (duyên) + tā.",
+    "en": "DPD: idaṃ (this) + paccaya (condition) + tā."
+  },
+  "related": [
+    {
+      "pali": "paṭiccasamuppāda",
+      "vi": "duyên khởi",
+      "en": "dependent origination"
+    },
+    {
+      "pali": "paccaya",
+      "vi": "duyên",
+      "en": "condition"
+    },
+    {
+      "pali": "hetu",
+      "vi": "nhân",
+      "en": "cause"
+    },
+    {
+      "pali": "dhamma",
+      "vi": "pháp",
+      "en": "principle"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "ṭhitāva sā dhātu dhammaṭṭhitatā dhammaniyāmatā idappaccayatā.",
+      "vi": "Yếu tính ấy vẫn an trú: tính an trú của pháp, tính quyết định của pháp, tính tuỳ thuộc duyên này.",
+      "ref_vi": "Saṃyuttanikāya, Nidānasaṃyutta, Paccayasutta (SN 12.20) (SuttaCentral: SN 12.20), bản VRI/CST4; trang PTS: tập 2, tr. 25",
+      "ref_en": "Saṃyuttanikāya, Nidānasaṃyutta, Paccayasutta (SN 12.20) (SuttaCentral SN 12.20), VRI/CST4 edition; PTS page: vol. 2, p. 25",
+      "en": "Whether Realized Ones arise or not, this law of nature persists, this regularity of natural principles, this surety of natural principles, specific conditionality.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Idappaccayatāpaṭiccasamuppādoti imesaṃ paccayā idappaccayā, idappaccayā eva idappaccayatā, idappaccayatā ca sā paṭiccasamuppādo cāti idappaccayatāpaṭiccasamuppādo.",
+      "vi": "“Y tánh duyên khởi”: duyên của những pháp này là idappaccaya; chính idappaccaya là idappaccayatā; nó vừa là y tánh, vừa là duyên khởi, nên gọi là y tánh duyên khởi.",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmayācanakathāvaṇṇanā, bản VRI/CST4; trang PTS: tập 2, tr. 464",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Brahmayācanakathāvaṇṇanā, VRI/CST4 edition; PTS page: vol. 2, p. 464",
+      "en": "“Specific conditionality, dependent origination”: the conditions of these states are idappaccayā; these themselves are idappaccayatā; it is both specific conditionality and dependent origination.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -ā, biến cách như “vedanā” (DPD).",
+        "Là danh từ trừu tượng, hầu như chỉ dùng số ít."
+      ],
+      "en": [
+        "Feminine noun, -ā stem, declined like “vedanā” (DPD).",
+        "An abstract noun, used almost only in the singular."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “vedanā”",
+        "en": "Feminine, declined like “vedanā”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "idappaccayatā",
+            "idappaccayatā, idappaccayatāyo",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "idappaccayataṃ",
+            "idappaccayatā, idappaccayatāyo",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "idappaccayatā, idappaccayatāya",
+            "idappaccayatābhi, idappaccayatāhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "idappaccayatāya",
+            "idappaccayatānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "idappaccayatato, idappaccayatāto, idappaccayatāya",
+            "idappaccayatābhi, idappaccayatāhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "idappaccayatāya",
+            "idappaccayatānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "idappaccayatāya, idappaccayatāyaṃ",
+            "idappaccayatāsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "idappaccayata, idappaccayate",
+            "idappaccayatā, idappaccayatāyo, idappaccayate",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "idappaccayatā: Chủ cách, số ít, giống cái, cùng kể với “dhammaṭṭhitatā” và “dhammaniyāmatā”.",
+        "en": "idappaccayatā: nominative singular feminine, listed with “dhammaṭṭhitatā” and “dhammaniyāmatā”."
+      },
+      {
+        "vi": "Hậu tố -tā ở đây không đổi nghĩa: idappaccayā eva idappaccayatā.",
+        "en": "Here the suffix -tā adds no new meaning: idappaccayā eva idappaccayatā."
+      }
+    ]
+  }
+}

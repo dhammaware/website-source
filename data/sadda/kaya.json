@@ -1,0 +1,179 @@
+{
+  "id": "kaya",
+  "lemma": "kāya",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-09",
+  "ipa": "/kɑːjə/",
+  "hint_vi": "",
+  "syllables": "kā·ya",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "thân; thân thể.",
+      "en": "body; physical body",
+      "src": "dpd",
+      "tag": "kāya 1.1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "nhóm; đoàn; tập hợp.",
+      "en": "group; collection; multitude",
+      "src": "dpd",
+      "tag": "kāya 1.2",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "sự hiện hữu về vật chất; thân mạng.",
+      "en": "physical existence",
+      "src": "dpd",
+      "tag": "kāya 1.5",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √ci (chất chứa) + a; nghĩa đen “sự tích tụ”.",
+    "en": "DPD: √ci (to heap up) + a; literally “accumulation”."
+  },
+  "related": [
+    {
+      "pali": "phoṭṭhabba",
+      "vi": "xúc (vật chạm)",
+      "en": "tactile object"
+    },
+    {
+      "pali": "kāyānupassanā",
+      "vi": "quán thân",
+      "en": "contemplation of the body"
+    },
+    {
+      "pali": "sakkāya",
+      "vi": "tự thân",
+      "en": "identity"
+    },
+    {
+      "pali": "kāyagatāsati",
+      "vi": "niệm thân",
+      "en": "mindfulness of the body"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Kāyena saṃvaro sādhu, sādhu vācāya saṃvaro;",
+      "vi": "Lành thay phòng hộ thân, lành thay phòng hộ lời.",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Bhikkhuvagga (Dhp 361) (SuttaCentral: Dhp 361), bản VRI/CST4; trang PTS: tr. 52",
+      "ref_en": "Khuddakanikāya, Dhammapada, Bhikkhuvagga (Dhp 361) (SuttaCentral Dhp 361), VRI/CST4 edition; PTS page: p. 52",
+      "en": "Restraint of the body is good; good is restraint of speech;",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Kucchitānaṃ sāsavadhammānaṃ āyoti kāyo.",
+      "vi": "Là chỗ sinh ra những pháp hữu lậu đáng chê, nên gọi là thân.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "It is the source of contemptible states bound up with the taints, therefore it is kāya.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Với tư cách nội xứ, kāya là nơi biết sự xúc chạm; trong chữ ghép khác, kāya còn nghĩa là “nhóm”, như sattakāya (loài chúng sinh)."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "As a sense base kāya is where touch is known; in compounds it also means “group”, as in sattakāya (class of beings)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "kāyo",
+            "kāyā, kāyāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "kāyaṃ",
+            "kāye",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "kāyā, kāyena",
+            "kāyebhi, kāyehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "kāyassa, kāyāya",
+            "kāyānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "kāyato, kāyamhā, kāyasmā, kāyā",
+            "kāyato, kāyebhi, kāyehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "kāyassa",
+            "kāyāna, kāyānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "kāyamhi, kāyasmiṃ, kāye",
+            "kāyesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "kāya, kāyā",
+            "kāyā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "kāyena: Sử dụng cách, số ít; “kāyena saṃvaro” là sự phòng hộ về thân.",
+        "en": "kāyena: instrumental singular; “kāyena saṃvaro” is restraint in body."
+      },
+      {
+        "vi": "Chú giải tách chữ: ku (đáng chê) + āya (chỗ sinh). Đây là lối giải theo ý, khác với gốc √ci mà DPD ghi.",
+        "en": "The commentary splits the word into ku (contemptible) + āya (source). This is an edifying explanation, different from the root √ci in DPD."
+      }
+    ]
+  }
+}

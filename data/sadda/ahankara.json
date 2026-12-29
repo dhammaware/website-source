@@ -1,0 +1,165 @@
+{
+  "id": "ahankara",
+  "lemma": "ahaṅkāra",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-06",
+  "ipa": "/əɦəŋkɑːɾə/",
+  "hint_vi": "",
+  "syllables": "a·haṅ·kā·ra",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "sự tạo tác “tôi”; ngã kiến, chấp “tôi là thế này”.",
+      "en": "I-making; self-identification; egotism",
+      "src": "dpd",
+      "tag": "ahaṅkāra",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: ahaṃ (tôi) + kāra (sự làm).",
+    "en": "DPD: ahaṃ (I) + kāra (making)."
+  },
+  "related": [
+    {
+      "pali": "mamaṅkāra",
+      "vi": "sự tạo tác “của tôi”",
+      "en": "mine-making"
+    },
+    {
+      "pali": "māna",
+      "vi": "mạn",
+      "en": "conceit"
+    },
+    {
+      "pali": "attā",
+      "vi": "tự ngã",
+      "en": "self"
+    },
+    {
+      "pali": "diṭṭhi",
+      "vi": "kiến",
+      "en": "view"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "kathaṃ nu kho, bhante, jānato, kathaṃ passato imasmiñca saviññāṇake kāye bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā na hontī",
+      "vi": "Bạch ngài, biết thế nào, thấy thế nào thì đối với thân có thức này và đối với mọi tướng bên ngoài không còn ngã kiến, ngã sở kiến và mạn tuỳ miên?",
+      "ref_vi": "Saṃyuttanikāya, Khandhasaṃyutta, Rādhasutta (SN 22.71) (SuttaCentral: SN 22.71), bản VRI/CST4; trang PTS: tập 3, tr. 80",
+      "ref_en": "Saṃyuttanikāya, Khandhasaṃyutta, Rādhasutta (SN 22.71) (SuttaCentral SN 22.71), VRI/CST4 edition; PTS page: vol. 3, p. 80",
+      "en": "“Sir, how does one know and see so that there’s no I-making, mine-making, or underlying tendency to conceit for this conscious body and externally for all signs?”",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Ettha hi ahaṃkāro diṭṭhi, mamaṃkāro taṇhā, mānānusayo māno.",
+      "vi": "Ở đây, sự tạo tác “tôi” là kiến, sự tạo tác “của tôi” là ái, mạn tuỳ miên là mạn.",
+      "ref_vi": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Aggivacchasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 198",
+      "ref_en": "Majjhimanikāya-aṭṭhakathā (Papañcasūdanī), Aggivacchasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 198",
+      "en": "Here I-making is view, mine-making is craving, and the underlying tendency to conceit is conceit.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Trong kinh thường đi liền với mamaṅkāra và mānānusaya."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "In the suttas it usually goes with mamaṅkāra and mānānusaya."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "ahaṅkāro",
+            "ahaṅkārā, ahaṅkārāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "ahaṅkāraṃ",
+            "ahaṅkāre",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "ahaṅkārā, ahaṅkārena",
+            "ahaṅkārebhi, ahaṅkārehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "ahaṅkārassa, ahaṅkārāya",
+            "ahaṅkārānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "ahaṅkārato, ahaṅkāramhā, ahaṅkārasmā, ahaṅkārā",
+            "ahaṅkārato, ahaṅkārebhi, ahaṅkārehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "ahaṅkārassa",
+            "ahaṅkārāna, ahaṅkārānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "ahaṅkāramhi, ahaṅkārasmiṃ, ahaṅkāre",
+            "ahaṅkāresu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "ahaṅkāra, ahaṅkārā",
+            "ahaṅkārā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "ahaṅkāramamaṅkāramānānusayā: chữ ghép liệt kê, Chủ cách số nhiều.",
+        "en": "ahaṅkāramamaṅkāramānānusayā: a list compound, nominative plural."
+      },
+      {
+        "vi": "Ba cặp đặt cạnh nhau, không cần động từ “là”.",
+        "en": "Three pairs set side by side with no verb “to be”."
+      }
+    ]
+  }
+}

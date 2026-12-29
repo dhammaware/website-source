@@ -1,0 +1,172 @@
+{
+  "id": "atta",
+  "lemma": "attā",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-05",
+  "ipa": "/ət̪t̪ɑː/",
+  "hint_vi": "",
+  "syllables": "at·tā",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "tự ngã; cái được xem là “ta”.",
+      "en": "self; soul",
+      "src": "dpd",
+      "tag": "atta 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "chính mình; tự mình.",
+      "en": "oneself",
+      "src": "dpd",
+      "tag": "atta 2",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "Thân chữ là atta; attā là Chủ cách số ít (Sanskrit: ātman).",
+    "en": "The stem is atta; attā is the nominative singular (Sanskrit ātman)."
+  },
+  "related": [
+    {
+      "pali": "anatta",
+      "vi": "vô ngã",
+      "en": "not-self"
+    },
+    {
+      "pali": "ahaṅkāra",
+      "vi": "sự tạo tác “tôi”",
+      "en": "I-making"
+    },
+    {
+      "pali": "sakkāya",
+      "vi": "tự thân",
+      "en": "identity"
+    },
+    {
+      "pali": "diṭṭhi",
+      "vi": "kiến",
+      "en": "view"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Attā hi attano nātho, ko hi nātho paro siyā;",
+      "vi": "Chính mình là chỗ nương của mình, còn ai khác có thể là chỗ nương?",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Attavagga (Dhp 160) (SuttaCentral: Dhp 160), bản VRI/CST4; trang PTS: tr. 24",
+      "ref_en": "Khuddakanikāya, Dhammapada, Attavagga (Dhp 160) (SuttaCentral Dhp 160), VRI/CST4 edition; PTS page: p. 24",
+      "en": "One is indeed the lord of oneself, for who else would be one’s lord?",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Attāti cittaṃ vuccati, sakalo vā attabhāvo.",
+      "vi": "“Tự mình” là nói tâm, hoặc toàn bộ thân tâm này.",
+      "ref_vi": "Suttanipāta-aṭṭhakathā (Paramatthajotikā), Maṅgalasuttavaṇṇanā, bản VRI/CST4; trang PTS: tập 1, tr. 300",
+      "ref_en": "Suttanipāta-aṭṭhakathā (Paramatthajotikā), Maṅgalasuttavaṇṇanā, VRI/CST4 edition; PTS page: vol. 1, p. 300",
+      "en": "“Self” means the mind, or else the whole individual existence.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -an, biến cách như “atta” (DPD).",
+        "Trong đời thường, attā là “chính mình”; giáo lý vô ngã bác bỏ việc coi có một tự ngã thường còn, không bác cách nói ấy."
+      ],
+      "en": [
+        "Masculine noun, -an stem, declined like “atta” (DPD).",
+        "In everyday use attā means “oneself”; the teaching of not-self rejects a lasting self, not this way of speaking."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “atta”",
+        "en": "Masculine, declined like “atta”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "attā",
+            "attāno",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "attanaṃ, attaṃ, attānaṃ",
+            "attāno",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "attanā, attena",
+            "attanehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "attano",
+            "attānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "attanā",
+            "attanehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "attano",
+            "attānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "attani",
+            "attanesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "atta, attā",
+            "attāno",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "attā: Chủ cách; attano: Sở hữu cách, “của mình”.",
+        "en": "attā: nominative; attano: genitive, “of oneself”."
+      },
+      {
+        "vi": "attabhāvo: atta + bhāva, “thân mạng, cá thể”.",
+        "en": "attabhāvo: atta + bhāva, “individual existence”."
+      }
+    ]
+  }
+}

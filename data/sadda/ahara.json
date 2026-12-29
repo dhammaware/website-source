@@ -1,0 +1,165 @@
+{
+  "id": "ahara",
+  "lemma": "āhāra",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-22",
+  "ipa": "/ɑːɦɑːɾə/",
+  "hint_vi": "",
+  "syllables": "ā·hā·ra",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "thức ăn; món nuôi dưỡng; nhiên liệu; (Chú giải) duyên.",
+      "en": "food; nutriment; fuel; (comm) condition",
+      "src": "dpd",
+      "tag": "āhāra 1",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: ā + √har (mang) + a; nghĩa đen “mang lại đây”.",
+    "en": "DPD: ā + √har (to carry) + a; literally “bringing here”."
+  },
+  "related": [
+    {
+      "pali": "kabaḷīkāra",
+      "vi": "đoàn (thực)",
+      "en": "material (food)"
+    },
+    {
+      "pali": "phassa",
+      "vi": "xúc",
+      "en": "contact"
+    },
+    {
+      "pali": "manosañcetanā",
+      "vi": "tư niệm của ý",
+      "en": "mental intention"
+    },
+    {
+      "pali": "viññāṇa",
+      "vi": "thức",
+      "en": "consciousness"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Sabbe sattā āhāraṭṭhitikā.",
+      "vi": "Tất cả chúng sinh tồn tại nhờ thức ăn.",
+      "ref_vi": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral: DN 33), bản VRI/CST4; trang PTS: tập 3, tr. 211",
+      "ref_en": "Dīghanikāya, Saṅgītisutta (DN 33) (SuttaCentral DN 33), VRI/CST4 edition; PTS page: vol. 3, p. 211",
+      "en": "All sentient beings are sustained by food.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Āhāraṭṭhitikāti āhārato ṭhiti etesanti āhāraṭṭhitikā.",
+      "vi": "“Tồn tại nhờ thức ăn”: sự tồn tại của họ là do thức ăn, nên gọi như vậy.",
+      "ref_vi": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Ekakavaṇṇanā, bản VRI/CST4; trang PTS: tập 3, tr. 974",
+      "ref_en": "Dīghanikāya-aṭṭhakathā (Sumaṅgalavilāsinī), Ekakavaṇṇanā, VRI/CST4 edition; PTS page: vol. 3, p. 974",
+      "en": "“Sustained by food”: their persistence is from food, therefore they are so called.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Kinh nói bốn thức ăn: đoàn thực, xúc thực, tư niệm thực, thức thực; chữ “thức ăn” rộng hơn món ăn miệng."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "The suttas name four nutriments: material food, contact, mental intention and consciousness; the word is wider than what is eaten."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "āhāro",
+            "āhārā, āhārāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "āhāraṃ",
+            "āhāre",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "āhārā, āhārena",
+            "āhārebhi, āhārehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "āhārassa, āhārāya",
+            "āhārānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "āhārato, āhāramhā, āhārasmā, āhārā",
+            "āhārato, āhārebhi, āhārehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "āhārassa",
+            "āhārāna, āhārānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "āhāramhi, āhārasmiṃ, āhāre",
+            "āhāresu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "āhāra, āhārā",
+            "āhārā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "āhāraṭṭhitikā: āhāra + ṭhiti (sự tồn tại), tính từ đi theo “sattā” (chúng sinh).",
+        "en": "āhāraṭṭhitikā: āhāra + ṭhiti (persistence), an adjective agreeing with “sattā” (beings)."
+      },
+      {
+        "vi": "āhārato: “từ thức ăn, do thức ăn”; etesaṃ: “của họ”.",
+        "en": "āhārato: “from food”; etesaṃ: “of them”."
+      }
+    ]
+  }
+}

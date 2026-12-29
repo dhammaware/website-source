@@ -1,0 +1,179 @@
+{
+  "id": "rasa",
+  "lemma": "rasa",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-13",
+  "ipa": "/ɾəs̪ə/",
+  "hint_vi": "",
+  "syllables": "ra·sa",
+  "pos": {
+    "vi": "danh từ, giống đực",
+    "en": "noun, masculine"
+  },
+  "meanings": [
+    {
+      "vi": "vị.",
+      "en": "taste; flavour",
+      "src": "dpd",
+      "tag": "rasa 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "nước cốt; nhựa.",
+      "en": "juice; nectar",
+      "src": "dpd",
+      "tag": "rasa 2",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "phận sự, tác dụng chính (trong Chú giải).",
+      "en": "essential function",
+      "src": "dpd",
+      "tag": "rasa 4",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √ras (nếm) + a.",
+    "en": "DPD: √ras (to taste) + a."
+  },
+  "related": [
+    {
+      "pali": "jivhā",
+      "vi": "lưỡi",
+      "en": "tongue"
+    },
+    {
+      "pali": "gandha",
+      "vi": "mùi",
+      "en": "smell"
+    },
+    {
+      "pali": "assāda",
+      "vi": "vị ngọt",
+      "en": "gratification"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Sabbadānaṃ dhammadānaṃ jināti, sabbarasaṃ dhammaraso jināti;",
+      "vi": "Cho Pháp hơn mọi sự cho, vị Pháp hơn mọi vị.",
+      "ref_vi": "Khuddakanikāya, Dhammapada, Taṇhāvagga (Dhp 354) (SuttaCentral: Dhp 354), bản VRI/CST4; trang PTS: tr. 51",
+      "ref_en": "Khuddakanikāya, Dhammapada, Taṇhāvagga (Dhp 354) (SuttaCentral Dhp 354), VRI/CST4 edition; PTS page: p. 51",
+      "en": "The gift of the teaching surmounts all other gifts; the taste of the teaching surmounts all other tastes;",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Rasanti taṃ sattāti raso; assādentīti attho.",
+      "vi": "Chúng sinh nếm nó, nên gọi là vị; nghĩa là họ thưởng thức.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "Beings taste it, therefore it is flavour; the meaning is that they enjoy it.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống đực, gốc -a, biến cách như “dhamma” (DPD).",
+        "Trong Chú giải, rasa còn dùng để nêu phận sự của một pháp, đi cùng lakkhaṇa (đặc tính)."
+      ],
+      "en": [
+        "Masculine noun, -a stem, declined like “dhamma” (DPD).",
+        "In the commentaries rasa also names the function of a state, alongside lakkhaṇa (characteristic)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống đực, biến cách như “dhamma”",
+        "en": "Masculine, declined like “dhamma”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "raso",
+            "rasā, rasāse",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "rasaṃ",
+            "rase",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "rasā, rasena",
+            "rasebhi, rasehi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "rasassa, rasāya",
+            "rasānaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "rasato, rasamhā, rasasmā, rasā",
+            "rasato, rasebhi, rasehi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "rasassa",
+            "rasāna, rasānaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "rasamhi, rasasmiṃ, rase",
+            "rasesu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "rasa, rasā",
+            "rasā",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "sabbarasaṃ: mọi vị, Đối cách; “dhammaraso” là chủ ngữ của “jināti” (hơn, thắng).",
+        "en": "sabbarasaṃ: all tastes, accusative; “dhammaraso” is the subject of “jināti” (conquers)."
+      },
+      {
+        "vi": "rasanti: động từ số nhiều, chủ ngữ là “sattā” (chúng sinh).",
+        "en": "rasanti: plural verb, with “sattā” (beings) as subject."
+      }
+    ]
+  }
+}

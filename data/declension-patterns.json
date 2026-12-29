@@ -131,6 +131,48 @@
      "en": "Plural: the Nominative and Vocative share -ā. The Instrumental and Ablative share -ebhi and -ehi; the Dative and Genitive share -āna and -ānaṃ. With a feminine or neuter noun the adjective takes the endings of that gender.",
      "claims": [{"number": "pl", "cases": ["paṭhamā", "ālapana"], "endings": ["ā"]}, {"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ebhi", "ehi"], "min_shared": 2}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["āna", "ānaṃ"], "min_shared": 2}]}
    ]
+  },
+  "cakkhu": {
+   "title": {"vi": "Danh từ giống trung, gốc -u (mẫu cakkhu)", "en": "Neuter nouns with a -u stem (pattern cakkhu)"},
+   "notes": [
+    {"vi": "Số ít: Chỉ định và Sở hữu dùng chung đuôi -uno và -ussa; Sử dụng và Xuất xứ cùng có đuôi -unā.",
+     "en": "Singular: the Dative and Genitive share -uno and -ussa; the Instrumental and Ablative both have -unā.",
+     "claims": [{"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["uno", "ussa"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["unā"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung hai dạng, đuôi -ū và -ūni.",
+     "en": "Plural: the Nominative, Accusative and Vocative share the endings -ū and -ūni.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["ū", "ūni"], "min_shared": 2}]},
+    {"vi": "Số nhiều: Sử dụng và Xuất xứ dùng chung -ūhi; Chỉ định và Sở hữu dùng chung -ūnaṃ.",
+     "en": "Plural: the Instrumental and Ablative share -ūhi; the Dative and Genitive share -ūnaṃ.",
+     "claims": [{"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ūhi"]}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ūnaṃ"]}]}
+   ]
+  },
+  "hetu": {
+   "title": {"vi": "Danh từ giống đực, gốc -u (mẫu hetu)", "en": "Masculine nouns with a -u stem (pattern hetu)"},
+   "notes": [
+    {"vi": "Số ít: Chỉ định và Sở hữu dùng chung -uno và -ussa; Sử dụng và Xuất xứ cùng có -unā.",
+     "en": "Singular: the Dative and Genitive share -uno and -ussa; the Instrumental and Ablative both have -unā.",
+     "claims": [{"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["uno", "ussa"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["unā"]}]},
+    {"vi": "Số nhiều: Chủ cách, Đối cách và Hô cách chung hai dạng, -avo và -ū.",
+     "en": "Plural: the Nominative, Accusative and Vocative share -avo and -ū.",
+     "claims": [{"number": "pl", "cases": ["paṭhamā", "dutiyā", "ālapana"], "endings": ["avo", "ū"], "min_shared": 2}]},
+    {"vi": "Số nhiều: Sử dụng và Xuất xứ dùng chung -ūhi; Chỉ định và Sở hữu dùng chung -ūnaṃ.",
+     "en": "Plural: the Instrumental and Ablative share -ūhi; the Dative and Genitive share -ūnaṃ.",
+     "claims": [{"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ūhi"]}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ūnaṃ"]}]}
+   ]
+  },
+  "mano": {
+   "title": {"vi": "Danh từ nhóm “mano”, gốc -as (mẫu mano)", "en": "The “mano” group, -as stems (pattern mano)"},
+   "notes": [
+    {"vi": "Số ít: Chỉ định và Sở hữu dùng chung -aso và -assa; Sử dụng và Xuất xứ cùng có -asā.",
+     "en": "Singular: the Dative and Genitive share -aso and -assa; the Instrumental and Ablative both have -asā.",
+     "claims": [{"number": "sg", "cases": ["catutthī", "chaṭṭhī"], "endings": ["aso", "assa"]}, {"number": "sg", "cases": ["tatiyā", "pañcamī"], "endings": ["asā"]}]},
+    {"vi": "Số ít: Chủ cách mano cũng gặp ở Đối cách, bên cạnh dạng manaṃ.",
+     "en": "Singular: the Nominative mano also serves as Accusative, beside manaṃ.",
+     "claims": [{"number": "sg", "cases": ["paṭhamā", "dutiyā"], "endings": ["o"]}]},
+    {"vi": "Số nhiều: Sử dụng và Xuất xứ dùng chung -ehi; Chỉ định và Sở hữu dùng chung -ānaṃ.",
+     "en": "Plural: the Instrumental and Ablative share -ehi; the Dative and Genitive share -ānaṃ.",
+     "claims": [{"number": "pl", "cases": ["tatiyā", "pañcamī"], "endings": ["ehi"]}, {"number": "pl", "cases": ["catutthī", "chaṭṭhī"], "endings": ["ānaṃ"]}]}
+   ]
   }
  }
 }

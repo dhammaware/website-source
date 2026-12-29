@@ -1,0 +1,172 @@
+{
+  "id": "ditthi",
+  "lemma": "diṭṭhi",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-04-11",
+  "ipa": "/d̪ɪʈʈʰɪ/",
+  "hint_vi": "",
+  "syllables": "diṭ·ṭhi",
+  "pos": {
+    "vi": "danh từ, giống cái",
+    "en": "noun, feminine"
+  },
+  "meanings": [
+    {
+      "vi": "kiến; quan điểm; chủ thuyết.",
+      "en": "view; belief; opinion; theory",
+      "src": "dpd",
+      "tag": "diṭṭhi 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "tà kiến; sự tin sai.",
+      "en": "wrong view",
+      "src": "dpd",
+      "tag": "diṭṭhi 2",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √dis (thấy) + ti.",
+    "en": "DPD: √dis (to see) + ti."
+  },
+  "related": [
+    {
+      "pali": "sammādiṭṭhi",
+      "vi": "chánh kiến",
+      "en": "right view"
+    },
+    {
+      "pali": "micchādiṭṭhi",
+      "vi": "tà kiến",
+      "en": "wrong view"
+    },
+    {
+      "pali": "sakkāyadiṭṭhi",
+      "vi": "thân kiến",
+      "en": "identity view"
+    },
+    {
+      "pali": "dassana",
+      "vi": "sự thấy",
+      "en": "seeing"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Diṭṭhiñca anupaggamma, sīlavā dassanena sampanno;",
+      "vi": "Không rơi vào tà kiến, có giới, đầy đủ sự thấy biết.",
+      "ref_vi": "Suttanipāta, Uragavagga, Mettasutta (Snp 1.8) (SuttaCentral: Snp 1.8), bản VRI/CST4; trang PTS: tr. 26",
+      "ref_en": "Suttanipāta, Uragavagga, Mettasutta (Snp 1.8) (SuttaCentral Snp 1.8), VRI/CST4 edition; PTS page: p. 26",
+      "en": "Avoiding harmful views, virtuous, accomplished in insight,",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Apica micchā passanti tāya, sayaṃ vā micchā passati, micchādassanamattameva vā esāti micchādiṭṭhi.",
+      "vi": "Lại nữa, người ta nhờ nó mà thấy sai, hoặc chính nó thấy sai, hoặc nó chỉ là sự thấy sai, nên gọi là tà kiến.",
+      "ref_vi": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Paṭhamacittaṃ, bản VRI/CST4; trang PTS: tr. 248",
+      "ref_en": "Dhammasaṅgaṇī-aṭṭhakathā (Aṭṭhasālinī), Paṭhamacittaṃ, VRI/CST4 edition; PTS page: p. 248",
+      "en": "Moreover, by it they see wrongly, or it itself sees wrongly, or it is merely wrong seeing: therefore it is wrong view.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống cái, gốc -i, biến cách như “āpatti” (DPD).",
+        "Đứng một mình, diṭṭhi thường mang nghĩa kiến chấp; chánh kiến thì nói rõ là sammādiṭṭhi."
+      ],
+      "en": [
+        "Feminine noun, -i stem, declined like “āpatti” (DPD).",
+        "Standing alone it usually means a held view in the bad sense; right view is named sammādiṭṭhi."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống cái, biến cách như “āpatti”",
+        "en": "Feminine, declined like “āpatti”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "diṭṭhi",
+            "diṭṭhiyo, diṭṭhī",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "diṭṭhiṃ",
+            "diṭṭhiyo, diṭṭhī",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "diṭṭhiyā",
+            "diṭṭhibhi, diṭṭhībhi, diṭṭhīhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "diṭṭhiyā",
+            "diṭṭhīnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "diṭṭhito, diṭṭhiyā",
+            "diṭṭhibhi, diṭṭhībhi, diṭṭhīhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "diṭṭhiyā",
+            "diṭṭhīnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "diṭṭhiyaṃ, diṭṭhiyā",
+            "diṭṭhisu, diṭṭhīsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "diṭṭhi",
+            "diṭṭhiyo, diṭṭhī",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "diṭṭhiñca = diṭṭhiṃ + ca, Đối cách; anupaggamma: “không đi vào”.",
+        "en": "diṭṭhiñca = diṭṭhiṃ + ca, accusative; anupaggamma: “not approaching”."
+      },
+      {
+        "vi": "Ba cách giải: phương tiện, chủ thể, tự tính (tāya, sayaṃ, mattaṃ).",
+        "en": "Three explanations: as instrument, as agent and as the act itself."
+      }
+    ]
+  }
+}

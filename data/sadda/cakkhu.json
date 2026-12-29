@@ -1,0 +1,179 @@
+{
+  "id": "cakkhu",
+  "lemma": "cakkhu",
+  "status": "approved",
+  "approved_date": "2026-12-29",
+  "publish_date": "2027-03-05",
+  "ipa": "/t͡ʃəkkʰu/",
+  "hint_vi": "",
+  "syllables": "cak·khu",
+  "pos": {
+    "vi": "danh từ, giống trung",
+    "en": "noun, neuter"
+  },
+  "meanings": [
+    {
+      "vi": "con mắt; mắt.",
+      "en": "eye",
+      "src": "dpd",
+      "tag": "cakkhu 1",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "mắt, khả năng thấy (nhãn căn).",
+      "en": "eyesight; faculty of seeing",
+      "src": "dpd",
+      "tag": "cakkhu 2",
+      "evidence": "under_review"
+    },
+    {
+      "vi": "sự thấy, tuệ nhãn; sự hiểu.",
+      "en": "vision; insight; understanding",
+      "src": "dpd",
+      "tag": "cakkhu 3",
+      "evidence": "under_review"
+    }
+  ],
+  "formation": {
+    "vi": "DPD: √cakkh (thấy, bày tỏ) + u.",
+    "en": "DPD: √cakkh (to see, to make clear) + u."
+  },
+  "related": [
+    {
+      "pali": "rūpa",
+      "vi": "sắc",
+      "en": "visible form"
+    },
+    {
+      "pali": "āyatana",
+      "vi": "xứ",
+      "en": "sense base"
+    },
+    {
+      "pali": "viññāṇa",
+      "vi": "thức",
+      "en": "consciousness"
+    },
+    {
+      "pali": "sota",
+      "vi": "tai",
+      "en": "ear"
+    }
+  ],
+  "examples": [
+    {
+      "tier": "canon",
+      "pali": "Cakkhu, bhikkhave, ādittaṃ, rūpā ādittā, cakkhuviññāṇaṃ ādittaṃ, cakkhusamphasso āditto.",
+      "vi": "Này các tỳ khưu, mắt đang cháy, các sắc đang cháy, nhãn thức đang cháy, nhãn xúc đang cháy.",
+      "ref_vi": "Saṃyuttanikāya, Saḷāyatanasaṃyutta, Ādittasutta (SN 35.28) (SuttaCentral: SN 35.28), bản VRI/CST4; trang PTS: tập 4, tr. 19",
+      "ref_en": "Saṃyuttanikāya, Saḷāyatanasaṃyutta, Ādittasutta (SN 35.28) (SuttaCentral SN 35.28), VRI/CST4 edition; PTS page: vol. 4, p. 19",
+      "en": "The eye is burning. Sights are burning. Eye consciousness is burning. Eye contact is burning. The painful, pleasant, or neutral feeling that arises dependent on eye contact is also burning.",
+      "en_src": "sujato",
+      "vi_src": "ai"
+    },
+    {
+      "tier": "commentary",
+      "pali": "Tattha visesato tāva cakkhatīti cakkhu; rūpaṃ assādeti, vibhāveti cāti attho.",
+      "vi": "Trong các chữ ấy, trước hết nói riêng: nó “cakkhati” nên gọi là con mắt; nghĩa là nó nếm hưởng sắc và làm cho sắc hiện rõ.",
+      "ref_vi": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, bản VRI/CST4; trang PTS: tr. 45",
+      "ref_en": "Vibhaṅga-aṭṭhakathā (Sammohavinodanī), Āyatanavibhaṅga, Suttantabhājanīyavaṇṇanā, VRI/CST4 edition; PTS page: p. 45",
+      "en": "Here, taking each in turn: it “cakkhati”, therefore it is the eye; the meaning is that it relishes visible form and makes it clear.",
+      "en_src": "ai",
+      "vi_src": "ai"
+    }
+  ],
+  "grammar": {
+    "points": {
+      "vi": [
+        "Danh từ giống trung, gốc -u, biến cách như “cakkhu” (DPD).",
+        "Trong kinh, cakkhu vừa chỉ con mắt thịt, vừa chỉ sự thấy biết, như “cakkhuṃ udapādi” (mắt sinh khởi)."
+      ],
+      "en": [
+        "Neuter noun, -u stem, declined like “cakkhu” (DPD).",
+        "In the suttas cakkhu means both the physical eye and seeing that understands, as in “cakkhuṃ udapādi” (vision arose)."
+      ]
+    },
+    "tables": [
+      {
+        "vi": "Giống trung, biến cách như “cakkhu”",
+        "en": "Neuter, declined like “cakkhu”",
+        "rows": [
+          [
+            "paṭhamā",
+            "1",
+            "nom.",
+            "cakkhu, cakkhuṃ",
+            "cakkhū, cakkhūni",
+            ""
+          ],
+          [
+            "dutiyā",
+            "2",
+            "acc.",
+            "cakkhuṃ",
+            "cakkhū, cakkhūni",
+            ""
+          ],
+          [
+            "tatiyā",
+            "3",
+            "instr.",
+            "cakkhunā, cakkhusā",
+            "cakkhūhi",
+            ""
+          ],
+          [
+            "catutthī",
+            "4",
+            "dat.",
+            "cakkhuno, cakkhussa",
+            "cakkhūnaṃ",
+            ""
+          ],
+          [
+            "pañcamī",
+            "5",
+            "abl.",
+            "cakkhuto, cakkhunā, cakkhumhā, cakkhusmā",
+            "cakkhūhi",
+            ""
+          ],
+          [
+            "chaṭṭhī",
+            "6",
+            "gen.",
+            "cakkhuno, cakkhussa",
+            "cakkhūnaṃ",
+            ""
+          ],
+          [
+            "sattamī",
+            "7",
+            "loc.",
+            "cakkhumhi, cakkhusmiṃ",
+            "cakkhusu, cakkhūsu",
+            ""
+          ],
+          [
+            "ālapana",
+            "8",
+            "voc.",
+            "cakkhu",
+            "cakkhū, cakkhūni",
+            ""
+          ]
+        ]
+      }
+    ],
+    "ex_notes": [
+      {
+        "vi": "cakkhu: Chủ cách, số ít, giống trung; “ādittaṃ” (đang cháy) đi theo.",
+        "en": "cakkhu: nominative singular neuter; “ādittaṃ” (burning) agrees with it."
+      },
+      {
+        "vi": "cakkhatīti = cakkhati + iti: cách giải chữ, nêu động từ để cắt nghĩa danh từ.",
+        "en": "cakkhatīti = cakkhati + iti: a word explanation that derives the noun from a verb."
+      }
+    ]
+  }
+}
