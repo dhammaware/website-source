@@ -422,6 +422,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/upacara-samadhi/"/>
   </url>
   <url>
+    <loc>https://dhammaware.org/sadda/vedana/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/vedana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/vedana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/vedana/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/sadda/vedana/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/vedana/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/sadda/vedana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/sadda/vedana/"/>
+  </url>
+  <url>
     <loc>https://dhammaware.org/sadda/vicara/</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/sadda/vicara/"/>
@@ -507,7 +521,7 @@
   </url>
   <url>
     <loc>https://dhammaware.org/faq/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
@@ -516,7 +530,7 @@
   </url>
   <url>
     <loc>https://dhammaware.org/en/faq/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/faq/"/>
