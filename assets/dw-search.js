@@ -8,7 +8,7 @@
   "use strict";
   var V = "20261229a", box, inp, list, stat, help, ready = false;
   var scope = "all", exact = false, siteData = null, kinh = {}, loading = {}, BO = ["mn", "dn", "sn", "an", "kn"], seq = 0, lastFocus = null, sel = -1;
-  function lang() { var h = document.documentElement.lang || "vi"; return /^zh-han[st]$/i.test(h) ? h.toLowerCase() : h.slice(0, 2) === "vi" ? "vi" : "en"; }
+  function lang() { var h = (window.dwLang && window.dwLang()) || document.documentElement.lang || "vi"; return /^zh-han[st]$/i.test(h) ? h.toLowerCase() : h.slice(0, 2) === "vi" ? "vi" : "en"; }
   var S = {
     vi: { ph: "Tìm trong DhammaWare, kể cả toàn văn kinh…", all: "Tất cả", pages: "Trang web", sutta: "Kinh", exact: "Đúng dấu", close: "Đóng", btn: "Tìm kiếm",
       tipLabel: "Hướng dẫn tìm kiếm", tip: "Gõ chữ có dấu hay không dấu đều được: \"kammasadhamma\" ra Kammāsadhamma. Gõ một cụm từ để tìm đúng cụm ấy trong từng bài kinh (cả Pāli lẫn Việt). Không ra thì máy tìm các chữ cùng nằm trong một đoạn. Bấm \"Đúng dấu\" để chỉ khớp chữ viết đúng dấu như đã gõ. Phím / hoặc Ctrl+K mở hộp; mũi tên chọn; Enter mở; Esc đóng.",

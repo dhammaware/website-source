@@ -142,7 +142,7 @@ ${alternates(l, key)}
 <link rel="stylesheet" href="/assets/lang-menu.css?v=20261229a">
 <script src="/assets/lang-menu.js?v=20261229c" defer></script>
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
-<script src="/assets/dw-search.js?v=20261229b" defer></script>
+<script src="/assets/dw-search.js?v=20261229c" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>
 <script type="application/ld+json">${json}</script>
 </head>
