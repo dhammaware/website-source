@@ -39,7 +39,7 @@
   function html(kind, lang, home, text) {
     var L = links(lang, home, text), t = L.t;
     if (kind === "compact") {
-      var parts = [["/", "DhammaWare"], [L.about, t.about], [L.faq, t.faq], [L.legal, t.legal]];
+      var parts = [[/^zh-/.test(lang) ? L.base : "/", "DhammaWare"], [L.about, t.about], [L.faq, t.faq], [L.legal, t.legal]];
       return '<p class="f-row">' + parts.map(function (p, i) { return (i ? '<span class="sep">•</span>' : "") + '<a href="' + esc(p[0]) + '">' + esc(p[1]) + "</a>"; }).join("") + "</p><p>" + COPY + "</p>";
     }
     var row = [[L.about, t.about], [L.faq, t.faq], [L.feedback, t.feedback], [L.legal, t.legal], [L.download, t.download]];
@@ -62,6 +62,7 @@
       if (q === "en" || q === "vi") return q === "en";
       var s = localStorage.getItem("dw-lang");
       if (s === "en" || s === "vi") return s === "en";
+      if (/^zh-/.test(s || "")) return true;
       return (navigator.language || "vi").toLowerCase().indexOf("vi") !== 0;
     } catch (e) { return false; }
   }
@@ -74,9 +75,15 @@
     if (!f) return;
     var full = /^(\/en)?\/(faq|about|sampajanna)\//.test(p);
     var w = f.querySelector(".wrap") || f;
-    w.innerHTML = html(full ? "full" : "compact", pageEn() ? "en" : "vi", false);
+    // Đã chọn tiếng Hoa mà trang hiện tiếng Anh thay: chữ tiếng Anh, liên kết tới bản tiếng Hoa
+    function footLang() {
+      if (!pageEn()) return "vi";
+      var s = ""; try { s = localStorage.getItem("dw-lang") || ""; } catch (e) {}
+      return /^zh-han[st]$/.test(s) ? s : "en";
+    }
+    w.innerHTML = html(full ? "full" : "compact", footLang(), false);
     // Trang kinh /dpt/ đổi ngôn ngữ ngay trong trang (dpt.js phát sự kiện dw-ui): dựng lại chữ chân trang
-    document.addEventListener("dw-ui", function () { w.innerHTML = html(full ? "full" : "compact", pageEn() ? "en" : "vi", false); });
+    document.addEventListener("dw-ui", function () { w.innerHTML = html(full ? "full" : "compact", footLang(), false); });
     var st = document.createElement("style");
     if (!full) {
       f.classList.add("f-compact");

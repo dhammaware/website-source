@@ -136,11 +136,11 @@ ${alternates(l, key)}
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261229b"></script>
+<script src="/assets/skin.js?v=20261229d"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261229a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261224a">
 <link rel="stylesheet" href="/assets/lang-menu.css?v=20261229a">
-<script src="/assets/lang-menu.js?v=20261229b" defer></script>
+<script src="/assets/lang-menu.js?v=20261229c" defer></script>
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
 <script src="/assets/dw-search.js?v=20261229b" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>
@@ -244,7 +244,7 @@ function aboutPage(l) {
   const t = T[l], a = t.ab, home = PATHS[l].home;
   const li = (c, s) => `<li><span class="dot ${c}" aria-hidden="true"></span>${esc(s)}</li>`;
   const apps = [
-    ["DhammaPāṭha", a.dpt, ZH_TEXT[l] ? "/dpt/?lang=en" : "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x.replace("{total}", STATS.total.toLocaleString("en"))])],
+    ["DhammaPāṭha", a.dpt, "/dpt/", a.dpt.now.map(x => ["ok", typeof x === "function" ? x(STATS) : x.replace("{total}", STATS.total.toLocaleString("en"))])],
     ["DhammaSadda", a.sadda, l !== "vi" ? "/en/sadda/" : "/sadda/", a.sadda.now.map(x => ["ok", x])],
     ["DhammaKey", a.dk, `${home}#software`, dkStatus(l)],
     ["Sampajañña", a.sj, PATHS[l].sampajanna, a.sj.now.map(x => ["ok", x])],

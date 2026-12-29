@@ -592,15 +592,24 @@
     });
     document.dispatchEvent(new CustomEvent("dw-ui", { detail: { ui: ui } }));   // chân trang và nút "Có giúp ích không?" dựng lại theo ngôn ngữ
   }
-  var ui = "vi";
+  var ui = "vi", q = null, saved = null;
   try {
-    var q = new URLSearchParams(location.search).get("lang");
-    var saved = localStorage.getItem("dw-lang");
+    q = new URLSearchParams(location.search).get("lang");
+    saved = localStorage.getItem("dw-lang");
     if (q === "en" || q === "vi") ui = q;
     else if (saved === "en" || saved === "vi") ui = saved;
+    else if (/^zh-/.test(saved || "")) ui = "en";   // giao diện tiếng Hoa của DhammaPāṭha chưa có: tạm hiện tiếng Anh
     else ui = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
   } catch (e) {}
+  var chosen = q !== "en" && q !== "vi" && /^zh-/.test(saved || "") ? saved : ui;
   setUi(ui);
+  // Nút quả địa cầu (assets/lang-menu.js)
+  window.dwLang = function () { return chosen; };
+  window.dwSetLang = function (code) {
+    chosen = code;
+    setUi(code === "vi" ? "vi" : "en");
+    try { localStorage.setItem("dw-lang", code); } catch (err) {}
+  };
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".langs-switch button[data-lang]");
     if (!b) return;

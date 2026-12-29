@@ -992,6 +992,8 @@ let lang = "vi";
 try { lang = localStorage.getItem("dw-lang") || ((navigator.language||"vi").toLowerCase().startsWith("vi") ? "vi" : "en"); } catch(e){}
 // ?lang=vi / ?lang=en (địa chỉ riêng cho từng ngôn ngữ, để máy tìm kiếm thấy cả hai bản)
 try { const q = new URLSearchParams(location.search).get("lang"); if(q && T[q]) lang = q; } catch(e){}
+// Đã chọn tiếng Hoa mà mở địa chỉ gốc thì đưa về trang chủ tiếng Hoa
+if(EXTRA_LANGS[lang] && !PAGE_LANG && location.pathname === "/" && !location.search) location.replace(`/${lang}/${location.hash}`);
 if(!T[lang]) lang = PAGE_LANG || EXTRA_LANGS[lang] ? "en" : "vi";
 // Khi bản Windows đã đăng có gõ tiếng Hoa: các câu giới thiệu DhammaKey nêu thêm tiếng Hoa (Beta).
 // Khối giữa hai mốc han được tools/build_dw_pages.mjs và tools/build_search.mjs đọc lại, chỉ giữ một bộ câu.
@@ -1096,11 +1098,11 @@ function gatedText(json){
 }
 const homeUrl = () => EXTRA_LANGS[lang] ? `/${lang}/` : lang === "en" ? "/?lang=en" : "/";
 function setLang(l){
+  if(T[l] || EXTRA_LANGS[l]) try{ localStorage.setItem("dw-lang", l); }catch(e){}
   // Tiếng Hoa có địa chỉ riêng: đổi sang hay đổi khỏi thì đi tới trang ấy
   if((EXTRA_LANGS[l] || PAGE_LANG) && l !== PAGE_LANG){ location.href = (EXTRA_LANGS[l] ? `/${l}/` : l === "en" ? "/?lang=en" : "/?lang=vi") + location.hash; return; }
   if(!T[l]) return;
   lang = l; t = T[l]; document.documentElement.lang = EXTRA_LANGS[l] || l;
-  try{ localStorage.setItem("dw-lang", l); }catch(e){}
   document.querySelectorAll(".langs-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   render();
 }
@@ -1878,7 +1880,7 @@ const PAGE_OF = k => {
 };
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
-const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? (EXTRA_LANGS[lang] ? "/dpt/?lang=en" : "/dpt/") : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
+const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
 // Mục Tipiṭaka mang logo của trang Tipiṭaka, bó lá bối (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho dấu tròn
 const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="/assets/tipitaka-site-logo.svg" alt=""><img class="only-dark" src="/assets/tipitaka-site-logo-dark.svg" alt=""></span><img class="navtk-m" src="/assets/tipitaka-site-mark.svg" alt="">` : MI[k];
 const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
