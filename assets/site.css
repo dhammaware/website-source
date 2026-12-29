@@ -257,6 +257,7 @@ dl.facts dd{margin:0;font-variant-numeric:tabular-nums}
 /* Footer */
 footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 32px;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;align-items:start}
+@media (min-width:640px){.shot.wide{grid-column:span 2}}
 .shot{margin:0;padding:10px;border-radius:18px;border:1px solid var(--line);background:var(--surface);background:linear-gradient(155deg,var(--surface) 0%,var(--surface) 55%,color-mix(in srgb,var(--bg) 45%,var(--surface)) 100%);box-shadow:-3px -3px 6px var(--hi),4px 5px 8px rgba(42,15,36,.26),12px 20px 32px -12px rgba(42,15,36,.55),inset 0 1px 0 var(--hi-in);transition:transform .25s ease,box-shadow .25s ease}
 .shot img{display:block;width:100%;height:auto;border-radius:11px;box-shadow:0 0 0 1px var(--line),inset 0 0 0 1px var(--hi-img),0 3px 8px rgba(42,15,36,.22)}
 .shot:hover{transform:translateY(-4px);box-shadow:-3px -3px 6px var(--hi),5px 7px 10px rgba(42,15,36,.3),16px 28px 40px -14px rgba(42,15,36,.6),inset 0 1px 0 var(--hi-in)}

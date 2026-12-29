@@ -458,7 +458,8 @@ vi:{
   fbInApp:"Trong ứng dụng: Bảng điều khiển → mục Góp ý.",
   fbEmailLabel:"Hoặc gửi email:",
   shotsTitle:"Ảnh màn hình",
-  shotAlts:["Ảnh chụp mục Giao diện trong Cài đặt","Ảnh chụp mục Cập nhật, có phiên bản 0.3.34 và mục Có gì mới","Ảnh chụp mục Kiểu gõ tiếng Việt, giao diện sáng","Ảnh chụp mục Pāli và Sanskrit, giao diện sáng","Ảnh chụp mục Tự tắt gõ dấu, giao diện sáng","Ảnh chụp mục Kiểu gõ tiếng Việt, giao diện tối","Ảnh chụp mục Pāli và Sanskrit, giao diện tối","Ảnh chụp cửa sổ Về DhammaKey"],
+  shotAltsNew:["Ảnh chụp mục Tiếng Hoa (Beta) trong Bảng điều khiển DhammaKey","Ảnh chụp menu DhammaKey ở khay hệ thống, có mục Hán (Pinyin) · Beta"],
+  shotAlts:["Ảnh chụp mục Giao diện trong Cài đặt","Ảnh chụp mục Cập nhật, có phiên bản 0.3.34 và mục Có gì mới","Ảnh chụp mục Kiểu gõ tiếng Việt, giao diện sáng","Ảnh chụp mục Pāli và Sanskrit, giao diện sáng","Ảnh chụp mục Tự tắt gõ dấu, giao diện sáng","Ảnh chụp mục Kiểu gõ tiếng Việt, giao diện tối","Ảnh chụp mục Pāli và Sanskrit, giao diện tối"],
   homeProducts:"Sản phẩm",
 
   /* Kho */
@@ -890,7 +891,8 @@ en:{
   fbBtn:"Open the feedback form", fbSoon:"Form coming soon",
   fbEmailLabel:"Or send an email:",
   shotsTitle:"Screenshots",
-  shotAlts:["Screenshot of the Interface section in Settings","Screenshot of the Update section, showing version 0.3.34 and What's new","Screenshot of the Vietnamese typing section, light interface","Screenshot of the Pāli and Sanskrit section, light interface","Screenshot of the Auto-off tone marks section, light interface","Screenshot of the Vietnamese typing section, dark interface","Screenshot of the Pāli and Sanskrit section, dark interface","Screenshot of the About DhammaKey window"],
+  shotAltsNew:["Screenshot of the Chinese (Beta) section in the DhammaKey control panel, Vietnamese interface","Screenshot of the DhammaKey tray menu with the Chinese (Pinyin) · Beta item, Vietnamese interface"],
+  shotAlts:["Screenshot of the Interface section in Settings","Screenshot of the Update section, showing version 0.3.34 and What's new","Screenshot of the Vietnamese typing section, light interface","Screenshot of the Pāli and Sanskrit section, light interface","Screenshot of the Auto-off tone marks section, light interface","Screenshot of the Vietnamese typing section, dark interface","Screenshot of the Pāli and Sanskrit section, dark interface"],
   homeProducts:"Products",
   fbInApp:"In the app: Control panel → Feedback.",
 
@@ -1355,7 +1357,11 @@ function prodHead(cur){
   <nav class="subnav" aria-label="DhammaKey">${Object.entries(t.sub).map(([k,v]) => `<a href="#${k}" ${k===cur?'aria-current="page"':''}>${MI[k]||""}${esc(v)}</a>`).join("")}</nav>`;
 }
 
-const SHOT_ORDER = ["sang-giao-dien","sang-cap-nhat","sang-kieu-go","sang-pali","sang-tu-tat-go-dau","toi-kieu-go","toi-pali","ve-dhammakey"];
+const SHOT_ORDER = ["sang-giao-dien","sang-cap-nhat","sang-kieu-go","sang-pali","sang-tu-tat-go-dau","toi-kieu-go","toi-pali"];
+/* Ảnh Bảng điều khiển bản mới: chỉ thay khi bản Windows có gõ tiếng Hoa đã đăng */
+const galleryShots = () => hanOut()
+  ? [["panel-chinese", t.shotAltsNew[0], "shot wide"], ["tray-menu-chinese", t.shotAltsNew[1], "shot"]]
+  : SHOT_ORDER.map((f,i) => [f, t.shotAlts[i], "shot"]);
 function vOverview(){
   const keys = `<div class="tbl"><table class="keys"><thead><tr><th>${esc(t.keysHead[0])}</th><th>${esc(t.keysHead[1])}</th></tr></thead><tbody>${
     t.keysRows.map(([k,o,s]) => `<tr><td>${k}${s ? ` ${tag("plan", t.soonShort)}` : ""}</td><td class="out">${esc(o)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -1381,7 +1387,7 @@ function vOverview(){
 
   <section>
     <div class="sec-head"><h2>${esc(t.shotsTitle)}</h2></div>
-    <div class="shots">${SHOT_ORDER.map((f,i) => `<figure class="shot"><img src="assets/screens/${f}.png" alt="${esc(t.shotAlts[i])}" loading="lazy"></figure>`).join("")}</div>
+    <div class="shots">${galleryShots().map(([f,alt,cls]) => `<figure class="${cls}"><img src="assets/screens/${f}.png" alt="${esc(alt)}" loading="lazy"></figure>`).join("")}</div>
   </section>
   <section>
     <div class="sec-head"><h2>${esc(t.hasNow)}</h2>${tag("ok")}</div>
