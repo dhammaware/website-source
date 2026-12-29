@@ -8,7 +8,7 @@ name: indexnow
 on:
   push:
     branches: [main]
-    paths: ["index.html", "sitemap.xml", "sadda/**", "en/**", "dpt/**", "faq/**", "about/**"]
+    paths: ["index.html", "sitemap.xml", "sadda/**", "en/**", "dpt/**", "faq/**", "about/**", "zh-hant/**", "zh-hans/**"]
   workflow_dispatch:
 permissions:
   contents: read
