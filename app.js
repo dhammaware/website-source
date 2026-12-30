@@ -986,7 +986,7 @@ document.getElementById("skip")?.addEventListener("click", e => { e.preventDefau
 applySkin();
 
 /* ============ NGÔN NGỮ ============ */
-const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans", "th": "th"};
+const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans", "th": "th", "si": "si", "my": "my", "km": "km", "lo": "lo"};
 // Ngôn ngữ đã có đủ trang tĩnh (Giới thiệu, Hỏi đáp, Sampajañña, Khởi nguyên); tiếng Beta khác mới có trang chủ, còn lại mở bản tiếng Anh
 const hasPages = l => /^zh-/.test(l);
 const PAGE_LANG = document.documentElement.dataset.lang || "";   // trang /zh-hant/, /zh-hans/
