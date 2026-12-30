@@ -1053,6 +1053,30 @@ if (hanOut()) for (const l of ["vi","en"]) {
   const oldShortcut = /^(Phím tắt Control|The shortcut Control)/;
   x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items.filter(i => !oldShortcut.test(i)).map(i => fix.reduce((y, [a, b]) => y.split(a).join(b), i))) } : e);
 }
+// Bản 0.4.1.25 (Windows) và 0.4.0.11 (Linux): gõ tắt, dấu câu, phím Shift cho tiếng Hoa; Bảng điều khiển gom lại.
+if (!!DK.version && verGe(DK.version, "0.4.1.25")) for (const l of ["vi","en"]) {
+  const x = T[l], vi = l === "vi";
+  x.panelTitle = vi ? "Bảng điều khiển: 6 mục" : "Control panel: 6 sections";
+  x.panelItems = vi ? ["Chung", "Ngôn ngữ & Bộ gõ", "Tự tắt gõ dấu", "Giao diện", "Cập nhật", "Góp ý"]
+    : ["General", "Languages & input", "Auto-off diacritics", "Appearance", "Updates", "Feedback"];
+  const move = s => s.split(vi ? "mục “Tiếng Hoa”" : "“Chinese” section").join(vi ? "mục “Ngôn ngữ & Bộ gõ”, phần Tiếng Hoa" : "“Languages & input” section, under Chinese");
+  x.han = { ...x.han, linuxStart: move(x.han.linuxStart), log: move(x.han.log),
+    steps: x.han.steps.map(move).concat(vi
+      ? "Gõ tắt bằng âm đầu (nh ra 你好). Dấu câu được đổi sang dấu kiểu Trung; nhấn riêng {k:Shift} để đổi qua lại Trung và Anh."
+      : "Type initials as a shortcut (nh gives 你好). Punctuation turns into Chinese marks; press {k:Shift} on its own to switch between Chinese and English.") };
+  const news = vi ? [
+    "Windows, Linux: tiếng Hoa (Beta) thêm gõ tắt bằng âm đầu, dấu câu kiểu Trung và phím Shift để đổi Trung / Anh.",
+    "Giao diện theo hệ thống, sáng hoặc tối; thêm tiếng Miến, Thái, Hàn, Nhật và Hoa phồn thể (Beta).",
+    "Lần đầu cài, ngôn ngữ giao diện theo máy; người nâng cấp vẫn giữ ngôn ngữ đang dùng.",
+    "Bảng điều khiển gom các ngôn ngữ vào mục “Ngôn ngữ & Bộ gõ”; menu khay mỗi ngôn ngữ một dòng."
+  ] : [
+    "Windows, Linux: Chinese typing (Beta) adds initials shortcuts, Chinese punctuation and the Shift key to switch between Chinese and English.",
+    "The interface can follow the system, light or dark, and adds Burmese, Thai, Korean, Japanese and Traditional Chinese (Beta).",
+    "On a first install the interface language follows the computer; those upgrading keep the language already in use.",
+    "The control panel gathers the languages under “Languages & input”; the tray menu has one line per language."
+  ];
+  x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items) } : e);
+}
 // Bản mới đổi phím tắt (xoay vòng kiểu gõ) và thêm tiếng Hoa cho Linux. Mỗi hệ chỉ đổi chữ khi bản của chính hệ ấy đã đăng.
 const newBuild = (keys, min) => keys.some(k => { const b = (S.dhammakeyBuilds || {})[k]; return !!b && verGe(b.version, min); });
 const winNew = hanOut();

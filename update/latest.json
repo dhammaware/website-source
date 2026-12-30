@@ -1,12 +1,12 @@
 {
-  "version": "0.4.1.24",
-  "url": "https://dhammaware.org/download/dhammakey/0.4.1.24/DhammaKey-0.4.1.24-win-x64.msi",
-  "sha256": "71d721c5fa5d41fd5ebe2fce43fa64b06666695b149fee2bd56cb4aff47a2c0c",
+  "version": "0.4.1.25",
+  "url": "https://dhammaware.org/download/dhammakey/0.4.1.25/DhammaKey-0.4.1.25-win-x64.msi",
+  "sha256": "4f03acf20c317029e38e0208a7f11b95850d8122475b851cb60dd0c48dcec662",
   "notes": "",
   "dhammakey": {
-    "version": "0.4.1.24",
-    "url": "https://dhammaware.org/download/dhammakey/0.4.1.24/DhammaKey-0.4.1.24-win-x64.msi",
-    "sha256": "71d721c5fa5d41fd5ebe2fce43fa64b06666695b149fee2bd56cb4aff47a2c0c",
+    "version": "0.4.1.25",
+    "url": "https://dhammaware.org/download/dhammakey/0.4.1.25/DhammaKey-0.4.1.25-win-x64.msi",
+    "sha256": "4f03acf20c317029e38e0208a7f11b95850d8122475b851cb60dd0c48dcec662",
     "notes": ""
   },
   "dhammakey-mac-arm64": {
@@ -22,15 +22,15 @@
     "notes": ""
   },
   "dhammakey-win-arm64": {
-    "version": "0.4.1.24",
-    "url": "https://dhammaware.org/download/dhammakey/0.4.1.24/DhammaKey-0.4.1.24-win-arm64.msi",
-    "sha256": "79a3448bce386ebe8f57877850d1501e477ea40b4f60d4024ebccec53ee9f58a",
+    "version": "0.4.1.25",
+    "url": "https://dhammaware.org/download/dhammakey/0.4.1.25/DhammaKey-0.4.1.25-win-arm64.msi",
+    "sha256": "d49b9f8709a15ec08eb042275fe7406ae4773fcdf7648b3483543bb3ba3edf4a",
     "notes": ""
   },
   "dhammakey-linux-x64": {
-    "version": "0.4.0.10",
-    "url": "https://dhammaware.org/download/dhammakey/0.4.0.10/DhammaKey-0.4.0.10-linux-x64.tar.gz",
-    "sha256": "2a34e32ee2e3d3effc437cc5de49082054be1496bd57a90e0f1428ed8ff02a96",
+    "version": "0.4.0.11",
+    "url": "https://dhammaware.org/download/dhammakey/0.4.0.11/DhammaKey-0.4.0.11-linux-x64.tar.gz",
+    "sha256": "ea79bac19d178ebd766b34e6ff8f49ebd95fb27537b21a96922f2fdbd8c48c13",
     "notes": ""
   },
   "patch": {
