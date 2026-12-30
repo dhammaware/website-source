@@ -32,6 +32,8 @@ for (const lang of config.languages.filter(l => l.code !== "vi" && l.code !== "e
     page = swap(page, new RegExp(`<meta ${attr}[^>]*>`), `<meta ${attr} content="${esc(value)}">`);
   page = swap(page, /<a class="skip"[^>]*>[^<]*<\/a>/, `<a class="skip" href="#app" id="skip">${esc(s.skipT)}</a>`);
   page = swap(page, /<section class="nojs">[\s\S]*?<\/section>/, `<section class="nojs">\n    <h1>DhammaWare</h1>\n    <p>${esc(s.shell.description)}</p>\n    <p>${esc(s.shell.noscript)}</p>\n  </section>`);
+  // Tiếng Beta: một dòng báo bản máy dịch, bằng tiếng ấy và tiếng Anh
+  if (lang.beta) page = swap(page, /<\/header>\n/, `</header>\n<p class="beta-note"><span lang="${lang.hreflang}">${esc(s.shell.betaNote)}</span> · <span lang="en">Machine translation, awaiting review by a native reader.</span></p>\n`);
   page = page.replace(/(href|src)="(assets\/|config\.js|app\.js)/g, '$1="/$2');
 
   const path = `${lang.code}/index.html`, url_ = new URL(path, ROOT);
