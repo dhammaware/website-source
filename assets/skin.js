@@ -41,7 +41,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230j";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230m";
     document.head.appendChild(s);
   } catch (e) {}
 })();
@@ -49,7 +49,7 @@
 (function () {
   try {
     if (location.pathname === "/") return;
-    var EXTRA = /^(zh-hant|zh-hans)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
+    var EXTRA = /^(zh-hant|zh-hans|th)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
     var page = document.documentElement.lang || "";
     // Đang đọc trang ngôn ngữ khác thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn giữ lựa chọn ấy
     if (EXTRA.test(page.toLowerCase())) localStorage.setItem("dw-lang", page.toLowerCase());
@@ -76,6 +76,8 @@
         var to = { "/": "", "/?lang=en": "", "/?lang=en#install-guide": "#install-guide", "/about/": "about/", "/en/about/": "about/", "/faq/": "faq/", "/en/faq/": "faq/" };
         [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
           var h = a.getAttribute("href");
+          // Tiếng Beta mới có trang chủ: Giới thiệu, Hỏi đáp giữ bản tiếng Anh
+          if (!/^zh-/.test(saved) && /\/$/.test(to[h])) return;
           if (to.hasOwnProperty(h) && !a.closest(".langs-switch, .lang-pair, .lang-menu")) a.setAttribute("href", "/" + saved + "/" + to[h]);
         });
       }
