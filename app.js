@@ -1967,7 +1967,7 @@ function render(keepScroll){
   if(h === "dhammasadda"){ location.replace(lang !== "vi" ? "/en/sadda/" : "/sadda/"); return; }
   if(h === "about"){ location.replace(PAGE_OF("about")); return; }
   // Trang giới thiệu cũ của DhammaPāṭha chuyển sang câu chuyện khởi nguyên (Sư duyệt 13/12/2026); địa chỉ cũ vẫn mở được.
-  if(h === "dhammapatha-about"){ location.replace("/dpt/origins/"); return; }
+  if(h === "dhammapatha-about"){ location.replace(`${EXTRA_LANGS[lang] ? "/" + lang : lang === "en" ? "/en" : ""}/dpt/origins/`); return; }
   // Hỏi đáp chỉ còn là trang tĩnh (tools/build_dw_pages.mjs); #faq (và #hoi-dap cũ) chuyển sang trang ấy.
   if(h === "faq"){ location.replace(PAGE_OF("faq")); return; }
   if(!(h in VIEWS)) h = "";

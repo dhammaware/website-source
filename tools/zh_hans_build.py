@@ -5,6 +5,7 @@
 # Chạy: python3 tools/zh_hans_build.py (ghi lại), thêm --check để chỉ so. Cần: pip install opencc-python-reimplemented
 import json
 import os
+import re
 import sys
 
 from opencc import OpenCC
@@ -30,7 +31,7 @@ def main():
         return value
 
     stale = []
-    for name in ('', 'dpt-', 'sadda-'):   # chữ của website, giao diện DhammaPāṭha và DhammaSadda
+    for name in ('', 'dpt-', 'sadda-', 'steps-'):   # chữ của website, giao diện DhammaPāṭha, DhammaSadda và hướng dẫn từng bước
         with open(os.path.join(I18N, name + 'zh-hant.json'), encoding='utf-8') as f:
             data = json.load(f)
         patterns = data.pop('patterns', None) if name else None
@@ -43,6 +44,28 @@ def main():
         if old != text:
             stale.append(name + 'zh-hans.json')
             if '--check' not in sys.argv:
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(text)
+    # Trang làm tay: bản Giản sinh cả trang từ bản Phồn (đổi luôn mã ngôn ngữ trong địa chỉ)
+    for page in ('dpt/origins/index.html',):
+        with open(os.path.join(ROOT, 'zh-hant', page), encoding='utf-8') as f:
+            text = f.read()
+        text = text.replace('<a class="lang" href="/zh-hans/' + page[:-10] + '" hreflang="zh-Hans" lang="zh-Hans" hidden>简</a>', '@HANT@')
+        text = text.replace('<span class="lp-cur" aria-current="true" lang="zh-Hant">繁</span>', '@HANS@')
+        keep = {a: f'@K{i}@' for i, a in enumerate(re.findall(r'<link rel="alternate"[^>]*>', text))}
+        for a, k in keep.items():
+            text = text.replace(a, k)
+        text = conv(text).replace('lang="zh-Hant"', 'lang="zh-Hans"').replace('/zh-hant/', '/zh-hans/').replace('zh_TW', 'zh_CN')
+        for a, k in keep.items():
+            text = text.replace(k, a)
+        text = text.replace('@HANT@', '<a class="lang" href="/zh-hant/' + page[:-10] + '" hreflang="zh-Hant" lang="zh-Hant" hidden>繁</a>')
+        text = text.replace('@HANS@', '<span class="lp-cur" aria-current="true" lang="zh-Hans">简</span>')
+        path = os.path.join(ROOT, 'zh-hans', page)
+        old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+        if old != text:
+            stale.append('zh-hans/' + page)
+            if '--check' not in sys.argv:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(text)
     if stale and '--check' in sys.argv:
