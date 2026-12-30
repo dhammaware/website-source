@@ -99,7 +99,7 @@ vi:{
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
   sub:{dhammakey:"Tổng quan", "download":"Tải về", "usage":"Cách dùng", "whats-new":"Có gì mới", "roadmap":"Lộ trình", "help":"Hướng dẫn", "feedback":"Góp ý"},
-  st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
+  st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", avail:"Đã có", betaAvail:"Đã có bản thử", partial:"Đã có một phần", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
     "DhammaKey là bộ gõ đa ngôn ngữ, trao tặng theo tinh thần dāna.",
@@ -322,7 +322,7 @@ vi:{
   macNote:"Bộ cài macOS đã được Apple ký số và công chứng: mở tệp .dmg rồi bấm đúp vào bộ cài .pkg. Không rõ máy dùng chip nào: menu Apple → Giới thiệu về máy Mac, dòng Chip hoặc Bộ xử lý. Bản macOS mới đang chờ ký số nên chưa đăng; bản đang hiện ở đây vẫn dùng bình thường.",
   dlLinuxX64:"Linux · Intel, AMD (x64)", dlLinuxArm:"Linux · chip ARM (arm64)",
   reqLinux:"IBus và Qt 5 (ví dụ Ubuntu 22.04 trở lên, Fedora)",
-  linuxNote:"Bản Linux đầu tiên, chưa ký số: kiểm mã SHA-256 trước khi cài. Gõ qua IBus.",
+  linuxNote:"Bản Linux, chưa ký số: kiểm mã SHA-256 trước khi cài. Gõ qua IBus.",
   instLinuxT:"Linux (IBus)",
   instLinuxIntro:"DhammaKey cho Linux gõ qua IBus, cùng lõi và cùng phím tắt với Windows và macOS. Cần có IBus và Qt 5 (Ubuntu/Debian: sudo apt install ibus libqt5widgets5; Fedora: sudo dnf install ibus qt5-qtbase-gui).",
   instLinuxSteps:[
@@ -541,7 +541,7 @@ en:{
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
   sub:{dhammakey:"Overview", "download":"Download", "usage":"How to use", "whats-new":"What's new", "roadmap":"Roadmap", "help":"Help", "feedback":"Feedback"},
-  st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", soon:"Coming", current:"Current release", next:"Next"},
+  st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", avail:"Available", betaAvail:"Beta available", partial:"Partially available", soon:"Coming", current:"Current release", next:"Next"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
     "DhammaKey is a multilingual keyboard, offered in the spirit of dāna.",
@@ -762,7 +762,7 @@ en:{
   macNote:"The macOS installer is signed and notarized by Apple: open the .dmg file and double-click the .pkg installer. Not sure which chip your Mac has: Apple menu → About This Mac, the Chip or Processor line. A newer macOS build is waiting to be signed and is not posted yet; the build shown here works as usual.",
   dlLinuxX64:"Linux · Intel, AMD (x64)", dlLinuxArm:"Linux · ARM (arm64)",
   reqLinux:"IBus and Qt 5 (for example Ubuntu 22.04 or later, Fedora)",
-  linuxNote:"The first Linux version, not yet signed: check the SHA-256 before installing. Typing goes through IBus.",
+  linuxNote:"The Linux version, not yet signed: check the SHA-256 before installing. Typing goes through IBus.",
   instLinuxT:"Linux (IBus)",
   instLinuxIntro:"DhammaKey for Linux types through IBus, with the same core and shortcuts as Windows and macOS. IBus and Qt 5 are required (Ubuntu/Debian: sudo apt install ibus libqt5widgets5; Fedora: sudo dnf install ibus qt5-qtbase-gui).",
   instLinuxSteps:[
@@ -1054,7 +1054,8 @@ if (hanOut()) for (const l of ["vi","en"]) {
   x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items.filter(i => !oldShortcut.test(i)).map(i => fix.reduce((y, [a, b]) => y.split(a).join(b), i))) } : e);
 }
 // Bản 0.4.1.25 (Windows) và 0.4.0.11 (Linux): gõ tắt, dấu câu, phím Shift cho tiếng Hoa; Bảng điều khiển gom lại.
-if (!!DK.version && verGe(DK.version, "0.4.1.25")) for (const l of ["vi","en"]) {
+const build25 = !!DK.version && verGe(DK.version, "0.4.1.25");
+if (build25) for (const l of ["vi","en"]) {
   const x = T[l], vi = l === "vi";
   x.panelTitle = vi ? "Bảng điều khiển: 6 mục" : "Control panel: 6 sections";
   x.panelItems = vi ? ["Chung", "Ngôn ngữ & Bộ gõ", "Tự tắt gõ dấu", "Giao diện", "Cập nhật", "Góp ý"]
@@ -1144,8 +1145,10 @@ const mergeText = (base, over) => {
 };
 // Phần "gated" trong tệp chữ chỉ dùng khi bản ứng dụng tương ứng đã đăng (cùng điều kiện với tiếng Việt, tiếng Anh)
 function gatedText(json){
-  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew};
-  return Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
+  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew, build25};
+  const out = Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
+  // Nhật ký: mục của bản hiện hành có thể thay theo bản đã đăng (logCur)
+  return out.logCur && out.log ? {...out, log: out.log.map(e => e.v === "cur" ? {...e, items: out.logCur} : e)} : out;
 }
 const homeUrl = () => EXTRA_LANGS[lang] ? `/${lang}/` : lang === "en" ? "/?lang=en" : "/";
 function setLang(l, save){
@@ -1679,6 +1682,8 @@ const ROAD_REQ = {
   "2": [[MAC,"0.4.1"],[LIN,"0.4.0"]],
   "4": [[WIN,HAN_FIRST,"beta"],[WIN,"99"],[WIN,"99"]]
 };
+// Giai đoạn đã có bản dùng được nhưng chưa xong hết: nhãn nói rõ mức đã có (Sư dặn 30/12/2026), thay chữ "Đang làm".
+const ROAD_LABEL = {"1":["avail","ok"], "2":["betaAvail","beta"], "4":["partial","beta"]};
 function verGe(a, b){
   const x = String(a).split(".").map(n => parseInt(n,10) || 0), y = String(b).split(".").map(n => parseInt(n,10) || 0);
   for(let i = 0; i < Math.max(x.length, y.length); i++){ const d = (x[i]||0) - (y[i]||0); if(d) return d > 0; }
@@ -1695,6 +1700,10 @@ function reqState([keys, min, state]){   // state: "beta" cho tính năng còn �
 }
 function vRoad(){
   const sKey = {done:"ok", doing:"dev", soon:"plan"};
+  const roadTag = r => {
+    const [word, style] = (r.s === "doing" && ROAD_LABEL[r.g]) || [r.s, sKey[r.s]];
+    return tag(style, t.st[word]);
+  };
   const road = t.road.map(r => {
     const rq = ROAD_REQ[r.g];
     if(!rq || !r.list) return r;
@@ -1706,7 +1715,7 @@ function vRoad(){
     <p class="lead" style="margin-bottom:24px">${esc(t.roadLead)}</p>
     <ol class="road">${road.map(r => `
       <li class="${r.s}">
-        <h3>${esc(t.stage)} ${esc(r.g)}: ${esc(r.t)} ${tag(sKey[r.s], t.st[r.s])}</h3>
+        <h3>${esc(t.stage)} ${esc(r.g)}: ${esc(r.t)} ${roadTag(r)}</h3>
         ${r.d ? `<p>${esc(r.d)}</p>` : ""}
         ${r.list ? `<ul>${r.list.map((x,i) => `<li${r.st && r.st[i] ? ` class="${r.st[i]}"` : ""}>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${r.vision ? `<p class="vision">${esc(r.vision)}</p>` : ""}
