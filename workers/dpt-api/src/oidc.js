@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — đăng nhập bằng tài khoản Google, Microsoft, Yahoo (OpenID Connect, luồng mã ủy quyền).
 // Sư chọn 30/11/2026, 23:01: ba hãng này + giữ liên kết qua email cho người dùng email khác (iCloud…).

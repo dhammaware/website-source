@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+// DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 //
 // Trang tĩnh có đường dẫn thật cho Hỏi đáp, Giới thiệu và Sampajañña (Sư duyệt 01/12/2026: "Mở link công khai"; trang Sampajañña 09/12/2026),
 // và hai khối tự sinh trong sitemap.xml: "dw" (hai trang này) và "dpt" (các trang đọc /dpt/).
@@ -80,10 +80,10 @@ const fixLinks = (html, l) => html.replace(/href="#([a-z0-9-]+)"/g, (_, h) =>
 const L = {
   vi: { home: "Trang chủ", other: "Bản tiếng Anh", otherLang: "en", crumb: "Vị trí hiện tại", locale: "vi_VN",
     policy: "Bảo mật & Bản quyền", mail: "Mọi đóng góp, chỉ dẫn xin gửi email về",
-    marks: "Copyright © 2026 Ujudhammo." },
+    marks: "© 2026 Devamanussānaṃ" },
   en: { home: "Home", other: "Bản tiếng Việt", otherLang: "vi", crumb: "Breadcrumb", locale: "en_GB",
     policy: "Privacy & Copyright", mail: "Feedback and suggestions are welcome at",
-    marks: "Copyright © 2026 Ujudhammo." },
+    marks: "© 2026 Devamanussānaṃ" },
 };
 
 for (const z of ZH) L[z.code] = { ...ZH_TEXT[z.code].page, locale: z.code === "zh-hant" ? "zh_TW" : "zh_CN" };
@@ -113,7 +113,7 @@ function page({ l, key, title, h1, desc, body, ld }) {
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   return `<!DOCTYPE html>
 <!--
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  Trang do tools/build_dw_pages.mjs sinh từ T.${l} trong app.js; không sửa tay.
 -->
@@ -136,11 +136,11 @@ ${alternates(l, key)}
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261229d"></script>
+<script src="/assets/skin.js?v=20261230a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261229a">
 <link rel="stylesheet" href="/assets/dw-page.css?v=20261224a">
 <link rel="stylesheet" href="/assets/lang-menu.css?v=20261229a">
-<script src="/assets/lang-menu.js?v=20261229d" defer></script>
+<script src="/assets/lang-menu.js?v=20261230h" defer></script>
 <script src="/assets/dw-page.js?v=20261212b" defer></script>
 <script src="/assets/dw-search.js?v=20261229c" defer></script>
 <noscript><style>.dws-btn{display:none}</style></noscript>

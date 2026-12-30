@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · trang người góp sức. Gọi máy chủ /api/dpt/* cùng tên miền (cookie HttpOnly, không mật khẩu).
    Quy tắc: mọi chữ từ máy chủ (tên, kinh, đề xuất) đưa vào trang bằng textContent, không bao giờ innerHTML. */
 (() => {
@@ -337,8 +337,22 @@
       },
     },
   };
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi") return p;
+      // Người Việt hay để trình duyệt tiếng Anh: múi giờ Việt Nam thì mở tiếng Việt (nhận biết trên máy, không dùng IP)
+      if (p === "en") return /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "vi" : "en";
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
   let lang = 'vi';
-  try { if (/^(en|zh-)/.test(localStorage.getItem('dw-lang') || '')) lang = 'en'; } catch (e) {}
+  try { lang = (localStorage.getItem('dw-lang') || autoLang()) === 'vi' ? 'vi' : 'en'; } catch (e) {}
   const L = () => T[lang];
   const $ = (id) => document.getElementById(id);
   const show = (id, on = true) => { $(id).hidden = !on; };

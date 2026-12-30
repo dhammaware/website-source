@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm thử tu_dien_nhap.py trên một kho giả nhỏ: python3 tools/dpt/test_tu_dien_nhap.py"""
 import json, os, shutil, sys, tempfile

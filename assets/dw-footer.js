@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Chân trang dùng chung (Bước 1B, Sư duyệt mẫu 14/12/2026).
    Một nguồn chữ và liên kết cho trang chủ và mọi trang con. Hai kiểu:
    - đầy đủ (trang chủ, Giới thiệu, Hỏi đáp, Sampajañña): câu ngắn, hàng liên kết, hàng biểu tượng, Copyright;
@@ -12,7 +12,21 @@
     vi: { tag: "Ứng dụng nhỏ, đơn giản cho người học tiếng Pāli và kinh điển.", about: "Giới thiệu", faq: "Hỏi đáp", feedback: "Phản hồi", legal: "Bảo mật & Bản quyền", download: "Tải về", nav: "Chân trang" },
     en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Privacy & Copyright", download: "Download", nav: "Footer" }
   };
-  var COPY = "Copyright © 2026 Ujudhammo.";
+  var COPY = "© 2026 Devamanussānaṃ";
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi") return p;
+      // Người Việt hay để trình duyệt tiếng Anh: múi giờ Việt Nam thì mở tiếng Việt (nhận biết trên máy, không dùng IP)
+      if (p === "en") return /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "vi" : "en";
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function svg(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   /* Biểu tượng nhỏ, một màu: DhammaWare, DhammaPāṭha, DhammaSadda, DhammaKey, email, GitHub */
@@ -63,7 +77,7 @@
       var s = localStorage.getItem("dw-lang");
       if (s === "en" || s === "vi") return s === "en";
       if (/^zh-/.test(s || "")) return true;
-      return (navigator.language || "vi").toLowerCase().indexOf("vi") !== 0;
+      return autoLang() !== "vi";
     } catch (e) { return false; }
   }
 

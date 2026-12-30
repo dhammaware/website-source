@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — thư thông báo hằng ngày (Chính sách mục 4 "Thư thông báo", áp dụng từ NOTIFY_FROM).
 // Hai loại thư:

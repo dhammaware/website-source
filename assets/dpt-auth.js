@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · hộp thoại xác thực tại chỗ (B4, Sư duyệt mẫu 17/12/2026). MÔ-ĐUN RIÊNG: chưa nối vào chạm sửa chữ trên trang kinh
    (việc của B5). Gọi: window.dptAuth.open({ lang, onDone(), onCancel(), bai }).
    Ba lối: Google một chạm, mã 6 chữ số qua email (kèm Turnstile, hỏi tên hiển thị khi người mới), và lối cũ (Facebook, Yahoo,

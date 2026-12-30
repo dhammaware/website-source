@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — ghép đoạn Pāli ↔ Việt cho nhiều bài cùng lúc (mỗi nhân CPU một bài). Không dùng AI.
 # Mỗi bài ghi một tệp <ra>/<uid>.json; bài đã có tệp thì bỏ qua (chạy tiếp được khi bị ngắt).
 # Chạy: DPT_SRC=<dữ liệu> python3 run_align.py <thư mục mô hình> <ra> <nhóm|uid,...>

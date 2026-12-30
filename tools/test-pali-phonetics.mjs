@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+// DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 // Kiểm thử assets/pali-phonetics.js. Chạy: node tools/test-pali-phonetics.mjs
 import test from "node:test";
 import assert from "node:assert/strict";

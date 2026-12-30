@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Chống login CSRF: state đăng nhập bằng hãng chỉ dùng được với đúng trình duyệt đã bắt đầu (cookie tạm __Host-dpt-oauth).
 import test from 'node:test';

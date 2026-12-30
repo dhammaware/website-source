@@ -1,5 +1,5 @@
 /*
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 */
 // Trang tiếng Hoa của DhammaKey: thẻ tải dựng từ config.js (cùng nguồn với trang Tải về), chữ đưa vào bằng textContent.
@@ -82,4 +82,9 @@
       ["或右键点击并选择“中文（拼音）· Beta”。", "或右键点击并选择“中文（拼音）· Beta”。Linux 上按 Ctrl+Shift+Space，或在系统栏的输入法菜单中选择。"]
     ]);
   }
+  // Bản 0.4.1.25 / 0.4.0.11: gõ tắt, dấu câu, phím Shift; trang tiếng Hoa trong Bảng điều khiển chuyển vào mục Ngôn ngữ & Bộ gõ
+  if(han && atLeast("dhammakey", "0.4.1.25")) swap("zh-han", [
+    ["打开控制面板的“中文”（Chinese）栏", "打开控制面板的“语言和输入法”（Languages & input）栏中的中文部分"],
+    ["例如 xi'an。</li>", `例如 xi'an。</li><li>首字母简拼（nh 得 你好）。标点自动转为中文标点；单按 ${k("Shift")} 切换中文与英文。</li>`]
+  ]);
 })();

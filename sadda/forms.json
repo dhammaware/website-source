@@ -478,6 +478,19 @@
   "upacārasamādhīhi": "upacara-samadhi",
   "upacārasamādhīnaṃ": "upacara-samadhi",
   "upacārasamādhīsu": "upacara-samadhi",
+  "vedana": "vedana",
+  "vedanato": "vedana",
+  "vedanaṃ": "vedana",
+  "vedane": "vedana",
+  "vedanā": "vedana",
+  "vedanābhi": "vedana",
+  "vedanāhi": "vedana",
+  "vedanānaṃ": "vedana",
+  "vedanāsu": "vedana",
+  "vedanāto": "vedana",
+  "vedanāya": "vedana",
+  "vedanāyaṃ": "vedana",
+  "vedanāyo": "vedana",
   "vicikiccha": "vicikiccha",
   "vicikicchato": "vicikiccha",
   "vicikicchaṃ": "vicikiccha",
@@ -566,6 +579,7 @@
   "tứ": "vicara",
   "vắng lặng": "samatha",
   "ác ý": "byapada",
+  "ái": "tanha",
   "đề mục thiền": "kammatthana",
   "định": "samadhi-1"
  },
@@ -719,6 +733,11 @@
    "l": "upacārasamādhi",
    "vi": "định lại gần, cận định: mức định còn ở ngưỡng cửa, gần tới định chìm sâu (appanā).",
    "en": "access concentration; lit. neighbourhood placement together here"
+  },
+  "vedana": {
+   "l": "vedanā",
+   "vi": "thọ; cảm thọ dễ chịu, khó chịu hoặc trung tính; uẩn thứ hai trong năm uẩn.",
+   "en": "feeling; felt experience, pleasant, unpleasant or neutral; second of the five aggregates"
   },
   "vicara": {
    "l": "vicāra",

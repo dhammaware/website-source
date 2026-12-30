@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm bảng biến cách có cột Chức năng: tám hàng, nhãn data-l đúng ngôn ngữ, tên Việt chỉ ở bản Việt."""
 import json, pathlib, sys, unittest

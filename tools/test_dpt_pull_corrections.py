@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm thử tools/dpt_pull_corrections.py với máy chủ giả trong máy (không gọi dhammaware.org).
 Chạy: python3 tools/test_dpt_pull_corrections.py

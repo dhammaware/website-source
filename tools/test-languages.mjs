@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm bảng ngôn ngữ giao diện (assets/i18n/languages.json) và tệp chữ của từng ngôn ngữ.
 import assert from "node:assert/strict";
@@ -35,8 +35,8 @@ function partShape(ref, got, where) {
   else if (typeof ref === "function" && typeof got === "string") assert.ok(/\{[a-z]+\}/.test(got), "mẫu chữ thiếu chỗ điền: " + where);   // JSON không chứa được hàm
   else assert.equal(typeof got, typeof ref, "khác kiểu: " + where);
 }
-// Khoá mà không trang tiếng Hoa nào hiện ra: các trang cũ không còn đường vào (vHome, vStore, vPrep, vAbout), mục chưa dịch (nhật ký "Có gì mới", người góp sức)
-const UNUSED = "contribLogin dptJoinTip slogan introShort heroMeta seeFeatures demoLabel demoText demoKeys homeStore homeStoreLead dpt tiles highlights hlVP hlPW dlTitle dlCount logTitle log roadTitle dwFaqNav dptRead dptGuide homeProducts storeTitle storeLead all detail noApp dictTitle lookupTitle prepLead dictItems lookupItems aboutTitle aboutP wheelT wheelP scripts foot pt.homeStat pt.dptGuideL pt.dptInviteL pt.total pt.suttas pt.nk pt.princH pt.princ pt.princMore".split(" ");
+// Khoá mà không trang tiếng Hoa nào hiện ra: các trang cũ không còn đường vào (vHome, vStore, vPrep, vAbout), mục chưa dịch (người góp sức)
+const UNUSED = "contribLogin dptJoinTip slogan introShort heroMeta seeFeatures demoLabel demoText demoKeys homeStore homeStoreLead dpt tiles highlights hlVP hlPW dlTitle dlCount logTitle roadTitle dwFaqNav dptRead dptGuide homeProducts storeTitle storeLead all detail noApp dictTitle lookupTitle prepLead dictItems lookupItems aboutTitle aboutP wheelT wheelP scripts foot pt.homeStat pt.dptGuideL pt.dptInviteL pt.total pt.suttas pt.nk pt.princH pt.princ pt.princMore".split(" ");
 for (const l of config.languages) {
   if (T[l.code]) continue;   // vi, en nằm trong app.js
   const file = `assets/i18n/${l.code}.json`;

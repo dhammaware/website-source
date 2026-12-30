@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+// DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 //
 // Nút quả địa cầu chọn ngôn ngữ (cùng cách làm với Tipiṭaka). Danh sách ngôn ngữ ở assets/i18n/languages.json.
 // Nhóm VI | EN cũ vẫn nằm trong trang làm nguồn địa chỉ từng bản; không tải được danh sách thì giữ nguyên nhóm ấy.

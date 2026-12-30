@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — gọi Claude (Anthropic) cho ai_assist.py. Sư cho dùng Claude API 02/12/2026.
 # Khoá đọc từ biến môi trường ANTHROPIC_API_KEY (GitHub Secrets), không bao giờ vào kho.
 # Mô hình: CLAUDE_MODEL (mặc định claude-opus-5-5). Độ suy nghĩ: CLAUDE_EFFORT (low, medium, high; mặc định medium).

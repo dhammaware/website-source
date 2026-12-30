@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Sinh tệp chữ Giản thể (assets/i18n/zh-hans.json) từ bản Phồn thể viết tay (assets/i18n/zh-hant.json) bằng OpenCC.
 # Từ cần khác bảng chuyển chuẩn ghi ở data/i18n/zh-hans-overrides.json (áp dụng trước OpenCC).

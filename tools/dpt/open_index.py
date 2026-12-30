@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Mở các trang đọc /dpt/ cho máy tìm kiếm (Sư duyệt 01/12/2026: "Mở link công khai").
 
 Thay dòng noindex bằng thẻ của seo_meta.py trên các trang đã có (kể cả Trường Bộ, vốn không dựng lại).

@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Giao diện tiếng Hoa cho DhammaPāṭha và DhammaSadda (Sư duyệt 29/12/2026). Trang chỉ có sẵn chữ Việt và Anh nên chữ giao diện
    tiếng Anh được đổi ngay trên trình duyệt theo assets/i18n/dpt-zh-*.json hoặc sadda-zh-*.json, không phải dựng lại trang.
    Lời kinh Pāli, bản dịch Việt giữ nguyên; nghĩa từ và lời giải DhammaSadda tạm giữ tiếng Anh. Chữ vào trang bằng textContent/nodeValue. */

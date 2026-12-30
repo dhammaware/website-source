@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Lỗi bất ngờ (nhất là D1 hết hạn mức trong ngày): lời gọi API trả mã lỗi; đường quay về từ hãng đưa người dùng
 // về trang /dpt/contribute/ thay vì hiện JSON.

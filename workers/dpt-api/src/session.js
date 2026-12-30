@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — phiên đăng nhập, thẻ "vào việc" và danh sách email bị chặn đăng ký lại.
 // Tách khỏi index.js để index.js và inline-auth.js cùng dùng, không import vòng.

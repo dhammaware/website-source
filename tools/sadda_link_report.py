@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Báo trạng thái liên kết từ câu kinh của mục từ DhammaSadda sang bài kinh DhammaPāṭha, ba trạng thái:
   khớp      bài có trong kho, tìm được đúng một câu (mã câu có trong dpt/segments.json) và liên kết "Đọc câu này trong bài kinh" sẽ hiện.
   không rõ  bài có trong kho nhưng chưa nối được tới một câu (không khớp chữ, trang gộp nhiều kinh có mã câu lặp, bộ kinh trình dựng chưa nhận).

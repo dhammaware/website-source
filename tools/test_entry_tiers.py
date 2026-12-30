@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm bố cục sáu tầng của trang mục từ: đủ tầng, một h1, thanh nhảy khớp, (i) có Việt và Anh, không lọt chữ nội bộ."""
 import pathlib, re, unittest

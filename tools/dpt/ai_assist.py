@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — Nhờ AI xem các hàng máy đánh dấu "cần xem" và lập DANH SÁCH ĐỀ NGHỊ chờ duyệt.
 # Nguyên tắc (Sư duyệt 16/11 và 25/11/2026, 11:36):
 #  - AI chỉ ĐỀ NGHỊ; không sửa trang. Mỗi đề nghị phải giải thích vì sao ngắt câu như vậy và nêu bằng chứng

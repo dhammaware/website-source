@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Kéo các đính chính DhammaPāṭha ĐÃ CHẤP NHẬN từ máy chủ về kho (data/dpt/dinh-chinh/<bài>.json).
 
 Đường /api/dpt/corrections là đường công khai, chỉ trả những gì vốn sẽ hiện trên trang đọc (mã bài, hàng, quyết định,

@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Ngắt âm tiết chữ Pāli dài ở cột 1 (Sư giao 24/12/2026, theo Tipiṭaka): chữ dài xuống dòng ở ranh giới âm tiết và hiện dấu "-".
    Dấu gạch do CSS vẽ (i.sy::before), không nằm trong chữ, nên sao chép ra chữ nguyên. Mã khác đọc chữ theo từng nút văn bản
    (tô sáng chéo cột 1, liên kết DhammaSadda, tô chữ tìm) gọi paliShy.strip(gốc) trước và paliShy.apply(gốc) sau, để chữ không bị cắt vụn. */
@@ -592,23 +592,34 @@
     });
     document.dispatchEvent(new CustomEvent("dw-ui", { detail: { ui: ui } }));   // chân trang và nút "Có giúp ích không?" dựng lại theo ngôn ngữ
   }
-  var ui = "vi", q = null, saved = null;
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi") return p;
+      // Người Việt hay để trình duyệt tiếng Anh: múi giờ Việt Nam thì mở tiếng Việt (nhận biết trên máy, không dùng IP)
+      if (p === "en") return /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "vi" : "en";
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
+  var chosen = "vi", q = null, saved = null;
   try {
     q = new URLSearchParams(location.search).get("lang");
     saved = localStorage.getItem("dw-lang");
-    if (q === "en" || q === "vi") ui = q;
-    else if (saved === "en" || saved === "vi") ui = saved;
-    else if (/^zh-/.test(saved || "")) ui = "en";   // giao diện tiếng Hoa của DhammaPāṭha chưa có: tạm hiện tiếng Anh
-    else ui = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
+    chosen = q === "en" || q === "vi" ? q : saved === "en" || saved === "vi" || /^zh-/.test(saved || "") ? saved : autoLang();
   } catch (e) {}
-  var chosen = q !== "en" && q !== "vi" && /^zh-/.test(saved || "") ? saved : ui;
+  var ui = chosen === "vi" ? "vi" : "en";   // tiếng Hoa: dựng từ bản Anh rồi đổi chữ ở dpt-zh.js
   setUi(ui);
   // Tiếng Hoa: nạp thêm assets/dpt-zh.js, đổi chữ giao diện từ bản Anh
   function zh(code) {
     if (window.dptZh) return window.dptZh(code);
     if (!/^zh-/.test(code)) return;
     if (document.querySelector('script[data-dpt-zh]')) return;
-    var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261229b"; sc.setAttribute("data-dpt-zh", "");
+    var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261230h"; sc.setAttribute("data-dpt-zh", "");
     sc.onload = function () { window.dptZh(chosen); }; document.head.appendChild(sc);
   }
   zh(chosen);

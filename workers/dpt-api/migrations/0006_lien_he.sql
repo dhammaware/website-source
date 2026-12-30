@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Khung "Liên hệ để tham gia" ở thư mời và trang Việc của bạn (Tổng Biên tập duyệt mẫu 04/12/2026, 06:43):
 -- gửi thẳng trên trang, không mở ứng dụng thư. Máy chủ chuyển thư về contact@ và lưu một bản phòng khi thư không tới.

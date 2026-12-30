@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — dựng trang đọc cho mọi bộ Kinh tạng từ kết quả ghép đoạn (run_align.py).
 # Chỉ bản dịch HT Thích Minh Châu (Sư chốt 30/11/2026, 06:59). Luật tạng và Vi Diệu Pháp KHÔNG thuộc DhammaPāṭha (Sư chốt 30/11/2026, 06:36: "2 tạng này không phải là đối tượng
 # của cỗ máy"): không trang, không mục lục, không dòng "sắp có".
@@ -148,7 +148,7 @@ def sidebar(cur=None, cur_coll=None):
 def head(title, canon):
     return f'''<!DOCTYPE html>
 <!--
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  Trang đọc DhammaPāṭha (bản đọc thử; dữ liệu ghép máy, chưa rà soát). Do tools/dpt/build_pages_v3.py sinh; không sửa tay.
 -->
@@ -162,7 +162,7 @@ def head(title, canon):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261227a"></script>
+<script src="/assets/skin.js?v=20261230a"></script>
 <link rel="stylesheet" href="/assets/dpt.css">
 </head>
 <body>
@@ -185,7 +185,7 @@ def topbar(crumbs):
 
 FOOT = f'''<footer class="foot"><div class="wrap">
 <p><a href="/">DhammaWare</a><span class="sep">•</span><a href="/#privacy">Bảo mật & Bản quyền</a></p>
-<p>Copyright © 2026 Ujudhammo.</p>
+<p>© 2026 Devamanussānaṃ</p>
 </footer>
 <script src="/assets/dpt.js" defer></script>
 </body>

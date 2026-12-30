@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm data/declension-patterns.json trên MỌI bảng biến cách thuộc mẫu: các cách ghi trong claims phải thật sự dùng
 chung dạng (và đuôi ghi trong endings phải có thật). Cũng kiểm đủ Việt, Anh và không lọt chữ nội bộ."""

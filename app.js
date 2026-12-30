@@ -1,8 +1,8 @@
 /*
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  DhammaWare website - a DhammaWare project. Homepage: https://dhammaware.org
- Copyright (C) 2026 Ujudhammo. Licensed under PolyForm Noncommercial 1.0.0; see LICENSE.
+ Copyright (C) 2026 Devamanussānaṃ. Licensed under PolyForm Noncommercial 1.0.0; see LICENSE.
 */
 /* DhammaWare website — nội dung song ngữ Việt/Anh và điều hướng.
    Quy tắc nội dung: không nhắc tên thương hiệu khác; tách rõ "Đang có" / "Đang phát triển";
@@ -99,7 +99,7 @@ vi:{
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
   sub:{dhammakey:"Tổng quan", "download":"Tải về", "usage":"Cách dùng", "whats-new":"Có gì mới", "roadmap":"Lộ trình", "help":"Hướng dẫn", "feedback":"Góp ý"},
-  st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
+  st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", avail:"Đã có", betaAvail:"Đã có bản thử", partial:"Đã có một phần", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
     "DhammaKey là bộ gõ đa ngôn ngữ, trao tặng theo tinh thần dāna.",
@@ -322,7 +322,7 @@ vi:{
   macNote:"Bộ cài macOS đã được Apple ký số và công chứng: mở tệp .dmg rồi bấm đúp vào bộ cài .pkg. Không rõ máy dùng chip nào: menu Apple → Giới thiệu về máy Mac, dòng Chip hoặc Bộ xử lý. Bản macOS mới đang chờ ký số nên chưa đăng; bản đang hiện ở đây vẫn dùng bình thường.",
   dlLinuxX64:"Linux · Intel, AMD (x64)", dlLinuxArm:"Linux · chip ARM (arm64)",
   reqLinux:"IBus và Qt 5 (ví dụ Ubuntu 22.04 trở lên, Fedora)",
-  linuxNote:"Bản Linux đầu tiên, chưa ký số: kiểm mã SHA-256 trước khi cài. Gõ qua IBus.",
+  linuxNote:"Bản Linux, chưa ký số: kiểm mã SHA-256 trước khi cài. Gõ qua IBus.",
   instLinuxT:"Linux (IBus)",
   instLinuxIntro:"DhammaKey cho Linux gõ qua IBus, cùng lõi và cùng phím tắt với Windows và macOS. Cần có IBus và Qt 5 (Ubuntu/Debian: sudo apt install ibus libqt5widgets5; Fedora: sudo dnf install ibus qt5-qtbase-gui).",
   instLinuxSteps:[
@@ -541,7 +541,7 @@ en:{
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
   sub:{dhammakey:"Overview", "download":"Download", "usage":"How to use", "whats-new":"What's new", "roadmap":"Roadmap", "help":"Help", "feedback":"Feedback"},
-  st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", soon:"Coming", current:"Current release", next:"Next"},
+  st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", avail:"Available", betaAvail:"Beta available", partial:"Partially available", soon:"Coming", current:"Current release", next:"Next"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
     "DhammaKey is a multilingual keyboard, offered in the spirit of dāna.",
@@ -762,7 +762,7 @@ en:{
   macNote:"The macOS installer is signed and notarized by Apple: open the .dmg file and double-click the .pkg installer. Not sure which chip your Mac has: Apple menu → About This Mac, the Chip or Processor line. A newer macOS build is waiting to be signed and is not posted yet; the build shown here works as usual.",
   dlLinuxX64:"Linux · Intel, AMD (x64)", dlLinuxArm:"Linux · ARM (arm64)",
   reqLinux:"IBus and Qt 5 (for example Ubuntu 22.04 or later, Fedora)",
-  linuxNote:"The first Linux version, not yet signed: check the SHA-256 before installing. Typing goes through IBus.",
+  linuxNote:"The Linux version, not yet signed: check the SHA-256 before installing. Typing goes through IBus.",
   instLinuxT:"Linux (IBus)",
   instLinuxIntro:"DhammaKey for Linux types through IBus, with the same core and shortcuts as Windows and macOS. IBus and Qt 5 are required (Ubuntu/Debian: sudo apt install ibus libqt5widgets5; Fedora: sudo dnf install ibus qt5-qtbase-gui).",
   instLinuxSteps:[
@@ -988,8 +988,22 @@ applySkin();
 /* ============ NGÔN NGỮ ============ */
 const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans"};
 const PAGE_LANG = document.documentElement.dataset.lang || "";   // trang /zh-hant/, /zh-hans/
-let lang = "vi";
-try { lang = localStorage.getItem("dw-lang") || ((navigator.language||"vi").toLowerCase().startsWith("vi") ? "vi" : "en"); } catch(e){}
+/* auto-lang:begin */
+// Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+function autoLang(){
+  var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for (var i = 0; i < list.length; i++) {
+    var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+    if (p === "vi") return p;
+    // Người Việt hay để trình duyệt tiếng Anh: múi giờ Việt Nam thì mở tiếng Việt (nhận biết trên máy, không dùng IP)
+    if (p === "en") return /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "vi" : "en";
+    if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+  }
+  return "en";
+}
+/* auto-lang:end */
+let lang = autoLang();
+try { lang = localStorage.getItem("dw-lang") || lang; } catch(e){}
 // ?lang=vi / ?lang=en (địa chỉ riêng cho từng ngôn ngữ, để máy tìm kiếm thấy cả hai bản)
 try { const q = new URLSearchParams(location.search).get("lang"); if(q && T[q]) lang = q; } catch(e){}
 // Đã chọn tiếng Hoa mà mở địa chỉ gốc thì đưa về trang chủ tiếng Hoa
@@ -1038,6 +1052,31 @@ if (hanOut()) for (const l of ["vi","en"]) {
   ];
   const oldShortcut = /^(Phím tắt Control|The shortcut Control)/;
   x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items.filter(i => !oldShortcut.test(i)).map(i => fix.reduce((y, [a, b]) => y.split(a).join(b), i))) } : e);
+}
+// Bản 0.4.1.25 (Windows) và 0.4.0.11 (Linux): gõ tắt, dấu câu, phím Shift cho tiếng Hoa; Bảng điều khiển gom lại.
+const build25 = !!DK.version && verGe(DK.version, "0.4.1.25");
+if (build25) for (const l of ["vi","en"]) {
+  const x = T[l], vi = l === "vi";
+  x.panelTitle = vi ? "Bảng điều khiển: 6 mục" : "Control panel: 6 sections";
+  x.panelItems = vi ? ["Chung", "Ngôn ngữ & Bộ gõ", "Tự tắt gõ dấu", "Giao diện", "Cập nhật", "Góp ý"]
+    : ["General", "Languages & input", "Auto-off diacritics", "Appearance", "Updates", "Feedback"];
+  const move = s => s.split(vi ? "mục “Tiếng Hoa”" : "“Chinese” section").join(vi ? "mục “Ngôn ngữ & Bộ gõ”, phần Tiếng Hoa" : "“Languages & input” section, under Chinese");
+  x.han = { ...x.han, linuxStart: move(x.han.linuxStart), log: move(x.han.log),
+    steps: x.han.steps.map(move).concat(vi
+      ? "Gõ tắt bằng âm đầu (nh ra 你好). Dấu câu được đổi sang dấu kiểu Trung; nhấn riêng {k:Shift} để đổi qua lại Trung và Anh."
+      : "Type initials as a shortcut (nh gives 你好). Punctuation turns into Chinese marks; press {k:Shift} on its own to switch between Chinese and English.") };
+  const news = vi ? [
+    "Windows, Linux: tiếng Hoa (Beta) thêm gõ tắt bằng âm đầu, dấu câu kiểu Trung và phím Shift để đổi Trung / Anh.",
+    "Giao diện theo hệ thống, sáng hoặc tối; thêm tiếng Miến, Thái, Hàn, Nhật và Hoa phồn thể (Beta).",
+    "Lần đầu cài, ngôn ngữ giao diện theo máy; người nâng cấp vẫn giữ ngôn ngữ đang dùng.",
+    "Bảng điều khiển gom các ngôn ngữ vào mục “Ngôn ngữ & Bộ gõ”; menu khay mỗi ngôn ngữ một dòng."
+  ] : [
+    "Windows, Linux: Chinese typing (Beta) adds initials shortcuts, Chinese punctuation and the Shift key to switch between Chinese and English.",
+    "The interface can follow the system, light or dark, and adds Burmese, Thai, Korean, Japanese and Traditional Chinese (Beta).",
+    "On a first install the interface language follows the computer; those upgrading keep the language already in use.",
+    "The control panel gathers the languages under “Languages & input”; the tray menu has one line per language."
+  ];
+  x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items) } : e);
 }
 // Bản mới đổi phím tắt (xoay vòng kiểu gõ) và thêm tiếng Hoa cho Linux. Mỗi hệ chỉ đổi chữ khi bản của chính hệ ấy đã đăng.
 const newBuild = (keys, min) => keys.some(k => { const b = (S.dhammakeyBuilds || {})[k]; return !!b && verGe(b.version, min); });
@@ -1106,12 +1145,15 @@ const mergeText = (base, over) => {
 };
 // Phần "gated" trong tệp chữ chỉ dùng khi bản ứng dụng tương ứng đã đăng (cùng điều kiện với tiếng Việt, tiếng Anh)
 function gatedText(json){
-  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew};
-  return Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
+  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew, build25};
+  const out = Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
+  // Nhật ký: mục của bản hiện hành có thể thay theo bản đã đăng (logCur)
+  return out.logCur && out.log ? {...out, log: out.log.map(e => e.v === "cur" ? {...e, items: out.logCur} : e)} : out;
 }
 const homeUrl = () => EXTRA_LANGS[lang] ? `/${lang}/` : lang === "en" ? "/?lang=en" : "/";
-function setLang(l){
-  if(T[l] || EXTRA_LANGS[l]) try{ localStorage.setItem("dw-lang", l); }catch(e){}
+function setLang(l, save){
+  // save === false: ngôn ngữ tự nhận lúc mở trang, không ghi thành lựa chọn của người đọc
+  if(save !== false && (T[l] || EXTRA_LANGS[l])) try{ localStorage.setItem("dw-lang", l); }catch(e){}
   // Tiếng Hoa có địa chỉ riêng: đổi sang hay đổi khỏi thì đi tới trang ấy
   if((EXTRA_LANGS[l] || PAGE_LANG) && l !== PAGE_LANG){ location.href = (EXTRA_LANGS[l] ? `/${l}/` : l === "en" ? "/?lang=en" : "/?lang=vi") + location.hash; return; }
   if(!T[l]) return;
@@ -1640,6 +1682,8 @@ const ROAD_REQ = {
   "2": [[MAC,"0.4.1"],[LIN,"0.4.0"]],
   "4": [[WIN,HAN_FIRST,"beta"],[WIN,"99"],[WIN,"99"]]
 };
+// Giai đoạn đã có bản dùng được nhưng chưa xong hết: nhãn nói rõ mức đã có (Sư dặn 30/12/2026), thay chữ "Đang làm".
+const ROAD_LABEL = {"1":["avail","ok"], "2":["betaAvail","beta"], "4":["partial","beta"]};
 function verGe(a, b){
   const x = String(a).split(".").map(n => parseInt(n,10) || 0), y = String(b).split(".").map(n => parseInt(n,10) || 0);
   for(let i = 0; i < Math.max(x.length, y.length); i++){ const d = (x[i]||0) - (y[i]||0); if(d) return d > 0; }
@@ -1656,6 +1700,10 @@ function reqState([keys, min, state]){   // state: "beta" cho tính năng còn �
 }
 function vRoad(){
   const sKey = {done:"ok", doing:"dev", soon:"plan"};
+  const roadTag = r => {
+    const [word, style] = (r.s === "doing" && ROAD_LABEL[r.g]) || [r.s, sKey[r.s]];
+    return tag(style, t.st[word]);
+  };
   const road = t.road.map(r => {
     const rq = ROAD_REQ[r.g];
     if(!rq || !r.list) return r;
@@ -1667,7 +1715,7 @@ function vRoad(){
     <p class="lead" style="margin-bottom:24px">${esc(t.roadLead)}</p>
     <ol class="road">${road.map(r => `
       <li class="${r.s}">
-        <h3>${esc(t.stage)} ${esc(r.g)}: ${esc(r.t)} ${tag(sKey[r.s], t.st[r.s])}</h3>
+        <h3>${esc(t.stage)} ${esc(r.g)}: ${esc(r.t)} ${roadTag(r)}</h3>
         ${r.d ? `<p>${esc(r.d)}</p>` : ""}
         ${r.list ? `<ul>${r.list.map((x,i) => `<li${r.st && r.st[i] ? ` class="${r.st[i]}"` : ""}>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${r.vision ? `<p class="vision">${esc(r.vision)}</p>` : ""}
@@ -2009,7 +2057,7 @@ window.addEventListener("hashchange", () => render());
 if(EXTRA_LANGS[PAGE_LANG]) fetch(`/assets/i18n/${PAGE_LANG}.json`, {cache: "no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(j => { T[PAGE_LANG] = mergeText(T.en, gatedText(j)); setLang(PAGE_LANG); })
   .catch(() => location.replace("/?lang=en" + location.hash));
-else setLang(lang);
+else setLang(lang, new URLSearchParams(location.search).has("lang"));
 loadAnalytics();
 loadDownloads();
 

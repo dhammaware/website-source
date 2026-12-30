@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — nhờ AI phân tích NGUYÊN NHÂN các hàng máy ghép lệch lớn (Sư giao 07/12/2026).
 # Sư dặn: hàng máy đã rà mà độ dài khớp, Haiku đồng ý thì coi là chắc; hàng máy ngắt quá dài, chưa khớp thì giao AI
 # tìm nguyên nhân lệch; có kết quả rồi thì đem huấn luyện, cập nhật thuật toán ghép (align.py).

@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha: tính token và chi phí AI đã dùng, còn cần để xem hết các hàng "cần xem" của mọi bộ (Sư giao 05/12/2026).
 # Không gọi AI, không tốn tiền. Số liệu lấy từ số token thật ghi ở từng hàng trong các tệp cộng dồn.
 # Chạy: python3 tools/dpt/ai_cost.py <kho website> <thư mục chứa tệp cộng dồn> [hàng Haiku mỗi ngày] [hàng thẩm tra mỗi ngày]

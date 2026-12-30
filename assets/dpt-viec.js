@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · "Việc đã làm" (Tổng Biên tập giao 08/12/2026): người góp sức xem lại từng câu đã chỉnh, xem cả bài
    với các hàng của mình được tô, và lấy báo cáo riêng (in hoặc CSV). Máy chủ: workers/dpt-api/src/viec.js (/history),
    chỉ trả việc của chính người đăng nhập. Dùng chung máy gọi, người đăng nhập, ngôn ngữ của assets/dpt-tnv.js (window.dptTnv).

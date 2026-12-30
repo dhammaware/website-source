@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Áp lời dẫn đầu trang đọc vào các trang đã dựng (không cần dữ liệu ghép đoạn) và đổi số ?v= của dpt.css/dpt.js.
 
 Dùng: python3 tools/dpt/apply_reading_intro.py <thư mục dpt> <số phiên bản>

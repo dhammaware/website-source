@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    Mang danh sách từ riêng của DhammaSadda sang máy khác: mặc định thu gọn, nút chính sao chép "liên kết giữ danh sách"
    (danh sách nằm sau dấu # của địa chỉ, trình duyệt không gửi phần này đi), bên dưới có xuất và nhập tệp (.json), sao chép
    và dán nội dung cho trình duyệt trong ứng dụng khác (ví dụ Zalo). Mọi việc diễn ra trên máy người đọc; không gọi mạng,

@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    Danh sách từ riêng của DhammaSadda (Đợt 2, bước S2a): lõi lưu cục bộ và nút "Lưu từ này".
    Dữ liệu chỉ nằm trong localStorage của trình duyệt, khoá "dw_sadda_saved_v1", dạng
    {"v":1,"items":{"<id>":"review"|"known"}}. Không lưu ngày giờ, không đếm lần xem, không gọi mạng.

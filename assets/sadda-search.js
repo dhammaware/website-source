@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Ô tìm không dấu của trang chỉ mục DhammaSadda (S1e-2).
    Dữ liệu: sadda/index-lemma.json và sadda/index-forms.json (S1d-2); nghĩa ngắn lấy từ chính danh sách từ trên trang.
    Chữ gõ chỉ xử lý trên máy, không gửi đi đâu; kết quả đưa vào trang bằng textContent. */

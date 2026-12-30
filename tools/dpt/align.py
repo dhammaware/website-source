@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — Ghép đoạn Pāli ↔ Việt (bản HT Thích Minh Châu), phiên bản thuật toán 2.0
 # Không dùng AI. Ba tầng:
 #  1. Mốc cứng: số đoạn PTS (pts-cs) có ở cả hai bản → chia bài kinh thành các khối; KHÔNG ghép vượt mốc.

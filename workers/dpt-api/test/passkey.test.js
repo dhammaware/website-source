@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Passkey (B6 P2): thiết bị giả bằng WebCrypto của Node (ES256), attestation "none". Chạy trên D1 cục bộ thật, không mạng.
 import { test, before, after } from 'node:test';

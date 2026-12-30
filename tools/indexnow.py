@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Báo cho Bing (và các máy tìm kiếm dùng IndexNow: Yandex, Seznam, Naver…) những trang vừa đổi trên dhammaware.org.
 

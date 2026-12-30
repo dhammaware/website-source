@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    Trang tĩnh Hỏi đáp (tools/build_dw_pages.mjs): ô tìm câu hỏi, mở câu theo địa chỉ #…, tô chủ đề đang đọc.
    Không có JavaScript thì trang vẫn đọc đủ (ô tìm ẩn, cột chủ đề là liên kết thường). */

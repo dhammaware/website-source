@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # Kiểm thử luat_ghep.py:  DPT_SRC=<dữ liệu> python3 tools/dpt/test_luat_ghep.py
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
