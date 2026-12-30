@@ -1,14 +1,14 @@
 /* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
    DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
-/* Giao diện tiếng Hoa cho DhammaPāṭha và DhammaSadda (Sư duyệt 29/12/2026). Trang chỉ có sẵn chữ Việt và Anh nên chữ giao diện
+/* Giao diện tiếng Hoa cho DhammaPāṭha, DhammaSadda và trang hướng dẫn cài từng bước (Sư duyệt 29/12/2026). Trang chỉ có sẵn chữ Việt và Anh nên chữ giao diện
    tiếng Anh được đổi ngay trên trình duyệt theo assets/i18n/dpt-zh-*.json hoặc sadda-zh-*.json, không phải dựng lại trang.
    Lời kinh Pāli, bản dịch Việt giữ nguyên; nghĩa từ và lời giải DhammaSadda tạm giữ tiếng Anh. Chữ vào trang bằng textContent/nodeValue. */
 (function () {
   if (window.dptZh) return;
   var root = document.documentElement, dict = {}, cache = {}, active = "", observer = null;
   var ATTRS = ["title", "aria-label", "placeholder", "data-l"];
-  var SET = /^\/en\/sadda\//.test(location.pathname) ? "sadda" : "dpt";
+  var SET = /^\/en\/sadda\//.test(location.pathname) ? "sadda" : /^\/en\/install-guide\//.test(location.pathname) ? "steps" : "dpt";
   function find(s) {
     var key = s.replace(/\s+/g, " ").trim();
     if (!key) return null;
@@ -62,6 +62,7 @@
     if (observer) { observer.disconnect(); observer = null; }
     if (!root.hasAttribute("data-zh")) return;
     root.removeAttribute("data-zh");
+    if (document.__enTitle) { document.title = document.__enTitle; document.__enTitle = ""; }
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       if (n.nodeType === 3) { if (n.__zh !== undefined && n.nodeValue === n.__zh) n.nodeValue = n.__en; n.__zh = undefined; }
@@ -81,6 +82,7 @@
     dict = cache[code];
     root.setAttribute("data-zh", code.slice(3));
     walk(document.body);
+    var title = find(document.title); if (title !== null) { document.__enTitle = document.title; document.title = title; }
     observer = new MutationObserver(function (list) {
       list.forEach(function (m) {
         if (m.type === "characterData") text(m.target);

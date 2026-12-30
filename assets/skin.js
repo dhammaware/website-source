@@ -54,16 +54,16 @@
     // Đang đọc trang ngôn ngữ khác thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn giữ lựa chọn ấy
     if (EXTRA.test(page.toLowerCase())) localStorage.setItem("dw-lang", page.toLowerCase());
     var saved = localStorage.getItem("dw-lang") || "";
-    // DhammaSadda chưa có trang tiếng Hoa riêng: dùng trang tiếng Anh rồi đổi chữ giao diện (assets/dpt-zh.js)
-    if (/^zh-han[st]$/.test(saved) && /^\/sadda\//.test(location.pathname)) { location.replace("/en" + location.pathname + location.search + location.hash); return; }
+    // DhammaSadda và hướng dẫn cài từng bước chưa có trang tiếng Hoa riêng: dùng trang tiếng Anh rồi đổi chữ (assets/dpt-zh.js)
+    if (/^zh-han[st]$/.test(saved) && /^\/(sadda|install-guide\/steps)\//.test(location.pathname)) { location.replace("/en" + location.pathname + location.search + location.hash); return; }
     function saddaZh() {
-      if (!/^\/en\/sadda\//.test(location.pathname)) return;
+      if (!/^\/en\/(sadda|install-guide\/steps)\//.test(location.pathname)) return;
       var code = function () { var s = ""; try { s = localStorage.getItem("dw-lang") || ""; } catch (e) {} return /^zh-han[st]$/.test(s) ? s : "en"; };
       window.dwLang = code;
       function show() {
         if (window.dptZh) return window.dptZh(code());
         if (code() === "en" || document.querySelector("script[data-dpt-zh]")) return;
-        var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261230h"; sc.setAttribute("data-dpt-zh", "");
+        var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261230k"; sc.setAttribute("data-dpt-zh", "");
         sc.onload = function () { window.dptZh(code()); }; document.head.appendChild(sc);
       }
       document.addEventListener("dw-lang", show);
@@ -73,7 +73,7 @@
       saddaZh();
       // Liên kết về trang chủ, Hỏi đáp, Giới thiệu đi theo ngôn ngữ đã chọn
       if (EXTRA.test(saved) && !EXTRA.test(page.toLowerCase())) {
-        var to = { "/": "", "/?lang=en": "", "/about/": "about/", "/en/about/": "about/", "/faq/": "faq/", "/en/faq/": "faq/" };
+        var to = { "/": "", "/?lang=en": "", "/?lang=en#install-guide": "#install-guide", "/about/": "about/", "/en/about/": "about/", "/faq/": "faq/", "/en/faq/": "faq/" };
         [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
           var h = a.getAttribute("href");
           if (to.hasOwnProperty(h) && !a.closest(".langs-switch, .lang-pair, .lang-menu")) a.setAttribute("href", "/" + saved + "/" + to[h]);
