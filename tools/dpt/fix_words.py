@@ -540,7 +540,7 @@ def chain_at(s, toks, i, lex):
 # ---------- trang ----------
 VI = re.compile(r'(<p class="para" lang="vi">)(.*?)(</p>)', re.S)
 PI = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>', re.S)
-OLD = re.compile(r'<span class="(?:fx|fq|fx ma)" data-o="([^"]*)"[^>]*>.*?</span>')
+OLD = re.compile(r'<span class="(?:fx|fq|fx ma|fx hd)" data-o="([^"]*)"[^>]*>.*?</span>')
 TEXT = re.compile(r"(>)([^<]+)(<)")
 
 def esc(s): return html.escape(s, quote=True)
@@ -570,7 +570,7 @@ def mark(tok, res):
     return f'<span class="fq" data-o="{esc(tok)}" title="{esc(tip)}">{esc(tok)}</span>'
 
 NOTE = ('<p class="note-fx"><strong>Chữ đã rà.</strong> Chữ <span class="fx">gạch chân xanh</span> là chữ máy đã sửa: '
-        'chữ Pāli đưa về đúng dấu theo bản Pāli. Lỗi mã (Ð thay cho Đ) cũng đã sửa nhưng không gạch, để trang đỡ rối. Chữ <span class="fq">gạch sóng đỏ</span> là chỗ máy nghi sai '
+        'chữ Pāli đưa về đúng dấu theo bản Pāli. Chữ <span class="fq">gạch sóng đỏ</span> là chỗ máy nghi sai '
         'nhưng chưa đủ bằng chứng để sửa. Rê chuột hoặc chạm vào chữ để xem chữ gốc và bằng chứng.</p>')
 NOTE_RE = re.compile(r'<p class="note-fx">.*?</p>\n?', re.S)
 

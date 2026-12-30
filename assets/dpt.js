@@ -129,7 +129,7 @@
 
   function wordNoteEn() {
     var p = el("p", "note-fx"); p.setAttribute("lang", "en");
-    [["strong", null, "Checked words."], " Words with a ", ["span", "fx", "green underline"], " were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Encoding errors (Ð in place of Đ) were corrected too, but are not underlined, to keep the page calm. Words with a ",
+    [["strong", null, "Checked words."], " Words with a ", ["span", "fx", "green underline"], " were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Words with a ",
       ["span", "fq", "red wavy underline"], " are places the machine doubts but has too little evidence to correct. Hover over a word, or tap it, to see the original and the evidence."].forEach(function (x) {
       p.appendChild(typeof x === "string" ? document.createTextNode(x) : el(x[0], x[1], x[2]));
     });
@@ -179,12 +179,18 @@
       var body = el("span", "c3t"), cl = vi.cloneNode(true);
       while (cl.firstChild) body.appendChild(cl.firstChild);
       c3.insertBefore(body, c3.firstChild); c3.classList.add("c3");
-      var nfx = body.querySelectorAll(".fx:not(.ma)").length, nfq = body.querySelectorAll(".fq").length;
+      var nfx = body.querySelectorAll(".fx:not(.ma):not(.hd)").length, nfq = body.querySelectorAll(".fq").length;
       // Cột 2: trả về chữ của bản dịch; chỗ máy đã sửa tô đỏ nhạt, chỗ máy nghi để như chữ thường
       var fxs = vi.querySelectorAll(".fx, .fq");
       for (var q = 0; q < fxs.length; q++) {
         var w = fxs[q], o = w.getAttribute("data-o") || w.textContent;
         if (w.classList.contains("fx") && w.classList.contains("ma")) w.parentNode.replaceChild(document.createTextNode(o), w);   // lỗi mã: máy sửa luôn, không đánh dấu (Sư dặn 02/12/2026)
+        else if (w.classList.contains("hd")) {
+          // Chỗ đã duyệt sửa (30/12/2026): thẻ Rà soát hiện chữ gốc ở cột 2; hai thẻ để đọc hiện chữ đã duyệt (CSS theo data-view)
+          var hd = document.createDocumentFragment(), ho = el("span", "orig hd-o", o);
+          ho.title = "Bản dịch viết \u201c" + o + "\u201d; đã duyệt sửa thành \u201c" + w.textContent + "\u201d.";
+          hd.appendChild(ho); hd.appendChild(el("span", "hd-n", w.textContent)); w.parentNode.replaceChild(hd, w);
+        }
         else if (w.classList.contains("fx")) {
           var sp = el("span", "orig", o); sp.title = "Bản dịch viết \u201c" + o + "\u201d; cột 3 máy đã sửa thành \u201c" + w.textContent + "\u201d.";
           w.parentNode.replaceChild(sp, w);
@@ -256,7 +262,7 @@
     // Chú giải màu chỉ hiện một lần, ở thẻ Rà soát.
     var lg = el("div", "legend legend-once");
     [["k", "đã rà", "reviewed"], ["w", "cần xem", "needs a look"]].forEach(function (x) { var s = el("span"); s.appendChild(el("i", "dot " + x[0])); s.appendChild(bi("span", null, x[1], x[2])); lg.appendChild(s); });
-    [["orig", "Ananda", " chữ gốc, máy đã sửa", " original, changed by the machine"], ["fx", "Ānanda", " chữ máy sửa", " the machine's fix"], ["fq", "Sanghati", " chữ máy nghi", " the machine doubts it"]].forEach(function (x) {
+    [["orig", "Ananda", " chữ gốc, máy đã sửa", " original, changed by the machine"], ["fx", "Ānanda", " chữ máy sửa", " the machine's fix"], ["fx hd", "Tỷ-kheo", " chữ đã duyệt sửa", " approved correction"], ["fq", "Sanghati", " chữ máy nghi", " the machine doubts it"]].forEach(function (x) {
       var s = el("span"); s.appendChild(el("span", x[0], x[1])); s.appendChild(bi("span", null, x[2], x[3])); lg.appendChild(s);
     });
     lg.appendChild(bi("span", "lg-note", "Chạm hoặc rê chuột vào chữ được tô để xem chữ gốc và lý do.", "Tap or hover on a highlighted word to see the original and the reason."));
@@ -330,9 +336,9 @@
       if (document.querySelector(".dpp")) return;   // khay sửa đang mở tự giữ phần tô của nó
       if (hovPali && window.dptFix) window.dptFix.clearHighlight(hovPali); hovPali = null;
     }
-    cols.addEventListener("mouseover", function (e) { var w = e.target.closest && e.target.closest(".fx, .fq"); if (w) hoverOn(w); });
-    cols.addEventListener("mouseout", function (e) { var w = e.target.closest && e.target.closest(".fx, .fq"); if (w && !(e.relatedTarget && w.contains(e.relatedTarget))) hoverOff(); });
-    document.addEventListener("click", function (e) { var w = e.target.closest && e.target.closest(".fx, .fq"); if (w && cols.contains(w)) hoverOn(w); else hoverOff(); });   // điện thoại: chạm chữ thì tô, chạm chỗ khác thì bỏ
+    cols.addEventListener("mouseover", function (e) { var w = e.target.closest && e.target.closest(".fx:not(.hd), .fq"); if (w) hoverOn(w); });
+    cols.addEventListener("mouseout", function (e) { var w = e.target.closest && e.target.closest(".fx:not(.hd), .fq"); if (w && !(e.relatedTarget && w.contains(e.relatedTarget))) hoverOff(); });
+    document.addEventListener("click", function (e) { var w = e.target.closest && e.target.closest(".fx:not(.hd), .fq"); if (w && cols.contains(w)) hoverOn(w); else hoverOff(); });   // điện thoại: chạm chữ thì tô, chạm chỗ khác thì bỏ
     function enableFix() {
       if (!window.fetch) return;
       fetch("/api/dpt/me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
@@ -510,7 +516,7 @@
 (function () {
   var root = document.documentElement;
   // Thanh vị trí và nút tìm trên 3.400 trang kinh là chữ Việt cố định trong HTML; bản Anh đổi bằng bảng này (không dựng lại trang)
-  var CRUMB_EN = { "Mục lục": "Contents", "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
+  var CRUMB_EN = { "Mục lục": "Contents", "Báo cáo": "Report", "Trường Bộ": "Dīgha Nikāya", "Trung Bộ": "Majjhima Nikāya", "Tương Ưng Bộ": "Saṃyutta Nikāya", "Tăng Chi Bộ": "Aṅguttara Nikāya", "Tiểu Bộ": "Khuddaka Nikāya", "Tiểu Tụng": "Khuddakapāṭha", "Kinh Tập": "Suttanipāta" };
   // Nhãn trạng thái ở cột 3 (.ph): mã dựng bằng tiếng Việt; bản Anh đổi sang tiếng Anh, giữ chữ Việt gốc ở data-vi (Sư giao 24/12/2026)
   function chipEn(vi) {
     var m;

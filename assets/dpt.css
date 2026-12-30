@@ -570,6 +570,8 @@ html:not([data-ui="en"]) .idx [lang="en"]{display:none}
 .idx .title-sub{margin-bottom:18px}
 .idx .title-sub .dpt-i{margin-left:4px;vertical-align:middle}
 .idx .idx-scope{margin:-8px 0 18px;font:400 .9rem/1.55 var(--ui);color:var(--muted)}
+.idx .idx-report{margin:-10px 0 18px;font:500 .9rem/1.55 var(--ui)}
+.idx .idx-report a{display:inline-block;padding:6px 0;color:var(--brand);text-decoration:underline;text-underline-offset:2px}
 .idx .idx-scope a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
 .idx-sets{border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .idx-set+.idx-set{border-top:1px solid var(--line)}
@@ -684,3 +686,8 @@ html[data-zh="hans"] .intro:not([open])>summary::after{content:"展开"}
   html[data-zh="hant"] .cols.three>.para.c3::before{content:"校閱本"}
   html[data-zh="hans"] .cols.three>.para.c3::before{content:"校阅本"}
 }
+/* Chỗ đã duyệt sửa (30/12/2026): thẻ Rà soát tô ở cột 3, cột 2 giữ chữ gốc; hai thẻ để đọc hiện chữ đã duyệt như chữ thường */
+.legend .fx.hd,.para .fx.hd{border-bottom-style:double;border-bottom-width:4px}
+.hd-n{display:none}
+main.read>div[data-view=read] .hd-o,main.read>div[data-view=pv] .hd-o{display:none}
+main.read>div[data-view=read] .hd-n,main.read>div[data-view=pv] .hd-n{display:inline}

@@ -799,7 +799,8 @@
         if (c.nodeType === 3) { out.push(c.nodeValue); continue; }
         if (c.nodeType !== 1 || c.classList.contains('n')) continue;
         const t = c.getAttribute('title') || '';
-        if (c.classList.contains('fx')) out.push({ fx: c.textContent, o: c.getAttribute('data-o') || c.textContent, t, ma: c.classList.contains('ma') });
+        if (c.classList.contains('hd')) out.push(c.textContent);   // chỗ đã duyệt sửa: như chữ thường, không hỏi lại
+        else if (c.classList.contains('fx')) out.push({ fx: c.textContent, o: c.getAttribute('data-o') || c.textContent, t, ma: c.classList.contains('ma') });
         else if (c.classList.contains('fq')) out.push({ fq: c.textContent, t });
         else walk(c);
       }

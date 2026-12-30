@@ -8,6 +8,11 @@ npx wrangler d1 execute dpt --local --persist-to "$DIR" --file test/seed.sql >/d
 # --all-kinds: có cả hàng ghép đoạn để kiểm tra máy chủ KHÔNG đưa chúng cho tình nguyện viên; hàng "chưa rà soát"
 # đổi thành chinh_ta để có đủ việc chạy thử (thật thì chỉ hàng có chữ nghi).
 python3 ../../tools/dpt_tasks.py --only dn1,dn2 --all-kinds | sed "s/'ra_soat'/'chinh_ta'/" > "$DIR/tasks.sql"
+# Lô 1 đã sửa hết chữ nghi của DN 1 và DN 2; hai hàng DN 2 dưới đây được dựng lại thành "máy còn nghi" trong
+# dữ liệu thử để vẫn kiểm được lối phát hàng cho người mới.
+for r in "8 39999989992 529" "60 39999989940 437"; do set -- $r
+  echo "UPDATE tasks SET priority = $2, ease = $3, machine_note = 'Máy nghi có chữ viết chưa đúng ở hàng này (chữ gạch sóng ở cột 3).' WHERE sutta = 'dn2' AND row_no = $1;" >> "$DIR/tasks.sql"
+done
 npx wrangler d1 execute dpt --local --persist-to "$DIR" --file "$DIR/tasks.sql" >/dev/null
 # Các ca ở flow.mjs kiểm đường cũ (tài khoản mới ở 'trial'), nên đặt cổng tại chỗ là chưa mở, không lấy ngày trong wrangler.jsonc.
 # Đường đã mở cổng do test/inline-auth.test.js kiểm.

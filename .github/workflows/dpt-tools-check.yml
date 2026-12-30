@@ -32,3 +32,5 @@ jobs:
           done
       - name: Kiểm các hàng đã khoá không đổi chữ gốc
         run: python3 tools/dpt/lock_rows.py --check .
+      - name: Kiểm chéo dữ liệu đã duyệt, trang kinh và Trang Báo cáo
+        run: python3 tools/dpt/apply_text_corrections.py --check . && python3 tools/dpt/build_correction_report.py --check .
