@@ -180,7 +180,41 @@
   "Majjhima Nikāya contents": "中部目录",
   "Saṃyutta Nikāya contents": "相应部目录",
   "Aṅguttara Nikāya contents": "增支部目录",
-  "Khuddaka Nikāya contents": "小部目录"
+  "Khuddaka Nikāya contents": "小部目录",
+  "Report": "报告",
+  "Corrections report": "修正报告",
+  "Places corrected in Venerable Thích Minh Châu’s Vietnamese translation, each with the old wording, the corrected wording and the basis. The translation and its choice of words are kept.": "释明珠长老越南语译本中已修正之处，逐一列出原字、修正后的字与依据。译文及长老的用字均予保留。",
+  "“Fixed by machine” means places the machine corrects when the Pāli text itself gives the evidence: encoding errors and Pāli diacritics. “Approved” means places read against the Pāli and approved one by one by a person. Words added to complete a sentence stand in square brackets [ ].": "「机器修正」指巴利原文本身即有依据、由机器修正之处：编码错误与巴利文变音符号。「已核准」指对照巴利原文阅读后，由人逐一核准之处。为补足句子而加入的字放在方括号 [ ] 内。",
+  "By collection": "依部类",
+  "By type": "依错误类型",
+  "Collection": "部类",
+  "Type": "类型",
+  "Fixed by machine": "机器修正",
+  "Approved": "已核准",
+  "Total": "合计",
+  "Encoding (Ð in place of Đ)": "编码（Ð 代替 Đ）",
+  "Pāli diacritics": "巴利文变音符号",
+  "Typing and spelling": "误打、拼写",
+  "Capitals and punctuation": "大小写、标点",
+  "Missing or extra words": "缺字、多字",
+  "Proper names": "专有名词",
+  "Meaning differs from the Pāli": "意思与巴利文不符",
+  "Inconsistent wording": "用字不一致",
+  "Detailed list": "详细清单",
+  "Choose a collection to see each place. Press the passage number to open that place in the sutta.": "选择一个部类即可逐一查看。按段号可打开经文中的该处。",
+  "The original wording is kept: in each sutta, open the Review tab to see it beside the corrected text.": "来源的原字仍予保留：在各经中打开「校阅」分页，即可与修正后的文本并看。",
+  "Typing error": "误打",
+  "Follows the Pāli": "依巴利文",
+  "Follows the parallel sentence": "依重复出现的同一句",
+  "Made uniform within the sutta": "本经内统一写法",
+  "See": "参见",
+  "Show more": "显示更多",
+  "Loading the list…": "正在加载清单…",
+  "The list could not be loaded. Please close and reopen this section.": "清单暂时无法加载。请关闭此项后再打开。",
+  "No approved corrections in this collection yet.": "本部类尚无已核准的修正。",
+  "One line for each pair of words, with the number of places and a link to the first one. Encoding errors (Ð in place of Đ) are only counted, not listed.": "每一组字词一行，附出现次数与第一处的链接。编码错误（Ð 代替 Đ）只计总数，不逐一列出。",
+  "Report of corrections made to the texts": "经文修正报告",
+  "approved correction": "已核准的修正"
  },
  "patterns": [
   [
@@ -246,6 +280,14 @@
   [
    "^Suttanipāta (\\d.*)$",
    "经集 $1"
+  ],
+  [
+   "^([\\d,]+) places?$",
+   "$1 处"
+  ],
+  [
+   "^Cross-check of approved corrections: data file ([\\d,]+), sutta pages ([\\d,]+), list below ([\\d,]+)\\.$",
+   "已核准修正的核对：数据档 $1、经文页面 $2、下方清单 $3。"
   ]
  ]
 }

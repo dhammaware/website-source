@@ -89,9 +89,11 @@ const nav = [
   ["vi", "DhammaPāṭha · Mục lục kinh", "Đọc song song Pāli và Việt kinh Nikāya, bản dịch Hòa thượng Thích Minh Châu.", "/dpt/"],
   ["vi", "DhammaSadda · Từ của ngày", "Mỗi ngày một từ Pāli kèm câu kinh.", "/sadda/"],
   ["vi", "Việc cần làm · Người góp sức DhammaPāṭha", "Đăng nhập, làm quen, rà soát chữ trong kinh.", "/dpt/contribute/"],
+  ["vi", "DhammaPāṭha · Báo cáo sửa lỗi", "Những chỗ đã sửa trên bản kinh: chữ cũ, chữ đã sửa, căn cứ, liên kết tới đúng đoạn.", "/dpt/report/"],
   ["en", "DhammaWare home", "The portal of the ecosystem: DhammaPāṭha, DhammaSadda, DhammaKey.", "/?lang=en"],
   ["en", "Download DhammaKey", "Input method for Vietnamese and Pāli; Windows, macOS and Linux builds; SHA-256.", "/?lang=en#software"],
   ["en", "DhammaPāṭha · Sutta contents", "Pāli and Vietnamese side by side for the Nikāya, translation by Venerable Thích Minh Châu.", "/dpt/"],
+  ["en", "DhammaPāṭha · Corrections report", "Places corrected in the texts: old wording, corrected wording, basis, link to the passage.", "/dpt/report/"],
   ["en", "DhammaSadda · Word of the day", "One Pāli word each day with a passage from the suttas.", "/en/sadda/"],
 ];
 for (const [l, t, b, u] of nav) {

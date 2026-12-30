@@ -540,7 +540,7 @@ def chain_at(s, toks, i, lex):
 # ---------- trang ----------
 VI = re.compile(r'(<p class="para" lang="vi">)(.*?)(</p>)', re.S)
 PI = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>', re.S)
-OLD = re.compile(r'<span class="(?:fx|fq|fx ma)" data-o="([^"]*)"[^>]*>.*?</span>')
+OLD = re.compile(r'<span class="(?:fx|fq|fx ma|fx hd)" data-o="([^"]*)"[^>]*>.*?</span>')
 TEXT = re.compile(r"(>)([^<]+)(<)")
 
 def esc(s): return html.escape(s, quote=True)

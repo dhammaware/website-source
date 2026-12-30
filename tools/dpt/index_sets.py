@@ -54,6 +54,7 @@ def render(counts, dn_list):
             + f'<p class="title-sub"><span lang="vi">Kinh tạng. Chọn một bộ rồi một bài để đọc song song Pāli và Việt.</span>'
               f'<span lang="en">The Sutta Piṭaka. Choose a collection, then a discourse, to read the Pāli and Vietnamese side by side.</span> {tip}</p>\n'
             + bi("p", SCOPE_VI, SCOPE_EN, "idx-scope") + "\n"
+            + '<p class="idx-report"><a href="/dpt/report/"><span lang="vi">Báo cáo những chỗ đã sửa trên bản kinh</span><span lang="en">Report of corrections made to the texts</span> ›</a></p>\n'
             + '<div class="idx-sets">\n' + "\n".join(rows) + '\n</div>\n'
             + f'<p class="src"><span lang="vi">{esc(SRC_VI)}</span><span lang="en">{esc(SRC_EN)}</span></p>\n'
             + '</div></main>')

@@ -244,27 +244,32 @@
     var m = location.search.match(/[?&]hl=([^&]+)/); if (!m || location.pathname.indexOf("/dpt/") !== 0) return;
     var raw; try { raw = decodeURIComponent(m[1].replace(/\+/g, " ")).trim(); } catch (_) { return; }
     if (tooShort(raw)) return;
-    var root = document.querySelector("main") || document.body, first = null;
+    var root = document.querySelector("main") || document.body;
+    // Tìm trên chữ liền của cả đoạn, không theo từng mẩu: chữ đã sửa nằm trong thẻ riêng nên cụm tìm có thể vắt qua vài mẩu.
     function run(needles) {
-      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
-        var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|MARK)$/.test(p.nodeName) || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        return p.closest && p.closest(".para") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
-      var nodes = [], n; while ((n = w.nextNode())) nodes.push(n);
       var count = 0;
-      nodes.forEach(function (node) {
-        var txt = node.nodeValue, f = fold(txt), spans = [];
+      Array.prototype.forEach.call(root.querySelectorAll(".para"), function (para) {
+        var w = document.createTreeWalker(para, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+          var p = n.parentNode; return /^(SCRIPT|STYLE|MARK)$/.test(p.nodeName) || p.closest(".hd-o") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+        var nodes = [], n, all = ""; while ((n = w.nextNode())) { nodes.push([n, all.length]); all += n.nodeValue; }
+        var f = fold(all), spans = [];
         needles.forEach(function (nd) { var at = 0; while ((at = f.indexOf(nd, at)) >= 0) { spans.push([at, at + nd.length]); at += nd.length; } });
         if (!spans.length) return;
         spans.sort(function (a, b) { return a[0] - b[0]; });
-        var frag = document.createDocumentFragment(), pos = 0;
-        spans.forEach(function (sp) {
-          if (sp[0] < pos) return;
-          if (sp[0] > pos) frag.appendChild(document.createTextNode(txt.slice(pos, sp[0])));
-          var mk = document.createElement("mark"); mk.className = "dws-hit"; mk.textContent = txt.slice(sp[0], sp[1]); frag.appendChild(mk);
-          if (!first) first = mk; pos = sp[1]; count++;
+        spans = spans.filter(function (sp, i) { return !i || sp[0] >= spans[i - 1][1]; });
+        count += spans.length;
+        nodes.forEach(function (x) {
+          var txt = x[0].nodeValue, base = x[1], frag = null, pos = 0;
+          spans.forEach(function (sp) {
+            var s0 = Math.max(sp[0] - base, 0), s1 = Math.min(sp[1] - base, txt.length); if (s0 >= s1) return;
+            frag = frag || document.createDocumentFragment();
+            if (s0 > pos) frag.appendChild(document.createTextNode(txt.slice(pos, s0)));
+            var mk = document.createElement("mark"); mk.className = "dws-hit"; mk.textContent = txt.slice(s0, s1); frag.appendChild(mk); pos = s1;
+          });
+          if (!frag) return;
+          if (pos < txt.length) frag.appendChild(document.createTextNode(txt.slice(pos)));
+          x[0].parentNode.replaceChild(frag, x[0]);
         });
-        if (pos < txt.length) frag.appendChild(document.createTextNode(txt.slice(pos)));
-        node.parentNode.replaceChild(frag, node);
       });
       return count;
     }
@@ -274,8 +279,12 @@
     if (S) for (var si = 0; si < pls.length; si++) S.strip(pls[si]);
     try { if (!run([q])) run(terms(q).filter(function (k) { return k.length > 1; })); }
     finally { if (S) for (var sj = 0; sj < pls.length; sj++) S.apply(pls[sj]); }
-    var target = (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))) || null;
-    var go = first || target; if (go) go.scrollIntoView({ block: "center" });
+    var id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+    var target = id ? document.getElementById(id) || (/^[\w.\-:]+$/.test(id) ? root.querySelector('.sg[data-id="' + id + '"]') : null) : null;
+    // Cuộn tới chỗ khớp đang hiện: trước hết trong đúng hàng của số câu (cột Pāli có thể đang ẩn), rồi mới tới chỗ khớp đầu trang
+    function shown(box) { var ms = box ? box.querySelectorAll("mark.dws-hit") : []; for (var i = 0; i < ms.length; i++) if (ms[i].getClientRects().length) return ms[i]; return null; }
+    var pi = target && target.closest(".para.pali"), vi = pi && pi.nextElementSibling;
+    var go = shown(vi) || shown(vi && vi.nextElementSibling) || shown(pi) || shown(root) || target; if (go) go.scrollIntoView({ block: "center" });
     if (target && target.classList) { target.classList.add("dws-row"); setTimeout(function () { target.classList.remove("dws-row"); }, 4000); }
   }
   if (document.readyState === "complete") setTimeout(markHit, 400); else window.addEventListener("load", function () { setTimeout(markHit, 400); });
