@@ -99,7 +99,7 @@ vi:{
     readT:"Cỡ chữ và phông chữ", sizeT:"Cỡ chữ", sizes:["Nhỏ","Vừa","Lớn","Rất lớn"], fontT:"Phông chữ", fonts:{serif:"Có chân · kiểu báo", sans:"Không chân · Inter", system:"Phông của máy"}
   },
   sub:{dhammakey:"Tổng quan", "download":"Tải về", "usage":"Cách dùng", "whats-new":"Có gì mới", "roadmap":"Lộ trình", "help":"Hướng dẫn", "feedback":"Góp ý"},
-  st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
+  st:{ok:"Đang có", dev:"Đang phát triển", plan:"Dự kiến", done:"Xong", doing:"Đang làm", avail:"Đã có", betaAvail:"Đã có bản thử", partial:"Đã có một phần", soon:"Sắp tới", current:"Bản hiện tại", next:"Tiếp theo"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
     "DhammaKey là bộ gõ đa ngôn ngữ, trao tặng theo tinh thần dāna.",
@@ -541,7 +541,7 @@ en:{
     readT:"Text size and font", sizeT:"Text size", sizes:["Small","Medium","Large","Extra large"], fontT:"Font", fonts:{serif:"Serif · newspaper style", sans:"Sans-serif · Inter", system:"System font"}
   },
   sub:{dhammakey:"Overview", "download":"Download", "usage":"How to use", "whats-new":"What's new", "roadmap":"Roadmap", "help":"Help", "feedback":"Feedback"},
-  st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", soon:"Coming", current:"Current release", next:"Next"},
+  st:{ok:"Available", dev:"In development", plan:"Planned", done:"Done", doing:"In progress", avail:"Available", betaAvail:"Beta available", partial:"Partially available", soon:"Coming", current:"Current release", next:"Next"},
   slogan:"Breaking barriers – typing beyond",
   introShort:[
     "DhammaKey is a multilingual keyboard, offered in the spirit of dāna.",
@@ -1655,6 +1655,8 @@ const ROAD_REQ = {
   "2": [[MAC,"0.4.1"],[LIN,"0.4.0"]],
   "4": [[WIN,HAN_FIRST,"beta"],[WIN,"99"],[WIN,"99"]]
 };
+// Giai đoạn đã có bản dùng được nhưng chưa xong hết: nhãn nói rõ mức đã có (Sư dặn 30/12/2026), thay chữ "Đang làm".
+const ROAD_LABEL = {"1":["avail","ok"], "2":["betaAvail","beta"], "4":["partial","beta"]};
 function verGe(a, b){
   const x = String(a).split(".").map(n => parseInt(n,10) || 0), y = String(b).split(".").map(n => parseInt(n,10) || 0);
   for(let i = 0; i < Math.max(x.length, y.length); i++){ const d = (x[i]||0) - (y[i]||0); if(d) return d > 0; }
@@ -1671,6 +1673,10 @@ function reqState([keys, min, state]){   // state: "beta" cho tính năng còn �
 }
 function vRoad(){
   const sKey = {done:"ok", doing:"dev", soon:"plan"};
+  const roadTag = r => {
+    const [word, style] = (r.s === "doing" && ROAD_LABEL[r.g]) || [r.s, sKey[r.s]];
+    return tag(style, t.st[word]);
+  };
   const road = t.road.map(r => {
     const rq = ROAD_REQ[r.g];
     if(!rq || !r.list) return r;
@@ -1682,7 +1688,7 @@ function vRoad(){
     <p class="lead" style="margin-bottom:24px">${esc(t.roadLead)}</p>
     <ol class="road">${road.map(r => `
       <li class="${r.s}">
-        <h3>${esc(t.stage)} ${esc(r.g)}: ${esc(r.t)} ${tag(sKey[r.s], t.st[r.s])}</h3>
+        <h3>${esc(t.stage)} ${esc(r.g)}: ${esc(r.t)} ${roadTag(r)}</h3>
         ${r.d ? `<p>${esc(r.d)}</p>` : ""}
         ${r.list ? `<ul>${r.list.map((x,i) => `<li${r.st && r.st[i] ? ` class="${r.st[i]}"` : ""}>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${r.vision ? `<p class="vision">${esc(r.vision)}</p>` : ""}

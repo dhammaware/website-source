@@ -41,6 +41,9 @@
   "plan": "規劃中",
   "done": "已完成",
   "doing": "進行中",
+  "avail": "已提供",
+  "betaAvail": "已有測試版",
+  "partial": "部分已提供",
   "soon": "即將推出",
   "current": "目前版本",
   "next": "下一步"
