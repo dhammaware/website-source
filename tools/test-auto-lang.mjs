@@ -10,8 +10,12 @@ const blocks = files.map(f => {
   return m[0].split("\n").map(l => l.trim()).join("\n");
 });
 blocks.forEach((b, i) => assert.equal(b, blocks[0], `${files[i]}: khối auto-lang khác app.js`));
-const pick = list => new Function("navigator", blocks[0] + "\nreturn autoLang();")({ languages: list });
+const pick = (list, timeZone = "Europe/Paris") => new Function("navigator", "Intl", blocks[0] + "\nreturn autoLang();")(
+  { languages: list }, { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone }) }) });
 const cases = [[["vi-VN"], "vi"], [["en-US", "vi"], "en"], [["zh-CN"], "zh-hans"], [["zh-TW"], "zh-hant"],
   [["zh-Hant-HK"], "zh-hant"], [["zh-Hans-HK"], "zh-hans"], [["zh"], "zh-hans"], [["fr-FR", "vi"], "vi"], [["th-TH"], "en"], [[], "en"]];
 for (const [list, want] of cases) assert.equal(pick(list), want, list.join(","));
-console.log(`auto-lang: ${files.length} tệp khớp, ${cases.length} ca đúng`);
+const zoneCases = [[["en-US"], "Asia/Ho_Chi_Minh", "vi"], [["en-GB"], "Asia/Saigon", "vi"], [["en-US"], "Asia/Bangkok", "en"],
+  [["th-TH"], "Asia/Saigon", "en"], [["zh-CN"], "Asia/Saigon", "zh-hans"]];
+for (const [list, zone, want] of zoneCases) assert.equal(pick(list, zone), want, `${list} ${zone}`);
+console.log(`auto-lang: ${files.length} tệp khớp, ${cases.length + zoneCases.length} ca đúng`);
