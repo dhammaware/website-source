@@ -322,7 +322,7 @@ vi:{
   macNote:"Bộ cài macOS đã được Apple ký số và công chứng: mở tệp .dmg rồi bấm đúp vào bộ cài .pkg. Không rõ máy dùng chip nào: menu Apple → Giới thiệu về máy Mac, dòng Chip hoặc Bộ xử lý. Bản macOS mới đang chờ ký số nên chưa đăng; bản đang hiện ở đây vẫn dùng bình thường.",
   dlLinuxX64:"Linux · Intel, AMD (x64)", dlLinuxArm:"Linux · chip ARM (arm64)",
   reqLinux:"IBus và Qt 5 (ví dụ Ubuntu 22.04 trở lên, Fedora)",
-  linuxNote:"Bản Linux đầu tiên, chưa ký số: kiểm mã SHA-256 trước khi cài. Gõ qua IBus.",
+  linuxNote:"Bản Linux, chưa ký số: kiểm mã SHA-256 trước khi cài. Gõ qua IBus.",
   instLinuxT:"Linux (IBus)",
   instLinuxIntro:"DhammaKey cho Linux gõ qua IBus, cùng lõi và cùng phím tắt với Windows và macOS. Cần có IBus và Qt 5 (Ubuntu/Debian: sudo apt install ibus libqt5widgets5; Fedora: sudo dnf install ibus qt5-qtbase-gui).",
   instLinuxSteps:[
@@ -762,7 +762,7 @@ en:{
   macNote:"The macOS installer is signed and notarized by Apple: open the .dmg file and double-click the .pkg installer. Not sure which chip your Mac has: Apple menu → About This Mac, the Chip or Processor line. A newer macOS build is waiting to be signed and is not posted yet; the build shown here works as usual.",
   dlLinuxX64:"Linux · Intel, AMD (x64)", dlLinuxArm:"Linux · ARM (arm64)",
   reqLinux:"IBus and Qt 5 (for example Ubuntu 22.04 or later, Fedora)",
-  linuxNote:"The first Linux version, not yet signed: check the SHA-256 before installing. Typing goes through IBus.",
+  linuxNote:"The Linux version, not yet signed: check the SHA-256 before installing. Typing goes through IBus.",
   instLinuxT:"Linux (IBus)",
   instLinuxIntro:"DhammaKey for Linux types through IBus, with the same core and shortcuts as Windows and macOS. IBus and Qt 5 are required (Ubuntu/Debian: sudo apt install ibus libqt5widgets5; Fedora: sudo dnf install ibus qt5-qtbase-gui).",
   instLinuxSteps:[
@@ -1054,7 +1054,8 @@ if (hanOut()) for (const l of ["vi","en"]) {
   x.log = x.log.map(e => e.v === "cur" ? { ...e, items: news.concat(e.items.filter(i => !oldShortcut.test(i)).map(i => fix.reduce((y, [a, b]) => y.split(a).join(b), i))) } : e);
 }
 // Bản 0.4.1.25 (Windows) và 0.4.0.11 (Linux): gõ tắt, dấu câu, phím Shift cho tiếng Hoa; Bảng điều khiển gom lại.
-if (!!DK.version && verGe(DK.version, "0.4.1.25")) for (const l of ["vi","en"]) {
+const build25 = !!DK.version && verGe(DK.version, "0.4.1.25");
+if (build25) for (const l of ["vi","en"]) {
   const x = T[l], vi = l === "vi";
   x.panelTitle = vi ? "Bảng điều khiển: 6 mục" : "Control panel: 6 sections";
   x.panelItems = vi ? ["Chung", "Ngôn ngữ & Bộ gõ", "Tự tắt gõ dấu", "Giao diện", "Cập nhật", "Góp ý"]
@@ -1144,8 +1145,10 @@ const mergeText = (base, over) => {
 };
 // Phần "gated" trong tệp chữ chỉ dùng khi bản ứng dụng tương ứng đã đăng (cùng điều kiện với tiếng Việt, tiếng Anh)
 function gatedText(json){
-  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew};
-  return Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
+  const on = {hanOut: winNew, macNew, linuxNew: linuxNew && winNew, build25};
+  const out = Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
+  // Nhật ký: mục của bản hiện hành có thể thay theo bản đã đăng (logCur)
+  return out.logCur && out.log ? {...out, log: out.log.map(e => e.v === "cur" ? {...e, items: out.logCur} : e)} : out;
 }
 const homeUrl = () => EXTRA_LANGS[lang] ? `/${lang}/` : lang === "en" ? "/?lang=en" : "/";
 function setLang(l, save){
