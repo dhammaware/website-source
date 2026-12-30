@@ -41,7 +41,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230c";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230j";
     document.head.appendChild(s);
   } catch (e) {}
 })();
@@ -49,9 +49,10 @@
 (function () {
   try {
     if (location.pathname === "/") return;
+    var EXTRA = /^(zh-hant|zh-hans)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
     var page = document.documentElement.lang || "";
-    // Đang đọc trang tiếng Hoa thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn là tiếng Hoa
-    if (/^zh-han[st]$/i.test(page)) localStorage.setItem("dw-lang", page.toLowerCase());
+    // Đang đọc trang ngôn ngữ khác thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn giữ lựa chọn ấy
+    if (EXTRA.test(page.toLowerCase())) localStorage.setItem("dw-lang", page.toLowerCase());
     var saved = localStorage.getItem("dw-lang") || "";
     // DhammaSadda chưa có trang tiếng Hoa riêng: dùng trang tiếng Anh rồi đổi chữ giao diện (assets/dpt-zh.js)
     if (/^zh-han[st]$/.test(saved) && /^\/sadda\//.test(location.pathname)) { location.replace("/en" + location.pathname + location.search + location.hash); return; }
@@ -71,7 +72,7 @@
     function ready() {
       saddaZh();
       // Liên kết về trang chủ, Hỏi đáp, Giới thiệu đi theo ngôn ngữ đã chọn
-      if (/^zh-han[st]$/.test(saved) && !/^zh-/i.test(page)) {
+      if (EXTRA.test(saved) && !EXTRA.test(page.toLowerCase())) {
         var to = { "/": "", "/?lang=en": "", "/about/": "about/", "/en/about/": "about/", "/faq/": "faq/", "/en/faq/": "faq/" };
         [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
           var h = a.getAttribute("href");
@@ -79,8 +80,8 @@
         });
       }
       if (!document.querySelector("header .langs-switch, header .lang-pair") || document.querySelector('script[src*="/assets/lang-menu.js"]')) return;
-      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/lang-menu.css?v=20261229a"; document.head.appendChild(css);
-      var js = document.createElement("script"); js.src = "/assets/lang-menu.js?v=20261230h"; document.head.appendChild(js);
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/lang-menu.css?v=20261230k"; document.head.appendChild(css);
+      var js = document.createElement("script"); js.src = "/assets/lang-menu.js?v=20261230j"; document.head.appendChild(js);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
   } catch (e) {}

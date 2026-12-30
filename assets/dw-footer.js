@@ -13,6 +13,7 @@
     en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Privacy & Copyright", download: "Download", nav: "Footer" }
   };
   var COPY = "© 2026 Devamanussānaṃ";
+  var EXTRA = /^(zh-hant|zh-hans)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
   /* auto-lang:begin */
   // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
   function autoLang(){
@@ -43,17 +44,17 @@
   }
   /* Liên kết: ở trang chủ (home) mục #hash giữ nguyên trong trang; ở trang con trỏ về trang chủ. */
   function links(lang, home, text) {
-    var en = lang !== "vi", zh = /^zh-/.test(lang), t = text || TXT[en ? "en" : "vi"], base = home ? "" : zh ? "/" + lang + "/" : (en ? "/?lang=en" : "/");
+    var en = lang !== "vi", extra = EXTRA.test(lang), t = text || TXT[en ? "en" : "vi"], base = home ? "" : extra ? "/" + lang + "/" : (en ? "/?lang=en" : "/");
     return {
       t: t, base: base, en: en,
-      about: zh ? "/" + lang + "/about/" : en ? "/en/about/" : "/about/", faq: zh ? "/" + lang + "/faq/" : en ? "/en/faq/" : "/faq/",
+      about: extra ? "/" + lang + "/about/" : en ? "/en/about/" : "/about/", faq: extra ? "/" + lang + "/faq/" : en ? "/en/faq/" : "/faq/",
       feedback: base + "#feedback", legal: base + "#privacy", download: base + "#software"
     };
   }
   function html(kind, lang, home, text) {
     var L = links(lang, home, text), t = L.t;
     if (kind === "compact") {
-      var parts = [[/^zh-/.test(lang) ? L.base : "/", "DhammaWare"], [L.about, t.about], [L.faq, t.faq], [L.legal, t.legal]];
+      var parts = [[EXTRA.test(lang) ? L.base : "/", "DhammaWare"], [L.about, t.about], [L.faq, t.faq], [L.legal, t.legal]];
       return '<p class="f-row">' + parts.map(function (p, i) { return (i ? '<span class="sep">•</span>' : "") + '<a href="' + esc(p[0]) + '">' + esc(p[1]) + "</a>"; }).join("") + "</p><p>" + COPY + "</p>";
     }
     var row = [[L.about, t.about], [L.faq, t.faq], [L.feedback, t.feedback], [L.legal, t.legal], [L.download, t.download]];
@@ -76,7 +77,7 @@
       if (q === "en" || q === "vi") return q === "en";
       var s = localStorage.getItem("dw-lang");
       if (s === "en" || s === "vi") return s === "en";
-      if (/^zh-/.test(s || "")) return true;
+      if (EXTRA.test(s || "")) return true;
       return autoLang() !== "vi";
     } catch (e) { return false; }
   }
@@ -84,7 +85,7 @@
   /* Trang con: kiểu đầy đủ cho các trang thông tin, gọn cho phần còn lại. */
   function apply() {
     var p = location.pathname;
-    if (p === "/" || p === "/index.html" || p.indexOf("/zh-") === 0) return;   // trang tiếng Hoa giữ chân trang đã dựng sẵn
+    if (p === "/" || p === "/index.html" || EXTRA.test(p.split("/")[1])) return;   // trang chủ ngôn ngữ khác giữ chân trang đã dựng sẵn
     var f = document.querySelector("footer.foot");
     if (!f) return;
     var full = /^(\/en)?\/(faq|about|sampajanna)\//.test(p);
@@ -93,7 +94,7 @@
     function footLang() {
       if (!pageEn()) return "vi";
       var s = ""; try { s = localStorage.getItem("dw-lang") || ""; } catch (e) {}
-      return /^zh-han[st]$/.test(s) ? s : "en";
+      return EXTRA.test(s) ? s : "en";
     }
     w.innerHTML = html(full ? "full" : "compact", footLang(), false);
     // Trang kinh /dpt/ đổi ngôn ngữ ngay trong trang (dpt.js phát sự kiện dw-ui): dựng lại chữ chân trang
