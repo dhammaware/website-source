@@ -1,0 +1,37 @@
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
+/* Trang Báo cáo /dpt/report/ (Sư giao 30/12/2026). Màu dùng biến của dpt.css để theo đủ sáu nền. */
+.rp-shell{display:block;max-width:1000px;margin:0 auto}
+/* Chữ cũ, chữ đã sửa là lời kinh: hiện ở mọi ngôn ngữ giao diện (dpt.css ẩn [lang=vi] khi giao diện không phải tiếng Việt) */
+html .idx.idx .rp-pair.rp-pair [lang]{display:inline}
+.rp-list a{white-space:nowrap}
+.rp-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.rp-t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font:400 .92rem/1.45 var(--ui)}
+.rp-t caption{padding:0 0 6px;text-align:left;font-weight:600;color:var(--ink)}
+.rp-t th,.rp-t td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top;text-align:left;font-weight:400}
+.rp-t thead th{border-top:0;color:var(--muted);font-size:.85rem}
+.rp-t td,.rp-t thead th+th{text-align:right;font-variant-numeric:tabular-nums}
+.rp-t td{white-space:nowrap}
+.rp-t .sum th,.rp-t .sum td{font-weight:600;background:var(--soft)}
+.rp-cross,.rp-hint,.rp-note{margin:10px 0;font:400 .88rem/1.55 var(--ui);color:var(--muted)}
+.idx h2{margin:26px 0 4px;font:600 1.15rem/1.4 var(--ui);color:var(--ink)}
+.rp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rp-tabs button,.rp-more{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 .9rem var(--ui);cursor:pointer}
+.rp-tabs button[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}
+.rp-list{margin:0;padding:0;list-style:none}
+.rp-list li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 16px;padding:11px 0;border-top:1px solid var(--line2);font:400 .92rem/1.55 var(--ui)}
+.rp-list a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.rp-where a{display:inline-block;padding:3px 0;font-weight:600}
+.rp-kind{display:block;color:var(--muted);font-size:.86rem}
+.rp-pair{margin:0;font-family:var(--font);font-size:1.02rem;overflow-wrap:anywhere}
+.rp-old{background:var(--hl-orig-bg);color:var(--hl-orig-fg);text-decoration:none;padding:0 3px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rp-new{background:var(--hl-fx-bg);color:var(--hl-fx-fg);text-decoration:none;padding:0 3px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rp-arrow{color:var(--muted);margin:0 7px}
+.rp-basis{margin:3px 0 0;color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+@media (max-width:760px){.rp-tables{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .rp-t th,.rp-t td{padding:7px 8px}
+  .rp-list li{grid-template-columns:minmax(0,1fr)}
+  .rp-where{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+}

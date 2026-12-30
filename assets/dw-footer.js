@@ -15,8 +15,8 @@
   var COPY = "© 2026 Devamanussānaṃ";
   var FB_URL = "https://www.facebook.com/DhammaWare.org/";
   // Nhãn đọc màn hình cho biểu tượng Facebook; ngôn ngữ khác dùng tiếng Anh
-  var FB_LABEL = { vi: "DhammaWare trên Facebook", en: "DhammaWare on Facebook", "zh-hant": "DhammaWare Facebook 專頁", "zh-hans": "DhammaWare Facebook 专页", th: "DhammaWare บน Facebook" };
-  var EXTRA = /^(zh-hant|zh-hans|th)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
+  var FB_LABEL = { vi: "DhammaWare trên Facebook", en: "DhammaWare on Facebook", "zh-hant": "DhammaWare Facebook 專頁", "zh-hans": "DhammaWare Facebook 专页", th: "DhammaWare บน Facebook", si: "Facebook හි DhammaWare", my: "Facebook ပေါ်ရှိ DhammaWare", km: "DhammaWare នៅលើ Facebook", lo: "DhammaWare ໃນ Facebook" };
+  var EXTRA = /^(zh-hant|zh-hans|th|si|my|km|lo)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
   /* auto-lang:begin */
   // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
   function autoLang(){

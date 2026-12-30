@@ -242,6 +242,11 @@ Mọi thứ mới tạo (nhánh `<làn>/<tk>-<tên-anh>`, hàm, biến, lớp, t
 - Ghi nghi ngờ ngay tại hàng: khung "Còn nghi ngờ?" (chữ chưa chắc, nghi tách đoạn, nghi nguồn, khác; có (i)) gửi kèm đề xuất, không chặn việc gửi; bảng `doubts` (không email, không IP), Quản trị đọc ở `/admin/doubts`. Nghi tách đoạn không đưa lại cho tình nguyện viên.
 - Lịch AI hằng ngày `dpt-ai-de-nghi.yml` đã tắt (Sư chọn 07/12/2026, kinh phí hạn chế); Sonnet thẩm tra chỉ chạy tay. Thứ tự bộ của luồng Haiku là dn, mn, an, sn, kn (không phải "mn để cuối").
 
+## DhammaPāṭha: chỗ đã duyệt sửa và Trang Báo cáo (Sư duyệt Lô 1, 30/12/2026)
+- Nguồn duy nhất: `data/dpt/text-corrections/<bộ>.jsonl`, mỗi dòng một chỗ, CHỈ gồm chỗ Sư đã duyệt; danh sách chờ duyệt để ngoài kho. Chữ xưa Hòa thượng dùng đều khắp kho thì giữ nguyên, không đưa vào danh sách sửa. Chữ thêm cho đủ câu nằm trong ngoặc vuông [ ].
+- Sau `fix_words.py` luôn chạy `tools/dpt/apply_text_corrections.py .` rồi `tools/dpt/build_correction_report.py .` (hai workflow đã có). Trang không khớp dữ liệu thì công cụ dừng, không đoán. Chỗ đã duyệt mang dấu `.fx.hd`: thẻ Rà soát vẫn hiện chữ gốc ở cột 2, hai thẻ để đọc hiện chữ đã duyệt.
+- `/dpt/report/`: không gõ tay con số nào; `--check` đòi ba con số bằng nhau (dữ liệu, trang kinh, báo cáo). Thêm chữ Anh ở trang này thì thêm vào `assets/i18n/dpt-zh-hant.json` (phép kiểm báo chỗ thiếu).
+
 ## DhammaPāṭha: "Việc đã làm" và báo cáo riêng (Sư giao 08/12/2026)
 - Người góp sức xem lại việc của CHÍNH MÌNH: nút "Việc đã làm" ở "Việc của bạn" (`#history`, `assets/dpt-viec.js`): số liệu, từng câu "chữ máy → chữ của tôi" kèm trạng thái, lọc theo ngày/bài/kết quả/việc; "Xem cả bài, tô việc của tôi" dựng ngay trong trang (đọc `/dpt/<bài>/`, không sửa trang kinh); báo cáo riêng để in hoặc lưu PDF và tải CSV (dựng trên máy, không gửi đi).
 - Máy chủ: `POST /api/dpt/history` (`workers/dpt-api/src/viec.js`), chỉ trả việc của người đăng nhập, tối đa 500 việc, KHÔNG email, KHÔNG tên người kiểm; chỉ ghi chú của người kiểm khi việc bị trả lại. Mọi chữ đưa vào trang bằng `textContent`; CSV chặn ô bắt đầu bằng = + - @. Mọi nút có (i) (`hv_*` trong `T.vi.tips`/`T.en.tips`).

@@ -713,3 +713,11 @@ html:lang(zh-Hant)[data-font="sans"] body,html:lang(zh-Hant)[data-font="system"]
 html:lang(zh-Hans)[data-font="sans"] body,html:lang(zh-Hans)[data-font="system"] body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 /* Dòng báo trang ngôn ngữ Beta (tools/build_zh_home.mjs) */
 .beta-note{margin:0;padding:8px 16px;text-align:center;font:400 .82rem/1.5 var(--font);color:var(--muted);border-bottom:1px solid var(--line)}
+
+/* Chữ có dấu chồng tầng: giãn dòng thoáng, không giãn chữ (giãn chữ làm rời dấu) */
+html:lang(si) body,html:lang(my) body,html:lang(km) body,html:lang(lo) body{letter-spacing:0}
+html:lang(si) :is(body,p,li,a,button,span,div){line-height:1.75;letter-spacing:0}
+html:lang(lo) :is(body,p,li,a,button,span,div){line-height:1.85;letter-spacing:0}
+html:lang(my) :is(body,p,li,a,button,span,div){line-height:2;letter-spacing:0}
+html:lang(km) :is(body,p,li,a,button,span,div){line-height:2;letter-spacing:0}
+html:is(:lang(si),:lang(my),:lang(km),:lang(lo)) :is(h1,h2,h3){line-height:1.7;letter-spacing:0}

@@ -14,6 +14,10 @@ const b = await chromium.launch();
 let n = 0; const ok = (m) => console.log(`ok ${++n} - ${m}`);
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
 
+// DN 2 đã duyệt sửa hết chữ nghi (30/12/2026): dựng lại chữ nghi “Sanjaya” như trước khi duyệt để có chỗ thử
+const DOUBT = '<span class="fq" data-o="Sanjaya" title="Máy nghi chữ Pāli viết sai. Có thể là: Sañjāya / Sañjaya (theo bản Pāli ở bài khác trong kho: sañjāyati, sañjāyi). Chưa sửa.">Sanjaya</span>';
+const load = (f) => f.endsWith('/dpt/dn2/index.html') ? String(readFileSync(f)).replace(/<span class="fx hd" data-o="Sanjaya"[^>]*>[^<]*<\/span>/g, DOUBT) : readFileSync(f);
+
 async function open(cfg, vp, init) {
   const p = await b.newPage({ viewport: vp }), calls = [], errs = [];
   p.on('pageerror', (e) => errs.push(String(e)));
@@ -36,7 +40,7 @@ async function open(cfg, vp, init) {
     if (path.endsWith('/')) path += 'index.html';
     const f = root + path.slice(1);
     if (!existsSync(f)) return r.fulfill({ status: 404, body: '' });
-    r.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: readFileSync(f) });
+    r.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: load(f) });
   });
   await p.goto('https://t.test/dpt/dn2/');
   return { p, calls, errs };
@@ -177,7 +181,7 @@ const ph = await b.newContext({ viewport: { width: 320, height: 700 }, hasTouch:
   const p2 = await ph.newPage(); const errs = [];
   p2.on('pageerror', (e) => errs.push(String(e)));
   await p2.addInitScript(() => localStorage.setItem('dpt-mode', 'rv'));
-  await p2.route('https://t.test/**', async (r) => { const u = new URL(r.request().url()); let x = u.pathname; if (x.startsWith('/api/')) return r.fulfill({ status: 404, body: '{}' }); if (x.endsWith('/')) x += 'index.html'; const f = root + x.slice(1); if (!existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: readFileSync(f) }); });
+  await p2.route('https://t.test/**', async (r) => { const u = new URL(r.request().url()); let x = u.pathname; if (x.startsWith('/api/')) return r.fulfill({ status: 404, body: '{}' }); if (x.endsWith('/')) x += 'index.html'; const f = root + x.slice(1); if (!existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: load(f) }); });
   await p2.goto('https://t.test/dpt/dn2/'); await p2.waitForSelector('.para.c3 .fq');
   const w = p2.locator('.para.c3 .fx:not(.ma)').first(); await w.scrollIntoViewIfNeeded(); await w.tap();
   await p2.waitForTimeout(600);

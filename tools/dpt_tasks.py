@@ -7,7 +7,7 @@
 Sư dặn 07/12/2026: tình nguyện viên LUÔN nhận hàng có chữ nghi sai chính tả, KHÔNG nhận hàng yêu cầu kiểm tách đoạn.
 Nên mặc định chỉ dựng một loại việc:
   chinh_ta   (400) hàng có chữ máy nghi (gạch sóng .fq ở cột 3), không bị máy nghi ghép đoạn
-  chinh_ta   (350) hàng có chữ máy đã sửa (tô xanh .fx, không kể lỗi mã .fx.ma) để người xác nhận (cuốn chiếu, Sư dặn 07/12/2026)
+  chinh_ta   (350) hàng có chữ máy đã sửa (tô xanh .fx, không kể lỗi mã .fx.ma, chỗ đã duyệt .fx.hd) để người xác nhận (cuốn chiếu, Sư dặn 07/12/2026)
 Các loại ghep_doan, thieu_viet, thieu_pali, ra_soat không còn dựng cho tình nguyện viên (--all-kinds để dựng đủ như trước,
 dành cho việc của Quản trị hay thử). Hàng đã có trong D1 mà đủ điều kiện chinh_ta thì đổi loại (chỉ khi còn ở trạng thái open).
 Trong cùng mức: theo thứ tự bộ kinh Sư đã chốt (Trường, Trung, Tăng Chi, Tương Ưng, Tiểu Bộ), rồi số bài, rồi thứ tự hàng.
@@ -54,7 +54,7 @@ def plain(fragment):
 def ease_of(vi_html, pali, vi):
     """Độ dễ của hàng chính tả (Sư duyệt 08/12/2026, cuốn chiếu): càng cao càng dễ, phát trước.
     Ít chữ nghi, hàng ngắn, chữ nghi có chứng cứ (chữ máy đã sửa) thì dễ; nhiều chữ nghi, hàng dài thì khó."""
-    fq = len(re.findall(r'class="fq"', vi_html)); fx = len(re.findall(r'class="fx(?! ma)', vi_html))
+    fq = len(re.findall(r'class="fq"', vi_html)); fx = len(re.findall(r'class="fx(?! ma| hd)', vi_html))
     n = len(vi.split()) + len(pali.split())
     score = 1000 - 120 * max(0, fq - 1) - 40 * max(0, fx - 1) - min(n, 400) - (200 if fq and not fx else 0)
     return max(score, 0)
@@ -93,7 +93,7 @@ def main(argv):
             k = kind_of(m.group(3))
             vi_html = m.group(2)
             if k and k[0] == "ra_soat" and 'class="fq"' in vi_html: k = SPELL            # chữ máy nghi: ưu tiên hơn
-            elif k and k[0] == "ra_soat" and re.search(r'class="fx(?! ma)', vi_html): k = SPELL_FIXED   # chữ máy đã sửa: người xác nhận
+            elif k and k[0] == "ra_soat" and re.search(r'class="fx(?! ma| hd)', vi_html): k = SPELL_FIXED   # chữ máy đã sửa: người xác nhận
             elif not all_kinds: k = None   # hàng bị máy nghi ghép đoạn hay không có chữ nghi: không đưa cho tình nguyện viên
             if not k or (kinds and k[0] not in kinds): continue
             kind, prio, note = k

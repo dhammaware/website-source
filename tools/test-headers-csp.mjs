@@ -20,7 +20,7 @@ const parse = (c) => Object.fromEntries(c.split(';').map((s) => s.trim()).filter
 const S = parse(strict), D = parse(splat);
 for (const k of Object.keys(S)) for (const v of S[k]) assert.ok(D[k].includes(v), `/dpt/* thiếu nguồn ${k} ${v} của /*`);
 for (const k of Object.keys(D)) for (const v of D[k]) assert.ok((S[k] || []).includes(v) || (extra[k] || []).includes(v), `/dpt/* thêm nguồn lạ ${k} ${v}`);
-const tight = ['/dpt/', '/dpt/guide/', '/dpt/guide/steps/', '/dpt/origins/', '/dpt/mn/', '/dpt/sn/', '/dpt/an/', '/dpt/kn/'];
+const tight = ['/dpt/', '/dpt/guide/', '/dpt/guide/steps/', '/dpt/origins/', '/dpt/report/', '/dpt/mn/', '/dpt/sn/', '/dpt/an/', '/dpt/kn/'];
 for (const p of tight) assert.equal(csp(by[p]), strict, `${p}: CSP khác /*`);
 // các khối trang phụ phải đứng SAU /dpt/*, hai trang có Turnstile đứng cuối
 const idx = (p) => blocks.findIndex((b) => b.path === p);

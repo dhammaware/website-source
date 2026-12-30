@@ -41,7 +41,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230n";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230p";
     document.head.appendChild(s);
   } catch (e) {}
 })();
@@ -49,7 +49,7 @@
 (function () {
   try {
     if (location.pathname === "/") return;
-    var EXTRA = /^(zh-hant|zh-hans|th)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
+    var EXTRA = /^(zh-hant|zh-hans|th|si|my|km|lo)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
     var page = document.documentElement.lang || "";
     // Đang đọc trang ngôn ngữ khác thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn giữ lựa chọn ấy
     if (EXTRA.test(page.toLowerCase())) localStorage.setItem("dw-lang", page.toLowerCase());
@@ -195,7 +195,7 @@
       if (box && box.parentNode) box.parentNode.insertBefore(b, box); else host.appendChild(b);
     }
     b.setAttribute("data-dw-search", "");
-    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261229c"; document.head.appendChild(sc); }
+    if (!document.querySelector('script[src*="/assets/dw-search.js"]')) { var sc = document.createElement("script"); sc.defer = true; sc.src = "/assets/dw-search.js?v=20261230a"; document.head.appendChild(sc); }
   }
   function init() { build(); searchBtn(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

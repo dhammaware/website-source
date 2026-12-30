@@ -13,3 +13,38 @@ header .lang-menu .lang-item[aria-current="true"]{background:var(--brand);color:
 .lang-menu .lang-badge{flex:none;min-width:28px;font-size:.78rem;font-weight:600;text-align:center}
 @media (max-width:700px){header .bar .lang-menu{order:2}}
 .lang-beta { margin-left: auto; padding-left: 8px; font-size: .72em; opacity: .65; }
+
+/* Chữ Sinhala, Miến, Khmer, Lào: Noto Serif tự lưu (SIL OFL, fonts/NotoSerif*-OFL.txt), chỉ tải khi trang thật sự hiện chữ ấy */
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-400.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-400.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-600.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-600.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-400.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-400.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-600.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-600.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-400.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-400.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-600.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-600.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-400.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-400.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-600.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-600.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-400.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-400.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-600.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifSinhala-600.woff2) format("woff2");unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-400.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-400.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-600.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifMyanmar-600.woff2) format("woff2");unicode-range:U+1000-109F,U+200C-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-400.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-400.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-600.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifKhmer-600.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-400.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-400.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-600.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/NotoSerifLao-600.woff2) format("woff2");unicode-range:U+0E80-0EFF,U+200B-200D,U+25CC}
+.lang-list [lang=si],.lang-list [lang=my],.lang-list [lang=km],.lang-list [lang=lo],.beta-note{font-family:Inter,sans-serif}

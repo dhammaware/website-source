@@ -12,8 +12,8 @@ const root = fileURLToPath(new URL('..', import.meta.url)), shots = process.env.
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const VI_CHARS = /[ăâđêôơưàảãạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 // Khoảng cách trước "Cách đọc trang" do CSS tạo nên chữ đọc ra liền nhau
-const VI = { flash: 'Bản đọc thử Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong.Cách đọc trang', stats: '192 đoạn 0 đã rà soát 25 cần xem' };
-const EN = { flash: 'Trial edition The Pāli and the Vietnamese translation were paired paragraph by paragraph by a machine; the review is not finished yet.How to read this page', stats: '192 paragraphs 0 reviewed 25 need a look' };
+const VI = { flash: 'Bản đọc thử Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong.Cách đọc trang', stats: '192 đoạn 0 đã rà soát 23 cần xem' };
+const EN = { flash: 'Trial edition The Pāli and the Vietnamese translation were paired paragraph by paragraph by a machine; the review is not finished yet.How to read this page', stats: '192 paragraphs 0 reviewed 23 need a look' };
 const b = await chromium.launch();
 let n = 0; const ok = (m) => console.log(`ok ${++n} - ${m}`);
 
