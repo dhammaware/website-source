@@ -529,12 +529,12 @@ footer{text-align:center;background:var(--bg);background:color-mix(in srgb,var(-
 .f-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.88rem;margin:0 auto 22px;max-width:560px}
 .f-links a{color:var(--muted);text-decoration:none}.f-links a:hover{color:var(--ink);text-decoration:underline}
 .f-links .fl{white-space:nowrap}.f-links i{font-style:normal;color:var(--muted);opacity:.45;font-size:.7rem;margin:0 10px 0 0}
-.f-icons{display:flex;justify-content:center;gap:22px;margin-bottom:22px}
+.f-icons{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-bottom:22px}
 .f-icons a{color:var(--muted);display:grid;place-items:center;width:28px;height:28px;border-radius:7px;transition:color .15s}
 .f-icons a:hover{color:var(--brand)}
 .f-icons svg{width:20px;height:20px;shape-rendering:geometricPrecision}
 .f-fine{font-size:.75rem;color:var(--muted);line-height:1.8;opacity:.85}
-@media (max-width:640px){.f-tag{font-size:1.15rem}.f-icons{gap:16px}}
+@media (max-width:640px){.f-tag{font-size:1.15rem}.f-icons{gap:12px}.f-links .fl i{display:none}.f-links{gap:6px 18px}}
 
 /* Liên kết "Bỏ qua tới nội dung" cho người dùng bàn phím và trình đọc màn hình: ẩn, hiện khi được chọn bằng Tab */
 .skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--pri,var(--brand));color:var(--pri-ink,var(--brand-ink));padding:8px 14px;border-radius:8px;text-decoration:none;font:600 .95rem var(--font)}
