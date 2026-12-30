@@ -13,7 +13,7 @@
     en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Privacy & Copyright", download: "Download", nav: "Footer" }
   };
   var COPY = "© 2026 Devamanussānaṃ";
-  var FB_URL = "https://www.facebook.com/profile.php?id=61598150645360";
+  var FB_URL = "https://www.facebook.com/DhammaWare.org/";
   // Nhãn đọc màn hình cho biểu tượng Facebook; ngôn ngữ khác dùng tiếng Anh
   var FB_LABEL = { vi: "DhammaWare trên Facebook", en: "DhammaWare on Facebook", "zh-hant": "DhammaWare Facebook 專頁", "zh-hans": "DhammaWare Facebook 专页", th: "DhammaWare บน Facebook" };
   var EXTRA = /^(zh-hant|zh-hans|th)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
