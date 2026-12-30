@@ -43,7 +43,7 @@
       [base + "#software", "DhammaKey", svg('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.5 15v-3.6a1.6 1.6 0 0 1 3.2 0V15M11.7 11.4a1.6 1.6 0 0 1 3.2 0V15"/><circle cx="11.7" cy="17.6" r=".5" fill="currentColor"/>')],
       ["mailto:contact@dhammaware.org", "contact@dhammaware.org", svg('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>')],
       ["https://github.com/dhammaware", "GitHub", svg('<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>')],
-      [FB_URL, FB_LABEL[lang] || FB_LABEL.en, svg('<circle cx="12" cy="12" r="8.5"/><path d="M15.5 7.8H14a2 2 0 0 0-2 2v10.7M9.3 13h5.4"/>')]
+      [FB_URL, FB_LABEL[lang] || FB_LABEL.en, svg('<path fill="currentColor" stroke="none" d="M13.6 21v-7.5h2.6l.45-3.2H13.6V8.4c0-.95.45-1.65 1.75-1.65h1.45V3.95c-.55-.1-1.4-.2-2.35-.2-2.55 0-4.15 1.55-4.15 4.2v2.35H7.6v3.2h2.7V21z"/>')]
     ];
   }
   /* Liên kết: ở trang chủ (home) mục #hash giữ nguyên trong trang; ở trang con trỏ về trang chủ. */
