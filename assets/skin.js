@@ -80,7 +80,7 @@
         });
       }
       if (!document.querySelector("header .langs-switch, header .lang-pair") || document.querySelector('script[src*="/assets/lang-menu.js"]')) return;
-      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/lang-menu.css?v=20261230j"; document.head.appendChild(css);
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/lang-menu.css?v=20261230k"; document.head.appendChild(css);
       var js = document.createElement("script"); js.src = "/assets/lang-menu.js?v=20261230j"; document.head.appendChild(js);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
