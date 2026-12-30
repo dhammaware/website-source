@@ -395,6 +395,8 @@ const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) 
     dptUrls.push(rel);
   } } };
 if (fs.existsSync(dptDir)) walk(dptDir);
+// Trang DhammaPāṭha bản ngôn ngữ khác (Khởi nguyên tiếng Anh, tiếng Hoa)
+for (const p of ["en", "zh-hant", "zh-hans"]) if (fs.existsSync(path.join(ROOT, p, "dpt"))) walk(path.join(ROOT, p, "dpt"));
 const nat = (x, y) => x.localeCompare(y, "en", { numeric: true });
 dptUrls.sort(nat);
 const dptXml = dptUrls.map(r => `  <url>
