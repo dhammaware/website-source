@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — Sonnet thẩm tra các đề nghị ghép câu (Sư giao 02/12/2026: "Dùng Haiku là chính. Sau đó Opus sẽ thẩm tra
 # lại Hydrogen và Haiku và trình ta xem").
 # Với mỗi hàng đã có đề nghị hợp lệ (của Gemini Hydrogen, Claude Haiku hoặc cả hai), Sonnet đọc lại chữ Pāli, chữ Việt và

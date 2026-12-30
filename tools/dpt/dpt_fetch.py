@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — Nạp kinh trực tiếp từ kho dữ liệu công khai của nguồn (không chép tay), cho mọi bộ có bản Việt:
 # Kinh tạng (DN, MN, SN, AN, KN); Luật tạng và Vi Diệu Pháp không thuộc DhammaPāṭha. Máy tự dò danh sách bài.
 #   Pāli:  SuttaCentral bilara-data (bản Mahāsaṅgīti, gốc Chaṭṭha Saṅgāyana) — root, reference, html

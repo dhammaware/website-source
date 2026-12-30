@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử ô số và màu dịu ở trang Quản trị (/dpt/contribute/, bản xem thử trong máy ?thu&xem=quantri).
 // Chạy: node tools/test-dpt-admin-tiles.mjs  (cần playwright). SHOTS=<thư mục> lưu ảnh.

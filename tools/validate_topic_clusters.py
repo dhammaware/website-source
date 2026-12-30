@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Kiểm tệp cụm chủ đề (S1c): chỉ đọc và báo. Dùng: python3 tools/validate_topic_clusters.py data/topic-clusters.json data/sadda"""
 import json, pathlib, sys
 

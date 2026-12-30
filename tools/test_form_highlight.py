@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm việc tô sáng dạng biến cách có mặt trong câu kinh minh hoạ (G4): so khớp đúng từng chữ, không đoán;
 liên kết nối tới câu có thật trên trang; trang chỉ mục không đổi."""

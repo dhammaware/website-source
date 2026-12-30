@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Kiểm thử tools/search_normalize.py theo data/search-normalize-cases.json. Chạy: python3 tools/test_search_normalize.py"""
 import json, pathlib, sys, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))

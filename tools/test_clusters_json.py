@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm sadda/clusters.json (S2b): chỉ chứa mục đã đăng, đúng dạng, khớp data/topic-clusters.json sau khi lọc; khung danh sách có ở trang chỉ mục."""
 import json, pathlib, re, sys, unittest

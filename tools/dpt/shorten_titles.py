@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Rút ngắn <title> và og:title của các trang bài kinh /dpt/<bài>/ đã dựng (Bing báo "Title too long", quá 70 ký tự).
 Dùng short_title của seo_meta.py (cùng quy tắc với máy dựng). Chỉ đổi hai thẻ ấy; mô tả (description) vẫn lấy từ tiêu đề đầy đủ nên không đổi.

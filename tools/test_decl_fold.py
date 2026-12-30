@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm bảng biến cách thu gọn được (G1): trang mục từ có <details open> cho mỗi bảng, trang chỉ mục không đổi,
 mã thu gọn chỉ nằm ở màn hình hẹp và không gọi mạng."""

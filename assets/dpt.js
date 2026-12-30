@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Ngắt âm tiết chữ Pāli dài ở cột 1 (Sư giao 24/12/2026, theo Tipiṭaka): chữ dài xuống dòng ở ranh giới âm tiết và hiện dấu "-".
    Dấu gạch do CSS vẽ (i.sy::before), không nằm trong chữ, nên sao chép ra chữ nguyên. Mã khác đọc chữ theo từng nút văn bản
    (tô sáng chéo cột 1, liên kết DhammaSadda, tô chữ tìm) gọi paliShy.strip(gốc) trước và paliShy.apply(gốc) sau, để chữ không bị cắt vụn. */

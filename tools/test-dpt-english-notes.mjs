@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm khung "Bản đọc thử" và dòng đếm trên trang kinh: bản Anh không còn chữ Việt, bản Việt giữ nguyên lời, không tràn ngang.
 // Chạy: node tools/test-dpt-english-notes.mjs   (cần playwright; không có thì bỏ qua). SHOTS=<thư mục> để lưu ảnh.

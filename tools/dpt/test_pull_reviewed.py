@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Kiểm thử pull_reviewed.py: kiểm chặt dạng câu trả lời, ghi ổn định, lỗi thì không ghi đè tệp cũ."""
 import http.server, json, os, pathlib, subprocess, sys, tempfile, threading
 

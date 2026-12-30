@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Chụp lại ảnh của /dpt/guide/ và /dpt/guide/steps/ từ bản xem thử trong máy (?thu: số liệu giả, không gọi máy chủ).
 // Chạy sau mỗi lần đổi giao diện "Việc cần làm":  node tools/shoot-dpt-guide.mjs <thư mục ảnh PNG>

@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — luật bề mặt cho cờ "máy nghi ngờ ghép đoạn" (không AI, không sửa chỗ ghép).
 # Máy ghép (align.py) cho mỗi hạt một điểm tin cậy; hạt dài, bài kệ, đoạn lược văn thường bị nghi chỉ vì điểm từ vựng thấp
 # dù hình dạng hai bên khớp nhau. Luật ở đây chỉ HẠ cờ nghi khi hình dạng hai bên khớp (độ dài, dấu câu, câu hỏi, ngoặc kép)

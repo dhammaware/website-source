@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm khu "Các từ đã đăng" ở /sadda/ và /en/sadda/: thẻ nhóm và khay cụm, số trên thẻ, lớp lọc, hàng chữ cái, giới hạn số nhóm, số cụm của CSS."""
 import json, pathlib, re, sys, unittest

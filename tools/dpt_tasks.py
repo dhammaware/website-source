@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Dựng hàng việc cho tình nguyện viên DhammaPāṭha từ chính các trang đọc /dpt/<bài>/index.html.
 
 Sư dặn 07/12/2026: tình nguyện viên LUÔN nhận hàng có chữ nghi sai chính tả, KHÔNG nhận hàng yêu cầu kiểm tách đoạn.

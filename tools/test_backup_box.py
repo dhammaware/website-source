@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm hộp 'Sao lưu danh sách' (S2d): khung có ở hai trang chỉ mục, đủ chữ Việt và Anh, không lọt chữ nội bộ,
 hai câu nhắc xuất tệp có lại ở (i) của nút lưu và dòng báo chặn lưu."""

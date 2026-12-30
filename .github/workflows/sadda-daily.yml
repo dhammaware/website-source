@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # Mỗi ngày dựng lại các trang DhammaSadda từ những mục ĐÃ DUYỆT trong data/sadda (không dùng AI).
 # Mục nào tới ngày đăng thì có trang, vào danh sách, sitemap và "Từ của ngày hôm nay"; có thay đổi thì tự commit lên main,
 # Cloudflare Pages tự đưa lên dhammaware.org. Cũng chạy khi có mục mới đẩy vào data/sadda, hoặc bấm chạy tay.

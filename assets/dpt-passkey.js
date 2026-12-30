@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · xem danh sách và xoá Passkey (B6 - P4). Chỉ hiện khi tài khoản đang hoạt động và cổng Passkey đã mở
    (/me trả passkey_open). Máy chủ: workers/dpt-api/src/passkey.js (/passkey/list, /passkey/remove), chỉ trả Passkey của
    chính người đăng nhập, không trả khoá. Dùng chung máy gọi, người đăng nhập, ngôn ngữ của assets/dpt-tnv.js (window.dptTnv).

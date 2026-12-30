@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Kiểm lỗi dữ liệu mục từ DhammaSadda lúc dựng (S1a, DhammaSadda 1.0).
 Dùng:  python3 tools/validate_sadda.py [thư mục dữ liệu, mặc định data/sadda] [--strict]
 Chỉ ĐỌC và BÁO, không sửa tệp nào (mục đã duyệt giữ nguyên chữ và ngày duyệt).

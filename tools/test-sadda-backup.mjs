@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+// DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 // Kiểm thử thông báo nhập của hộp sao lưu (assets/sadda-backup.js). Chạy: node tools/test-sadda-backup.mjs
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử assets/dpt-fix.js (lõi sửa chữ dùng chung, B3) trên trình duyệt thật bằng Playwright.
 // Chạy: node tools/test-dpt-fix.mjs   (cần gói playwright; không có thì báo bỏ qua và thoát 0)

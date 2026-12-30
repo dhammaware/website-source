@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    Danh sách từ riêng của DhammaSadda (Đợt 2, bước S2b): khối "Danh sách từ của quý vị" ở trang chỉ mục.
    Chỉ đọc trạng thái do assets/sadda-saved.js giữ trong trình duyệt; nghĩa ngắn lấy ngay từ danh sách .wordlist của trang;
    chủ đề đọc từ /sadda/clusters.json (tệp tĩnh, chỉ gồm mục đã đăng). Bộ lọc chỉ nằm trong bộ nhớ trang, không lưu, không gửi đi. */

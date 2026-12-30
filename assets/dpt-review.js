@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · rà soát tại chỗ trên trang kinh (B5, mẫu Sư duyệt 17/12/2026). dpt.js nạp tệp này lúc quý vị chạm vào một chữ máy nghi
    (.fq), cùng dpt-word.js, dpt-fix.js, dpt-auth.js. Chỉ nạp khi /api/dpt/me báo inline_open. Chạm xem gợi ý thì chưa đăng nhập và chưa giữ hàng;
    khi bấm Lưu: chưa đăng nhập thì mở hộp xác nhận (dpt-auth.js), rồi nhận đúng hàng (/tasks/claim-row, giữ 30 phút), rồi gửi MỘT lượt cho cả hàng.

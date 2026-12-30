@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Kéo danh sách bài đã rà soát hoàn chỉnh từ đường công khai /api/dpt/reviewed về dpt/reviewed.json.
 
 Không khoá bí mật, không email: máy chủ chỉ trả mã bài. Tệp ra ổn định (không ngày giờ), nên chạy lại không đổi gì thì không có commit.

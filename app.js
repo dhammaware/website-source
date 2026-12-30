@@ -1,8 +1,8 @@
 /*
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  DhammaWare website - a DhammaWare project. Homepage: https://dhammaware.org
- Copyright (C) 2026 Ujudhammo. Licensed under PolyForm Noncommercial 1.0.0; see LICENSE.
+ Copyright (C) 2026 Devamanussānaṃ. Licensed under PolyForm Noncommercial 1.0.0; see LICENSE.
 */
 /* DhammaWare website — nội dung song ngữ Việt/Anh và điều hướng.
    Quy tắc nội dung: không nhắc tên thương hiệu khác; tách rõ "Đang có" / "Đang phát triển";

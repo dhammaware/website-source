@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm nút 'Lưu từ này' (S2a): mỗi trang mục từ có đúng một khối, chữ Việt và Anh đủ, khung Từ của ngày có nút nhỏ,
 trang nạp sadda-saved.js, không lọt chữ nội bộ."""

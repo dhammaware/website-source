@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    Viền sáng "ngã tư" cho lưới thẻ (Sư duyệt 23/12/2026, theo Tipiṭaka): chuột lướt qua thì viền các thẻ quanh con trỏ sáng dần,
    ở giao điểm bốn thẻ cả bốn góc cùng sáng. Chỉ đặt biến --mx, --my; phần vẽ ở site.css. Không hiệu ứng chuyển động nên chạy cả khi bật giảm chuyển động. */
 (function () {

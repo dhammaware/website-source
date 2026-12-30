@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử chạm-sửa tại chỗ (B5: assets/dpt-review.js, dpt.js, skin.js) trên trang kinh thật /dpt/dn2/, máy chủ giả.
 // Chạy: node tools/test-dpt-review.mjs   (cần playwright; không có thì bỏ qua). SHOTS=<thư mục> để lưu ảnh.

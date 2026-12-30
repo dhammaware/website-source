@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Kiểm data/sadda-formation.json: mỗi mục là mục có thật; mỗi phần phải có trong chuỗi DPD đã lưu của mục ấy;
 vai trò hợp lệ; đủ Việt và Anh; không lọt chữ nội bộ; trang dựng ra có phần cấu tạo."""

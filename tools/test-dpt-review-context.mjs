@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử nút gập "Xem ngữ cảnh kinh" ở khung Kiểm lượt hai (assets/dpt-tnv.js, /dpt/contribute/) bằng bản xem thử trong máy (?thu&xem=quantri).
 // Chạy: node tools/test-dpt-review-context.mjs  (cần playwright). SHOTS=<thư mục> lưu ảnh.

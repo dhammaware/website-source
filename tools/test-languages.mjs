@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm bảng ngôn ngữ giao diện (assets/i18n/languages.json) và tệp chữ của từng ngôn ngữ.
 import assert from "node:assert/strict";
