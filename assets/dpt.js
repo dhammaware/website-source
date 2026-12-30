@@ -129,7 +129,7 @@
 
   function wordNoteEn() {
     var p = el("p", "note-fx"); p.setAttribute("lang", "en");
-    [["strong", null, "Checked words."], " Words with a ", ["span", "fx", "green underline"], " were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Encoding errors (Ð in place of Đ) were corrected too, but are not underlined, to keep the page calm. Words with a ",
+    [["strong", null, "Checked words."], " Words with a ", ["span", "fx", "green underline"], " were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Words with a ",
       ["span", "fq", "red wavy underline"], " are places the machine doubts but has too little evidence to correct. Hover over a word, or tap it, to see the original and the evidence."].forEach(function (x) {
       p.appendChild(typeof x === "string" ? document.createTextNode(x) : el(x[0], x[1], x[2]));
     });

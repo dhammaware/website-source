@@ -104,7 +104,7 @@
   "Checked words.": "已检查的字词。",
   "Words with a": "带有",
   "green underline": "绿色底线",
-  "were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Encoding errors (Ð in place of Đ) were corrected too, but are not underlined, to keep the page calm. Words with a": "的字词由机器修正：依巴利原文补回巴利词应有的变音符号。编码错误（Ð 代替 Đ）亦已修正，为保持版面清爽不加底线。带有",
+  "were corrected by the machine: Pāli words are given back their proper diacritics, following the Pāli text. Words with a": "的字词由机器修正：依巴利原文补回巴利词应有的变音符号。带有",
   "red wavy underline": "红色波浪线",
   "are places the machine doubts but has too little evidence to correct. Hover over a word, or tap it, to see the original and the evidence.": "者是机器存疑但依据不足、未作修正之处。将鼠标移到字词上或点按，可看到原字与依据。",
   "Vietnamese": "越南文",
