@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "20"
       - name: Kiểm bảng ngôn ngữ giao diện
-        run: node tools/test-languages.mjs && node tools/build_zh_home.mjs --check
+        run: node tools/test-languages.mjs && node tools/build_zh_home.mjs --check && node tools/test-auto-lang.mjs
       - name: Kiểm chuyển hướng và CSP
         run: node tools/test-redirects.mjs && node tools/test-headers-csp.mjs
       - name: Kiểm SEO tĩnh

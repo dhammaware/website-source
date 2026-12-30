@@ -592,16 +592,25 @@
     });
     document.dispatchEvent(new CustomEvent("dw-ui", { detail: { ui: ui } }));   // chân trang và nút "Có giúp ích không?" dựng lại theo ngôn ngữ
   }
-  var ui = "vi", q = null, saved = null;
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi" || p === "en") return p;
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
+  var chosen = "vi", q = null, saved = null;
   try {
     q = new URLSearchParams(location.search).get("lang");
     saved = localStorage.getItem("dw-lang");
-    if (q === "en" || q === "vi") ui = q;
-    else if (saved === "en" || saved === "vi") ui = saved;
-    else if (/^zh-/.test(saved || "")) ui = "en";   // giao diện tiếng Hoa của DhammaPāṭha chưa có: tạm hiện tiếng Anh
-    else ui = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
+    chosen = q === "en" || q === "vi" ? q : saved === "en" || saved === "vi" || /^zh-/.test(saved || "") ? saved : autoLang();
   } catch (e) {}
-  var chosen = q !== "en" && q !== "vi" && /^zh-/.test(saved || "") ? saved : ui;
+  var ui = chosen === "vi" ? "vi" : "en";   // tiếng Hoa: dựng từ bản Anh rồi đổi chữ ở dpt-zh.js
   setUi(ui);
   // Tiếng Hoa: nạp thêm assets/dpt-zh.js, đổi chữ giao diện từ bản Anh
   function zh(code) {

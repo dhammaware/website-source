@@ -13,6 +13,18 @@
     en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Privacy & Copyright", download: "Download", nav: "Footer" }
   };
   var COPY = "© 2026 Devamanussānaṃ";
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi" || p === "en") return p;
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function svg(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   /* Biểu tượng nhỏ, một màu: DhammaWare, DhammaPāṭha, DhammaSadda, DhammaKey, email, GitHub */
@@ -63,7 +75,7 @@
       var s = localStorage.getItem("dw-lang");
       if (s === "en" || s === "vi") return s === "en";
       if (/^zh-/.test(s || "")) return true;
-      return (navigator.language || "vi").toLowerCase().indexOf("vi") !== 0;
+      return autoLang() !== "vi";
     } catch (e) { return false; }
   }
 

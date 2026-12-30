@@ -988,8 +988,20 @@ applySkin();
 /* ============ NGÔN NGỮ ============ */
 const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans"};
 const PAGE_LANG = document.documentElement.dataset.lang || "";   // trang /zh-hant/, /zh-hans/
-let lang = "vi";
-try { lang = localStorage.getItem("dw-lang") || ((navigator.language||"vi").toLowerCase().startsWith("vi") ? "vi" : "en"); } catch(e){}
+/* auto-lang:begin */
+// Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+function autoLang(){
+  var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for (var i = 0; i < list.length; i++) {
+    var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+    if (p === "vi" || p === "en") return p;
+    if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+  }
+  return "en";
+}
+/* auto-lang:end */
+let lang = autoLang();
+try { lang = localStorage.getItem("dw-lang") || lang; } catch(e){}
 // ?lang=vi / ?lang=en (địa chỉ riêng cho từng ngôn ngữ, để máy tìm kiếm thấy cả hai bản)
 try { const q = new URLSearchParams(location.search).get("lang"); if(q && T[q]) lang = q; } catch(e){}
 // Đã chọn tiếng Hoa mà mở địa chỉ gốc thì đưa về trang chủ tiếng Hoa
@@ -1110,8 +1122,9 @@ function gatedText(json){
   return Object.keys(on).reduce((x, k) => on[k] && json.gated && json.gated[k] ? mergeText(x, json.gated[k]) : x, json);
 }
 const homeUrl = () => EXTRA_LANGS[lang] ? `/${lang}/` : lang === "en" ? "/?lang=en" : "/";
-function setLang(l){
-  if(T[l] || EXTRA_LANGS[l]) try{ localStorage.setItem("dw-lang", l); }catch(e){}
+function setLang(l, save){
+  // save === false: ngôn ngữ tự nhận lúc mở trang, không ghi thành lựa chọn của người đọc
+  if(save !== false && (T[l] || EXTRA_LANGS[l])) try{ localStorage.setItem("dw-lang", l); }catch(e){}
   // Tiếng Hoa có địa chỉ riêng: đổi sang hay đổi khỏi thì đi tới trang ấy
   if((EXTRA_LANGS[l] || PAGE_LANG) && l !== PAGE_LANG){ location.href = (EXTRA_LANGS[l] ? `/${l}/` : l === "en" ? "/?lang=en" : "/?lang=vi") + location.hash; return; }
   if(!T[l]) return;
@@ -2009,7 +2022,7 @@ window.addEventListener("hashchange", () => render());
 if(EXTRA_LANGS[PAGE_LANG]) fetch(`/assets/i18n/${PAGE_LANG}.json`, {cache: "no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(j => { T[PAGE_LANG] = mergeText(T.en, gatedText(j)); setLang(PAGE_LANG); })
   .catch(() => location.replace("/?lang=en" + location.hash));
-else setLang(lang);
+else setLang(lang, new URLSearchParams(location.search).has("lang"));
 loadAnalytics();
 loadDownloads();
 
