@@ -11,6 +11,18 @@
   var d = document, w = window;
 
   /* Ngôn ngữ: lang="en" như cũ; trang chủ theo dw-lang; riêng /dpt/ (lang="vi" cố định) theo data-ui do dpt.js đặt, hoặc ?lang=, dw-lang, ngôn ngữ trình duyệt */
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi" || p === "en") return p;
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
   function isEn() {
     var en = (d.documentElement.getAttribute("lang") || "vi").toLowerCase().indexOf("en") === 0;
     try {
@@ -22,7 +34,7 @@
         var q = new URLSearchParams(location.search).get("lang"), sv = localStorage.getItem("dw-lang");
         if (q === "en" || q === "vi") return q === "en";
         if (sv === "en" || sv === "vi") return sv === "en";
-        return (navigator.language || "vi").toLowerCase().indexOf("vi") !== 0;
+        return autoLang() !== "vi";
       }
     } catch (e) {}
     return en;

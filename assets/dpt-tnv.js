@@ -337,8 +337,20 @@
       },
     },
   };
+  /* auto-lang:begin */
+  // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
+  function autoLang(){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
+      if (p === "vi" || p === "en") return p;
+      if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
+    }
+    return "en";
+  }
+  /* auto-lang:end */
   let lang = 'vi';
-  try { if (/^(en|zh-)/.test(localStorage.getItem('dw-lang') || '')) lang = 'en'; } catch (e) {}
+  try { lang = (localStorage.getItem('dw-lang') || autoLang()) === 'vi' ? 'vi' : 'en'; } catch (e) {}
   const L = () => T[lang];
   const $ = (id) => document.getElementById(id);
   const show = (id, on = true) => { $(id).hidden = !on; };
