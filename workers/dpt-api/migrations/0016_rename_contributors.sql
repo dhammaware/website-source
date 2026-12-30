@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Đổi tên kỹ thuật sang tiếng Anh theo "Người góp sức" (Sư dặn 11/12/2026): volunteers -> contributors,
 -- cột volunteer_id -> contributor_id ở mọi bảng. Chỉ đổi tên, không đổi dữ liệu. SQLite tự cập nhật khoá ngoại.

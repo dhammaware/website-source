@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — người góp sức góp bổ sung từ điển tên riêng (data/dpt/ten-rieng.tsv), có kiểm duyệt.
 // Tổng Biên tập duyệt mẫu 04/12/2026, 07:58 và quyết: Quản trị + người được giao quyền duyệt; không ghi tên người góp

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — xác thực tại chỗ (B2): mã 6 số qua email và Google một chạm (ID token).
 // Chỉ phục vụ hộp thoại xác nhận ở trang kinh (làm ở B4). Cổng bằng ngày INLINE_AUTH_FROM (giờ Việt Nam): chưa đặt hoặc chưa

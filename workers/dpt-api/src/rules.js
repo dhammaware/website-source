@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — quy tắc thuần (không gọi mạng, không gọi cơ sở dữ liệu), để kiểm thử riêng.
 // Mọi con số lấy từ kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2` (Tổng Biên tập duyệt 29/11/2026).

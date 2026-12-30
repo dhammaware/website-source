@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử câu truy vấn "bài đã kiểm duyệt hoàn chỉnh" trên SQLite thật (node:sqlite) với đủ các tệp migration.
 import test from 'node:test';

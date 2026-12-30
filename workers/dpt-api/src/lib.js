@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — tiện ích chung: mật mã, HTTP, cookie, gửi thư, Turnstile, giới hạn số lần thử.
 // Quy tắc cứng: không bao giờ ghi email, mã đăng nhập hay IP ra nhật ký (console).

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử thư thông báo hằng ngày trên SQLite thật (node:sqlite, đủ migration) và Brevo giả.
 import test from 'node:test';

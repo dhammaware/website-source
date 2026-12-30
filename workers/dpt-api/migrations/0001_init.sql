@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- DhammaPāṭha — lược đồ D1 cho tài khoản tình nguyện viên, hàng việc và đính chính.
 -- Thời gian lưu bằng mili giây UTC (INTEGER). Email chỉ nằm ở bảng volunteers; khoá tài khoản thì xoá email.

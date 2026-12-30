@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Chính sách: không lưu email do hãng trả về. Người đăng nhập hãng lần đầu (chưa có tên) được ghi một thẻ tạm
 // trong signup_tokens; thẻ ấy không được mang email.

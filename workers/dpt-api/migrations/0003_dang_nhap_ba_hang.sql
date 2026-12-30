@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Đăng nhập bằng tài khoản Google, Microsoft, Yahoo (Sư chọn 30/11/2026, 23:01). Xem src/oidc.js.
 

@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Trả lại tên bảng và cột như trước 0016. PR #132 đã được triển khai (D1 thật đã chạy 0016) rồi chỉ mã nguồn
 -- được hoàn tác, nên Worker tìm bảng volunteers mà D1 còn là contributors, đăng nhập báo server_error.

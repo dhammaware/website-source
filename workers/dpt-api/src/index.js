@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — máy chủ nhỏ cho người góp sức (Cloudflare Worker + D1), chỉ chạy ở dhammaware.org/api/dpt/*.
 // Đặc tả: `dhammapatha-xac-thuc-tinh-nguyen-vien-1.3`, kế hoạch `dhammapatha-ke-hoach-dang-ky-tinh-nguyen-vien-1.2`.

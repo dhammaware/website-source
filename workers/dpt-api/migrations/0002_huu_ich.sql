@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Nút "Có giúp ích không?" ở cuối bài kinh và mục từ. CHỈ ĐẾM: mỗi dòng là một trang trong một ngày (giờ Việt Nam).
 -- Không lưu người bấm, IP, cookie hay thời điểm từng lần bấm. Giới hạn số lần bấm dùng bảng rate_events sẵn có

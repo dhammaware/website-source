@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm thử cả luồng trên máy cục bộ (wrangler dev --local, DEV_MODE=1: không gửi thư thật, không Turnstile thật).
 // Chạy: xem test/run-local.sh. Không dùng với máy chủ thật.

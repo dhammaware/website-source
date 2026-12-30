@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — đăng nhập bằng Passkey (B6 P2, Sư duyệt kế hoạch 17/12/2026; Chính sách mục 4 đã ghi trước khi có mã).
 // Cổng bằng ngày PASSKEY_FROM (giờ Việt Nam): chưa đặt hoặc chưa tới ngày thì mọi route trả 404 'not_available', nên gộp
