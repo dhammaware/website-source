@@ -13,7 +13,9 @@ const codes = config.languages.map(l => l.code);
 assert.equal(new Set(codes).size, codes.length, "mã ngôn ngữ trùng");
 assert.ok(codes.includes(config.default) && codes.includes(config.fallback));
 for (const l of config.languages) {
-  assert.deepEqual(Object.keys(l).sort(), ["badge", "code", "hreflang", "live", "name"], l.code);
+  const { beta, ...base } = l;
+  assert.deepEqual(Object.keys(base).sort(), ["badge", "code", "hreflang", "live", "name"], l.code);
+  assert.ok(beta === undefined || typeof beta === "boolean", "beta phải là true hoặc false: " + l.code);
   assert.ok(l.badge.length >= 1 && l.badge.length <= 2, "ký hiệu lạ: " + l.code);
 }
 // Cùng cấu trúc với tiếng Anh: cùng khoá, cùng số phần tử; khoá là hàm thì lấy từ tiếng Anh
@@ -46,8 +48,14 @@ for (const l of config.languages) {
   assert.ok(shell && shell.title && shell.description && footer && page, "thiếu shell, footer hoặc page: " + l.code);
   assert.ok(legalNote, "bản dịch Chính sách phải ghi rõ bản tiếng Việt là bản chuẩn: " + l.code);
   if (partial) {
-    assert.ok(!l.live, "ngôn ngữ đã mở thì tệp chữ phải đủ: " + l.code);
+    assert.ok(!l.live || l.beta, "ngôn ngữ đã mở mà chưa đủ chữ thì phải gắn beta: " + l.code);   // thiếu khoá thì hiện tiếng Anh
     partShape(ref, text, l.code);
   } else sameShape(Object.fromEntries(Object.entries(ref).filter(([k]) => !UNUSED.includes(k) || k in text)), text, l.code);
 }
+// Mã nạp đồng bộ không đọc được languages.json lúc chạy: danh sách chép trong mã phải khớp bảng
+const extra = config.languages.filter(l => l.code !== "vi" && l.code !== "en");
+const appMap = new Function("return " + app.match(/const EXTRA_LANGS = (\{[^}]*\});/)[1])();
+assert.deepEqual(appMap, Object.fromEntries(extra.map(l => [l.code, l.hreflang])), "app.js: EXTRA_LANGS lệch languages.json");
+const pattern = `var EXTRA = /^(${extra.map(l => l.code).join("|")})$/;`;
+for (const f of ["assets/skin.js", "assets/dw-footer.js"]) assert.ok(read(f).includes(pattern), `${f}: thiếu dòng ${pattern}`);
 console.log("ĐẠT: ngôn ngữ giao diện");

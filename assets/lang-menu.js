@@ -26,9 +26,12 @@
   function currentLang() {
     if (window.dwLang) return window.dwLang();
     var page = root.lang.toLowerCase(), saved = stored();
-    return page === "en" && /^zh-/.test(saved) ? saved : page;
+    return page === "en" && isExtra(saved) ? saved : page;
   }
+  var codes = [];   // mã ngoài vi, en, đọc từ languages.json
+  function isExtra(code) { return codes.indexOf(code) >= 0; }
   function build(config) {
+    codes = config.languages.map(function (l) { return l.code; }).filter(function (c) { return c !== "vi" && c !== "en"; });
     var box = el("div", "lang-menu"), btn = el("button", "lang-btn"), list = el("div", "lang-list");
     var label = "Ngôn ngữ / Language";
     btn.type = "button"; btn.title = label; btn.setAttribute("aria-label", label); btn.setAttribute("aria-expanded", "false");
@@ -46,8 +49,8 @@
       config.languages.forEach(function (lang) {
         if (!lang.live && current !== lang.code) return;   // đang đứng ở trang ấy thì vẫn hiện
         var from = entry(lang), app = window.dwSetLang;   // trang chủ đổi chữ tại chỗ, trang tĩnh đi theo liên kết
-        // Trang chưa có bản tiếng Hoa (DhammaSadda): chọn tiếng Hoa thì tạm mở bản tiếng Anh, vẫn nhớ tiếng Hoa
-        var spare = !from && !app && /^zh-/.test(lang.code) && entry(config.languages[1]);
+        // Trang chưa có bản của ngôn ngữ ấy (DhammaSadda): tạm mở bản tiếng Anh, vẫn nhớ lựa chọn
+        var spare = !from && !app && isExtra(lang.code) && entry(config.languages[1]);
         if (!from && !app && !spare) return;
         var href = (from || spare) && (from || spare).getAttribute("href"), on = current === lang.code;
         var item = el(href ? "a" : "button", "lang-item");
@@ -56,6 +59,7 @@
         var badge = el("span", "lang-badge", lang.badge); badge.setAttribute("aria-hidden", "true");
         var name = el("span", null, lang.name); name.lang = lang.hreflang;
         item.appendChild(badge); item.appendChild(name);
+        if (lang.beta) item.appendChild(el("span", "lang-beta", "Beta"));   // máy dịch, chưa có người bản ngữ rà
         item.addEventListener("click", function () {
           remember(lang.code);
           if (!href) { close(); if (app) app(lang.code); btn.focus(); }
