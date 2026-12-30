@@ -192,7 +192,6 @@
   "Fixed by machine": "机器修正",
   "Approved": "已核准",
   "Total": "合计",
-  "Encoding (Ð in place of Đ)": "编码（Ð 代替 Đ）",
   "Pāli diacritics": "巴利文变音符号",
   "Typing and spelling": "误打、拼写",
   "Capitals and punctuation": "大小写、标点",
@@ -212,9 +211,10 @@
   "Loading the list…": "正在加载清单…",
   "The list could not be loaded. Please close and reopen this section.": "清单暂时无法加载。请关闭此项后再打开。",
   "No approved corrections in this collection yet.": "本部类尚无已核准的修正。",
-  "One line for each pair of words, with the number of places and a link to the first one. Encoding errors (Ð in place of Đ) are only counted, not listed.": "每一组字词一行，附出现次数与第一处的链接。编码错误（Ð 代替 Đ）只计总数，不逐一列出。",
   "Report of corrections made to the texts": "经文修正报告",
-  "approved correction": "已核准的修正"
+  "approved correction": "已核准的修正",
+  "Encoding errors": "编码错误",
+  "One line for each pair of words, with the number of places and a link to the first one. Encoding errors are only counted, not listed.": "每一组字词一行，附出现次数与第一处的链接。编码错误只计总数，不逐一列出。"
  },
  "patterns": [
   [

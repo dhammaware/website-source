@@ -21,7 +21,7 @@ from apply_text_corrections import GROUPS, ROW, TYPES, LedgerError, flatten, gro
 GROUP_NAMES = {"dn": ("Trường Bộ", "Long Discourses"), "mn": ("Trung Bộ", "Middle-length Discourses"), "sn": ("Tương Ưng Bộ", "Connected Discourses"),
                "an": ("Tăng Chi Bộ", "Numerical Discourses"), "kn": ("Tiểu Bộ", "Minor Collection")}
 # Hai loại đầu do máy sửa, sáu loại sau là chỗ đã duyệt
-TYPE_NAMES = {"encoding": ("Bảng mã (Ð thay cho Đ)", "Encoding (Ð in place of Đ)"), "diacritics": ("Dấu chữ Pāli", "Pāli diacritics"),
+TYPE_NAMES = {"encoding": ("Lỗi bảng mã", "Encoding errors"), "diacritics": ("Dấu chữ Pāli", "Pāli diacritics"),
               "typo": ("Gõ nhầm, chính tả", "Typing and spelling"), "punctuation": ("Viết hoa, dấu câu", "Capitals and punctuation"),
               "omission": ("Sót, thừa chữ", "Missing or extra words"), "name": ("Tên riêng", "Proper names"),
               "meaning": ("Nghĩa lệch bản Pāli", "Meaning differs from the Pāli"), "consistency": ("Chưa nhất quán", "Inconsistent wording")}

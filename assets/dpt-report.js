@@ -54,8 +54,8 @@
     box.textContent = "";
     var tabs = el("div", "rp-tabs"), note = el("div"), out = el("div"), views = [
       [["Đã duyệt", "Approved"], data.approved, approvedRow, data.approved.length ? null : ["Bộ này chưa có chỗ nào được duyệt.", "No approved corrections in this collection yet."]],
-      [["Máy sửa", "Fixed by machine"], data.machine, machineRow, ["Mỗi cặp chữ một dòng, kèm số chỗ và liên kết tới chỗ đầu tiên. Lỗi bảng mã (Ð thay cho Đ) chỉ đếm tổng, không liệt kê.",
-        "One line for each pair of words, with the number of places and a link to the first one. Encoding errors (Ð in place of Đ) are only counted, not listed."]]];
+      [["Máy sửa", "Fixed by machine"], data.machine, machineRow, ["Mỗi cặp chữ một dòng, kèm số chỗ và liên kết tới chỗ đầu tiên. Lỗi bảng mã chỉ đếm tổng, không liệt kê.",
+        "One line for each pair of words, with the number of places and a link to the first one. Encoding errors are only counted, not listed."]]];
     views.forEach(function (v, i) {
       var b = bi("button", null, v[0]); b.type = "button";
       b.addEventListener("click", function () {
