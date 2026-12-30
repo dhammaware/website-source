@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Hộp tìm kiếm toàn website (Sư giao 06/12/2026). Màu theo biến của giao diện 2.0, có dự phòng khi trang chưa có biến. */
 html.dws-lock{overflow:hidden}
 .dws{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:flex-start;padding:8vh 12px 12px}

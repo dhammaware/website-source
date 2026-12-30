@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Ghi dpt/segments.json: danh sách mã câu Pāli (span.sg[data-id]) của từng bài trong kho kinh.
 Đọc từ chính các trang /dpt/<bài>/index.html đã dựng (cùng cách với build_dpt_stats.py), không đọc nguồn ngoài.
 Dùng để kiểm liên kết từ mục từ DhammaSadda sang câu kinh mà không phải quét lại cả kho (xem tools/sadda_link_report.py).

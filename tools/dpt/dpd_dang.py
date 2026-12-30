@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — dựng bảng "dạng biến cách → từ gốc (lemma)" từ Digital Pāḷi Dictionary (DPD, Bodhirasa Bhikkhu, CC BY-NC-SA 4.0).
 # Bảng chỉ dùng trong lúc máy ghép đoạn chạy, giữ NGOÀI kho (giấy phép SA không trộn được với PolyForm/CC BY-ND của kho);
 # kho chỉ chứa mã này và kết quả ghép. Ghi công DPD ở trang nguồn. Không dùng AI.

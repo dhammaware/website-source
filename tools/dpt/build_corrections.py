@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Dựng dpt/corrections/<bài>.json và dpt/corrections/index.json từ các đính chính đã chấp nhận.
 
 Đọc data/dpt/dinh-chinh/<bài>.json (do tools/dpt_pull_corrections.py kéo về mỗi đêm). Mỗi hàng của một bài lấy quyết định

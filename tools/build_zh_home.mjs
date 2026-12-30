@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Dựng /zh-hant/ và /zh-hans/ (trang chủ tiếng Hoa) từ index.html: cùng khung, app.js đọc data-lang và nạp tệp chữ.
 // Ngôn ngữ chưa mở (live: false trong assets/i18n/languages.json) thì trang mang noindex. Chạy: node tools/build_zh_home.mjs [--check]

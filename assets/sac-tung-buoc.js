@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Hướng dẫn từng bước: Windows 11 chặn bộ cài DhammaKey (Sư duyệt mẫu 06/12/2026).
    Hình vẽ minh hoạ bằng SVG theo Windows 11 bản tiếng Anh, không phải ảnh chụp; khi có ảnh thật thì thay phần "img".
    Chữ trong hình để nguyên tiếng Anh (như màn hình Windows); chữ hướng dẫn có hai bản vi, en. */

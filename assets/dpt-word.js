@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · khoá câu cột 3: quy tắc thuần dùng CHUNG cho trang tình nguyện viên và Worker (workers/dpt-api).
    Không gọi mạng, không đụng DOM, không dùng AI. */
 (function (root) {

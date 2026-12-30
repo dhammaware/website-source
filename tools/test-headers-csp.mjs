@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm _headers: mọi khối "trang phụ" trả về đúng CSP chặt của /*, khối /dpt/* chỉ thêm Google + Turnstile, số quy tắc dưới trần 100 của Cloudflare Pages.
 // Chạy: node tools/test-headers-csp.mjs

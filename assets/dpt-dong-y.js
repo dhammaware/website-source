@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Khung nhận lời mời: gợi ý chọn tên, ô đồng ý kèm bản tóm tắt Điều khoản và Chính sách, nhắc đúng bước còn thiếu
 // (Sư duyệt mẫu 05/12/2026). Phần kiểm email dùng cả cho ô email ở cửa vào (13/12/2026).

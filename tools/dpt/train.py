@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — học từ vựng song ngữ Pāli ↔ Việt (IBM Model 1, hai chiều) cho từng người dịch. Không dùng AI.
 # Mỗi người dịch có cách dùng chữ riêng (HT Minh Châu: "Tỷ-kheo"; Tỳ khưu Indacanda: "tỳ khưu"), nên học riêng:
 #   lượt 1: các khối giữa hai mốc và các bài ngắn (học chung mọi người dịch, để phía Pāli đủ chữ);

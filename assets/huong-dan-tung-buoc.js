@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Hướng dẫn từng bước làm nổi (Sư duyệt mẫu 05/12/2026): mỗi lúc một chỗ sáng, phần còn lại chìm.
    Đổi giao diện "Việc cần làm" thì chạy tools/shoot-dpt-guide.mjs rồi chép toạ độ boxes nó in ra (đơn vị theo bề ngang w).
    Hai bản: điện thoại (gốc) và máy tính (dk); tự chọn theo bề ngang màn hình, đổi được. */

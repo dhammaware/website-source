@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Dựng bảng THỰC THỂ (nhân danh, địa danh, bộ tộc, thiên giới) từ chính các trang kinh DhammaPāṭha.
 
   python3 tools/dpt/thuc_the.py <kho website> [--md <tệp .md để Sư duyệt>]

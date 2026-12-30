@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    Khung "Góp sức rà soát" gửi thẳng trên trang (Sư duyệt mẫu 04/12/2026, 06:43), dùng ở /dpt/invitation/.
    Nút là liên kết mailto (còn dùng được khi tắt JavaScript); bấm thì mở khung ngay trong hộp
    chứa nó (phần tử có [data-lien-he-box]), không bật ứng dụng thư. Máy chủ: POST /api/dpt/lien-he.

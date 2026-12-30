@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaSadda Đợt 3 (S3a): bộ chuyển âm Pāli xác định (không AI, không mạng).
    Từ chữ Pāli La-tinh có dấu, tách âm tiết, đánh dấu nặng/nhẹ (garu/lahu), vị trí nhấn, IPA và
    bản nháp gợi ý đọc tiếng Việt. Cùng một chữ luôn cho cùng một kết quả.

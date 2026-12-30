@@ -1,5 +1,5 @@
 /*
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 */
 // Trang tiếng Hoa của DhammaKey: thẻ tải dựng từ config.js (cùng nguồn với trang Tải về), chữ đưa vào bằng textContent.

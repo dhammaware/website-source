@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — đọc dữ liệu nguồn theo mã bài (uid) của SuttaCentral, cho mọi bộ Kinh tạng: DN, MN, SN, AN, KN.
 # Dữ liệu do dpt_fetch.py lấy về thư mục DPT_SRC (mặc định /home/claude/dpt/src), giữ đúng cách xếp thư mục của nguồn:
 #   DPT_SRC/bilara-data/{root,reference,html}/pli/ms/...   Pāli chia segment (SuttaCentral bilara-data)

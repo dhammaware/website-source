@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Liên kết giữ danh sách (#list=...): đọc rồi gỡ khỏi thanh địa chỉ ngay khi trang bắt đầu chạy, để phần này không nằm lại
    trong lịch sử hay địa chỉ trang. Chỉ ở hai trang chỉ mục; assets/sadda-backup.js lấy giá trị ở window.dwListLink. */
 (function () {

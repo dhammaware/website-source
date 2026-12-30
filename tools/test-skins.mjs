@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+// DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 // Kiểm bộ nền (Sư duyệt 23/12/2026): hai bảng chọn (app.js, assets/skin.js) cùng danh sách, cùng thứ tự, cùng màu mẫu, cùng tên Việt, Anh và cùng lời (i);
 // mỗi nền có khối màu ở site.css, dpt.css, sadda.css; chữ đạt tương phản ≥ 4,5:1; rồi thử bảng chọn trên trình duyệt (cần playwright, thiếu thì bỏ qua phần ấy).
 // Chạy: node tools/test-skins.mjs   SHOTS=<thư mục> lưu ảnh.

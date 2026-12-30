@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Nút "Có giúp ích không?" ở cuối bài kinh và mục từ, dùng chung cho mọi trang tĩnh (skin.js nạp hộ).
    Gửi đúng hai thứ (đường dẫn trang, có/không) tới /api/dpt/helpful; máy chủ chỉ cộng số đếm theo trang và ngày.
    Không cookie, không định danh ai. Thống kê lượt đọc do Cloudflare Web Analytics làm (bật ở Dashboard, không cần mã ở đây).

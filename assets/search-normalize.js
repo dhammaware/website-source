@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    Chuẩn hoá chữ để tìm không dấu (DhammaSadda 1.0, bước S1d). Một khoá tìm là chữ thường, bỏ mọi dấu (Pāli và tiếng Việt),
    ṃ và ṁ về m, đ về d, khoảng trắng gộp thành một dấu cách. Ví dụ: "Saṅkhāra" -> "sankhara", "Đức Phật" -> "duc phat".
    Bản Python tương ứng: tools/search_normalize.py. Cả hai phải cho đúng các ca trong data/search-normalize-cases.json.

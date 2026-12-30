@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Áp giao diện (màu nền) người xem đã chọn ở trang chủ (khoá dw-skin trong localStorage).
    Đặt đầu <head>, chạy đồng bộ để trang không nháy màu. Tự động = theo hệ thống (không đặt gì). */
 (function () {
@@ -41,7 +41,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261229a";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230a";
     document.head.appendChild(s);
   } catch (e) {}
 })();

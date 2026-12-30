@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 """Sinh trang tĩnh cho mục từ DhammaSadda: /sadda/<id>/ và /en/sadda/<id>/ (Khung kỹ thuật Web 1.4).
 Dùng:  python3 tools/build_sadda.py <thư mục dữ liệu> [--draft] [--today YYYY-MM-DD]
  - Chỉ mục đã duyệt và có ngày đăng (publish_date, mặc định = approved_date) tới hạn (<= hôm nay, giờ Việt Nam) mới được sinh.
@@ -22,7 +22,7 @@ L = {
   "form":"Ngữ pháp","tn_nav":"Sáu phần của mục từ","tn1":"Chữ và từ loại","tn2":"Phát âm","tn3":"Cấu tạo","tn4":"Nghĩa","tn5":"Câu kinh","tn6":"Liên quan","h_t1":"Chữ Pāli và từ loại","h_t2":"Phát âm","h_t3":"Cấu tạo","h_t4":"Nét nghĩa","h_t6":"Từ đồng căn và từ liên quan","tip_t2":"Phiên âm IPA, gợi ý đọc theo chuẩn Pāli Sri Lanka và âm tiết. Không có gì được gửi đi khi xem.","tip_t5":"Câu kinh và chú giải có ghi nguồn. Liên kết sang DhammaPāṭha chỉ hiện khi tìm đúng câu; chưa chắc thì chỉ ghi chú, không nối đoán.","gcase":"Cách (Kaccāyana)","gfunc":"Chức năng","gsg":"Số ít","gpl":"Số nhiều","tip_gpat":"Những cách nào dùng chung một dạng chữ trong nhóm danh từ này, để khi đọc câu kinh không nhầm cách. Đối chiếu từ chính các bảng biến cách của mục từ (nguồn DPD).","fparts_h":"Các phần của chữ","fcomp":"Loại từ ghép","tip_fparts":"Chữ Pāli thường được ghép từ các phần: căn từ là gốc mang nghĩa chính, tiền tố đứng trước căn từ, hậu tố đứng sau để tạo loại từ, và từ ghép là hai chữ hay nhiều chữ nối lại. Bảng này tách chuỗi cấu tạo của DPD thành từng phần cho dễ đọc.","gx_to":"Tới câu kinh số","gx_note":"Dạng được tô sáng có mặt trong câu kinh minh hoạ; số nhỏ bên cạnh nối tới câu ấy.","tip_gx":"Chỉ là chữ có mặt trong câu. Một dạng dùng chung cho nhiều cách thì chưa nói được câu ấy đang dùng ở cách nào; xin xem ghi chú dưới câu kinh.","tip_gtab":"Mỗi hàng là một cách. Cột Chức năng nói cách ấy thường dùng để làm gì trong câu; bảng gồm bảy cách chính và Hô cách (ālapana). Tên cách theo Kaccāyana.","gnote":"Có chỗ hình thái trùng nhau giữa các cách. Mỗi cách vẫn giữ một dòng riêng, vì chức năng khác nhau.","gsrc":"Bảng biến cách, cấu tạo: DPD (CC BY-NC-SA 4.0). Tên các cách, câu sūtra và lời giải chức năng: Kaccāyana-vyākaraṇa, Kārakakappa; số sūtra (bản VRI/CST4, tipitaka.org) chỉ hiện khi mục có dữ liệu.","gk":"sūtra","rel":"Từ liên quan","ex":"Câu kinh","t1":"Chánh tạng","t2":"Chú giải","hintnote":"Nhấn âm đầu theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","hintnote_at":"Nhấn ở âm “{s}” theo quy tắc nhấn của từ Pāli; khi tụng, chỗ nhấn có thể khác tùy truyền thống.","exnote":"","tip_ai":"Bản dịch Việt: bản nháp của AI, chờ người biên tập.","tip_mc":"Bản dịch Việt: Hòa thượng Thích Minh Châu (qua SuttaCentral).","contact":"Mọi đóng góp, chỉ dẫn xin gửi email về <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","excredit":"Bản Pāli: Tam Tạng Pāḷi theo bản Chaṭṭha Saṅgāyana (VRI), nguồn tipitaka.org (kho VipassanaTech/tipitaka-xml, Vipassana Research Institute); điều kiện của nguồn: dùng miễn phí, phi thương mại, có ghi nguồn VRI. Bản Anh của Bhikkhu Sujato (nếu có): CC0.","other":"Bản tiếng Anh","dptlink":"Đọc câu này trong bài kinh (DhammaPāṭha)","title":"{w} · nghĩa và câu kinh · DhammaSadda","title0":"{w} · nghĩa · DhammaSadda",
   "draft":"<b>Nháp chờ Tổng Biên tập duyệt.</b> Trang này chưa công khai: chưa đối chiếu PTS, chưa đối chiếu bốn từ điển Pāli–Việt; bản dịch Việt của câu kinh, cách đọc và IPA do AI viết, cần kiểm.",
   "credit_dpd":"Nghĩa gốc: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. Mục từ này phát hành theo CC BY-NC-SA 4.0.",
-  "copy":"Copyright © 2026 Ujudhammo.","legal":"Bảo mật & Bản quyền",
+  "copy":"© 2026 Devamanussānaṃ","legal":"Bảo mật & Bản quyền",
   "sl_title":"Danh sách từ đã lưu","sl_tip_label":"Giải thích",
   "sl_tip_list":"Các từ đã lưu, giữ trong trình duyệt này. Có thể lọc theo trạng thái, theo chủ đề, và ôn lại bằng thẻ lật.",
   "sl_empty":"Chưa có từ nào được lưu. Ở trang của mỗi từ có nút “Lưu từ này”; từ đã lưu sẽ hiện ở đây.",
@@ -63,7 +63,7 @@ L = {
   "form":"Grammar","tn_nav":"The six parts of the entry","tn1":"Word","tn2":"Sound","tn3":"Formation","tn4":"Meanings","tn5":"Passages","tn6":"Related","h_t1":"Pāli word and part of speech","h_t2":"Pronunciation","h_t3":"Formation","h_t4":"Meanings","h_t6":"Cognates and related words","tip_t2":"IPA, a reading hint following Sri Lankan Pāli, and the syllables. Nothing is sent anywhere while you read.","tip_t5":"Passages from the canon and commentary with sources. The DhammaPāṭha link appears only when the exact passage is found; otherwise only a note is shown.","gcase":"Case (Kaccāyana)","gfunc":"Function","gsg":"Singular","gpl":"Plural","tip_gpat":"Which cases share one written form in this group of nouns, so you do not confuse the case when reading a passage. Compiled from the entry's own declension tables (source: DPD).","fparts_h":"Parts of the word","fcomp":"Compound type","tip_fparts":"A Pāli word is often built from parts: the root carries the core meaning, a prefix stands before the root, a suffix stands after it to form a type of word, and a compound joins two or more words. This list splits the DPD construction string into its parts for easier reading.","gx_to":"Go to passage number","gx_note":"A highlighted form occurs in an illustrative passage; the small number beside it links to that passage.","tip_gx":"This only shows that the word occurs in the passage. A form shared by several cases does not tell which case the passage uses; please see the note under the passage.","tip_gtab":"Each row is one case. The Function column says what that case is usually used for in a sentence; the table has the seven main cases and the vocative (ālapana). Case names follow Kaccāyana.","gnote":"In places the forms of different cases coincide. Each case still keeps its own row, because its function differs.","gsrc":"Declension tables and formation: DPD (CC BY-NC-SA 4.0). Case names, sūtra text and function lines: Kaccāyana-vyākaraṇa, Kārakakappa; sūtra numbers (VRI/CST4 edition, tipitaka.org) appear only where an entry has them.","gk":"sūtra","rel":"Related words","ex":"Passages","t1":"Canon","t2":"Commentary","hintnote":"Stress on the first syllable follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","hintnote_at":"Stress on the syllable “{s}” follows the Pāli word-stress rule; in chanting the emphasis may differ by tradition.","exnote":"","contact":"Contributions and corrections are welcome by email: <a href=\"mailto:feedback@dhammaware.org\">feedback@dhammaware.org</a>.","en_sujato":"Translation: Bhikkhu Sujato, via SuttaCentral (bilara-data), public domain (CC0).","en_ai":"English wording: AI draft awaiting an editor (no published English translation of this commentary line was found).","excredit":"Pāli text: Tipiṭaka, Chaṭṭha Saṅgāyana edition (VRI), source tipitaka.org (repository VipassanaTech/tipitaka-xml, Vipassana Research Institute); terms of the source: free for non-commercial use with attribution to VRI. English by Bhikkhu Sujato (where given): CC0.","other":"Bản tiếng Việt","dptlink":"Read this passage in the sutta (DhammaPāṭha, Vietnamese)","title":"{w} · meaning and passages · DhammaSadda","title0":"{w} · meaning · DhammaSadda",
   "draft":"<b>Draft awaiting the Editor-in-Chief's approval.</b> Not public yet: not checked against PTS or the four Pāli–Vietnamese dictionaries; the Vietnamese rendering of the passages, the reading hint and the IPA are AI-written and need checking.",
   "credit_dpd":"Source of meaning: Digital Pāḷi Dictionary (DPD), CC BY-NC-SA 4.0. This entry is released under CC BY-NC-SA 4.0.",
-  "copy":"Copyright © 2026 Ujudhammo.","legal":"Privacy & Copyright",
+  "copy":"© 2026 Devamanussānaṃ","legal":"Privacy & Copyright",
   "sl_title":"Saved words","sl_tip_label":"Explanation",
   "sl_tip_list":"The words you have saved, kept in this browser. You can filter by status and by topic, and review them with flip cards.",
   "sl_empty":"No words saved yet. Each entry page has a “Save this word” button; saved words appear here.",
@@ -562,7 +562,7 @@ def page(e, lang, draft):
     banner = f'<p class="draft">{t["draft"]}</p>' if (draft and not approved) else ''
     return f'''<!DOCTYPE html>
 <!--
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  Trang do tools/build_sadda.py sinh từ dữ liệu mục từ; không sửa tay. Nội dung mục từ này: CC BY-NC-SA 4.0 (nghĩa gốc DPD).
 -->
@@ -585,7 +585,7 @@ def page(e, lang, draft):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261227a"></script>
+<script src="/assets/skin.js?v=20261230a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261226a">
 <script src="/assets/sadda.js?v=20261216b"></script>
 <script src="/assets/sadda-saved.js?v=20261215b" defer></script>
@@ -634,7 +634,7 @@ def index_page(entries, lang, wod=None, topics=None):
         {"@type":"ListItem","position":2,"name":t["home"],"item":canon}]}]}
     return f'''<!DOCTYPE html>
 <!--
- SPDX-FileCopyrightText: 2026 Ujudhammo
+ SPDX-FileCopyrightText: 2026 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  Trang do tools/build_sadda.py sinh; không sửa tay.
 -->
@@ -659,7 +659,7 @@ def index_page(entries, lang, wod=None, topics=None):
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<script src="/assets/skin.js?v=20261227a"></script>
+<script src="/assets/skin.js?v=20261230a"></script>
 <link rel="stylesheet" href="/assets/sadda.css?v=20261226a">
 <link rel="stylesheet" href="/assets/sadda-search.css?v=20261226a">
 <link rel="stylesheet" href="/assets/sadda-index.css?v=20261228a">

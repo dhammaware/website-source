@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE. */
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE. */
 /* Khu "Các từ đã đăng" ở /sadda/ và /en/sadda/ (mẫu 1.1, 25/12/2026; thẻ hai tầng, 28/12/2026):
    thẻ nhóm lớn, khay cụm con, hàng chữ cái, lưới thẻ từ. Lọc bằng nút chọn (radio) và CSS, không cần JavaScript.
    Viết sẵn cho tối đa 8 nhóm (.wg1 đến .wg8) và 60 cụm (.wf1 đến .wf60); muốn thêm thì viết thêm dòng ở đây

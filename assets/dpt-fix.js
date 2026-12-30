@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · lõi sửa chữ dùng chung (B3, Sư chốt 17/12/2026) cho trang tình nguyện viên (dpt-tnv.js) và trang kinh (dpt.js).
    Chỉ là các mảnh dựng sẵn và quy tắc thuần; KHÔNG gọi mạng, không dùng localStorage, không dùng AI. Chữ vào trang bằng textContent.
    Đã dùng ở dpt-tnv.js: ownWord, doubtButton (giữ nguyên DOM và hành vi cũ). Chưa nơi nào gọi: highlight, excerptInto, noteBox,

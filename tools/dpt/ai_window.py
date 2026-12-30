@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — thử cho AI ghép lại câu Việt với đoạn Pāli trên CỬA SỔ ba hàng (trước, này, sau),
 # để sửa lỗi "câu thuộc hàng bên cạnh" (nguyên nhân hàng đầu theo phân tích 07/12/2026). Chỉ đọc: không sửa trang.
 # Dùng: python3 tools/dpt/ai_window.py <kho website> [số hàng]   (biến: DIAG_SKIP, DIAG_MODEL, DPT_AI_MAX_USD)

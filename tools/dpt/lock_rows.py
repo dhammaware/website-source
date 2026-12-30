@@ -1,6 +1,6 @@
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+# DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 # DhammaPāṭha — khoá hàng đã xong (Sư duyệt 08/12/2026: "không cho tách đoạn lại làm xáo trộn kết quả đã có").
 # Hàng đã có đính chính được chấp nhận thì ghi mã băm của chữ Pāli và chữ Việt gốc (chữ máy sửa đã trả về data-o)
 # vào data/dpt/khoa-hang.json. Khi dựng lại trang, --check báo lỗi nếu hàng khoá đổi ranh giới hay đổi chữ gốc,

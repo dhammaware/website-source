@@ -1,6 +1,6 @@
-/* SPDX-FileCopyrightText: 2026 Ujudhammo
+/* SPDX-FileCopyrightText: 2026 Devamanussānaṃ
    SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-   DhammaWare website - Copyright (C) 2026 Ujudhammo. See LICENSE.
+   DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
    DhammaPāṭha · góp bổ sung từ điển tên riêng ngay trên khung việc, và màn kiểm duyệt
    (Tổng Biên tập duyệt mẫu 04/12/2026, 07:58). Máy chủ: workers/dpt-api/src/tu-dien.js.
    Dùng chung máy gọi, người đăng nhập, hàng đang làm của assets/dpt-tnv.js (window.dptTnv).
