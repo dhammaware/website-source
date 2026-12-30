@@ -13,7 +13,7 @@
     en: { tag: "Small, simple apps for people learning Pāli and its texts.", about: "About", faq: "FAQ", feedback: "Feedback", legal: "Privacy & Copyright", download: "Download", nav: "Footer" }
   };
   var COPY = "© 2026 Devamanussānaṃ";
-  var EXTRA = /^(zh-hant|zh-hans|th)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
+  var EXTRA = /^(zh-hant|zh-hans|th|si|my|km|lo)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
   /* auto-lang:begin */
   // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
   function autoLang(){
