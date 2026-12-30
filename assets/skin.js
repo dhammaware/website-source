@@ -49,7 +49,7 @@
 (function () {
   try {
     if (location.pathname === "/") return;
-    var EXTRA = /^(zh-hant|zh-hans|th)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
+    var EXTRA = /^(zh-hant|zh-hans|th|si|my|km|lo)$/;   // extra-langs: khớp assets/i18n/languages.json (ngoài vi, en)
     var page = document.documentElement.lang || "";
     // Đang đọc trang ngôn ngữ khác thì ghi nhớ, để sang DhammaPāṭha, DhammaSadda vẫn giữ lựa chọn ấy
     if (EXTRA.test(page.toLowerCase())) localStorage.setItem("dw-lang", page.toLowerCase());
