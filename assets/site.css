@@ -711,3 +711,5 @@ html:lang(zh-Hant) body,html:lang(zh-Hant)[data-font="serif"] body{font-family:"
 html:lang(zh-Hans) body,html:lang(zh-Hans)[data-font="serif"] body{font-family:"Source Serif 4",Georgia,"PingFang SC","Microsoft YaHei","Noto Serif CJK SC","Noto Sans CJK SC",serif}
 html:lang(zh-Hant)[data-font="sans"] body,html:lang(zh-Hant)[data-font="system"] body{font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
 html:lang(zh-Hans)[data-font="sans"] body,html:lang(zh-Hans)[data-font="system"] body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+/* Dòng báo trang ngôn ngữ Beta (tools/build_zh_home.mjs) */
+.beta-note{margin:0;padding:8px 16px;text-align:center;font:400 .82rem/1.5 var(--font);color:var(--muted);border-bottom:1px solid var(--line)}

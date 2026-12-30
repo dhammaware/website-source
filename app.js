@@ -986,7 +986,9 @@ document.getElementById("skip")?.addEventListener("click", e => { e.preventDefau
 applySkin();
 
 /* ============ NGÔN NGỮ ============ */
-const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans"};
+const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans", "th": "th"};
+// Ngôn ngữ đã có đủ trang tĩnh (Giới thiệu, Hỏi đáp, Sampajañña, Khởi nguyên); tiếng Beta khác mới có trang chủ, còn lại mở bản tiếng Anh
+const hasPages = l => /^zh-/.test(l);
 const PAGE_LANG = document.documentElement.dataset.lang || "";   // trang /zh-hant/, /zh-hans/
 /* auto-lang:begin */
 // Chưa tự chọn ngôn ngữ thì theo trình duyệt; ngôn ngữ chưa có trên trang thì tiếng Anh
@@ -1311,7 +1313,7 @@ function softCards(){
         <p>${esc(p.sjD)}</p>
         <div id="sj-rec">${recWrap(sjRecHtml())}</div>
         ${swRows(sjRows)}${swSha(sjRows, "sha-sampajanna")}
-        <p class="plink"><a href="${EXTRA_LANGS[lang] ? `/${lang}/sampajanna/` : lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
+        <p class="plink"><a href="${hasPages(lang) ? `/${lang}/sampajanna/` : lang === "en" ? "/en/sampajanna/" : "/sampajanna/"}">${esc(p.sjPage)}</a> · <a href="#install-guide">${esc(t.instT)}</a></p>
       </article>` : ""}`;
 }
 function vSoftware(){
@@ -1937,7 +1939,7 @@ const ROUTE_OF = {home:"", apps:"apps", download:"software", about:"about", faq:
 // Chỉ Hỏi đáp và Giới thiệu có trang riêng; mục khác (Trang chủ, Tải về) ở ngay trang chủ, mọi ngôn ngữ
 const PAGE_OF = k => {
   const page = {faq: lang!=="vi" ? "/en/faq/" : "/faq/", about: lang!=="vi" ? "/en/about/" : "/about/"}[k];
-  return page && EXTRA_LANGS[lang] ? `/${lang}/${k}/` : page;
+  return page && hasPages(lang) ? `/${lang}/${k}/` : page;
 };
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
@@ -1967,7 +1969,7 @@ function render(keepScroll){
   if(h === "dhammasadda"){ location.replace(lang !== "vi" ? "/en/sadda/" : "/sadda/"); return; }
   if(h === "about"){ location.replace(PAGE_OF("about")); return; }
   // Trang giới thiệu cũ của DhammaPāṭha chuyển sang câu chuyện khởi nguyên (Sư duyệt 13/12/2026); địa chỉ cũ vẫn mở được.
-  if(h === "dhammapatha-about"){ location.replace(`${EXTRA_LANGS[lang] ? "/" + lang : lang === "en" ? "/en" : ""}/dpt/origins/`); return; }
+  if(h === "dhammapatha-about"){ location.replace(`${hasPages(lang) ? "/" + lang : lang !== "vi" ? "/en" : ""}/dpt/origins/`); return; }
   // Hỏi đáp chỉ còn là trang tĩnh (tools/build_dw_pages.mjs); #faq (và #hoi-dap cũ) chuyển sang trang ấy.
   if(h === "faq"){ location.replace(PAGE_OF("faq")); return; }
   if(!(h in VIEWS)) h = "";
