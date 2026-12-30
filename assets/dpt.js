@@ -619,7 +619,7 @@
     if (window.dptZh) return window.dptZh(code);
     if (!/^zh-/.test(code)) return;
     if (document.querySelector('script[data-dpt-zh]')) return;
-    var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261229a"; sc.setAttribute("data-dpt-zh", "");
+    var sc = document.createElement("script"); sc.src = "/assets/dpt-zh.js?v=20261230h"; sc.setAttribute("data-dpt-zh", "");
     sc.onload = function () { window.dptZh(chosen); }; document.head.appendChild(sc);
   }
   zh(chosen);

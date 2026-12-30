@@ -30,7 +30,7 @@ def main():
         return value
 
     stale = []
-    for name in ('', 'dpt-'):   # chữ của website và chữ giao diện DhammaPāṭha
+    for name in ('', 'dpt-', 'sadda-'):   # chữ của website, giao diện DhammaPāṭha và DhammaSadda
         with open(os.path.join(I18N, name + 'zh-hant.json'), encoding='utf-8') as f:
             data = json.load(f)
         patterns = data.pop('patterns', None) if name else None
