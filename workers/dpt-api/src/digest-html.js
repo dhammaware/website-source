@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Thư "DhammaPāṭha: tóm tắt tuần": bản HTML và bản chữ thường dựng từ CÙNG một dữ liệu (digestView).
 // Mở thư là nắm tình hình (Sư dặn 28/12/2026): tiêu đề thư nêu việc đang chờ,

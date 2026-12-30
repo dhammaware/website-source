@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- Cuốn chiếu (Sư duyệt 08/12/2026): hàng dễ phát trước (cột ease, càng cao càng dễ) và ghi mọi nghi ngờ ngay tại hàng.
 -- Bảng doubts: không email, không IP; chỉ mã người rà để Quản trị biết ai ghi.

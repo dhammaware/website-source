@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Xác thực tại chỗ (B2): mã 6 số, Google một chạm, nhận đúng hàng. Chạy trên D1 cục bộ thật (miniflare), không mạng.
 import { test, before, after } from 'node:test';

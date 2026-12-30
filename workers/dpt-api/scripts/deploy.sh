@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# SPDX-FileCopyrightText: 2026 Ujudhammo
+# SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Lệnh triển khai (Cloudflare Workers Builds chạy "npm run deploy" mỗi khi main đổi):
 #  1. áp lược đồ D1 mới (nếu có); 2. đưa Worker lên; 3. nạp hàng việc từ các trang /dpt/ hiện có.

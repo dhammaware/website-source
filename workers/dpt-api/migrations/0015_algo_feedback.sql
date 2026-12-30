@@ -1,4 +1,4 @@
--- SPDX-FileCopyrightText: 2026 Ujudhammo
+-- SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 -- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- "Góp ý cho máy" (Sư duyệt mẫu 08/12/2026): người góp sức ghi vài dòng về chỗ máy rà chữ chưa đúng, kèm hàng và chữ đang xem,
 -- để cải tiến thuật toán DhammaPāṭha sau này. KHÔNG email, KHÔNG IP, KHÔNG mã người dùng; chỉ Quản trị đọc; tự xoá sau 365 ngày.

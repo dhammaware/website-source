@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Nạp hàng việc (tools/dpt_tasks.py) vào D1 cục bộ, đếm rows_written đúng như D1 tính (bảng và chỉ mục).
 // Mỗi lần đẩy main là một lần nạp: nạp lại không đổi gì phải ghi 0 dòng.

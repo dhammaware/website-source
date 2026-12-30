@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Tên miền của email có nhận thư được không (Sư dặn 05/12/2026). Chỉ nhận và hỏi TÊN MIỀN, không nhận cả địa chỉ email.
 // Không biết được hộp thư có thật hay không. Hỏi không được thì coi như nhận được (không chặn oan).

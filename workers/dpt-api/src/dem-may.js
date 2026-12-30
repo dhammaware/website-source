@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Đếm máy dùng DhammaKey theo loại máy, không biết là ai (Tổng Biên tập quyết 03/12/2026).
 // 1. Ứng dụng đọc https://dhammaware.org/update/latest.json, nhãn User-Agent dạng

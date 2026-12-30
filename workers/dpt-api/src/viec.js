@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ujudhammo
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // DhammaPāṭha — "Việc đã làm": người góp sức xem lại từng câu mình đã chỉnh và báo cáo riêng của chính mình
 // (Tổng Biên tập giao 08/12/2026). Chỉ đọc; chỉ trả việc của người đang đăng nhập, không email, không tên người kiểm.
