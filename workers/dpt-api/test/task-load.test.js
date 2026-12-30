@@ -63,6 +63,15 @@ test('một bài đổi (thêm việc ở bài đầu) chỉ ghi hàng của bà
   assert.equal(await load(), 0);
 });
 
+test('trang kinh đổi chữ Việt thì hàng chưa ai nhận theo chữ mới', async () => {
+  const q = "SELECT vi FROM tasks WHERE sutta = 'mn1' AND row_no = 1";
+  const current = (await db.prepare(q).first()).vi;
+  await db.prepare("UPDATE tasks SET vi = 'chữ cũ' WHERE sutta = 'mn1' AND row_no = 1").run();
+  assert.ok((await load()) > 0);
+  assert.equal((await db.prepare(q).first()).vi, current);
+  assert.equal(await load(), 0);
+});
+
 test('hàng đang có người giữ không bị sửa', async () => {
   await db.prepare("UPDATE tasks SET status = 'claimed' WHERE sutta = 'dn2' AND row_no = 1").run();
   page('dn2', [2, 0, 1, 1]);

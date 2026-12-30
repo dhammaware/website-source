@@ -39,7 +39,9 @@ SPELL_FIXED = ("chinh_ta", 350, "Máy đã sửa chữ ở hàng này (chữ tô
 ROW = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>\s*<p class="para" lang="vi">(.*?)</p>\s*<p class="para"><span class="ph">([^<]*)</span></p>', re.S)
 
 # Cột máy được phép sửa ở hàng còn open. Chỉ sửa khi có cột khác thật (IS NOT so được cả NULL).
-REFRESH = ("kind", "priority", "ease", "machine_note")
+# vi: trang kinh đổi chữ (đính chính đã duyệt, máy rà lại) thì hàng chưa ai nhận phải theo chữ mới; không thì máy chủ
+# vẫn so đề xuất với chữ cũ.
+REFRESH = ("kind", "priority", "ease", "vi", "machine_note")
 UPDATE_IF_CHANGED = ("UPDATE SET " + ", ".join(f"{c} = excluded.{c}" for c in REFRESH) + " WHERE tasks.status = 'open' AND ("
                      + " OR ".join(f"tasks.{c} IS NOT excluded.{c}" for c in REFRESH) + ");")
 
