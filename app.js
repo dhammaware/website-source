@@ -994,7 +994,9 @@ function autoLang(){
   var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
   for (var i = 0; i < list.length; i++) {
     var t = String(list[i]).toLowerCase().replace(/_/g, "-"), p = t.split("-")[0];
-    if (p === "vi" || p === "en") return p;
+    if (p === "vi") return p;
+    // Người Việt hay để trình duyệt tiếng Anh: múi giờ Việt Nam thì mở tiếng Việt (nhận biết trên máy, không dùng IP)
+    if (p === "en") return /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "vi" : "en";
     if (p === "zh") return /-hans\b/.test(t) ? "zh-hans" : /-(hant|tw|hk|mo)\b/.test(t) ? "zh-hant" : "zh-hans";
   }
   return "en";
