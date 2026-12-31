@@ -495,7 +495,7 @@ nav.main{margin-right:auto}
 .rec-h{font:600 .85rem var(--font);color:var(--muted);margin:12px 0 6px}
 .sw-list{list-style:none;margin:10px 0 0;padding:0;font-variant-numeric:tabular-nums}
 .sw-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line2,var(--line))}
-.sw-p{display:inline-flex;align-items:center;gap:6px}.sw-v{color:var(--muted);font-size:.9rem}
+.sw-p{display:inline-flex;align-items:center;gap:6px}.sw-v{color:var(--muted);font-size:.9rem}.sw-v,.stt{white-space:nowrap}
 .sw-list .btn,.btn.primary{white-space:nowrap}
 .sw-list .btn small{margin-left:6px;color:var(--muted)}
 .stt{font:600 .75rem var(--font);color:var(--ink)}.stt.beta{color:var(--beta-txt)}
@@ -507,7 +507,11 @@ nav.main{margin-right:auto}
 .hdev a{color:var(--brand);white-space:nowrap}
 @media (max-width:640px){
   .portal{padding-top:30px}.dw-lock .dw-big{width:64px;height:64px}.dw-lock .dw-wm{height:28px}
-  .sw-list li{grid-template-columns:minmax(0,1fr) auto auto}.sw-p{grid-column:1/-1}
+  /* Hàng tải: tên máy một dòng riêng; số bản, nhãn, nút tự xuống dòng khi chật (cột cố định làm nhãn đè số bản) */
+  .sw-list li{display:flex;flex-wrap:wrap}.sw-p{flex-basis:100%;min-width:0}.sw-list .btn{margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:center}
+  .sw-list .btn small,.sw-page .btn.rec small{flex-basis:auto}
+  .btn.rec{max-width:100%;white-space:normal;flex-wrap:wrap}
+  .f-links .fl,.f-links a{white-space:normal}
   nav.main{order:4!important;flex-basis:100%!important;justify-content:center;margin:0!important;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
   nav.main a,nav.main button{position:relative;padding:0 9px}
   nav.main a .t,nav.main button .t{position:absolute;top:42px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
