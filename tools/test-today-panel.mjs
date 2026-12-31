@@ -1,0 +1,63 @@
+// SPDX-FileCopyrightText: 2026 Devamanussānaṃ
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Kiểm khung "Hôm nay": giờ mặt trời, bảng ngày Bố-tát, chữ đủ bốn ngôn ngữ, và lời hứa không gửi vị trí đi đâu.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url), root = new URL("../", import.meta.url).pathname;
+// kho không khai "type", nên nạp như tệp CommonJS
+const sun = require(root + "assets/today/sun-times.js"), upo = require(root + "assets/today/uposatha.js");
+const read = p => readFileSync(root + p, "utf8"), json = p => JSON.parse(read(p));
+const cities = json("assets/today/cities.json"), table = json("assets/today/uposatha-days.json");
+
+/* Giờ mặt trời */
+const at = (id, y, m, d) => { const [lat, lon, zone] = cities[id]; return [sun.localDate(new Date(Date.UTC(y, m - 1, d, 5)), zone), { lat, lon }]; };
+const [date, saigon] = at("saigon", 2026, 12, 31);
+assert.deepEqual([date.y, date.m, date.d, date.offset], [2026, 12, 31, 420]);
+const t = sun.dayTimes(date, saigon, { minutes: 40 }, 1);
+assert.ok(Math.abs(t.sunrise - 371) <= 1, "mặt trời mọc ở TP. HCM 31/12 khoảng 06:11");
+assert.ok(Math.abs(t.noon - 715) <= 1, "đứng bóng trừ 1 phút khoảng 11:55");
+const exact = sun.minutesAt(date, saigon, -0.833);
+assert.equal(t.dawn, Math.ceil(exact - 40) + 1, "rạng đông làm tròn lên rồi cộng mức an toàn");
+assert.ok(sun.dayTimes(date, saigon, { angle: 12 }, 0).dawn < sun.dayTimes(date, saigon, { angle: 6 }, 0).dawn);
+assert.equal(sun.minutesAt({ y: 2027, m: 6, d: 21, offset: 120 }, { lat: 70, lon: 20 }, -6), null, "vùng gần cực: không có giờ thì trả null");
+for (const [id, [lat, lon, zone]] of Object.entries(cities)) {
+  const day = sun.localDate(new Date("2027-03-20T05:00:00Z"), zone), noon = sun.minutesAt(day, { lat, lon }, null);
+  assert.ok(noon > 640 && noon < 860, `đứng bóng ở ${id} phải quanh trưa, đang là ${noon}`);
+}
+
+/* Bảng ngày Bố-tát */
+for (const [name, cal] of Object.entries(table.calendars)) {
+  let last = null;
+  for (const [iso, phase, n] of cal.days) {
+    const gap = last && upo.toDay(iso) - upo.toDay(last[0]);
+    if (last) assert.ok(gap >= (name === "vietnam" ? 1 : 6) && gap <= 9, `${name} ${last[0]} → ${iso}: ${gap} ngày`);
+    if (last && name !== "vietnam") assert.deepEqual([last[1], phase].join(), { waxing: "waxing,full", full: "full,waning", waning: "waning,new", new: "new,waxing" }[last[1]]);
+    assert.ok(n >= 1 && n <= 30);
+    last = [iso, phase];
+  }
+  // Mỗi ngày trong khoảng bảng có đều phải đọc được
+  for (let d = upo.toDay(table.from); d <= upo.toDay(cal.days.at(-1)[0]); d++) {
+    const u = upo.describe(table, name, upo.toIso(d));
+    assert.ok(u.now && u.now.day >= 1 && u.now.day <= 30 && u.yearBE > 2500, `${name} ${upo.toIso(d)} ${JSON.stringify(u.now)}`);
+    if (name !== "vietnam") assert.ok(u.now.day <= 15);
+  }
+}
+const visakha = upo.describe(table, "myanmar", "2027-05-20");
+assert.deepEqual([visakha.next[0].inDays, visakha.next[0].phase], [0, "full"]);
+assert.equal(upo.describe(table, "myanmar", "2028-06-01"), null, "ngoài bảng thì không đoán");
+
+/* Chữ đủ bốn ngôn ngữ */
+const keys = o => Object.entries(o).flatMap(([k, v]) => typeof v === "object" ? Object.keys(v).map(x => k + "." + x) : [k]).sort();
+const vi = json("assets/i18n/today-vi.json");
+for (const l of ["en", "zh-hant", "zh-hans"]) assert.deepEqual(keys(json(`assets/i18n/today-${l}.json`)), keys(vi), l);
+assert.deepEqual(Object.keys(vi.cities).sort(), Object.keys(cities).sort());
+const code = read("assets/today/today-panel.js");
+for (const [, key] of code.matchAll(/\btext\.(\w+)/g)) assert.ok(key in vi, "thiếu chữ " + key);
+for (const [, key] of code.matchAll(/"(tip[A-Z]\w+)"/g)) assert.ok(key in vi, "thiếu chữ " + key);
+
+/* Trang Chính sách hứa: không gửi đi đâu, chỉ đọc vị trí khi bấm nút */
+assert.ok(!/XMLHttpRequest|sendBeacon|innerHTML|https:|watchPosition/.test(code));
+assert.equal(code.match(/fetch\(/g).length, 1, "chỉ một chỗ tải tệp tĩnh");
+assert.equal(code.match(/getCurrentPosition/g).length, 1);
+console.log("Khung Hôm nay: đạt");
