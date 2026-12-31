@@ -6,7 +6,7 @@
   "use strict";
   var STORE = "dw-today-print", SYM = { waxing: "◐", full: "○", waning: "◑", new: "●" };
   var strings = null, ctx = null, root = null, paper = null, holder = null, pageStyle = null, status = null, opener = null;
-  var opts = { size: "a4", month: "", cols: { dawn: true, sunrise: true, noon: true, uposatha: true, formula: true } };
+  var opts = { size: "a4", month: "", cols: { dawn: true, sunrise: true, noon: true, uposatha: true, season: true, formula: true } };
   var who = { name: "", addr: "", note: "", logo: "", w: 0, h: 0, remember: false };
 
   function el(tag, cls, content) {
@@ -83,7 +83,8 @@
       var at = sunTimes.localDate(new Date(Date.UTC(y, m - 1, d, 12)), place.zone);
       var t = sunTimes.dayTimes({ y: y, m: m, d: d, offset: at.offset }, place, ctx.method, ctx.margin);
       var iso = opts.month + "-" + pad(d), e = opts.cols.uposatha ? events[iso] : null, w = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-      rows.push({ d: d, w: w, label: s.wd[w] + " " + pad(d) + "/" + pad(m), values: cols.map(function (c) { return clock(t[c.key]); }),
+      var at2 = opts.cols.season ? uposatha.season(ctx.table, ctx.calendar, iso) : null, mark = at2 && at2.date === iso ? at2.pali + " " + at2.no + "/" + at2.total : "";
+      rows.push({ d: d, w: w, season: mark, label: s.wd[w] + " " + pad(d) + "/" + pad(m), values: cols.map(function (c) { return clock(t[c.key]); }),
         u: e ? { sym: SYM[e[1]], name: e[1] === "full" ? s.full_moon : s[e[1]], day: fill(s.day, { n: e[2] }) } : null });
     }
     var year = null;
@@ -116,7 +117,8 @@
       table.appendChild(tr);
       x.rows.forEach(function (r) {
         var line = el("tr", r.u ? "tpr-u" : null, [el("td", null, r.label)]);
-        if (x.upo) line.appendChild(el("td", null, r.u ? r.u.sym + " " + r.u.name + ", " + r.u.day : ""));
+        if (x.upo) line.appendChild(el("td", null, r.u ? r.u.sym + " " + r.u.name + ", " + r.u.day + (r.season ? " · " + r.season : "") : ""));
+        else if (r.season) line.firstChild.textContent += " · " + r.season;
         r.values.forEach(function (v) { line.appendChild(el("td", null, v)); });
         table.appendChild(line);
       });
@@ -127,7 +129,7 @@
       for (i = 0; i < x.rows[0].w; i++) grid.appendChild(el("div"));
       x.rows.forEach(function (r) {
         var cell = el("div", r.u ? "tpr-cell tpr-u" : "tpr-cell", [el("div", "tpr-n", [el("b", null, r.d)].concat(r.u ? [el("span", null, r.u.sym)] : []))]);
-        if (r.u) cell.appendChild(el("div", "tpr-p", s.uposatha + " • " + r.u.name));
+        if (r.u) cell.appendChild(el("div", "tpr-p", s.uposatha + " • " + r.u.name + (r.season ? " · " + r.season : "")));
         r.values.forEach(function (v, k) { cell.appendChild(el("div", "tpr-v", [el("span", null, x.cols[k].label), el("b", null, v)])); });
         grid.appendChild(cell);
       });

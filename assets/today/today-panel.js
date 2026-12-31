@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101a", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20270101b", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -118,8 +118,15 @@
     return el("span", "tp-step", [step("−", -1, text.less), el("span", null, fill(text.minutes, choice.margin)), step("+", 1, text.more)]);
   }
   function eventRow(e, count) {
-    var body = el("div", null, [el("b", null, longDate(e.date)), el("small", null, lunar(e.phase, e.day))]);
+    var s = uposatha.season(table, choice.calendar, e.date), mark = s && s.date === e.date ? " · " + s.pali + " " + s.no + "/" + s.total : "";
+    var body = el("div", null, [el("b", null, longDate(e.date)), el("small", null, lunar(e.phase, e.day) + mark)]);
     return el("li", null, [moon(e.phase, e.day, 20), body].concat(count ? [el("span", "d", e.inDays === 0 ? text.dToday : e.inDays === 1 ? text.dTomorrow : fill(text.dIn, e.inDays))] : []));
+  }
+  function seasonLine(iso) {
+    var s = uposatha.season(table, choice.calendar, iso);
+    if (!s) return "";
+    var words = text.seasonLine.replace("{s}", text[s.id]).replace("{n}", s.no).replace("{t}", s.total).replace("{p}", s.no - 1).replace("{l}", s.total - s.no);
+    return el("p", "tp-season", [words + " ", info("tipSeason", words)]);
   }
   function calendars() {
     var seg = el("div", "tp-seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", text.uposatha);
@@ -152,7 +159,8 @@
     out.push(el("section", "tp-s", [
       el("div", "tp-h", [el("h2", null, text.uposatha), info("tipUposatha", text.uposatha)].concat(u && u.yearBE ? [el("span", "r", fill(text.yearBE, u.yearBE))] : [])),
       calendars(),
-      status == null ? missing() : el("div", "tp-st", [moon(u.now.phase, u.now.day, 34), el("div", null, [el("b", null, status === 0 ? text.isToday : status === 1 ? text.isEve : fill(text.inDays, status)), el("span", null, lunar(u.now.phase, u.now.day))])])
+      status == null ? missing() : el("div", "tp-st", [moon(u.now.phase, u.now.day, 34), el("div", null, [el("b", null, status === 0 ? text.isToday : status === 1 ? text.isEve : fill(text.inDays, status)), el("span", null, lunar(u.now.phase, u.now.day))])]),
+      status == null ? "" : seasonLine(iso)
     ]));
     if (status != null) out.push(el("section", "tp-s", [head(text.next), el("ul", "tp-l", u.next.slice(0, 3).map(function (e) { return eventRow(e, true); }))]));
     var print = el("button", "tp-geo", text.print); print.addEventListener("click", printSheet);
@@ -163,7 +171,7 @@
 
   // Bản in tháng: mã, kiểu và chữ chỉ tải khi bấm; bản in đợt 1 có Việt và Anh
   function printSheet() {
-    var l = textLang === "vi" ? "vi" : "en", today = isoOf(sunTimes.localDate(new Date(), place().zone));
+    var l = textLang, today = isoOf(sunTimes.localDate(new Date(), place().zone));
     if (!document.querySelector("link[data-today-print]")) {
       var css = el("link"); css.rel = "stylesheet"; css.href = "/assets/today/today-print.css?v=" + VERSION; css.dataset.todayPrint = "";
       document.head.appendChild(css);

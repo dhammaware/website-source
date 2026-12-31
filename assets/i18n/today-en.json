@@ -149,5 +149,10 @@
   "taiwandipa": "Taiwandipa Pa-Auk Monastery (Nantou, Taiwan)",
   "paaukgeorgia": "Pa-Auk Tawya Georgia (Ellijay, USA)",
   "paauksaigon": "Pa-Auk Tawya Saigon, Hoa Tam Tu (Bien Hoa, Vietnam)"
- }
+ },
+ "hemanta": "Cold season (Hemanta)",
+ "gimhana": "Hot season (Gimhāna)",
+ "vassana": "Rainy season (Vassāna)",
+ "seasonLine": "{s} · Observance {n} of {t} ({p} past, {l} left)",
+ "tipSeason": "Counts the Pātimokkha observance days at the full moon and new moon; the eighth days are not counted. Each season has 8, a season with an extra month has 10. The one shown is today’s or the next. Around a Vietnamese leap year, monasteries may set the start and end of the rains by the notice of the local Saṅgha."
 }

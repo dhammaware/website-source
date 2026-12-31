@@ -149,5 +149,10 @@
   "taiwandipa": "帕奧禪林台灣分院（台灣南投）",
   "paaukgeorgia": "帕奧禪林喬治亞分院（美國 Ellijay）",
   "paauksaigon": "帕奧禪林西貢分院 Hoa Tâm Tự（越南邊和）"
- }
+ },
+ "hemanta": "寒季（Hemanta）",
+ "gimhana": "熱季（Gimhāna）",
+ "vassana": "雨季（Vassāna）",
+ "seasonLine": "{s} · 第 {n}/{t} 次誦戒（已過 {p}，尚餘 {l}）",
+ "tipSeason": "只計滿月與新月的誦戒日，不計初八。每季 8 次，含閏月的季節 10 次。所示為今日或下一次。越南農曆閏年前後，各寺院可能依當地僧團的通告訂定結夏與解夏日期。"
 }

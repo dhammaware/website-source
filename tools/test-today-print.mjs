@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 
 const root = new URL("../", import.meta.url), read = p => readFileSync(new URL(p, root), "utf8");
 const words = JSON.parse(read("assets/i18n/today-print.json"));
-assert.deepStrictEqual(Object.keys(words.vi), Object.keys(words.en), "khoá Việt, Anh lệch");
+for (const l of ["en", "zh-hant", "zh-hans"]) assert.deepStrictEqual(Object.keys(words[l]).sort(), Object.keys(words.vi).sort(), "khoá lệch: " + l);
 for (const l of ["vi", "en", "zh-hant", "zh-hans"]) assert(JSON.parse(read(`assets/i18n/today-${l}.json`)).print, `${l}: thiếu chữ nút in`);
 for (const f of ["assets/today/today-print.js", "assets/today/today-docx.js"])
   assert(!/fetch\(|XMLHttpRequest|sendBeacon|innerHTML|WebSocket/.test(read(f)), `${f}: không được gọi mạng hay ghép HTML`);
