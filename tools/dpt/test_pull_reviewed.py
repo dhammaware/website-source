@@ -51,6 +51,11 @@ def main():
         s = serve(json.dumps({"ok": True, "suttas": ["dn1", "mn10"]}))
         assert run(root, s.server_port).returncode == 0; s.shutdown()
         assert json.loads(out.read_text("utf-8"))["suttas"] == ["mn10"]
+        # dòng "*" đóng mọi bài: chưa bài nào được coi là đã rà
+        (root / "data" / "dpt" / "closed-tasks.tsv").write_text("*\t*\t-\t2026-12-31\t-\n", "utf-8")
+        s = serve(json.dumps({"ok": True, "suttas": ["dn1", "mn10"]}))
+        assert run(root, s.server_port).returncode == 0; s.shutdown()
+        assert json.loads(out.read_text("utf-8"))["suttas"] == []
     print("OK")
 
 if __name__ == "__main__":

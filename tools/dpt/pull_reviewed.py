@@ -45,7 +45,7 @@ def fetch():
 def main():
     try:
         closed = closed_suttas()
-        suttas = [s for s in parse(fetch()) if s not in closed]
+        suttas = [s for s in parse(fetch()) if s not in closed and "*" not in closed]
     except (OSError, http.client.HTTPException, ValueError) as e:
         print(f"::error::Không lấy được danh sách bài đã rà soát ({e})."); return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)

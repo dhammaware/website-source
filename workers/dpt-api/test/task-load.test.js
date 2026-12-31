@@ -95,3 +95,11 @@ test('hàng đang có người giữ không bị sửa', async () => {
   page('dn2', [2, 0, 1, 1]);
   assert.equal(await load(), 0);
 });
+
+test('dòng "* *" đóng mọi bài, không nạp hàng nào', async () => {
+  writeFileSync(join(dir, 'data', 'dpt', 'closed-tasks.tsv'), '*\t*\t-\t2026-12-31\t-\n');
+  await load();
+  const left = await db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE kind = 'chinh_ta' AND status IN ('open','claimed')").first();
+  assert.equal(left.n, 0);
+  assert.equal(await load(), 0);
+});
