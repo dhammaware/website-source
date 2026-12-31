@@ -25,13 +25,13 @@ for (const [id, [lat, lon, zone]] of Object.entries(cities)) {
   const day = sun.localDate(new Date("2027-03-20T05:00:00Z"), zone), noon = sun.minutesAt(day, { lat, lon }, null);
   assert.ok(noon > 640 && noon < 860, `đứng bóng ở ${id} phải quanh trưa, đang là ${noon}`);
 }
-// Chùa, thiền viện: toạ độ nằm trong Việt Nam hoặc Thái Lan, tên kèm địa phương trong ngoặc để tìm theo cả hai
+// Chùa, thiền viện: toạ độ hợp lệ, tên kèm địa phương trong ngoặc để tìm theo cả hai
 const homes = Object.keys(cities).filter(id => cities[id][3] === "monastery"), names = json("assets/i18n/today-vi.json").cities;
-assert.equal(homes.length, 8);
+assert.equal(homes.length, 23);
 assert.equal(Object.keys(cities)[0], "saigon", "nơi mặc định theo múi giờ là thành phố, không phải chùa");
 for (const id of homes) {
   const [lat, lon] = cities[id];
-  assert.ok(lat > 5.6 && lat < 23.4 && lon > 97 && lon < 109.5, id);
+  assert.ok(Math.abs(lat) <= 60 && Math.abs(lon) <= 180, id);
   assert.match(names[id], / \([^)]+\)$/, id);
 }
 
