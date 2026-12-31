@@ -319,7 +319,7 @@ def main_index():
     import index_sets
     counts = {k: len(ORDER[k]) for k, *_ in COLL}
     dn = toc_list(TREES["dn"]) if ORDER["dn"] else ""
-    body = (head("DhammaPāṭha · ứng dụng chính, kinh Nikāya Pāli và Việt", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
+    body = (head("DhammaPāṭha · Kinh Nikāya Pāli và Việt", "/dpt/") + topbar([("Mục lục", None)]) + '\n<div class="shell">\n' + sidebar(None, None) +
             '\n\n' + index_sets.render(counts, dn) + '\n</div>\n\n' + FOOT)
     open(os.path.join(WEB, "dpt", "index.html"), "w", encoding="utf-8").write(body)
 

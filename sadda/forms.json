@@ -392,6 +392,19 @@
   "satīhi": "sati",
   "satīnaṃ": "sati",
   "satīsu": "sati",
+  "sañña": "sanna",
+  "saññato": "sanna",
+  "saññaṃ": "sanna",
+  "saññe": "sanna",
+  "saññā": "sanna",
+  "saññābhi": "sanna",
+  "saññāhi": "sanna",
+  "saññānaṃ": "sanna",
+  "saññāsu": "sanna",
+  "saññāto": "sanna",
+  "saññāya": "sanna",
+  "saññāyaṃ": "sanna",
+  "saññāyo": "sanna",
   "sukha": "sukha",
   "sukhamhi": "sukha",
   "sukhamhā": "sukha",
@@ -703,6 +716,11 @@
    "l": "samatha",
    "vi": "sự lắng dịu, sự tĩnh lặng; trạng thái tâm được làm cho yên. Chú giải hiểu là sự nhất tâm. Là thiền Chỉ, một…",
    "en": "stilling, serenity, calming; in the commentaries, mental unification"
+  },
+  "sanna": {
+   "l": "saññā",
+   "vi": "tưởng; sự nhận ra, ghi nhận; uẩn thứ ba trong năm uẩn.",
+   "en": "perception; conception; recognition; third of the five aggregates"
   },
   "sati": {
    "l": "sati",
