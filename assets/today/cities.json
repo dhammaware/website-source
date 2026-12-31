@@ -56,5 +56,12 @@
  "houston": [29.76, -95.37, "America/Chicago"],
  "newyork": [40.71, -74.01, "America/New_York"],
  "washington": [38.91, -77.04, "America/New_York"],
- "toronto": [43.65, -79.38, "America/Toronto"]
+ "toronto": [43.65, -79.38, "America/Toronto"],
+ "tukphok": [10.4469, 105.003, "Asia/Ho_Chi_Minh", "monastery"],
+ "nguyenkhongdaugiay": [10.9077, 107.1411, "Asia/Ho_Chi_Minh", "monastery"],
+ "nguyenkhonglamha": [11.79, 108.25, "Asia/Ho_Chi_Minh", "monastery"],
+ "nguyenkhongdonduong": [11.76, 108.49, "Asia/Ho_Chi_Minh", "monastery"],
+ "tulam": [11.028, 108.239, "Asia/Ho_Chi_Minh", "monastery"],
+ "tinhlac": [20.15, 105.73, "Asia/Ho_Chi_Minh", "monastery"],
+ "phucminh": [20.4484, 106.2849, "Asia/Ho_Chi_Minh", "monastery"]
 }

@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20261231a", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20261231b", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -151,10 +151,18 @@
   }
 
   function cityList() {
-    var key = foldKey(query), box = el("div", "tp-city");
-    var found = Object.keys(cities).filter(function (id) { return !key || foldKey(text.cities[id]).indexOf(key) >= 0 || id.indexOf(key.replace(/ /g, "")) >= 0; });
+    var key = foldKey(query), words = key.split(" "), box = el("div", "tp-city");
+    var found = Object.keys(cities).filter(function (id) {
+      // Đủ mọi chữ đã gõ, tính từ đầu chữ, để "tukphok an giang" vẫn ra dù tên có dấu ngoặc xen giữa
+      var name = " " + foldKey(text.cities[id]).replace(/[()]/g, " ") + " " + id;
+      return name.indexOf(key) >= 0 || words.every(function (w) { return name.indexOf(" " + w) >= 0; });
+    });
+    // Chùa, thiền viện đứng sau các thành phố, một cột vì tên dài
+    var titled = false;
     found.slice(0, key ? 12 : 200).forEach(function (id) {
-      var b = el("button", null, text.cities[id]); b.setAttribute("aria-pressed", String(!choice.geo && id === choice.city));
+      var home = cities[id][3] === "monastery", b = el("button", home ? "tp-home" : null, text.cities[id]);
+      if (home && !titled) { titled = true; box.appendChild(el("h3", null, text.monasteries)); }
+      b.setAttribute("aria-pressed", String(!choice.geo && id === choice.city));
       b.addEventListener("click", function () { choice.geo = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
       box.appendChild(b);
     });

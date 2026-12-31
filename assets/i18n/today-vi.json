@@ -35,11 +35,12 @@
  "fullYear": "Lịch cả năm",
  "back": "Trở lại",
  "place": "Nơi ở và cách tính",
- "search": "Tìm thành phố, gõ không dấu",
- "noCity": "Không thấy thành phố này. Có thể chọn nơi gần nhất.",
+ "search": "Tìm thành phố hoặc chùa",
+ "noCity": "Không thấy nơi này. Có thể chọn nơi gần nhất.",
  "geo": "Dùng vị trí hiện tại, một lần",
  "geoWait": "Đang hỏi vị trí…",
  "geoFail": "Chưa đọc được vị trí. Xin chọn một thành phố ở trên.",
+ "monasteries": "Chùa, thiền viện",
  "myPlace": "Vị trí của tôi",
  "methodTitle": "Cách tính Rạng đông",
  "paauk": "Pa-Auk",
@@ -118,6 +119,13 @@
   "houston": "Houston",
   "newyork": "New York",
   "washington": "Washington DC",
-  "toronto": "Toronto"
+  "toronto": "Toronto",
+  "tukphok": "Chùa Tukphok (Tri Tôn, An Giang)",
+  "nguyenkhongdaugiay": "Thiền viện Nguyên Không – Dầu Giây (Đồng Nai)",
+  "nguyenkhonglamha": "Thiền viện Nguyên Không – Lâm Hà (Lâm Đồng)",
+  "nguyenkhongdonduong": "Thiền viện Nguyên Không – Đơn Dương (Lâm Đồng)",
+  "tulam": "Thiền viện Từ Lâm (Phan Thiết, Bình Thuận)",
+  "tinhlac": "Thiền viện Tịnh Lạc (Vân Du, Thanh Hóa)",
+  "phucminh": "Chùa Phúc Minh (Vũ Thư, Thái Bình)"
  }
 }

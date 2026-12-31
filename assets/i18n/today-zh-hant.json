@@ -35,11 +35,12 @@
  "fullYear": "全年曆表",
  "back": "返回",
  "place": "地點與算法",
- "search": "搜尋城市",
- "noCity": "清單中沒有這個城市，可選擇最近的地點。",
+ "search": "搜尋城市或寺院",
+ "noCity": "清單中沒有這個地點，可選擇最近的地點。",
  "geo": "使用目前位置（一次）",
  "geoWait": "正在詢問位置…",
  "geoFail": "無法讀取位置，請在上方選擇城市。",
+ "monasteries": "寺院、禪院",
  "myPlace": "我的位置",
  "methodTitle": "黎明算法",
  "paauk": "Pa-Auk（帕奧）",
@@ -118,6 +119,13 @@
   "houston": "休士頓",
   "newyork": "紐約",
   "washington": "華盛頓",
-  "toronto": "多倫多"
+  "toronto": "多倫多",
+  "tukphok": "Tukphok 寺（安江省知尊）",
+  "nguyenkhongdaugiay": "Nguyên Không 禪院 – Dầu Giây（同奈省）",
+  "nguyenkhonglamha": "Nguyên Không 禪院 – Lâm Hà（林同省）",
+  "nguyenkhongdonduong": "Nguyên Không 禪院 – Đơn Dương（林同省）",
+  "tulam": "Từ Lâm 禪院（平順省潘切）",
+  "tinhlac": "Tịnh Lạc 禪院（清化省 Vân Du）",
+  "phucminh": "Phúc Minh 寺（太平省 Vũ Thư）"
  }
 }
