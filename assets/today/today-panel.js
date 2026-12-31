@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20261231d", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20261231e", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -155,8 +155,27 @@
       status == null ? missing() : el("div", "tp-st", [moon(u.now.phase, u.now.day, 34), el("div", null, [el("b", null, status === 0 ? text.isToday : status === 1 ? text.isEve : fill(text.inDays, status)), el("span", null, lunar(u.now.phase, u.now.day))])])
     ]));
     if (status != null) out.push(el("section", "tp-s", [head(text.next), el("ul", "tp-l", u.next.slice(0, 3).map(function (e) { return eventRow(e, true); }))]));
+    var print = el("button", "tp-geo", text.print); print.addEventListener("click", printSheet);
+    out.push(el("section", "tp-s tp-print", [el("div", "tp-row", [print, el("span", "r", "A4 · A3")])]));
     out.push(el("div", "tp-f", [el("span", null, text.onDevice), link(text.fullYear + " ›", function () { go("year"); })]));
     return out;
+  }
+
+  // Bản in tháng: mã, kiểu và chữ chỉ tải khi bấm; bản in đợt 1 có Việt và Anh
+  function printSheet() {
+    var l = textLang === "vi" ? "vi" : "en", today = isoOf(sunTimes.localDate(new Date(), place().zone));
+    if (!document.querySelector("link[data-today-print]")) {
+      var css = el("link"); css.rel = "stylesheet"; css.href = "/assets/today/today-print.css?v=" + VERSION; css.dataset.todayPrint = "";
+      document.head.appendChild(css);
+    }
+    Promise.all([window.todayPrint || script("/assets/today/today-print.js"), json("/assets/i18n/today-print.json"), l === textLang ? text : json("/assets/i18n/today-" + l + ".json")])
+      .then(function (r) {
+        var words = r[2], name = choice.geo ? words.myPlace : words.cities[choice.city], m = methodOf(choice.method);
+        close();
+        window.todayPrint.open({ strings: r[1][l], table: table, place: place(), placeName: name, method: m, margin: choice.margin,
+          methodName: m.angle ? words[choice.method] : choice.method === "custom" ? words.custom : words[choice.method],
+          calendar: choice.calendar, calendarName: words[choice.calendar], today: today, opener: button, script: script });
+      }).catch(function () { pop.textContent = ""; pop.appendChild(el("p", "tp-s", text.loadFail)); });
   }
 
   function cityList() {
