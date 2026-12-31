@@ -63,5 +63,6 @@
  "nguyenkhongdonduong": [11.76, 108.49, "Asia/Ho_Chi_Minh", "monastery"],
  "tulam": [11.028, 108.239, "Asia/Ho_Chi_Minh", "monastery"],
  "tinhlac": [20.15, 105.73, "Asia/Ho_Chi_Minh", "monastery"],
- "phucminh": [20.4484, 106.2849, "Asia/Ho_Chi_Minh", "monastery"]
+ "phucminh": [20.4484, 106.2849, "Asia/Ho_Chi_Minh", "monastery"],
+ "angthong": [14.5395, 100.4323, "Asia/Bangkok", "monastery"]
 }
