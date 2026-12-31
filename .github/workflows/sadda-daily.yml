@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "data/topic-clusters.json", "tools/build_sadda.py", "tools/validate_sadda.py"]
+    paths: ["data/sadda/**", "data/sadda-shared-forms.json", "data/topic-clusters.json", "tools/build_sadda.py", "tools/build_og_images.mjs", "tools/validate_sadda.py"]
 permissions:
   contents: write
 concurrency:
@@ -39,6 +39,18 @@ jobs:
         run: |
           python3 tools/test_validate_sadda.py
           python3 tools/validate_sadda.py data/sadda
+      # Ảnh xem trước của từ tới ngày đăng, vẽ trước khi dựng trang. Chỉ cài Chromium khi còn ảnh thiếu.
+      # Lỗi ở đây không chặn việc đăng: trang từ tạm dùng ảnh chung, lượt sau vẽ bù.
+      - name: Vẽ ảnh xem trước cho từ
+        continue-on-error: true
+        run: |
+          if [ "$(node tools/build_og_images.mjs --check)" != "0" ]; then
+            npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/og" playwright@1.63.0
+            ln -sfn "$RUNNER_TEMP/og/node_modules" node_modules
+            node_modules/.bin/playwright install --with-deps chromium
+            node tools/build_og_images.mjs
+            rm node_modules
+          fi
       - name: Dựng trang mục từ
         run: python3 tools/build_sadda.py data/sadda
       # Nhắc sớm khi sắp hết từ (hết từ ngày 24/12/2026 mà mọi lượt vẫn xanh). Chỉ báo, không bao giờ chặn việc đăng.
