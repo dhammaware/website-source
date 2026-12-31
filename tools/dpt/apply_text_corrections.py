@@ -14,6 +14,7 @@ Nguồn duy nhất: data/dpt/text-corrections/<bộ>.jsonl, mỗi dòng một ch
   lot approved_date
 Công cụ chỉ thay phần chữ khác nhau, giữ chữ gốc ở data-o để cột 2 (bản dịch đúng như nguồn) không đổi:
   <span class="fx hd" data-o="chữ gốc" data-c="dn-0001" title="…">chữ đã duyệt</span>
+Dấu câu thêm ngay sau một chữ máy đã sửa (.fx) thành dấu riêng, data-o=" ".
 Chạy SAU fix_words.py. Chạy lại được: dấu cũ được trả về chữ gốc rồi áp lại. Trang không khớp `wrong` thì dừng, không ghi gì.
 
   python3 tools/dpt/apply_text_corrections.py <kho website>           (áp)
@@ -28,6 +29,7 @@ REQUIRED = ("id", "sutta", "seg", "type", "wrong", "right", "nth", "basis", "lot
 OPTIONAL = ("pali", "see")
 ROW = re.compile(r'(<p class="para pali" lang="pi">)(.*?)(</p>\s*<p class="para" lang="vi">)(.*?)(</p>)', re.S)
 MARK = re.compile(r'<span class="fx hd" data-o="([^"]*)" data-c="([^"]*)"[^>]*>.*?</span>', re.S)
+NO_CHAR = " "   # data-o của dấu câu thêm mới: bản dịch gốc không có chữ nào ở đó
 TOKEN = re.compile(r"\s+|[^\W_]+|.", re.S)
 BASIS_VI = {"typo": "Lỗi gõ", "pali": "Theo chữ Pāli", "parallel": "Theo câu lặp", "uniform": "Viết thống nhất trong bài"}
 
@@ -94,7 +96,7 @@ def flatten(frag):
     return "".join(text), pos
 
 def tip(e, orig):
-    s = f"Chữ gốc: {orig} · {BASIS_VI[e['basis']]}"
+    s = (f"Chữ gốc: {orig}" if orig.strip() else "Thêm dấu câu") + f" · {BASIS_VI[e['basis']]}"
     if e.get("pali"): s += f": {e['pali']}" if e["basis"] == "pali" else f" (Pāli: {e['pali']})"
     if e.get("see"): s += " · Xem " + ", ".join(e["see"])
     y, m, d = e["approved_date"].split("-")
@@ -118,6 +120,13 @@ def fix_row(frag, entries):
         if x[1] > y[0]: raise LedgerError(f"{x[3]['id']} và {y[3]['id']} chồng lên nhau")
     for a, b, new, e in reversed(spans):
         h1, h2 = pos[a][0], pos[b - 1][1]
+        # Chỉ thêm dấu câu ngay sau chữ máy đã sửa: giữ nguyên dấu của máy, đặt dấu câu thành dấu riêng (data-o là một dấu cách)
+        after = re.match(r"</span>", frag[h2:])
+        if new.startswith(plain[a:b]) and re.fullmatch(r"[^\w\s]+", new[b - a:]) and after and re.search(r'<span class="fx" [^>]*>[^<]*$', frag[:h2]):
+            at = h2 + after.end()
+            frag = (frag[:at] + f'<span class="fx hd" data-o="{NO_CHAR}" data-c="{e["id"]}" title="{html.escape(tip(e, NO_CHAR), quote=True)}">'
+                    + html.escape(new[b - a:], quote=False) + "</span>" + frag[at:])
+            continue
         # Chữ nằm trọn trong một dấu của máy (.fx, .fq) thì thay cả dấu ấy
         for m in re.finditer(r'<span class="f[xq](?: ma)?"[^>]*>[^<]*</span>', frag):
             if m.start() < h1 < m.end(): h1 = m.start()
@@ -137,7 +146,7 @@ def fix_row(frag, entries):
     return frag
 
 def strip_marks(page):
-    return MARK.sub(lambda m: html.escape(html.unescape(m.group(1)), quote=False), page)
+    return MARK.sub(lambda m: "" if m.group(1) == NO_CHAR else html.escape(html.unescape(m.group(1)), quote=False), page)
 
 def apply_page(page, entries):
     """Trả trang đã áp `entries` (của đúng bài này). Lỗi khớp thì ném LedgerError."""

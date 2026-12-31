@@ -36,6 +36,10 @@ assert 'class="fq"' not in A.apply_page(page(S.format(f"ngài {fq} nói")), [ent
 ma = '<span class="fx ma" data-o="Ðại" title="x">Đại</span>'
 o = A.apply_page(page(S.format(f"Tâu {ma} vuơng")), [entry("Đại vuơng", "Đức vương")]); assert 'data-o="Ðại vuơng"' in o
 assert A.apply_page(o, [entry("Đại vuơng", "Đức vương")]) == o
+# Thêm dấu câu ngay sau chữ máy đã sửa: dấu của máy còn nguyên, bỏ dấu đã duyệt thì về đúng như cũ
+fx = page(S.format('nói với <span class="fx" data-o="Sàriputta" title="x">Sāriputta</span>'))
+o = A.apply_page(fx, [entry("với Sāriputta", "với Sāriputta:")]); assert shown(o) == "nói với Sāriputta:" and 'data-o="Sàriputta"' in o and 'data-o=" "' in o
+assert A.strip_marks(o) == fx and A.apply_page(o, [entry("với Sāriputta", "với Sāriputta:")]) == o
 # Dấu câu dời qua ranh giới nhóm câu
 two = page('<span class="s" data-b="1"><span class="sn">vui lòng?</span></span> <span class="s" data-b="2"><span class="sn">“Vì vậy</span></span>')
 o = A.apply_page(two, [entry("lòng? “Vì", "lòng?” Vì")]); assert shown(o) == "vui lòng?” Vì vậy" and o.count('data-c="dn-0001"') == 2
