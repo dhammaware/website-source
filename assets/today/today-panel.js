@@ -8,12 +8,12 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20261231e", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20261231f", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var ZONE_ALIAS = { "Asia/Saigon": "Asia/Ho_Chi_Minh", "Asia/Rangoon": "Asia/Yangon", "Asia/Calcutta": "Asia/Kolkata", "Asia/Katmandu": "Asia/Kathmandu" };
-  var text = null, table = null, cities = null, view = "main", query = "", geoState = "", textLang = "";
+  var text = null, table = null, cities = null, view = "main", query = "", geoState = "", fix = null, textLang = "";
 
   function lang() { var l = document.documentElement.lang.toLowerCase(); return LABELS[l] ? l : "en"; }
   function el(tag, cls, content) {
@@ -196,7 +196,7 @@
       ids.forEach(function (id) {
         var p = nameParts(id), b = n ? el("button", "tp-home", [el("span", null, p[0]), el("small", null, p[1])]) : el("button", null, text.cities[id]);
         b.setAttribute("aria-pressed", String(!choice.geo && id === choice.city));
-        b.addEventListener("click", function () { choice.geo = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
+        b.addEventListener("click", function () { choice.geo = null; fix = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
         box.appendChild(b);
       });
     });
@@ -208,9 +208,31 @@
     geoState = text.geoWait; draw();
     navigator.geolocation.getCurrentPosition(function (p) {
       // Làm tròn hai số lẻ (khoảng 1 km): giờ lệch không quá vài giây, mà không giữ chỗ ở chính xác
+      fix = [p.coords.latitude, p.coords.longitude];   // chỉ giữ trong lúc mở trang, để hiện cho người dùng xem lại
       choice.geo = [Math.round(p.coords.latitude * 100) / 100, Math.round(p.coords.longitude * 100) / 100]; choice.city = "";
-      geoState = ""; save(); if (view === "place") view = "main"; draw();
+      geoState = ""; save(); draw();
+      var shown = pop.querySelector(".tp-fix"); if (shown) shown.scrollIntoView({ block: "nearest" });
     }, function () { geoState = text.geoFail; draw(); }, { maximumAge: 6e5, timeout: 15e3 });
+  }
+  // Địa danh gần nhất trong danh sách có sẵn, tính ngay trên máy (không hỏi dịch vụ bản đồ)
+  function nearest(lat, lon) {
+    var rad = Math.PI / 180, best = null;
+    Object.keys(cities).forEach(function (id) {
+      var c = cities[id], a = Math.pow(Math.sin((c[0] - lat) * rad / 2), 2) +
+        Math.cos(lat * rad) * Math.cos(c[0] * rad) * Math.pow(Math.sin((c[1] - lon) * rad / 2), 2);
+      var km = 12742 * Math.asin(Math.sqrt(a));
+      if (!best || km < best.km) best = { id: id, km: km };
+    });
+    return best;
+  }
+  function located() {
+    var zone = Intl.DateTimeFormat().resolvedOptions().timeZone, at = fix || choice.geo, near = nearest(at[0], at[1]), places = fix ? 3 : 2;
+    var drop = el("button", "tp-geo", text.geoClear);
+    drop.addEventListener("click", function () { choice.geo = null; fix = null; settle(); save(); draw(); });
+    return el("div", "tp-fix", [
+      el("p", null, at[0].toFixed(places) + ", " + at[1].toFixed(places) + " · " + (ZONE_ALIAS[zone] || zone)),
+      el("p", null, text.geoNear.replace("{name}", nameParts(near.id)[0]).replace("{km}", near.km < 1 ? "<1" : Math.round(near.km))),
+      el("p", "tp-note", text.geoLocal), drop]);
   }
   function drawPlace(today) {
     var input = el("input", "tp-in"), list = cityList(), here = place();
@@ -222,6 +244,7 @@
       where.push(el("div", "tp-row", [g, info("tipGeo", text.geo)]));
       var said = el("p", "tp-note", geoState); said.setAttribute("role", "status"); if (geoState) where.push(said);
     }
+    if (choice.geo) where.push(located());
     var options = el("div", "tp-ops"); options.setAttribute("role", "radiogroup"); options.setAttribute("aria-label", text.methodTitle);
     Object.keys(METHODS).forEach(function (id) {
       var r = el("input"), m = methodOf(id), at = clock(sunTimes.dayTimes(today, here, m, choice.margin).dawn);
