@@ -575,7 +575,7 @@ NOTE = ('<p class="note-fx"><strong>Chữ đã rà.</strong> Chữ <span class="
 NOTE_RE = re.compile(r'<p class="note-fx">.*?</p>\n?', re.S)
 
 def process(page, glex, log, name):
-    page = OLD.sub(lambda m: html.escape(html.unescape(m.group(1)), quote=False), page)
+    page = OLD.sub(lambda m: "" if m.group(1) == " " else html.escape(html.unescape(m.group(1)), quote=False), page)   # " ": dấu câu đã duyệt thêm vào
     lex = Lex(pali_words(page))
     stats = collections.Counter()
 
