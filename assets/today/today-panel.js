@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20261231b", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20261231c", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -151,10 +151,11 @@
   }
 
   function cityList() {
-    var key = foldKey(query), words = key.split(" "), box = el("div", "tp-city");
+    var key = foldKey(query).replace(/[()-]/g, " ").replace(/\s+/g, " ").trim(), words = key.split(" "), box = el("div", "tp-city");
     var found = Object.keys(cities).filter(function (id) {
       // Đủ mọi chữ đã gõ, tính từ đầu chữ, để "tukphok an giang" vẫn ra dù tên có dấu ngoặc xen giữa
-      var name = " " + foldKey(text.cities[id]).replace(/[()]/g, " ") + " " + id;
+      var name = " " + foldKey(text.cities[id]).replace(/[()-]/g, " ") + " " + id;
+      if (name.indexOf(" pa auk ") >= 0) name += " paauk";
       return name.indexOf(key) >= 0 || words.every(function (w) { return name.indexOf(" " + w) >= 0; });
     });
     // Chùa, thiền viện đứng sau các thành phố, một cột vì tên dài
