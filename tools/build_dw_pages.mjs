@@ -255,7 +255,6 @@ function aboutPage(l) {
   const body = `<section class="hero"><div class="wrap">
 <h1>${esc(a.h)}</h1>
 <p class="lead">${esc(a.lead)}</p>
-<ul class="facts">${a.facts.map(([b, s], i) => `<li><b>${sy(["gift", "book", "eyeoff", "globe"][i])}${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul>
 </div></section>
 <div class="wrap ab">
 <section id="apps"><h2>${sy("wheel")}${esc(a.appsH)}</h2><p class="sub">${esc(a.appsSub)}</p>

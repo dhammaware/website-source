@@ -20,11 +20,11 @@ def describe(title):
     """Lời mô tả lấy từ chính tiêu đề trang."""
     name = title.removesuffix(" · DhammaPāṭha")
     if name == "Mục lục":
-        return "DhammaPāṭha, ứng dụng chính của DhammaWare: rà soát lỗi bản kinh Nikāya do Hòa thượng Thích Minh Châu dịch Việt, đặt song song bản Pāli. Bản đọc thử."
+        return "DhammaPāṭha: rà soát lỗi bản kinh Nikāya do Hòa thượng Thích Minh Châu dịch Việt, đặt song song bản Pāli."
     if name.endswith(" · Mục lục"):
-        return f"Mục lục {name.removesuffix(' · Mục lục')}: {SRC}. Bản đọc thử."
+        return f"Mục lục {name.removesuffix(' · Mục lục')}: {SRC}."
     code, _, rest = name.partition(" · ")
-    return f"{rest}, {code}: {SRC}. Bản đọc thử." if rest else f"{name}: {SRC}. Bản đọc thử."
+    return f"{rest}, {code}: {SRC}." if rest else f"{name}: {SRC}."
 
 
 TITLE_LIMIT = 65   # Bing báo "Title too long" khi quá 70 ký tự; chừa lề

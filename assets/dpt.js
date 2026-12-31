@@ -99,7 +99,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   window.addEventListener("scroll", hide, { passive: true });
 })();
-/* Giao diện 2.0 (Sư duyệt 02/12/2026): gom ba ghi chú đầu trang vào một khung "Bản đọc thử" mở được;
+/* Giao diện 2.0 (Sư duyệt 02/12/2026): gom ba ghi chú đầu trang vào một khung "Cách đọc trang" mở được;
    ba cột Pāli · Việt · bản rà soát bằng máy; số liệu bài, nút Ba cột / Việt và bản rà soát / Chỉ Việt;
    thẻ năm bộ Nikāya ở trang Mục lục. Không có JavaScript thì trang vẫn đọc đủ (ghi chú hiện như cũ). */
 (function () {
@@ -140,11 +140,10 @@
   var notes = main.querySelectorAll(":scope > .notice, :scope > .note-nigg, :scope > .note-fx");
   if (notes.length) {
     var flash = el("div", "flash"), det = el("details"), sm = el("summary");
-    flash.appendChild(bi("span", "badge beta", "Bản đọc thử", "Trial edition"));
-    sm.appendChild(bi("span", null, "Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong.",
-      "The Pāli and the Vietnamese translation were paired paragraph by paragraph by a machine; the review is not finished yet."));
     sm.appendChild(bi("u", null, "Cách đọc trang", "How to read this page"));
     det.appendChild(sm);
+    det.appendChild(bi("p", null, "Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong.",
+      "The Pāli and the Vietnamese translation were paired paragraph by paragraph by a machine; the review is not finished yet."));
     for (var i = 0; i < notes.length; i++) {
       // Ghi chú "Chữ đã rà" là chữ Việt cố định trong ~3.400 trang; bản Anh đặt cạnh ở đây để không phải dựng lại trang
       if (notes[i].classList.contains("note-fx")) {

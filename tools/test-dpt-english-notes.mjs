@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Devamanussānaṃ
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Kiểm khung "Bản đọc thử" và dòng đếm trên trang kinh: bản Anh không còn chữ Việt, bản Việt giữ nguyên lời, không tràn ngang.
+// Kiểm khung "Cách đọc trang" và dòng đếm trên trang kinh: bản Anh không còn chữ Việt, bản Việt giữ nguyên lời, không tràn ngang.
 // Chạy: node tools/test-dpt-english-notes.mjs   (cần playwright; không có thì bỏ qua). SHOTS=<thư mục> để lưu ảnh.
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,8 +12,8 @@ const root = fileURLToPath(new URL('..', import.meta.url)), shots = process.env.
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const VI_CHARS = /[ăâđêôơưàảãạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 // Khoảng cách trước "Cách đọc trang" do CSS tạo nên chữ đọc ra liền nhau
-const VI = { flash: 'Bản đọc thử Bản Pāli và bản dịch Việt được ghép đoạn bằng máy, chưa rà soát xong.Cách đọc trang', stats: '192 đoạn 0 đã rà soát 23 cần xem' };
-const EN = { flash: 'Trial edition The Pāli and the Vietnamese translation were paired paragraph by paragraph by a machine; the review is not finished yet.How to read this page', stats: '192 paragraphs 0 reviewed 23 need a look' };
+const VI = { flash: 'Cách đọc trang', stats: '192 đoạn 0 đã rà soát 23 cần xem' };
+const EN = { flash: 'How to read this page', stats: '192 paragraphs 0 reviewed 23 need a look' };
 const b = await chromium.launch();
 let n = 0; const ok = (m) => console.log(`ok ${++n} - ${m}`);
 

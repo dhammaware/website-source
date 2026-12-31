@@ -41,7 +41,7 @@
 (function () {
   try {
     if (location.pathname === "/" || document.querySelector('script[src*="/assets/dw-footer.js"]')) return;
-    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261230p";
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/dw-footer.js?v=20261231b";
     document.head.appendChild(s);
   } catch (e) {}
 })();
