@@ -35,11 +35,12 @@
  "fullYear": "Whole year",
  "back": "Back",
  "place": "Place and method",
- "search": "Find a city",
- "noCity": "This city is not listed. You may choose the nearest one.",
+ "search": "Find a city or monastery",
+ "noCity": "This place is not listed. You may choose the nearest one.",
  "geo": "Use current location, once",
  "geoWait": "Asking for the location…",
  "geoFail": "The location could not be read. Please choose a city above.",
+ "monasteries": "Monasteries",
  "myPlace": "My location",
  "methodTitle": "Dawn method",
  "paauk": "Pa-Auk",
@@ -118,6 +119,14 @@
   "houston": "Houston",
   "newyork": "New York",
   "washington": "Washington DC",
-  "toronto": "Toronto"
+  "toronto": "Toronto",
+  "tukphok": "Tukphok Pagoda (Tri Ton, An Giang)",
+  "nguyenkhongdaugiay": "Nguyen Khong Monastery – Dau Giay (Dong Nai)",
+  "nguyenkhonglamha": "Nguyen Khong Monastery – Lam Ha (Lam Dong)",
+  "nguyenkhongdonduong": "Nguyen Khong Monastery – Don Duong (Lam Dong)",
+  "tulam": "Tu Lam Monastery (Phan Thiet, Binh Thuan)",
+  "tinhlac": "Tinh Lac Monastery (Van Du, Thanh Hoa)",
+  "phucminh": "Phuc Minh Pagoda (Vu Thu, Thai Binh)",
+  "angthong": "Angthong International Meditation Center (Ang Thong, Thailand)"
  }
 }

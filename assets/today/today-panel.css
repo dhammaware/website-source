@@ -57,7 +57,8 @@
 .today .tp-city button{min-height:32px;padding:4px 8px;border:0;border-radius:7px;background:none;color:var(--ink);font-size:.85rem;text-align:left}
 .today .tp-city button:hover,.today .tp-city [aria-pressed=true]{background:var(--soft)}
 .today .tp-city [aria-pressed=true]{font-weight:600}
-.today .tp-city p{grid-column:1/-1}
+.today .tp-city p,.today .tp-city h3,.today .tp-city .tp-home{grid-column:1/-1}
+.today .tp-city h3{margin:8px 8px 2px;color:var(--muted);font-size:.78rem;font-weight:600}
 .today .tp-op{display:flex;gap:8px;align-items:center;min-height:30px;font-size:.86rem;cursor:pointer}
 .today .tp-op input{flex:none;margin:0;accent-color:var(--brand)}
 .today .tp-op small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
