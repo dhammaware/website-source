@@ -39,9 +39,18 @@ SPELL_FIXED = ("chinh_ta", 350, "Máy đã sửa chữ ở hàng này (chữ tô
 ROW = re.compile(r'<p class="para pali" lang="pi">(.*?)</p>\s*<p class="para" lang="vi">(.*?)</p>\s*<p class="para"><span class="ph">([^<]*)</span></p>', re.S)
 
 # Cột máy được phép sửa ở hàng còn open. Chỉ sửa khi có cột khác thật (IS NOT so được cả NULL).
-REFRESH = ("kind", "priority", "ease", "machine_note")
+# vi: trang kinh đổi chữ (đính chính đã duyệt, máy rà lại) thì hàng chưa ai nhận phải theo chữ mới; không thì máy chủ
+# vẫn so đề xuất với chữ cũ.
+REFRESH = ("kind", "priority", "ease", "vi", "machine_note")
 UPDATE_IF_CHANGED = ("UPDATE SET " + ", ".join(f"{c} = excluded.{c}" for c in REFRESH) + " WHERE tasks.status = 'open' AND ("
                      + " OR ".join(f"tasks.{c} IS NOT excluded.{c}" for c in REFRESH) + ");")
+
+def closed_rows():
+    """Hàng đã đóng theo lời Sư (data/dpt/closed-tasks.tsv): không phát cho tình nguyện viên nữa."""
+    f = ROOT / "data" / "dpt" / "closed-tasks.tsv"
+    if not f.exists(): return set()
+    cells = (l.split("\t") for l in f.read_text("utf-8").splitlines() if l and not l.startswith("#"))
+    return {(c[0], int(c[1])) for c in cells}
 
 def plain(fragment):
     label = re.match(r'<span class="n">([^<]*)</span>', fragment)
@@ -84,12 +93,18 @@ def main(argv):
              (set(re.findall(r"[a-z]+", gfile.read_text("utf-8").split("#")[0])) if gfile.exists() else None)
     pages = sorted((p.parent.name for p in (ROOT / "dpt").glob("*/index.html") if re.match(r"[a-z][a-z\-]*\d", p.parent.name)), key=sort_key)
     out, n = [], 0
+    closed = set() if all_kinds else closed_rows()   # --all-kinds chỉ để thử: dựng đủ
+    for name, row_no in sorted(closed):
+        if only and name not in only: continue
+        out.append("UPDATE tasks SET status = 'done', claimed_by = NULL, claim_expires = NULL "
+                   f"WHERE sutta = {q(name)} AND row_no = {row_no} AND status IN ('open', 'claimed');")
     # pos đếm trên MỌI bài (trước khi lọc --only/--groups) để mở thêm bộ không làm đổi số của bài đã nạp.
     for pos, name in enumerate(pages):
         if only and name not in only: continue
         if groups and not only and ORDER[sort_key(name)[0]] not in groups: continue
         h = (ROOT / "dpt" / name / "index.html").read_text("utf-8")
         for row_no, m in enumerate(ROW.finditer(h), 1):
+            if (name, row_no) in closed: continue
             k = kind_of(m.group(3))
             vi_html = m.group(2)
             if k and k[0] == "ra_soat" and 'class="fq"' in vi_html: k = SPELL            # chữ máy nghi: ưu tiên hơn
