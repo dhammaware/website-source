@@ -53,12 +53,20 @@
 .today .tp-f .tp-lk{flex:none}
 .today .tp-note{margin:8px 0 0;color:var(--muted);font-size:.8rem}
 .today .tp-in{display:block;width:100%;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px/1 Inter,sans-serif}
-.today .tp-city{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px;max-height:176px;margin-top:8px;overflow:auto}
+.today .tp-city{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 4px;max-height:min(320px,44vh);margin:8px 0 12px;padding:0 4px 4px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px}
 .today .tp-city button{min-height:32px;padding:4px 8px;border:0;border-radius:7px;background:none;color:var(--ink);font-size:.85rem;text-align:left}
 .today .tp-city button:hover,.today .tp-city [aria-pressed=true]{background:var(--soft)}
 .today .tp-city [aria-pressed=true]{font-weight:600}
 .today .tp-city p,.today .tp-city h3,.today .tp-city .tp-home{grid-column:1/-1}
-.today .tp-city h3{margin:8px 8px 2px;color:var(--muted);font-size:.78rem;font-weight:600}
+.today .tp-city h3{position:sticky;top:0;margin:0 -4px;padding:8px 12px 4px;border:0;background:var(--surface);color:var(--muted);font:600 .76rem/1.4 Inter,sans-serif}
+.today .tp-city .tp-home{display:block;min-height:44px;padding:5px 8px;border-top:1px solid var(--line);border-radius:0;line-height:1.35}
+.today .tp-city h3+.tp-home{border-top:0}
+.today .tp-home span,.today .tp-home small{display:block}
+.today .tp-home small{color:var(--muted);font-size:.76rem;font-weight:400}
+.today .tp-where h2{flex:none;max-width:6.8em}
+.today .tp-where .tp-lk{min-width:0;justify-content:flex-end}
+.today .tp-where .tp-lk span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today .tp-where .tp-lk svg{flex:none}
 .today .tp-op{display:flex;gap:8px;align-items:center;min-height:30px;font-size:.86rem;cursor:pointer}
 .today .tp-op input{flex:none;margin:0;accent-color:var(--brand)}
 .today .tp-op small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}

@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20261231c", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20261231d", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -71,7 +71,11 @@
 
   /* ---- Tính và ghi ngày giờ ---- */
   function place() { return choice.geo ? { lat: choice.geo[0], lon: choice.geo[1] } : { lat: cities[choice.city][0], lon: cities[choice.city][1], zone: cities[choice.city][2] }; }
-  function placeName() { return choice.geo ? text.myPlace : text.cities[choice.city]; }
+  // Tên trong dữ liệu có dạng "Tên (địa phương, nước)": tách làm dòng chính và dòng phụ
+  function nameParts(id) { var s = text.cities[id], m = s.match(/^(.*?)\s*[(（]([^()（）]*)[)）]$/); return m ? [m[1], m[2]] : [s, ""]; }
+  // Ở màn hình chính bỏ chữ loại nơi (Thiền viện, Chùa…) để phần phân biệt không bị cắt
+  var KIND = /^(Thiền viện|Chùa|Trung tâm Thiền Quốc tế) | (Monastery|Pagoda|International Meditation Center|Meditation Centre|禅院|禪院|寺)(?= –|$)/g;
+  function placeName() { return choice.geo ? text.myPlace : nameParts(choice.city)[0].replace(KIND, ""); }
   function methodOf(id) { return id === "custom" ? { minutes: choice.minutes } : METHODS[id]; }
   function methodName(id) { var m = methodOf(id); return m.angle ? text[id] : id === "custom" ? fill(text.beforeSR, m.minutes) : text[id] + ": " + fill(text.beforeSR, m.minutes); }
   function clock(min) {
@@ -128,12 +132,17 @@
   }
   function missing() { return el("p", "tp-note", text.noData.replace("{a}", longDate(table.from)).replace("{b}", longDate(table.until))); }
 
+  function placeHead(date) {
+    var name = el("span", null, placeName()), b = link([name, triangle()], function () { go("place"); });
+    b.title = choice.geo ? text.myPlace : text.cities[choice.city];
+    var h = head(date, b); h.className += " tp-where"; return h;
+  }
   function drawMain(today) {
     var iso = isoOf(today), times = sunTimes.dayTimes(today, place(), methodOf(choice.method), choice.margin), u = uposatha.describe(table, choice.calendar, iso);
     function tile(name, tip, value, sub) { return el("div", "tp-t", [el("small", null, [name, info(tip, name)]), el("b", null, clock(value)), el("em", null, sub)]); }
     var dawnSub = el("span", null, text.dawnPali); dawnSub.lang = "pi";
     var out = [el("section", "tp-s", [
-      head(longDate(iso), link([placeName(), triangle()], function () { go("place"); })),
+      placeHead(longDate(iso)),
       el("div", "tp-two", [tile(text.dawn, "tipDawn", times.dawn, dawnSub), tile(text.noon, "tipNoon", times.noon, text.noonSub)]),
       el("div", "tp-row", [text.sunrise, el("span", "r", clock(times.sunrise))]),
       el("div", "tp-row", [text.method, info("tipMethod", text.method), (function () { var b = link([methodName(choice.method), triangle()], function () { go("place", "[name=today-method]:checked"); }); b.className = "tp-sel r"; return b; })()]),
@@ -158,14 +167,19 @@
       if (name.indexOf(" pa auk ") >= 0) name += " paauk";
       return name.indexOf(key) >= 0 || words.every(function (w) { return name.indexOf(" " + w) >= 0; });
     });
-    // Chùa, thiền viện đứng sau các thành phố, một cột vì tên dài
-    var titled = false;
-    found.slice(0, key ? 12 : 200).forEach(function (id) {
-      var home = cities[id][3] === "monastery", b = el("button", home ? "tp-home" : null, text.cities[id]);
-      if (home && !titled) { titled = true; box.appendChild(el("h3", null, text.monasteries)); }
-      b.setAttribute("aria-pressed", String(!choice.geo && id === choice.city));
-      b.addEventListener("click", function () { choice.geo = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
-      box.appendChild(b);
+    // Ba nhóm: thành phố (hai cột), chùa ở Việt Nam, rồi Pa-Auk và các nước (một cột, hai dòng)
+    var shown = found.slice(0, key ? 12 : 200);
+    function groupOf(id) { return cities[id][3] !== "monastery" ? 0 : cities[id][2] === "Asia/Ho_Chi_Minh" ? 1 : 2; }
+    ["groupCities", "groupVietnam", "groupWorld"].forEach(function (title, n) {
+      var ids = shown.filter(function (id) { return groupOf(id) === n; });
+      if (!ids.length) return;
+      box.appendChild(el("h3", null, text[title]));
+      ids.forEach(function (id) {
+        var p = nameParts(id), b = n ? el("button", "tp-home", [el("span", null, p[0]), el("small", null, p[1])]) : el("button", null, text.cities[id]);
+        b.setAttribute("aria-pressed", String(!choice.geo && id === choice.city));
+        b.addEventListener("click", function () { choice.geo = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
+        box.appendChild(b);
+      });
     });
     if (!found.length) box.appendChild(el("p", "tp-note", text.noCity));
     return box;
