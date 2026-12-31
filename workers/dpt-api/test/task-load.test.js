@@ -24,7 +24,7 @@ function page(name, marks) {
 }
 async function load() {
   const sql = execFileSync('python3', [join(dir, 'tools', 'dpt_tasks.py')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  const res = await db.batch(sql.split('\n').filter((l) => l.startsWith('INSERT')).map((l) => db.prepare(l)));
+  const res = await db.batch(sql.split('\n').filter((l) => l.startsWith('INSERT') || l.startsWith('UPDATE')).map((l) => db.prepare(l)));
   return res.reduce((n, r) => n + r.meta.rows_written, 0);
 }
 const queue = async () => (await db.prepare("SELECT sutta, row_no FROM tasks WHERE kind = 'chinh_ta' ORDER BY ease DESC, priority DESC, id").all())
@@ -69,6 +69,16 @@ test('trang kinh đổi chữ Việt thì hàng chưa ai nhận theo chữ mới
   await db.prepare("UPDATE tasks SET vi = 'chữ cũ' WHERE sutta = 'mn1' AND row_no = 1").run();
   assert.ok((await load()) > 0);
   assert.equal((await db.prepare(q).first()).vi, current);
+  assert.equal(await load(), 0);
+});
+
+test('hàng ghi trong closed-tasks.tsv thì đóng và không nạp lại', async () => {
+  const q = "SELECT status FROM tasks WHERE sutta = 'mn1' AND row_no = 1";
+  mkdirSync(join(dir, 'data', 'dpt'), { recursive: true });
+  writeFileSync(join(dir, 'data', 'dpt', 'closed-tasks.tsv'), '# ghi chú\nmn1\t1\t1.1\t2026-12-31\t-\n');
+  assert.ok((await load()) > 0);
+  assert.equal((await db.prepare(q).first()).status, 'done');
+  assert.equal((await queue()).includes('mn1:1'), true);   // hàng còn trong bảng, chỉ đổi trạng thái
   assert.equal(await load(), 0);
 });
 
