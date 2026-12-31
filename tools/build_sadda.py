@@ -493,6 +493,17 @@ def stress_note(e, t):
     i = stress_index(e["syllables"])
     return t["hintnote"] if i == 0 else t["hintnote_at"].format(s=e["syllables"].split("·")[i])
 
+def og_image_tags(eid, lang):
+    """Ảnh xem trước riêng của từ (do build_og_images.mjs vẽ); chưa có thì dùng ảnh chung."""
+    f = ROOT/"sadda"/"og-images.json"
+    key = f"{eid}/og-{lang}.png"
+    ver = json.loads(f.read_text("utf-8")).get(key) if f.exists() else None
+    if not ver or not (ROOT/"sadda"/key).exists():
+        return f'<meta property="og:image" content="{SITE}/og-image.png">'
+    return (f'<meta property="og:image" content="{SITE}/sadda/{key}?v={ver}">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">')
+
 def page(e, lang, draft):
     t = L[lang]; w = e["lemma"]; other = "en" if lang=="vi" else "vi"
     ttl = t["title" if e["examples"] else "title0"].format(w=w)
@@ -581,7 +592,7 @@ def page(e, lang, draft):
 <meta property="og:title" content="{esc(ttl)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/og-image.png">
+{og_image_tags(e["id"], lang)}
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
