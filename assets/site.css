@@ -725,3 +725,4 @@ html:lang(lo) :is(body,p,li,a,button,span,div){line-height:1.85;letter-spacing:0
 html:lang(my) :is(body,p,li,a,button,span,div){line-height:2;letter-spacing:0}
 html:lang(km) :is(body,p,li,a,button,span,div){line-height:2;letter-spacing:0}
 html:is(:lang(si),:lang(my),:lang(km),:lang(lo)) :is(h1,h2,h3){line-height:1.7;letter-spacing:0}
+.stt .pj-i{width:20px;height:20px;font-size:.75rem;margin-left:2px;vertical-align:middle}

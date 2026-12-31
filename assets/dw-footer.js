@@ -63,7 +63,7 @@
     }
     var row = [[L.about, t.about], [L.faq, t.faq], [L.feedback, t.feedback], [L.legal, t.legal], [L.download, t.download]];
     var ic = icons(L.base, L.en, lang);
-    return '<div class="f-mark" aria-hidden="true"></div><p class="f-tag">' + esc(t.tag) + '</p>' +
+    return '<div class="f-mark" aria-hidden="true"></div>' +
       '<nav class="f-links" aria-label="' + esc(t.nav) + '">' + row.map(function (p, i) { return '<span class="fl">' + (i ? '<i aria-hidden="true">•</i>' : "") + '<a href="' + esc(p[0]) + '">' + esc(p[1]) + "</a></span>"; }).join("") + "</nav>" +
       '<div class="f-icons">' + ic.map(function (x) { return '<a href="' + esc(x[0]) + '" title="' + esc(x[1]) + '" aria-label="' + esc(x[1]) + '"' + (x[0].indexOf("http") === 0 ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + x[2] + "</a>"; }).join("") + "</div>" +
       '<div class="f-fine">' + COPY + "</div>";
