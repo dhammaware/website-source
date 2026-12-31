@@ -572,7 +572,25 @@
   "vitakkāna": "vitakka",
   "vitakkānaṃ": "vitakka",
   "vitakkāse": "vitakka",
-  "vitakkāya": "vitakka"
+  "vitakkāya": "vitakka",
+  "viññāṇa": "vinnana",
+  "viññāṇamhi": "vinnana",
+  "viññāṇamhā": "vinnana",
+  "viññāṇasmiṃ": "vinnana",
+  "viññāṇasmā": "vinnana",
+  "viññāṇassa": "vinnana",
+  "viññāṇato": "vinnana",
+  "viññāṇaṃ": "vinnana",
+  "viññāṇe": "vinnana",
+  "viññāṇebhi": "vinnana",
+  "viññāṇehi": "vinnana",
+  "viññāṇena": "vinnana",
+  "viññāṇesu": "vinnana",
+  "viññāṇā": "vinnana",
+  "viññāṇāna": "vinnana",
+  "viññāṇānaṃ": "vinnana",
+  "viññāṇāni": "vinnana",
+  "viññāṇāya": "vinnana"
  },
  "vi": {
   "cận định": "upacara-samadhi",
@@ -584,6 +602,7 @@
   "lạc": "sukha",
   "nhất tâm": "ekaggata",
   "thiền": "jhana",
+  "thức": "vinnana",
   "tuệ": "panna",
   "tâm": "citta",
   "tín": "saddha",
@@ -766,6 +785,11 @@
    "l": "vicikicchā",
    "vi": "sự nghi ngờ; sự phân vân, không dứt khoát.",
    "en": "doubt; uncertainty; indecisiveness"
+  },
+  "vinnana": {
+   "l": "viññāṇa",
+   "vi": "thức; sự nhận thức; uẩn thứ năm trong năm uẩn.",
+   "en": "consciousness; awareness; cognition; fifth of the five aggregates"
   },
   "viriya": {
    "l": "viriya",
