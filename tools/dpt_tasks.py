@@ -46,11 +46,12 @@ UPDATE_IF_CHANGED = ("UPDATE SET " + ", ".join(f"{c} = excluded.{c}" for c in RE
                      + " OR ".join(f"tasks.{c} IS NOT excluded.{c}" for c in REFRESH) + ");")
 
 def closed_rows():
-    """Hàng đã đóng theo lời Sư (data/dpt/closed-tasks.tsv): không phát cho tình nguyện viên nữa."""
+    """Hàng đã đóng theo lời Sư (data/dpt/closed-tasks.tsv): không phát cho tình nguyện viên nữa.
+    row_no là "*" thì đóng cả bài; dòng "*", "*" đóng mọi bài."""
     f = ROOT / "data" / "dpt" / "closed-tasks.tsv"
     if not f.exists(): return set()
     cells = (l.split("\t") for l in f.read_text("utf-8").splitlines() if l and not l.startswith("#"))
-    return {(c[0], int(c[1])) for c in cells}
+    return {(c[0], c[1] if c[1] == "*" else int(c[1])) for c in cells}
 
 def plain(fragment):
     label = re.match(r'<span class="n">([^<]*)</span>', fragment)
@@ -94,17 +95,24 @@ def main(argv):
     pages = sorted((p.parent.name for p in (ROOT / "dpt").glob("*/index.html") if re.match(r"[a-z][a-z\-]*\d", p.parent.name)), key=sort_key)
     out, n = [], 0
     closed = set() if all_kinds else closed_rows()   # --all-kinds chỉ để thử: dựng đủ
-    for name, row_no in sorted(closed):
-        if only and name not in only: continue
+    close_all = ("*", "*") in closed
+    if close_all:
         out.append("UPDATE tasks SET status = 'done', claimed_by = NULL, claim_expires = NULL "
-                   f"WHERE sutta = {q(name)} AND row_no = {row_no} AND status IN ('open', 'claimed');")
+                   "WHERE kind = 'chinh_ta' AND status IN ('open', 'claimed');")
+        closed = set()
+    for name, row_no in sorted(closed, key=str):
+        if only and name not in only: continue
+        if row_no != "*" and (name, "*") in closed: continue   # đã đóng cả bài
+        out.append("UPDATE tasks SET status = 'done', claimed_by = NULL, claim_expires = NULL "
+                   f"WHERE sutta = {q(name)} AND " + ("kind = 'chinh_ta'" if row_no == "*" else f"row_no = {row_no}")
+                   + " AND status IN ('open', 'claimed');")
     # pos đếm trên MỌI bài (trước khi lọc --only/--groups) để mở thêm bộ không làm đổi số của bài đã nạp.
     for pos, name in enumerate(pages):
         if only and name not in only: continue
         if groups and not only and ORDER[sort_key(name)[0]] not in groups: continue
         h = (ROOT / "dpt" / name / "index.html").read_text("utf-8")
         for row_no, m in enumerate(ROW.finditer(h), 1):
-            if (name, row_no) in closed: continue
+            if close_all or (name, row_no) in closed or (name, "*") in closed: continue
             k = kind_of(m.group(3))
             vi_html = m.group(2)
             if k and k[0] == "ra_soat" and 'class="fq"' in vi_html: k = SPELL            # chữ máy nghi: ưu tiên hơn

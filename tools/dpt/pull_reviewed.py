@@ -25,6 +25,13 @@ def parse(data):
         if not isinstance(s, str) or not SUTTA.fullmatch(s): raise ValueError("mã bài lạ")
     return sorted(set(data["suttas"]))
 
+def closed_suttas():
+    """Bài có hàng đóng không qua người rà (data/dpt/closed-tasks.tsv). Máy chủ thấy hàng ấy là xong,
+    nhưng chữ chưa ai rà, nên không được coi là bài đã rà soát hoàn chỉnh."""
+    path = ROOT / "data" / "dpt" / "closed-tasks.tsv"
+    if not path.exists(): return set()
+    return {ln.split("\t")[0] for ln in path.read_text("utf-8").splitlines() if ln.strip() and not ln.startswith("#")}
+
 def fetch():
     req = urllib.request.Request(API, headers={"User-Agent": AGENT})
     for n in range(1, TRIES + 1):
@@ -37,7 +44,8 @@ def fetch():
 
 def main():
     try:
-        suttas = parse(fetch())
+        closed = closed_suttas()
+        suttas = [s for s in parse(fetch()) if s not in closed and "*" not in closed]
     except (OSError, http.client.HTTPException, ValueError) as e:
         print(f"::error::Không lấy được danh sách bài đã rà soát ({e})."); return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)

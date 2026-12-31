@@ -82,8 +82,24 @@ test('hàng ghi trong closed-tasks.tsv thì đóng và không nạp lại', asyn
   assert.equal(await load(), 0);
 });
 
+test('dòng "*" trong closed-tasks.tsv đóng cả bài', async () => {
+  writeFileSync(join(dir, 'data', 'dpt', 'closed-tasks.tsv'), 'mn1\t*\t-\t2026-12-31\t-\n');
+  assert.ok((await load()) > 0);
+  const left = await db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE sutta = 'mn1' AND status != 'done'").first();
+  assert.equal(left.n, 0);
+  assert.equal(await load(), 0);
+});
+
 test('hàng đang có người giữ không bị sửa', async () => {
   await db.prepare("UPDATE tasks SET status = 'claimed' WHERE sutta = 'dn2' AND row_no = 1").run();
   page('dn2', [2, 0, 1, 1]);
+  assert.equal(await load(), 0);
+});
+
+test('dòng "* *" đóng mọi bài, không nạp hàng nào', async () => {
+  writeFileSync(join(dir, 'data', 'dpt', 'closed-tasks.tsv'), '*\t*\t-\t2026-12-31\t-\n');
+  await load();
+  const left = await db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE kind = 'chinh_ta' AND status IN ('open','claimed')").first();
+  assert.equal(left.n, 0);
   assert.equal(await load(), 0);
 });
