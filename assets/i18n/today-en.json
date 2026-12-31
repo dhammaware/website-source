@@ -68,7 +68,7 @@
  "tipUposatha": "Each country follows its own calendar and dates may differ. Dates come from a table checked against published calendars, not guessed from the moon. Vietnam follows its lunar calendar: days 8, 15, 23 and the last day of the month. Sri Lanka and Laos are waiting to be checked. Your monastery may keep its own calendar.",
  "tipGeo": "The browser asks first; if you agree, the location is read exactly once. Coordinates are rounded to about 1 km, kept on this device, and removed when you choose a city.",
  "cities": {
-  "saigon": "Ho Chi Minh City",
+  "saigon": "Saigon",
   "hanoi": "Hanoi",
   "hue": "Huế",
   "danang": "Da Nang",
