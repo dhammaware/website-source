@@ -45,6 +45,12 @@ def main():
             s = serve(body, code); r = run(root, s.server_port); s.shutdown()
             assert r.returncode == 1, (body, r.stdout)
             assert out.read_text("utf-8") == first   # lỗi thì giữ tệp cũ
+        # bài có hàng đóng không qua người rà thì không vào danh sách
+        (root / "data" / "dpt").mkdir(parents=True)
+        (root / "data" / "dpt" / "closed-tasks.tsv").write_text("# ghi chú\ndn1\t*\t-\t2026-12-31\t-\n", "utf-8")
+        s = serve(json.dumps({"ok": True, "suttas": ["dn1", "mn10"]}))
+        assert run(root, s.server_port).returncode == 0; s.shutdown()
+        assert json.loads(out.read_text("utf-8"))["suttas"] == ["mn10"]
     print("OK")
 
 if __name__ == "__main__":
