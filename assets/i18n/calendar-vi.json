@@ -1,0 +1,18 @@
+{
+ "title": "Lịch",
+ "tradition": "Truyền thống",
+ "retreat": "An cư Kiết hạ 2027",
+ "uposatha": "Lịch Bố-tát",
+ "enter1": "Nhập Hạ trước",
+ "pavarana1": "Tự tứ (Hạ trước)",
+ "kathina": "Mùa Kaṭhina",
+ "enter2": "Nhập Hạ sau",
+ "pavarana2": "Tự tứ (Hạ sau)",
+ "adjust": "Chỉnh ngày theo trú xứ",
+ "adjustNote": "Chỗ ở nhập Hạ hay Tự tứ khác ngày thì đổi ở đây. Ngày đã chỉnh chỉ lưu trong trình duyệt này; mùa Kaṭhina dời theo ngày Tự tứ của Hạ trước.",
+ "reset": "Dùng lại ngày trong bảng",
+ "own": "đã chỉnh",
+ "badDate": "Ngày này chưa dùng được: cần thuộc năm 2027, và Tự tứ phải sau ngày nhập Hạ.",
+ "until": "Lịch hiện có đến {d}.",
+ "tipRetreat": "Ngày tính theo lịch chung của từng truyền thống. Lịch Việt Nam theo âm lịch: nhập Hạ 16/6, Tự tứ rằm tháng 9. Mùa Kaṭhina là một tháng sau Tự tứ, dành cho trú xứ đã an cư Hạ trước. Chùa, thiền viện nơi mình ở có thể theo ngày khác."
+}

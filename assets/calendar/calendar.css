@@ -1,0 +1,40 @@
+/* SPDX-FileCopyrightText: 2027 Devamanussānaṃ */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+/* Trang Lịch (/calendar/). Màu lấy theo biến nền của trang. */
+.cal-page{box-sizing:border-box;max-width:760px;margin:0 auto;padding:16px 14px 40px;font:400 .95rem/1.5 Inter,sans-serif;color:var(--ink)}
+.cal-page *{box-sizing:border-box}
+.cal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem}
+.cal-top a{color:var(--brand);text-decoration:none}
+.cal-top nav{display:flex;gap:12px}
+.cal-top [aria-current]{color:var(--ink);font-weight:600}
+.cal-page h1{margin:18px 0 12px;font-size:1.5rem}
+.cal-page h2{margin:0;padding:0;border:0;font-size:1.1rem}
+.cal-page h3{margin:0 0 6px;font-size:.92rem;text-transform:capitalize}
+.cal-page section{margin:24px 0 0;padding:0;border:0}
+.cal-h,.cal-who{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:9px;background:var(--soft)}
+.cal-seg button{min-height:32px;padding:4px 7px;border:0;border-radius:7px;background:none;color:var(--muted);font:inherit;font-size:.86rem;cursor:pointer}
+.cal-seg [aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.cal-i{position:relative;display:inline-grid;place-items:center;flex:none;width:17px;height:17px;padding:0;border:1px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:italic 600 10.5px/1 Georgia,serif;cursor:pointer}
+.cal-i::after{content:"";position:absolute;inset:-7px}
+.cal-i:hover,.cal-i.on{color:var(--brand);border-color:var(--brand)}
+.cal-t{width:100%;border-collapse:collapse}
+.cal-t th,.cal-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cal-t th{font-weight:500;color:var(--muted);width:45%}
+.cal-t td{font-variant-numeric:tabular-nums}
+.cal-t td small{display:block;color:var(--brand);font-size:.78rem}
+.cal-adjust{margin-top:10px}
+.cal-adjust summary{cursor:pointer;color:var(--brand);padding:4px 0}
+.cal-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cal-f label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--muted)}
+.cal-f input,.cal-b{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.cal-b{cursor:pointer}
+.cal-n{margin:8px 0;color:var(--muted);font-size:.86rem}
+.cal-n:empty{display:none}
+.cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.cal-m ul{list-style:none;margin:0;padding:0}
+.cal-m li{display:grid;grid-template-columns:2em 2.6em 1fr;gap:6px;align-items:baseline;padding:3px 6px;border-radius:6px}
+.cal-m li b{text-align:right;font-variant-numeric:tabular-nums}
+.cal-m li span,.cal-m li small{color:var(--muted);font-size:.8rem}
+.cal-m li.full,.cal-m li.new{background:var(--soft)}
+@media (max-width:360px){.cal-seg button{padding:4px 4px;font-size:.8rem}}

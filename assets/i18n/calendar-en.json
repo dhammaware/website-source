@@ -1,0 +1,18 @@
+{
+ "title": "Calendar",
+ "tradition": "Tradition",
+ "retreat": "Rains retreat (Vassa) 2027",
+ "uposatha": "Uposatha days",
+ "enter1": "First rains entry",
+ "pavarana1": "Pavāraṇā (first rains)",
+ "kathina": "Kaṭhina season",
+ "enter2": "Second rains entry",
+ "pavarana2": "Pavāraṇā (second rains)",
+ "adjust": "Adjust dates for your monastery",
+ "adjustNote": "If your monastery enters the rains or holds Pavāraṇā on another day, change it here. Adjusted dates are kept only in this browser; the Kaṭhina season moves with the first Pavāraṇā.",
+ "reset": "Use the table dates again",
+ "own": "adjusted",
+ "badDate": "That date cannot be used: it needs to be in 2027, and Pavāraṇā must come after the rains entry.",
+ "until": "The calendar currently runs to {d}.",
+ "tipRetreat": "Dates follow the common calendar of each tradition. The Vietnamese calendar is lunar: entry on the 16th of the 6th month, Pavāraṇā on the full moon of the 9th. The Kaṭhina season is the month after Pavāraṇā, for residences that kept the first rains. Your own monastery may follow another date."
+}
