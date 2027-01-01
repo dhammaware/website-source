@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url), root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8"), json = (p) => JSON.parse(read(p));
@@ -35,11 +36,14 @@ assert.equal(moved.kathinaEnd, "2027-11-14");
 for (const bad of ["2028-07-19", "2027-02-30", "x", "2027-11-30"]) assert.equal(vassa.merge(base, { enter1: bad }, 2027).dates.enter1, base.enter1, bad);
 
 const words = ["vi", "en", "zh-hant", "zh-hans"].map((l) => json(`assets/i18n/calendar-${l}.json`));
-for (const w of words) assert.deepEqual(Object.keys(w).sort(), Object.keys(words[0]).sort());
+// fullOf, lunarMonths chỉ dùng cho tên tháng âm lịch ở bản Việt
+const keys = (w) => Object.keys(w).filter((k) => k !== "fullOf" && k !== "lunarMonths").sort();
+for (const w of words) assert.deepEqual(keys(w), keys(words[0]));
 for (const page of ["calendar/", "en/calendar/", "zh-hant/calendar/", "zh-hans/calendar/"]) {
   const html = read(page + "index.html");
   assert.ok(html.includes("/assets/calendar/calendar.js") && html.includes("noindex"), page);
 }
 const code = read("assets/calendar/calendar.js");
 assert.ok(!code.includes("innerHTML") && !/https?:\/\//.test(code.replaceAll("http://www.w3.org/2000/svg", "")), "trang Lịch không gọi ra ngoài, không ghép HTML");
+execFileSync(process.execPath, [new URL("tools/build_calendar.mjs", root).pathname, "--check"], { stdio: "inherit" });
 console.log("Trang Lịch: đạt");

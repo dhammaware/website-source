@@ -2,41 +2,63 @@
 <!--
  SPDX-FileCopyrightText: 2027 Devamanussānaṃ
  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ Tệp sinh bởi tools/build_calendar.mjs, không sửa tay.
 -->
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>历法 · DhammaWare</title>
-<meta name="description" content="全年布萨日，以及雨安居、自恣、迦絺那衣的日期。">
+<title>DhammaCalendar · 历法</title>
+<meta name="description" content="布萨日、月相与雨安居：四个传统的入安居、自恣与迦𫄨那衣日期。">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<script src="/assets/calendar/calendar.js?v=20270101h"></script>
+<script src="/assets/calendar/calendar.js?v=20270101j"></script>
 <link rel="stylesheet" href="/assets/site.css?v=20261231b">
-<link rel="stylesheet" href="/assets/calendar/calendar.css?v=20270101h">
+<link rel="stylesheet" href="/assets/calendar/calendar.css?v=20270101j">
 </head>
 <body>
 <main class="cal-page">
   <div class="cal-top">
-    <a href="/zh-hans/">DhammaWare</a>
-    <nav aria-label="Language">
-      <a href="/calendar/" lang="vi">VI</a>
-      <a href="/en/calendar/" lang="en">EN</a>
-      <a href="/zh-hant/calendar/" lang="zh-Hant">繁</a>
-      <a href="/zh-hans/calendar/" lang="zh-Hans" aria-current="page">简</a>
-    </nav>
+    <h1 class="cal-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10.5A7.5 7.5 0 0 1 11 3z"/><circle cx="18" cy="6" r="3"/></svg>
+      <span>Dhamma<b>Calendar</b></span>
+    </h1>
+    <div id="cal-pick"></div>
+    <div class="cal-tools">
+      <button type="button" id="cal-settings" hidden></button>
+      <button type="button" id="cal-about" hidden></button>
+    </div>
   </div>
-  <div class="cal-head">
-    <h1>历法</h1>
-    <p class="cal-pali" lang="pi">Uposatha · Vassa · Pavāraṇā · Kaṭhina</p>
-    <p class="cal-be" id="cal-be"></p>
-  </div>
-  <noscript><p>本页需要 JavaScript 才能显示历表。</p></noscript>
   <div id="cal"></div>
+  <noscript><div class="cal-fallback">
+<p>互动历需要 JavaScript。以下为 2027 年日期。</p>
+<table class="cal-table"><tr><th></th><th>越南</th><th>缅甸 · 泰国 · 柬埔寨</th></tr>
+<tr><th>前安居入雨安居</th><td>19/07</td><td>19/07</td></tr>
+<tr><th>后安居入雨安居</th><td>17/08</td><td>18/08</td></tr>
+<tr><th>自恣（前安居）</th><td>14/10</td><td>15/10</td></tr>
+<tr><th>自恣（后安居）</th><td>12/11</td><td>13/11</td></tr>
+<tr><th>迦𫄨那衣时节结束</th><td>12/11</td><td>13/11</td></tr></table>
+<table class="cal-table"><tr><th>月份</th><th>越南</th><th>缅甸 · 泰国 · 柬埔寨</th></tr>
+<tr><th>1</th><td>○ 22 · ● 7</td><td>○ 22 · ● 7</td></tr>
+<tr><th>2</th><td>○ 20 · ● 5</td><td>○ 21 · ● 6</td></tr>
+<tr><th>3</th><td>○ 22 · ● 7</td><td>○ 22 · ● 7</td></tr>
+<tr><th>4</th><td>○ 21 · ● 6</td><td>○ 21 · ● 6</td></tr>
+<tr><th>5</th><td>○ 20 · ● 5</td><td>○ 20 · ● 5</td></tr>
+<tr><th>6</th><td>○ 19 · ● 4</td><td>○ 19 · ● 4</td></tr>
+<tr><th>7</th><td>○ 18 · ● 3</td><td>○ 18 · ● 3</td></tr>
+<tr><th>8</th><td>○ 16 · ● 1, 31</td><td>○ 17 · ● 2, 31</td></tr>
+<tr><th>9</th><td>○ 15 · ● 29</td><td>○ 15 · ● 30</td></tr>
+<tr><th>10</th><td>○ 14 · ● 28</td><td>○ 15 · ● 29</td></tr>
+<tr><th>11</th><td>○ 12 · ● 27</td><td>○ 13 · ● 28</td></tr>
+<tr><th>12</th><td>○ 12 · ● 27</td><td>○ 13 · ● 27</td></tr></table>
+<p>○ 满月 · ● 新月</p>
+<p><a href="/calendar/" lang="vi">Lịch</a> · <a href="/en/calendar/" lang="en">Calendar</a> · <a href="/zh-hant/calendar/" lang="zh-Hant">曆法</a></p>
+  </div></noscript>
+  <p class="cal-foot"><a href="/zh-hans/">DhammaWare</a> · 上座部布萨与安居历 · 选项保存在本机</p>
 </main>
+<dialog class="cal-dialog" id="cal-dialog"></dialog>
 <script src="/assets/calendar/vassa.js?v=20270101a" defer></script>
-<script src="/assets/info-tip.js" defer></script>
 </body>
 </html>
