@@ -1612,7 +1612,7 @@
     ],
     [
      "「今日」面板中的上座部寺院列表：",
-     "此列表预先整理并随网站存放，仅在打开地点击择画面时加载。搜索与选择寺院不向外发送任何数据；所选寺院记在浏览器中。名称与位置来源：Overture Maps Foundation 及 © OpenStreetMap contributors (openstreetmap.org/copyright)；海拔取自 Copernicus。"
+     "此列表预先整理并随网站存放，仅在打开地点选择画面时加载。搜索与选择寺院不向外发送任何数据；所选寺院记在浏览器中。名称与位置来源：Overture Maps Foundation 及 © OpenStreetMap contributors (openstreetmap.org/copyright)；海拔取自 Copernicus。"
     ],
     [
      "从「今日」面板打印：",
