@@ -42,6 +42,16 @@ assert.ok(at("2027-01-22T12:17Z").lit > 0.99, "rằm 22/01/2027");
 assert.ok(Math.abs(at("2027-01-15T20:34Z").lit - 0.5) < 0.03 && at("2027-01-15T20:34Z").waxing, "thượng huyền 15/01/2027");
 assert.ok(Math.abs(at("2027-01-29T10:55Z").lit - 0.5) < 0.03 && !at("2027-01-29T10:55Z").waxing, "hạ huyền 29/01/2027");
 
+// Âm lịch Việt Nam: mốc Tết, tháng nhuận, và khớp bảng Bố-tát (rằm là 14 đến 16 âm, hắc nguyệt là 29, 30 hoặc mồng 1)
+const am = (iso) => { const x = require("../assets/calendar/vn-lunar.js").fromSolar(iso); return x.day + "/" + x.month + (x.leap ? "n" : ""); };
+for (const [iso, want] of [["2025-01-29", "1/1"], ["2025-07-25", "1/6n"], ["2026-02-17", "1/1"], ["2027-02-06", "1/1"], ["2027-01-08", "1/12"],
+  ["2027-09-15", "15/8"], ["2028-01-26", "1/1"], ["2028-06-23", "1/5n"], ["2033-12-22", "1/11n"]]) assert.equal(am(iso), want, "âm lịch " + iso);
+for (const e of JSON.parse(readFileSync(new URL("assets/today/uposatha-days.json", root), "utf8")).calendars.vietnam.days) {
+  const d = parseInt(am(e[0]), 10);
+  if (e[1] === "full") assert.ok(d >= 14 && d <= 16, "rằm " + e[0] + " là " + am(e[0]));
+  if (e[1] === "new") assert.ok(d >= 29 || d === 1, "hắc nguyệt " + e[0] + " là " + am(e[0]));
+}
+
 const words = ["vi", "en", "zh-hant", "zh-hans"].map((l) => json(`assets/i18n/calendar-${l}.json`));
 // fullOf, lunarMonths chỉ dùng cho tên tháng âm lịch ở bản Việt
 const keys = (w) => Object.keys(w).filter((k) => k !== "fullOf" && k !== "lunarMonths").sort();

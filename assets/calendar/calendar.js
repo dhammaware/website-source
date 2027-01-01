@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101m", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101q", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -14,16 +14,17 @@
   if (mode) { root.setAttribute("data-skin", skin); root.setAttribute("data-mode", mode); }
 
   var text, table, years, box, said = "", tab = "month", month = 0, selected = "", expanded = false, picking = false;
-  var choice = { calendar: "", who: "lay" }, own = {}, magha = "tabodwe";
+  var choice = { calendar: "", who: "lay" }, own = {}, magha = "tabodwe", lunarOn = false;
   function read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
-  function save() { write(STORE, { v: 1, adjust: own, magha: magha }); }
+  function save() { write(STORE, { v: 1, adjust: own, magha: magha, lunar: lunarOn }); }
   // Truyền thống và đối tượng dùng chung với khay "Hôm nay"
   function restore() {
     var shared = read(SHARED), mine = read(STORE);
     choice.calendar = CALENDARS.indexOf(shared.calendar) >= 0 ? shared.calendar : "myanmar";
     if (shared.who === "sangha") choice.who = "sangha";
     magha = mine.v === 1 && mine.magha === "tabaung" ? "tabaung" : "tabodwe";
+    lunarOn = mine.v === 1 && mine.lunar === true;
     own = mine.v === 1 && mine.adjust && typeof mine.adjust === "object" ? mine.adjust : {};
   }
   function choose(key, value) {
@@ -115,18 +116,21 @@
   // Cách gọi ngày theo từng truyền thống; lịch Việt Nam gọi theo âm lịch
   function lunar(e) {
     if (choice.calendar !== "vietnam") return fill(text[e[1]], { n: e[2] });
-    // Năm 2027 không nhuận: rằm tháng 1 dương là rằm tháng Chạp, từ tháng 2 là rằm tháng Giêng trở đi
-    if (e[1] === "full") return text.lunarMonths ? fill(text.fullOf, { m: text.lunarMonths[(+e[0].slice(5, 7) + 10) % 12 + 1] }) : text.lunarFull;
+    if (e[1] === "full") return text.lunarMonths ? fill(text.fullOf, { m: text.lunarMonths[window.vnLunar.fromSolar(e[0]).month] }) : text.lunarFull;
     if (e[1] === "new") return fill(text.lunarEnd, { n: e[2] });
     return fill(e[2] <= 10 ? text.lunarEarly : text.lunarDay, { n: e[2] });
   }
+  // Ngày âm lịch chỉ hiện khi người đọc bật và đang chọn lịch Việt Nam, không đắp sang lịch nước khác
+  function lunarDate(iso) { return lunarOn && choice.calendar === "vietnam" ? window.vnLunar.fromSolar(iso) : null; }
+  function lunarLine(x) { return fill(x.leap ? text.lunarLeap : text.lunarDate, { d: x.day, m: x.month }); }
+  function lunarCell(x) { return el("small", "cal-am", x.day === 1 ? "1/" + x.month + (x.leap ? text.leapMark : "") : String(x.day)); }
   // Những gì rơi vào một ngày: kỳ Bố-tát, đại lễ, mốc An cư
   function events(iso) {
     var year = years[YEAR][choice.calendar], days = year.days, now = current(), d = now.dates, holidays = [];
     function add(name, term, note) { holidays.push({ name: name, term: term, note: note }); }
-    if (iso === (magha === "tabaung" && year.maghaAlt ? year.maghaAlt : days.magha)) add("Māgha", "Māgha", text.descMagha);
-    if (iso === days.vesakha) add("Vesākha", "Vesākha", text.descVesakha);
-    if (iso === days.asalha) add("Āsāḷha", "Āsāḷha", text.descAsalha);
+    if (iso === (magha === "tabaung" && year.maghaAlt ? year.maghaAlt : days.magha)) add(text.nameMagha, "Māgha", text.descMagha);
+    if (iso === days.vesakha) add(text.nameVesakha, "Vesākha", text.descVesakha);
+    if (iso === days.asalha) add(text.nameAsalha, "Āsāḷha", text.descAsalha);
     if (iso === d.enter1) add(text.enter1, "Purimikā", text.descEnter1);
     if (iso === d.enter2) add(text.enter2, "Pacchimikā", text.descEnter2);
     if (iso === d.pavarana1) add(text.pavarana1, "Pavāraṇā", text.descPavarana);
@@ -139,7 +143,8 @@
   }
   // Nội dung mô tả một ngày, dùng cho khung nổi và cho phần mở rộng ở đáy
   function describe(iso, ev) {
-    var out = [el("strong", null, weekday(iso) + ", " + full(iso))];
+    var out = [el("strong", null, weekday(iso) + ", " + full(iso))], am = lunarDate(iso);
+    if (am) out.push(el("p", "cal-amline", lunarLine(am)));
     if (ev.day) out.push(el("p", "cal-line1", [moon(ev.day[1]), el("span", null, [lunar(ev.day) + " · ", pali(PALI[ev.day[1]])])]));
     ev.holidays.forEach(function (h) { out.push(el("p", null, [el("b", null, h.name), " ", h.term === h.name ? "" : pali(h.term), el("br"), h.note])); });
     return out;
@@ -154,9 +159,11 @@
   function showTip(cell, iso) {
     if (iso === muted) return;
     var ev = events(iso);
-    clearTimeout(timer); if (tip) { tip.remove(); tip = null; }
-    if (!ev.day && !ev.holidays.length) return;
-    tip = el("div", "cal-tip", describe(iso, ev)); tip.id = "cal-tip"; tip.setAttribute("role", "tooltip");
+    if (ev.day || ev.holidays.length) popTip(cell, describe(iso, ev)); else hideTip(true);
+  }
+  function popTip(cell, content, cls) {
+    clearTimeout(timer); if (tip) tip.remove();
+    tip = el("div", cls ? "cal-tip " + cls : "cal-tip", content); tip.id = "cal-tip"; tip.setAttribute("role", "tooltip");
     tip.addEventListener("pointerenter", function () { clearTimeout(timer); });
     tip.addEventListener("pointerleave", function () { hideTip(); });
     document.body.appendChild(tip);
@@ -164,6 +171,14 @@
     var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, view - w - 8));
     var top = r.bottom + 6 + h > window.innerHeight - 8 && r.top - h - 6 > 8 ? r.top - h - 6 : r.bottom + 6;
     tip.style.left = left + window.scrollX + "px"; tip.style.top = top + window.scrollY + "px";
+  }
+
+  // Gắn khung nổi cho một phần tử: rê chuột hoặc đi tới bằng bàn phím
+  function hoverTip(node, show) {
+    node.addEventListener("pointerenter", function (p) { if (p.pointerType === "mouse") show(); });
+    node.addEventListener("pointerleave", function () { if (node.isConnected) muted = ""; hideTip(); });
+    node.addEventListener("focus", function () { if (node.matches(":focus-visible")) show(); });
+    node.addEventListener("blur", function () { hideTip(); });
   }
 
   function segment(key, ids, label) {
@@ -226,27 +241,25 @@
   function monthGrid() {
     var first = YEAR + "-" + pad(month) + "-01", offset = (new Date(first + "T12:00:00Z").getUTCDay() + 6) % 7;
     var count = new Date(Date.UTC(YEAR, month, 0)).getUTCDate(), rows = Math.ceil((offset + count) / 7);
-    var now = today(), next = nextDay(), grid = el("div", "cal-grid");
+    var now = today(), next = nextDay(), grid = el("div", lunarDate(first) ? "cal-grid am" : "cal-grid");
     for (var w = 0; w < 7; w++) grid.appendChild(el("span", w === 6 ? "cal-wd sun" : "cal-wd", date(addDays("2027-01-04", w), { weekday: lang === "en" ? "short" : "narrow" })));
     if (lang === "vi") [].forEach.call(grid.children, function (c, i) { c.textContent = i === 6 ? "CN" : "T" + (i + 2); });
     for (var i = 0; i < rows * 7; i++) {
       var iso = addDays(first, i - offset);
-      if (iso.slice(0, 7) !== first.slice(0, 7)) { grid.appendChild(el("span", "cal-day out", el("b", null, String(+iso.slice(8))))); continue; }
-      (function (iso) {
+      var am = lunarDate(iso);
+      if (iso.slice(0, 7) !== first.slice(0, 7)) { grid.appendChild(el("span", "cal-day out", [el("b", null, String(+iso.slice(8))), am ? lunarCell(am) : ""])); continue; }
+      (function (iso, am) {
         var ev = events(iso), cls = "cal-day";
         if (ev.holidays.length) cls += " holy";
         if (next && next[0] === iso) cls += " next";
         if (iso === now) cls += " today";
         if (iso === selected) cls += " sel";
-        var b = button(cls, [el("b", null, String(+iso.slice(8))), ev.day ? moon(ev.day[1]) : ""], function () { muted = iso; select(iso); });
+        var b = button(cls, [el("b", null, String(+iso.slice(8))), am ? lunarCell(am) : "", ev.day ? moon(ev.day[1]) : ""], function () { muted = iso; select(iso); });
         b.dataset.d = iso; b.setAttribute("aria-pressed", String(iso === selected));
-        var name = title(ev); b.setAttribute("aria-label", full(iso) + (name ? ", " + name : ""));
-        b.addEventListener("pointerenter", function (p) { if (p.pointerType === "mouse") showTip(b, iso); });
-        b.addEventListener("pointerleave", function () { if (b.isConnected) muted = ""; hideTip(); });
-        b.addEventListener("focus", function () { if (b.matches(":focus-visible")) showTip(b, iso); });
-        b.addEventListener("blur", function () { hideTip(); });
+        var name = title(ev); b.setAttribute("aria-label", full(iso) + (am ? ", " + lunarLine(am) : "") + (name ? ", " + name : ""));
+        hoverTip(b, function () { showTip(b, iso); });
         grid.appendChild(b);
-      })(iso);
+      })(iso, am);
     }
     return grid;
   }
@@ -255,6 +268,8 @@
     if (ev.day) parts.push(moon(ev.day[1]));
     var line = el("span", "cal-dl", [el("b", null, short(selected)), name ? " · " + name : " · " + weekday(selected)]);
     if (ev.day) { line.appendChild(document.createTextNode(" · ")); line.appendChild(pali(PALI[ev.day[1]])); }
+    var am = lunarDate(selected);
+    if (am) line.appendChild(el("span", "cal-amline", lunarLine(am)));
     parts.push(line);
     if (ev.holidays.length) {
       var more = button("cal-more", expanded ? text.less : text.details, function () { expanded = !expanded; draw(); focus("[data-act=more]"); });
@@ -278,15 +293,19 @@
   function reset() { delete own[choice.calendar + ":" + YEAR]; save(); said = ""; draw(); }
   function retreatPanel() {
     var now = current(), d = now.dates, changed = Object.keys(now.changed).length > 0;
-    function stage(mark, label, term, value, own, sub) {
-      return el("li", own ? "own" : null, [el("span", "cal-dot", icon(mark)), el("div", null, [
+    function stage(mark, label, term, iso, value, own, sub) {
+      var li = el("li", own ? "own" : null, [el("span", "cal-dot", icon(mark)), el("div", null, [
         el("h3", null, label), pali(term), el("p", "cal-d", value), sub ? el("p", "cal-sub", sub) : "", own ? el("small", "cal-tag", text.own) : ""])]);
+      li.tabIndex = 0; hoverTip(li, function () { showTip(li, iso); });
+      li.addEventListener("click", function () { muted = iso; jump(iso); });
+      li.addEventListener("keydown", function (k) { if (k.key === "Enter") jump(iso); });
+      return li;
     }
     var list = el("ol", "cal-stages", [
-      stage("rains", text.enter1, "Purimikā", full(d.enter1), now.changed.enter1),
-      stage("rains", text.enter2, "Pacchimikā", full(d.enter2), now.changed.enter2),
-      stage("pavarana", text.pavarana, "Pavāraṇā", full(d.pavarana1), now.changed.pavarana1 || now.changed.pavarana2, fill(text.second, { d: full(d.pavarana2) })),
-      stage("kathina", text.kathina, "Kaṭhina", short(d.kathinaStart) + " – " + full(d.kathinaEnd), now.changed.pavarana1)]);
+      stage("rains", text.enter1, "Purimikā", d.enter1, full(d.enter1), now.changed.enter1),
+      stage("rains", text.enter2, "Pacchimikā", d.enter2, full(d.enter2), now.changed.enter2),
+      stage("pavarana", text.pavarana, "Pavāraṇā", d.pavarana1, full(d.pavarana1), now.changed.pavarana1 || now.changed.pavarana2, fill(text.second, { d: full(d.pavarana2) })),
+      stage("kathina", text.kathina, "Kaṭhina", d.kathinaStart, short(d.kathinaStart) + " – " + full(d.kathinaEnd), now.changed.pavarana1)]);
     var out = [el("h2", "cal-h2", text.retreat), list];
     if (changed) {
       var b = button("cal-b", text.reset, function () { reset(); focus("[data-tab=retreat]"); }); b.dataset.act = "reset";
@@ -302,7 +321,11 @@
     var majors = [magha === "tabaung" && year.maghaAlt ? year.maghaAlt : days.magha, days.vesakha, days.asalha, d.enter1, d.enter2, d.pavarana1, d.kathinaStart, d.pavarana2]
       .filter(function (x, i, all) { return x && all.indexOf(x) === i; }).sort();
     var big = el("ul", "cal-majors", majors.map(function (iso) {
-      return el("li", null, button(null, [el("b", null, short(iso)), el("span", null, title(events(iso)))], function () { jump(iso); }));
+      var name = el("span", null, title(events(iso)));
+      events(iso).holidays.forEach(function (h) { if (name.textContent.indexOf(h.term) < 0) { name.appendChild(document.createTextNode(" ")); name.appendChild(pali(h.term)); } });
+      var b = button(null, [el("b", null, short(iso)), name], function () { muted = iso; jump(iso); });
+      hoverTip(b, function () { showTip(b, iso); });
+      return el("li", null, b);
     }));
     var rows = el("ul", "cal-yr");
     for (var m = 1; m <= 12; m++) {
@@ -343,6 +366,11 @@
       });
       out.push(el("h3", null, "Māgha"), seg, el("p", "cal-n", text.tipMagha));
     }
+    if (choice.calendar === "vietnam") {
+      var box = el("input"); box.type = "checkbox"; box.name = "lunar"; box.checked = lunarOn;
+      box.addEventListener("change", function () { lunarOn = box.checked; save(); draw(); focus("dialog [name='lunar']"); });
+      out.push(el("h3", null, text.lunarTitle), el("label", "cal-switch", [box, el("span", null, text.lunarShow)]));
+    }
     out.push(el("h3", null, text.language), languages());
     return out;
   }
@@ -356,7 +384,7 @@
   function about() {
     var items = [["full", "Puṇṇamī"], ["new", "Amāvasī"], ["waxing", "Aṭṭhamī"], ["waning", "Aṭṭhamī"]];
     return [el("ul", "cal-legend", items.map(function (x) { return el("li", null, [moon(x[0]), el("span", null, [text[PHASE[x[0]]] + " · ", pali(x[1])])]); })),
-      el("p", null, text.aboutRing), el("p", null, text.tipRetreat), el("p", null, text.aboutMoon), el("p", null, text.aboutSource), el("p", null, text.tipMagha)];
+      el("p", null, text.aboutRing), el("p", null, text.tipRetreat), el("p", null, text.aboutMoon), el("p", null, text.aboutLunar), el("p", null, text.aboutSource), el("p", null, text.tipMagha)];
   }
   var dialog, opened = "";
   function fillDialog() {
@@ -399,7 +427,9 @@
         month = now.slice(0, 4) === String(YEAR) ? +now.slice(5, 7) : now < String(YEAR) ? 1 : 12;
         [["settings", "gear"], ["about", "info"]].forEach(function (x) {
           var b = document.getElementById("cal-" + x[0]); b.appendChild(icon(x[1])); b.setAttribute("aria-label", text[x[0]]); b.title = text[x[0]]; b.hidden = false;
-          b.addEventListener("click", function () { open(x[0]); });
+          b.addEventListener("click", function () { hideTip(true); open(x[0]); });
+          // Chú thích hiện ngay khi rê chuột, không cần bấm
+          if (x[0] === "about") hoverTip(b, function () { popTip(b, about(), "cal-tip-about"); });
         });
         dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
         document.documentElement.classList.add("cal-ready");

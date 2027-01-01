@@ -4,7 +4,7 @@
  "retreat": "Rains retreat (Vassa) 2027",
  "enter1": "First rains entry",
  "pavarana1": "Pavāraṇā (first rains)",
- "kathina": "Kaṭhina season",
+ "kathina": "Kaṭhina robe season",
  "enter2": "Second rains entry",
  "pavarana2": "Pavāraṇā (second rains)",
  "adjust": "Adjust dates for your monastery",
@@ -56,5 +56,14 @@
  "aboutSource": "Dates come from a table checked against the published calendar of each tradition, not estimated from the moon. Your own monastery may keep a different calendar.",
  "whoNote": "Lay: four days each month are shown. Monastics: only the full and new moon days, when the rule is recited.",
  "moonToday": "Today {d}",
- "aboutMoon": "The large moon shows today’s phase, calculated on the device from astronomy; it may differ from the Uposatha day by a day."
+ "aboutMoon": "The large moon shows today’s phase, calculated on the device from astronomy; it may differ from the Uposatha day by a day.",
+ "lunarTitle": "Lunar calendar",
+ "lunarShow": "Show Vietnamese lunar dates",
+ "lunarDate": "Lunar: day {d}, month {m}",
+ "lunarLeap": "Lunar: day {d}, leap month {m}",
+ "leapMark": "L",
+ "aboutLunar": "Lunar dates are available for the Vietnam calendar only, calculated on the device for Vietnam time; turn them on in Settings.",
+ "nameMagha": "Saṅgha Day",
+ "nameVesakha": "Vesak, Buddha Day",
+ "nameAsalha": "Dhamma Day, first discourse"
 }

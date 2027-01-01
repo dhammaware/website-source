@@ -57,6 +57,12 @@
 .cal-day.next{background:var(--soft)}
 .cal-day.sel{box-shadow:inset 0 0 0 1.5px var(--brand);border-radius:6px}
 .cal-day .cal-moon{width:11px;height:11px}
+.cal-am{font-size:.66rem;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-grid.am .cal-day{gap:1px}
+.cal-grid.am .cal-day .cal-moon{position:absolute;top:3px;right:3px;width:9px;height:9px}
+.cal-dl .cal-amline{display:block;color:var(--muted);font-size:.78rem;line-height:1.25}
+.cal-switch{display:flex;align-items:center;gap:8px;cursor:pointer}
+.cal-switch input{width:18px;height:18px;accent-color:var(--brand)}
 .cal-moon{flex:none}
 .cal-moon circle{fill:#5E554B;stroke:var(--muted);stroke-width:1.2}
 .cal-moon path{fill:#FBF6EA;stroke:none}
@@ -79,6 +85,10 @@
 .cal-stages{list-style:none;margin:0;padding:0}
 .cal-stages li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:12px;padding-bottom:14px}
 .cal-stages li:last-child{padding-bottom:0}
+.cal-stages li{cursor:pointer}
+.cal-tip.cal-tip-about{width:360px;max-height:calc(100vh - 80px);overflow:auto}
+.cal-tip-about .cal-legend{margin:0 0 4px;padding:0;list-style:none}
+.cal-tip-about .cal-legend li{display:flex;align-items:center;gap:8px}
 .cal-stages li:not(:last-child)::before{content:"";position:absolute;left:18px;top:36px;bottom:0;border-left:1px solid var(--line)}
 .cal-dot{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--brand)}
 .cal-page .cal-stages h3{display:inline;margin:0 8px 0 0;font:600 .95rem/1.35 Inter,sans-serif}
@@ -151,3 +161,4 @@
 .cal-page .cal-count h2{line-height:1.2}
 }
 @media (max-width:360px){.cal-top{row-gap:4px;min-height:0}.cal-tools button{width:32px;height:32px}.cal-page{padding:6px 8px 10px}.cal-brand{font-size:1.2rem}.cal-seg button{padding:3px 4px;font-size:.78rem}}
+@media (max-width:760px){.cal-grid.am{grid-auto-rows:minmax(37px,1fr)}.cal-grid.am .cal-day{gap:0}.cal-grid.am .cal-day b{height:20px}.cal-grid.am .cal-day.holy b,.cal-grid.am .cal-day.next b{width:23px;height:23px}.cal-am{font-size:.62rem}.cal-grid.am .cal-day .cal-moon{top:2px;right:1px;width:8px;height:8px}}
