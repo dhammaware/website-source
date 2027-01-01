@@ -22,6 +22,7 @@ const SVGI = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="curren
 const TK_URL = "https://tipitaka.dhammaware.org";
 const TK_HOME = () => `${TK_URL}/${EXTRA_LANGS[lang] ? lang : lang === "en" ? "en" : "vi"}/`;
 const MI = {
+  tipitaka: SVGI('<rect x="3" y="4.5" width="18" height="3.6" rx="1.2"/><rect x="3" y="10.2" width="18" height="3.6" rx="1.2"/><rect x="3" y="15.9" width="18" height="3.6" rx="1.2"/><path d="M12 2.5v19"/>'),
   home: SVGI('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
   dpt: SVGI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>'),
   sadda: SVGI('<circle cx="9.5" cy="15" r="4.5"/><path d="M14 8v11.5"/><path d="M14 8c1.5-3.5 5.5-3.8 6.5-.8"/>'),
@@ -1946,7 +1947,7 @@ const PAGE_OF = k => {
 const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
 const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
 // Mục Tipiṭaka mang logo của trang Tipiṭaka, bó lá bối (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho dấu tròn
-const NAV_ICON = k => k === "tipitaka" ? `<span class="navtk" aria-hidden="true"><img class="only-light" src="/assets/tipitaka-site-logo.svg" alt=""><img class="only-dark" src="/assets/tipitaka-site-logo-dark.svg" alt=""></span><img class="navtk-m" src="/assets/tipitaka-site-mark.svg" alt="">` : MI[k];
+const NAV_ICON = k => MI[k];
 const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
 // Tên mục cũ (tiếng Việt) → tên mới (Sư duyệt 12/12/2026). Liên kết đã gửi, đã lưu vẫn tới đúng chỗ: đừng xoá.
 const OLD_HASH = {"phan-mem":"software", "tai-ve":"download", "ung-dung":"apps", "bao-mat":"privacy", "dieu-khoan":"terms", "gop-y":"feedback",
