@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101j", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101m", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -77,29 +77,29 @@
     if (phase === "waxing" || phase === "waning") svg.appendChild(shape("path", { d: half(8, 6.5, phase) }));
     return svg;
   }
-  // Vầng trăng lớn vẽ tại chỗ, không dùng ảnh
-  function bigMoon(phase) {
-    var svg = shape("svg", { viewBox: "0 0 200 200", "class": "cal-big " + phase, "aria-hidden": "true" });
+  // Vầng trăng lớn của ngày hôm nay, vẽ tại chỗ, không dùng ảnh
+  function bigMoon() {
+    var now = new Date(); now.setHours(12, 0, 0, 0);
+    var p = window.moonPhase.phase(now.getTime());
+    var svg = shape("svg", { viewBox: "0 0 200 200", "class": "cal-big", "aria-hidden": "true" });
     var defs = shape("defs", {}), glow = shape("radialGradient", { id: "cal-glow" });
     [["0.72", "0.55"], ["1", "0"]].forEach(function (s) { glow.appendChild(shape("stop", { offset: s[0], "stop-color": "#F1C96B", "stop-opacity": s[1] })); });
     var face = shape("radialGradient", { id: "cal-face", cx: ".4", cy: ".36", r: ".75" });
     [["0", "#FCF0CC"], ["0.7", "#EFD293"], ["1", "#D9AE62"]].forEach(function (s) { face.appendChild(shape("stop", { offset: s[0], "stop-color": s[1] })); });
     var clip = shape("clipPath", { id: "cal-lit" });
-    clip.appendChild(phase === "full" ? shape("circle", { cx: 100, cy: 100, r: 72 }) : shape("path", { d: phase === "new" ? "M0 0z" : half(100, 72, phase) }));
+    clip.appendChild(shape("path", { d: window.moonPhase.litPath(p, 100, 72) }));
     defs.appendChild(glow); defs.appendChild(face); defs.appendChild(clip); svg.appendChild(defs);
-    if (phase === "full") svg.appendChild(shape("circle", { cx: 100, cy: 100, r: 99, fill: "url(#cal-glow)" }));
+    if (p.lit > 0.95) svg.appendChild(shape("circle", { cx: 100, cy: 100, r: 99, fill: "url(#cal-glow)" }));
     svg.appendChild(shape("circle", { cx: 100, cy: 100, r: 72, "class": "cal-dark" }));
+    var craters = [[74, 72, 17], [112, 60, 10], [128, 92, 20], [86, 112, 13], [66, 104, 8], [118, 132, 9], [96, 90, 7], [140, 118, 6], [80, 140, 5]];
+    function spots(into, color, opacity) {
+      craters.forEach(function (c) { into.appendChild(shape("circle", { cx: c[0], cy: c[1], r: c[2], fill: color, "fill-opacity": opacity })); });
+    }
+    spots(svg, "#FCF0CC", ".07");
     var lit = shape("g", { "clip-path": "url(#cal-lit)" });
     lit.appendChild(shape("circle", { cx: 100, cy: 100, r: 72, fill: "url(#cal-face)" }));
-    [[74, 72, 17], [112, 60, 10], [128, 92, 20], [86, 112, 13], [66, 104, 8], [118, 132, 9], [96, 90, 7], [140, 118, 6], [80, 140, 5]].forEach(function (c) {
-      lit.appendChild(shape("circle", { cx: c[0], cy: c[1], r: c[2], fill: "#A87F3C", "fill-opacity": ".2" }));
-    });
+    spots(lit, "#A87F3C", ".2");
     svg.appendChild(lit);
-    // Trăng hắc nguyệt: giữ một viền sáng mảnh và vài vệt mờ để vẫn nhận ra vầng trăng
-    if (phase === "new") {
-      [[74, 72, 17], [128, 92, 20], [86, 112, 13], [118, 132, 9]].forEach(function (c) { svg.appendChild(shape("circle", { cx: c[0], cy: c[1], r: c[2], fill: "#FCF0CC", "fill-opacity": ".07" })); });
-      svg.appendChild(shape("path", { d: "M100 28a72 72 0 0 1 0 144a73 73 0 0 0 0-144z", fill: "#EFD293" }));
-    }
     return svg;
   }
 
@@ -184,11 +184,12 @@
     return cur ? text.yearBE.replace("{n}", cur[1]) : "";
   }
   function hero() {
-    var e = nextDay(), d = current().dates, parts = [el("p", "cal-be", era())];
+    var e = nextDay(), d = current().dates, parts = [el("p", "cal-be", era()),
+      el("figure", "cal-sky", [bigMoon(), el("figcaption", null, fill(text.moonToday, { d: short(today()) }))])];
     if (e) {
       var left = window.vassa.toDay(e[0]) - window.vassa.toDay(today());
       var what = { p: text[PHASE[e[1]]], n: left };
-      parts.push(bigMoon(e[1]), el("div", "cal-count", [
+      parts.push(el("div", "cal-count", [
         el("p", "cal-label", text.nextLabel),
         el("h2", null, fill(left === 0 ? text.todayIs : left === 1 ? text.countOne : text.countdown, what)),
         el("p", "cal-term", [pali(PALI[e[1]]), " · " + full(e[0])]),
@@ -355,7 +356,7 @@
   function about() {
     var items = [["full", "Puṇṇamī"], ["new", "Amāvasī"], ["waxing", "Aṭṭhamī"], ["waning", "Aṭṭhamī"]];
     return [el("ul", "cal-legend", items.map(function (x) { return el("li", null, [moon(x[0]), el("span", null, [text[PHASE[x[0]]] + " · ", pali(x[1])])]); })),
-      el("p", null, text.aboutRing), el("p", null, text.tipRetreat), el("p", null, text.aboutSource), el("p", null, text.tipMagha)];
+      el("p", null, text.aboutRing), el("p", null, text.tipRetreat), el("p", null, text.aboutMoon), el("p", null, text.aboutSource), el("p", null, text.tipMagha)];
   }
   var dialog, opened = "";
   function fillDialog() {

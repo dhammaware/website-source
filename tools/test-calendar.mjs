@@ -35,6 +35,13 @@ assert.equal(moved.kathinaStart, "2027-10-17");
 assert.equal(moved.kathinaEnd, "2027-11-14");
 for (const bad of ["2028-07-19", "2027-02-30", "x", "2027-11-30"]) assert.equal(vassa.merge(base, { enter1: bad }, 2027).dates.enter1, base.enter1, bad);
 
+// Pha trăng vẽ ở cột trái phải khớp mốc thiên văn đã biết (giờ UTC)
+const moon = require("../assets/calendar/moon.js"), at = (iso) => moon.phase(Date.parse(iso));
+assert.ok(at("2027-01-07T20:24Z").lit < 0.01, "hắc nguyệt 07/01/2027");
+assert.ok(at("2027-01-22T12:17Z").lit > 0.99, "rằm 22/01/2027");
+assert.ok(Math.abs(at("2027-01-15T20:34Z").lit - 0.5) < 0.03 && at("2027-01-15T20:34Z").waxing, "thượng huyền 15/01/2027");
+assert.ok(Math.abs(at("2027-01-29T10:55Z").lit - 0.5) < 0.03 && !at("2027-01-29T10:55Z").waxing, "hạ huyền 29/01/2027");
+
 const words = ["vi", "en", "zh-hant", "zh-hans"].map((l) => json(`assets/i18n/calendar-${l}.json`));
 // fullOf, lunarMonths chỉ dùng cho tên tháng âm lịch ở bản Việt
 const keys = (w) => Object.keys(w).filter((k) => k !== "fullOf" && k !== "lunarMonths").sort();

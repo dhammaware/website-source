@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url), json = (p) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
 const table = json("assets/today/uposatha-days.json"), vassa = json("assets/calendar/vassa.json");
-const JS = "20270101j", CSS = "20270101j", YEAR = "2027";
+const JS = "20270101m", CSS = "20270101m", YEAR = "2027";
 const PAGES = [
   { key: "vi", dir: "calendar", lang: "vi", label: "Lịch", desc: "Lịch Bố-tát, trăng và An cư: nhập Hạ, Tự tứ, Kaṭhina theo bốn truyền thống.", home: "/", foot: "Lịch Bố-tát &amp; An cư Theravāda · Tuỳ chọn lưu trên máy", months: "Tháng", full: "Rằm", dark: "Hắc nguyệt", ns: "Trang cần JavaScript để hiện lịch tương tác. Dưới đây là bảng ngày năm 2027.", rows: ["Nhập Hạ trước", "Nhập Hạ sau", "Tự tứ (Hạ trước)", "Tự tứ (Hạ sau)", "Hết mùa Kaṭhina"], others: "Myanmar · Thái Lan · Campuchia", vn: "Việt Nam" },
   { key: "en", dir: "en/calendar", lang: "en", label: "Calendar", desc: "Uposatha, moon and rains retreat: rains entry, Pavāraṇā and Kaṭhina in four traditions.", home: "/", foot: "Theravāda Uposatha &amp; rains calendar · Choices are kept on this device", months: "Month", full: "Full moon", dark: "New moon", ns: "The interactive calendar needs JavaScript. The 2027 dates are listed below.", rows: ["First rains entry", "Second rains entry", "Pavāraṇā (first rains)", "Pavāraṇā (second rains)", "End of Kaṭhina season"], others: "Myanmar · Thailand · Cambodia", vn: "Vietnam" },
@@ -67,6 +67,7 @@ ${fallback(p)}
 </main>
 <dialog class="cal-dialog" id="cal-dialog"></dialog>
 <script src="/assets/calendar/vassa.js?v=20270101a" defer></script>
+<script src="/assets/calendar/moon.js?v=20270101a" defer></script>
 </body>
 </html>
 `;

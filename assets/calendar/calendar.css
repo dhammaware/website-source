@@ -23,9 +23,10 @@
 .cal-page p{margin:0}
 .cal-hero{display:flex;flex-direction:column}
 .cal-be{font:600 1.1rem/1.3 "Source Serif 4",serif;min-height:1.3em}
-.cal-big{display:block;width:min(100%,250px);margin:auto}
-.cal-dark{fill:#5E554B;fill-opacity:.28;stroke:var(--line);stroke-width:1}
-.cal-big.new .cal-dark{fill:#3B342D;fill-opacity:.92;stroke:#A87F3C}
+.cal-sky{margin:auto;width:min(100%,250px);text-align:center}
+.cal-big{display:block;width:100%}
+.cal-sky figcaption{font-size:.74rem;color:var(--muted)}
+.cal-dark{fill:#3B342D;fill-opacity:.9;stroke:#A87F3C;stroke-width:1}
 .cal-label{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
 .cal-page .cal-count h2{margin:2px 0;padding:0;border:0;font:600 1.35rem/1.3 "Source Serif 4",serif}
 .cal-term{color:var(--muted)}
@@ -121,7 +122,7 @@
 #cal{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
 .cal-page section.cal-card{padding:10px}
 .cal-hero{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"moon be" "moon count" "sum sum";column-gap:10px;align-items:center}
-.cal-hero .cal-big{grid-area:moon;width:96px;margin:0}
+.cal-hero .cal-sky{grid-area:moon;width:96px;margin:0}
 .cal-hero .cal-be{grid-area:be}
 .cal-count{grid-area:count}
 .cal-hero .cal-summary{grid-area:sum}
@@ -142,7 +143,9 @@
 .cal-main{min-height:0}
 .cal-scroll{min-height:300px}
 .cal-foot{margin-top:6px;font-size:.68rem}
-.cal-hero .cal-big{width:84px}
+.cal-hero .cal-sky{width:96px}
+.cal-hero .cal-big{width:68px;margin:auto}
+.cal-sky figcaption{font-size:.66rem;line-height:1.1;white-space:nowrap}
 .cal-hero{grid-template-columns:84px minmax(0,1fr)}
 .cal-be{font-size:1rem}
 .cal-page .cal-count h2{line-height:1.2}

@@ -9,7 +9,7 @@
  "pavarana2": "Pavāraṇā (second rains)",
  "adjust": "Adjust dates for your monastery",
  "adjustNote": "If your monastery enters the rains or holds Pavāraṇā on another day, change it here. Adjusted dates are kept only in this browser; the Kaṭhina season moves with the first Pavāraṇā.",
- "reset": "Use the table dates again",
+ "reset": "Restore default dates",
  "own": "adjusted",
  "badDate": "That date cannot be used: it needs to be in 2027, and Pavāraṇā must come after the rains entry.",
  "until": "The calendar currently runs to {d}.",
@@ -54,5 +54,7 @@
  "descKathina": "The Kaṭhina robe season, through {d}.",
  "aboutRing": "In the month view, an accent ring marks holy days, rains dates and the next Uposatha.",
  "aboutSource": "Dates come from a table checked against the published calendar of each tradition, not estimated from the moon. Your own monastery may keep a different calendar.",
- "whoNote": "Lay: four days each month are shown. Monastics: only the full and new moon days, when the rule is recited."
+ "whoNote": "Lay: four days each month are shown. Monastics: only the full and new moon days, when the rule is recited.",
+ "moonToday": "Today {d}",
+ "aboutMoon": "The large moon shows today’s phase, calculated on the device from astronomy; it may differ from the Uposatha day by a day."
 }
