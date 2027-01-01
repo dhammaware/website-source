@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101r", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101v", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];

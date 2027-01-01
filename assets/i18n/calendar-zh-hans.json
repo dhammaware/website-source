@@ -76,7 +76,7 @@
  "scopeRetreat": "安居日期",
  "scopeYear": "全年",
  "house": "寺院数据",
- "houseNote": "标志与数据只在本机处理，不会上传。可以留空。",
+ "houseNote": "标志与数据只留在您目前使用的设备上；本网站不接收、也不保存。可以留空。",
  "logo": "标志（PNG、JPG 或 SVG）",
  "logoRemove": "移除标志",
  "houseName": "寺院名称",
