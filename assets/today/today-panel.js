@@ -3,12 +3,13 @@
 // DhammaWare website - Copyright (C) 2026 Devamanussānaṃ. See LICENSE.
 //
 // Nút "Hôm nay" ở đầu trang (Sư duyệt mẫu 31/12/2026): Rạng đông, Đứng bóng, Bố-tát.
-// Tính trên máy, nhớ ở localStorage "dw-today"; không gửi vị trí đi đâu. Chữ, bảng ngày, danh sách thành phố chỉ tải khi bấm nút.
+// Tính trên máy, nhớ ở localStorage "dw-today". Chữ, bảng ngày, danh sách thành phố chỉ tải khi bấm nút.
+// Thời tiết (Sư duyệt phương án B 01/01/2027): chỉ hỏi Open-Meteo sau khi bấm "Xem thời tiết", toạ độ làm tròn 1 số lẻ, đệm 30 phút.
 (function () {
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101e", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20270101f", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -49,7 +50,9 @@
   }
 
   /* ---- Lựa chọn, giữ trên máy ---- */
-  var choice = { city: "", geo: null, method: "paauk", minutes: 40, margin: 1, calendar: "", who: "lay" };
+  var choice = { city: "", geo: null, method: "paauk", minutes: 40, margin: 1, calendar: "", who: "lay", weather: false };
+  var WEATHER_API = "https://api.open-meteo.com/v1/forecast", WEATHER_STORE = "dw-weather", WEATHER_TTL = 18e5, WEATHER_RETRY = 3e5;
+  var weather = {}, asking = "";
   function whole(v, max, spare) { return typeof v === "number" && v >= 0 && v <= max && v % 1 === 0 ? v : spare; }
   function restore() {
     var s = {};
@@ -60,6 +63,7 @@
     choice.minutes = whole(s.minutes, 120, 40); choice.margin = whole(s.margin, 10, 1);
     if (CALENDARS.indexOf(s.calendar) >= 0) choice.calendar = s.calendar;
     if (s.who === "sangha") choice.who = s.who;
+    choice.weather = s.weather === true;
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(choice)); } catch (e) {} }
   function settle() {
@@ -156,12 +160,83 @@
     b.title = choice.geo ? text.myPlace : text.cities[choice.city];
     var h = head(date, b); h.className += " tp-where"; return h;
   }
+  /* ---- Thời tiết: chỉ chạy khi người dùng đã bật ---- */
+  function weatherKey() { var at = place(); return at.lat.toFixed(1) + "," + at.lon.toFixed(1); }
+  // Mã thời tiết WMO sang khoá chữ
+  function sky(code, day) {
+    if (code === 0) return day ? "wxSunny" : "wxClear";
+    if (code === 1) return day ? "wxFair" : "wxClear";
+    if (code === 2) return "wxPartly";
+    if (code === 3) return "wxCloudy";
+    if (code === 45 || code === 48) return "wxFog";
+    if (code >= 51 && code <= 57) return "wxDrizzle";
+    if (code === 61 || code === 80) return "wxRainLight";
+    if (code === 63 || code === 81) return "wxRain";
+    if (code === 65 || code === 82) return "wxRainHeavy";
+    if (code === 66 || code === 67) return "wxSleet";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "wxSnow";
+    if (code >= 95 && code <= 99) return "wxStorm";
+    return "";
+  }
+  function reading(key) {
+    if (!weather[key]) {
+      try { var kept = JSON.parse(sessionStorage.getItem(WEATHER_STORE)); if (kept && kept.key === key) weather[key] = kept; } catch (e) {}
+    }
+    var r = weather[key];
+    return r && Date.now() - r.when < (r.failed ? WEATHER_RETRY : WEATHER_TTL) ? r : null;
+  }
+  function ask(key) {
+    if (asking === key) return;
+    asking = key;
+    var at = key.split(","), stop = window.AbortController ? new AbortController() : null, timer = stop && setTimeout(function () { stop.abort(); }, 6000);
+    fetch(WEATHER_API + "?latitude=" + at[0] + "&longitude=" + at[1] + "&current=temperature_2m,weather_code,is_day",
+      { credentials: "omit", referrerPolicy: "no-referrer", signal: stop ? stop.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var c = d.current;
+        if (typeof c.temperature_2m !== "number") throw new Error("weather");
+        return { key: key, when: Date.now(), temp: Math.round(c.temperature_2m), code: c.weather_code, day: c.is_day === 1 };
+      })
+      .catch(function () { return { key: key, when: Date.now(), failed: true }; })
+      .then(function (r) {
+        clearTimeout(timer); if (asking === key) asking = "";
+        weather[key] = r; if (!r.failed) { try { sessionStorage.setItem(WEATHER_STORE, JSON.stringify(r)); } catch (e) {} }
+        if (view === "main") redraw();
+      });
+  }
+  // Giữ vị trí cuộn và nút đang chọn khi số liệu về
+  function redraw() {
+    var at = document.activeElement, mark = at && pop.contains(at) && at.getAttribute("data-wx"), top = pop.scrollTop;
+    draw(); pop.scrollTop = top;
+    var again = mark && pop.querySelector("[data-wx]"); if (again) again.focus();
+  }
+  function weatherSwitch(name, on) {
+    var b = el("button", on ? "tp-geo" : "tp-lk", name); b.dataset.wx = on ? "show" : "off";
+    b.addEventListener("click", function () {
+      if (on) weather = {};
+      else { try { sessionStorage.removeItem(WEATHER_STORE); } catch (e) {} }
+      change("weather", on, "[data-wx]");
+    });
+    return b;
+  }
+  // Lỗi hay mất mạng thì ẩn dòng; nút tắt vẫn còn ở màn "Nơi ở"
+  function weatherRow() {
+    if (!choice.weather) return el("div", "tp-row tp-wx", [weatherSwitch(text.wxShow, true), info("tipWeather", text.wxShow)]);
+    var key = weatherKey(), r = reading(key);
+    if (!r) ask(key);
+    if (r && r.failed) return "";
+    var words = r ? [el("b", null, r.temp + "°C")].concat(sky(r.code, r.day) ? [" · " + text[sky(r.code, r.day)]] : []) : ["…"];
+    var source = el("a", "tp-src", "Open-Meteo"); source.href = "https://open-meteo.com/"; source.target = "_blank"; source.rel = "noopener noreferrer";
+    var off = weatherSwitch(text.wxOff, false); off.setAttribute("aria-label", text.wxOffLabel);
+    return el("div", "tp-row tp-wx", [el("span", null, words), info("tipWeather", text.wxShow), el("span", "r tp-wxr", [source, off])]);
+  }
   function drawMain(today) {
     var iso = isoOf(today), times = sunTimes.dayTimes(today, place(), methodOf(choice.method), choice.margin), u = uposatha.describe(table, choice.calendar, iso);
     function tile(name, tip, value, sub) { return el("div", "tp-t", [el("small", null, [name, info(tip, name)]), el("b", null, clock(value)), el("em", null, sub)]); }
     var dawnSub = el("span", null, text.dawnPali); dawnSub.lang = "pi";
     var out = [el("section", "tp-s", [
       placeHead(longDate(iso)),
+      weatherRow(),
       el("div", "tp-two", [tile(text.dawn, "tipDawn", times.dawn, dawnSub), tile(text.noon, "tipNoon", times.noon, text.noonSub)]),
       el("div", "tp-row", [text.sunrise, el("span", "r", clock(times.sunrise))]),
       el("div", "tp-row", [text.method, info("tipMethod", text.method), (function () { var b = link([methodName(choice.method), triangle()], function () { go("place", "[name=today-method]:checked"); }); b.className = "tp-sel r"; return b; })()]),
@@ -178,7 +253,7 @@
     if (status != null) out.push(el("section", "tp-s", [head(text.next), el("ul", "tp-l", days.slice(0, 3).map(function (e) { return eventRow(e, true); }))]));
     var print = el("button", "tp-geo", text.print); print.addEventListener("click", printSheet);
     out.push(el("section", "tp-s tp-print", [el("div", "tp-row", [print, el("span", "r", "A4 · A3")])]));
-    out.push(el("div", "tp-f", [el("span", null, text.onDevice), link(text.fullYear + " ›", function () { go("year"); })]));
+    out.push(el("div", "tp-f", [el("span", null, choice.weather ? text.wxNote : text.onDevice), link(text.fullYear + " ›", function () { go("year"); })]));
     return out;
   }
 
@@ -254,7 +329,7 @@
     return el("div", "tp-fix", [
       el("p", null, at[0].toFixed(places) + ", " + at[1].toFixed(places) + " · " + (ZONE_ALIAS[zone] || zone)),
       el("p", null, text.geoNear.replace("{name}", nameParts(near.id)[0]).replace("{km}", near.km < 1 ? "<1" : Math.round(near.km))),
-      el("p", "tp-note", text.geoLocal), drop]);
+      el("p", "tp-note", choice.weather ? text.wxGeoNote : text.geoLocal), drop]);
   }
   function drawPlace(today) {
     var input = el("input", "tp-in"), list = cityList(), here = place();
@@ -279,10 +354,11 @@
       n.addEventListener("change", function () { change("minutes", Math.max(0, Math.min(120, Math.round(+n.value) || 0)), ".tp-num"); });
       options.appendChild(el("label", "tp-row", [text.customLabel, (function () { n.className += " r"; return n; })()]));
     }
+    if (choice.weather) where.push(el("div", "tp-row", [text.wxShow, el("span", "r", weatherSwitch(text.wxOff, false))]));
     return [el("section", "tp-s", where),
       el("section", "tp-s", [el("div", "tp-h", [el("h2", null, text.methodTitle), info("tipMethod", text.methodTitle)]), options]),
       el("section", "tp-s", [el("div", "tp-h", [el("h2", null, text.margin), info("tipMargin", text.margin), (function () { var s = stepper(); s.className += " r"; return s; })()]), el("p", "tp-note", text.marginNote)]),
-      el("div", "tp-f", [el("span", null, text.kept)])];
+      el("div", "tp-f", [el("span", null, choice.weather ? text.wxKept : text.kept)])];
   }
   function drawYear(today) {
     var iso = isoOf(today), u = uposatha.describe(table, choice.calendar, iso < table.from ? table.from : iso);

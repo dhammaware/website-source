@@ -77,7 +77,10 @@ for (const [, key] of code.matchAll(/\btext\.(\w+)/g)) assert.ok(key in vi, "thi
 for (const [, key] of code.matchAll(/"(tip[A-Z]\w+)"/g)) assert.ok(key in vi, "thiếu chữ " + key);
 
 /* Trang Chính sách hứa: không gửi đi đâu, chỉ đọc vị trí khi bấm nút */
-assert.ok(!/XMLHttpRequest|sendBeacon|innerHTML|https:|watchPosition/.test(code));
-assert.equal(code.match(/fetch\(/g).length, 1, "chỉ một chỗ tải tệp tĩnh");
+assert.ok(!/XMLHttpRequest|sendBeacon|innerHTML|watchPosition/.test(code));
+assert.deepEqual([...code.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]).sort(), ["https://api.open-meteo.com", "https://open-meteo.com"]);
+assert.equal(code.match(/fetch\(/g).length, 2, "một chỗ tải tệp tĩnh, một chỗ hỏi thời tiết");
+/* Thời tiết: mặc định tắt, chỉ hỏi khi đã bật, toạ độ một số lẻ */
+assert.ok(/weather: false/.test(code) && /if \(!choice\.weather\) return/.test(code) && /lat\.toFixed\(1\)/.test(code));
 assert.equal(code.match(/getCurrentPosition/g).length, 1);
 console.log("Khung Hôm nay: đạt");

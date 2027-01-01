@@ -83,3 +83,8 @@
 .tp-season { margin: 8px 0 0; font-size: 14px; }
 .tp-who { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .tp-who .tp-seg { flex: 1; margin: 0; grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+.today .tp-wx{margin:-2px 0 10px;gap:4px 8px;flex-wrap:wrap}
+.today .tp-wx .tp-geo{margin:0}
+.today .tp-wx b{font-weight:600}
+.today .tp-wxr{display:inline-flex;gap:10px;align-items:center}
+.today .tp-src{font-size:.74rem;color:var(--muted)}
