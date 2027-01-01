@@ -37,5 +37,5 @@ for (const page of ["calendar/", "en/calendar/", "zh-hant/calendar/", "zh-hans/c
   assert.ok(html.includes("/assets/calendar/calendar.js") && html.includes("noindex"), page);
 }
 const code = read("assets/calendar/calendar.js");
-assert.ok(!code.includes("innerHTML") && !/https?:\/\//.test(code), "trang Lịch không gọi ra ngoài, không ghép HTML");
+assert.ok(!code.includes("innerHTML") && !/https?:\/\//.test(code.replaceAll("http://www.w3.org/2000/svg", "")), "trang Lịch không gọi ra ngoài, không ghép HTML");
 console.log("Trang Lịch: đạt");

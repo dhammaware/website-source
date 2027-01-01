@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101a", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101b", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -39,6 +39,32 @@
   }
   function info(key, name) { var b = el("button", "cal-i", "i"); b.dataset.tip = key; b.setAttribute("aria-label", name + ": i"); return b; }
   function fill(s, n) { return s.replace("{n}", n); }
+  // Hình nét mảnh, chỉ để nhìn nhanh; chữ đứng cạnh mới là nội dung nên ẩn với trình đọc màn hình
+  var ICONS = {
+    // Cốc lá dưới mưa: an cư
+    rains: [["M4 12.5 12 7l8 5.5"], ["M6.5 11.5V20h11v-8.5"], ["M10.5 20v-4.5h3V20"], ["M6 3v2M12 2v2M18 3v2"]],
+    // Chắp tay: Tự tứ
+    pavarana: [["M12 3c-1.6 2.6-2.4 5.2-2.6 8.4L6 15.5 9.6 21 12 18.4V3"], ["M12 3c1.6 2.6 2.4 5.2 2.6 8.4l3.4 4.1L14.4 21 12 18.4"]],
+    // Y may theo ô ruộng: Kaṭhina
+    kathina: [["M3.5 5h17v14h-17z"], ["M9 5v14M15 5v14"], ["M3.5 10H9M15 10h5.5M9 14h6"]]
+  };
+  function shape(tag, attrs) {
+    var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  function icon(name) {
+    var svg = shape("svg", { viewBox: "0 0 24 24", width: "20", height: "20", "class": "cal-ico", "aria-hidden": "true" });
+    ICONS[name].forEach(function (d) { svg.appendChild(shape("path", { d: d[0] })); });
+    return svg;
+  }
+  // Tuần trăng: sóc là đĩa tối, vọng là đĩa sáng, thượng huyền sáng nửa phải, hạ huyền sáng nửa trái
+  function moon(phase) {
+    var svg = shape("svg", { viewBox: "0 0 16 16", width: "15", height: "15", "class": "cal-moon " + phase, "aria-hidden": "true" });
+    svg.appendChild(shape("circle", { cx: 8, cy: 8, r: 6.5 }));
+    if (phase === "waxing" || phase === "waning") svg.appendChild(shape("path", { d: "M8 1.5a6.5 6.5 0 0 " + (phase === "waxing" ? 1 : 0) + " 0 13z" }));
+    return svg;
+  }
   function date(iso, options) { return new Intl.DateTimeFormat(LOCALE, Object.assign({ timeZone: "UTC" }, options)).format(new Date(iso + "T12:00:00Z")); }
   function full(iso) { return lang === "vi" ? iso.split("-").reverse().join("/") : date(iso, { day: "numeric", month: "short", year: "numeric" }); }
   function lunar(phase, day) {
@@ -71,15 +97,15 @@
   }
   function retreat(said) {
     var now = current(), d = now.dates;
-    function row(label, value, changed) {
-      return el("tr", changed ? "own" : null, [el("th", null, label), el("td", null, value.concat(changed ? [el("small", null, text.own)] : []))]);
+    function row(mark, label, value, changed) {
+      return el("tr", changed ? "own" : null, [el("th", null, [icon(mark), el("span", null, label)]), el("td", null, value.concat(changed ? [el("small", null, text.own)] : []))]);
     }
     var t = el("table", "cal-t", el("tbody", null, [
-      row(text.enter1, [full(d.enter1)], now.changed.enter1),
-      row(text.pavarana1, [full(d.pavarana1)], now.changed.pavarana1),
-      row(text.kathina, [full(d.kathinaStart) + " – " + full(d.kathinaEnd)], now.changed.pavarana1),
-      row(text.enter2, [full(d.enter2)], now.changed.enter2),
-      row(text.pavarana2, [full(d.pavarana2)], now.changed.pavarana2)
+      row("rains", text.enter1, [full(d.enter1)], now.changed.enter1),
+      row("pavarana", text.pavarana1, [full(d.pavarana1)], now.changed.pavarana1),
+      row("kathina", text.kathina, [full(d.kathinaStart) + " – " + full(d.kathinaEnd)], now.changed.pavarana1),
+      row("rains", text.enter2, [full(d.enter2)], now.changed.enter2),
+      row("pavarana", text.pavarana2, [full(d.pavarana2)], now.changed.pavarana2)
     ]));
     var fields = window.vassa.KEYS.map(function (key) {
       var input = el("input"); input.type = "date"; input.name = key; input.value = d[key]; input.min = YEAR + "-01-01"; input.max = YEAR + "-12-31";
@@ -105,7 +131,7 @@
         months.appendChild(el("div", "cal-m", [el("h3", null, date(e[0], { month: "long" })), list]));
       }
       list.appendChild(el("li", e[1] === "full" ? "full" : e[1] === "new" ? "new" : null, [
-        el("b", null, date(e[0], { day: "numeric" })), el("span", null, date(e[0], { weekday: "short" })), el("small", null, lunar(e[1], e[2]))]));
+        moon(e[1]), el("b", null, date(e[0], { day: "numeric" })), el("span", null, date(e[0], { weekday: "short" })), el("small", null, lunar(e[1], e[2]))]));
     });
     return el("section", null, [el("div", "cal-h", [el("h2", null, text.uposatha + " " + YEAR), info("tipUposatha", text.uposatha)]),
       el("div", "cal-who", [segment("who", ["lay", "sangha"], text.who), info("tipWho", text.who)]), months,
