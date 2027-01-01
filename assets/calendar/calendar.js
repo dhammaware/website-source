@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101v", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101x", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -147,7 +147,7 @@
     var out = [el("strong", null, weekday(iso) + ", " + full(iso))], am = lunarDate(iso);
     if (am) out.push(el("p", "cal-amline", lunarLine(am)));
     if (ev.day) out.push(el("p", "cal-line1", [moon(ev.day[1]), el("span", null, [lunar(ev.day) + " · ", pali(PALI[ev.day[1]])])]));
-    ev.holidays.forEach(function (h) { out.push(el("p", null, [el("b", null, h.name), " ", h.term === h.name ? "" : pali(h.term), el("br"), h.note])); });
+    ev.holidays.forEach(function (h) { out.push(el("p", null, [el("b", null, h.name), " ", h.name.indexOf(h.term) >= 0 ? "" : pali(h.term), el("br"), h.note])); });
     return out;
   }
 
