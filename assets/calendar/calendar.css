@@ -21,8 +21,8 @@
 .cal-t{width:100%;border-collapse:collapse}
 .cal-t th,.cal-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .cal-t th{font-weight:500;color:var(--muted);width:48%}
-.cal-t th span{display:inline-block;vertical-align:middle}
-.cal-ico{margin-right:8px;vertical-align:middle;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cal-t th{position:relative;padding-left:34px}
+.cal-ico{position:absolute;left:6px;top:10px;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .cal-moon{align-self:center;--moon:#E2A93B}
 .cal-moon circle{fill:none;stroke:var(--muted);stroke-width:1.2}
 .cal-moon path{fill:var(--moon);stroke:none}
