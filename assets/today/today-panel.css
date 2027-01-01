@@ -88,3 +88,6 @@
 .today .tp-wx b{font-weight:600}
 .today .tp-wxr{display:inline-flex;gap:10px;align-items:center}
 .today .tp-src{font-size:.74rem;color:var(--muted)}
+.today .tp-elev{margin:-6px 0 10px;font-size:.84rem}
+.today .tp-elev p{margin:0}
+.today .tp-elev .tp-hint{color:var(--muted);font-size:.78rem}

@@ -87,6 +87,11 @@
  "wxSleet": "Freezing rain",
  "wxSnow": "Snow",
  "wxStorm": "Thunderstorm",
+ "elev": "Elevation ~{m} m",
+ "nearPlace": "Nearest place: {name}",
+ "elevHint": "Turn on “Show weather” to see the estimated elevation.",
+ "tipElevStored": "Taken in advance from the Copernicus elevation model (30 m cells), rounded to 10 m. The model includes roofs and tree tops and the place's coordinates are approximate, so the true figure may differ by tens of metres, more in mountains. For reference only; dawn times do not use it.",
+ "tipElevRough": "Estimated from the rounded coordinates (a grid of about 11 km), received with the weather. In mountains it may be off by hundreds of metres. For reference only; dawn times do not use it.",
  "cities": {
   "saigon": "Saigon",
   "hanoi": "Hanoi",

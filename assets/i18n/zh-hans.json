@@ -1521,6 +1521,7 @@
  "legalNote": "本页为中文译本；如有出入，以越南语版本为准。",
  "legalHistH": "文档沿革",
  "legalHist": [
+  "2027 年 1 月 1 日增补：「今日」面板中的海拔及其 Copernicus 来源。",
   "2027 年 1 月 1 日增补：「今日」面板中的天气，仅在按下按钮时向 Open-Meteo 查找，坐标取整到约 11 公里。",
   "2027 年 1 月 1 日增补：「今日」面板另在浏览器中保存出家众或在家众的选择。",
   "2026 年 12 月 31 日增补：说明从「今日」面板打印标志与寺院数据。",
@@ -1603,6 +1604,10 @@
     [
      "「今日」面板中的天气：",
      "只有在按下「查看天气」之后才查找天气。此时浏览器把所选地点的坐标（取整到约 11 公里）直接发送给 Open-Meteo。与任何网络连接一样，Open-Meteo 会看到您的 IP 地址，并表示服务器纪录在 90 天后删除。您可随时关闭。"
+    ],
+    [
+     "「今日」面板中的海拔：",
+     "清单中各地点的海拔已预先算好并随网站保存，查看时不产生任何连接请求。对于设备位置，仅在天气打开时显示估计值，取自同一次 Open-Meteo 回复。预存数值来源（Copernicus DEM GLO-30）：produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved。"
     ],
     [
      "从「今日」面板打印：",

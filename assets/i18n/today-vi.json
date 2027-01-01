@@ -87,6 +87,11 @@
  "wxSleet": "Mưa lẫn băng",
  "wxSnow": "Tuyết",
  "wxStorm": "Dông",
+ "elev": "Cao độ ~{m} m",
+ "nearPlace": "Vị trí gần nhất: {name}",
+ "elevHint": "Bật “Xem thời tiết” để xem cao độ ước lượng.",
+ "tipElevStored": "Số lấy sẵn từ mô hình độ cao Copernicus (ô 30 m), làm tròn 10 m. Mô hình đo cả mái nhà, tán cây, toạ độ nơi chọn cũng chỉ gần đúng, nên số thật có thể lệch vài chục mét, vùng núi có thể hơn. Chỉ để tham khảo, không dùng để tính giờ Rạng đông.",
+ "tipElevRough": "Cao độ ước lượng theo toạ độ đã làm tròn (lưới khoảng 11 km), lấy cùng lượt xem thời tiết. Vùng núi có thể lệch vài trăm mét. Chỉ để tham khảo, không dùng để tính giờ Rạng đông.",
  "cities": {
   "saigon": "Sài Gòn",
   "hanoi": "Hà Nội",
