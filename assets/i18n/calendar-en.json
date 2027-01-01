@@ -26,6 +26,10 @@
  "legendWaxing": "Waxing half",
  "legendWaning": "Waning half",
  "closeAdjust": "Close date adjustment",
- "tipLegend": "A bright circle is the full moon (Puṇṇamī), a dark disc the new moon (Amāvasī), a half disc the eighth day of each fortnight (Aṭṭhamī). Small labels mark Māgha, Vesākha, Āsāḷha and Pavāraṇā. The Myanmar calendar does not yet carry the Māgha label.",
- "pavarana": "Pavāraṇā"
+ "tipLegend": "A bright circle is the full moon (Puṇṇamī), a dark disc the new moon (Amāvasī), a half disc the eighth day of each fortnight (Aṭṭhamī). Small labels mark Māgha, Vesākha, Āsāḷha and Pavāraṇā.",
+ "pavarana": "Pavāraṇā",
+ "magha": "Māgha",
+ "tabodwe": "Tabodwe",
+ "tabaung": "Tabaung",
+ "tipMagha": "Choose the day marked Māgha: the Tabodwe full moon matches the Pāli month Māgha, the Tabaung full moon follows Myanmar holiday calendars. The choice is kept in this browser."
 }

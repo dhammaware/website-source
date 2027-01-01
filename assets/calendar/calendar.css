@@ -73,4 +73,6 @@
 .cal-line li:not(:last-child)::before{left:36px;right:0;top:18px;bottom:auto;border-left:0;border-top:1px solid var(--line)}
 .cal-dot{margin-bottom:8px;position:relative}
 }
+.cal-magha{flex-wrap:wrap}
+@media (max-width:480px){.cal-magha .cal-p{flex-basis:100%}.cal-magha .cal-seg{flex-wrap:nowrap}.cal-magha .cal-seg button{padding:4px 6px;font-size:.78rem;white-space:nowrap}}
 @media (max-width:360px){.cal-seg button{padding:4px 4px;font-size:.8rem}}

@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101e", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101h", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -13,7 +13,7 @@
   var mode = { light: "light", dark: "dark", oled: "dark", dusk: "dark", mangosteen: "dark", classic: "light" }[skin];
   if (mode) { root.setAttribute("data-skin", skin); root.setAttribute("data-mode", mode); }
 
-  var text, table, years, box, editing = false;
+  var text, table, years, box, editing = false, magha = "tabodwe";
   var choice = { calendar: "", who: "lay" }, own = {};
   function read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
@@ -22,8 +22,10 @@
     var shared = read(SHARED), mine = read(STORE);
     choice.calendar = CALENDARS.indexOf(shared.calendar) >= 0 ? shared.calendar : "myanmar";
     if (shared.who === "sangha") choice.who = "sangha";
+    magha = mine.v === 1 && mine.magha === "tabaung" ? "tabaung" : "tabodwe";
     own = mine.v === 1 && mine.adjust && typeof mine.adjust === "object" ? mine.adjust : {};
   }
+  function save() { write(STORE, { v: 1, adjust: own, magha: magha }); }
   function choose(key, value) {
     var shared = read(SHARED);
     choice[key] = value; shared[key] = value; write(SHARED, shared);
@@ -90,7 +92,7 @@
     var refused = value && !window.vassa.merge(base, mine, YEAR).changed[key] && value !== base[key];
     if (!refused) {
       if (Object.keys(mine).length) own[id] = mine; else delete own[id];
-      write(STORE, { v: 1, adjust: own });
+      save();
     }
     draw(refused ? text.badDate : "");
     var f = box.querySelector("[name='" + key + "']"); if (f) f.focus();
@@ -124,7 +126,7 @@
     var bar = el("div", "cal-bar", [toggle]);
     if (changed) {
       var reset = el("button", "cal-b", text.reset); reset.dataset.act = "reset";
-      reset.addEventListener("click", function () { delete own[choice.calendar + ":" + YEAR]; write(STORE, { v: 1, adjust: own }); draw(); box.querySelector("[data-act=adjust]").focus(); });
+      reset.addEventListener("click", function () { delete own[choice.calendar + ":" + YEAR]; save(); draw(); box.querySelector("[data-act=adjust]").focus(); });
       bar.appendChild(el("span", "cal-tag", text.own)); bar.appendChild(reset);
     }
     var section = el("section", "cal-card", [el("div", "cal-h", [el("h2", null, text.retreat), info("tipRetreat", text.retreat)]), line, bar]);
@@ -142,12 +144,24 @@
 
   // Nhãn đại lễ của một ngày trong năm
   function tags(iso) {
-    var days = years[YEAR][choice.calendar].days, d = current().dates, out = [];
-    if (iso === days.magha) out.push("Māgha");
+    var year = years[YEAR][choice.calendar], days = year.days, d = current().dates, out = [];
+    if (iso === (magha === "tabaung" && year.maghaAlt ? year.maghaAlt : days.magha)) out.push("Māgha");
     if (iso === days.vesakha) out.push("Vesākha");
     if (iso === days.asalha) out.push("Āsāḷha");
     if (iso === d.pavarana1 || iso === d.pavarana2) out.push("Pavāraṇā");
     return out;
+  }
+  // Myanmar có hai cách ghi ngày Māgha: rằm Tabodwe (theo tháng Pāli) hay rằm Tabaung (theo lịch ngày lễ)
+  function maghaPick() {
+    var year = years[YEAR][choice.calendar];
+    if (!year.maghaAlt) return "";
+    var seg = el("div", "cal-seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", text.magha);
+    [["tabodwe", year.days.magha], ["tabaung", year.maghaAlt]].forEach(function (x) {
+      var b = el("button", null, text[x[0]] + " " + (lang === "vi" ? full(x[1]).slice(0, 5) : date(x[1], { day: "numeric", month: "short" }))); b.dataset.magha = x[0]; b.setAttribute("aria-pressed", String(magha === x[0]));
+      b.addEventListener("click", function () { magha = x[0]; save(); draw(); box.querySelector("[data-magha='" + x[0] + "']").focus(); });
+      seg.appendChild(b);
+    });
+    return el("div", "cal-who cal-magha", [pali(text.magha, "cal-p"), seg, info("tipMagha", text.magha)]);
   }
   function legend() {
     var items = [["full", "legendFull", "Puṇṇamī"], ["new", "legendNew", "Amāvasī"]];
@@ -175,7 +189,7 @@
         el("div", null, [el("small", null, lunar(e[1], e[2]))].concat(marks))]));
     });
     return el("section", null, [el("div", "cal-h", [el("h2", null, text.uposatha + " " + YEAR), info("tipUposatha", text.uposatha)]),
-      el("div", "cal-who", [segment("who", ["lay", "sangha"], text.who), info("tipWho", text.who)]), months, legend(),
+      el("div", "cal-who", [segment("who", ["lay", "sangha"], text.who), info("tipWho", text.who)]), maghaPick(), months, legend(),
       el("p", "cal-n", text.until.replace("{d}", full(table.until)))]);
   }
 

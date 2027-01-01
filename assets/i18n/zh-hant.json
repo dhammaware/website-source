@@ -1607,7 +1607,7 @@
      "「今日」面板中的天氣：",
      "只有在按下「查看天氣」之後才查詢天氣。此時瀏覽器把所選地點的座標（取整到約 11 公里）直接傳送給 Open-Meteo。與任何網路連線一樣，Open-Meteo 會看到您的 IP 位址，並表示伺服器紀錄在 90 天後刪除。您可隨時關閉。"
     ], ["「今日」面板中的海拔：", "清單中各地點的海拔已預先算好並隨網站保存，查看時不產生任何連線請求。對於裝置位置，僅在天氣開啟時顯示估計值，取自同一次 Open-Meteo 回覆。預存數值來源（Copernicus DEM GLO-30）：produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved。"],
-    ["曆法頁面：", "布薩日與安居日期在閱讀者的裝置上計算和顯示。按所住寺院調整的入安居、自恣日期只保存在瀏覽器中，不向外傳送，可隨時刪除。"],
+    ["曆法頁面：", "布薩日與安居日期在閱讀者的裝置上計算和顯示。按所住寺院調整的入安居、自恣日期，以及頁面上的選項（如標示 Māgha 的日期），只保存在瀏覽器中，不向外傳送，可隨時刪除。"],
     ["「今日」面板中的上座部寺院列表：", "此列表預先整理並隨網站存放，僅在開啟地點選擇畫面時載入。搜尋與選擇寺院不向外傳送任何資料；所選寺院記在瀏覽器中。名稱與位置來源：Overture Maps Foundation 及 © OpenStreetMap contributors (openstreetmap.org/copyright)；海拔取自 Copernicus。"],
     [
      "從「今日」面板列印：",

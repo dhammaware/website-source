@@ -1,5 +1,5 @@
 {"v":1,"years":{"2027":{
  "vietnam":{"enter1":"2027-07-19","pavarana1":"2027-10-14","kathinaEnd":"2027-11-12","enter2":"2027-08-17","pavarana2":"2027-11-12","days":{"magha":"2027-02-20","vesakha":"2027-05-20","asalha":"2027-07-18"}},
- "myanmar":{"enter1":"2027-07-19","pavarana1":"2027-10-15","kathinaEnd":"2027-11-13","enter2":"2027-08-18","pavarana2":"2027-11-13","days":{"vesakha":"2027-05-20","asalha":"2027-07-18"}},
+ "myanmar":{"enter1":"2027-07-19","pavarana1":"2027-10-15","kathinaEnd":"2027-11-13","enter2":"2027-08-18","pavarana2":"2027-11-13","days":{"magha":"2027-02-21","vesakha":"2027-05-20","asalha":"2027-07-18"},"maghaAlt":"2027-03-22"},
  "thailand":{"enter1":"2027-07-19","pavarana1":"2027-10-15","kathinaEnd":"2027-11-13","enter2":"2027-08-18","pavarana2":"2027-11-13","days":{"magha":"2027-02-21","vesakha":"2027-05-20","asalha":"2027-07-18"}},
  "cambodia":{"enter1":"2027-07-19","pavarana1":"2027-10-15","kathinaEnd":"2027-11-13","enter2":"2027-08-18","pavarana2":"2027-11-13","days":{"magha":"2027-02-21","vesakha":"2027-05-20","asalha":"2027-07-18"}}}}}

@@ -26,6 +26,10 @@
  "legendWaxing": "Thượng huyền",
  "legendWaning": "Hạ huyền",
  "closeAdjust": "Đóng phần chỉnh ngày",
- "tipLegend": "Vòng sáng là ngày Rằm (Puṇṇamī), đĩa tối là ngày cuối tháng trăng (Amāvasī), nửa sáng nửa tối là ngày mùng tám của mỗi nửa tháng (Aṭṭhamī). Nhãn nhỏ đánh dấu ngày Māgha, Vesākha, Āsāḷha, Pavāraṇā. Lịch Myanmar chưa ghi nhãn Māgha.",
- "pavarana": "Tự tứ"
+ "tipLegend": "Vòng sáng là ngày Rằm (Puṇṇamī), đĩa tối là ngày cuối tháng trăng (Amāvasī), nửa sáng nửa tối là ngày mùng tám của mỗi nửa tháng (Aṭṭhamī). Nhãn nhỏ đánh dấu ngày Māgha, Vesākha, Āsāḷha, Pavāraṇā.",
+ "pavarana": "Tự tứ",
+ "magha": "Māgha",
+ "tabodwe": "Rằm Tabodwe",
+ "tabaung": "Rằm Tabaung",
+ "tipMagha": "Chọn ngày ghi nhãn Māgha: rằm Tabodwe ứng với tháng Pāli Māgha, rằm Tabaung theo lịch ngày lễ Myanmar. Lựa chọn lưu trong trình duyệt này."
 }

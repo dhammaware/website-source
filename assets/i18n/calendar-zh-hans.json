@@ -26,6 +26,10 @@
  "legendWaxing": "上弦",
  "legendWaning": "下弦",
  "closeAdjust": "收起日期调整",
- "tipLegend": "明亮圆圈为满月日（Puṇṇamī），暗色圆盘为新月日（Amāvasī），半明半暗为每半月第八日（Aṭṭhamī）。小标签标示 Māgha、Vesākha、Āsāḷha、Pavāraṇā。缅甸历暂未标示 Māgha。",
- "pavarana": "自恣"
+ "tipLegend": "明亮圆圈为满月日（Puṇṇamī），暗色圆盘为新月日（Amāvasī），半明半暗为每半月第八日（Aṭṭhamī）。小标签标示 Māgha、Vesākha、Āsāḷha、Pavāraṇā。",
+ "pavarana": "自恣",
+ "magha": "Māgha",
+ "tabodwe": "Tabodwe 满月",
+ "tabaung": "Tabaung 满月",
+ "tipMagha": "选择标示 Māgha 的日期：Tabodwe 满月对应巴利月份 Māgha，Tabaung 满月依缅甸节日历。此选择保存在本浏览器中。"
 }
