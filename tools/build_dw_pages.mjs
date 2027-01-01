@@ -382,6 +382,14 @@ const dwUrls = [rootUrl, ...zhHomes, ...["faq", "about", "sampajanna"].flatMap(k
   </url>`;
 }))];
 
+// Trang Lịch (sinh bởi tools/build_calendar.mjs): bốn ngôn ngữ, hreflang hai chiều
+const CALENDARS = [["vi", "/calendar/"], ["en", "/en/calendar/"], ["zh-Hant", "/zh-hant/calendar/"], ["zh-Hans", "/zh-hans/calendar/"]];
+for (const [, rel] of CALENDARS) dwUrls.push(`  <url>
+    <loc>${SITE + rel}</loc>
+    <lastmod>${dateOf(rel, path.join(ROOT, rel.slice(1), "index.html"))}</lastmod>${CALENDARS.map(([h, r]) => `\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE + r}"/>`).join("")}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/calendar/"/>
+  </url>`);
+
 // Trang đọc DhammaPāṭha: mọi /dpt/<…>/index.html đã mở cho máy tìm kiếm (không có noindex), trừ trang người góp sức.
 const dptDir = path.join(ROOT, "dpt");
 const dptUrls = [];
