@@ -162,3 +162,53 @@
 }
 @media (max-width:360px){.cal-top{row-gap:4px;min-height:0}.cal-tools button{width:32px;height:32px}.cal-page{padding:6px 8px 10px}.cal-brand{font-size:1.2rem}.cal-seg button{padding:3px 4px;font-size:.78rem}}
 @media (max-width:760px){.cal-grid.am{grid-auto-rows:minmax(37px,1fr)}.cal-grid.am .cal-day{gap:0}.cal-grid.am .cal-day b{height:20px}.cal-grid.am .cal-day.holy b,.cal-grid.am .cal-day.next b{width:23px;height:23px}.cal-am{font-size:.62rem}.cal-grid.am .cal-day .cal-moon{top:2px;right:1px;width:8px;height:8px}}
+/* Hộp In / Xuất lịch */
+.cal-dialog .cal-seg+.cal-seg{margin-top:6px}
+.cal-house{display:grid;gap:8px}
+.cal-house label{display:grid;gap:2px;font-size:.8rem;color:var(--muted)}
+.cal-house input{width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}
+.cal-logo{max-width:120px;max-height:56px}
+.cal-export{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.cal-export .cal-go{flex:1;border-color:var(--brand);font-weight:600}
+/* Tờ in: chỉ hiện khi in, luôn chữ đen nền trắng */
+#cal-sheet{display:none}
+@media print{
+  html,body{background:#fff !important;margin:0;min-height:0}
+  body:has(#cal-sheet)>*:not(#cal-sheet){display:none !important}
+  #cal-sheet{display:block;color:#1a1410;font:11pt/1.35 "Source Serif 4","Times New Roman",serif}
+  #cal-sheet.ps-a3{font-size:15pt}
+  #cal-sheet h1,#cal-sheet h2,#cal-sheet h3,#cal-sheet p{margin:0;padding:0;border:0;text-align:center;color:inherit}
+  #cal-sheet h1{font-size:1.7em;color:#7e2c12}
+  #cal-sheet h2{margin-top:.5em;font-size:1.35em}
+  #cal-sheet h3{margin:.8em 0 .3em;font-size:1.05em}
+  #cal-sheet .ps-sub{font-size:.85em;color:#555}
+  /* bỏ nền và viền mà site.css đặt cho header, footer của trang */
+  #cal-sheet header,#cal-sheet footer{position:static;background:none;border:0;box-shadow:none;padding:0}
+  #cal-sheet .ps-head{display:flex;flex-direction:column;align-items:center;gap:.3em}
+  .ps-head img{max-height:5em;max-width:16em}
+  #cal-sheet table{width:100%;margin-top:.5em;border-collapse:collapse;table-layout:fixed}
+  #cal-sheet tr{break-inside:avoid}
+  #cal-sheet th,#cal-sheet td{padding:.22em .4em;border:1px solid #999;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  #cal-sheet th{background:#f1e9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cal-sheet .ps-table tr>:first-child{width:22%}
+  .ps-grid td{height:5.6em}
+  .ps-a4.ps-landscape .ps-grid td{height:3.4em}
+  .ps-a3.ps-landscape .ps-grid td{height:3.9em}
+  .ps-grid td b{font-size:1.15em}
+  .ps-grid td small{float:right;font-size:.75em;color:#666}
+  .ps-grid td span{display:block;font-size:.75em;line-height:1.25}
+  .ps-grid td.out{color:#aaa}
+  /* Bảng cả năm gọn trong một tờ: giấy ngang thì đặt hai bảng cạnh nhau */
+  #cal-sheet.ps-year th,#cal-sheet.ps-year td{padding:.08em .4em;line-height:1.25}
+  #cal-sheet.ps-year.ps-landscape .ps-blocks{display:flex;gap:1.2em;align-items:flex-start}
+  #cal-sheet.ps-year.ps-landscape .ps-blocks>div{flex:1;min-width:0}
+  #cal-sheet.ps-year.ps-landscape .ps-table tr>:first-child{width:26%}
+  /* Giấy ngang: đại lễ trong tháng ghi nối tiếp dưới lưới để vẫn gọn một tờ */
+  #cal-sheet.ps-month.ps-landscape .ps-table,#cal-sheet.ps-month.ps-landscape .ps-table tbody{display:block;border:0;text-align:center;margin-top:0;font-size:.85em;line-height:1.3}
+  #cal-sheet.ps-month.ps-landscape .ps-table tr{display:inline-block;margin-right:1.4em}
+  #cal-sheet.ps-month.ps-landscape .ps-table tr:first-child{display:none}
+  #cal-sheet.ps-month.ps-landscape .ps-table td{display:inline;border:0;padding:0 .2em}
+  #cal-sheet.ps-month.ps-landscape .ps-table td:first-child{font-weight:700}
+  #cal-sheet.ps-month.ps-landscape h3{margin-top:.4em}
+  #cal-sheet footer{margin-top:.7em;font-size:.7em;color:#666;text-align:center}
+}
