@@ -154,5 +154,9 @@
  "gimhana": "Hot season (Gimhāna)",
  "vassana": "Rainy season (Vassāna)",
  "seasonLine": "{s} · Observance {n} of {t} ({p} past, {l} left)",
- "tipSeason": "Counts the Pātimokkha observance days at the full moon and new moon; the eighth days are not counted. Each season has 8, a season with an extra month has 10. The one shown is today’s or the next. Around a Vietnamese leap year, monasteries may set the start and end of the rains by the notice of the local Saṅgha."
+ "tipSeason": "Counts the Pātimokkha observance days at the full moon and new moon; the eighth days are not counted. Each season has 8, a season with an extra month has 10. The one shown is today’s or the next. Around a Vietnamese leap year, monasteries may set the start and end of the rains by the notice of the local Saṅgha.",
+ "who": "Observer",
+ "lay": "Lay people",
+ "sangha": "Monks",
+ "tipWho": "Lay people keep the Uposatha four days a month: the two eighth days, the full moon and the new moon. Monks recite the Pātimokkha at the full moon and new moon; with this choice only those days are shown, with the season and observance count."
 }

@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101b", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20270101c", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -49,7 +49,7 @@
   }
 
   /* ---- Lựa chọn, giữ trên máy ---- */
-  var choice = { city: "", geo: null, method: "paauk", minutes: 40, margin: 1, calendar: "" };
+  var choice = { city: "", geo: null, method: "paauk", minutes: 40, margin: 1, calendar: "", who: "lay" };
   function whole(v, max, spare) { return typeof v === "number" && v >= 0 && v <= max && v % 1 === 0 ? v : spare; }
   function restore() {
     var s = {};
@@ -59,6 +59,7 @@
     if (Object.prototype.hasOwnProperty.call(METHODS, s.method)) choice.method = s.method;
     choice.minutes = whole(s.minutes, 120, 40); choice.margin = whole(s.margin, 10, 1);
     if (CALENDARS.indexOf(s.calendar) >= 0) choice.calendar = s.calendar;
+    if (s.who === "sangha") choice.who = s.who;
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(choice)); } catch (e) {} }
   function settle() {
@@ -118,7 +119,7 @@
     return el("span", "tp-step", [step("−", -1, text.less), el("span", null, fill(text.minutes, choice.margin)), step("+", 1, text.more)]);
   }
   function eventRow(e, count) {
-    var s = uposatha.season(table, choice.calendar, e.date), mark = s && s.date === e.date ? " · " + s.pali + " " + s.no + "/" + s.total : "";
+    var s = choice.who === "sangha" ? uposatha.season(table, choice.calendar, e.date) : null, mark = s && s.date === e.date ? " · " + s.pali + " " + s.no + "/" + s.total : "";
     var body = el("div", null, [el("b", null, longDate(e.date)), el("small", null, lunar(e.phase, e.day) + mark)]);
     return el("li", null, [moon(e.phase, e.day, 20), body].concat(count ? [el("span", "d", e.inDays === 0 ? text.dToday : e.inDays === 1 ? text.dTomorrow : fill(text.dIn, e.inDays))] : []));
   }
@@ -127,6 +128,17 @@
     if (!s) return "";
     var words = text.seasonLine.replace("{s}", text[s.id]).replace("{n}", s.no).replace("{t}", s.total).replace("{p}", s.no - 1).replace("{l}", s.total - s.no);
     return el("p", "tp-season", [words + " ", info("tipSeason", words)]);
+  }
+  // Cư sĩ giữ bốn ngày mỗi tháng; chư Tăng tụng giới ngày rằm và ngày hết trăng
+  function observed(u) { return choice.who === "sangha" ? u.next.filter(function (e) { return e.phase === "full" || e.phase === "new"; }) : u.next; }
+  function audience() {
+    var seg = el("div", "tp-seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", text.who);
+    ["lay", "sangha"].forEach(function (id) {
+      var b = el("button", null, text[id]); b.dataset.who = id; b.setAttribute("aria-pressed", String(id === choice.who));
+      b.addEventListener("click", function () { change("who", id, "[data-who='" + id + "']"); });
+      seg.appendChild(b);
+    });
+    return el("div", "tp-who", [seg, info("tipWho", text.who)]);
   }
   function calendars() {
     var seg = el("div", "tp-seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", text.uposatha);
@@ -155,14 +167,15 @@
       el("div", "tp-row", [text.method, info("tipMethod", text.method), (function () { var b = link([methodName(choice.method), triangle()], function () { go("place", "[name=today-method]:checked"); }); b.className = "tp-sel r"; return b; })()]),
       el("div", "tp-row", [text.margin, info("tipMargin", text.margin), (function () { var s = stepper(); s.className += " r"; return s; })()])
     ])];
-    var status = u && u.next.length ? u.next[0].inDays : null;
+    var days = u ? observed(u) : [], status = days.length ? days[0].inDays : null;
     out.push(el("section", "tp-s", [
       el("div", "tp-h", [el("h2", null, text.uposatha), info("tipUposatha", text.uposatha)].concat(u && u.yearBE ? [el("span", "r", fill(text.yearBE, u.yearBE))] : [])),
       calendars(),
+      audience(),
       status == null ? missing() : el("div", "tp-st", [moon(u.now.phase, u.now.day, 34), el("div", null, [el("b", null, status === 0 ? text.isToday : status === 1 ? text.isEve : fill(text.inDays, status)), el("span", null, lunar(u.now.phase, u.now.day))])]),
-      status == null ? "" : seasonLine(iso)
+      status == null || choice.who !== "sangha" ? "" : seasonLine(iso)
     ]));
-    if (status != null) out.push(el("section", "tp-s", [head(text.next), el("ul", "tp-l", u.next.slice(0, 3).map(function (e) { return eventRow(e, true); }))]));
+    if (status != null) out.push(el("section", "tp-s", [head(text.next), el("ul", "tp-l", days.slice(0, 3).map(function (e) { return eventRow(e, true); }))]));
     var print = el("button", "tp-geo", text.print); print.addEventListener("click", printSheet);
     out.push(el("section", "tp-s tp-print", [el("div", "tp-row", [print, el("span", "r", "A4 · A3")])]));
     out.push(el("div", "tp-f", [el("span", null, text.onDevice), link(text.fullYear + " ›", function () { go("year"); })]));
@@ -182,7 +195,7 @@
         close();
         window.todayPrint.open({ strings: r[1][l], table: table, place: place(), placeName: name, method: m, margin: choice.margin,
           methodName: m.angle ? words[choice.method] : choice.method === "custom" ? words.custom : words[choice.method],
-          calendar: choice.calendar, calendarName: words[choice.calendar], today: today, opener: button, script: script });
+          calendar: choice.calendar, calendarName: words[choice.calendar], who: choice.who, whoName: words[choice.who], today: today, opener: button, script: script });
       }).catch(function () { pop.textContent = ""; pop.appendChild(el("p", "tp-s", text.loadFail)); });
   }
 
@@ -273,8 +286,8 @@
   }
   function drawYear(today) {
     var iso = isoOf(today), u = uposatha.describe(table, choice.calendar, iso < table.from ? table.from : iso);
-    return [el("section", "tp-s", [head(text.fullYear, link("‹ " + text.back, function () { go("main"); })), calendars()]),
-      el("section", "tp-s", [u ? el("ul", "tp-l", u.next.map(function (e) { return eventRow(e, false); })) : missing()].concat(u ? [missing()] : []))];
+    return [el("section", "tp-s", [head(text.fullYear, link("‹ " + text.back, function () { go("main"); })), calendars(), audience()]),
+      el("section", "tp-s", [u ? el("ul", "tp-l", observed(u).map(function (e) { return eventRow(e, false); })) : missing()].concat(u ? [missing()] : []))];
   }
   function draw() {
     if (pop.hidden || !text) return;
