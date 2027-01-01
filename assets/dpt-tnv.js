@@ -46,7 +46,7 @@
       mine_h: 'Các bài đã làm', mine_go: 'Làm tiếp', mine_now: 'đang làm',
       adm_prog_p: 'Tiến độ theo người', adm_prog_s: 'Tiến độ theo bài', ap_focus: 'Bài đang làm', ap_last: 'Gửi tới hàng', ap_at: 'Lần cuối', ap_sent: 'Đã gửi / được giữ',
       ap_sutta: 'Bài', ap_done: 'Đã giữ / tổng số hàng', ap_pending: 'Chờ kiểm', ap_auto: '(máy chọn)',
-      letter: 'Đọc thư mời', info: 'Hướng dẫn',
+      info: 'Hướng dẫn',
       tips: {
         nd: 'Đánh dấu điều quý vị muốn ghi, rồi viết vài chữ ở ô dưới nếu cần. Chữ chưa chắc, nghi tách đoạn, nghi nguồn đến Quản trị; thừa chữ, thiếu ý và "Khác" đi cùng ghi chú để người kiểm đọc. Chọn cả hai nhóm thì lời ghi được chép vào cả hai nơi. Không chặn việc gửi.',
         rc: 'Mở để đọc hai hàng trước và hai hàng sau của hàng đang kiểm, hàng đang kiểm được tô nhẹ. Chỉ để đối chiếu, không sửa được và không gọi máy chủ: chữ lấy từ trang kinh sẵn có. Liên kết bên dưới mở đúng hàng này trên trang đọc đầy đủ, ở thẻ mới.',
@@ -209,7 +209,7 @@
       mine_h: 'Suttas you have worked on', mine_go: 'Continue', mine_now: 'current',
       adm_prog_p: 'Progress by person', adm_prog_s: 'Progress by sutta', ap_focus: 'Current sutta', ap_last: 'Last row sent', ap_at: 'Last time', ap_sent: 'Sent / kept',
       ap_sutta: 'Sutta', ap_done: 'Kept / rows', ap_pending: 'Awaiting check', ap_auto: '(machine)',
-      letter: 'Read the invitation (in Vietnamese)', info: 'Help',
+      info: 'Help',
       tips: {
         nd: 'Tick what you would like to note, then write a few words below if you wish. Unsure word, paragraph split and source go to administrators; extra words, missing sense and "Other" go with the note for the checker. If you tick both kinds, your words are copied to both. It does not block sending.',
         rc: 'Open to read the two rows before and the two rows after the row being checked; the row being checked is lightly shaded. For reference only: nothing can be edited, and no server is called, since the text comes from the existing sutta page. The link below opens this exact row on the full reading page, in a new tab.',

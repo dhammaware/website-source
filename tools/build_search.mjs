@@ -63,17 +63,10 @@ for (const l of ["vi", "en"]) {
   }
 }
 // Trang hướng dẫn (làm tay): mỗi tiêu đề h2 có id là một mục
-for (const [f, u, name] of [["dpt/guide/index.html", "/dpt/guide/", "Hướng dẫn sử dụng DhammaPāṭha"], ["dpt/invitation/index.html", "/dpt/invitation/", "Thư mời cùng làm DhammaPāṭha"], ["dpt/origins/index.html", "/dpt/origins/", "Khởi nguyên của DhammaPāṭha"]]) {
-  const s = rd(f); if (s.includes("noindex")) continue; // trang tạm ẩn (Thư mời) không đưa vào tìm kiếm
+for (const [f, u, name] of [["dpt/guide/index.html", "/dpt/guide/", "Hướng dẫn sử dụng DhammaPāṭha"]]) {
+  const s = rd(f);
   const main = (s.match(/<main[\s\S]*?<\/main>/) || [s])[0];
-  const parts = main.split(/(?=<h2 id=")/);
-  if (f.includes("/invitation/") || f.includes("/origins/")) add("vi", "guide", name, txt(main), u);
-  else for (const p of parts) { const m = p.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*)/); if (m) add("vi", "guide", `${name}: ${txt(m[2])}`, txt(m[3]), `${u}#${m[1]}`); }
-}
-// Khởi nguyên bản tiếng Anh, tiếng Hoa
-for (const [l, dir] of [["en", "en"], ["zh-hant", "zh-hant"], ["zh-hans", "zh-hans"]]) {
-  const s = rd(`${dir}/dpt/origins/index.html`);
-  add(l, "guide", txt(s.match(/<h1>([\s\S]*?)<\/h1>/)[1]), txt(s.match(/<main[\s\S]*?<\/main>/)[0]), `/${dir}/dpt/origins/`);
+  for (const p of main.split(/(?=<h2 id=")/)) { const m = p.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*)/); if (m) add("vi", "guide", `${name}: ${txt(m[2])}`, txt(m[3]), `${u}#${m[1]}`); }
 }
 // Mục từ DhammaSadda đã đăng
 const words = JSON.parse(rd("sadda/words.json"));

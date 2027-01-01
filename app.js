@@ -77,7 +77,7 @@ vi:{
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli.",
     tkT:"Tàng kinh các Trưởng lão bộ", tkS:"Theravāda Pāli Tipiṭaka", tkD:"Nơi lưu giữ và đọc Tam tạng Pāli của truyền thống Theravāda Tích Lan, Miến Điện..., cùng bản dịch tiếng Việt.", tkGo:"Vào thư viện Tipiṭaka",
-    readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", dptInviteL:"Thư mời", total:"Tổng cộng", suttas:"bài",
+    readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
     softH:"Phần mềm cho máy tính", softLine:"DhammaKey là bộ gõ tiếng Việt, Pāli và Sanskrit; Sampajañña giúp theo dõi tình trạng máy tính.", softGo:"Tải về", softLead:"Bản Beta đã dùng được nhưng còn đang được thử trên nhiều loại máy.",
@@ -518,7 +518,7 @@ en:{
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli.",
     tkT:"Theravāda Pāli Tipiṭaka", tkS:"", tkD:"A place to keep and read the Pāli Tipiṭaka of the Theravāda tradition of Sri Lanka, Myanmar and elsewhere, together with the Vietnamese translation.", tkGo:"Open the Tipiṭaka library",
-    readDpt:"Read the suttas", dptGuideL:"Guide", dptInviteL:"Invitation", total:"Total", suttas:"suttas",
+    readDpt:"Read the suttas", dptGuideL:"Guide", total:"Total", suttas:"suttas",
     nk:{dn:["Dīgha Nikāya","Long Discourses"], mn:["Majjhima Nikāya","Middle-length Discourses"], sn:["Saṃyutta Nikāya","Connected Discourses"], an:["Aṅguttara Nikāya","Numerical Discourses"], kn:["Khuddaka Nikāya","Minor Collection"]},
     saddaD:"One Pāli word a day.", wodToday:"Today's word is", wodLatest:"The latest word is", wodGo:"See meaning and sutta lines", saddaAll:"All entries",
     softH:"Software for your computer", softLine:"DhammaKey is a typing tool for Vietnamese, Pāli and Sanskrit; Sampajañña helps you keep an eye on your computer.", softGo:"Download", softLead:"A Beta works already but is still being tested on many kinds of computer.",
@@ -985,7 +985,7 @@ applySkin();
 
 /* ============ NGÔN NGỮ ============ */
 const EXTRA_LANGS = {"zh-hant": "zh-Hant", "zh-hans": "zh-Hans", "th": "th", "si": "si", "my": "my", "km": "km", "lo": "lo"};
-// Ngôn ngữ đã có đủ trang tĩnh (Giới thiệu, Hỏi đáp, Sampajañña, Khởi nguyên); tiếng Beta khác mới có trang chủ, còn lại mở bản tiếng Anh
+// Ngôn ngữ đã có đủ trang tĩnh (Giới thiệu, Hỏi đáp, Sampajañña); tiếng Beta khác mới có trang chủ, còn lại mở bản tiếng Anh
 const hasPages = l => /^zh-/.test(l);
 const PAGE_LANG = document.documentElement.dataset.lang || "";   // trang /zh-hant/, /zh-hans/
 /* auto-lang:begin */
@@ -1967,8 +1967,8 @@ function render(keepScroll){
   if(Object.prototype.hasOwnProperty.call(OLD_HASH, h)){ h = OLD_HASH[h]; history.replaceState(null, "", location.pathname + location.search + "#" + h); }
   if(h === "dhammasadda"){ location.replace(lang !== "vi" ? "/en/sadda/" : "/sadda/"); return; }
   if(h === "about"){ location.replace(PAGE_OF("about")); return; }
-  // Trang giới thiệu cũ của DhammaPāṭha chuyển sang câu chuyện khởi nguyên (Sư duyệt 13/12/2026); địa chỉ cũ vẫn mở được.
-  if(h === "dhammapatha-about"){ location.replace(`${hasPages(lang) ? "/" + lang : lang !== "vi" ? "/en" : ""}/dpt/origins/`); return; }
+  // Địa chỉ giới thiệu cũ của DhammaPāṭha: dẫn về mục lục
+  if(h === "dhammapatha-about"){ location.replace("/dpt/"); return; }
   // Hỏi đáp chỉ còn là trang tĩnh (tools/build_dw_pages.mjs); #faq (và #hoi-dap cũ) chuyển sang trang ấy.
   if(h === "faq"){ location.replace(PAGE_OF("faq")); return; }
   if(!(h in VIEWS)) h = "";
