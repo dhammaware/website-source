@@ -681,12 +681,7 @@ body .info-tip{font-style:italic;color:var(--tip)}
 
 /* Logo Tipiṭaka ở thanh điều hướng và đầu khối trang chủ */
 nav.main a,nav.main button{white-space:nowrap}
-.navtk{display:inline-flex}
-.navtk img{height:32px;width:auto}
-.navtk-m{display:none;width:22px;height:22px}
 /* Menu: máy tính chỉ ghi chữ "Tipiṭaka" cùng cỡ các mục kề bên (logo đã có ở khối bên dưới); điện thoại chỉ có biểu tượng nhỏ */
-@media (min-width:641px){.navtk,.navtk-m{display:none}}
-@media (max-width:640px){.navtk{display:none}.navtk-m{display:inline-block}}
 .tc h2.tkh .alogo{height:26px}
 .tc .tkt{margin:.1rem 0 0;font-size:1.15rem;font-weight:600;color:var(--ink)}
 .tc .tks{margin:0;color:var(--muted);font-size:.95rem}
@@ -705,9 +700,9 @@ nav.main a,nav.main button{white-space:nowrap}
 .grid>.card.tc:active{transform:scale(.985);background:var(--soft,var(--surface))}
 @media (max-width:700px){.tier{grid-template-columns:1fr}}
 /* Màn hẹp: bỏ biểu tượng cạnh chữ để menu vẫn một hàng; hẹp hơn nữa thì menu xuống hàng riêng */
-@media (min-width:641px) and (max-width:1199px){nav.main a>svg,nav.main button>svg{display:none}nav.main a,nav.main button{padding:0 8px;font-size:.93rem}nav.main{gap:0}.navtk img{height:28px}}
+@media (min-width:641px) and (max-width:1199px){nav.main a>svg,nav.main button>svg{display:none}nav.main a,nav.main button{padding:0 8px;font-size:.93rem}nav.main{gap:0}}
 @media (min-width:641px) and (max-width:979px){header .bar{flex-wrap:wrap}nav.main{order:4;flex-basis:100%;justify-content:center;flex-wrap:wrap;overflow:visible}}
-@media (min-width:641px) and (max-width:720px){nav.main a,nav.main button{padding:0 5px;font-size:.86rem}.navtk img{height:26px}}
+@media (min-width:641px) and (max-width:720px){nav.main a,nav.main button{padding:0 5px;font-size:.86rem}}
 
 /* Chữ Hán: phông có sẵn của máy, không tải thêm (cùng quy tắc với Tipiṭaka) */
 :lang(zh-Hant),:lang(zh-Hans){line-height:1.8;line-break:strict;word-break:normal;overflow-wrap:anywhere}
