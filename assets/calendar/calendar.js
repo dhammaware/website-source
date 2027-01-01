@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101b", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101e", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -13,7 +13,7 @@
   var mode = { light: "light", dark: "dark", oled: "dark", dusk: "dark", mangosteen: "dark", classic: "light" }[skin];
   if (mode) { root.setAttribute("data-skin", skin); root.setAttribute("data-mode", mode); }
 
-  var text, table, years, box;
+  var text, table, years, box, editing = false;
   var choice = { calendar: "", who: "lay" }, own = {};
   function read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
@@ -58,9 +58,9 @@
     ICONS[name].forEach(function (d) { svg.appendChild(shape("path", { d: d[0] })); });
     return svg;
   }
-  // Tuần trăng: sóc là đĩa tối, vọng là đĩa sáng, thượng huyền sáng nửa phải, hạ huyền sáng nửa trái
+  // Tuần trăng một sắc: rằm là vòng sáng, hắc nguyệt là đĩa tối; ngày mùng tám sáng nửa phải (thượng huyền) hoặc nửa trái (hạ huyền)
   function moon(phase) {
-    var svg = shape("svg", { viewBox: "0 0 16 16", width: "15", height: "15", "class": "cal-moon " + phase, "aria-hidden": "true" });
+    var svg = shape("svg", { viewBox: "0 0 16 16", width: "16", height: "16", "class": "cal-moon " + phase, "aria-hidden": "true" });
     svg.appendChild(shape("circle", { cx: 8, cy: 8, r: 6.5 }));
     if (phase === "waxing" || phase === "waning") svg.appendChild(shape("path", { d: "M8 1.5a6.5 6.5 0 0 " + (phase === "waxing" ? 1 : 0) + " 0 13z" }));
     return svg;
@@ -95,52 +95,95 @@
     draw(refused ? text.badDate : "");
     var f = box.querySelector("[name='" + key + "']"); if (f) f.focus();
   }
+  function pali(word, cls) { var e = el("i", cls || "cal-p", word); e.lang = "pi"; return e; }
+  function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10); }
+  // Năm Phật lịch đang dùng theo truyền thống đang chọn, kèm ngày đổi năm kế tiếp nếu bảng có
+  function era() {
+    var list = table.calendars[choice.calendar].yearBE, now = today(), cur = null, next = null;
+    if (now > table.until) return [];
+    list.forEach(function (x) { if (x[0] <= now) cur = x; else if (!next) next = x; });
+    if (!cur) return [];
+    return [el("strong", null, text.yearBE.replace("{n}", cur[1]))].concat(next ? [el("span", null, " · " + text.beNext.replace("{n}", next[1]).replace("{d}", full(next[0])))] : []);
+  }
   function retreat(said) {
-    var now = current(), d = now.dates;
-    function row(mark, label, value, changed) {
-      return el("tr", changed ? "own" : null, [el("th", null, [icon(mark), el("span", null, label)]), el("td", null, value.concat(changed ? [el("small", null, text.own)] : []))]);
+    var now = current(), d = now.dates, changed = Object.keys(now.changed).length > 0;
+    function stage(mark, label, term, dates, own, sub) {
+      return el("li", own ? "own" : null, [el("span", "cal-dot", icon(mark)), el("div", null, [
+        el("h3", null, label), pali(term), el("p", "cal-d", dates.map(function (x) { return el("span", null, x); })),
+        sub ? el("p", "cal-sub", sub) : "", own ? el("small", "cal-tag", text.own) : ""])]);
     }
-    var t = el("table", "cal-t", el("tbody", null, [
-      row("rains", text.enter1, [full(d.enter1)], now.changed.enter1),
-      row("pavarana", text.pavarana1, [full(d.pavarana1)], now.changed.pavarana1),
-      row("kathina", text.kathina, [full(d.kathinaStart) + " – " + full(d.kathinaEnd)], now.changed.pavarana1),
-      row("rains", text.enter2, [full(d.enter2)], now.changed.enter2),
-      row("pavarana", text.pavarana2, [full(d.pavarana2)], now.changed.pavarana2)
-    ]));
-    var fields = window.vassa.KEYS.map(function (key) {
-      var input = el("input"); input.type = "date"; input.name = key; input.value = d[key]; input.min = YEAR + "-01-01"; input.max = YEAR + "-12-31";
-      input.addEventListener("change", function () { adjust(key, input.value); });
-      return el("label", null, [el("span", null, text[key]), input]);
-    });
-    var reset = el("button", "cal-b", text.reset);
-    reset.addEventListener("click", function () { delete own[choice.calendar + ":" + YEAR]; write(STORE, { v: 1, adjust: own }); draw(); });
-    var status = el("p", "cal-n", said || ""); status.setAttribute("role", "status");
-    var details = el("details", "cal-adjust", [el("summary", null, text.adjust)].concat([el("p", "cal-n", text.adjustNote), el("div", "cal-f", fields), status, reset]));
-    details.open = !!said || Object.keys(now.changed).length > 0;
-    return el("section", null, [el("div", "cal-h", [el("h2", null, text.retreat), info("tipRetreat", text.retreat)]), t, details]);
+    var line = el("ol", "cal-line", [
+      stage("rains", text.enter1, "Purimikā", [full(d.enter1)], now.changed.enter1),
+      stage("rains", text.enter2, "Pacchimikā", [full(d.enter2)], now.changed.enter2),
+      stage("pavarana", text.pavarana, "Pavāraṇā", [full(d.pavarana1)], now.changed.pavarana1 || now.changed.pavarana2, text.second.replace("{d}", full(d.pavarana2))),
+      stage("kathina", text.kathina, "Kaṭhina", [full(d.kathinaStart) + " –", full(d.kathinaEnd)], now.changed.pavarana1)
+    ]);
+    var toggle = el("button", "cal-b", editing ? text.closeAdjust : text.adjust);
+    toggle.setAttribute("aria-expanded", String(editing)); toggle.dataset.act = "adjust";
+    toggle.addEventListener("click", function () { editing = !editing; draw(); box.querySelector("[data-act=adjust]").focus(); });
+    var bar = el("div", "cal-bar", [toggle]);
+    if (changed) {
+      var reset = el("button", "cal-b", text.reset); reset.dataset.act = "reset";
+      reset.addEventListener("click", function () { delete own[choice.calendar + ":" + YEAR]; write(STORE, { v: 1, adjust: own }); draw(); box.querySelector("[data-act=adjust]").focus(); });
+      bar.appendChild(el("span", "cal-tag", text.own)); bar.appendChild(reset);
+    }
+    var section = el("section", "cal-card", [el("div", "cal-h", [el("h2", null, text.retreat), info("tipRetreat", text.retreat)]), line, bar]);
+    if (editing) {
+      var fields = window.vassa.KEYS.map(function (key) {
+        var input = el("input"); input.type = "date"; input.name = key; input.value = d[key]; input.min = YEAR + "-01-01"; input.max = YEAR + "-12-31";
+        input.addEventListener("change", function () { adjust(key, input.value); });
+        return el("label", null, [el("span", null, text[key]), input]);
+      });
+      var status = el("p", "cal-n", said || ""); status.setAttribute("role", "status");
+      section.appendChild(el("div", "cal-adjust", [el("p", "cal-n", text.adjustNote), el("div", "cal-f", fields), status]));
+    }
+    return section;
   }
 
+  // Nhãn đại lễ của một ngày trong năm
+  function tags(iso) {
+    var days = years[YEAR][choice.calendar].days, d = current().dates, out = [];
+    if (iso === days.magha) out.push("Māgha");
+    if (iso === days.vesakha) out.push("Vesākha");
+    if (iso === days.asalha) out.push("Āsāḷha");
+    if (iso === d.pavarana1 || iso === d.pavarana2) out.push("Pavāraṇā");
+    return out;
+  }
+  function legend() {
+    var items = [["full", "legendFull", "Puṇṇamī"], ["new", "legendNew", "Amāvasī"]];
+    if (choice.who !== "sangha") items.push(["waxing", "legendWaxing", "Aṭṭhamī"], ["waning", "legendWaning", "Aṭṭhamī"]);
+    return el("div", "cal-legend", [el("strong", null, text.legend)].concat(items.map(function (x) {
+      return el("span", null, [moon(x[0]), text[x[1]] + " ", pali(x[2])]);
+    }), [info("tipLegend", text.legend)]));
+  }
   function yearList() {
     var days = table.calendars[choice.calendar].days.filter(function (e) {
       return e[0].slice(0, 4) === String(YEAR) && (choice.who !== "sangha" || e[1] === "full" || e[1] === "new");
     });
+    var now = today(), next = days.filter(function (e) { return e[0] >= now; })[0];
     var months = el("div", "cal-months"), list = null, month = "";
     days.forEach(function (e) {
       if (e[0].slice(0, 7) !== month) {
         month = e[0].slice(0, 7); list = el("ul");
-        months.appendChild(el("div", "cal-m", [el("h3", null, date(e[0], { month: "long" })), list]));
+        var here = month === now.slice(0, 7);
+        months.appendChild(el("div", here ? "cal-m now" : "cal-m", [el("h3", null, [el("span", null, date(e[0], { month: "long" })), here ? el("small", null, text.thisMonth) : ""]), list]));
       }
-      list.appendChild(el("li", e[1] === "full" ? "full" : e[1] === "new" ? "new" : null, [
-        moon(e[1]), el("b", null, date(e[0], { day: "numeric" })), el("span", null, date(e[0], { weekday: "short" })), el("small", null, lunar(e[1], e[2]))]));
+      var marks = tags(e[0]).map(function (t) { return pali(t, "cal-tag"); });
+      if (next && e[0] === next[0]) marks.unshift(el("small", "cal-tag soon", e[0] === now ? text.todayMark : text.next));
+      list.appendChild(el("li", next && e[0] === next[0] ? "next" : null, [
+        moon(e[1]), el("b", null, date(e[0], { day: "numeric" }).replace("日", "")), el("span", null, date(e[0], { weekday: "short" })),
+        el("div", null, [el("small", null, lunar(e[1], e[2]))].concat(marks))]));
     });
     return el("section", null, [el("div", "cal-h", [el("h2", null, text.uposatha + " " + YEAR), info("tipUposatha", text.uposatha)]),
-      el("div", "cal-who", [segment("who", ["lay", "sangha"], text.who), info("tipWho", text.who)]), months,
+      el("div", "cal-who", [segment("who", ["lay", "sangha"], text.who), info("tipWho", text.who)]), months, legend(),
       el("p", "cal-n", text.until.replace("{d}", full(table.until)))]);
   }
 
   function draw(said) {
     box.textContent = "";
-    box.appendChild(segment("calendar", CALENDARS, text.tradition));
+    var be = document.getElementById("cal-be");
+    be.textContent = ""; era().forEach(function (e) { be.appendChild(e); });
+    box.appendChild(el("div", "cal-pick", segment("calendar", CALENDARS, text.tradition)));
     box.appendChild(retreat(said));
     box.appendChild(yearList());
   }

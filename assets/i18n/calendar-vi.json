@@ -14,5 +14,18 @@
  "own": "đã chỉnh",
  "badDate": "Ngày này chưa dùng được: cần thuộc năm 2027, và Tự tứ phải sau ngày nhập Hạ.",
  "until": "Lịch hiện có đến {d}.",
- "tipRetreat": "Ngày tính theo lịch chung của từng truyền thống. Lịch Việt Nam theo âm lịch: nhập Hạ 16/6, Tự tứ rằm tháng 9. Mùa Kaṭhina là một tháng sau Tự tứ, dành cho trú xứ đã an cư Hạ trước. Chùa, thiền viện nơi mình ở có thể theo ngày khác."
+ "tipRetreat": "Ngày tính theo lịch chung của từng truyền thống. Lịch Việt Nam theo âm lịch: nhập Hạ 16/6, Tự tứ rằm tháng 9. Mùa Kaṭhina là một tháng sau Tự tứ, dành cho trú xứ đã an cư Hạ trước. Chùa, thiền viện nơi mình ở có thể theo ngày khác.",
+ "beNext": "Sang PL {n} từ {d}.",
+ "second": "Hạ sau: {d}",
+ "next": "sắp tới",
+ "todayMark": "hôm nay",
+ "thisMonth": "tháng này",
+ "legend": "Chú giải",
+ "legendFull": "Rằm",
+ "legendNew": "Hắc nguyệt",
+ "legendWaxing": "Thượng huyền",
+ "legendWaning": "Hạ huyền",
+ "closeAdjust": "Đóng phần chỉnh ngày",
+ "tipLegend": "Vòng sáng là ngày Rằm (Puṇṇamī), đĩa tối là ngày cuối tháng trăng (Amāvasī), nửa sáng nửa tối là ngày mùng tám của mỗi nửa tháng (Aṭṭhamī). Nhãn nhỏ đánh dấu ngày Māgha, Vesākha, Āsāḷha, Pavāraṇā. Lịch Myanmar chưa ghi nhãn Māgha.",
+ "pavarana": "Tự tứ"
 }

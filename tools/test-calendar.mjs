@@ -21,6 +21,9 @@ for (const [year, calendars] of Object.entries(data.years)) {
     assert.equal(months(d.enter1, d.pavarana1), 3, `${name}: Hạ trước ba tháng`);
     assert.equal(months(d.enter2, d.pavarana2), 3, `${name}: Hạ sau ba tháng`);
     assert.equal(d.kathinaEnd, d.pavarana2);
+    // đại lễ đều là ngày rằm; Āsāḷha là hôm trước ngày nhập Hạ
+    for (const [k, v] of Object.entries(d.days)) assert.ok(full.includes(v), `${name} ${k} ${v}`);
+    assert.equal(next(d.days.asalha), d.enter1);
     assert.deepEqual(vassa.merge(d, null, +year).changed, {});
   }
 }
