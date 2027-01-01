@@ -92,6 +92,12 @@
  "elevHint": "開啟「查看天氣」可查看估計海拔。",
  "tipElevStored": "預先取自 Copernicus 高程模型（30 公尺網格），取整到 10 公尺。模型包含屋頂與樹冠，所選地點的座標也只是近似，實際數值可能相差數十公尺，山區可能更多。僅供參考，不用於計算黎明時間。",
  "tipElevRough": "依取整後的座標估計（約 11 公里網格），隨天氣查詢一併取得。山區可能相差數百公尺。僅供參考，不用於計算黎明時間。",
+ "places": "地點",
+ "temples": "上座部寺院",
+ "templeKinh": "京族上座部",
+ "templeKhmer": "高棉上座部",
+ "templesWait": "正在開啟寺院列表…",
+ "tipTemples": "此列表預先整理並隨網站存放，尚未完整。位置直接取自開放地圖資料，有些僅為約略值。可按寺院名稱或省市搜尋。",
  "addScreen": "加入主畫面",
  "addScreenHow": "開啟瀏覽器選單，選擇「加入主畫面」或「安裝應用程式」，即可將今日面板作為獨立視窗開啟。",
  "cities": {
@@ -175,7 +181,8 @@
   "dhammaearthhimalaya": "Dhamma Earth Himalaya（尼泊爾 Dhampus）",
   "taiwandipa": "帕奧禪林台灣分院（台灣南投）",
   "paaukgeorgia": "帕奧禪林喬治亞分院（美國 Ellijay）",
-  "paauksaigon": "帕奧禪林西貢分院 Hoa Tâm Tự（越南邊和）"
+  "paauksaigon": "帕奧禪林西貢分院 Hoa Tâm Tự（越南邊和）",
+  "kalamapyinoolwin": "Kalama Tawya 禪修中心（緬甸 Pyin Oo Lwin）"
  },
  "hemanta": "寒季（Hemanta）",
  "gimhana": "熱季（Gimhāna）",

@@ -27,7 +27,7 @@ for (const [id, [lat, lon, zone]] of Object.entries(cities)) {
 }
 // Chùa, thiền viện: toạ độ hợp lệ, tên kèm địa phương trong ngoặc để tìm theo cả hai
 const homes = Object.keys(cities).filter(id => cities[id][3] === "monastery"), names = json("assets/i18n/today-vi.json").cities;
-assert.equal(homes.length, 23);
+assert.equal(homes.length, 24);
 assert.equal(Object.keys(cities)[0], "saigon", "nơi mặc định theo múi giờ là thành phố, không phải chùa");
 for (const id of homes) {
   const [lat, lon] = cities[id];
@@ -78,7 +78,8 @@ for (const [, key] of code.matchAll(/"(tip[A-Z]\w+)"/g)) assert.ok(key in vi, "t
 
 /* Trang Chính sách hứa: không gửi đi đâu, chỉ đọc vị trí khi bấm nút */
 assert.ok(!/XMLHttpRequest|sendBeacon|innerHTML|watchPosition/.test(code));
-assert.deepEqual([...code.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]).sort(), ["https://api.open-meteo.com", "https://open-meteo.com"]);
+// openstreetmap.org chỉ là liên kết ghi công, trang không tự gọi tới
+assert.deepEqual([...code.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]).sort(), ["https://api.open-meteo.com", "https://open-meteo.com", "https://www.openstreetmap.org"]);
 assert.equal(code.match(/fetch\(/g).length, 2, "một chỗ tải tệp tĩnh, một chỗ hỏi thời tiết");
 /* Thời tiết: mặc định tắt, chỉ hỏi khi đã bật, toạ độ một số lẻ */
 assert.ok(/weather: false/.test(code) && /if \(!choice\.weather\) return/.test(code) && /lat\.toFixed\(1\)/.test(code));
@@ -95,4 +96,13 @@ assert.equal(manifest.start_url, "/today/"); assert.equal(manifest.scope, "/toda
 for (const icon of manifest.icons) assert.ok(existsSync(new URL("../" + icon.src.slice(1), import.meta.url)), icon.src);
 assert.ok(todayPage.includes('id="today-page"') && todayPage.includes("/today/manifest.webmanifest") && /noindex/.test(todayPage));
 assert.ok(!/serviceWorker/.test(code + todayPage));
+/* Chùa Theravāda: toạ độ trong khung Việt Nam, mã không trùng, chỉ tải khi mở "Nơi ở" */
+const temples = json("assets/today/temples-vn.json");
+assert.ok(temples.v === 1 && temples.items.length > 0);
+assert.equal(new Set(temples.items.map(x => x.id)).size, temples.items.length);
+for (const x of temples.items) assert.ok(x.n && x.p && /^[kx]$/.test(x.t) && x.lat >= 8.18 && x.lat <= 23.39 && x.lon >= 102.14 && x.lon <= 109.47 && x.el % 10 === 0, x.id);
+assert.equal(code.split("temples-vn.json").length, 2);
+assert.ok(code.includes("if (temples || templesState) return;"), "tải hỏng không được tự thử lại thành vòng lặp");
+assert.match(code, /function drawPlace\(today\) \{\s*loadTemples\(\);/);
+for (const page of ["index.html", "today/index.html"]) assert.ok(!read(page).includes("temples-vn"), page);
 console.log("Khung Hôm nay: đạt");

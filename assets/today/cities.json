@@ -79,5 +79,6 @@
  "dhammaearthhimalaya": [28.3, 83.86, "Asia/Kathmandu", "monastery"],
  "taiwandipa": [24.11, 120.9, "Asia/Taipei", "monastery"],
  "paaukgeorgia": [34.756, -84.473, "America/New_York", "monastery"],
- "paauksaigon": [10.8942, 106.9549, "Asia/Ho_Chi_Minh", "monastery"]
+ "paauksaigon": [10.8942, 106.9549, "Asia/Ho_Chi_Minh", "monastery"],
+ "kalamapyinoolwin": [22.0862, 96.5344, "Asia/Yangon", "monastery"]
 }

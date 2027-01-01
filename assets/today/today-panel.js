@@ -11,12 +11,17 @@
   var page = document.getElementById("today-page");
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!(page || anchor) || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101h", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20270101k", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var ZONE_ALIAS = { "Asia/Saigon": "Asia/Ho_Chi_Minh", "Asia/Rangoon": "Asia/Yangon", "Asia/Calcutta": "Asia/Kolkata", "Asia/Katmandu": "Asia/Kathmandu" };
   var text = null, table = null, cities = null, heights = {}, view = "main", query = "", geoState = "", fix = null, textLang = "";
+  // Chùa Theravāda: chỉ tải khi mở màn "Nơi ở"; nơi đã chọn được lưu kèm nên màn chính không cần tệp này
+  var temples = null, templesState = "", kind = "places";
+  // Tên tỉnh trước khi sáp nhập, để gõ tên cũ vẫn tìm ra
+  var FORMER = { "Vĩnh Long": "tra vinh ben tre", "TP. Cần Thơ": "soc trang hau giang", "An Giang": "kien giang", "Cà Mau": "bac lieu", "Đồng Tháp": "tien giang", "Lâm Đồng": "binh thuan dak nong",
+    "TP. Hồ Chí Minh": "sai gon hcm tphcm binh duong ba ria vung tau", "TP. Đà Nẵng": "quang nam", "TP. Huế": "thua thien", "Đồng Nai": "binh phuoc" };
 
   function lang() { var l = document.documentElement.lang.toLowerCase(); return LABELS[l] ? l : "en"; }
   function el(tag, cls, content) {
@@ -60,6 +65,7 @@
     var s = {};
     try { s = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) {}
     if (typeof s.city === "string") choice.city = s.city;
+    if (s.spot && typeof s.spot.n === "string" && Math.abs(s.spot.lat) <= 90 && Math.abs(s.spot.lon) <= 180) choice.spot = { id: String(s.spot.id), n: s.spot.n, p: String(s.spot.p), lat: +s.spot.lat, lon: +s.spot.lon, el: s.spot.el };
     if (Array.isArray(s.geo) && Math.abs(s.geo[0]) <= 90 && Math.abs(s.geo[1]) <= 180) choice.geo = [+s.geo[0], +s.geo[1]];
     if (Object.prototype.hasOwnProperty.call(METHODS, s.method)) choice.method = s.method;
     choice.minutes = whole(s.minutes, 120, 40); choice.margin = whole(s.margin, 10, 1);
@@ -70,19 +76,19 @@
   function save() { try { localStorage.setItem(STORE, JSON.stringify(choice)); } catch (e) {} }
   function settle() {
     if (!choice.calendar) choice.calendar = { th: "thailand", km: "cambodia" }[document.documentElement.lang] || "myanmar";
-    if (choice.geo || cities[choice.city]) return;
+    if (choice.geo || choice.spot || cities[choice.city]) return;
     // Chưa chọn nơi ở: lấy thành phố đầu tiên cùng múi giờ với máy
     var zone = Intl.DateTimeFormat().resolvedOptions().timeZone; zone = ZONE_ALIAS[zone] || zone;
     choice.city = Object.keys(cities).filter(function (id) { return cities[id][2] === zone; })[0] || "saigon";
   }
 
   /* ---- Tính và ghi ngày giờ ---- */
-  function place() { return choice.geo ? { lat: choice.geo[0], lon: choice.geo[1] } : { lat: cities[choice.city][0], lon: cities[choice.city][1], zone: cities[choice.city][2] }; }
+  function place() { return choice.geo ? { lat: choice.geo[0], lon: choice.geo[1] } : choice.spot ? { lat: choice.spot.lat, lon: choice.spot.lon, zone: "Asia/Ho_Chi_Minh" } : { lat: cities[choice.city][0], lon: cities[choice.city][1], zone: cities[choice.city][2] }; }
   // Tên trong dữ liệu có dạng "Tên (địa phương, nước)": tách làm dòng chính và dòng phụ
   function nameParts(id) { var s = text.cities[id], m = s.match(/^(.*?)\s*[(（]([^()（）]*)[)）]$/); return m ? [m[1], m[2]] : [s, ""]; }
   // Ở màn hình chính bỏ chữ loại nơi (Thiền viện, Chùa…) để phần phân biệt không bị cắt
   var KIND = /^(Thiền viện|Chùa|Trung tâm Thiền Quốc tế) | (Monastery|Pagoda|International Meditation Center|Meditation Centre|禅院|禪院|寺)(?= –|$)/g;
-  function placeName() { return choice.geo ? text.myPlace : nameParts(choice.city)[0].replace(KIND, ""); }
+  function placeName() { return choice.geo ? text.myPlace : choice.spot ? choice.spot.n : nameParts(choice.city)[0].replace(KIND, ""); }
   function methodOf(id) { return id === "custom" ? { minutes: choice.minutes } : METHODS[id]; }
   function methodName(id) { var m = methodOf(id); return m.angle ? text[id] : id === "custom" ? fill(text.beforeSR, m.minutes) : text[id] + ": " + fill(text.beforeSR, m.minutes); }
   function clock(min) {
@@ -134,7 +140,7 @@
     window.addEventListener("appinstalled", function () { installer = null; showSteps = false; draw(); });
   }
 
-  function go(next, focus) { view = next; draw(); pop.scrollTop = 0; var f = pop.querySelector(focus || "button"); if (f) f.focus(); }
+  function go(next, focus) { if (next === "place") retryTemples(); view = next; draw(); pop.scrollTop = 0; var f = pop.querySelector(focus || "button"); if (f) f.focus(); }
   function change(key, value, focus) { choice[key] = value; save(); draw(); var f = focus && pop.querySelector(focus); if (f) f.focus(); }
   function head(title, right) { return el("div", "tp-h", [el("h2", null, title)].concat(right ? [right] : [])); }
   function link(content, act) { var b = el("button", "tp-lk", content); b.addEventListener("click", act); return b; }
@@ -181,7 +187,7 @@
 
   function placeHead(date) {
     var name = el("span", null, placeName()), b = link([name, triangle()], function () { go("place"); });
-    b.title = choice.geo ? text.myPlace : text.cities[choice.city];
+    b.title = choice.geo ? text.myPlace : choice.spot ? choice.spot.n + " (" + choice.spot.p + ")" : text.cities[choice.city];
     var h = head(date, b); h.className += " tp-where"; return h;
   }
   /* ---- Thời tiết: chỉ chạy khi người dùng đã bật ---- */
@@ -258,6 +264,7 @@
   function metres(m) { return (Math.round(m / 10) * 10).toLocaleString({ vi: "vi-VN", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang()]); }
   function elevationLine(m, tip) { var words = text.elev.replace("{m}", metres(m)); return el("p", null, [words + " ", info(tip, words)]); }
   function elevationRow() {
+    if (choice.spot && !choice.geo) return typeof choice.spot.el === "number" ? el("div", "tp-elev", elevationLine(choice.spot.el, "tipElevStored")) : "";
     if (!choice.geo) return typeof heights[choice.city] === "number" ? el("div", "tp-elev", elevationLine(heights[choice.city], "tipElevStored")) : "";
     var near = nearest(choice.geo[0], choice.geo[1]), lines = [el("p", null, text.nearPlace.replace("{name}", nameParts(near.id)[0]))];
     // Không tự gọi mạng: chỉ đọc số đã về cùng lượt xem thời tiết
@@ -303,7 +310,7 @@
     }
     Promise.all([window.todayPrint || script("/assets/today/today-print.js"), json("/assets/i18n/today-print.json"), l === textLang ? text : json("/assets/i18n/today-" + l + ".json")])
       .then(function (r) {
-        var words = r[2], name = choice.geo ? words.myPlace : words.cities[choice.city], m = methodOf(choice.method);
+        var words = r[2], name = choice.geo ? words.myPlace : choice.spot ? choice.spot.n : words.cities[choice.city], m = methodOf(choice.method);
         close();
         window.todayPrint.open({ strings: r[1][l], table: table, place: place(), placeName: name, method: m, margin: choice.margin,
           methodName: m.angle ? words[choice.method] : choice.method === "custom" ? words.custom : words[choice.method],
@@ -329,13 +336,68 @@
       box.appendChild(el("h3", null, text[title]));
       ids.forEach(function (id) {
         var p = nameParts(id), b = n ? el("button", "tp-home", [el("span", null, p[0]), el("small", null, p[1])]) : el("button", null, text.cities[id]);
-        b.setAttribute("aria-pressed", String(!choice.geo && id === choice.city));
-        b.addEventListener("click", function () { choice.geo = null; fix = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
+        b.setAttribute("aria-pressed", String(!choice.geo && !choice.spot && id === choice.city));
+        b.addEventListener("click", function () { choice.geo = null; choice.spot = null; fix = null; choice.city = id; query = ""; geoState = ""; save(); go("main"); });
         box.appendChild(b);
       });
     });
     if (!found.length) box.appendChild(el("p", "tp-note", text.noCity));
     return box;
+  }
+  function templeMatches() {
+    var words = foldKey(query).split(" ");
+    return (temples || []).filter(function (t) {
+      var name = " " + foldKey(t.n + " " + t.a + " " + t.p + " " + (FORMER[t.p] || "")).replace(/[()·-]/g, " ");
+      return words.every(function (w) { return !w || name.indexOf(" " + w) >= 0; });
+    });
+  }
+  function templeList() {
+    var box = el("div", "tp-city"), found = templeMatches();
+    if (!temples) box.appendChild(el("p", "tp-note", templesState === "failed" ? text.loadFail : text.templesWait));
+    else if (!found.length) box.appendChild(el("p", "tp-note", text.noCity));
+    var province = "";
+    found.forEach(function (t) {
+      if (t.p !== province) { province = t.p; box.appendChild(el("h3", null, province)); }
+      var b = el("button", "tp-home", [el("span", null, t.n), el("small", null, (t.t === "x" ? text.templeKhmer : text.templeKinh) + (t.a ? " · " + t.a : ""))]);
+      b.setAttribute("aria-pressed", String(!choice.geo && !!choice.spot && choice.spot.id === t.id));
+      b.addEventListener("click", function () {
+        choice.spot = { id: t.id, n: t.n, p: t.p, lat: t.lat, lon: t.lon, el: t.el }; choice.geo = null; fix = null; choice.city = ""; query = ""; geoState = ""; save(); go("main");
+      });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function retryTemples() { if (templesState === "failed") templesState = ""; }
+  function loadTemples() {
+    // Tải hỏng thì không tự thử lại (draw gọi lại hàm này, sẽ thành vòng lặp); thử lại khi người dùng mở lại
+    if (temples || templesState) return;
+    templesState = "loading";
+    json("/assets/today/temples-vn.json").then(function (d) { temples = d.items; templesState = ""; }, function () { templesState = "failed"; })
+      .then(function () { if (view === "place" && kind === "temples") draw(); else if (view === "place" && query) draw(); });
+  }
+  function placeList() {
+    var box = kind === "temples" ? templeList() : cityList();
+    // Đang gõ mà bên còn lại cũng có kết quả: nêu một dòng để chuyển sang
+    var other = !query ? 0 : kind === "temples" ? Object.keys(cities).filter(function (id) { return foldKey(text.cities[id]).indexOf(foldKey(query)) >= 0; }).length : templeMatches().length;
+    if (other) {
+      var to = kind === "temples" ? "places" : "temples", more = el("button", "tp-more", text[to] + " (" + other + ") ›");
+      more.addEventListener("click", function () { kind = to; draw(); });
+      box.appendChild(more);
+    }
+    return box;
+  }
+  function kinds() {
+    var seg = el("div", "tp-seg tp-kind"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", text.place);
+    ["places", "temples"].forEach(function (id) {
+      var b = el("button", null, text[id]); b.dataset.kind = id; b.setAttribute("aria-pressed", String(id === kind));
+      b.addEventListener("click", function () { kind = id; retryTemples(); draw(); var f = pop.querySelector("[data-kind='" + id + "']"); if (f) f.focus(); });
+      seg.appendChild(b);
+    });
+    return seg;
+  }
+  function credits() {
+    var osm = el("a", null, "© OpenStreetMap contributors"); osm.href = "https://www.openstreetmap.org/copyright"; osm.rel = "noopener";
+    return el("p", "tp-credit", ["Overture Maps · ", osm, " · Copernicus ", info("tipTemples", text.temples)]);
   }
   function foldKey(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\s+/g, " ").trim(); }
   function locate() {
@@ -343,7 +405,7 @@
     navigator.geolocation.getCurrentPosition(function (p) {
       // Làm tròn hai số lẻ (khoảng 1 km): giờ lệch không quá vài giây, mà không giữ chỗ ở chính xác
       fix = [p.coords.latitude, p.coords.longitude];   // chỉ giữ trong lúc mở trang, để hiện cho người dùng xem lại
-      choice.geo = [Math.round(p.coords.latitude * 100) / 100, Math.round(p.coords.longitude * 100) / 100]; choice.city = "";
+      choice.geo = [Math.round(p.coords.latitude * 100) / 100, Math.round(p.coords.longitude * 100) / 100]; choice.city = ""; choice.spot = null;
       geoState = ""; save(); draw();
       var shown = pop.querySelector(".tp-fix"); if (shown) shown.scrollIntoView({ block: "nearest" });
     }, function () { geoState = text.geoFail; draw(); }, { maximumAge: 6e5, timeout: 15e3 });
@@ -362,17 +424,19 @@
   function located() {
     var zone = Intl.DateTimeFormat().resolvedOptions().timeZone, at = fix || choice.geo, near = nearest(at[0], at[1]), places = fix ? 3 : 2;
     var drop = el("button", "tp-geo", text.geoClear);
-    drop.addEventListener("click", function () { choice.geo = null; fix = null; settle(); save(); draw(); });
+    drop.addEventListener("click", function () { choice.geo = null; choice.spot = null; fix = null; settle(); save(); draw(); });
     return el("div", "tp-fix", [
       el("p", null, at[0].toFixed(places) + ", " + at[1].toFixed(places) + " · " + (ZONE_ALIAS[zone] || zone)),
       el("p", null, text.geoNear.replace("{name}", nameParts(near.id)[0]).replace("{km}", near.km < 1 ? "<1" : Math.round(near.km))),
       el("p", "tp-note", choice.weather ? text.wxGeoNote : text.geoLocal), drop]);
   }
   function drawPlace(today) {
-    var input = el("input", "tp-in"), list = cityList(), here = place();
+    loadTemples();
+    var input = el("input", "tp-in"), list = placeList(), here = place();
     input.type = "search"; input.placeholder = text.search; input.setAttribute("aria-label", text.search); input.value = query; input.autocomplete = "off";
-    input.addEventListener("input", function () { query = input.value; var fresh = cityList(); list.replaceWith(fresh); list = fresh; });
-    var where = [head(text.place, link("‹ " + text.back, function () { go("main"); })), input, list];
+    input.addEventListener("input", function () { query = input.value; var fresh = placeList(); list.replaceWith(fresh); list = fresh; });
+    var where = [head(text.place, link("‹ " + text.back, function () { go("main"); })), kinds(), input, list];
+    if (kind === "temples") where.push(credits());
     if (navigator.geolocation) {
       var g = el("button", "tp-geo", text.geo); g.addEventListener("click", locate);
       where.push(el("div", "tp-row", [g, info("tipGeo", text.geo)]));
