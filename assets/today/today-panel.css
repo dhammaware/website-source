@@ -97,3 +97,7 @@
 .today-page h1 a{color:var(--muted);text-decoration:none}
 .today-page .today{display:block}
 .today-page .today-pop{position:static;width:100%;max-height:none;overflow:visible}
+.today .tp-kind{grid-template-columns:1fr 1fr;margin:0 0 8px}
+.today .tp-city .tp-more{grid-column:1/-1;color:var(--muted);font-size:.8rem}
+.today .tp-credit{margin:-6px 0 12px;color:var(--muted);font-size:.74rem;line-height:1.5}
+.today .tp-credit a{color:inherit;text-decoration:underline}

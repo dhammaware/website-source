@@ -1521,6 +1521,7 @@
  "legalNote": "本页为中文译本；如有出入，以越南语版本为准。",
  "legalHistH": "文档沿革",
  "legalHist": [
+  "2027 年 1 月 1 日增补：「今日」面板中的上座部寺院列表及其来源。",
   "2027 年 1 月 1 日增补：「今日」面板中的海拔及其 Copernicus 来源。",
   "2027 年 1 月 1 日增补：「今日」面板中的天气，仅在按下按钮时向 Open-Meteo 查找，坐标取整到约 11 公里。",
   "2027 年 1 月 1 日增补：「今日」面板另在浏览器中保存出家众或在家众的选择。",
@@ -1608,6 +1609,10 @@
     [
      "「今日」面板中的海拔：",
      "清单中各地点的海拔已预先算好并随网站保存，查看时不产生任何连接请求。对于设备位置，仅在天气打开时显示估计值，取自同一次 Open-Meteo 回复。预存数值来源（Copernicus DEM GLO-30）：produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved。"
+    ],
+    [
+     "「今日」面板中的上座部寺院列表：",
+     "此列表预先整理并随网站存放，仅在打开地点击择画面时加载。搜索与选择寺院不向外发送任何数据；所选寺院记在浏览器中。名称与位置来源：Overture Maps Foundation 及 © OpenStreetMap contributors (openstreetmap.org/copyright)；海拔取自 Copernicus。"
     ],
     [
      "从「今日」面板打印：",

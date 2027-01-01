@@ -92,6 +92,12 @@
  "elevHint": "Bật “Xem thời tiết” để xem cao độ ước lượng.",
  "tipElevStored": "Số lấy sẵn từ mô hình độ cao Copernicus (ô 30 m), làm tròn 10 m. Mô hình đo cả mái nhà, tán cây, toạ độ nơi chọn cũng chỉ gần đúng, nên số thật có thể lệch vài chục mét, vùng núi có thể hơn. Chỉ để tham khảo, không dùng để tính giờ Rạng đông.",
  "tipElevRough": "Cao độ ước lượng theo toạ độ đã làm tròn (lưới khoảng 11 km), lấy cùng lượt xem thời tiết. Vùng núi có thể lệch vài trăm mét. Chỉ để tham khảo, không dùng để tính giờ Rạng đông.",
+ "places": "Địa danh",
+ "temples": "Chùa Theravāda",
+ "templeKinh": "Nam tông Kinh",
+ "templeKhmer": "Nam tông Khmer",
+ "templesWait": "Đang mở danh sách chùa…",
+ "tipTemples": "Danh sách được soạn sẵn và lưu cùng trang, chưa đầy đủ. Vị trí lấy nguyên từ bản đồ mở nên có chỗ chỉ gần đúng. Tìm được theo tên chùa hoặc tỉnh, thành.",
  "addScreen": "Đưa ra màn hình",
  "addScreenHow": "Mở bảng chọn của trình duyệt rồi chọn “Thêm vào Màn hình chính” (hoặc “Cài đặt ứng dụng”) để mở nhanh khung Hôm nay như một cửa sổ riêng.",
  "cities": {
