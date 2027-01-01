@@ -83,4 +83,10 @@ assert.equal(code.match(/fetch\(/g).length, 2, "một chỗ tải tệp tĩnh, m
 /* Thời tiết: mặc định tắt, chỉ hỏi khi đã bật, toạ độ một số lẻ */
 assert.ok(/weather: false/.test(code) && /if \(!choice\.weather\) return/.test(code) && /lat\.toFixed\(1\)/.test(code));
 assert.equal(code.match(/getCurrentPosition/g).length, 1);
+/* Cao độ: đủ mọi nơi, làm tròn 10 m; không tự gọi mạng khi thời tiết tắt */
+const heights = json("assets/today/elevation.json").elevation_m;
+assert.deepEqual(Object.keys(heights).sort(), Object.keys(cities).sort(), "chạy lại tools/build_today_elevation.py");
+for (const [id, m] of Object.entries(heights)) assert.ok(Number.isInteger(m) && m % 10 === 0 && m >= 0 && m < 6000, id);
+assert.ok(heights.dalat > 1300 && heights.saigon < 100);
+assert.ok(/choice\.weather && reading\(/.test(code));
 console.log("Khung Hôm nay: đạt");

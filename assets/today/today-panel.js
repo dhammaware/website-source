@@ -9,12 +9,12 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101f", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20270101g", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var ZONE_ALIAS = { "Asia/Saigon": "Asia/Ho_Chi_Minh", "Asia/Rangoon": "Asia/Yangon", "Asia/Calcutta": "Asia/Kolkata", "Asia/Katmandu": "Asia/Kathmandu" };
-  var text = null, table = null, cities = null, view = "main", query = "", geoState = "", fix = null, textLang = "";
+  var text = null, table = null, cities = null, heights = {}, view = "main", query = "", geoState = "", fix = null, textLang = "";
 
   function lang() { var l = document.documentElement.lang.toLowerCase(); return LABELS[l] ? l : "en"; }
   function el(tag, cls, content) {
@@ -195,7 +195,7 @@
       .then(function (d) {
         var c = d.current;
         if (typeof c.temperature_2m !== "number") throw new Error("weather");
-        return { key: key, when: Date.now(), temp: Math.round(c.temperature_2m), code: c.weather_code, day: c.is_day === 1 };
+        return { key: key, when: Date.now(), temp: Math.round(c.temperature_2m), elev: typeof d.elevation === "number" ? d.elevation : null, code: c.weather_code, day: c.is_day === 1 };
       })
       .catch(function () { return { key: key, when: Date.now(), failed: true }; })
       .then(function (r) {
@@ -230,6 +230,18 @@
     var off = weatherSwitch(text.wxOff, false); off.setAttribute("aria-label", text.wxOffLabel);
     return el("div", "tp-row tp-wx", [el("span", null, words), info("tipWeather", text.wxShow), el("span", "r tp-wxr", [source, off])]);
   }
+  /* ---- Cao độ: nơi trong danh sách có sẵn số; vị trí của máy chỉ có số ước lượng khi đang xem thời tiết ---- */
+  function metres(m) { return (Math.round(m / 10) * 10).toLocaleString({ vi: "vi-VN", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang()]); }
+  function elevationLine(m, tip) { var words = text.elev.replace("{m}", metres(m)); return el("p", null, [words + " ", info(tip, words)]); }
+  function elevationRow() {
+    if (!choice.geo) return typeof heights[choice.city] === "number" ? el("div", "tp-elev", elevationLine(heights[choice.city], "tipElevStored")) : "";
+    var near = nearest(choice.geo[0], choice.geo[1]), lines = [el("p", null, text.nearPlace.replace("{name}", nameParts(near.id)[0]))];
+    // Không tự gọi mạng: chỉ đọc số đã về cùng lượt xem thời tiết
+    var r = choice.weather && reading(weatherKey());
+    if (!choice.weather) lines.push(el("p", "tp-hint", text.elevHint));
+    else if (r && typeof r.elev === "number") lines.push(elevationLine(r.elev, "tipElevRough"));
+    return el("div", "tp-elev", lines);
+  }
   function drawMain(today) {
     var iso = isoOf(today), times = sunTimes.dayTimes(today, place(), methodOf(choice.method), choice.margin), u = uposatha.describe(table, choice.calendar, iso);
     function tile(name, tip, value, sub) { return el("div", "tp-t", [el("small", null, [name, info(tip, name)]), el("b", null, clock(value)), el("em", null, sub)]); }
@@ -237,6 +249,7 @@
     var out = [el("section", "tp-s", [
       placeHead(longDate(iso)),
       weatherRow(),
+      elevationRow(),
       el("div", "tp-two", [tile(text.dawn, "tipDawn", times.dawn, dawnSub), tile(text.noon, "tipNoon", times.noon, text.noonSub)]),
       el("div", "tp-row", [text.sunrise, el("span", "r", clock(times.sunrise))]),
       el("div", "tp-row", [text.method, info("tipMethod", text.method), (function () { var b = link([methodName(choice.method), triangle()], function () { go("place", "[name=today-method]:checked"); }); b.className = "tp-sel r"; return b; })()]),
@@ -380,8 +393,10 @@
     var l = lang();
     if (text && textLang === l) return Promise.resolve();
     return Promise.all([json("/assets/i18n/today-" + l + ".json"), table || json("/assets/today/uposatha-days.json"), cities || json("/assets/today/cities.json"),
-      window.sunTimes || script("/assets/today/sun-times.js"), window.uposatha || script("/assets/today/uposatha.js")])
-      .then(function (r) { text = r[0]; table = r[1]; cities = r[2]; textLang = l; settle(); });
+      window.sunTimes || script("/assets/today/sun-times.js"), window.uposatha || script("/assets/today/uposatha.js"),
+      // Thiếu tệp cao độ thì chỉ ẩn dòng ấy, khay vẫn mở
+      json("/assets/today/elevation.json").catch(function () { return { elevation_m: {} }; })])
+      .then(function (r) { text = r[0]; table = r[1]; cities = r[2]; heights = r[5].elevation_m; textLang = l; settle(); });
   }
   function open() {
     pop.hidden = false; view = "main"; query = ""; geoState = ""; button.setAttribute("aria-expanded", "true"); fit();
