@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Kiểm khung "Hôm nay": giờ mặt trời, bảng ngày Bố-tát, chữ đủ bốn ngôn ngữ, và lời hứa không gửi vị trí đi đâu.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url), root = new URL("../", import.meta.url).pathname;
 // kho không khai "type", nên nạp như tệp CommonJS
@@ -89,4 +89,10 @@ assert.deepEqual(Object.keys(heights).sort(), Object.keys(cities).sort(), "chạ
 for (const [id, m] of Object.entries(heights)) assert.ok(Number.isInteger(m) && m % 10 === 0 && m >= 0 && m < 6000, id);
 assert.ok(heights.dalat > 1300 && heights.saigon < 100);
 assert.ok(/choice\.weather && reading\(/.test(code));
+/* Trang /today/: manifest riêng, không Service Worker, không mã nạp thêm */
+const manifest = json("today/manifest.webmanifest"), todayPage = read("today/index.html");
+assert.equal(manifest.start_url, "/today/"); assert.equal(manifest.scope, "/today/"); assert.equal(manifest.display, "standalone");
+for (const icon of manifest.icons) assert.ok(existsSync(new URL("../" + icon.src.slice(1), import.meta.url)), icon.src);
+assert.ok(todayPage.includes('id="today-page"') && todayPage.includes("/today/manifest.webmanifest") && /noindex/.test(todayPage));
+assert.ok(!/serviceWorker/.test(code + todayPage));
 console.log("Khung Hôm nay: đạt");

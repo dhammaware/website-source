@@ -7,9 +7,11 @@
 // Thời tiết (Sư duyệt phương án B 01/01/2027): chỉ hỏi Open-Meteo sau khi bấm "Xem thời tiết", toạ độ làm tròn 1 số lẻ, đệm 30 phút.
 (function () {
   "use strict";
+  // Trang /today/ chỉ có khay này; các trang khác gắn nút vào đầu trang
+  var page = document.getElementById("today-page");
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
-  if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101g", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  if (!(page || anchor) || !window.fetch || !window.Intl) return;
+  var VERSION = "20270101h", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -108,7 +110,29 @@
   var button = el("button", "today-btn", [shape("M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M4.9 10.9l1.8 1.8M19.1 10.9l-1.8 1.8", 18), label, triangle()]);
   button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "today-pop");
   pop.id = "today-pop"; pop.hidden = true; pop.setAttribute("role", "region");
-  box.appendChild(button); box.appendChild(pop); bar.insertBefore(box, anchor);
+  box.appendChild(button); box.appendChild(pop);
+  if (page) { button.hidden = true; page.appendChild(box); } else bar.insertBefore(box, anchor);
+
+  /* ---- Đưa ra màn hình ---- */
+  var installer = null, showSteps = false;
+  function installed() { return navigator.standalone === true || !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); }
+  // Ở trang chủ thì sang /today/ trước, vì trình duyệt chỉ cài đúng trang đang mở
+  function screenRow() {
+    if (installed()) return "";
+    if (!page) { var a = el("a", "tp-geo", text.addScreen); a.href = "/today/"; return el("div", "tp-row", [a]); }
+    var b = el("button", "tp-geo", text.addScreen); b.dataset.add = "";
+    b.addEventListener("click", function () {
+      if (installer) { var ask = installer; installer = null; ask.prompt(); return; }
+      showSteps = !showSteps; draw(); var f = pop.querySelector("[data-add]"); if (f) f.focus();
+    });
+    var out = [el("div", "tp-row", [b])];
+    if (showSteps) { var how = el("p", "tp-note", text.addScreenHow); how.setAttribute("role", "status"); out.push(how); }
+    return el("div", null, out);
+  }
+  if (page) {
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installer = e; });
+    window.addEventListener("appinstalled", function () { installer = null; showSteps = false; draw(); });
+  }
 
   function go(next, focus) { view = next; draw(); pop.scrollTop = 0; var f = pop.querySelector(focus || "button"); if (f) f.focus(); }
   function change(key, value, focus) { choice[key] = value; save(); draw(); var f = focus && pop.querySelector(focus); if (f) f.focus(); }
@@ -265,7 +289,7 @@
     ]));
     if (status != null) out.push(el("section", "tp-s", [head(text.next), el("ul", "tp-l", days.slice(0, 3).map(function (e) { return eventRow(e, true); }))]));
     var print = el("button", "tp-geo", text.print); print.addEventListener("click", printSheet);
-    out.push(el("section", "tp-s tp-print", [el("div", "tp-row", [print, el("span", "r", "A4 · A3")])]));
+    out.push(el("section", "tp-s tp-print", [el("div", "tp-row", [print, el("span", "r", "A4 · A3")]), screenRow()]));
     out.push(el("div", "tp-f", [el("span", null, choice.weather ? text.wxNote : text.onDevice), link(text.fullYear + " ›", function () { go("year"); })]));
     return out;
   }
@@ -403,19 +427,20 @@
     load().then(draw).then(fit).catch(function () { pop.textContent = ""; pop.appendChild(el("p", "tp-s", text ? text.loadFail : lang() === "vi" ? "Chưa tải được dữ liệu. Xin mở lại sau giây lát." : lang() === "en" ? "The data could not be loaded. Please open this again in a moment." : "資料未能載入，請稍後再開啟。")); });
   }
   function close() { pop.hidden = true; button.setAttribute("aria-expanded", "false"); }
-  function fit() { if (!pop.hidden) pop.style.maxHeight = Math.max(240, window.innerHeight - Math.max(0, pop.getBoundingClientRect().top) - 8) + "px"; }
+  function fit() { if (!pop.hidden && !page) pop.style.maxHeight = Math.max(240, window.innerHeight - Math.max(0, pop.getBoundingClientRect().top) - 8) + "px"; }
   function relabel() { label.textContent = LABELS[lang()]; pop.setAttribute("aria-label", LABELS[lang()]); if (!pop.hidden && textLang !== lang()) load().then(draw); }
 
   button.addEventListener("click", function () { if (pop.hidden) open(); else close(); });
   // Vẽ lại làm mất phần tử vừa bấm, nên xét đường đi của cú bấm thay vì hỏi cha con
   document.addEventListener("click", function (e) {
     var way = e.composedPath ? e.composedPath() : [];
-    if (!pop.hidden && way.indexOf(box) < 0 && !way.some(function (n) { return n.id === "info-tip"; })) close();
+    if (!page && !pop.hidden && way.indexOf(box) < 0 && !way.some(function (n) { return n.id === "info-tip"; })) close();
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { close(); button.focus(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !page && !pop.hidden) { close(); button.focus(); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && view !== "place") draw(); });   // qua ngày thì giờ mới
   window.addEventListener("resize", fit);
   new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   (window.infoTips = window.infoTips || []).push([".today-i", function (b) { return text[b.dataset.tip]; }]);
   restore(); relabel();
+  if (page) open();
 })();

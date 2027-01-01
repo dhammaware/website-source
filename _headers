@@ -70,6 +70,10 @@
 /lo/
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/today/
+  Cache-Control: no-cache
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
 
 # Hộp thoại xác thực tại chỗ của trang kinh (B4, Sư duyệt 17/12/2026): các trang đọc /dpt/<bài>/ được nạp mã Google một chạm
 # (accounts.google.com/gsi) và Cloudflare Turnstile, nhưng CHỈ khi quý vị mở hộp (assets/dpt-auth.js nạp lúc ấy; mở trang thì không gọi ra ngoài).
