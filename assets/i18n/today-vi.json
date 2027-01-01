@@ -157,6 +157,6 @@
  "tipSeason": "Đếm các kỳ tụng giới vào ngày rằm và ngày hết trăng, không đếm mùng 8. Mỗi mùa 8 kỳ, mùa có tháng nhuận 10 kỳ. Kỳ đang kể là kỳ hôm nay hoặc sắp tới. Quanh năm nhuận âm lịch Việt Nam, các trú xứ có thể tính mốc vào Hạ, mãn Hạ theo thông bạch của Tăng-già sở tại.",
  "who": "Người giữ Bố-tát",
  "lay": "Cư sĩ",
- "sangha": "Chư Tăng",
- "tipWho": "Cư sĩ giữ giới Bố-tát bốn ngày mỗi tháng: hai ngày thứ tám, ngày rằm và ngày hết trăng. Chư Tăng tụng giới ngày rằm và ngày hết trăng; chọn mục này thì lịch chỉ hiện hai ngày ấy, kèm mùa tiết và kỳ tụng giới."
+ "sangha": "Người xuất gia",
+ "tipWho": "Cư sĩ giữ giới Bố-tát bốn ngày mỗi tháng: hai ngày thứ tám, ngày rằm và ngày hết trăng. Người xuất gia tụng giới ngày rằm và ngày hết trăng; chọn mục này thì lịch chỉ hiện hai ngày ấy, kèm mùa tiết và kỳ tụng giới."
 }
