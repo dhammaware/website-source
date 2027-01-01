@@ -3,7 +3,7 @@
 // Trang Lịch (/calendar/): lịch Bố-tát cả năm và mốc An cư. Mọi thứ tính và lưu trên máy đang đọc.
 (function () {
   "use strict";
-  var VERSION = "20270101q", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
+  var VERSION = "20270101r", STORE = "dw-calendar", SHARED = "dw-today", YEAR = 2027;
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
   var root = document.documentElement, lang = root.lang.toLowerCase(), skin = "";
   var LOCALE = { vi: "vi", en: "en-GB", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" }[lang];
@@ -57,6 +57,7 @@
     return e;
   }
   var ICONS = {
+    print: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z",
     gear: "M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10.3 3h3.4l.5 2.4 1.7 1 2.3-.8 1.700 3-1.800 1.600v2l1.800 1.600-1.700 3-2.300-.8-1.700 1-.5 2.400h-3.400l-.5-2.400-1.700-1-2.300.8-1.700-3 1.800-1.600v-2L4.100 8.600l1.700-3 2.300.8 1.700-1z",
     info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.500v.1",
     prev: "M14.500 6l-6 6 6 6", next: "M9.500 6l6 6-6 6",
@@ -295,7 +296,7 @@
     var now = current(), d = now.dates, changed = Object.keys(now.changed).length > 0;
     function stage(mark, label, term, iso, value, own, sub) {
       var li = el("li", own ? "own" : null, [el("span", "cal-dot", icon(mark)), el("div", null, [
-        el("h3", null, label), pali(term), el("p", "cal-d", value), sub ? el("p", "cal-sub", sub) : "", own ? el("small", "cal-tag", text.own) : ""])]);
+        el("h3", null, label), label.indexOf(term) < 0 ? pali(term) : "", el("p", "cal-d", value), sub ? el("p", "cal-sub", sub) : "", own ? el("small", "cal-tag", text.own) : ""])]);
       li.tabIndex = 0; hoverTip(li, function () { showTip(li, iso); });
       li.addEventListener("click", function () { muted = iso; jump(iso); });
       li.addEventListener("keydown", function (k) { if (k.key === "Enter") jump(iso); });
@@ -337,6 +338,55 @@
     }
     return [el("div", "cal-scroll", [el("h2", "cal-h2", text.majors), big, el("h2", "cal-h2", text.uposathaList), rows,
       el("p", "cal-n", fill(text.until, { d: full(table.until) }))])];
+  }
+
+  // ---- Nội dung để in và xuất tệp ----
+  var MARK = { full: "○", "new": "●", waxing: "◐", waning: "◑" };
+  function holidayNames(ev) { return ev.holidays.map(function (h) { return h.name + (h.name.indexOf(h.term) < 0 ? " (" + h.term + ")" : ""); }).join(", "); }
+  function model(scope) {
+    var year = years[YEAR][choice.calendar], now = current(), d = now.dates, blocks = [];
+    var phases = ["full", "new", "waxing", "waning"].filter(function (p) { return choice.who !== "sangha" || p === "full" || p === "new"; });
+    var legend = phases.map(function (p) { return MARK[p] + " " + text[PHASE[p]]; }).join(" · ");
+    function majors() {
+      return [magha === "tabaung" && year.maghaAlt ? year.maghaAlt : year.days.magha, year.days.vesakha, year.days.asalha, d.enter1, d.enter2, d.pavarana1, d.kathinaStart, d.pavarana2]
+        .filter(function (x, i, all) { return x && all.indexOf(x) === i; }).sort();
+    }
+    var title = text.retreat;
+    if (scope === "month") {
+      var first = YEAR + "-" + pad(month) + "-01", offset = (new Date(first + "T12:00:00Z").getUTCDay() + 6) % 7;
+      var count = new Date(Date.UTC(YEAR, month, 0)).getUTCDate(), weeks = [], list = [];
+      for (var i = 0; i < Math.ceil((offset + count) / 7) * 7; i++) {
+        var iso = addDays(first, i - offset), out = iso.slice(0, 7) !== first.slice(0, 7), ev = events(iso), am = lunarDate(iso);
+        if (i % 7 === 0) weeks.push([]);
+        var lines = [];
+        if (!out && ev.day) lines.push(MARK[ev.day[1]] + " " + text[PHASE[ev.day[1]]]);
+        if (!out) ev.holidays.forEach(function (h) { lines.push(h.name); });
+        weeks[weeks.length - 1].push({ day: String(+iso.slice(8)), out: out, lunar: am ? (am.day === 1 || i === 0 ? am.day + "/" + am.month : String(am.day)) + (am.leap ? text.leapMark : "") : "", lines: lines });
+        if (!out && ev.holidays.length) list.push([short(iso), holidayNames(ev)]);
+      }
+      var names = [0, 1, 2, 3, 4, 5, 6].map(function (w) { return lang === "vi" ? (w === 6 ? "CN" : "T" + (w + 2)) : date(addDays("2027-01-04", w), { weekday: "short" }); });
+      title = monthName(month, true) + " · " + YEAR;
+      blocks.push({ grid: true, head: names, rows: weeks });
+      if (list.length) blocks.push({ caption: text.majors, head: [text.colDate, text.colName], rows: list });
+    } else if (scope === "retreat") {
+      blocks.push({ wide: true, head: [text.colName, "Pāli", text.colDate], rows: [
+        [text.enter1, "Purimikā", full(d.enter1)], [text.enter2, "Pacchimikā", full(d.enter2)],
+        [text.pavarana1, "Pavāraṇā", full(d.pavarana1)], [text.pavarana2, "Pavāraṇā", full(d.pavarana2)],
+        [text.kathina, "Kaṭhina", short(d.kathinaStart) + " – " + full(d.kathinaEnd)]] });
+    } else {
+      title = text.tabYear + " " + YEAR;
+      blocks.push({ caption: text.majors, head: [text.colDate, text.colName], rows: majors().map(function (iso) { return [short(iso), holidayNames(events(iso))]; }) });
+      var rows = [];
+      for (var m = 1; m <= 12; m++) {
+        var here = uposathas().filter(function (e) { return +e[0].slice(5, 7) === m; });
+        rows.push([monthName(m)].concat(phases.map(function (p) { return here.filter(function (e) { return e[1] === p; }).map(function (e) { return String(+e[0].slice(8)); }).join(", "); })));
+      }
+      blocks.push({ caption: text.uposathaList, head: [text.tabMonth].concat(phases.map(function (p) { return MARK[p] + " " + text[PHASE[p]]; })), rows: rows });
+    }
+    var sub = [fill(text.traditionIs, { t: text[choice.calendar] })];
+    if (scope === "month") sub.push(legend);
+    if (Object.keys(now.changed).length) sub.push(text.own);
+    return { title: title, sub: sub.join("  ·  "), blocks: blocks, source: text.printSource };
   }
 
   // ---- Hộp Cài đặt và Chú thích ----
@@ -392,7 +442,18 @@
     dialog.textContent = "";
     dialog.setAttribute("aria-label", text[opened]);
     dialog.appendChild(el("div", "cal-dh", [el("h2", "cal-h2", text[opened]), close]));
-    (opened === "settings" ? settings() : about()).forEach(function (e) { dialog.appendChild(e); });
+    (opened === "settings" ? settings() : opened === "print" ? printForm() : about()).forEach(function (e) { dialog.appendChild(e); });
+  }
+  function printForm() {
+    return window.calExport.form({ text: text, model: model, close: function () { dialog.close(); },
+      refresh: function (next) { if (dialog.open && opened === "print") { var top = dialog.scrollTop; fillDialog(); dialog.scrollTop = top; if (next) focus("dialog " + next); } } });
+  }
+  // Mã in và xuất chỉ nạp khi người đọc mở hộp
+  function openPrint() {
+    if (window.calExport) return open("print");
+    var s = document.createElement("script"); s.src = "/assets/calendar/export.js?v=" + VERSION;
+    s.onload = function () { open("print"); }; s.onerror = function () { s.remove(); };
+    document.head.appendChild(s);
   }
   function open(which) { opened = which; said = ""; fillDialog(); dialog.showModal(); }
 
@@ -425,9 +486,9 @@
         text = Object.assign({}, r[0], r[1]); table = r[2]; years = r[3].years;
         var now = today();
         month = now.slice(0, 4) === String(YEAR) ? +now.slice(5, 7) : now < String(YEAR) ? 1 : 12;
-        [["settings", "gear"], ["about", "info"]].forEach(function (x) {
+        [["print", "print"], ["settings", "gear"], ["about", "info"]].forEach(function (x) {
           var b = document.getElementById("cal-" + x[0]); b.appendChild(icon(x[1])); b.setAttribute("aria-label", text[x[0]]); b.title = text[x[0]]; b.hidden = false;
-          b.addEventListener("click", function () { hideTip(true); open(x[0]); });
+          b.addEventListener("click", function () { hideTip(true); if (x[0] === "print") openPrint(); else open(x[0]); });
           // Chú thích hiện ngay khi rê chuột, không cần bấm
           if (x[0] === "about") hoverTip(b, function () { popTip(b, about(), "cal-tip-about"); });
         });
