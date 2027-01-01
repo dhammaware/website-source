@@ -102,6 +102,7 @@ assert.ok(temples.v === 1 && temples.items.length > 0);
 assert.equal(new Set(temples.items.map(x => x.id)).size, temples.items.length);
 for (const x of temples.items) assert.ok(x.n && x.p && /^[kx]$/.test(x.t) && x.lat >= 8.18 && x.lat <= 23.39 && x.lon >= 102.14 && x.lon <= 109.47 && x.el % 10 === 0, x.id);
 assert.equal(code.split("temples-vn.json").length, 2);
+assert.ok(code.includes("if (temples || templesState) return;"), "tải hỏng không được tự thử lại thành vòng lặp");
 assert.match(code, /function drawPlace\(today\) \{\s*loadTemples\(\);/);
 for (const page of ["index.html", "today/index.html"]) assert.ok(!read(page).includes("temples-vn"), page);
 console.log("Khung Hôm nay: đạt");

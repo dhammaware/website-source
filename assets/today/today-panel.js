@@ -140,7 +140,7 @@
     window.addEventListener("appinstalled", function () { installer = null; showSteps = false; draw(); });
   }
 
-  function go(next, focus) { view = next; draw(); pop.scrollTop = 0; var f = pop.querySelector(focus || "button"); if (f) f.focus(); }
+  function go(next, focus) { if (next === "place") retryTemples(); view = next; draw(); pop.scrollTop = 0; var f = pop.querySelector(focus || "button"); if (f) f.focus(); }
   function change(key, value, focus) { choice[key] = value; save(); draw(); var f = focus && pop.querySelector(focus); if (f) f.focus(); }
   function head(title, right) { return el("div", "tp-h", [el("h2", null, title)].concat(right ? [right] : [])); }
   function link(content, act) { var b = el("button", "tp-lk", content); b.addEventListener("click", act); return b; }
@@ -367,8 +367,10 @@
     });
     return box;
   }
+  function retryTemples() { if (templesState === "failed") templesState = ""; }
   function loadTemples() {
-    if (temples || templesState === "loading") return;
+    // Tải hỏng thì không tự thử lại (draw gọi lại hàm này, sẽ thành vòng lặp); thử lại khi người dùng mở lại
+    if (temples || templesState) return;
     templesState = "loading";
     json("/assets/today/temples-vn.json").then(function (d) { temples = d.items; templesState = ""; }, function () { templesState = "failed"; })
       .then(function () { if (view === "place" && kind === "temples") draw(); else if (view === "place" && query) draw(); });
@@ -388,7 +390,7 @@
     var seg = el("div", "tp-seg tp-kind"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", text.place);
     ["places", "temples"].forEach(function (id) {
       var b = el("button", null, text[id]); b.dataset.kind = id; b.setAttribute("aria-pressed", String(id === kind));
-      b.addEventListener("click", function () { kind = id; draw(); var f = pop.querySelector("[data-kind='" + id + "']"); if (f) f.focus(); });
+      b.addEventListener("click", function () { kind = id; retryTemples(); draw(); var f = pop.querySelector("[data-kind='" + id + "']"); if (f) f.focus(); });
       seg.appendChild(b);
     });
     return seg;
