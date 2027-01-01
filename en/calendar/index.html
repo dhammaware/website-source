@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+ SPDX-FileCopyrightText: 2027 Devamanussānaṃ
+ SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ Tệp sinh bởi tools/build_calendar.mjs, không sửa tay.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DhammaCalendar · Calendar</title>
+<meta name="description" content="Uposatha, moon and rains retreat: rains entry, Pavāraṇā and Kaṭhina in four traditions.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#4B1E3F">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<script src="/assets/calendar/calendar.js?v=20270101q"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261231b">
+<link rel="stylesheet" href="/assets/calendar/calendar.css?v=20270101q">
+</head>
+<body>
+<main class="cal-page">
+  <div class="cal-top">
+    <h1 class="cal-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10.5A7.5 7.5 0 0 1 11 3z"/><circle cx="18" cy="6" r="3"/></svg>
+      <span>Dhamma<b>Calendar</b></span>
+    </h1>
+    <div id="cal-pick"></div>
+    <div class="cal-tools">
+      <button type="button" id="cal-settings" hidden></button>
+      <button type="button" id="cal-about" hidden></button>
+    </div>
+  </div>
+  <div id="cal"></div>
+  <noscript><div class="cal-fallback">
+<p>The interactive calendar needs JavaScript. The 2027 dates are listed below.</p>
+<table class="cal-table"><tr><th></th><th>Vietnam</th><th>Myanmar · Thailand · Cambodia</th></tr>
+<tr><th>First rains entry</th><td>19/07</td><td>19/07</td></tr>
+<tr><th>Second rains entry</th><td>17/08</td><td>18/08</td></tr>
+<tr><th>Pavāraṇā (first rains)</th><td>14/10</td><td>15/10</td></tr>
+<tr><th>Pavāraṇā (second rains)</th><td>12/11</td><td>13/11</td></tr>
+<tr><th>End of Kaṭhina season</th><td>12/11</td><td>13/11</td></tr></table>
+<table class="cal-table"><tr><th>Month</th><th>Vietnam</th><th>Myanmar · Thailand · Cambodia</th></tr>
+<tr><th>1</th><td>○ 22 · ● 7</td><td>○ 22 · ● 7</td></tr>
+<tr><th>2</th><td>○ 20 · ● 5</td><td>○ 21 · ● 6</td></tr>
+<tr><th>3</th><td>○ 22 · ● 7</td><td>○ 22 · ● 7</td></tr>
+<tr><th>4</th><td>○ 21 · ● 6</td><td>○ 21 · ● 6</td></tr>
+<tr><th>5</th><td>○ 20 · ● 5</td><td>○ 20 · ● 5</td></tr>
+<tr><th>6</th><td>○ 19 · ● 4</td><td>○ 19 · ● 4</td></tr>
+<tr><th>7</th><td>○ 18 · ● 3</td><td>○ 18 · ● 3</td></tr>
+<tr><th>8</th><td>○ 16 · ● 1, 31</td><td>○ 17 · ● 2, 31</td></tr>
+<tr><th>9</th><td>○ 15 · ● 29</td><td>○ 15 · ● 30</td></tr>
+<tr><th>10</th><td>○ 14 · ● 28</td><td>○ 15 · ● 29</td></tr>
+<tr><th>11</th><td>○ 12 · ● 27</td><td>○ 13 · ● 28</td></tr>
+<tr><th>12</th><td>○ 12 · ● 27</td><td>○ 13 · ● 27</td></tr></table>
+<p>○ Full moon · ● New moon</p>
+<p><a href="/calendar/" lang="vi">Lịch</a> · <a href="/zh-hant/calendar/" lang="zh-Hant">曆法</a> · <a href="/zh-hans/calendar/" lang="zh-Hans">历法</a></p>
+  </div></noscript>
+  <p class="cal-foot"><a href="/">DhammaWare</a> · Theravāda Uposatha &amp; rains calendar · Choices are kept on this device</p>
+</main>
+<dialog class="cal-dialog" id="cal-dialog"></dialog>
+<script src="/assets/calendar/vassa.js?v=20270101a" defer></script>
+<script src="/assets/calendar/moon.js?v=20270101a" defer></script>
+<script src="/assets/calendar/vn-lunar.js?v=20270101a" defer></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 name: seo-check
 on:
   pull_request:
-    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", "app.js", "config.js", "assets/**", "_redirects", "_headers", "tools/test-redirects.mjs", "tools/test-today-panel.mjs", "tools/test-today-print.mjs", "tools/test-headers-csp.mjs", "tools/build_zh_home.mjs", "tools/test-languages.mjs", "tools/build_search.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
+    paths: ["**/index.html", "sitemap.xml", "robots.txt", "data/sitemap-hash.json", "tools/build_dw_pages.mjs", "tools/test-seo-static.mjs", "app.js", "config.js", "assets/**", "_redirects", "_headers", "tools/test-redirects.mjs", "tools/test-today-panel.mjs", "tools/test-today-print.mjs", "tools/test-calendar.mjs", "tools/build_calendar.mjs", "calendar/**", "*/calendar/**", "tools/test-headers-csp.mjs", "tools/build_zh_home.mjs", "tools/test-languages.mjs", "tools/build_search.mjs", ".github/workflows/sadda-daily.yml", ".github/workflows/dpt-nap-kinh.yml", ".github/workflows/seo-check.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
       - name: Kiểm bảng ngôn ngữ giao diện
         run: node tools/test-languages.mjs && node tools/build_zh_home.mjs --check && node tools/test-auto-lang.mjs
       - name: Kiểm khung Hôm nay
-        run: node tools/test-today-panel.mjs && node tools/test-today-print.mjs
+        run: node tools/test-today-panel.mjs && node tools/test-today-print.mjs && node tools/test-calendar.mjs
       - name: Kiểm chuyển hướng và CSP
         run: node tools/test-redirects.mjs && node tools/test-headers-csp.mjs
       - name: Kiểm SEO tĩnh
