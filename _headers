@@ -9,8 +9,6 @@
 
 # Trang và mã trang: trình duyệt luôn hỏi lại máy chủ (dùng ETag, tệp không đổi thì không tải lại),
 # để bản mới hiện ngay sau mỗi lần cập nhật, khỏi phải Ctrl+F5 (Sư gặp 15/11/2026)
-/
-  Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
 /config.js
@@ -45,6 +43,33 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+# Trang chủ có khay "Hôm nay": thêm đúng một nguồn cho mục thời tiết (chỉ gọi khi người đọc bấm)
+/
+  Cache-Control: no-cache
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/zh-hant/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/zh-hans/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/th/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/si/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/my/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/km/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+/lo/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
 
 # Hộp thoại xác thực tại chỗ của trang kinh (B4, Sư duyệt 17/12/2026): các trang đọc /dpt/<bài>/ được nạp mã Google một chạm
 # (accounts.google.com/gsi) và Cloudflare Turnstile, nhưng CHỈ khi quý vị mở hộp (assets/dpt-auth.js nạp lúc ấy; mở trang thì không gọi ra ngoài).
