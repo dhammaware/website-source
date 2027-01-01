@@ -8,7 +8,7 @@
   "use strict";
   var bar = document.querySelector("header .bar"), anchor = bar && bar.querySelector(".lang-menu, .langs-switch");
   if (!anchor || !window.fetch || !window.Intl) return;
-  var VERSION = "20270101c", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
+  var VERSION = "20270101d", STORE = "dw-today", NS = "http://www.w3.org/2000/svg";
   var LABELS = { vi: "Hôm nay", en: "Today", "zh-hant": "今日", "zh-hans": "今日" };
   var METHODS = { paauk: { minutes: 40 }, nauyana: { minutes: 30 }, deg6: { angle: 6 }, deg12: { angle: 12 }, custom: {} };
   var CALENDARS = ["vietnam", "myanmar", "thailand", "cambodia"];
@@ -195,7 +195,7 @@
         close();
         window.todayPrint.open({ strings: r[1][l], table: table, place: place(), placeName: name, method: m, margin: choice.margin,
           methodName: m.angle ? words[choice.method] : choice.method === "custom" ? words.custom : words[choice.method],
-          calendar: choice.calendar, calendarName: words[choice.calendar], who: choice.who, whoName: words[choice.who], today: today, opener: button, script: script });
+          calendar: choice.calendar, calendarName: words[choice.calendar], who: choice.who, whoNames: { lay: words.lay, sangha: words.sangha }, setWho: function (id) { choice.who = id; save(); }, today: today, opener: button, script: script });
       }).catch(function () { pop.textContent = ""; pop.appendChild(el("p", "tp-s", text.loadFail)); });
   }
 

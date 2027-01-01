@@ -94,7 +94,7 @@
     if (who.note) foot.push(who.note);
     if (opts.cols.formula) {
       var how = [ctx.method.angle ? ctx.methodName : ctx.methodName.split(":")[0] + ": " + fill(s.beforeSR, { n: ctx.method.minutes }), fill(s.margin, { n: ctx.margin })];
-      if (opts.cols.uposatha) how.push(fill(s.calendar, { name: ctx.calendarName }) + " (" + ctx.whoName + ")");
+      if (opts.cols.uposatha) how.push(fill(s.calendar, { name: ctx.calendarName }) + " (" + ctx.whoNames[ctx.who] + ")");
       how.push(ctx.placeName);
       foot.push(how.join(" • "));
     }
@@ -201,6 +201,13 @@
       });
       sizes.appendChild(b);
     });
+    var who2 = el("div", "tpr-row");
+    ["lay", "sangha"].forEach(function (id) {
+      var b = el("button", null, ctx.whoNames[id]); b.dataset.who = id; b.setAttribute("aria-pressed", String(ctx.who === id));
+      // Đổi ở đây thì khung "Hôm nay" đổi theo; dựng lại để ô "Kỳ tụng giới" hiện đúng chế độ
+      b.addEventListener("click", function () { ctx.who = id; ctx.setWho(id); build(); root.querySelector("[data-who=" + id + "]").focus(); });
+      who2.appendChild(b);
+    });
     var cols = el("div", "tpr-cols");
     Object.keys(opts.cols).forEach(function (k) {
       if (k === "season" && ctx.who !== "sangha") return; cols.appendChild(check(s[k], opts.cols[k], function (v) { opts.cols[k] = v; draw(); })); });
@@ -208,7 +215,7 @@
     var docx = el("button", "tpr-go", s.docx); docx.addEventListener("click", function () { word(docx); });
     status = el("p", "tpr-status"); status.setAttribute("role", "status");
     var two = el("section", null, [heading(s.output, "tipFile"), el("label", "tpr-f", [s.month, month]), sizes,
-      heading(s.columns, "tipColumns"), cols, el("div", "tpr-row", [pdf, docx]), status]);
+      who2, heading(s.columns, "tipColumns"), cols, el("div", "tpr-row", [pdf, docx]), status]);
 
     paper = el("div"); holder = el("div", "tpr-holder", paper); holder.setAttribute("aria-label", s.preview);
     root.appendChild(el("div", "tpr-box", [el("div", "tpr-bar", [el("h1", null, s.title), close]), el("div", "tpr-panel", [one, two]), holder]));
