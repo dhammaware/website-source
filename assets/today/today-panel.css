@@ -91,3 +91,9 @@
 .today .tp-elev{margin:-6px 0 10px;font-size:.84rem}
 .today .tp-elev p{margin:0}
 .today .tp-elev .tp-hint{color:var(--muted);font-size:.78rem}
+.today a.tp-geo{display:inline-block;text-decoration:none}
+.today-page{max-width:420px;margin:0 auto;padding:12px}
+.today-page h1{margin:0 0 10px;font:600 1rem/1.4 Inter,sans-serif}
+.today-page h1 a{color:var(--muted);text-decoration:none}
+.today-page .today{display:block}
+.today-page .today-pop{position:static;width:100%;max-height:none;overflow:visible}

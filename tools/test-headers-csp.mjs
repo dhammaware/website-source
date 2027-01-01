@@ -21,7 +21,7 @@ const homes = ['', ...readdirSync(root, { withFileTypes: true }).filter((d) => d
 const WEATHER = 'https://api.open-meteo.com';
 for (const d of homes) assert.equal(csp(by['/' + d] || { lines: [] }), strict.replace('; frame-ancestors', ` ${WEATHER}; frame-ancestors`), `/${d}: thiếu CSP cho mục thời tiết`);
 for (const b of blocks) if (!homes.includes(b.path.slice(1))) assert.ok(!(csp(b) || '').includes(WEATHER), b.path + ': mở thừa nguồn thời tiết');
-assert.equal(homes.length, 8, 'số trang chủ có khay đã đổi: ' + homes.join(' '));
+assert.equal(homes.length, 9, 'số trang có khay đã đổi: ' + homes.join(' '));
 // Cloudflare chỉ giữ khối sau cùng khi hai khối trùng đường dẫn, nên cấm trùng
 assert.equal(new Set(blocks.map((b) => b.path)).size, blocks.length, 'có hai khối trùng đường dẫn');
 assert.ok(by['/'].lines.includes('Cache-Control: no-cache'), 'trang chủ mất Cache-Control');
