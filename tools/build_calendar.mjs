@@ -24,6 +24,7 @@ function fallback(p) {
   return `<p>${p.ns}</p>\n<table class="cal-table">${head}\n${rows}</table>\n<table class="cal-table"><tr><th>${p.months}</th><th>${p.vn}</th><th>${p.others}</th></tr>\n${moons}</table>\n<p>○ ${p.full} · ● ${p.dark}</p>`;
 }
 const HREF = { vi: "vi", en: "en", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" };
+const url = (p) => `https://dhammaware.org/${p.dir}/`;
 function page(p) {
   return `<!DOCTYPE html>
 <!--
@@ -37,7 +38,14 @@ function page(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DhammaCalendar · ${p.label}</title>
 <meta name="description" content="${p.desc}">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${url(p)}">
+${PAGES.map((x) => `<link rel="alternate" hreflang="${HREF[x.key]}" href="${url(x)}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${url(PAGES[0])}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DhammaCalendar · ${p.label}">
+<meta property="og:description" content="${p.desc}">
+<meta property="og:url" content="${url(p)}">
 <meta name="theme-color" content="#4B1E3F">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">

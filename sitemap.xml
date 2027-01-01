@@ -655,6 +655,42 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/sampajanna/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/sampajanna/"/>
   </url>
+  <url>
+    <loc>https://dhammaware.org/calendar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/calendar/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/en/calendar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/calendar/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hant/calendar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/calendar/"/>
+  </url>
+  <url>
+    <loc>https://dhammaware.org/zh-hans/calendar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dhammaware.org/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dhammaware.org/en/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dhammaware.org/zh-hant/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dhammaware.org/zh-hans/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhammaware.org/calendar/"/>
+  </url>
   <!-- dw:end -->
   <!-- dpt:begin (tools/build_dw_pages.mjs tự sinh từ các trang /dpt/, đừng sửa tay) -->
   <url>

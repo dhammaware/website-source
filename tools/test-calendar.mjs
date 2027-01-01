@@ -58,7 +58,7 @@ const keys = (w) => Object.keys(w).filter((k) => k !== "fullOf" && k !== "lunarM
 for (const w of words) assert.deepEqual(keys(w), keys(words[0]));
 for (const page of ["calendar/", "en/calendar/", "zh-hant/calendar/", "zh-hans/calendar/"]) {
   const html = read(page + "index.html");
-  assert.ok(html.includes("/assets/calendar/calendar.js") && html.includes("noindex"), page);
+  assert.ok(html.includes("/assets/calendar/calendar.js") && !html.includes("noindex") && html.includes(`<link rel="canonical" href="https://dhammaware.org/${page}">`), page);
 }
 const code = read("assets/calendar/calendar.js");
 assert.ok(!code.includes("innerHTML") && !/https?:\/\//.test(code.replaceAll("http://www.w3.org/2000/svg", "")), "trang Lịch không gọi ra ngoài, không ghép HTML");
