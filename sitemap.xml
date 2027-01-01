@@ -7038,10 +7038,6 @@
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://dhammaware.org/dpt/origins/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
     <loc>https://dhammaware.org/dpt/report/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
@@ -14280,18 +14276,6 @@
   <url>
     <loc>https://dhammaware.org/dpt/snp3.7/</loc>
     <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://dhammaware.org/en/dpt/origins/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://dhammaware.org/zh-hans/dpt/origins/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://dhammaware.org/zh-hant/dpt/origins/</loc>
-    <lastmod>2026-12-30</lastmod>
   </url>
   <!-- dpt:end -->
 </urlset>
