@@ -63,4 +63,13 @@ for (const page of ["calendar/", "en/calendar/", "zh-hant/calendar/", "zh-hans/c
 const code = read("assets/calendar/calendar.js");
 assert.ok(!code.includes("innerHTML") && !/https?:\/\//.test(code.replaceAll("http://www.w3.org/2000/svg", "")), "trang Lịch không gọi ra ngoài, không ghép HTML");
 execFileSync(process.execPath, [new URL("tools/build_calendar.mjs", root).pathname, "--check"], { stdio: "inherit" });
+
+
+// Tệp .docx sinh tại máy: đủ các phần, CRC đúng (soát bằng zipfile của Python)
+const sample = { title: "Thử <&>", sub: "a · b", source: "nguồn", blocks: [{ head: ["A", "B"], rows: [["1", "Puṇṇamī"]] }] };
+const docxParts = require("../assets/calendar/docx.js").parts(sample, { paper: "A4", turn: "portrait", name: "Chùa", address: "", note: "", logo: null });
+execFileSync("python3", ["-c", "import io,sys,zipfile,xml.dom.minidom as m\nz=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))\nassert z.testzip() is None\n[m.parseString(z.read(n)) for n in z.namelist()]"], { input: Buffer.concat(docxParts.map((p) => Buffer.from(p))) });
+const exportCode = read("assets/calendar/export.js");
+assert.ok(!exportCode.includes("innerHTML") && !/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(exportCode), "in và xuất lịch không gửi gì đi, không ghép HTML");
+
 console.log("Trang Lịch: đạt");
