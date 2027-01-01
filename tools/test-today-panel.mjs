@@ -27,7 +27,7 @@ for (const [id, [lat, lon, zone]] of Object.entries(cities)) {
 }
 // Chùa, thiền viện: toạ độ hợp lệ, tên kèm địa phương trong ngoặc để tìm theo cả hai
 const homes = Object.keys(cities).filter(id => cities[id][3] === "monastery"), names = json("assets/i18n/today-vi.json").cities;
-assert.equal(homes.length, 23);
+assert.equal(homes.length, 24);
 assert.equal(Object.keys(cities)[0], "saigon", "nơi mặc định theo múi giờ là thành phố, không phải chùa");
 for (const id of homes) {
   const [lat, lon] = cities[id];
