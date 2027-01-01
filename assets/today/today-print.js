@@ -6,7 +6,7 @@
   "use strict";
   var STORE = "dw-today-print", SYM = { waxing: "◐", full: "○", waning: "◑", new: "●" };
   var strings = null, ctx = null, root = null, paper = null, holder = null, pageStyle = null, status = null, opener = null;
-  var opts = { size: "a4", month: "", cols: { dawn: true, sunrise: true, noon: true, uposatha: true, formula: true } };
+  var opts = { size: "a4", month: "", cols: { dawn: true, sunrise: true, noon: true, uposatha: true, season: true, formula: true } };
   var who = { name: "", addr: "", note: "", logo: "", w: 0, h: 0, remember: false };
 
   function el(tag, cls, content) {
@@ -78,12 +78,14 @@
     var s = strings, y = +opts.month.slice(0, 4), m = +opts.month.slice(5), place = ctx.place, rows = [], cols = [];
     ["dawn", "sunrise", "noon"].forEach(function (k) { if (opts.cols[k]) cols.push({ key: k, label: s[k] }); });
     var last = new Date(Date.UTC(y, m, 0)).getUTCDate(), events = {};
-    ctx.table.calendars[ctx.calendar].days.forEach(function (e) { events[e[0]] = e; });
+    var monks = ctx.who === "sangha";
+    ctx.table.calendars[ctx.calendar].days.forEach(function (e) { if (!monks || e[1] === "full" || e[1] === "new") events[e[0]] = e; });
     for (var d = 1; d <= last; d++) {
       var at = sunTimes.localDate(new Date(Date.UTC(y, m - 1, d, 12)), place.zone);
       var t = sunTimes.dayTimes({ y: y, m: m, d: d, offset: at.offset }, place, ctx.method, ctx.margin);
       var iso = opts.month + "-" + pad(d), e = opts.cols.uposatha ? events[iso] : null, w = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-      rows.push({ d: d, w: w, label: s.wd[w] + " " + pad(d) + "/" + pad(m), values: cols.map(function (c) { return clock(t[c.key]); }),
+      var at2 = monks && opts.cols.season ? uposatha.season(ctx.table, ctx.calendar, iso) : null, mark = at2 && at2.date === iso ? at2.pali + " " + at2.no + "/" + at2.total : "";
+      rows.push({ d: d, w: w, season: mark, label: s.wd[w] + " " + pad(d) + "/" + pad(m), values: cols.map(function (c) { return clock(t[c.key]); }),
         u: e ? { sym: SYM[e[1]], name: e[1] === "full" ? s.full_moon : s[e[1]], day: fill(s.day, { n: e[2] }) } : null });
     }
     var year = null;
@@ -92,7 +94,7 @@
     if (who.note) foot.push(who.note);
     if (opts.cols.formula) {
       var how = [ctx.method.angle ? ctx.methodName : ctx.methodName.split(":")[0] + ": " + fill(s.beforeSR, { n: ctx.method.minutes }), fill(s.margin, { n: ctx.margin })];
-      if (opts.cols.uposatha) how.push(fill(s.calendar, { name: ctx.calendarName }));
+      if (opts.cols.uposatha) how.push(fill(s.calendar, { name: ctx.calendarName }) + " (" + ctx.whoNames[ctx.who] + ")");
       how.push(ctx.placeName);
       foot.push(how.join(" • "));
     }
@@ -116,7 +118,8 @@
       table.appendChild(tr);
       x.rows.forEach(function (r) {
         var line = el("tr", r.u ? "tpr-u" : null, [el("td", null, r.label)]);
-        if (x.upo) line.appendChild(el("td", null, r.u ? r.u.sym + " " + r.u.name + ", " + r.u.day : ""));
+        if (x.upo) line.appendChild(el("td", null, r.u ? r.u.sym + " " + r.u.name + ", " + r.u.day + (r.season ? " · " + r.season : "") : ""));
+        else if (r.season) line.firstChild.textContent += " · " + r.season;
         r.values.forEach(function (v) { line.appendChild(el("td", null, v)); });
         table.appendChild(line);
       });
@@ -127,7 +130,7 @@
       for (i = 0; i < x.rows[0].w; i++) grid.appendChild(el("div"));
       x.rows.forEach(function (r) {
         var cell = el("div", r.u ? "tpr-cell tpr-u" : "tpr-cell", [el("div", "tpr-n", [el("b", null, r.d)].concat(r.u ? [el("span", null, r.u.sym)] : []))]);
-        if (r.u) cell.appendChild(el("div", "tpr-p", s.uposatha + " • " + r.u.name));
+        if (r.u) cell.appendChild(el("div", "tpr-p", s.uposatha + " • " + r.u.name + (r.season ? " · " + r.season : "")));
         r.values.forEach(function (v, k) { cell.appendChild(el("div", "tpr-v", [el("span", null, x.cols[k].label), el("b", null, v)])); });
         grid.appendChild(cell);
       });
@@ -198,13 +201,21 @@
       });
       sizes.appendChild(b);
     });
+    var who2 = el("div", "tpr-row");
+    ["lay", "sangha"].forEach(function (id) {
+      var b = el("button", null, ctx.whoNames[id]); b.dataset.who = id; b.setAttribute("aria-pressed", String(ctx.who === id));
+      // Đổi ở đây thì khung "Hôm nay" đổi theo; dựng lại để ô "Kỳ tụng giới" hiện đúng chế độ
+      b.addEventListener("click", function () { ctx.who = id; ctx.setWho(id); build(); root.querySelector("[data-who=" + id + "]").focus(); });
+      who2.appendChild(b);
+    });
     var cols = el("div", "tpr-cols");
-    Object.keys(opts.cols).forEach(function (k) { cols.appendChild(check(s[k], opts.cols[k], function (v) { opts.cols[k] = v; draw(); })); });
+    Object.keys(opts.cols).forEach(function (k) {
+      if (k === "season" && ctx.who !== "sangha") return; cols.appendChild(check(s[k], opts.cols[k], function (v) { opts.cols[k] = v; draw(); })); });
     var pdf = el("button", "tpr-go", s.pdf); pdf.addEventListener("click", function () { window.print(); });
     var docx = el("button", "tpr-go", s.docx); docx.addEventListener("click", function () { word(docx); });
     status = el("p", "tpr-status"); status.setAttribute("role", "status");
     var two = el("section", null, [heading(s.output, "tipFile"), el("label", "tpr-f", [s.month, month]), sizes,
-      heading(s.columns, "tipColumns"), cols, el("div", "tpr-row", [pdf, docx]), status]);
+      who2, heading(s.columns, "tipColumns"), cols, el("div", "tpr-row", [pdf, docx]), status]);
 
     paper = el("div"); holder = el("div", "tpr-holder", paper); holder.setAttribute("aria-label", s.preview);
     root.appendChild(el("div", "tpr-box", [el("div", "tpr-bar", [el("h1", null, s.title), close]), el("div", "tpr-panel", [one, two]), holder]));

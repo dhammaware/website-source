@@ -149,5 +149,14 @@
   "taiwandipa": "Taiwandīpa Pa-Auk (Nam Đầu, Đài Loan)",
   "paaukgeorgia": "Pa-Auk Tawya Georgia (Ellijay, Mỹ)",
   "paauksaigon": "Pa-Auk Tawya Sài Gòn, Hoa Tâm Tự (Biên Hòa, Việt Nam)"
- }
+ },
+ "hemanta": "Mùa Lạnh (Hemanta)",
+ "gimhana": "Mùa Nóng (Gimhāna)",
+ "vassana": "Mùa Mưa (Vassāna)",
+ "seasonLine": "{s} · Kỳ {n}/{t} (đã qua {p}, còn {l})",
+ "tipSeason": "Đếm các kỳ tụng giới vào ngày rằm và ngày hết trăng, không đếm mùng 8. Mỗi mùa 8 kỳ, mùa có tháng nhuận 10 kỳ. Kỳ đang kể là kỳ hôm nay hoặc sắp tới. Quanh năm nhuận âm lịch Việt Nam, các trú xứ có thể tính mốc vào Hạ, mãn Hạ theo thông bạch của Tăng-già sở tại.",
+ "who": "Người giữ Bố-tát",
+ "lay": "Cư sĩ",
+ "sangha": "Người xuất gia",
+ "tipWho": "Cư sĩ giữ giới Bố-tát bốn ngày mỗi tháng: hai ngày thứ tám, ngày rằm và ngày hết trăng. Người xuất gia tụng giới ngày rằm và ngày hết trăng; chọn mục này thì lịch chỉ hiện hai ngày ấy, kèm mùa tiết và kỳ tụng giới."
 }

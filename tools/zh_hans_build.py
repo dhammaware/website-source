@@ -46,6 +46,16 @@ def main():
             if '--check' not in sys.argv:
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(text)
+    # Chữ bản in tháng: bốn tiếng chung một tệp, khoá zh-hans sinh từ zh-hant
+    path = os.path.join(I18N, 'today-print.json')
+    data = json.load(open(path, encoding='utf-8'))
+    out = conv(data['zh-hant'])
+    if data.get('zh-hans') != out:
+        stale.append('today-print.json')
+        if '--check' not in sys.argv:
+            data['zh-hans'] = out
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
     # Trang làm tay: bản Giản sinh cả trang từ bản Phồn (đổi luôn mã ngôn ngữ trong địa chỉ)
     for page in ('dpt/origins/index.html',):
         with open(os.path.join(ROOT, 'zh-hant', page), encoding='utf-8') as f:

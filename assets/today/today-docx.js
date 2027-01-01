@@ -64,7 +64,8 @@
     var head = [s.date].concat(x.upo ? [s.uposatha] : [], x.cols.map(function (c) { return c.label; }));
     var rows = row(head.map(function (t, k) { return cell(widths[k], para(run(t, 10, { b: true, color: "7E2C12" }), k ? "center" : "left")); }).join(""), 360, true);
     x.rows.forEach(function (r) {
-      var line = [r.label].concat(x.upo ? [r.u ? r.u.sym + " " + r.u.name + ", " + r.u.day : ""] : [], r.values);
+      var mark = r.season ? " · " + r.season : "";
+      var line = [x.upo ? r.label : r.label + mark].concat(x.upo ? [r.u ? r.u.sym + " " + r.u.name + ", " + r.u.day + mark : ""] : [], r.values);
       rows += row(line.map(function (t, k) {
         return cell(widths[k], para(run(t, 9.5, { b: !!r.u }), k ? "center" : "left"), {
           fill: r.u ? "F5E4D8" : "", borders: r.u && !k ? "<w:tcBorders>" + edge("left", 36, "333333") + "</w:tcBorders>" : "" });
@@ -87,7 +88,7 @@
       rows += row(slots.slice(i, i + 7).map(function (r) {
         if (!r) return cell(col, para(""), { v: "top" });
         var body = line(String(r.d), r.u ? r.u.sym : "", 16, { b: true });
-        if (r.u) body += para(run(s.uposatha + " • " + r.u.name, 9, { b: true, color: "7E2C12" }));
+        if (r.u) body += para(run(s.uposatha + " • " + r.u.name + (r.season ? " · " + r.season : ""), r.season ? 8 : 9, { b: true, color: "7E2C12" }));
         r.values.forEach(function (v, k) { body += line(x.cols[k].label, v, 10.5, { color: "444444" }); });
         var frame = r.u ? "<w:tcBorders>" + ["top", "left", "bottom", "right"].map(function (n) { return edge(n, 18, "333333"); }).join("") + "</w:tcBorders>" : "";
         return cell(col, body, { v: "top", fill: r.u ? "F5E4D8" : "", borders: frame });

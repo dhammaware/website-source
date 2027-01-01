@@ -56,6 +56,17 @@ const visakha = upo.describe(table, "myanmar", "2027-05-20");
 assert.deepEqual([visakha.next[0].inDays, visakha.next[0].phase], [0, "full"]);
 assert.equal(upo.describe(table, "myanmar", "2028-06-01"), null, "ngoài bảng thì không đoán");
 
+/* Kỳ tụng giới: mọi ngày rằm và hết trăng trong bảng đều thuộc đúng một mùa */
+for (const [name, cal] of Object.entries(table.calendars)) {
+  for (const [iso, phase] of cal.days.filter(e => e[0] >= table.from)) {
+    const s = upo.season(table, name, iso);
+    assert.equal(s.date === iso, phase === "full" || phase === "new", `${name} ${iso}`);
+  }
+  for (const [id, days] of cal.seasons) assert.ok([8, 10].includes(days.length), `${name} ${id} ${days[0]}: ${days.length} kỳ`);
+}
+const hemanta = upo.season(table, "myanmar", "2026-12-31");
+assert.deepEqual([hemanta.id, hemanta.no, hemanta.total, hemanta.date], ["hemanta", 3, 8, "2027-01-07"]);
+
 /* Chữ đủ bốn ngôn ngữ */
 const keys = o => Object.entries(o).flatMap(([k, v]) => typeof v === "object" ? Object.keys(v).map(x => k + "." + x) : [k]).sort();
 const vi = json("assets/i18n/today-vi.json");

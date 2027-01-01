@@ -26,6 +26,20 @@
     return { yearBE: year, now: now, next: next };
   }
 
-  var api = { describe: describe, toDay: toDay, toIso: toIso };
+  var PALI = { hemanta: "Hemanta", gimhana: "Gimhāna", vassana: "Vassāna" };
+  // Kỳ tụng giới trong mùa: kỳ đang kể là kỳ hôm nay hoặc sắp tới; danh sách từng mùa nằm sẵn trong bảng
+  function season(table, name, iso) {
+    if (iso < table.from || iso > table.until) return null;
+    var list = table.calendars[name].seasons, i, k, days;
+    for (i = 0; i < list.length; i++) {
+      days = list[i][1];
+      if (days[days.length - 1] < iso) continue;
+      for (k = 0; days[k] < iso; k++);
+      return { id: list[i][0], pali: PALI[list[i][0]], date: days[k], no: k + 1, total: days.length };
+    }
+    return null;
+  }
+
+  var api = { describe: describe, season: season, toDay: toDay, toIso: toIso };
   if (typeof module === "object" && module.exports) module.exports = api; else root.uposatha = api;
 })(this);
