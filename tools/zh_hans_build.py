@@ -22,7 +22,8 @@ def main():
         if isinstance(value, str):
             for a, b in overrides:
                 value = value.replace(a, b)
-            return cc.convert(value)
+            # OpenCC đổi 絺 thành chữ hiếm 𫄨 (ngoài mặt phẳng cơ bản), máy cũ hiện ô vuông; giữ 絺
+            return cc.convert(value).replace('\U0002B128', '絺')
         if isinstance(value, list):
             return [conv(x) for x in value]
         if isinstance(value, dict):
