@@ -75,6 +75,7 @@ vi:{
   pt:{
     lead:"Công cụ học tiếng Pāli và tra cứu kinh điển.",
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
+    calGo:"Lịch Bố-tát và An cư",
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli.",
     tkT:"Tàng kinh các Trưởng lão bộ", tkS:"Theravāda Pāli Tipiṭaka", tkD:"Nơi lưu giữ và đọc Tam tạng Pāli của truyền thống Theravāda Tích Lan, Miến Điện..., cùng bản dịch tiếng Việt.", tkGo:"Vào thư viện Tipiṭaka",
@@ -516,6 +517,7 @@ en:{
   pt:{
     lead:"Tools for studying Pāli and the Buddhist texts.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
+    calGo:"Uposatha and rains calendar",
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli.",
     tkT:"Theravāda Pāli Tipiṭaka", tkS:"", tkD:"A place to keep and read the Pāli Tipiṭaka of the Theravāda tradition of Sri Lanka, Myanmar and elsewhere, together with the Vietnamese translation.", tkGo:"Open the Tipiṭaka library",
@@ -1329,11 +1331,13 @@ function vPortal(){
   const p = t.pt;
   const sadHref = lang !== "vi" ? "/en/sadda/" : "/sadda/";
   const vnOnly = lang === "vi";
+  const calHref = lang === "vi" ? "/calendar/" : hasPages(lang) ? `/${lang}/calendar/` : "/en/calendar/";
   return `
   <section class="portal home">
     <h1 class="dw-lock"><img class="dw-big only-light" src="/assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="/assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="/assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
     <p class="plead">${esc(p.lead)}</p>
     <div class="hrow hsearch"><button type="button" class="btn ghost" data-dw-search data-ph-short="${esc(p.searchBtnS)}">${MI.search}<span>${esc(p.searchBtn)}</span></button></div>
+    <p class="plink cal-link"><a href="${calHref}">${esc(p.calGo)} ›</a></p>
 
     <div class="grid tier">
       <section class="card tc tc-wide" id="s-tk">
