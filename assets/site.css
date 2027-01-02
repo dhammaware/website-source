@@ -721,3 +721,5 @@ html:lang(my) :is(body,p,li,a,button,span,div){line-height:2;letter-spacing:0}
 html:lang(km) :is(body,p,li,a,button,span,div){line-height:2;letter-spacing:0}
 html:is(:lang(si),:lang(my),:lang(km),:lang(lo)) :is(h1,h2,h3){line-height:1.7;letter-spacing:0}
 .stt .pj-i{width:20px;height:20px;font-size:.75rem;margin-left:2px;vertical-align:middle}
+/* Tiếng Sinhala chữ dài: thêm mục Lịch thì thanh menu bị cắt, nên bỏ biểu tượng và khít chữ lại */
+@media (min-width:641px){html[lang="si"] nav.main a>svg,html[lang="si"] nav.main button>svg{display:none}html[lang="si"] nav.main a,html[lang="si"] nav.main button{padding:0 6px;font-size:.88rem}}
