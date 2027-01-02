@@ -186,11 +186,11 @@
 {"id":"mn-0187","sutta":"mn21","seg":"9.34","type":"punctuation","wrong":"nói với nữ tỳ Kālī","right":"nói với nữ tỳ Kālī:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0188","sutta":"mn21","seg":"9.40","type":"punctuation","wrong":"với các nhà láng giềng","right":"với các nhà láng giềng:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0189","sutta":"mn22","seg":"3.1","type":"punctuation","wrong":"luyện chim ưng như sau","right":"luyện chim ưng như sau:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
-{"id":"mn-0190","sutta":"mn22","seg":"3.5","type":"punctuation","wrong":" - “ Hiền giả","right":" - “Hiền giả","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
+{"id":"mn-0190","sutta":"mn22","seg":"3.5","type":"punctuation","wrong":"“ Hiền giả","right":"“Hiền giả","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0191","sutta":"mn22","seg":"3.21","type":"punctuation","wrong":"Tỷ-kheo ấy bạch Thế Tôn","right":"Tỷ-kheo ấy bạch Thế Tôn:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
-{"id":"mn-0192","sutta":"mn22","seg":"3.25","type":"punctuation","wrong":" - “ Này Hiền","right":" - “Này Hiền","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
-{"id":"mn-0193","sutta":"mn22","seg":"3.30","type":"punctuation","wrong":" - “ Thật sự","right":" - “Thật sự","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
-{"id":"mn-0194","sutta":"mn22","seg":"3.32","type":"punctuation","wrong":" - “ Hiền giả","right":" - “Hiền giả","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
+{"id":"mn-0192","sutta":"mn22","seg":"3.25","type":"punctuation","wrong":"“ Này Hiền","right":"“Này Hiền","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
+{"id":"mn-0193","sutta":"mn22","seg":"3.30","type":"punctuation","wrong":"“ Thật sự","right":"“Thật sự","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
+{"id":"mn-0194","sutta":"mn22","seg":"3.32","type":"punctuation","wrong":"“ Hiền giả","right":"“Hiền giả","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0195","sutta":"mn22","seg":"5.1","type":"punctuation","wrong":"cho gọi một Tỷ-kheo khác","right":"cho gọi một Tỷ-kheo khác:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0196","sutta":"mn22","seg":"5.4","type":"punctuation","wrong":"nghề huấn luyện chim ưng","right":"nghề huấn luyện chim ưng:","nth":2,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0197","sutta":"mn22","seg":"5.6","type":"punctuation","wrong":"đang ngồi xuống một bên","right":"đang ngồi xuống một bên:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
@@ -227,7 +227,7 @@
 {"id":"mn-0228","sutta":"mn26","seg":"15.23","type":"punctuation","wrong":"độ như vậy”.:” Này Hiền","right":"độ như vậy”. “Này Hiền","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0229","sutta":"mn26","seg":"15.23","type":"punctuation","wrong":"độ như vậy”.:” Thật lợi","right":"độ như vậy”. “Thật lợi","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0230","sutta":"mn26","seg":"16.7","type":"punctuation","wrong":"Thượng Tọa","right":"Thượng tọa","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
-{"id":"mn-0231","sutta":"mn26","seg":"16.23","type":"punctuation","wrong":"- “ Vâng Hiền","right":"- “Vâng Hiền","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
+{"id":"mn-0231","sutta":"mn26","seg":"16.23","type":"punctuation","wrong":"“ Vâng","right":"“Vâng","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0232","sutta":"mn26","seg":"16.23","type":"punctuation","wrong":"độ như vậy”.:” Này Hiền","right":"độ như vậy”. “Này Hiền","nth":1,"basis":"typo","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0233","sutta":"mn27","seg":"2.3","type":"punctuation","wrong":"nói với Du sĩ Pilotika","right":"nói với Du sĩ Pilotika:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
 {"id":"mn-0234","sutta":"mn27","seg":"9.4","type":"punctuation","wrong":"Tôn nói với Bà-la-môn Jāṇussoṇi","right":"Tôn nói với Bà-la-môn Jāṇussoṇi:","nth":1,"basis":"uniform","lot":1,"approved_date":"2026-12-31"}
@@ -939,3 +939,256 @@
 {"id":"mn-0940","sutta":"mn106","seg":"8.1","type":"punctuation","wrong":"Lại nữa này các Tỷ-kheo,","right":"Lại nữa, này các Tỷ-kheo,","nth":1,"basis":"uniform","lot":2,"approved_date":"2026-12-31"}
 {"id":"mn-0941","sutta":"mn129","seg":"19.6","type":"punctuation","wrong":"Cũng vậy này các Tỷ-kheo,","right":"Cũng vậy, này các Tỷ-kheo,","nth":1,"basis":"uniform","lot":2,"approved_date":"2026-12-31"}
 {"id":"mn-0942","sutta":"mn129","seg":"29.1","type":"punctuation","wrong":"Lại nữa này các Tỷ-kheo,","right":"Lại nữa, này các Tỷ-kheo,","nth":1,"basis":"uniform","lot":2,"approved_date":"2026-12-31"}
+{"id":"mn-0943","sutta":"mn21","seg":"2.1","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0944","sutta":"mn21","seg":"2.1","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0945","sutta":"mn21","seg":"2.1","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":3,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0946","sutta":"mn21","seg":"3.2","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0947","sutta":"mn21","seg":"3.2","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0948","sutta":"mn21","seg":"4.4","type":"punctuation","wrong":"Tôn giả Moḷiya Phagguna - Hiền giả","right":"Tôn giả Moḷiya Phagguna: - Hiền giả","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0949","sutta":"mn21","seg":"5.1","type":"punctuation","wrong":"với các Tỷ-kheo-ni một cách quá độ. Người ta đồn","right":"với các Tỷ-kheo-ni một cách quá độ? Người ta đồn","nth":1,"pali":"saccaṁ kira … viharasi?","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0950","sutta":"mn21","seg":"6.1","type":"typo","wrong":"sẽ không bi biến nhiễm","right":"sẽ không bị biến nhiễm","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0951","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":1,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0952","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":2,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0953","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":3,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0954","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":4,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0955","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":5,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0956","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":6,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0957","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":7,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0958","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":8,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0959","sutta":"mn21","seg":"9.1","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":9,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0960","sutta":"mn21","seg":"9.11","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":1,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0961","sutta":"mn21","seg":"9.17","type":"punctuation","wrong":"hôm nay Ngươi dậy trễ!”","right":"hôm nay Ngươi dậy trễ!","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0962","sutta":"mn21","seg":"9.19","type":"typo","wrong":"Vậy Ta hãy thử thêm nữa","right":"Vậy ta hãy thử thêm nữa","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0963","sutta":"mn21","seg":"9.23","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":1,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0964","sutta":"mn21","seg":"9.33","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":1,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0965","sutta":"mn21","seg":"9.41","type":"punctuation","wrong":"trên đầu khiến bể đầu”.","right":"trên đầu khiến bể đầu.","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0966","sutta":"mn21","seg":"9.44","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":1,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0967","sutta":"mn21","seg":"9.44","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":2,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0968","sutta":"mn21","seg":"9.44","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":3,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0969","sutta":"mn21","seg":"9.44","type":"name","wrong":"Vedehika","right":"Vedehikā","nth":4,"pali":"vedehikā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0970","sutta":"mn21","seg":"11.14","type":"typo","wrong":"quảng địa vô biên","right":"quảng đại, vô biên","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0971","sutta":"mn21","seg":"15.1","type":"omission","wrong":"Cũng vậy, này Tỷ-kheo, có năm loại","right":"Cũng vậy, này chư Tỷ-kheo, có năm loại","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0972","sutta":"mn21","seg":"16.1","type":"punctuation","wrong":"đun sôi sông Hằng này. Chư Tỷ-kheo","right":"đun sôi sông Hằng này”. Chư Tỷ-kheo","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0973","sutta":"mn21","seg":"16.1","type":"typo","wrong":"với bỏ cỏ khô","right":"với bó cỏ khô","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0974","sutta":"mn21","seg":"19.1","type":"punctuation","wrong":"không hận, không sân” Chư Tỷ-kheo","right":"không hận, không sân”. Chư Tỷ-kheo","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0975","sutta":"mn22","seg":"3.5","type":"punctuation","wrong":"huấn luyện chim ưng từ bỏ ác tà kiến","right":"huấn luyện chim ưng, từ bỏ ác tà kiến","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0976","sutta":"mn22","seg":"3.5","type":"punctuation","wrong":"nạn vấn lý do, thảo luận - “ Hiền giả","right":"nạn vấn lý do, thảo luận: “ Hiền giả","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0977","sutta":"mn22","seg":"3.19","type":"punctuation","wrong":"Tỷ-kheo Ariṭṭha xưa làm nghề","right":"Tỷ-kheo Ariṭṭha, xưa làm nghề","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0978","sutta":"mn22","seg":"3.19","type":"punctuation","wrong":"cật vấn, chất vấn thảo luận","right":"cật vấn, chất vấn, thảo luận","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0979","sutta":"mn22","seg":"3.22","type":"punctuation","wrong":"huấn luyện chim ưng - “ Này","right":"huấn luyện chim ưng: “ Này","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0980","sutta":"mn22","seg":"3.30","type":"punctuation","wrong":"nói với chúng con như sau - “ Thật","right":"nói với chúng con như sau: “ Thật","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0981","sutta":"mn22","seg":"3.32","type":"punctuation","wrong":"nạn vấn lý do, thảo luận - “ Hiền giả","right":"nạn vấn lý do, thảo luận: “ Hiền giả","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0982","sutta":"mn22","seg":"5.5","type":"typo","wrong":"bậc Đạo sư gọi Hiền giả","right":"bậc Đạo Sư gọi Hiền giả","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0983","sutta":"mn22","seg":"8.3","type":"punctuation","wrong":"nguy hiểm càng nhiều hơn, Thế Tôn đã","right":"nguy hiểm càng nhiều hơn. Thế Tôn đã","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0984","sutta":"mn22","seg":"13.5","type":"typo","wrong":"bờ bên kia rồi, Người đó","right":"bờ bên kia rồi, người đó","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0985","sutta":"mn22","seg":"18.2","type":"punctuation","wrong":"Thế Tôn đáp - Có thể có","right":"Thế Tôn đáp: - Có thể có","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0986","sutta":"mn22","seg":"19.1","type":"punctuation","wrong":"Thế Tôn đáp - Có thể có","right":"Thế Tôn đáp: - Có thể có","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0987","sutta":"mn22","seg":"21.3","type":"typo","wrong":"sự tịnh chi mọi hành động","right":"sự tịnh chỉ mọi hành động","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0988","sutta":"mn22","seg":"23.3","type":"punctuation","wrong":"Bạch Thế Tôn không.","right":"Bạch Thế Tôn, không.","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0989","sutta":"mn22","seg":"23.4","type":"punctuation","wrong":"Bạch Thế Tôn, không - Lành thay","right":"Bạch Thế Tôn, không. - Lành thay","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0990","sutta":"mn22","seg":"24.3","type":"typo","wrong":"tôi sẽ thành thường còn","right":"tôi sẽ thường còn","nth":1,"pali":"nicco","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0991","sutta":"mn22","seg":"26.17","type":"omission","wrong":"thường, khổ thì có hợp lý","right":"thường, khổ, [chịu sự biến hoại] thì có hợp lý","nth":1,"pali":"vipariṇāmadhammaṁ","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0992","sutta":"mn22","seg":"31.1","type":"typo","wrong":"Ở đây, này các Tỷ-kheo, là đã đoạn trừ vô minh","right":"Ở đây, này các Tỷ-kheo, [Tỷ-kheo] đã đoạn trừ vô minh","nth":1,"pali":"bhikkhuno avijjā pahīnā hoti","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0993","sutta":"mn22","seg":"36.1","type":"punctuation","wrong":"không thể tìm thấy dấu vết”.","right":"không thể tìm thấy dấu vết.","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0994","sutta":"mn22","seg":"37.5","type":"typo","wrong":"sung sướng, Tâm không","right":"sung sướng, tâm không","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0995","sutta":"mn22","seg":"39.1","type":"punctuation","wrong":"lễ bái cúng dường các Ông","right":"lễ bái, cúng dường các Ông","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0996","sutta":"mn22","seg":"39.1","type":"punctuation","wrong":"lễ bái cúng dường các Ông","right":"lễ bái, cúng dường các Ông","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0997","sutta":"mn22","seg":"41.19","type":"punctuation","wrong":"Chư Tỷ-kheo tưởng","right":"Chư Tỷ-kheo, tưởng","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0998","sutta":"mn22","seg":"44.1","type":"typo","wrong":"các vãi quấn cũ","right":"các vải quấn cũ","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-0999","sutta":"mn22","seg":"45.1","type":"typo","wrong":"các vãi quấn cũ","right":"các vải quấn cũ","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1000","sutta":"mn22","seg":"46.1","type":"typo","wrong":"vì pháp được ta khéo giảng","right":"vì pháp được Ta khéo giảng","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1001","sutta":"mn22","seg":"47.1","type":"punctuation","wrong":"như vậy pháp được Ta","right":"như vậy, pháp được Ta","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1002","sutta":"mn23","seg":"2.16","type":"punctuation","wrong":"Này kẻ trí hãy lấy","right":"Này kẻ trí, hãy lấy","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1003","sutta":"mn23","seg":"2.31","type":"punctuation","wrong":"Thưa Tôn giả một miếng thịt","right":"Thưa Tôn giả, một miếng thịt","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1004","sutta":"mn24","seg":"1.2","type":"punctuation","wrong":"Rājagaha (Vương Xá) tại Veḷuvana","right":"Rājagaha (Vương Xá), tại Veḷuvana","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1005","sutta":"mn24","seg":"2.2","type":"punctuation","wrong":"phạm hạnh hoan hỷ?”.","right":"phạm hạnh hoan hỷ”?","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1006","sutta":"mn24","seg":"6.1","type":"punctuation","wrong":"lời Thế Tôn dạy từ chỗ ngồi đứng dậy","right":"lời Thế Tôn dạy, từ chỗ ngồi đứng dậy","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1007","sutta":"mn24","seg":"9.7","type":"omission","wrong":"của Thế Tôn là mục đích kiến thanh tịnh","right":"của Thế Tôn là vì mục đích kiến thanh tịnh","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1008","sutta":"mn24","seg":"12.1","type":"punctuation","wrong":"Hiền giả trả lời: “Không phải vậy. Khi hỏi","right":"Hiền giả trả lời: “Không phải vậy”. Khi hỏi","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1009","sutta":"mn24","seg":"14.12","type":"punctuation","wrong":"hỏi như sau:” - Tâu Đại vương có phải","right":"hỏi như sau: “Tâu Đại vương, có phải","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1010","sutta":"mn24","seg":"14.15","type":"punctuation","wrong":"trả lời đúng đắn: ” - Ở đây","right":"trả lời đúng đắn: “Ở đây","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1011","sutta":"mn24","seg":"14.15","type":"typo","wrong":"nhờ trạm xe thứ bảy, Ta đến","right":"nhờ trạm xe thứ bảy, ta đến","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1012","sutta":"mn25","seg":"2.1","type":"typo","wrong":"cho đoàn nai ăn","right":"cho đàn nai ăn","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1013","sutta":"mn25","seg":"5.15","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1014","sutta":"mn25","seg":"5.15","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1015","sutta":"mn25","seg":"5.15","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":3,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1016","sutta":"mn25","seg":"5.15","type":"punctuation","wrong":"Vì không xâm nhập không tham đắm","right":"Vì không xâm nhập, không tham đắm","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1017","sutta":"mn25","seg":"6.21","type":"punctuation","wrong":"- Ở đây, này các Tỷ-kheo, người thợ săn","right":"Ở đây, này các Tỷ-kheo, người thợ săn","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1018","sutta":"mn25","seg":"6.21","type":"punctuation","wrong":"Như vậy này các Tỷ-kheo","right":"Như vậy, này các Tỷ-kheo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1019","sutta":"mn25","seg":"6.21","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1020","sutta":"mn25","seg":"6.21","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1021","sutta":"mn25","seg":"6.21","type":"typo","wrong":"Như vậy đoàn nai","right":"Như vậy đàn nai","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1022","sutta":"mn25","seg":"6.21","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":3,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1023","sutta":"mn25","seg":"6.21","type":"punctuation","wrong":"xâm nhập tham đắm","right":"xâm nhập, tham đắm","nth":4,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1024","sutta":"mn25","seg":"6.21","type":"typo","wrong":"những vị bị làm theo ý người","right":"những vật bị làm theo ý người","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1025","sutta":"mn25","seg":"6.21","type":"typo","wrong":"người thợ săn bẫy mỗi","right":"người thợ săn bẫy mồi","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1026","sutta":"mn25","seg":"9.9","type":"typo","wrong":"chúng trở thành mê loạn. Do mê loạn, họ","right":"họ trở thành mê loạn. Do mê loạn, họ","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1027","sutta":"mn25","seg":"9.9","type":"omission","wrong":"bị làm theo Ác ma muốn","right":"bị làm theo ý Ác ma muốn","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1028","sutta":"mn25","seg":"11.19","type":"typo","wrong":"họ không ăn các đồ mồi nên không trở thành mê loạn","right":"họ ăn các đồ mồi nên không trở thành mê loạn","nth":1,"pali":"amucchitā bhojanāni bhuñjamānā na","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1029","sutta":"mn25","seg":"11.19","type":"omission","wrong":"bị làm theo Ác ma muốn","right":"bị làm theo ý Ác ma muốn","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1030","sutta":"mn25","seg":"11.27","type":"punctuation","wrong":"suy nghĩ như sau: ” …","right":"suy nghĩ như sau: “ …","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1031","sutta":"mn25","seg":"11.27","type":"omission","wrong":"bị làm theo Ác ma muốn","right":"bị làm theo ý Ác ma muốn","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1032","sutta":"mn25","seg":"11.27","type":"omission","wrong":"bị làm theo Ác ma muốn","right":"bị làm theo ý Ác ma muốn","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1033","sutta":"mn25","seg":"12.2","type":"punctuation","wrong":"ly ác bất thiện pháp chứng và trú","right":"ly ác bất thiện pháp, chứng và trú","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1034","sutta":"mn25","seg":"14.1","type":"punctuation","wrong":"Thiền thứ tư không khổ","right":"Thiền thứ tư, không khổ","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1035","sutta":"mn25","seg":"20.2","type":"typo","wrong":"làm Ác mà mù mắt","right":"làm Ác ma mù mắt","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1036","sutta":"mn26","seg":"3.11","type":"typo","wrong":"tinh thất của Bà-la-môn Rammaka","right":"tịnh thất của Bà-la-môn Rammaka","nth":1,"pali":"assamo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1037","sutta":"mn26","seg":"3.11","type":"typo","wrong":"tinh thất của Bà-la-môn Rammaka","right":"tịnh thất của Bà-la-môn Rammaka","nth":2,"pali":"assamo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1038","sutta":"mn26","seg":"6.1","type":"omission","wrong":"những chấp thủ ấy bị sanh","right":"những chấp thủ ấy là bị sanh","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1039","sutta":"mn26","seg":"8.1","type":"typo","wrong":"đầy tớ nữ là bi bệnh","right":"đầy tớ nữ là bị bệnh","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1040","sutta":"mn26","seg":"8.1","type":"punctuation","wrong":"nắm giữ tham đắm","right":"nắm giữ, tham đắm","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1041","sutta":"mn26","seg":"9.1","type":"typo","wrong":"vợ con là bi chết","right":"vợ con là bị chết","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1042","sutta":"mn26","seg":"10.1","type":"punctuation","wrong":"dê và cừu là bị sầu, gà","right":"dê và cừu là bị sầu; gà","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1043","sutta":"mn26","seg":"11.1","type":"typo","wrong":"dê và cừu la bị","right":"dê và cừu là bị","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1044","sutta":"mn26","seg":"13.1","type":"punctuation","wrong":"tự mình bị sầu” …","right":"tự mình bị sầu …","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1045","sutta":"mn26","seg":"13.1","type":"typo","wrong":"tự mình bi ô nhiễm","right":"tự mình bị ô nhiễm","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1046","sutta":"mn26","seg":"13.1","type":"typo","wrong":"tự mình bi ô nhiễm","right":"tự mình bị ô nhiễm","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1047","sutta":"mn26","seg":"13.1","type":"omission","wrong":"nguy hại của cái bị nhiễm","right":"nguy hại của cái bị ô nhiễm","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1048","sutta":"mn26","seg":"13.1","type":"punctuation","wrong":"hãy tìm cầu cái không ô nhiễm, vô thượng an ổn khỏi các khổ ách, Niết-bàn.","right":"hãy tìm cầu cái không ô nhiễm, vô thượng an ổn khỏi các khổ ách, Niết-bàn”.","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1049","sutta":"mn26","seg":"15.21","type":"punctuation","wrong":"chúng tôi, Thật khéo","right":"chúng tôi! Thật khéo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1050","sutta":"mn26","seg":"15.33","type":"punctuation","wrong":"Như vậy này các Tỷ-kheo","right":"Như vậy, này các Tỷ-kheo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1051","sutta":"mn26","seg":"16.1","type":"punctuation","wrong":"trong pháp luật này. Được nói vậy","right":"trong pháp luật này”. Được nói vậy","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1052","sutta":"mn26","seg":"16.8","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1053","sutta":"mn26","seg":"16.8","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1054","sutta":"mn26","seg":"16.8","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1055","sutta":"mn26","seg":"16.8","type":"punctuation","wrong":"Này các Tỷ-kheo được nghe nói","right":"Này các Tỷ-kheo, được nghe nói","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1056","sutta":"mn26","seg":"16.14","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1057","sutta":"mn26","seg":"16.14","type":"punctuation","wrong":"mới có lòng tin. Ta cũng","right":"mới có lòng tin, Ta cũng","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1058","sutta":"mn26","seg":"16.14","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1059","sutta":"mn26","seg":"16.14","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1060","sutta":"mn26","seg":"16.14","type":"name","wrong":"Rama","right":"Rāma","nth":4,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1061","sutta":"mn26","seg":"16.14","type":"name","wrong":"Rama","right":"Rāma","nth":5,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1062","sutta":"mn26","seg":"16.14","type":"typo","wrong":"Vậy ta hãy cố gắng","right":"Vậy Ta hãy cố gắng","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1063","sutta":"mn26","seg":"16.14","type":"name","wrong":"Rama","right":"Rāma","nth":6,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1064","sutta":"mn26","seg":"16.21","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1065","sutta":"mn26","seg":"16.21","type":"punctuation","wrong":"“ Vâng Hiền giả","right":"“ Vâng, Hiền giả","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1066","sutta":"mn26","seg":"16.21","type":"punctuation","wrong":"đến mức độ như vậy.” Thật lợi ích","right":"đến mức độ như vậy.” “Thật lợi ích","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1067","sutta":"mn26","seg":"16.21","type":"punctuation","wrong":"Pháp mà tôi, tự tri tự chứng","right":"Pháp mà tôi tự tri, tự chứng","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1068","sutta":"mn26","seg":"16.21","type":"typo","wrong":"như thế nào, Tôi là","right":"như thế nào, tôi là","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1069","sutta":"mn26","seg":"16.33","type":"punctuation","wrong":"-là","right":" là","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1070","sutta":"mn26","seg":"20.1","type":"punctuation","wrong":"tâm tư của Ta; với tâm tư","right":"tâm tư của Ta, với tâm tư","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1071","sutta":"mn26","seg":"20.1","type":"typo","wrong":"thế giới sẽ bi hoại vong","right":"thế giới sẽ bị hoại vong","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1072","sutta":"mn26","seg":"20.1","type":"typo","wrong":"sẽ bi nguy hại","right":"sẽ bị nguy hại","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1073","sutta":"mn26","seg":"20.1","type":"typo","wrong":"Phạm thiện Sahampati","right":"Phạm thiên Sahampati","nth":1,"pali":"brahmā sahampati","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1074","sutta":"mn26","seg":"20.10","type":"typo","wrong":"Hãy mỡ tung","right":"Hãy mở tung","nth":1,"pali":"apāpuretaṁ","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1075","sutta":"mn26","seg":"22.1","type":"punctuation","wrong":"cho Āḷāra Kālāma: Nếu","right":"cho Āḷāra Kālāma. Nếu","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1076","sutta":"mn26","seg":"23.1","type":"punctuation","wrong":"-là","right":" là","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1077","sutta":"mn26","seg":"23.1","type":"typo","wrong":"bậc tri thức","right":"bậc trí thức","nth":1,"pali":"paṇḍito","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1078","sutta":"mn26","seg":"23.1","type":"punctuation","wrong":"Bạch Thế Tôn Udaka","right":"Bạch Thế Tôn, Udaka","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1079","sutta":"mn26","seg":"24.1","type":"typo","wrong":"Vậy ta hãy thuyết pháp","right":"Vậy Ta hãy thuyết pháp","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1080","sutta":"mn26","seg":"25.18","type":"punctuation","wrong":"chuyển bánh xe Pháp. Ta đến","right":"chuyển bánh xe Pháp, Ta đến","nth":1,"pali":"dhammacakkaṁ pavattetuṁ, gacchāmi","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1081","sutta":"mn26","seg":"27.1","type":"typo","wrong":"Này các Tỷ-kheo khi ta nghe","right":"Này các Tỷ-kheo, khi Ta nghe","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1082","sutta":"mn26","seg":"27.2","type":"punctuation","wrong":"các Thiện nam tử, xuất gia từ bỏ","right":"các Thiện nam tử xuất gia, từ bỏ","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1083","sutta":"mn26","seg":"27.6","type":"omission","wrong":"nhóm năm Tỷ-kheo nói Ta:","right":"nhóm năm Tỷ-kheo nói với Ta:","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1084","sutta":"mn26","seg":"27.7","type":"punctuation","wrong":"tri kiến, thù thắng","right":"tri kiến thù thắng","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1085","sutta":"mn26","seg":"28.4","type":"typo","wrong":"tự tri, tư chứng","right":"tự tri, tự chứng","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1086","sutta":"mn26","seg":"30.2","type":"typo","wrong":"không bị dao động, đây thức gì được hiện khởi như vậy đều quy là đời sống cuối cùng","right":"không bị dao động. Đây là đời sống cuối cùng","nth":1,"pali":"ayamantimā jāti","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1087","sutta":"mn26","seg":"32.1","type":"punctuation","wrong":"bị thợ săn sử dụng như ý muốn. Khi","right":"bị thợ săn sử dụng như ý muốn”. Khi","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1088","sutta":"mn26","seg":"34.1","type":"punctuation","wrong":"ly ác bất thiện pháp chứng và trú","right":"ly ác bất thiện pháp, chứng và trú","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1089","sutta":"mn26","seg":"34.1","type":"typo","wrong":"đã làm Ác Ma mù mắt","right":"đã làm Ác ma mù mắt","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1090","sutta":"mn26","seg":"38.1","type":"typo","wrong":"vượt lên mọi sắc tướng","right":"vượt lên mọi sắc tưởng","nth":1,"pali":"rūpasaññānaṁ","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1091","sutta":"mn27","seg":"1.2","type":"punctuation","wrong":"Sāvatthi (Xá-vệ) tại","right":"Sāvatthi (Xá-vệ), tại","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1092","sutta":"mn27","seg":"4.2","type":"punctuation","wrong":"“‘Chúng ta","right":"“Chúng ta","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1093","sutta":"mn27","seg":"4.2","type":"omission","wrong":"Khi chúng ta hỏi như vậy","right":"Khi bị chúng ta hỏi như vậy","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1094","sutta":"mn27","seg":"4.9","type":"typo","wrong":"với pháp thoại, khích lệ","right":"với Pháp thoại khích lệ","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1095","sutta":"mn27","seg":"4.9","type":"typo","wrong":"của Sa-môn Gotama, Tôi đi","right":"của Sa-môn Gotama, tôi đi","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1096","sutta":"mn27","seg":"9.1","type":"typo","wrong":"Du Sĩ Pilotika","right":"Du sĩ Pilotika","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1097","sutta":"mn27","seg":"10.1","type":"typo","wrong":"chắc chắn to lớn vì sao vậy?","right":"chắc chắn to lớn”. Vì sao vậy?","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1098","sutta":"mn27","seg":"13.4","type":"typo","wrong":"thuận tại","right":"thuận tai","nth":1,"pali":"kaṇṇasukhā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1099","sutta":"mn27","seg":"13.13","type":"punctuation","wrong":"múa, hát nhạc","right":"múa, hát, nhạc","nth":1,"pali":"naccagītavādita","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1100","sutta":"mn27","seg":"13.13","type":"punctuation","wrong":"vòng hoa hương liệu","right":"vòng hoa, hương liệu","nth":1,"pali":"mālāgandha","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1101","sutta":"mn27","seg":"16.1","type":"punctuation","wrong":"đi, đứng, ngồi nằm","right":"đi, đứng, ngồi, nằm","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1102","sutta":"mn27","seg":"24.1","type":"typo","wrong":"biết rõ ràng, chúng sanh","right":"biết rõ rằng chúng sanh","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1103","sutta":"mn27","seg":"24.1","type":"typo","wrong":"tạo các nghiệp theo tà kiến. Những người này","right":"tạo các nghiệp theo tà kiến, những người này","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1104","sutta":"mn28","seg":"8.1","type":"typo","wrong":"không phải không do nhân duyên, do nhân duyên gì?","right":"không phải không do nhân duyên. Do nhân duyên gì?","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1105","sutta":"mn28","seg":"9.1","type":"punctuation","wrong":"lời dạy chư Phật cần phải được thực hành.","right":"lời dạy chư Phật cần phải được thực hành”.","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1106","sutta":"mn28","seg":"11.1","type":"punctuation","wrong":"Chư Hiền thế nào là","right":"Chư Hiền, thế nào là","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1107","sutta":"mn28","seg":"12.1","type":"omission","wrong":"nước biển đại dương cao đến","right":"nước biển đại dương dâng cao đến","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1108","sutta":"mn28","seg":"14.1","type":"typo","wrong":"xả tương ứng với thiện","right":"xả tương ưng với thiện","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1109","sutta":"mn28","seg":"18-20.1","type":"typo","wrong":"xả tương ứng với thiện","right":"xả tương ưng với thiện","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1110","sutta":"mn28","seg":"23.1","type":"omission","wrong":"nơi tôi này thuộc tai","right":"nơi tôi, thọ này thuộc tai","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1111","sutta":"mn28","seg":"24.1","type":"punctuation","wrong":"gươm có thể xúc chạm”. Thế Tôn","right":"gươm có thể xúc chạm. Thế Tôn","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1112","sutta":"mn28","seg":"26.1","type":"typo","wrong":"Cũng vậy, Chư Hiền","right":"Cũng vậy, chư Hiền","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1113","sutta":"mn28","seg":"27.1","type":"typo","wrong":"có sự quy tục","right":"có sự quy tụ","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1114","sutta":"mn28","seg":"28.10","type":"typo","wrong":"mức độ này, Chư Hiền","right":"mức độ này, chư Hiền","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1115","sutta":"mn28","seg":"29-30.1","type":"typo","wrong":"mức độ này, Chư Hiền","right":"mức độ này, chư Hiền","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1116","sutta":"mn28","seg":"29-30.1","type":"typo","wrong":"mức độ này, Chư Hiền","right":"mức độ này, chư Hiền","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1117","sutta":"mn28","seg":"38.1","type":"typo","wrong":"mức độ này, Chư Hiền","right":"mức độ này, chư Hiền","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1118","sutta":"mn28","seg":"38.1","type":"typo","wrong":"mức độ này, Chư Hiền","right":"mức độ này, chư Hiền","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1119","sutta":"mn29","seg":"2.14","type":"punctuation","wrong":"danh vọng như vậy, Còn","right":"danh vọng như vậy. Còn","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1120","sutta":"mn29","seg":"2.14","type":"typo","wrong":"của phạm hạnh, vì do vậy","right":"của phạm hạnh, và do vậy","nth":1,"pali":"tena ca","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1121","sutta":"mn29","seg":"3.4","type":"typo","wrong":"có vị thiện nam tử","right":"có vị Thiện nam tử","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1122","sutta":"mn29","seg":"3.4","type":"punctuation","wrong":"Do thành tựu, giới đức này","right":"Do thành tựu giới đức này","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1123","sutta":"mn29","seg":"4.15","type":"punctuation","wrong":"bi, khổ ưu, não","right":"bi, khổ, ưu, não","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1124","sutta":"mn29","seg":"4.30","type":"omission","wrong":"trước một cây lớn có lõi cây","right":"trước một cây lớn, đứng thẳng, có lõi cây","nth":1,"pali":"tiṭṭhato","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1125","sutta":"mn29","seg":"5.14","type":"typo","wrong":"thành tựu tri kiến, vị ấy vì","right":"thành tựu tri kiến. Vị ấy vì","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1126","sutta":"mn29","seg":"5.14","type":"punctuation","wrong":"khen mình, chê người. “Ta sống","right":"khen mình, chê người: “Ta sống","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1127","sutta":"mn29","seg":"5.14","type":"punctuation","wrong":"Do sống phóng dật vị ấy","right":"Do sống phóng dật, vị ấy","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1128","sutta":"mn29","seg":"5.14","type":"omission","wrong":"có lõi cây, người bỏ qua","right":"có lõi cây, người ấy bỏ qua","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1129","sutta":"mn29","seg":"5.21","type":"punctuation","wrong":"có thể thành tựu. Cũng vậy","right":"có thể thành tựu”. Cũng vậy","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1130","sutta":"mn29","seg":"5.21","type":"punctuation","wrong":"dừng lại (ở đây)”.","right":"dừng lại (ở đây).","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1131","sutta":"mn29","seg":"6.13","type":"typo","wrong":"thành tựu Thiền định, vị ấy do","right":"thành tựu Thiền định. Vị ấy do","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1132","sutta":"mn29","seg":"6.36","type":"typo","wrong":"Do sống không phóng dật. Vị ấy","right":"Do sống không phóng dật, vị ấy","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1133","sutta":"mn29","seg":"6.36","type":"punctuation","wrong":"Vị ấy, không do","right":"Vị ấy không do","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1134","sutta":"mn29","seg":"6.36","type":"omission","wrong":"lợi ích, lợi dưỡng, danh vọng","right":"lợi ích, lợi dưỡng, tôn kính, danh vọng","nth":1,"pali":"lābhasakkārasiloka","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1135","sutta":"mn30","seg":"2.3","type":"typo","wrong":"khi Tổ giáo phái","right":"khai Tổ giáo phái","nth":1,"pali":"titthakarā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1136","sutta":"mn30","seg":"3.1","type":"omission","wrong":"có lõi cây, người bỏ qua","right":"có lõi cây, người ấy bỏ qua","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1137","sutta":"mn30","seg":"3.1","type":"punctuation","wrong":"đứng thẳng có lõi cây","right":"đứng thẳng, có lõi cây","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1138","sutta":"mn30","seg":"3.1","type":"punctuation","wrong":"chặt cành lá lấy chúng","right":"chặt cành lá, lấy chúng","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1139","sutta":"mn30","seg":"5.1","type":"punctuation","wrong":"cây lớn đứng thẳng","right":"cây lớn, đứng thẳng","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1140","sutta":"mn30","seg":"6.2","type":"punctuation","wrong":"cây lớn đứng thẳng","right":"cây lớn, đứng thẳng","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1141","sutta":"mn30","seg":"8.1","type":"punctuation","wrong":"bởi đau khổ, Rất có thể","right":"bởi đau khổ. Rất có thể","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1142","sutta":"mn30","seg":"9.1","type":"typo","wrong":"bi chi phối","right":"bị chi phối","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1143","sutta":"mn30","seg":"11.1","type":"punctuation","wrong":"sầu bi, khổ","right":"sầu, bi, khổ","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1144","sutta":"mn30","seg":"11.1","type":"punctuation","wrong":"Vị ấy, không vì","right":"Vị ấy không vì","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1145","sutta":"mn30","seg":"12.1","type":"punctuation","wrong":"Vị ấy, không vì","right":"Vị ấy không vì","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1146","sutta":"mn30","seg":"12.1","type":"punctuation","wrong":"Vị ấy, không vì","right":"Vị ấy không vì","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1147","sutta":"mn30","seg":"12.1","type":"omission","wrong":"Do thành tựu giới này","right":"Do thành tựu giới đức này","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1148","sutta":"mn30","seg":"12.10","type":"punctuation","wrong":"hoan hỷ tự mãn. Vị ấy, do","right":"hoan hỷ, tự mãn. Vị ấy, do","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1149","sutta":"mn30","seg":"12.10","type":"punctuation","wrong":"khác sống không thấy","right":"khác sống, không thấy","nth":1,"basis":"typo","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1150","sutta":"mn30","seg":"12.16","type":"omission","wrong":"người này giống ví dụ ấy","right":"người này giống như ví dụ ấy","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1151","sutta":"mn30","seg":"12.17","type":"typo","wrong":"Do vị ấy xuất gia như vậy","right":"Rồi vị ấy xuất gia như vậy","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1152","sutta":"mn30","seg":"12.17","type":"omission","wrong":"và tinh tấn, chứng được","right":"và cố gắng tinh tấn để chứng được","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1153","sutta":"mn30","seg":"17.1","type":"omission","wrong":"diệt trừ mọi chướng ngại tưởng, Tỷ-kheo","right":"diệt trừ mọi chướng ngại tưởng, [không tác ý đối với dị tưởng,] Tỷ-kheo","nth":1,"pali":"nānattasaññānaṁ amanasikārā","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1154","sutta":"mn30","seg":"20.1","type":"omission","wrong":"Tỷ-kheo vượt mọi Vô sở hữu","right":"Tỷ-kheo vượt lên mọi Vô sở hữu","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1155","sutta":"mn30","seg":"20.1","type":"typo","wrong":"Phi tưởng Phi phi tưởng xứ","right":"Phi tưởng phi phi tưởng xứ","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1156","sutta":"mn33","seg":"12.1","type":"punctuation","wrong":"Như vậy này các Tỷ-kheo","right":"Như vậy, này các Tỷ-kheo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1157","sutta":"mn36","seg":"15.8","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1158","sutta":"mn36","seg":"15.8","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1159","sutta":"mn36","seg":"15.8","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1160","sutta":"mn36","seg":"15.14","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1161","sutta":"mn36","seg":"15.14","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1162","sutta":"mn36","seg":"15.14","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1163","sutta":"mn36","seg":"15.14","type":"name","wrong":"Rama","right":"Rāma","nth":4,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1164","sutta":"mn36","seg":"15.14","type":"name","wrong":"Rama","right":"Rāma","nth":5,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1165","sutta":"mn36","seg":"15.14","type":"name","wrong":"Rama","right":"Rāma","nth":6,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1166","sutta":"mn36","seg":"15.21","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1167","sutta":"mn45","seg":"7.9","type":"punctuation","wrong":"Như vậy này các Tỷ-kheo","right":"Như vậy, này các Tỷ-kheo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1168","sutta":"mn46","seg":"16.13","type":"punctuation","wrong":"Như vậy này các Tỷ-kheo","right":"Như vậy, này các Tỷ-kheo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1169","sutta":"mn73","seg":"13.1","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1170","sutta":"mn73","seg":"13.1","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":2,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1171","sutta":"mn85","seg":"12.34","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1172","sutta":"mn85","seg":"12.34","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1173","sutta":"mn85","seg":"12.34","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1174","sutta":"mn85","seg":"13.4","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1175","sutta":"mn85","seg":"13.4","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1176","sutta":"mn85","seg":"13.4","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1177","sutta":"mn85","seg":"13.4","type":"name","wrong":"Rama","right":"Rāma","nth":4,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1178","sutta":"mn85","seg":"13.4","type":"name","wrong":"Rama","right":"Rāma","nth":5,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1179","sutta":"mn85","seg":"13.4","type":"name","wrong":"Rama","right":"Rāma","nth":6,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1180","sutta":"mn85","seg":"13.11","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1181","sutta":"mn100","seg":"11.8","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1182","sutta":"mn100","seg":"11.8","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1183","sutta":"mn100","seg":"11.8","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1184","sutta":"mn100","seg":"11.14","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1185","sutta":"mn100","seg":"11.14","type":"name","wrong":"Rama","right":"Rāma","nth":2,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1186","sutta":"mn100","seg":"11.14","type":"name","wrong":"Rama","right":"Rāma","nth":3,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1187","sutta":"mn100","seg":"11.14","type":"name","wrong":"Rama","right":"Rāma","nth":4,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1188","sutta":"mn100","seg":"11.14","type":"name","wrong":"Rama","right":"Rāma","nth":5,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1189","sutta":"mn100","seg":"11.14","type":"name","wrong":"Rama","right":"Rāma","nth":6,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1190","sutta":"mn100","seg":"11.21","type":"name","wrong":"Rama","right":"Rāma","nth":1,"pali":"rāmo","basis":"pali","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1191","sutta":"mn110","seg":"9.1","type":"punctuation","wrong":"Như vậy này các Tỷ-kheo","right":"Như vậy, này các Tỷ-kheo","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1192","sutta":"mn146","seg":"14.1","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1193","sutta":"mn146","seg":"14.3","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1194","sutta":"mn146","seg":"26.11","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
+{"id":"mn-1195","sutta":"mn146","seg":"26.13","type":"consistency","wrong":"các Tỷ-kheo ni","right":"các Tỷ-kheo-ni","nth":1,"basis":"uniform","lot":3,"approved_date":"2027-01-02"}
