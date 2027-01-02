@@ -32,7 +32,7 @@
   // Nút thoát nằm TRONG đầu trang (không nổi đè lên thẻ trả lời, Sư gửi ảnh máy thật 13/12/2026); đầu trang ẩn khi cuộn xuống,
   // vuốt xuống một chút là hiện lại, nút Quay lại của máy cũng thoát được.
   function exitButton() {
-    var t = T[(root.getAttribute("data-ui") || root.lang) === "en" ? "en" : "vi"];
+    var t = T[uiLang()];
     var b = document.createElement("button"), NS = "http://www.w3.org/2000/svg", ico = document.createElementNS(NS, "svg"), ph = document.createElementNS(NS, "path");
     b.type = "button"; b.className = "xthoat"; b.title = t.out; b.setAttribute("aria-label", t.out); b.onclick = leave;
     ico.setAttribute("viewBox", "0 0 24 24"); ico.setAttribute("aria-hidden", "true");
@@ -66,14 +66,18 @@
   var off = false, box = null;
   // Thanh nổi che cuối trang: chừa lề dưới đúng bằng chiều cao thanh để cuộn qua được (ẩn thì bỏ).
   function fit() { var h = box ? box.offsetHeight : 0; document.body.style.paddingBottom = h ? h + 20 + "px" : ""; }
+  // Trang kinh giữ lang="vi" cả khi đọc bản Anh nên xét data-ui trước
+  function uiLang() { return (root.getAttribute("data-ui") || root.lang) === "en" ? "en" : "vi"; }
+  // Đổi ngôn ngữ thì dựng lại thanh nhắc
+  document.addEventListener("dw-ui", function () { if (box) { box.remove(); box = null; look(); } });
   function make() {
-    var t = T[document.documentElement.lang === "en" ? "en" : "vi"];
+    var t = T[uiLang()];
     function el(tag, txt) { var x = document.createElement(tag); if (txt) x.textContent = txt; return x; }
     box = el("div"); box.className = "xoay";
     var info = el("button", "i"), close = el("button", "×"), tip = el("p", t.i);
     info.type = close.type = "button"; info.className = "xoay-i"; info.setAttribute("aria-label", t.i); info.setAttribute("aria-expanded", "false");
     close.title = t.off; close.setAttribute("aria-label", t.off); tip.hidden = true;
-    (window.infoTips = window.infoTips || []).push([".xoay-i", function () { return t.i; }]);   // hộp nổi: assets/info-tip.js
+    (window.infoTips = window.infoTips || []).push([".xoay-i", function () { return T[uiLang()].i; }]);   // hộp nổi: assets/info-tip.js
     close.onclick = function () { off = true; box.classList.remove("hien"); fit(); };
     var NS = "http://www.w3.org/2000/svg", ico = document.createElementNS(NS, "svg"), ph = document.createElementNS(NS, "path");
     ico.setAttribute("viewBox", "0 0 24 24"); ico.setAttribute("aria-hidden", "true");

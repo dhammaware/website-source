@@ -458,7 +458,7 @@
   // 3. (Đã bỏ ở PR-4, 16/12/2026) Thẻ năm bộ và liên kết Hướng dẫn dựng bằng JavaScript ở các trang mục lục: mục lục nay là HTML tĩnh gọn (index_sets.py).
 })();
 /* Xoay ngang điện thoại (05/12/2026): nạp sau khi ba cột đã dựng, không phải dựng lại trang kinh. */
-(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20261223d"; document.body.appendChild(s); })();
+(function () { if (!document.querySelector("main .cols")) return; var s = document.createElement("script"); s.src = "/assets/dpt-xoay.js?v=20270102a"; document.body.appendChild(s); })();
 
 /* Lời dẫn đầu trang đọc (Sư duyệt mẫu 07/12/2026): biểu tượng (i) do info-tip.js lo;
    trình duyệt nhớ người đọc có thu gọn lời dẫn hay không (localStorage dpt-intro). */
@@ -571,8 +571,46 @@
     if (sd) sd.setAttribute("aria-label", ui === "en" ? "Sutta Piṭaka contents" : "Mục lục Kinh tạng");
     if (tr) tr.setAttribute("aria-label", ui === "en" ? "Sutta Piṭaka tree" : "Cây Kinh tạng");
   }
+  // Nhãn rê chuột (title, aria-label) cố định trong HTML hay do mã khác dựng: bản Việt giữ nguyên, bản Anh đổi theo bảng này (02/01/2027)
+  var LABEL_EN = { "Trang chủ": "Home", "DhammaPāṭha · Mục lục": "DhammaPāṭha · Contents", "Mục lục / Contents": "Contents",
+    "Giải thích / Help": "Help", "Giải thích": "Help", "Cách hiện / View": "View", "Tìm kiếm": "Search", "Tìm kiếm ( / )": "Search ( / )",
+    "Từng bước: đăng ký, làm quen, rà một hàng": "Step by step: sign up, get started, review one row" };
+  var uiNow = "vi";
+  function label(el) {
+    ["title", "aria-label"].forEach(function (a) {
+      var v = el.getAttribute(a);
+      if (uiNow === "en" && v && Object.prototype.hasOwnProperty.call(LABEL_EN, v)) {
+        (el.__viLabel = el.__viLabel || {})[a] = v; el.setAttribute(a, LABEL_EN[v]);
+      } else if (uiNow === "vi" && el.__viLabel && el.__viLabel[a] !== undefined) {
+        if (v === LABEL_EN[el.__viLabel[a]]) el.setAttribute(a, el.__viLabel[a]);
+        delete el.__viLabel[a];
+      }
+    });
+  }
+  function labels(node) {
+    if (node.nodeType !== 1) return;
+    label(node);
+    node.querySelectorAll("[title], [aria-label]").forEach(label);
+  }
+  new MutationObserver(function (list) {
+    if (uiNow !== "en") return;
+    list.forEach(function (m) {
+      if (m.type === "attributes") label(m.target); else [].forEach.call(m.addedNodes, labels);
+    });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["title", "aria-label"] });
+  // Tên thẻ trình duyệt của trang mục lục và trang báo cáo; tên bài kinh giữ nguyên
+  var viTitle = document.title;
+  function tabTitle(ui) {
+    if (root.hasAttribute("data-zh")) return;   // đang hiện tiếng Hoa: dpt-zh.js giữ tên thẻ
+    var m = viTitle.match(/^.+? · (.+? Nikāya) · Mục lục · DhammaPāṭha$/), en = viTitle;
+    if (m) en = m[1] + " · Contents · DhammaPāṭha";
+    else if (viTitle === "DhammaPāṭha · Kinh Nikāya Pāli và Việt") en = "DhammaPāṭha · Nikāya suttas in Pāli and Vietnamese";
+    else if (viTitle === "Báo cáo sửa lỗi bản kinh · DhammaPāṭha") en = "Text correction report · DhammaPāṭha";
+    document.title = ui === "en" ? en : viTitle;
+  }
   function setUi(ui) {
     root.setAttribute("data-ui", ui);
+    uiNow = ui; labels(document.body); tabTitle(ui);
     staticEn(ui);
     document.querySelectorAll("nav.crumb a, nav.crumb > span:not([aria-hidden])").forEach(function (a) {
       if (!a.hasAttribute("data-vi")) a.setAttribute("data-vi", a.textContent);
