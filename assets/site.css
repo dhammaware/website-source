@@ -459,6 +459,9 @@ nav.main{margin-right:auto}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .hsearch{justify-content:center;margin:0 0 6px}
 .hsearch .btn{gap:8px}
+/* Tránh rớt lẻ một chữ ở dòng cuối */
+.tc .tkt{text-wrap:balance}
+#s-cal>p{text-wrap:pretty}
 /* Thẻ Lịch (02/01/2027): ngang hàng DhammaPāṭha, DhammaSadda */
 .tc h2.calh{display:flex;align-items:center;gap:8px;font:600 1.3rem/26px "Source Serif 4",Georgia,serif;color:#4B1E3F}
 .tc h2.calh svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
