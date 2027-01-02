@@ -26,15 +26,18 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <script src="/assets/calendar/calendar.js?v=20270101x"></script>
 <link rel="stylesheet" href="/assets/site.css?v=20261231b">
-<link rel="stylesheet" href="/assets/calendar/calendar.css?v=20270101u">
+<link rel="stylesheet" href="/assets/calendar/calendar.css?v=20270102a">
 </head>
 <body>
 <main class="cal-page">
   <div class="cal-top">
+    <div class="cal-lead">
+    <a class="cal-home" href="/?lang=en" aria-label="Home" title="Home"><img src="/favicon.svg?v=2" width="20" height="20" alt=""></a>
     <h1 class="cal-brand">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10.5A7.5 7.5 0 0 1 11 3z"/><circle cx="18" cy="6" r="3"/></svg>
       <span>Dhamma<b>Calendar</b></span>
     </h1>
+    </div>
     <div id="cal-pick"></div>
     <div class="cal-tools">
       <button type="button" id="cal-print" hidden></button>
@@ -67,7 +70,7 @@
 <p>○ Full moon · ● New moon</p>
 <p><a href="/calendar/" lang="vi">Lịch</a> · <a href="/zh-hant/calendar/" lang="zh-Hant">曆法</a> · <a href="/zh-hans/calendar/" lang="zh-Hans">历法</a></p>
   </div></noscript>
-  <p class="cal-foot"><a href="/">DhammaWare</a> · Theravāda Uposatha &amp; rains calendar · Choices are kept on this device</p>
+  <p class="cal-foot"><a href="/?lang=en">DhammaWare</a> · Theravāda Uposatha &amp; rains calendar · Choices are kept on this device</p>
 </main>
 <dialog class="cal-dialog" id="cal-dialog"></dialog>
 <script src="/assets/calendar/vassa.js?v=20270101a" defer></script>
