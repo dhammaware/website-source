@@ -26,6 +26,7 @@ const MI = {
   home: SVGI('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
   dpt: SVGI('<path d="M3 6.2c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v11.6c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z"/><path d="M12 6.8v11.6"/>'),
   sadda: SVGI('<circle cx="9.5" cy="15" r="4.5"/><path d="M14 8v11.5"/><path d="M14 8c1.5-3.5 5.5-3.8 6.5-.8"/>'),
+  calendar: SVGI('<path d="M11 3a9 9 0 1 0 10 10.5A7.5 7.5 0 0 1 11 3z"/><circle cx="18" cy="6" r="3"/>'),
   dict: SVGI('<path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12a2.8 2.8 0 0 0-2.8-2.8H2.5z"/><path d="M21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12a2.8 2.8 0 0 1 2.8-2.8h6.7z"/>'),
   lookup: SVGI('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
   about: SVGI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/>'),
@@ -70,7 +71,7 @@ const T = {
 vi:{
   skipT:"Bỏ qua tới nội dung",
   skinT:"Giao diện", skinInfo:"Chọn màu nền cho trang. Tự động theo máy; OLED là nền đen thuần, hợp màn hình OLED; Chạng vạng là nền chàm dịu. Lựa chọn chỉ lưu trong trình duyệt này.", skinInfoL:"Giải thích các giao diện", skins:{auto:"Tự động (theo máy)", light:"Sáng", dark:"Tối", oled:"OLED", dusk:"Chạng vạng", mangosteen:"Măng cụt", classic:"Cổ kính"},
-  nav:{home:"Trang chủ", apps:"Ứng dụng", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Bản quyền"},
+  nav:{home:"Trang chủ", apps:"Ứng dụng", calendar:"Lịch", download:"Tải về", about:"Giới thiệu", faq:"Hỏi đáp", privacy:"Bảo mật & Bản quyền"},
   contribLogin:"Người góp sức đăng nhập", navSearch:"Tìm kiếm", dptJoin:"Tham gia", dptJoinGo:"Vào việc", dptJoinTest:"Làm quen", dptJoinTip:"Đăng nhập rồi rà soát ngay trên trang kinh, không cần mật khẩu.", dptJoinTipGo:"Vào thẳng việc rà soát.", dptJoinTipTest:"Đã đăng nhập, mời vào rà soát ngay trên trang kinh.",
   pt:{
     lead:"Công cụ học tiếng Pāli và tra cứu kinh điển.",
@@ -512,7 +513,7 @@ vi:{
 en:{
   skipT:"Skip to content",
   skinT:"Appearance", skinInfo:"Choose the page colours. Auto follows your device; OLED is pure black, suited to OLED screens; Dusk is a soft indigo. The choice is kept only in your browser.", skinInfoL:"About these appearances", skins:{auto:"Auto (match device)", light:"Light", dark:"Dark", oled:"OLED", dusk:"Dusk", mangosteen:"Mangosteen", classic:"Classic"},
-  nav:{home:"Home", apps:"Apps", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Copyright"},
+  nav:{home:"Home", apps:"Apps", calendar:"Calendar", download:"Download", about:"About", faq:"FAQ", privacy:"Privacy & Copyright"},
   contribLogin:"Contributor sign in", navSearch:"Search", dptJoin:"Join", dptJoinGo:"Start reviewing", dptJoinTest:"Get started", dptJoinTip:"Sign in and review right on the reading page, no password needed.", dptJoinTipGo:"Go straight to the review work.", dptJoinTipTest:"You are signed in and can start reviewing right on the reading page.",
   pt:{
     lead:"Tools for studying Pāli and the Buddhist texts.",
@@ -1954,8 +1955,10 @@ const PAGE_OF = k => {
   return page && hasPages(lang) ? `/${lang}/${k}/` : page;
 };
 // Thanh menu chỉ giữ các mục nội dung chính (Sư dặn 09/12/2026); Hỏi đáp, Chính sách & Điều khoản, Đăng nhập cộng tác viên nằm ở chân trang.
-const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "download", "about"];
-const NAV_HREF = k => k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
+const NAV_KEYS = ["home", "tipitaka", "dpt", "sadda", "calendar", "download", "about"];
+// Trang Lịch có bản Việt, Anh và tiếng Hoa; tiếng khác mở bản Anh
+const CAL_HREF = () => lang === "vi" ? "/calendar/" : hasPages(lang) ? `/${lang}/calendar/` : "/en/calendar/";
+const NAV_HREF = k => k === "calendar" ? CAL_HREF() : k === "tipitaka" ? TK_HOME() : k === "dpt" ? "/dpt/" : k === "sadda" ? (lang !== "vi" ? "/en/sadda/" : "/sadda/") : PAGE_OF(k) || "#" + ROUTE_OF[k];
 // Mục Tipiṭaka mang logo của trang Tipiṭaka, bó lá bối (Sư giao 27/12/2026); điện thoại chỉ đủ chỗ cho dấu tròn
 const NAV_ICON = k => MI[k];
 const NAV_LABEL = k => k === "tipitaka" ? "Tipiṭaka" : k === "dpt" ? "DhammaPāṭha" : k === "sadda" ? "DhammaSadda" : t.nav[k];
