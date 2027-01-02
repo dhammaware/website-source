@@ -214,9 +214,20 @@
   "Report of corrections made to the texts": "經文修正報告",
   "approved correction": "已核准的修正",
   "Encoding errors": "編碼錯誤",
-  "One line for each pair of words, with the number of places and a link to the first one. Encoding errors are only counted, not listed.": "每一組字詞一行，附出現次數與第一處的連結。編碼錯誤只計總數，不逐一列出。"
+  "One line for each pair of words, with the number of places and a link to the first one. Encoding errors are only counted, not listed.": "每一組字詞一行，附出現次數與第一處的連結。編碼錯誤只計總數，不逐一列出。",
+  "Home": "首頁",
+  "Help": "說明",
+  "DhammaPāṭha · Contents": "DhammaPāṭha · 目錄",
+  "Search ( / )": "搜尋 ( / )",
+  "Step by step: sign up, get started, review one row": "逐步說明：註冊、熟悉、校閱一行",
+  "DhammaPāṭha · Nikāya suttas in Pāli and Vietnamese": "DhammaPāṭha · 巴利與越南文尼柯耶經典",
+  "Text correction report · DhammaPāṭha": "經文勘誤報告 · DhammaPāṭha"
  },
  "patterns": [
+  [
+   "^(.+ Nikāya) · Contents · DhammaPāṭha$",
+   "$1 · 目錄 · DhammaPāṭha"
+  ],
   [
    "^([\\d,]+) suttas?$",
    "$1 部經"
