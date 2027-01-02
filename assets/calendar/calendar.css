@@ -4,7 +4,12 @@
 .cal-page{box-sizing:border-box;max-width:980px;margin:0 auto;padding:10px 14px 16px;font:400 .92rem/1.45 Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .cal-page *,.cal-dialog *,.cal-tip *{box-sizing:border-box}
 .cal-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand pick tools";align-items:center;gap:8px;min-height:44px}
-.cal-brand{grid-area:brand;display:flex;align-items:center;gap:7px;margin:0;font:600 1.4rem/1.2 "Source Serif 4",serif;color:var(--head,var(--ink))}
+.cal-lead{grid-area:brand;display:flex;align-items:center;gap:10px;min-width:0}
+/* Điểm ghim về cổng chính: nút tròn có bánh xe Pháp, tên nút ở title và aria-label */
+.cal-page a.cal-home{display:inline-flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
+.cal-page a.cal-home:hover,.cal-page a.cal-home:focus-visible{border-color:var(--brand)}
+.cal-home img{display:block}
+.cal-brand{display:flex;align-items:center;gap:7px;margin:0;font:600 1.4rem/1.2 "Source Serif 4",serif;color:var(--head,var(--ink))}
 .cal-brand b{font-weight:600;color:#8C5A7C}
 .cal-brand svg{flex:none;fill:none;stroke:#8C5A7C;stroke-width:2;stroke-linejoin:round}
 .cal-brand svg circle{fill:#E2A93B;stroke:none}
@@ -126,9 +131,11 @@
 .cal-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem}
 .cal-table th,.cal-table td{padding:4px;border-bottom:1px solid var(--line);text-align:left}
 .cal-fallback{grid-column:1/-1;overflow-x:auto}
-@media (max-width:760px){
+@media (max-width:940px){
 .cal-top{grid-template-columns:1fr auto;grid-template-areas:"brand tools" "pick pick";row-gap:6px}
 #cal-pick{order:3}
+}
+@media (max-width:760px){
 #cal{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
 .cal-page section.cal-card{padding:10px}
 .cal-hero{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"moon be" "moon count" "sum sum";column-gap:10px;align-items:center}
@@ -162,6 +169,9 @@
 }
 @media (max-width:360px){.cal-top{row-gap:4px;min-height:0}.cal-tools button{width:32px;height:32px}.cal-page{padding:6px 8px 10px}.cal-brand{font-size:1.2rem}.cal-seg button{padding:3px 4px;font-size:.78rem}}
 @media (max-width:760px){.cal-grid.am{grid-auto-rows:minmax(37px,1fr)}.cal-grid.am .cal-day{gap:0}.cal-grid.am .cal-day b{height:20px}.cal-grid.am .cal-day.holy b,.cal-grid.am .cal-day.next b{width:23px;height:23px}.cal-am{font-size:.62rem}.cal-grid.am .cal-day .cal-moon{top:2px;right:1px;width:8px;height:8px}}
+/* Màn hình hẹp: bỏ hình trăng cạnh tên để bánh xe Pháp, tên và ba nút vừa một hàng */
+@media (max-width:420px){.cal-lead{gap:8px}.cal-brand{font-size:1.25rem}.cal-brand svg{display:none}}
+@media (max-width:360px){.cal-lead{gap:6px}.cal-brand{font-size:1.15rem}.cal-page a.cal-home{width:32px;height:32px}}
 /* Hộp In / Xuất lịch */
 .cal-dialog .cal-seg+.cal-seg{margin-top:6px}
 .cal-house{display:grid;gap:8px}
