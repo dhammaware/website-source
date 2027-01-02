@@ -13,7 +13,7 @@
     vi: {
       page_title: 'Việc cần làm · DhammaPāṭha',
       page_desc: 'Cùng rà soát chữ trong bản dịch kinh của Hòa thượng Thích Minh Châu. Đăng nhập một chạm rồi nhận từng việc nhỏ.',
-      guide: 'Cách tham gia rà soát, từng bước', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Việc cần làm', policy: 'Bảo mật & Bản quyền',
+      guide: 'Cách tham gia rà soát, từng bước', guide_tip: 'Từng bước: đăng ký, làm quen, rà một hàng', gy_note_lb: 'Góp ý', back: 'Mục lục', logout: 'Đăng xuất', signed_out: 'Đã đăng xuất khỏi máy này.', title: 'Việc cần làm', policy: 'Bảo mật & Bản quyền',
       entry_h: 'Tham gia hoặc đăng nhập', entry_p: 'Xin mời chọn một nút dưới đây. Không cần mật khẩu.',
       consent_a: 'Khi tiếp tục đăng nhập, quý vị đồng ý với', consent_link: 'Điều khoản & Chính sách', consent_name: 'Khi bấm Bắt đầu, quý vị đồng ý với', consent_name_b: 'và đồng ý tên trên hiện công khai.',
       entry_new: 'Với người mới, sau khi vào là làm quen ngay trên hàng kinh thật; không chấm điểm, và có người kiểm xem lại từng hàng.',
@@ -176,7 +176,7 @@
     en: {
       page_title: 'Your reviews · DhammaPāṭha',
       page_desc: 'Help review the words in the Vietnamese translation of the suttas by Venerable Thích Minh Châu. Sign in with one tap, then take small tasks one at a time.',
-      guide: 'Step-by-step guide (in Vietnamese)', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'Your reviews', policy: 'Privacy & Copyright',
+      guide: 'Step-by-step guide (in Vietnamese)', guide_tip: 'Step by step: sign up, get started, review one row', gy_note_lb: 'Your feedback', back: 'Contents', logout: 'Sign out', signed_out: 'Signed out on this device.', title: 'Your reviews', policy: 'Privacy & Copyright',
       entry_h: 'Join or sign in', entry_p: 'Please choose one of the buttons below. No password is needed.',
       consent_a: 'By continuing to sign in, you agree to the', consent_link: 'Terms & Privacy Policy', consent_name: 'When you press Start, you agree to the', consent_name_b: 'and to the name above being shown publicly.',
       entry_new: 'If you are new, you settle in on real sutta rows right after signing in; there is no score, and a reviewer looks over each row.',
@@ -367,6 +367,10 @@
     document.querySelectorAll('[data-t]').forEach((el) => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-ph]').forEach((el) => { const v = L()[el.dataset.ph]; if (typeof v === 'string') el.placeholder = v; });
     setText($('lang'), lang === 'vi' ? 'English' : 'Tiếng Việt');
+    // Nhãn rê chuột cố định trong HTML cũng theo ngôn ngữ
+    $('guide-link').title = L().guide_tip;
+    $('gy-note').setAttribute('aria-label', L().gy_note_lb);
+    document.querySelectorAll('.tnv-i[data-i]').forEach((b) => b.setAttribute('aria-label', L().info));
   }
   function say(text, bad) {
     const m = $('msg'); setText(m, text); m.hidden = !text; m.classList.toggle('bad', !!bad);
