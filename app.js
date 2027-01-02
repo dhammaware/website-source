@@ -76,9 +76,10 @@ vi:{
   pt:{
     lead:"Công cụ học tiếng Pāli và tra cứu kinh điển.",
     homeStat:"{n} bài kinh · bộ gõ cho Windows, macOS và Linux",
+    calT:"Lịch Bố-tát và An cư", calD:"Lịch Bố-tát theo bốn truyền thống, mùa An cư, Tự tứ, Kaṭhina; âm lịch Việt Nam tùy\u00a0chọn.", calGo:"Mở lịch",
     searchBtn:"Tìm trong kinh và mục từ, gõ không dấu cũng được", searchBtnS:"Tìm kinh, từ Pāli…",
     dptD:"Kinh Nikāya bản Việt của Hòa thượng Thích Minh Châu, đặt song song với bản Pāli.",
-    tkT:"Tàng kinh các Trưởng lão bộ", tkS:"Theravāda Pāli Tipiṭaka", tkD:"Nơi lưu giữ và đọc Tam tạng Pāli của truyền thống Theravāda Tích Lan, Miến Điện..., cùng bản dịch tiếng Việt.", tkGo:"Vào thư viện Tipiṭaka",
+    tkT:"Tàng kinh các Trưởng\u00a0lão\u00a0bộ", tkS:"Theravāda Pāli Tipiṭaka", tkD:"Nơi lưu giữ và đọc Tam tạng Pāli của truyền thống Theravāda Tích Lan, Miến Điện..., cùng bản dịch tiếng Việt.", tkGo:"Vào thư viện Tipiṭaka",
     readDpt:"Đọc kinh", dptGuideL:"Hướng dẫn", total:"Tổng cộng", suttas:"bài",
     nk:{dn:["Trường Bộ","Dīgha Nikāya"], mn:["Trung Bộ","Majjhima Nikāya"], sn:["Tương Ưng Bộ","Saṃyutta Nikāya"], an:["Tăng Chi Bộ","Aṅguttara Nikāya"], kn:["Tiểu Bộ","Khuddaka Nikāya"]},
     saddaD:"Mỗi ngày một từ Pāli.", wodToday:"Từ của ngày hôm nay là", wodLatest:"Từ mới nhất là", wodGo:"Xem nghĩa và câu kinh", saddaAll:"Tất cả mục từ",
@@ -517,6 +518,7 @@ en:{
   pt:{
     lead:"Tools for studying Pāli and the Buddhist texts.",
     homeStat:"{n} suttas · a keyboard for Windows, macOS and Linux",
+    calT:"Uposatha and rains calendar", calD:"Uposatha in four traditions, the rains retreat, Pavāraṇā and Kaṭhina; Vietnamese lunar dates\u00a0optional.", calGo:"Open the calendar",
     searchBtn:"Search suttas and entries, diacritics optional", searchBtnS:"Suttas, Pāli words…",
     dptD:"The Nikāya suttas with the Vietnamese translation by Ven. Thích Minh Châu, set beside the Pāli.",
     tkT:"Theravāda Pāli Tipiṭaka", tkS:"", tkD:"A place to keep and read the Pāli Tipiṭaka of the Theravāda tradition of Sri Lanka, Myanmar and elsewhere, together with the Vietnamese translation.", tkGo:"Open the Tipiṭaka library",
@@ -1330,6 +1332,7 @@ function vPortal(){
   const p = t.pt;
   const sadHref = lang !== "vi" ? "/en/sadda/" : "/sadda/";
   const vnOnly = lang === "vi";
+  const calHref = lang === "vi" ? "/calendar/" : hasPages(lang) ? `/${lang}/calendar/` : "/en/calendar/";
   return `
   <section class="portal home">
     <h1 class="dw-lock"><img class="dw-big only-light" src="/assets/dhammaware-emblem.svg" alt=""><img class="dw-big only-dark" src="/assets/dhammaware-emblem-dark.svg" alt=""><img class="dw-wm only-light" src="/assets/dhammaware-wordmark.svg" alt=""><img class="dw-wm only-dark" src="/assets/dhammaware-wordmark-dark.svg" alt=""><span class="sr-only">DhammaWare</span></h1>
@@ -1355,6 +1358,13 @@ function vPortal(){
         <p>${esc(p.saddaD)}</p>
         <a class="wod" id="wod" href="${sadHref}" hidden></a>
         <p class="plink"><a href="${sadHref}">${esc(p.saddaAll)} ›</a></p>
+      </section>
+
+      <section class="card tc tc-wide" id="s-cal">
+        <h2 class="calh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10.5A7.5 7.5 0 0 1 11 3z"/><circle cx="18" cy="6" r="3"/></svg><span>Dhamma<b>Calendar</b></span></h2>
+        <p class="tkt">${esc(p.calT)}</p>
+        <p>${esc(p.calD)}</p>
+        <p class="plink"><a href="${calHref}">${esc(p.calGo)} ›</a></p>
       </section>
     </div>
 
